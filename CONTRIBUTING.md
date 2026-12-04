@@ -288,8 +288,16 @@ python tools/gen_ui.py --preview hud.png  # also saves a picture of every status
   must hold. `states` are checked top to bottom; the first `when` (an `execute` condition) that matches is shown,
   and the last one has no condition.
 
+- **`notices`**: short messages shown in place of the status line for a few seconds (quest counts, Mahni pickups,
+  the marsh). Show one with `function slf:ui/notice/<name>`; for notices that print `slf.notice_v`, set it first.
+  **Never use `title ... actionbar` directly**: it would wipe the HP and STM bars (a test checks this).
+- **`bars`**: the HP and STM bars that replace the hearts and the hunger icons. STM is the hunger level, and the
+  mark on the bar is where sprinting stops. Colors follow the vanilla hearts (poisoned, withered, frozen,
+  absorption) and hunger (low, Hunger effect).
+
 Every live score is printed twice: in `slf:hud`, then in `slf:hud_back`, a font whose digits move the cursor back
-by their own width. So the pills stay put while the numbers change. The pixel font has no Japanese; keep Japanese
+by their own width. So the pills stay put while the numbers change. The bars are part of the same action bar, drawn
+33 px lower in the hearts row; they are redrawn when health or hunger changes (`slf:ui/tick`) and once a second. The pixel font has no Japanese; keep Japanese
 text for chat and dialogs. The art code is in `tools/ui/` (copied from MCGUI Maker).
 
 ---

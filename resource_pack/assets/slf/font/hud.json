@@ -88,6 +88,78 @@
     },
     {
       "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_mahni.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue108"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_orcs.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue109"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_goblins.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue10a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cows.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue10b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_watch.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue10c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_watch_away.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue10d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_marsh_quake.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue10e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_marsh_stuck.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue10f"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "slf:font/hud/icon_star.png",
       "height": 9,
       "ascent": 8,
@@ -138,6 +210,24 @@
       "ascent": 8,
       "chars": [
         "\ue145"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/icon_sword.png",
+      "height": 9,
+      "ascent": 8,
+      "chars": [
+        "\ue146"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/icon_clock.png",
+      "height": 9,
+      "ascent": 8,
+      "chars": [
+        "\ue147"
       ]
     },
     {

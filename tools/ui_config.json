@@ -20,7 +20,7 @@
   },
 
   "status_line": {
-    "_about": "The action-bar status line (slf:player/hud). Each segment is a pill: an icon, then text and live scores. 'reserve' is the widest text the pill must fit: sized from SLF's real limits (EXP needed tops out at 5000, focus thresholds at 8000, mana stays under 10000). 'states' are checked top to bottom; the first whose condition matches is shown.",
+    "_about": "The action-bar status line (slf:player/hud). Each segment is a pill: an icon, then text and live scores. 'reserve' is the widest text the pill must fit: sized from SLF's real limits (EXP needed tops out at 5000, focus thresholds at 8000, mana stays under 10000). 'states' are checked top to bottom; the first whose condition matches is shown (players without a class or with the status line hidden get no pills, but still get the bars and notices).",
     "font": "chunky",
     "gap": 3,
     "pill": {
@@ -43,10 +43,41 @@
       "max":     {"icon": "none",   "color": "#FFD648", "parts": ["MAX"], "reserve": "MAX"}
     },
     "states": [
+      {"when": "unless entity @s[tag=slf.class_chosen,tag=!slf.hud_off]", "show": []},
       {"when": "if score @s slf.standby matches 1", "show": ["level", "standby", "mana", "points"]},
       {"when": "if score @s slf.level matches 150..", "show": ["level", "max", "mana", "points"]},
       {"when": "if score @s slf.focus matches 1..", "show": ["level", "exp", "mana", "focus", "points"]},
       {"when": "", "show": ["level", "exp", "mana", "points", "mahni"]}
     ]
+  },
+
+  "notices": {
+    "_about": "Short messages shown in place of the status line for a few seconds. Show one with: function slf:ui/notice/<name> (set slf.notice_v first for notices that print it). English only: the pixel font has no Japanese.",
+    "seconds": 3,
+    "list": {
+      "mahni":       {"_about": "Mahni purse picked up", "icon": "coin", "color": "#FFAA00", "parts": ["+", {"score": "slf.notice_v"}, " Mahni"], "reserve": "+9999 Mahni"},
+      "orcs":        {"_about": "Orc kills for the Guard Captain", "icon": "sword", "color": "#FFD648", "parts": ["Orcs ", {"score": "slf.q.orcs"}, "/2"], "reserve": "Orcs 9/2"},
+      "goblins":     {"_about": "Goblin kills for the Guard Captain", "icon": "sword", "color": "#FFD648", "parts": ["Goblins ", {"score": "slf.q.goblins"}, "/5"], "reserve": "Goblins 9/5"},
+      "cows":        {"_about": "Cows brought home (The Missing Herd)", "icon": "points", "color": "#FFD648", "parts": ["Cows home ", {"score": "slf.notice_v"}, "/3"], "reserve": "Cows home 9/3"},
+      "watch":       {"_about": "The Night Watch timer", "icon": "clock", "color": "#7FE8FF", "parts": ["On watch ", {"score": "slf.q.watch_t"}, "/45 s"], "reserve": "On watch 45/45 s"},
+      "watch_away":  {"_about": "Too far from Guard Halvor", "icon": "clock", "color": "#7FE8FF", "parts": ["Stand the watch near Guard Halvor"], "reserve": "Stand the watch near Guard Halvor"},
+      "marsh_quake": {"_about": "The Mud Digger's quake", "icon": "none", "color": "#7CE07C", "parts": ["The marsh quakes - you are stuck in the mud!"], "reserve": "The marsh quakes - you are stuck in the mud!"},
+      "marsh_stuck": {"_about": "Walking into the Diremarsh mud", "icon": "none", "color": "#7CE07C", "parts": ["The marsh grips your legs - find solid ground"], "reserve": "The marsh grips your legs - find solid ground"}
+    }
+  },
+
+  "bars": {
+    "_about": "HP and STM bars in place of the hearts and the hunger icons (the vanilla ones are made invisible). x: from the screen centre (the hearts row starts at -91, the hunger row at +10); y: px below the action bar's text. STM is the hunger level: below 'sprint_below' you can't sprint.",
+    "enabled": true,
+    "width": 81,
+    "x_hp": -91,
+    "x_stm": 10,
+    "y": 33,
+    "font": "slim",
+    "padding": 2,
+    "edge": "#5ADCFF",
+    "label_color": "#E6F4FF",
+    "hp":  {"label": "HP",  "colors": {"hp": "#FF4678", "poisoned": "#78CD3C", "withered": "#6A5A78", "frozen": "#8CD7FF", "absorbing": "#FFCD46"}},
+    "stm": {"label": "STM", "colors": {"stm": "#FFC83C", "stm_low": "#FF6A3A", "stm_hunger": "#9CC83C"}, "sprint_below": 6}
   }
 }
