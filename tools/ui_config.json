@@ -1,0 +1,51 @@
+{
+  "_about": "Settings for tools/gen_ui.py (the Holo UI). Edit here, then run: python tools/gen_ui.py",
+
+  "gui": {
+    "_about": "Vanilla GUI textures redrawn in the Holo style (menus, containers, hotbar, buttons, boss bars).",
+    "style": "Holo",
+    "textures": "all"
+  },
+
+  "boss_bars": {
+    "_about": "Fill color of each boss-bar color in the Holo style. SLF uses yellow (Ravenous Snake), green (Mud Digger), blue (Ctarnidd), purple (Lycagon) and white (Siegwurm, Wethermon).",
+    "pink": "#FF7DCD",
+    "blue": "#5AA8FF",
+    "red": "#FF5A5A",
+    "green": "#5AE68C",
+    "yellow": "#FFD24A",
+    "purple": "#B47CFF",
+    "white": "#E6F4FF"
+  },
+
+  "status_line": {
+    "_about": "The action-bar status line (slf:player/hud). Each segment is a pill: an icon, then text and live scores. 'reserve' is the widest text the pill must fit. 'states' are checked top to bottom; the first whose condition matches is shown.",
+    "font": "chunky",
+    "gap": 3,
+    "pill": {
+      "pill_shape": "angled",
+      "pill_border": "glow",
+      "pill_fill_mode": "gradient",
+      "pill_fill": "#0C1A30",
+      "pill_outline": "#5ADCFF",
+      "pill_opacity": 82,
+      "decoration": "corner nubs"
+    },
+    "segments": {
+      "level":   {"icon": "star",   "color": "#BEF5FF", "parts": ["Lv ", {"score": "slf.level"}], "reserve": "Lv 150"},
+      "exp":     {"icon": "flask",  "color": "#A6FF4D", "parts": [{"score": "slf.exp"}, "/", {"score": "slf.exp_next"}], "reserve": "99999/99999"},
+      "mana":    {"icon": "mana",   "color": "#8CC8FF", "parts": [{"score": "slf.mana"}, "/", {"score": "slf.mana_max"}], "reserve": "9999/9999"},
+      "focus":   {"icon": "focus",  "color": "#7FE8FF", "parts": [{"score": "slf.sp"}, "/", {"score": "slf.threshold"}], "reserve": "9999/9999"},
+      "points":  {"icon": "points", "color": "#FFD648", "parts": [{"score": "slf.sp_points"}], "reserve": "999"},
+      "mahni":   {"icon": "coin",   "color": "#FFAA00", "parts": [{"score": "slf.mahni"}, " M"], "reserve": "9999999 M"},
+      "standby": {"icon": "none",   "color": "#FF8CF0", "parts": ["STANDBY"], "reserve": "STANDBY"},
+      "max":     {"icon": "none",   "color": "#FFD648", "parts": ["MAX"], "reserve": "MAX"}
+    },
+    "states": [
+      {"when": "if score @s slf.standby matches 1", "show": ["level", "standby", "mana", "points"]},
+      {"when": "if score @s slf.level matches 150..", "show": ["level", "max", "mana", "points"]},
+      {"when": "if score @s slf.focus matches 1..", "show": ["level", "exp", "mana", "focus", "points"]},
+      {"when": "", "show": ["level", "exp", "mana", "points", "mahni"]}
+    ]
+  }
+}

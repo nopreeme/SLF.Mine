@@ -268,6 +268,30 @@ Create or edit `data_pack/data/slf/loot_table/<boss>_drops.json` and add an entr
 
 ---
 
+## How to Change the UI
+
+The Holo look (menus, containers, hotbar, buttons, boss bars) and the status line above the hotbar are generated
+by `tools/gen_ui.py` from **`tools/ui_config.json`**. Edit the config, then run:
+
+```bash
+python tools/gen_ui.py                    # rewrites the UI textures, fonts and slf:player/hud
+python tools/gen_ui.py --preview hud.png  # also saves a picture of every status-line state
+```
+
+- **`gui`**: the style preset and which vanilla textures to redraw (`"all"` or a list of texture keys).
+- **`boss_bars`**: the fill color of each boss-bar color. Bosses keep their vanilla color names, so
+  `bossbar ... color yellow` still picks the Holo yellow bar.
+- **`status_line`**: the pills. Each segment has an `icon` (`star`, `flask`, `mana`, `focus`, `points`, `coin`, ...
+  or `none`), a `color`, its `parts` (text, or `{"score": "<objective>"}`) and a `reserve`: the widest text the pill
+  must hold. `states` are checked top to bottom; the first `when` (an `execute` condition) that matches is shown,
+  and the last one has no condition.
+
+Every live score is printed twice: in `slf:hud`, then in `slf:hud_back`, a font whose digits move the cursor back
+by their own width. So the pills stay put while the numbers change. The pixel font has no Japanese; keep Japanese
+text for chat and dialogs. The art code is in `tools/ui/` (copied from MCGUI Maker).
+
+---
+
 ## Scoreboard Reference
 
 | Objective | Type | Description |
@@ -369,6 +393,7 @@ Before opening a pull request:
 - [ ] If you added a skill: focus → accumulate SP → skill learned, passive applies
 - [ ] If you added a class: grant fires, class ID is correct, was_* tag is set
 - [ ] If you added an item: give function works, item renders with correct model
+- [ ] If you changed the UI: you ran `python tools/gen_ui.py` and `python -m unittest discover tests`
 - [ ] No new objectives or tags outside the `slf.*` namespace
 - [ ] No hardcoded player names — use `@s` / `@a` / fake-player names like `#counter`
 - [ ] Function files use Unix line endings (LF) and UTF-8 encoding
