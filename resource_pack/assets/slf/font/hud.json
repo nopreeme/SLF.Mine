@@ -34,7 +34,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_mana.png",
+      "file": "slf:font/hud/pill_focus.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -43,7 +43,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_focus.png",
+      "file": "slf:font/hud/pill_points.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -52,7 +52,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_points.png",
+      "file": "slf:font/hud/pill_mahni.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -61,7 +61,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_mahni.png",
+      "file": "slf:font/hud/pill_standby.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -70,7 +70,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_standby.png",
+      "file": "slf:font/hud/pill_max.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -79,7 +79,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_max.png",
+      "file": "slf:font/hud/pill_notice_mahni.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -88,7 +88,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_mahni.png",
+      "file": "slf:font/hud/pill_notice_orcs.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -97,7 +97,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_orcs.png",
+      "file": "slf:font/hud/pill_notice_goblins.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -106,7 +106,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_goblins.png",
+      "file": "slf:font/hud/pill_notice_cows.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -115,7 +115,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_cows.png",
+      "file": "slf:font/hud/pill_notice_watch.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -124,7 +124,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_watch.png",
+      "file": "slf:font/hud/pill_notice_watch_away.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -133,7 +133,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_watch_away.png",
+      "file": "slf:font/hud/pill_notice_marsh_quake.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -142,20 +142,11 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_marsh_quake.png",
-      "height": 13,
-      "ascent": 10,
-      "chars": [
-        "\ue10e"
-      ]
-    },
-    {
-      "type": "bitmap",
       "file": "slf:font/hud/pill_notice_marsh_stuck.png",
       "height": 13,
       "ascent": 10,
       "chars": [
-        "\ue10f"
+        "\ue10e"
       ]
     },
     {
@@ -178,7 +169,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/icon_mana.png",
+      "file": "slf:font/hud/icon_focus.png",
       "height": 9,
       "ascent": 8,
       "chars": [
@@ -187,7 +178,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/icon_focus.png",
+      "file": "slf:font/hud/icon_points.png",
       "height": 9,
       "ascent": 8,
       "chars": [
@@ -196,7 +187,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/icon_points.png",
+      "file": "slf:font/hud/icon_coin.png",
       "height": 9,
       "ascent": 8,
       "chars": [
@@ -205,7 +196,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/icon_coin.png",
+      "file": "slf:font/hud/icon_sword.png",
       "height": 9,
       "ascent": 8,
       "chars": [
@@ -214,20 +205,11 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/icon_sword.png",
-      "height": 9,
-      "ascent": 8,
-      "chars": [
-        "\ue146"
-      ]
-    },
-    {
-      "type": "bitmap",
       "file": "slf:font/hud/icon_clock.png",
       "height": 9,
       "ascent": 8,
       "chars": [
-        "\ue147"
+        "\ue146"
       ]
     },
     {

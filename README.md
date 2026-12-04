@@ -562,7 +562,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_mob_models.py` | Mob bodies and heads, and the newer item icons |
 | `tools/gen_skill_passives.py` | Skill bonuses and `SKILL_EFFECTS.md` |
 | `tools/gen_item_textures.py` | The flat item textures (placeholders: hand-made pixel art is very welcome) |
-| `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status line (`slf:player/hud`), notices and the HP / STM bars (`slf:ui/*`) |
+| `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status line (`slf:player/hud`), notices and the HP / MP / STM bars (`slf:ui/*`) |
 | `weapons/tools/java_build.py` | Everything under `weapons/java_out/` |
 
 ### Tests

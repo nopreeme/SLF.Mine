@@ -74,7 +74,7 @@ class TestUpToDate(unittest.TestCase):
 
 class TestFonts(unittest.TestCase):
     def test_bitmap_providers_are_valid(self):
-        for name in ("hud", "bar"):
+        for name in ("hud", "bar", "bar_top"):
             for p in font(name)["providers"]:
                 if p["type"] != "bitmap":
                     continue
@@ -86,7 +86,7 @@ class TestFonts(unittest.TestCase):
                 self.assertEqual(img.width % widths.pop(), 0, f"{p['file']}: width is not a whole number of cells")
 
     def test_no_character_is_defined_twice(self):
-        for name in ("hud", "bar"):
+        for name in ("hud", "bar", "bar_top"):
             seen = {}
             for p in font(name)["providers"]:
                 chars = "".join(p["chars"]) if p["type"] == "bitmap" else "".join(p["advances"])
@@ -225,7 +225,9 @@ class TestBars(unittest.TestCase):
     def test_bars_never_change_the_line(self):
         cases = [self.values(), self.values(**{"slf.ui.hp": 0, "slf.ui.food": 0}),
                  self.values(**{"slf.ui.hp": 7, "slf.ui.hp_max": 60, "slf.ui.abs": 16, "slf.ui.food": 6}),
-                 self.values(**{"slf.ui.hp": 120, "slf.ui.hp_max": 120, "slf.ui.food": 13})]
+                 self.values(**{"slf.ui.hp": 120, "slf.ui.hp_max": 120, "slf.ui.food": 13}),
+                 self.values(**{"slf.ui.armor": 20, "slf.mana": 0, "slf.mana_max": 0}),
+                 self.values(**{"slf.ui.armor": 7, "slf.mana": 3, "slf.mana_max": 9999})]
         for v in cases:
             comp = gen_ui.bars_component(self.cfg, v)
             self.assertEqual(gen_ui.layout(self.table, comp, v, {}, 0), 0, v)
@@ -249,6 +251,8 @@ class TestBars(unittest.TestCase):
         bar = font("bar")["providers"]
         bg = next(p for p in bar if p.get("file") == "slf:font/hud/bar_hp.png")
         self.assertEqual(7 - bg["ascent"], 72 - 39)
+        top = next(p for p in font("bar_top")["providers"] if p.get("file") == "slf:font/hud/bar_mp.png")
+        self.assertEqual(7 - top["ascent"], 72 - 49, "MP sits in the armor row, 10 px above the hearts")
 
     def test_fill_slots_match_the_macro(self):
         t = self.bars.template()
@@ -256,16 +260,18 @@ class TestBars(unittest.TestCase):
         self.assertEqual(t["extra"][0]["extra"][2]["text"], "")
         self.assertEqual(t["extra"][2]["extra"][1]["text"], "")
         macro = (FN / "ui" / "bars_fill.mcfunction").read_text(encoding="utf-8")
-        for path in ("bars.extra[0].extra[1].text", "bars.extra[0].extra[2].text", "bars.extra[2].extra[1].text"):
+        self.assertEqual(t["extra"][4]["extra"][1]["text"], "")
+        for path in ("bars.extra[0].extra[1].text", "bars.extra[0].extra[2].text", "bars.extra[2].extra[1].text",
+                     "bars.extra[4].extra[1].text"):
             self.assertIn(path, macro)
         bars_fn = (FN / "ui" / "bars.mcfunction").read_text(encoding="utf-8")
         for tint in set(re.findall(r'a\.(?:hpt|stmt) set value "([a-z_]+)"', bars_fn)):
             self.assertIn(tint, self.bars.tints)
         self.assertIn("absorbing", self.bars.tints)
 
-    def test_hearts_and_food_are_hidden_mount_hearts_are_not(self):
+    def test_hearts_food_and_armor_are_hidden_mount_hearts_are_not(self):
         hud = RP / vanilla.TEXTURES_ROOT / "gui" / "sprites" / "hud"
-        for f in list((hud / "heart").glob("*.png")) + list(hud.glob("food_*.png")):
+        for f in list((hud / "heart").glob("*.png")) + list(hud.glob("food_*.png")) + list(hud.glob("armor_*.png")):
             hidden = image(f).getchannel("A").getbbox() is None
             self.assertEqual(hidden, not f.stem.startswith("vehicle"), f.name)
 

@@ -42,8 +42,8 @@ HUD_TEX = RP / "assets" / "slf" / "textures" / "font" / "hud"     # owned by thi
 PILL_BASE, ICON_BASE = 0xE100, 0xE140
 PAD, ICON_GAP = 4, 2
 SCORE_CHARS = "0123456789-"                                         # what a score can print
-BAR_ID, BAR_BACK_ID = "slf:bar", "slf:bar_back"
-BG_HP, BG_STM, TICK_CHAR = "\ue200", "\ue201", "\ue202"
+BAR_ID, BAR_TOP_ID, BAR_BACK_ID = "slf:bar", "slf:bar_top", "slf:bar_back"
+BG_HP, BG_STM, TICK_CHAR, BG_MP, SHIELD_CHAR = "\ue200", "\ue201", "\ue202", "\ue203", "\ue204"
 FILL_BASE = 0xE210                                                  # + 8 * tint + piece
 UI_FN = DP / "data" / "slf" / "function" / "ui"                     # owned by this generator
 UI_PRED = DP / "data" / "slf" / "predicate" / "ui"                  # owned by this generator
@@ -85,12 +85,14 @@ def gui_files(cfg: dict) -> dict[Path, bytes]:
         for name, img in status_icons.all_icons(st).items():
             out[hud / (name + ".png")] = png_bytes(img)
     if cfg["bars"]["enabled"]:
-        # The HP and STM bars replace the hearts and the food icons: make those invisible. Mount hearts stay (they
-        # replace the food row while riding, and the STM bar hides then).
+        # The bars replace the hearts, the food icons and the armor icons (MP takes their row; the armor value
+        # shows next to STM): make those invisible. Mount hearts stay (they replace the food row while riding, and
+        # the STM bar hides then).
         hud = RP / vanilla.TEXTURES_ROOT / status_icons.HUD
         clear = png_bytes(Image.new("RGBA", (9, 9), (0, 0, 0, 0)))
         for name in status_icons.all_icons(styles.PRESETS["Holo"]):
-            if (name.startswith("heart/") and not name.startswith("heart/vehicle")) or name.startswith("food_"):
+            if ((name.startswith("heart/") and not name.startswith("heart/vehicle")) or name.startswith("food_")
+                    or name.startswith("armor_")):
                 out[hud / (name + ".png")] = clear
     return out
 
@@ -332,7 +334,11 @@ def notice_files(cfg: dict) -> dict[Path, bytes]:
 # HP and STM bars
 # ---------------------------------------------------------------------------
 class Bars:
-    """Layout of the two bars. Positions are relative to the action bar's text (x: from the screen centre)."""
+    """Layout of the bars. Positions are relative to the action bar's text (x: from the screen centre).
+
+    Two rows, each with its own font (glyph heights differ only by ascent): the hearts row (HP left, STM right,
+    then the armor value) and the row above it (MP, where the armor icons were).
+    """
 
     def __init__(self, cfg: dict):
         b = cfg["bars"]
@@ -340,16 +346,20 @@ class Bars:
         self.width = b["width"]
         self.inner = self.width - 2                       # fill track inside the 1 px frame
         self.font = b["font"]
-        self.top = b["y"]                                 # bar top, px below the action bar's text top
-        self.x_hp, self.x_stm = b["x_hp"], b["x_stm"]
+        self.rows = {BAR_ID: b["y"], BAR_TOP_ID: b["y_mp"]}   # bar top, px below the action bar's text top
+        self.x_hp, self.x_stm, self.x_armor = b["x_hp"], b["x_stm"], b["x_armor"]
         self.hp_tints = dict(b["hp"]["colors"])
         self.stm_tints = dict(b["stm"]["colors"])
-        self.tints = {**self.hp_tints, **self.stm_tints}  # name -> color, in glyph order
+        self.mp_tints = dict(b["mp"]["colors"])
+        self.tints = {**self.hp_tints, **self.stm_tints, **self.mp_tints}  # name -> color, in glyph order
         self.edge = b["edge"]
-        self.bg_hp = bar_art.background(self.width, self.hp_tints["hp"], self.edge)
-        self.bg_stm = bar_art.background(self.width, self.stm_tints["stm"], self.edge)
-        self.bg_adv = glyph_advance(self.bg_hp)
+        self.bgs = {BG_HP: bar_art.background(self.width, self.hp_tints["hp"], self.edge),
+                    BG_STM: bar_art.background(self.width, self.stm_tints["stm"], self.edge),
+                    BG_MP: bar_art.background(self.width, self.mp_tints["mp"], self.edge)}
+        self.bg_adv = glyph_advance(self.bgs[BG_HP])
         self.sprint_x = round(self.inner * b["stm"]["sprint_below"] / 20)
+        self.shield = status_icons.armor(styles.PRESETS[cfg["gui"]["style"]])["armor_full"]
+        self.shield_adv = glyph_advance(self.shield)
 
     # -- glyphs ---------------------------------------------------------------
     def piece_char(self, tint: str, i: int) -> str:
@@ -367,66 +377,89 @@ class Bars:
         return fonts.text_width(text, self.font)
 
     # -- the text component (net width 0, from the left end of the hearts row) -------------------------------
-    def _bar(self, bg: str, fills: int, label: str, value: list, label_color: str, extras: list) -> dict:
+    def _value(self, font: str, value: list) -> list:
+        """Value text ending at the cursor: back over the scores and texts, then draw them (net width 0)."""
+        statics = sum(self.tw(v) for v in value if isinstance(v, str))
+        parts = [{"score": v, "font": BAR_BACK_ID} for v in value if isinstance(v, dict)]
+        parts.append({"text": shifts.shift(-statics), "font": font})
+        for v in value:
+            parts.append({"text": v, "font": font, "color": "#B4C8DC"} if isinstance(v, str)
+                         else {"score": v, "font": font, "color": "#FFFFFF"})
+        return parts
+
+    def _bar(self, font: str, bg: str, fills: int, label: str, value: list, extras: list) -> dict:
         pad = self.cfg["padding"]
         right = self.inner - pad                                         # numbers end here (from the track start)
-        parts = [{"text": bg + shifts.shift(-self.bg_adv + 1), "font": BAR_ID}]
-        parts += [{"text": "", "font": BAR_ID} for _ in range(fills)]    # filled in by slf:ui/bars_fill
+        parts = [{"text": bg + shifts.shift(-self.bg_adv + 1), "font": font}]
+        parts += [{"text": "", "font": font} for _ in range(fills)]      # filled in by slf:ui/bars_fill
         parts += extras
-        parts.append({"text": shifts.shift(pad) + label + shifts.shift(right - pad - self.tw(label)), "font": BAR_ID,
-                      "color": label_color})
-        statics = sum(self.tw(v) for v in value if isinstance(v, str))
-        parts += [{"score": v, "font": BAR_BACK_ID} for v in value if isinstance(v, dict)]
-        parts.append({"text": shifts.shift(-statics), "font": BAR_ID})
-        for v in value:
-            parts.append({"text": v, "font": BAR_ID, "color": "#B4C8DC"} if isinstance(v, str)
-                         else {"score": v, "font": BAR_ID, "color": "#FFFFFF"})
-        parts.append({"text": shifts.shift(-(right + 1)), "font": BAR_ID})
+        parts.append({"text": shifts.shift(pad) + label + shifts.shift(right - pad - self.tw(label)), "font": font,
+                      "color": self.cfg["label_color"]})
+        parts += self._value(font, value)
+        parts.append({"text": shifts.shift(-(right + 1)), "font": font})
+        return {"text": "", "extra": parts}
+
+    def _armor(self) -> dict:
+        """Shield + armor points just right of the STM bar (net width 0)."""
+        armor = {"name": "@s", "objective": "slf.ui.armor"}
+        x = self.x_armor - self.x_hp
+        parts = [{"text": shifts.shift(x) + SHIELD_CHAR + shifts.shift(1), "font": BAR_ID}]
+        parts += [{"score": armor, "font": BAR_ID, "color": "#E6F4FF"}, {"score": armor, "font": BAR_BACK_ID}]
+        parts.append({"text": shifts.shift(-(x + self.shield_adv + 1)), "font": BAR_ID})
         return {"text": "", "extra": parts}
 
     def template(self) -> dict:
+        """extra: [0] HP, [1] step right, [2] STM, [3] step back, [4] MP, [5] armor. Indices used by slf:ui/bars."""
         b = self.cfg
-        hp = {"name": "@s", "objective": "slf.ui.hp"}
-        hp_max = {"name": "@s", "objective": "slf.ui.hp_max"}
-        food = {"name": "@s", "objective": "slf.ui.food"}
+        sc = lambda o: {"name": "@s", "objective": o}  # noqa: E731
         tick = [{"text": shifts.shift(self.sprint_x) + TICK_CHAR + shifts.shift(-(self.sprint_x + 2)), "font": BAR_ID}]
         step = self.x_stm - self.x_hp
         return {"text": "", "extra": [
-            self._bar(BG_HP, 2, b["hp"]["label"], [hp, "/", hp_max], b["label_color"], []),
+            self._bar(BAR_ID, BG_HP, 2, b["hp"]["label"], [sc("slf.ui.hp"), "/", sc("slf.ui.hp_max")], []),
             {"text": shifts.shift(step), "font": BAR_ID},
-            self._bar(BG_STM, 1, b["stm"]["label"], [food, "/20"], b["label_color"], tick),
-            {"text": shifts.shift(-step), "font": BAR_ID}]}
+            self._bar(BAR_ID, BG_STM, 1, b["stm"]["label"], [sc("slf.ui.food"), "/20"], tick),
+            {"text": shifts.shift(-step), "font": BAR_ID},
+            self._bar(BAR_TOP_ID, BG_MP, 1, b["mp"]["label"], [sc("slf.mana"), "/", sc("slf.mana_max")], []),
+            self._armor()]}
 
     def table(self) -> dict:
         return {t: [self.fill(t, k) for k in range(self.inner + 1)] for t in self.tints}
 
     # -- fonts ------------------------------------------------------------------
-    def asc(self, below_text_top: int) -> int:
+    @staticmethod
+    def asc(below_text_top: int) -> int:
         return 7 - below_text_top                          # a glyph's top is drawn (7 - ascent) px below the text top
+
+    def text_top(self, font_id: str) -> int:
+        return self.rows[font_id] + 1 + (bar_art.FILL_HEIGHT - fonts.style(self.font).height) // 2
 
     def font_files(self) -> dict[Path, bytes]:
         fs = fonts.style(self.font)
         out = {HUD_TEX / "bar_text.png": png_bytes(fonts.text_sheet(fs.key)),
-               HUD_TEX / "bar_hp.png": png_bytes(self.bg_hp), HUD_TEX / "bar_stm.png": png_bytes(self.bg_stm),
-               HUD_TEX / "bar_tick.png": png_bytes(bar_art.tick())}
-        inner_top = self.top + 1
-        providers = [
-            {"type": "bitmap", "file": "slf:font/hud/bar_text.png", "height": fs.height,
-             "ascent": self.asc(inner_top + (bar_art.FILL_HEIGHT - fs.height) // 2), "chars": fonts.sheet_rows()},
-            {"type": "bitmap", "file": "slf:font/hud/bar_hp.png", "height": bar_art.BAR_HEIGHT,
-             "ascent": self.asc(self.top), "chars": [BG_HP]},
-            {"type": "bitmap", "file": "slf:font/hud/bar_stm.png", "height": bar_art.BAR_HEIGHT,
-             "ascent": self.asc(self.top), "chars": [BG_STM]},
-            {"type": "bitmap", "file": "slf:font/hud/bar_tick.png", "height": bar_art.FILL_HEIGHT,
-             "ascent": self.asc(inner_top), "chars": [TICK_CHAR]}]
+               HUD_TEX / "bar_tick.png": png_bytes(bar_art.tick()),
+               HUD_TEX / "bar_shield.png": png_bytes(self.shield)}
+        for ch, name in ((BG_HP, "hp"), (BG_STM, "stm"), (BG_MP, "mp")):
+            out[HUD_TEX / f"bar_{name}.png"] = png_bytes(self.bgs[ch])
         for tint, color in self.tints.items():
             out[HUD_TEX / f"bar_fill_{tint}.png"] = png_bytes(bar_art.fill_sheet(color))
-            providers.append({"type": "bitmap", "file": f"slf:font/hud/bar_fill_{tint}.png",
-                              "height": bar_art.FILL_HEIGHT, "ascent": self.asc(inner_top),
-                              "chars": ["".join(self.piece_char(tint, i) for i in range(len(bar_art.PIECES)))]})
-        providers.append({"type": "space", "advances": shifts.space_advances()})
         font_dir = RP / "assets" / "slf" / "font"
-        out[font_dir / "bar.json"] = json_bytes({"providers": providers})
+        for font_id, top in self.rows.items():
+            inner_top = top + 1
+            providers = [{"type": "bitmap", "file": "slf:font/hud/bar_text.png", "height": fs.height,
+                          "ascent": self.asc(self.text_top(font_id)), "chars": fonts.sheet_rows()}]
+            for ch, name in ((BG_HP, "hp"), (BG_STM, "stm"), (BG_MP, "mp")):
+                providers.append({"type": "bitmap", "file": f"slf:font/hud/bar_{name}.png",
+                                  "height": bar_art.BAR_HEIGHT, "ascent": self.asc(top), "chars": [ch]})
+            providers += [{"type": "bitmap", "file": "slf:font/hud/bar_tick.png", "height": bar_art.FILL_HEIGHT,
+                           "ascent": self.asc(inner_top), "chars": [TICK_CHAR]},
+                          {"type": "bitmap", "file": "slf:font/hud/bar_shield.png", "height": 9,
+                           "ascent": self.asc(top), "chars": [SHIELD_CHAR]}]
+            for tint in self.tints:
+                providers.append({"type": "bitmap", "file": f"slf:font/hud/bar_fill_{tint}.png",
+                                  "height": bar_art.FILL_HEIGHT, "ascent": self.asc(inner_top),
+                                  "chars": ["".join(self.piece_char(tint, i) for i in range(len(bar_art.PIECES)))]})
+            providers.append({"type": "space", "advances": shifts.space_advances()})
+            out[font_dir / (font_id.split(":")[1] + ".json")] = json_bytes({"providers": providers})
         back = {c: -fonts.char_advance(c, fs.key) for c in SCORE_CHARS}
         out[font_dir / "bar_back.json"] = json_bytes({"providers": [{"type": "space", "advances": back}]})
         return out
@@ -451,21 +484,26 @@ def bar_files(cfg: dict) -> dict[Path, bytes]:
     for effect in ("poison", "wither", "hunger"):
         out[UI_PRED / f"{effect}.json"] = pred(effect)
     out[UI_FN / "tick.mcfunction"] = _fn([
-        "# Every tick: redraw the action bar of anyone whose health or hunger just changed.",
+        "# Every tick: redraw the action bar of anyone whose health, hunger, mana or armor just changed.",
         "execute as @a[scores={slf.ui.hp=0..}] run function slf:ui/check"])
     out[UI_FN / "check.mcfunction"] = _fn([
         "execute unless score @s slf.ui.hp_drawn = @s slf.ui.hp run return run function slf:player/hud",
-        "execute unless score @s slf.ui.food_drawn = @s slf.ui.food run return run function slf:player/hud"])
+        "execute unless score @s slf.ui.food_drawn = @s slf.ui.food run return run function slf:player/hud",
+        "execute unless score @s slf.ui.mp_drawn = @s slf.mana run return run function slf:player/hud",
+        "execute unless score @s slf.ui.armor_drawn = @s slf.ui.armor run return run function slf:player/hud"])
     tint_hp = [f'data modify storage slf:hud a.hpt set value "hp"']
     tint_hp += ['execute if score @s slf.ui.frozen matches 140.. run data modify storage slf:hud a.hpt set value "frozen"',
                 'execute if predicate slf:ui/wither run data modify storage slf:hud a.hpt set value "withered"',
                 'execute if predicate slf:ui/poison run data modify storage slf:hud a.hpt set value "poisoned"']
     low = b["stm"]["sprint_below"]
     out[UI_FN / "bars.mcfunction"] = _fn([
-        "# Builds this player's HP and STM bars into storage slf:hud bars (used by slf:player/hud).",
-        "# Fill lengths: HP * track / max HP, (HP + absorption) * track / max HP, hunger * track / 20.",
+        "# Builds this player's HP, STM and MP bars and armor value into storage slf:hud bars (used by slf:player/hud).",
+        "# Fill lengths: HP * track / max HP, (HP + absorption) * track / max HP, hunger * track / 20,",
+        "# mana * track / max mana.",
         "scoreboard players operation @s slf.ui.hp_drawn = @s slf.ui.hp",
         "scoreboard players operation @s slf.ui.food_drawn = @s slf.ui.food",
+        "scoreboard players operation @s slf.ui.mp_drawn = @s slf.mana",
+        "scoreboard players operation @s slf.ui.armor_drawn = @s slf.ui.armor",
         "execute unless entity @s[gamemode=!creative,gamemode=!spectator] run return run data modify storage slf:hud "
         'bars set value {text:""}',
         "execute store result score @s slf.ui.hp_max run attribute @s minecraft:max_health get",
@@ -490,9 +528,16 @@ def bar_files(cfg: dict) -> dict[Path, bytes]:
         f"execute if score #tot slf.tmp matches {inner + 1}.. run scoreboard players set #tot slf.tmp {inner}",
         "execute if score #tot slf.tmp < #hp slf.tmp run scoreboard players operation #tot slf.tmp = #hp slf.tmp",
         f"execute if score #stm slf.tmp matches {inner + 1}.. run scoreboard players set #stm slf.tmp {inner}",
+        "scoreboard players set #mp slf.tmp 0",
+        "execute if score @s slf.mana_max matches 1.. run scoreboard players operation #mp slf.tmp = @s slf.mana",
+        "scoreboard players operation #mp slf.tmp *= #track slf.tmp",
+        "execute if score @s slf.mana_max matches 1.. run scoreboard players operation #mp slf.tmp /= @s slf.mana_max",
+        "execute if score #mp slf.tmp matches ..-1 run scoreboard players set #mp slf.tmp 0",
+        f"execute if score #mp slf.tmp matches {inner + 1}.. run scoreboard players set #mp slf.tmp {inner}",
         "execute store result storage slf:hud a.hp int 1 run scoreboard players get #hp slf.tmp",
         "execute store result storage slf:hud a.tot int 1 run scoreboard players get #tot slf.tmp",
         "execute store result storage slf:hud a.stm int 1 run scoreboard players get #stm slf.tmp",
+        "execute store result storage slf:hud a.mp int 1 run scoreboard players get #mp slf.tmp",
         "# Colors like the vanilla hearts: frozen, withered, poisoned; hunger is low (can't sprint) or under Hunger.",
         *tint_hp,
         'data modify storage slf:hud a.stmt set value "stm"',
@@ -500,13 +545,17 @@ def bar_files(cfg: dict) -> dict[Path, bytes]:
         'execute if predicate slf:ui/hunger run data modify storage slf:hud a.stmt set value "stm_hunger"',
         "data modify storage slf:hud bars set from storage slf:ui bars",
         "function slf:ui/bars_fill with storage slf:hud a",
+        "# No class yet (no mana pool): no MP bar. No armor: no shield.",
+        'execute unless score @s slf.mana_max matches 1.. run data modify storage slf:hud bars.extra[4] set value {text:""}',
+        'execute unless score @s slf.ui.armor matches 1.. run data modify storage slf:hud bars.extra[5] set value {text:""}',
         "# Riding a mob: its hearts take the hunger row, so the STM bar steps aside.",
         'execute on vehicle if data entity @s Health run data modify storage slf:hud bars.extra[2] set value {text:""}'])
     out[UI_FN / "bars_fill.mcfunction"] = _fn([
         "# Copies the fill for the current lengths and colors out of the table (storage slf:ui fill).",
         "$data modify storage slf:hud bars.extra[0].extra[1].text set from storage slf:ui fill.absorbing[$(tot)]",
         "$data modify storage slf:hud bars.extra[0].extra[2].text set from storage slf:ui fill.$(hpt)[$(hp)]",
-        "$data modify storage slf:hud bars.extra[2].extra[1].text set from storage slf:ui fill.$(stmt)[$(stm)]"])
+        "$data modify storage slf:hud bars.extra[2].extra[1].text set from storage slf:ui fill.$(stmt)[$(stm)]",
+        "$data modify storage slf:hud bars.extra[4].extra[1].text set from storage slf:ui fill.mp[$(mp)]"])
     out[UI_FN / "second.mcfunction"] = _fn([
         "# Once per second, as every player: values the game doesn't keep in a scoreboard, notice timers, redraw.",
         "execute store result score @s slf.ui.abs run data get entity @s AbsorptionAmount",
@@ -525,6 +574,9 @@ def load_function(cfg: dict) -> bytes:
         bars = Bars(cfg)
         lines += ["scoreboard objectives add slf.ui.hp health",
                   "scoreboard objectives add slf.ui.food food",
+                  "scoreboard objectives add slf.ui.armor armor",
+                  "scoreboard objectives add slf.ui.mp_drawn dummy",
+                  "scoreboard objectives add slf.ui.armor_drawn dummy",
                   "scoreboard objectives add slf.ui.hp_max dummy",
                   "scoreboard objectives add slf.ui.abs dummy",
                   "scoreboard objectives add slf.ui.frozen dummy",
@@ -594,19 +646,20 @@ def glyph_table(cfg: dict) -> dict[str, dict[str, tuple[int, Image.Image | None,
     if cfg["bars"]["enabled"]:
         bars = Bars(cfg)
         fb = fonts.style(bars.font)
-        bar = dict(space)
-        text_top = bars.top + 1 + (bar_art.FILL_HEIGHT - fb.height) // 2
-        for ch in CHARSET:
-            bar[ch] = (fonts.char_advance(ch, fb.key), fonts.glyph(ch, fb.key), text_top)
-        bar[BG_HP] = (bars.bg_adv, bars.bg_hp, bars.top)
-        bar[BG_STM] = (glyph_advance(bars.bg_stm), bars.bg_stm, bars.top)
-        bar[TICK_CHAR] = (2, bar_art.tick(), bars.top + 1)
-        for tint, color in bars.tints.items():
-            sheet = bar_art.fill_sheet(color)
-            for i, w in enumerate(bar_art.PIECES):
-                piece = sheet.crop((i * bar_art.PIECE_CELL, 0, i * bar_art.PIECE_CELL + w, bar_art.FILL_HEIGHT))
-                bar[bars.piece_char(tint, i)] = (w + 1, piece, bars.top + 1)
-        out[BAR_ID] = bar
+        for font_id, top in bars.rows.items():
+            bar = dict(space)
+            for ch in CHARSET:
+                bar[ch] = (fonts.char_advance(ch, fb.key), fonts.glyph(ch, fb.key), bars.text_top(font_id))
+            for ch, img in bars.bgs.items():
+                bar[ch] = (glyph_advance(img), img, top)
+            bar[TICK_CHAR] = (2, bar_art.tick(), top + 1)
+            bar[SHIELD_CHAR] = (bars.shield_adv, bars.shield, top)
+            for tint, color in bars.tints.items():
+                sheet = bar_art.fill_sheet(color)
+                for i, w in enumerate(bar_art.PIECES):
+                    piece = sheet.crop((i * bar_art.PIECE_CELL, 0, i * bar_art.PIECE_CELL + w, bar_art.FILL_HEIGHT))
+                    bar[bars.piece_char(tint, i)] = (w + 1, piece, top + 1)
+            out[font_id] = bar
         out[BAR_BACK_ID] = {c: (-fonts.char_advance(c, fb.key), None, 0) for c in SCORE_CHARS}
     return out
 
@@ -624,6 +677,13 @@ def bars_component(cfg: dict, values: dict[str, int], hpt: str = "hp", stmt: str
     comp["extra"][0]["extra"][1]["text"] = bars.fill("absorbing", tot)
     comp["extra"][0]["extra"][2]["text"] = bars.fill(hpt, hp)
     comp["extra"][2]["extra"][1]["text"] = bars.fill(stmt, stm)
+    if values.get("slf.mana_max", 0) >= 1:
+        mp = min(inner, max(0, values["slf.mana"] * inner // values["slf.mana_max"]))
+        comp["extra"][4]["extra"][1]["text"] = bars.fill("mp", mp)
+    else:
+        comp["extra"][4] = {"text": ""}
+    if values.get("slf.ui.armor", 0) < 1:
+        comp["extra"][5] = {"text": ""}
     return comp
 
 
@@ -701,7 +761,7 @@ def preview(cfg: dict, values: dict[str, int], path: str) -> None:
 SAMPLE = {"slf.level": 27, "slf.exp": 1840, "slf.exp_next": 2400, "slf.mana": 64, "slf.mana_max": 120,
           "slf.sp": 350, "slf.threshold": 2000, "slf.sp_points": 5, "slf.mahni": 9000, "slf.notice_v": 30,
           "slf.q.orcs": 1, "slf.q.goblins": 3, "slf.q.watch_t": 12, "slf.ui.hp": 34, "slf.ui.hp_max": 40,
-          "slf.ui.abs": 0, "slf.ui.food": 17}
+          "slf.ui.abs": 0, "slf.ui.food": 17, "slf.ui.armor": 12}
 
 
 # ---------------------------------------------------------------------------

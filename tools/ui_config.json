@@ -35,7 +35,6 @@
     "segments": {
       "level":   {"icon": "star",   "color": "#BEF5FF", "parts": ["Lv ", {"score": "slf.level"}], "reserve": "Lv 150"},
       "exp":     {"icon": "flask",  "color": "#A6FF4D", "parts": [{"score": "slf.exp"}, "/", {"score": "slf.exp_next"}], "reserve": "9999/9999"},
-      "mana":    {"icon": "mana",   "color": "#8CC8FF", "parts": [{"score": "slf.mana"}, "/", {"score": "slf.mana_max"}], "reserve": "9999/9999"},
       "focus":   {"icon": "focus",  "color": "#7FE8FF", "parts": [{"score": "slf.sp"}, "/", {"score": "slf.threshold"}], "reserve": "9999/9999"},
       "points":  {"icon": "points", "color": "#FFD648", "parts": [{"score": "slf.sp_points"}], "reserve": "9999"},
       "mahni":   {"icon": "coin",   "color": "#FFAA00", "parts": [{"score": "slf.mahni"}, " M"], "reserve": "999999 M"},
@@ -44,10 +43,10 @@
     },
     "states": [
       {"when": "unless entity @s[tag=slf.class_chosen,tag=!slf.hud_off]", "show": []},
-      {"when": "if score @s slf.standby matches 1", "show": ["level", "standby", "mana", "points"]},
-      {"when": "if score @s slf.level matches 150..", "show": ["level", "max", "mana", "points"]},
-      {"when": "if score @s slf.focus matches 1..", "show": ["level", "exp", "mana", "focus", "points"]},
-      {"when": "", "show": ["level", "exp", "mana", "points", "mahni"]}
+      {"when": "if score @s slf.standby matches 1", "show": ["level", "standby", "points"]},
+      {"when": "if score @s slf.level matches 150..", "show": ["level", "max", "points"]},
+      {"when": "if score @s slf.focus matches 1..", "show": ["level", "exp", "focus", "points"]},
+      {"when": "", "show": ["level", "exp", "points", "mahni"]}
     ]
   },
 
@@ -67,17 +66,20 @@
   },
 
   "bars": {
-    "_about": "HP and STM bars in place of the hearts and the hunger icons (the vanilla ones are made invisible). x: from the screen centre (the hearts row starts at -91, the hunger row at +10); y: px below the action bar's text. STM is the hunger level: below 'sprint_below' you can't sprint.",
+    "_about": "HP, STM and MP bars in place of the hearts, hunger and armor icons (the vanilla ones are made invisible). x: from the screen centre (the hearts row starts at -91, the hunger row at +10); y: px below the action bar's text (hearts row 33, armor row 23). STM is the hunger level: below 'sprint_below' you can't sprint. The armor value shows at x_armor, just right of STM, when you wear armor.",
     "enabled": true,
     "width": 81,
     "x_hp": -91,
     "x_stm": 10,
     "y": 33,
+    "y_mp": 23,
+    "x_armor": 94,
     "font": "slim",
     "padding": 2,
     "edge": "#5ADCFF",
     "label_color": "#E6F4FF",
     "hp":  {"label": "HP",  "colors": {"hp": "#FF4678", "poisoned": "#78CD3C", "withered": "#6A5A78", "frozen": "#8CD7FF", "absorbing": "#FFCD46"}},
-    "stm": {"label": "STM", "colors": {"stm": "#FFC83C", "stm_low": "#FF6A3A", "stm_hunger": "#9CC83C"}, "sprint_below": 6}
+    "stm": {"label": "STM", "colors": {"stm": "#FFC83C", "stm_low": "#FF6A3A", "stm_hunger": "#9CC83C"}, "sprint_below": 6},
+    "mp":  {"label": "MP",  "colors": {"mp": "#4C9BFF"}}
   }
 }

@@ -3,3 +3,4 @@
 $data modify storage slf:hud bars.extra[0].extra[1].text set from storage slf:ui fill.absorbing[$(tot)]
 $data modify storage slf:hud bars.extra[0].extra[2].text set from storage slf:ui fill.$(hpt)[$(hp)]
 $data modify storage slf:hud bars.extra[2].extra[1].text set from storage slf:ui fill.$(stmt)[$(stm)]
+$data modify storage slf:hud bars.extra[4].extra[1].text set from storage slf:ui fill.mp[$(mp)]

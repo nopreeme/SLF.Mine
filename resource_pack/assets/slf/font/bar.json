@@ -34,11 +34,29 @@
     },
     {
       "type": "bitmap",
+      "file": "slf:font/hud/bar_mp.png",
+      "height": 9,
+      "ascent": -26,
+      "chars": [
+        "\ue203"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "slf:font/hud/bar_tick.png",
       "height": 7,
       "ascent": -27,
       "chars": [
         "\ue202"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/bar_shield.png",
+      "height": 9,
+      "ascent": -26,
+      "chars": [
+        "\ue204"
       ]
     },
     {
@@ -111,6 +129,15 @@
       "ascent": -27,
       "chars": [
         "\ue248\ue249\ue24a\ue24b\ue24c\ue24d\ue24e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/bar_fill_mp.png",
+      "height": 7,
+      "ascent": -27,
+      "chars": [
+        "\ue250\ue251\ue252\ue253\ue254\ue255\ue256"
       ]
     },
     {

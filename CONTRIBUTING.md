@@ -291,8 +291,9 @@ python tools/gen_ui.py --preview hud.png  # also saves a picture of every status
 - **`notices`**: short messages shown in place of the status line for a few seconds (quest counts, Mahni pickups,
   the marsh). Show one with `function slf:ui/notice/<name>`; for notices that print `slf.notice_v`, set it first.
   **Never use `title ... actionbar` directly**: it would wipe the HP and STM bars (a test checks this).
-- **`bars`**: the HP and STM bars that replace the hearts and the hunger icons. STM is the hunger level, and the
-  mark on the bar is where sprinting stops. Colors follow the vanilla hearts (poisoned, withered, frozen,
+- **`bars`**: the HP, STM and MP bars that replace the hearts, the hunger icons and the armor icons. HP sits in
+  the hearts row, STM in the hunger row (it is the hunger level; the mark is where sprinting stops), MP above HP
+  where the armor icons were, and the armor value shows as a shield and a number right of STM. Colors follow the vanilla hearts (poisoned, withered, frozen,
   absorption) and hunger (low, Hunger effect).
 
 Every live score is printed twice: in `slf:hud`, then in `slf:hud_back`, a font whose digits move the cursor back
