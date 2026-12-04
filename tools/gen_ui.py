@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
-from ui import fonts, pills, placeholder_art, shifts, styles, vanilla  # noqa: E402
+from ui import fonts, pills, placeholder_art, shifts, status_icons, styles, vanilla  # noqa: E402
 from ui.font5x7 import GLYPHS  # noqa: E402
 
 RP, DP = ROOT / "resource_pack", ROOT / "data_pack"
@@ -66,6 +66,12 @@ def gui_files(cfg: dict) -> dict[Path, bytes]:
         out[path] = png_bytes(placeholder_art.generate(spec, st))
         if spec.scaling is not None:
             out[path.with_name(path.name + ".mcmeta")] = json_bytes({"gui": {"scaling": spec.scaling}})
+    if cfg["gui"].get("status_icons", True):
+        # Every heart / food / armor / air variant, so no vanilla icon shows next to a Holo one (replaces the
+        # kit's heart and food sprites).
+        hud = RP / vanilla.TEXTURES_ROOT / status_icons.HUD
+        for name, img in status_icons.all_icons(st).items():
+            out[hud / (name + ".png")] = png_bytes(img)
     return out
 
 

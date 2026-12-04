@@ -49,6 +49,12 @@ def hud_chars():
     return out
 
 
+# The largest values SLF produces (see tools/ui_config.json): EXP needed tops out at 5000 (stats/exp_next), focus
+# thresholds at 8000 (skills/focus/*), mana stays under 10000.
+BIG = {"slf.level": 150, "slf.exp": 9999, "slf.exp_next": 5000, "slf.mana": 9999, "slf.mana_max": 9999,
+       "slf.sp": 8000, "slf.threshold": 8000, "slf.sp_points": 9999, "slf.mahni": 999999}
+
+
 class TestUpToDate(unittest.TestCase):
     def test_generated_files_match_the_generator(self):
         cfg = gen_ui.load_config()
@@ -134,8 +140,7 @@ class TestStatusLine(unittest.TestCase):
         cfg = gen_ui.load_config()
         small = {o: 0 for o in ("slf.level", "slf.exp", "slf.exp_next", "slf.mana", "slf.mana_max", "slf.sp",
                                 "slf.threshold", "slf.sp_points", "slf.mahni")}
-        big = {"slf.level": 150, "slf.exp": 99999, "slf.exp_next": 99999, "slf.mana": 9999, "slf.mana_max": 9999,
-               "slf.sp": 9999, "slf.threshold": 9999, "slf.sp_points": 999, "slf.mahni": 9999999}
+        big = BIG
         odd = dict(small, **{"slf.mana": -5, "slf.mahni": 1111})
         for state in cfg["status_line"]["states"]:
             layouts = [gen_ui.simulate(cfg, state["show"], v) for v in (small, big, odd)]
@@ -147,8 +152,7 @@ class TestStatusLine(unittest.TestCase):
     def test_reserved_text_fits_in_its_pill(self):
         cfg = gen_ui.load_config()
         segs, _ = gen_ui.build_segments(cfg)
-        big = {"slf.level": 150, "slf.exp": 99999, "slf.exp_next": 99999, "slf.mana": 9999, "slf.mana_max": 9999,
-               "slf.sp": 9999, "slf.threshold": 9999, "slf.sp_points": 999, "slf.mahni": 9999999}
+        big = BIG
         for state in cfg["status_line"]["states"]:
             _, placed = gen_ui.simulate(cfg, state["show"], big)
             pill_x = {w: x for k, w, x in placed if k == "pill"}
@@ -160,6 +164,20 @@ class TestStatusLine(unittest.TestCase):
 
 
 class TestTextures(unittest.TestCase):
+    def test_every_status_icon_is_holo(self):
+        """Half, blinking, hardcore, poisoned... hearts and the food/armor/air icons all exist, so the game never
+        mixes a vanilla icon in with the Holo ones."""
+        hud = RP / vanilla.TEXTURES_ROOT / "gui" / "sprites" / "hud"
+        kinds = ("", "poisoned_", "withered_", "frozen_", "absorbing_")
+        names = [f"heart/{k}{h}{p}{b}" for k in kinds for h in ("", "hardcore_") for p in ("full", "half")
+                 for b in ("", "_blinking")]
+        names += [f"heart/container{h}{b}" for h in ("", "_hardcore") for b in ("", "_blinking")]
+        names += ["heart/vehicle_container", "heart/vehicle_full", "heart/vehicle_half"]
+        names += [f"food_{p}{h}" for p in ("empty", "half", "full") for h in ("", "_hunger")]
+        names += ["armor_empty", "armor_half", "armor_full", "air", "air_bursting"]
+        for n in names:
+            self.assertEqual(image(hud / f"{n}.png").size, (9, 9), n)
+
     def test_boss_bars(self):
         base = RP / vanilla.TEXTURES_ROOT / "gui" / "sprites" / "boss_bar"
         names = [f"{c}_{k}" for c in vanilla.BOSS_BAR_COLORS for k in ("background", "progress")]

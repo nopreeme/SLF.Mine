@@ -2,9 +2,10 @@
   "_about": "Settings for tools/gen_ui.py (the Holo UI). Edit here, then run: python tools/gen_ui.py",
 
   "gui": {
-    "_about": "Vanilla GUI textures redrawn in the Holo style (menus, containers, hotbar, buttons, boss bars).",
+    "_about": "Vanilla GUI textures redrawn in the Holo style (menus, containers, hotbar, buttons). status_icons: also redraw every heart, food, armor and air icon (false keeps the vanilla ones).",
     "style": "Holo",
-    "textures": "all"
+    "textures": "all",
+    "status_icons": true
   },
 
   "boss_bars": {
@@ -19,7 +20,7 @@
   },
 
   "status_line": {
-    "_about": "The action-bar status line (slf:player/hud). Each segment is a pill: an icon, then text and live scores. 'reserve' is the widest text the pill must fit. 'states' are checked top to bottom; the first whose condition matches is shown.",
+    "_about": "The action-bar status line (slf:player/hud). Each segment is a pill: an icon, then text and live scores. 'reserve' is the widest text the pill must fit: sized from SLF's real limits (EXP needed tops out at 5000, focus thresholds at 8000, mana stays under 10000). 'states' are checked top to bottom; the first whose condition matches is shown.",
     "font": "chunky",
     "gap": 3,
     "pill": {
@@ -33,11 +34,11 @@
     },
     "segments": {
       "level":   {"icon": "star",   "color": "#BEF5FF", "parts": ["Lv ", {"score": "slf.level"}], "reserve": "Lv 150"},
-      "exp":     {"icon": "flask",  "color": "#A6FF4D", "parts": [{"score": "slf.exp"}, "/", {"score": "slf.exp_next"}], "reserve": "99999/99999"},
+      "exp":     {"icon": "flask",  "color": "#A6FF4D", "parts": [{"score": "slf.exp"}, "/", {"score": "slf.exp_next"}], "reserve": "9999/9999"},
       "mana":    {"icon": "mana",   "color": "#8CC8FF", "parts": [{"score": "slf.mana"}, "/", {"score": "slf.mana_max"}], "reserve": "9999/9999"},
       "focus":   {"icon": "focus",  "color": "#7FE8FF", "parts": [{"score": "slf.sp"}, "/", {"score": "slf.threshold"}], "reserve": "9999/9999"},
-      "points":  {"icon": "points", "color": "#FFD648", "parts": [{"score": "slf.sp_points"}], "reserve": "999"},
-      "mahni":   {"icon": "coin",   "color": "#FFAA00", "parts": [{"score": "slf.mahni"}, " M"], "reserve": "9999999 M"},
+      "points":  {"icon": "points", "color": "#FFD648", "parts": [{"score": "slf.sp_points"}], "reserve": "9999"},
+      "mahni":   {"icon": "coin",   "color": "#FFAA00", "parts": [{"score": "slf.mahni"}, " M"], "reserve": "999999 M"},
       "standby": {"icon": "none",   "color": "#FF8CF0", "parts": ["STANDBY"], "reserve": "STANDBY"},
       "max":     {"icon": "none",   "color": "#FFD648", "parts": ["MAX"], "reserve": "MAX"}
     },

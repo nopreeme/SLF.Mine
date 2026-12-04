@@ -278,7 +278,9 @@ python tools/gen_ui.py                    # rewrites the UI textures, fonts and 
 python tools/gen_ui.py --preview hud.png  # also saves a picture of every status-line state
 ```
 
-- **`gui`**: the style preset and which vanilla textures to redraw (`"all"` or a list of texture keys).
+- **`gui`**: the style preset and which vanilla textures to redraw (`"all"` or a list of texture keys). With
+  `"status_icons": true` every heart, food, armor and air icon is redrawn too (half, poisoned, frozen, hardcore...),
+  so no vanilla icon shows up next to a Holo one.
 - **`boss_bars`**: the fill color of each boss-bar color. Bosses keep their vanilla color names, so
   `bossbar ... color yellow` still picks the Holo yellow bar.
 - **`status_line`**: the pills. Each segment has an `icon` (`star`, `flask`, `mana`, `focus`, `points`, `coin`, ...
