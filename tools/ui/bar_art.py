@@ -22,17 +22,22 @@ def _mix(c, k: float, to=(255, 255, 255)) -> tuple:
     return tuple(int(c[i] * (1 - k) + to[i] * k) for i in range(3))
 
 
-def background(width: int, color: str, edge: str = "#5ADCFF", height: int = BAR_HEIGHT) -> Image.Image:
-    """Holo frame: glowing edge (tinted toward the bar's color), dark glass track, faint quarter marks."""
+def background(width: int, color: str, edge: str = "#5ADCFF", height: int = BAR_HEIGHT,
+               track: bool = True) -> Image.Image:
+    """Holo frame: glowing edge (tinted toward the bar's color), dark glass track, faint quarter marks.
+
+    track=False leaves the inside see-through (for text in the world, where the game may draw the frame after the
+    fill: a dark track would then cover it; the text_display's own background shows through instead).
+    """
     c, e = _rgb(color), _rgb(edge)
     BAR_HEIGHT = height  # noqa: N806 (the drawing below is written for the default name)
     img = Image.new("RGBA", (width, BAR_HEIGHT), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     rim = _mix(e, 0.45, c)
     d.rectangle((0, 0, width - 1, BAR_HEIGHT - 1), fill=rim + (235,))
-    d.rectangle((1, 1, width - 2, BAR_HEIGHT - 2), fill=(6, 14, 28, 225))
+    d.rectangle((1, 1, width - 2, BAR_HEIGHT - 2), fill=(6, 14, 28, 225) if track else (0, 0, 0, 0))
     inner = width - 2
-    for q in (1, 2, 3):                                   # quarter marks in the empty track
+    for q in (1, 2, 3) if track else ():                 # quarter marks in the empty track
         x = 1 + round(inner * q / 4)
         d.line([(x, 2), (x, BAR_HEIGHT - 3)], fill=(40, 70, 105, 200))
     px = img.load()

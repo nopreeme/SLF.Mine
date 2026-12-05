@@ -749,7 +749,8 @@ class Panel:
         self.fill_h = self.height - 2
         self.font = p["font"]
         self.tints = dict(p["colors"])                   # name -> color, highest first
-        self.bg = bar_art.background(self.width, next(iter(self.tints.values())), p["edge"], self.height)
+        # See-through track: in the world the game may draw the frame after the fill (see bar_art.background).
+        self.bg = bar_art.background(self.width, next(iter(self.tints.values())), p["edge"], self.height, track=False)
         self.bg_adv = glyph_advance(self.bg)
 
     def piece_char(self, tint: str, i: int) -> str:
