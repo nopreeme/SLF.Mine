@@ -1500,7 +1500,9 @@ class HoloUI(Base):
     def has(out, ch): return ch in out or ch.encode("unicode_escape").decode() in out   # raw or escaped in SNBT
 
     def test_bars_build_for_a_survival_player(self):
-        self.grant("swordsman"); S.cmd(f"gamemode survival {S.player}"); S.as_player("function slf:player/hud")
+        self.grant("swordsman"); S.cmd(f"gamemode survival {S.player}")
+        S.wait_cycle()                          # the mana pool is set by the once-a-second stats update
+        S.as_player("function slf:player/hud")
         out = self.bars()
         self.assertTrue(self.has(out, "\ue200"), "no HP bar in storage slf:hud bars")
         self.assertTrue(self.has(out, "\ue201"), "no STM bar")
