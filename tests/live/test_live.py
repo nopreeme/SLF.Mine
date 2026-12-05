@@ -1487,6 +1487,51 @@ class Diremarsh(Base):
         self.assertGreaterEqual(full - plain, 2, (bare, full, plain))                               # the full set takes about half off a blade's hit
 
 
+class AreaBanners(Base):
+    """slf:area/*: towns marked in the world, regions by biome, a banner once per entry."""
+
+    def tearDown(self):
+        S.cmd("kill @e[type=minecraft:marker,tag=slf.area]")
+        S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 minecraft:plains")
+
+    def area(self): S.wait_ticks(14); return S.score("slf.area")
+
+    def test_town_banner_shows_once_and_releases(self):
+        S.platform(); S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 minecraft:plains")
+        x, _, z = [int(float(v)) for v in re.findall(r"(-?[\d.]+)d", S.cmd(f"data get entity {S.player} Pos"))]
+        at = lambda dx: S.cmd(f"tp {S.player} {x + dx}.5 200 {z}.5")   # noqa: E731  (same height as the marker)
+        self.assertEqual(self.area(), 0)
+        S.as_player("function slf:area/set/firstia")
+        self.assertEqual(self.area(), 1)
+        self.assertEqual(S.score("slf.area_last"), 1, "entering Firstia showed no banner")
+        shown = S.score("slf.area_time")
+        at(64)                                                # past the radius (48) and the hold (8)
+        self.assertEqual(self.area(), 0)
+        at(0)                                                 # back within the cooldown: no second banner
+        self.assertEqual(self.area(), 1)
+        self.assertEqual(S.score("slf.area_time"), shown, "the banner showed again within the cooldown")
+        at(52)                                                # inside radius + hold: still in town
+        self.assertEqual(self.area(), 1)
+        at(0)
+
+    def test_region_banner_from_biome(self):
+        S.platform(); S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 minecraft:swamp")
+        self.assertEqual(self.area(), 4)                      # the Diremarsh
+        self.assertEqual(S.score("slf.area_last"), 4)
+        S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 minecraft:birch_forest")
+        self.assertEqual(self.area(), 3)                      # the Rampant Forest (any forest)
+
+    def test_town_wins_over_region(self):
+        S.platform(); S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 minecraft:swamp")
+        S.as_player("function slf:area/set/secondil")
+        self.assertEqual(self.area(), 2)
+
+    def test_banners_and_admin_functions_run(self):
+        for fn in ("area/banner/firstia", "area/banner/secondil", "area/banner/rampant_forest", "area/banner/diremarsh",
+                   "area/set/firstia", "area/remove/firstia"):
+            out = S.as_player(f"function slf:{fn}")
+            self.assertNotIn("Unknown", out, fn)
+            self.assertNotIn("rror", out, fn)
 class HoloUI(Base):
     """slf:player/hud, slf:ui/*: the bars, their redraws and notices (what the screen shows is checked offline by
     tests/test_ui.py; here: that the commands, macros and storage work on a real server)."""
