@@ -1,0 +1,76 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Garren",
+    "color": "#FFAA00"
+  },
+  "external_title": "The Iron Pickaxe",
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "width": 200,
+      "contents": [
+        {
+          "text": "",
+          "font": "slf:portrait",
+          "color": "white"
+        },
+        {
+          "text": "\n \n \n \n \n \n "
+        }
+      ]
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": {
+        "text": "“Ore from the Diremarsh has slowed to a trickle and my miners come back shaken - or not at all. I need someone who can work.”"
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": [
+        {
+          "text": "Garren's quest: ",
+          "color": "gray"
+        },
+        {
+          "text": "The Iron Pickaxe",
+          "color": "gold",
+          "bold": true
+        },
+        {
+          "text": "\nTake Garren's pickaxe to the Diremarsh (west, the swamps) and bring back 5 raw iron. Be back before dusk.",
+          "color": "#B4C8DC"
+        },
+        {
+          "text": "\nReward: 200 EXP, Basic Iron Chestplate, 75 Mahni, the Diremarsh",
+          "color": "#8FE4FF"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "label": {
+        "text": "Accept",
+        "color": "#55FF55"
+      },
+      "tooltip": "Accept \"The Iron Pickaxe\"",
+      "width": 120,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.quest set 14"
+      }
+    }
+  ],
+  "columns": 1,
+  "exit_action": {
+    "label": "Not now",
+    "width": 120
+  },
+  "can_close_with_escape": true,
+  "pause": false,
+  "after_action": "close"
+}

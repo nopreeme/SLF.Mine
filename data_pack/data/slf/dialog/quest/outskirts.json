@@ -1,0 +1,76 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Guard Captain",
+    "color": "#55FFFF"
+  },
+  "external_title": "Clearing the Outskirts",
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "width": 200,
+      "contents": [
+        {
+          "text": "",
+          "font": "slf:portrait",
+          "color": "white"
+        },
+        {
+          "text": "\n \n \n \n \n \n "
+        }
+      ]
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": {
+        "text": "“Goblins have been scouting the western walls, stealing supplies and harassing farmers. I need the gates secured.”"
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": [
+        {
+          "text": "Quest: ",
+          "color": "gray"
+        },
+        {
+          "text": "Clearing the Outskirts",
+          "color": "gold",
+          "bold": true
+        },
+        {
+          "text": "\nDefeat 5 Goblins.",
+          "color": "#B4C8DC"
+        },
+        {
+          "text": "\nReward: 100 EXP, Starter Iron Dagger, 20 Mahni",
+          "color": "#8FE4FF"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "label": {
+        "text": "Accept",
+        "color": "#55FF55"
+      },
+      "tooltip": "Accept \"Clearing the Outskirts\"",
+      "width": 120,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.quest set 2"
+      }
+    }
+  ],
+  "columns": 1,
+  "exit_action": {
+    "label": "Not now",
+    "width": 120
+  },
+  "can_close_with_escape": true,
+  "pause": false,
+  "after_action": "close"
+}

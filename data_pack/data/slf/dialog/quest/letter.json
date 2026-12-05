@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Distressed Farmer",
+    "color": "#FFFF55"
+  },
+  "external_title": "Distressed Farmer",
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "width": 200,
+      "contents": [
+        {
+          "text": "",
+          "font": "slf:portrait",
+          "color": "white"
+        },
+        {
+          "text": "\n \n \n \n \n \n "
+        }
+      ]
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": {
+        "text": "“Garren... is he well? (He takes a sealed letter from a drawer, sets it on the table, and says nothing more.)”"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "label": {
+        "text": "Pick up the letter",
+        "color": "#FFFF55"
+      },
+      "tooltip": "A Brother's Letter: carry it back across the forest to Garren",
+      "width": 120,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.quest set 19"
+      }
+    }
+  ],
+  "columns": 1,
+  "exit_action": {
+    "label": "Not now",
+    "width": 120
+  },
+  "can_close_with_escape": true,
+  "pause": false,
+  "after_action": "close"
+}

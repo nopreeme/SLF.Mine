@@ -1,0 +1,69 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Guard Captain",
+    "color": "#55FFFF"
+  },
+  "external_title": "The Rampant Forest Guardian",
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "width": 200,
+      "contents": [
+        {
+          "text": "",
+          "font": "slf:portrait",
+          "color": "white"
+        },
+        {
+          "text": "\n \n \n \n \n \n "
+        }
+      ]
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": [
+        {
+          "text": "Main quest: ",
+          "color": "gray"
+        },
+        {
+          "text": "The Rampant Forest Guardian",
+          "color": "gold",
+          "bold": true
+        },
+        {
+          "text": "\nDefeat the Ravenous Snake. Recommended: level 10, a party of three.",
+          "color": "#B4C8DC"
+        },
+        {
+          "text": "\nReward: 300 EXP, Devourer's Scale, Python White Hair, 100 Mahni",
+          "color": "#8FE4FF"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "label": {
+        "text": "Accept",
+        "color": "#55FF55"
+      },
+      "tooltip": "Accept \"The Rampant Forest Guardian\"",
+      "width": 120,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.quest set 6"
+      }
+    }
+  ],
+  "columns": 1,
+  "exit_action": {
+    "label": "Not now",
+    "width": 120
+  },
+  "can_close_with_escape": true,
+  "pause": false,
+  "after_action": "close"
+}

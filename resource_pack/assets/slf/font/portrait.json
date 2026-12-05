@@ -1,0 +1,85 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "slf:font/portrait/bartender.png",
+      "height": 48,
+      "ascent": 7,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/portrait/borric.png",
+      "height": 48,
+      "ascent": 7,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/portrait/elder.png",
+      "height": 48,
+      "ascent": 7,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/portrait/farmer.png",
+      "height": 48,
+      "ascent": 7,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/portrait/garren.png",
+      "height": 48,
+      "ascent": 7,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/portrait/guard_captain.png",
+      "height": 48,
+      "ascent": 7,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/portrait/halvor.png",
+      "height": 48,
+      "ascent": 7,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/portrait/lysa.png",
+      "height": 48,
+      "ascent": 7,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/portrait/marrow.png",
+      "height": 48,
+      "ascent": 7,
+      "chars": [
+        ""
+      ]
+    }
+  ]
+}
