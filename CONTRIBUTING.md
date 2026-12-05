@@ -268,6 +268,41 @@ Create or edit `data_pack/data/slf/loot_table/<boss>_drops.json` and add an entr
 
 ---
 
+## How to Change the UI
+
+The Holo look (menus, containers, hotbar, buttons, boss bars) and the status line above the hotbar are generated
+by `tools/gen_ui.py` from **`tools/ui_config.json`**. Edit the config, then run:
+
+```bash
+python tools/gen_ui.py                    # rewrites the UI textures, fonts and slf:player/hud
+python tools/gen_ui.py --preview hud.png  # also saves a picture of every status-line state
+```
+
+- **`gui`**: the style preset and which vanilla textures to redraw (`"all"` or a list of texture keys). With
+  `"status_icons": true` every heart, food, armor and air icon is redrawn too (half, poisoned, frozen, hardcore...),
+  so no vanilla icon shows up next to a Holo one.
+- **`boss_bars`**: the fill color of each boss-bar color. Bosses keep their vanilla color names, so
+  `bossbar ... color yellow` still picks the Holo yellow bar.
+- **`status_line`**: the pills. Each segment has an `icon` (`star`, `flask`, `mana`, `focus`, `points`, `coin`, ...
+  or `none`), a `color`, its `parts` (text, or `{"score": "<objective>"}`) and a `reserve`: the widest text the pill
+  must hold. `states` are checked top to bottom; the first `when` (an `execute` condition) that matches is shown,
+  and the last one has no condition.
+
+- **`notices`**: short messages shown in place of the status line for a few seconds (quest counts, Mahni pickups,
+  the marsh). Show one with `function slf:ui/notice/<name>`; for notices that print `slf.notice_v`, set it first.
+  **Never use `title ... actionbar` directly**: it would wipe the HP and STM bars (a test checks this).
+- **`bars`**: the HP, STM and MP bars that replace the hearts, the hunger icons and the armor icons. HP sits in
+  the hearts row, STM in the hunger row (it is the hunger level; the mark is where sprinting stops), MP above HP
+  where the armor icons were, and the armor value shows as a shield and a number right of STM. Colors follow the vanilla hearts (poisoned, withered, frozen,
+  absorption) and hunger (low, Hunger effect).
+
+Every live score is printed twice: in `slf:hud`, then in `slf:hud_back`, a font whose digits move the cursor back
+by their own width. So the pills stay put while the numbers change. The bars are part of the same action bar, drawn
+33 px lower in the hearts row; they are redrawn when health or hunger changes (`slf:ui/tick`) and once a second. The pixel font has no Japanese; keep Japanese
+text for chat and dialogs. The art code is in `tools/ui/` (copied from MCGUI Maker).
+
+---
+
 ## Scoreboard Reference
 
 | Objective | Type | Description |
@@ -369,6 +404,7 @@ Before opening a pull request:
 - [ ] If you added a skill: focus → accumulate SP → skill learned, passive applies
 - [ ] If you added a class: grant fires, class ID is correct, was_* tag is set
 - [ ] If you added an item: give function works, item renders with correct model
+- [ ] If you changed the UI: you ran `python tools/gen_ui.py` and `python -m unittest discover tests`
 - [ ] No new objectives or tags outside the `slf.*` namespace
 - [ ] No hardcoded player names — use `@s` / `@a` / fake-player names like `#counter`
 - [ ] Function files use Unix line endings (LF) and UTF-8 encoding

@@ -1,1 +1,6 @@
-{"values":["slf:skills/tick"]}
+{
+  "values": [
+    "slf:skills/tick",
+    "slf:ui/tick"
+  ]
+}
