@@ -3,6 +3,9 @@
 scoreboard objectives add slf.notice dummy
 scoreboard objectives add slf.notice_t dummy
 scoreboard objectives add slf.notice_v dummy
+scoreboard objectives add slf.area dummy
+scoreboard objectives add slf.area_last dummy
+scoreboard objectives add slf.area_time dummy
 scoreboard objectives add slf.ui.hp health
 scoreboard objectives add slf.ui.food food
 scoreboard objectives add slf.ui.armor armor

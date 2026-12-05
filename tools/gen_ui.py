@@ -4,7 +4,8 @@
   * Holo boss bars (every color + the notched overlays)
   * the status line above the hotbar (slf:player/hud): Holo pills with icons, a pixel font and live scores
   * short notices (quest counts, Mahni pickups...) shown in that line for a few seconds (slf:ui/notice/<name>)
-  * the HP and STM bars that replace the hearts and the hunger icons (slf:ui/*)
+  * the HP, MP and STM bars that replace the hearts, hunger and armor icons (slf:ui/*)
+  * area banners: a Holo banner when a player enters a town or a region (slf:area/*)
 
 Run from the repo root:
 
@@ -32,7 +33,7 @@ from PIL import Image, ImageDraw
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
-from ui import bar_art, fonts, pills, placeholder_art, shifts, status_icons, styles, vanilla  # noqa: E402
+from ui import banner_art, bar_art, fonts, pills, placeholder_art, shifts, status_icons, styles, vanilla  # noqa: E402
 from ui.font5x7 import CHARSET, GLYPHS  # noqa: E402
 
 RP, DP = ROOT / "resource_pack", ROOT / "data_pack"
@@ -47,7 +48,13 @@ BG_HP, BG_STM, TICK_CHAR, BG_MP, SHIELD_CHAR = "\ue200", "\ue201", "\ue202", "\u
 FILL_BASE = 0xE210                                                  # + 8 * tint + piece
 UI_FN = DP / "data" / "slf" / "function" / "ui"                     # owned by this generator
 UI_PRED = DP / "data" / "slf" / "predicate" / "ui"                  # owned by this generator
-OWNED_DIRS = (HUD_TEX, UI_FN, UI_PRED)
+AREA_FN = DP / "data" / "slf" / "function" / "area"                 # owned by this generator
+AREA_TAGS = DP / "data" / "slf" / "tags" / "worldgen" / "biome" / "area"   # owned by this generator
+BANNER_TEX = RP / "assets" / "slf" / "textures" / "font" / "banner"  # owned by this generator
+OWNED_DIRS = (HUD_TEX, UI_FN, UI_PRED, AREA_FN, AREA_TAGS, BANNER_TEX)
+BANNER_ID, CAPTION_ID, NAME_ID = "slf:banner", "slf:banner_caption", "slf:banner_name"
+BANNER_BASE = 0xE300
+SUBTITLE_TOP = 7 + 5        # a subtitle glyph's top is drawn (12 - ascent) px from the screen centre, in 2x units
 
 
 def load_config() -> dict:
@@ -310,6 +317,9 @@ def hud_font_files(cfg: dict) -> dict[Path, bytes]:
     out[DP / "data" / "slf" / "function" / "player" / "hud.mcfunction"] = hud_function(cfg).encode("utf-8")
     out.update(notice_files(cfg))
     out[UI_FN / "load.mcfunction"] = load_function(cfg)
+    out[UI_FN / "tick.mcfunction"] = tick_function(cfg)
+    if cfg["areas"]["enabled"]:
+        out.update(area_files(cfg))
     if cfg["bars"]["enabled"]:
         out.update(bar_files(cfg))
     return out
@@ -483,9 +493,6 @@ def bar_files(cfg: dict) -> dict[Path, bytes]:
                                       "predicate": {"effects": {f"minecraft:{effect}": {}}}})
     for effect in ("poison", "wither", "hunger"):
         out[UI_PRED / f"{effect}.json"] = pred(effect)
-    out[UI_FN / "tick.mcfunction"] = _fn([
-        "# Every tick: redraw the action bar of anyone whose health, hunger, mana or armor just changed.",
-        "execute as @a[scores={slf.ui.hp=0..}] run function slf:ui/check"])
     out[UI_FN / "check.mcfunction"] = _fn([
         "execute unless score @s slf.ui.hp_drawn = @s slf.ui.hp run return run function slf:player/hud",
         "execute unless score @s slf.ui.food_drawn = @s slf.ui.food run return run function slf:player/hud",
@@ -565,11 +572,161 @@ def bar_files(cfg: dict) -> dict[Path, bytes]:
     return out
 
 
+def tick_function(cfg: dict) -> bytes:
+    lines = []
+    if cfg["bars"]["enabled"]:
+        lines += ["# Redraw the action bar of anyone whose health, hunger, mana or armor just changed.",
+                  "execute as @a[scores={slf.ui.hp=0..}] run function slf:ui/check"]
+    if cfg["areas"]["enabled"]:
+        every = cfg["areas"]["check_every"]
+        lines += [f"# Area banners: check where everyone is every {every} ticks.",
+                  "scoreboard players add #area slf.timer 1",
+                  f"execute if score #area slf.timer matches {every}.. run function slf:area/tick",
+                  f"execute if score #area slf.timer matches {every}.. run scoreboard players set #area slf.timer 0"]
+    return _fn(["# Every tick."] + lines)
+
+
+# ---------------------------------------------------------------------------
+# Area banners
+# ---------------------------------------------------------------------------
+def area_list(cfg: dict) -> list[tuple[str, dict]]:
+    """[(id, area)] in priority order (towns first, so a town inside a forest wins)."""
+    items = [(k, v) for k, v in cfg["areas"]["list"].items() if not k.startswith("_")]
+    return [a for a in items if a[1]["kind"] == "town"] + [a for a in items if a[1]["kind"] == "biome"]
+
+
+class AreaBanner:
+    """One area's banner: art, glyph, and the subtitle text component."""
+
+    def __init__(self, cfg: dict, index: int, key: str, raw: dict):
+        a = cfg["areas"]
+        self.key, self.raw, self.index = key, raw, index
+        for text in (raw["caption"], raw["name"]):
+            bad = sorted({c for c in text if c != " " and c not in GLYPHS})
+            if bad:
+                raise SystemExit(f"areas.{key}: {''.join(bad)!r} is not in the pixel font")
+        self.bg, self.lines = banner_art.area_banner(raw["caption"], raw["name"], raw.get("accent", a["accent"]),
+                                                     a["name_color"], a["caption_color"])
+        self.width = self.bg.width
+        self.char = chr(BANNER_BASE + index)
+        self.bg_adv = glyph_advance(self.bg)
+
+    def component(self) -> dict:
+        """Background, then each line placed by space shifts; total advance = banner width, so the game centres it."""
+        extra = [{"text": self.char + shifts.shift(-self.bg_adv), "font": BANNER_ID}]
+        for font_id, line in zip((CAPTION_ID, NAME_ID), self.lines):
+            lw = fonts.text_width(line.text, line.font)
+            extra.append({"text": shifts.shift(line.x) + line.text + shifts.shift(-(line.x + lw)), "font": font_id,
+                          "color": line.color})
+        extra.append({"text": shifts.shift(self.width), "font": BANNER_ID})
+        return {"text": "", "shadow_color": 0, "extra": extra}
+
+
+def banner_top(cfg: dict) -> int:
+    """Top of the banners in subtitle units (screen centre = 0, 2 screen px each); never so low an ascent < 0."""
+    return min(cfg["areas"]["top"], SUBTITLE_TOP - banner_art.HEIGHT)
+
+
+def area_files(cfg: dict) -> dict[Path, bytes]:
+    a = cfg["areas"]
+    out: dict[Path, bytes] = {}
+    areas = area_list(cfg)
+    banners = [AreaBanner(cfg, i, k, raw) for i, (k, raw) in enumerate(areas)]
+    top = banner_top(cfg)
+    # -- fonts
+    asc = SUBTITLE_TOP - top
+    providers = []
+    for b in banners:
+        out[BANNER_TEX / f"{b.key}.png"] = png_bytes(banner_art.raised(b.bg, asc - b.bg.height))
+        providers.append({"type": "bitmap", "file": f"slf:font/banner/{b.key}.png",
+                          "height": max(b.bg.height, asc), "ascent": asc, "chars": [b.char]})
+    providers.append({"type": "space", "advances": shifts.space_advances()})
+    font_dir = RP / "assets" / "slf" / "font"
+    out[font_dir / "banner.json"] = json_bytes({"providers": providers})
+    for font_id, font, y in ((CAPTION_ID, banner_art.CAPTION_FONT, banner_art.CAPTION_Y),
+                             (NAME_ID, banner_art.NAME_FONT, banner_art.NAME_Y)):
+        fs = fonts.style(font)
+        line_asc = SUBTITLE_TOP - (top + y)
+        pad = max(0, line_asc - fs.ascent)
+        name = font_id.split(":")[1]
+        out[BANNER_TEX / f"{name}.png"] = png_bytes(fonts.text_sheet(fs.key, pad))
+        out[font_dir / f"{name}.json"] = json_bytes({"providers": [
+            {"type": "bitmap", "file": f"slf:font/banner/{name}.png", "height": fs.height + pad, "ascent": line_asc,
+             "chars": fonts.sheet_rows()},
+            {"type": "space", "advances": shifts.space_advances()}]})
+    # -- biome tags (vanilla biomes now; the custom biome id is optional until it exists)
+    for key, raw in areas:
+        if raw["kind"] == "biome":
+            values = list(raw["biomes"]) + [{"id": raw["custom_biome"], "required": False}]
+            out[AREA_TAGS / f"{key}.json"] = json_bytes({"values": values})
+    # -- functions
+    hold = a["town_hold"]
+    which = ["# Returns the number of the area this player is in (0 = none). First match wins: towns, then biomes.",
+             f"# A town lets go only {hold} blocks past its radius, so walking along its edge doesn't flicker."]
+    for i, (key, raw) in enumerate(areas, start=1):
+        if raw["kind"] == "town":
+            sel = f"@e[type=minecraft:marker,tag=slf.area.{key},distance=..{{}}]"
+            which += [f"execute if score @s slf.area matches {i} if entity {sel.format(raw['radius'] + hold)} "
+                      f"run return {i}",
+                      f"execute if entity {sel.format(raw['radius'])} run return {i}"]
+        else:
+            which.append(f"execute if biome ~ ~ ~ #slf:area/{key} run return {i}")
+    which.append("return 0")
+    out[AREA_FN / "which.mcfunction"] = _fn(which)
+    out[AREA_FN / "tick.mcfunction"] = _fn([
+        f"# Every {a['check_every']} ticks (slf:ui/tick).",
+        "execute as @a[gamemode=!spectator] at @s run function slf:area/check"])
+    cooldown = a["cooldown_seconds"] * 20
+    show = [f"execute if score #a slf.tmp matches {i} run return run function slf:area/banner/{key}"
+            for i, (key, _raw) in enumerate(areas, start=1)]
+    out[AREA_FN / "check.mcfunction"] = _fn([
+        "# As each player: show an area's banner when they enter it. Coming back to the same area within "
+        f"{a['cooldown_seconds']} s shows nothing.",
+        "scoreboard players add @s slf.area_last 0",
+        "scoreboard players add @s slf.area_time 0",
+        "execute store result score #a slf.tmp run function slf:area/which",
+        "execute if score #a slf.tmp = @s slf.area run return 0",
+        "scoreboard players operation @s slf.area = #a slf.tmp",
+        "execute if score #a slf.tmp matches 0 run return 0",
+        "execute store result score #now slf.tmp run time query gametime",
+        "scoreboard players operation #since slf.tmp = #now slf.tmp",
+        "scoreboard players operation #since slf.tmp -= @s slf.area_time",
+        f"execute if score #a slf.tmp = @s slf.area_last if score #since slf.tmp matches 0..{cooldown} run return 0",
+        "scoreboard players operation @s slf.area_last = #a slf.tmp",
+        "scoreboard players operation @s slf.area_time = #now slf.tmp",
+        *show])
+    fi, stay, fo = a["times"]
+    for b in banners:
+        text = json.dumps(b.component(), ensure_ascii=True, separators=(",", ":"))
+        out[AREA_FN / "banner" / f"{b.key}.mcfunction"] = _fn([
+            f"# {b.raw['name']}: {b.raw['caption']}. Also shown to admins testing it: /function slf:area/banner/{b.key}",
+            f"title @s times {fi} {stay} {fo}",
+            f"title @s subtitle {text}",
+            'title @s title ""',
+            f"playsound {a['sound']} master @s ~ ~ ~ 0.7 1.2"])
+        if b.raw["kind"] == "town":
+            name, r = b.raw["name"], b.raw["radius"]
+            out[AREA_FN / "set" / f"{b.key}.mcfunction"] = _fn([
+                f"# Admin: marks where you stand as the centre of {name}. Its banner shows within {r} blocks.",
+                f"# Run it near the old spot to move it: markers in unloaded chunks can't be removed.",
+                f"kill @e[type=minecraft:marker,tag=slf.area.{b.key}]",
+                f'summon minecraft:marker ~ ~ ~ {{Tags:["slf.area","slf.area.{b.key}"]}}',
+                f'tellraw @s {{"text":"{name} is here: its banner shows within {r} blocks.","color":"gold"}}'])
+            out[AREA_FN / "remove" / f"{b.key}.mcfunction"] = _fn([
+                f"# Admin: removes {name}'s centre (run it near the town, so its marker is loaded).",
+                f"kill @e[type=minecraft:marker,tag=slf.area.{b.key}]",
+                f'tellraw @s {{"text":"{name} no longer has a banner.","color":"gold"}}'])
+    return out
+
+
 def load_function(cfg: dict) -> bytes:
     lines = ["# On load: the UI's scoreboards and tables.",
              "scoreboard objectives add slf.notice dummy",
              "scoreboard objectives add slf.notice_t dummy",
-             "scoreboard objectives add slf.notice_v dummy"]
+             "scoreboard objectives add slf.notice_v dummy",
+             "scoreboard objectives add slf.area dummy",
+             "scoreboard objectives add slf.area_last dummy",
+             "scoreboard objectives add slf.area_time dummy"]
     if cfg["bars"]["enabled"]:
         bars = Bars(cfg)
         lines += ["scoreboard objectives add slf.ui.hp health",
@@ -750,12 +907,41 @@ def preview(cfg: dict, values: dict[str, int], path: str) -> None:
                                  ({"slf.ui.hp": 18, "slf.ui.food": 20}, "frozen", "")):
             rows.append(render_action_bar(cfg, normal, {**values, **extra}, hpt, stmt, table))
     rows = [r.resize((r.width * 2, r.height * 2), Image.NEAREST) for r in rows]
+    if cfg["areas"]["enabled"]:
+        rows += [render_banner(cfg, key) for key, _ in area_list(cfg)]
     sheet = Image.new("RGBA", (max(r.width for r in rows), sum(r.height + 6 for r in rows)), (24, 24, 30, 255))
     y = 0
     for r in rows:
         sheet.alpha_composite(r, (0, y))
         y += r.height + 6
     sheet.save(path)
+
+
+def render_banner(cfg: dict, key: str) -> Image.Image:
+    """An area banner as the game draws it: the subtitle at 2x, centred, over a dark backdrop."""
+    areas = area_list(cfg)
+    i = [k for k, _ in areas].index(key)
+    b = AreaBanner(cfg, i, key, areas[i][1])
+    art = b.bg.copy()
+    # Walk the component like the game: the text lines land where the shifts put them.
+    x = 0
+    for part in b.component()["extra"]:
+        for ch in part["text"]:
+            if ch == b.char:
+                x += b.bg_adv
+            elif ch in shifts.space_advances() and ch != " ":
+                x += shifts.space_advances()[ch]
+            else:
+                line = next(l for l in b.lines if l.text and ch in l.text)
+                font = banner_art.NAME_FONT if part["font"] == NAME_ID else banner_art.CAPTION_FONT
+                y = banner_art.NAME_Y if part["font"] == NAME_ID else banner_art.CAPTION_Y
+                if ch != " ":
+                    art.alpha_composite(_tinted(fonts.glyph(ch, font), part.get("color", line.color)), (x, y))
+                x += fonts.char_advance(ch, font)
+    big = art.resize((art.width * 2, art.height * 2), Image.NEAREST)
+    img = Image.new("RGBA", (big.width + 40, big.height + 20), (54, 70, 60, 255))
+    img.alpha_composite(big, (20, 10))
+    return img
 
 
 SAMPLE = {"slf.level": 27, "slf.exp": 1840, "slf.exp_next": 2400, "slf.mana": 64, "slf.mana_max": 120,
