@@ -1487,6 +1487,52 @@ class Diremarsh(Base):
         self.assertGreaterEqual(full - plain, 2, (bare, full, plain))                               # the full set takes about half off a blade's hit
 
 
+class HoloUI(Base):
+    """slf:player/hud, slf:ui/*: the bars, their redraws and notices (what the screen shows is checked offline by
+    tests/test_ui.py; here: that the commands, macros and storage work on a real server)."""
+
+    def tearDown(self):
+        S.cmd(f"gamemode creative {S.player}"); S.cmd(f"effect clear {S.player}")
+
+    def bars(self): return S.cmd("data get storage slf:hud bars")
+
+    @staticmethod
+    def has(out, ch): return ch in out or ch.encode("unicode_escape").decode() in out   # raw or escaped in SNBT
+
+    def test_bars_build_for_a_survival_player(self):
+        self.grant("swordsman"); S.cmd(f"gamemode survival {S.player}"); S.as_player("function slf:player/hud")
+        out = self.bars()
+        self.assertTrue(self.has(out, "\ue200"), "no HP bar in storage slf:hud bars")
+        self.assertTrue(self.has(out, "\ue201"), "no STM bar")
+        self.assertTrue(self.has(out, "\ue203"), "no MP bar for a player with a class")
+        self.assertEqual(S.score("slf.ui.hp_drawn"), 20)
+        self.assertNotIn("rror", S.cmd("data get storage slf:hud a"))
+
+    def test_no_bars_in_creative(self):
+        S.cmd(f"gamemode creative {S.player}"); S.as_player("function slf:player/hud")
+        self.assertFalse(self.has(self.bars(), "\ue200"))
+
+    def test_bars_redraw_when_hurt_and_tint_when_poisoned(self):
+        self.grant("swordsman"); S.cmd(f"gamemode survival {S.player}"); S.wait_cycle()
+        S.cmd(f"damage {S.player} 4 minecraft:generic"); S.wait_ticks(3)
+        self.assertEqual(S.score("slf.ui.hp_drawn"), 16, "the bars did not redraw right after the hit")
+        S.cmd(f"effect give {S.player} minecraft:poison 5 0"); S.wait_cycle()
+        self.assertIn('hpt: "poisoned"', S.cmd("data get storage slf:hud a"))
+        S.cmd(f"effect clear {S.player}")
+
+    def test_notice_replaces_the_status_line_for_a_few_seconds(self):
+        self.grant("swordsman")
+        S.as_player("function slf:ui/notice/orcs")
+        self.assertEqual((S.score("slf.notice"), S.score("slf.notice_t")), (2, 3))
+        S.wait_ticks(90)
+        self.assertEqual(S.score("slf.notice_t"), 0, "the notice never went away")
+
+    def test_hud_functions_report_no_errors(self):
+        for fn in ("player/hud", "ui/bars", "ui/second", "ui/notice/mahni", "ui/notice/watch_away"):
+            out = S.as_player(f"function slf:{fn}")
+            self.assertNotIn("rror", out, fn); self.assertNotIn("Unknown", out, fn)
+
+
 class WeaponsPack(Base):
     """The separate weapons data pack, loaded next to the main one (both add a tick function tag)."""
     TWIN = "*[minecraft:custom_data~{slf:{is_twin:1b}}]"
