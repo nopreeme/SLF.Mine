@@ -1,4 +1,4 @@
-"""Area banner art: a Holo glass band with diamond ends, a small caption over a big name.
+"""Area banner art: a Holo glass band with diamond ends, a big name over a small caption.
 
 Ported from MCGUI Maker (mcgui_maker/banners/compose.py, the "area" kind); edit freely here. The game shows a
 /title subtitle at 2x, so these pixels end up twice as big on screen.
@@ -14,7 +14,8 @@ from .pills import hex_rgba
 
 NAME_FONT, CAPTION_FONT = "bold", "slim"
 HEIGHT = 30
-CAPTION_Y, NAME_Y = 4, 16                 # text tops inside the banner
+NAME_Y, CAPTION_Y = 4, 17                 # text tops inside the banner: name on top, caption under it
+RULE_Y = 14                               # the short accent line between them
 
 
 @dataclass
@@ -55,7 +56,7 @@ def area_banner(caption: str, name: str, accent: str, name_color: str, caption_c
     _diamond(img, r + 2, HEIGHT // 2, r)
     _diamond(img, w - r - 3, HEIGHT // 2, r)
     acc = hex_rgba(accent)
-    ImageDraw.Draw(img).line([(w // 2 - 20, 13), (w // 2 + 20, 13)], fill=acc[:3] + (110,))
+    ImageDraw.Draw(img).line([(w // 2 - 20, RULE_Y), (w // 2 + 20, RULE_Y)], fill=acc[:3] + (110,))
 
     def centred(text: str, font: str, color: str, y: int) -> TextLine:
         return TextLine(text, font, color, max(0, (w - fonts.text_width(text, font)) // 2), y)

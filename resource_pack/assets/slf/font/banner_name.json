@@ -3,8 +3,8 @@
     {
       "type": "bitmap",
       "file": "slf:font/banner/banner_name.png",
-      "height": 41,
-      "ascent": 40,
+      "height": 53,
+      "ascent": 52,
       "chars": [
         "!\"#$%&'()*+,-./0",
         "123456789:;<=>?@",
