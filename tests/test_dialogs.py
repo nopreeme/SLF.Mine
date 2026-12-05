@@ -79,6 +79,13 @@ class TestDialogs(unittest.TestCase):
                if "tellraw" in line and "trigger slf.quest set" in line]
         self.assertEqual(bad, [])
 
+    def test_portrait_font_does_not_leak_into_the_blank_lines(self):
+        """In-game check found this: a text list's first entry styles the rest, so it must be an empty string."""
+        for name, d in self.dialogs():
+            first = d["body"][0]["contents"]
+            self.assertEqual(first[0], "", name)
+            self.assertNotIn("font", first[2], name)
+
     def test_every_npc_has_a_portrait_glyph(self):
         font = json.loads(gen_dialogs.PORTRAIT_FONT.read_text(encoding="utf-8"))
         chars = {p["chars"][0] for p in font["providers"]}

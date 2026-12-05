@@ -118,7 +118,9 @@ def dialog(cfg: dict, offer_id: str) -> dict:
     npc = cfg["npcs"][o["npc"]]
     pad = " \n" * (SIZE // LINE + 1)                                  # blank lines under the portrait glyph
     body = [{"type": "minecraft:plain_message", "width": 200,
-             "contents": [{"text": portrait_chars(cfg)[o["npc"]], "font": "slf:portrait", "color": "white"},
+             # The list starts with "": the first entry of a text list is the parent of the rest, so the blank
+             # lines would otherwise be drawn in the portrait font (which has no space or line-break glyphs).
+             "contents": ["", {"text": portrait_chars(cfg)[o["npc"]], "font": "slf:portrait", "color": "white"},
                           {"text": "\n" + pad.rstrip("\n")}]}]
     if o["speech"]:
         body.append({"type": "minecraft:plain_message", "width": 260,

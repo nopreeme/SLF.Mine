@@ -10,6 +10,7 @@
       "type": "minecraft:plain_message",
       "width": 200,
       "contents": [
+        "",
         {
           "text": "",
           "font": "slf:portrait",
