@@ -6,7 +6,7 @@
 
 See tests/live/README.md. One server is started for the whole module.
 """
-import math, os, re, sys, time, unittest
+import json, math, os, re, sys, time, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import LiveServer, REPO, PORT
@@ -1634,6 +1634,26 @@ class MobPanels(Base):
         S.as_player('summon minecraft:zombie ~-3 ~ ~ {NoAI:1b,Tags:["slf.test","slf.boss"]}'); S.wait_ticks(3)
         S.as_player("damage @n[type=minecraft:zombie,tag=slf.boss] 1 minecraft:player_attack by @s"); S.wait_ticks(3)
         self.assertNotIn("slf.ui.has_panel", S.cmd("tag @n[type=minecraft:zombie,tag=slf.boss] list"))
+
+
+class QuestDialogs(Base):
+    """slf:dialog/offer/*: quest offers open as dialog windows (tools/gen_dialogs.py)."""
+
+    def test_every_quest_dialog_opens_for_a_player(self):
+        offers = json.load(open(os.path.join(REPO, "tools", "dialogs.json"), encoding="utf-8"))["offers"]
+        for oid in offers:
+            with self.subTest(oid):
+                self.assertIn("Displayed dialog", S.cmd(f"dialog show {S.player} slf:quest/{oid}"))
+        S.cmd(f"dialog clear {S.player}")
+
+    def test_offer_opens_the_window_and_leaves_a_record_with_open_and_accept(self):
+        mark = S.bot.mark(); S.as_player("function slf:dialog/offer/outskirts"); S.wait_ticks(4)
+        chat = S.bot.chat_since(mark); clicks = S.bot.clicks_since(mark)
+        self.assertTrue(any("Clearing the Outskirts" in c for c in chat), chat)
+        self.assertTrue(any(cmd == "/trigger slf.quest set 2" for _, cmd in clicks), clicks)
+        self.assertIn("Cleared dialog", S.cmd(f"dialog clear {S.player}"))
+        S.as_player("trigger slf.quest set 2"); S.wait_ticks(3)
+        self.assertEqual(S.score("slf.q.outskirts"), 1)
 
 
 class WeaponsPack(Base):

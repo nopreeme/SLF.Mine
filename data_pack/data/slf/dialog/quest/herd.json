@@ -1,0 +1,76 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Distressed Farmer",
+    "color": "#FFFF55"
+  },
+  "external_title": "The Missing Herd",
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "width": 200,
+      "contents": [
+        {
+          "text": "",
+          "font": "slf:portrait",
+          "color": "white"
+        },
+        {
+          "text": "\n \n \n \n \n \n "
+        }
+      ]
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": {
+        "text": "“Pioneer, please! Goblins raided my pastures, drove off my cattle - and they took my daughter!”"
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": [
+        {
+          "text": "Main quest: ",
+          "color": "gray"
+        },
+        {
+          "text": "The Missing Herd",
+          "color": "gold",
+          "bold": true
+        },
+        {
+          "text": "\nFind the goblin raiders in the woods, rescue the farmer's daughter, herd 3 cows back to the farm.",
+          "color": "#B4C8DC"
+        },
+        {
+          "text": "\nReward: 120 EXP, Fresh Milk Bundle, 30 Mahni",
+          "color": "#8FE4FF"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "label": {
+        "text": "Accept",
+        "color": "#55FF55"
+      },
+      "tooltip": "Accept \"The Missing Herd\"",
+      "width": 120,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.quest set 4"
+      }
+    }
+  ],
+  "columns": 1,
+  "exit_action": {
+    "label": "Not now",
+    "width": 120
+  },
+  "can_close_with_escape": true,
+  "pause": false,
+  "after_action": "close"
+}

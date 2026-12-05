@@ -1,0 +1,65 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Bartender",
+    "color": "#FFFF55"
+  },
+  "external_title": "Bartender",
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "width": 200,
+      "contents": [
+        {
+          "text": "",
+          "font": "slf:portrait",
+          "color": "white"
+        },
+        {
+          "text": "\n \n \n \n \n \n "
+        }
+      ]
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": {
+        "text": "“So, you sat through Borric. The marsh story - the humming at the deep pools. Truth, or drink talking?”"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "label": {
+        "text": "It's true",
+        "color": "#55FF55"
+      },
+      "tooltip": "The humming is real",
+      "width": 120,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.quest set 12"
+      }
+    },
+    {
+      "label": {
+        "text": "It's nonsense",
+        "color": "#FF5555"
+      },
+      "tooltip": "Just Borric's drinking",
+      "width": 120,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.quest set 13"
+      }
+    }
+  ],
+  "columns": 2,
+  "exit_action": {
+    "label": "Not now",
+    "width": 120
+  },
+  "can_close_with_escape": true,
+  "pause": false,
+  "after_action": "close"
+}

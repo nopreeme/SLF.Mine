@@ -1,0 +1,76 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Garren",
+    "color": "#FFAA00"
+  },
+  "external_title": "Path to Thirdrema",
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "width": 200,
+      "contents": [
+        {
+          "text": "",
+          "font": "slf:portrait",
+          "color": "white"
+        },
+        {
+          "text": "\n \n \n \n \n \n "
+        }
+      ]
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": {
+        "text": "“Whatever's organising those Redcaps can't be fought from here. The trail leads west - to Thirdrema. The capital may have answers.”\n“But the only road goes through the Mud Digger. The Solo Killer. Take the best I've got, and send word if you make it.”"
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": [
+        {
+          "text": "Garren's quest: ",
+          "color": "gray"
+        },
+        {
+          "text": "Path to Thirdrema",
+          "color": "gold",
+          "bold": true
+        },
+        {
+          "text": "\nTravel to the western edge of the Diremarsh and defeat the Mud Digger.",
+          "color": "#B4C8DC"
+        },
+        {
+          "text": "\nReward: 500 EXP, Garren's Plated Vambraces, 200 Mahni, the road to Thirdrema",
+          "color": "#8FE4FF"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "label": {
+        "text": "Accept",
+        "color": "#55FF55"
+      },
+      "tooltip": "Accept \"Path to Thirdrema\"",
+      "width": 120,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.quest set 18"
+      }
+    }
+  ],
+  "columns": 1,
+  "exit_action": {
+    "label": "Not now",
+    "width": 120
+  },
+  "can_close_with_escape": true,
+  "pause": false,
+  "after_action": "close"
+}
