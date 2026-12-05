@@ -6,3 +6,11 @@ execute as @a[scores={slf.ui.hp=0..}] run function slf:ui/check
 scoreboard players add #area slf.timer 1
 execute if score #area slf.timer matches 10.. run function slf:area/tick
 execute if score #area slf.timer matches 10.. run scoreboard players set #area slf.timer 0
+# Mob panels: tidy up every 5 ticks, age once a second.
+scoreboard players add #panel slf.timer 1
+execute if score #panel slf.timer matches 5 run function slf:ui/panel/cleanup
+execute if score #panel slf.timer matches 10 run function slf:ui/panel/cleanup
+execute if score #panel slf.timer matches 15 run function slf:ui/panel/cleanup
+execute if score #panel slf.timer matches 20.. run function slf:ui/panel/cleanup
+execute if score #panel slf.timer matches 20.. run function slf:ui/panel/second
+execute if score #panel slf.timer matches 20.. run scoreboard players set #panel slf.timer 0
