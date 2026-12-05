@@ -564,7 +564,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_mob_models.py` | Mob bodies and heads, and the newer item icons |
 | `tools/gen_skill_passives.py` | Skill bonuses and `SKILL_EFFECTS.md` |
 | `tools/gen_item_textures.py` | The flat item textures (placeholders: hand-made pixel art is very welcome) |
-| `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status line (`slf:player/hud`), notices, the HP / MP / STM bars (`slf:ui/*`) and area banners (`slf:area/*`) |
+| `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status line (`slf:player/hud`), notices, the HP / MP / STM bars (`slf:ui/*`) area banners (`slf:area/*`) and mob health panels (`slf:ui/panel/*`) |
 | `weapons/tools/java_build.py` | Everything under `weapons/java_out/` |
 
 ### Tests
@@ -574,7 +574,7 @@ python -m unittest discover tests
 ```
 
 These read files only and take seconds. `tests/live/` starts a real 26.2 server, logs a real player in and plays
-through the pack (135 tests, about 8 minutes); see [tests/live/README.md](tests/live/README.md).
+through the pack (139 tests, about 8 minutes); see [tests/live/README.md](tests/live/README.md).
 
 ---
 

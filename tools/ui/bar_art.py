@@ -22,9 +22,10 @@ def _mix(c, k: float, to=(255, 255, 255)) -> tuple:
     return tuple(int(c[i] * (1 - k) + to[i] * k) for i in range(3))
 
 
-def background(width: int, color: str, edge: str = "#5ADCFF") -> Image.Image:
+def background(width: int, color: str, edge: str = "#5ADCFF", height: int = BAR_HEIGHT) -> Image.Image:
     """Holo frame: glowing edge (tinted toward the bar's color), dark glass track, faint quarter marks."""
     c, e = _rgb(color), _rgb(edge)
+    BAR_HEIGHT = height  # noqa: N806 (the drawing below is written for the default name)
     img = Image.new("RGBA", (width, BAR_HEIGHT), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     rim = _mix(e, 0.45, c)
@@ -42,11 +43,13 @@ def background(width: int, color: str, edge: str = "#5ADCFF") -> Image.Image:
     return img
 
 
-def fill_sheet(color: str) -> Image.Image:
+def fill_sheet(color: str, height: int = FILL_HEIGHT) -> Image.Image:
     """One row of fill pieces (1, 2, 4 ... 64 px), each in its own 64 px cell, shaded top to bottom."""
     c = _rgb(color)
     rows = (_mix(c, 0.5), _mix(c, 0.22), c, c, c, _mix(c, 0.2, (0, 0, 0)), _mix(c, 0.42, (0, 0, 0)))
-    img = Image.new("RGBA", (PIECE_CELL * len(PIECES), FILL_HEIGHT), (0, 0, 0, 0))
+    if height != len(rows):                       # shorter bars keep the light top and the dark bottom
+        rows = (rows[0],) + (c,) * max(0, height - 2) + (rows[-1],) if height > 1 else (c,)
+    img = Image.new("RGBA", (PIECE_CELL * len(PIECES), height), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     for i, w in enumerate(PIECES):
         x0 = i * PIECE_CELL

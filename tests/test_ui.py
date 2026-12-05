@@ -357,6 +357,59 @@ class TestAreas(unittest.TestCase):
             self.assertIn(f"scoreboard objectives add {obj} dummy", load)
 
 
+class TestMobPanels(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cfg = gen_ui.load_config()
+        cls.panel = gen_ui.Panel(cls.cfg)
+
+    def test_panel_font_is_valid(self):
+        for p in font("panel")["providers"]:
+            if p["type"] == "bitmap":
+                self.assertLessEqual(p["ascent"], p["height"], p["file"])
+                self.assertEqual(image(texture(p["file"])).height, p["height"] * len(p["chars"]), p["file"])
+
+    def test_every_fill_returns_to_its_start(self):
+        adv = gen_ui.shifts.space_advances()
+        for tint in self.panel.tints:
+            for k in range(self.panel.inner + 1):
+                x, covered = 0, set()
+                for ch in self.panel.fill(tint, k):
+                    if ch in adv:
+                        x += adv[ch]
+                    else:
+                        i = (ord(ch) - gen_ui.PANEL_FILL_BASE) % 8
+                        w = gen_ui.bar_art.PIECES[i]
+                        covered |= set(range(x, x + w)); x += w + 1
+                self.assertEqual((x, covered), (0, set(range(k))), f"{tint} {k}")
+
+    def test_mob_list_leaves_out_mounts_npcs_and_bosses(self):
+        mobs = set(self.cfg["mob_panels"]["mobs"])
+        for m in ("horse", "donkey", "mule", "llama", "trader_llama", "camel", "camel_husk", "pig", "strider",
+                  "skeleton_horse", "zombie_horse", "happy_ghast", "nautilus", "zombie_nautilus", "villager",
+                  "wandering_trader", "wither", "ender_dragon", "player", "armor_stand"):
+            self.assertNotIn(m, mobs)
+        tag = json.loads((ROOT / "data_pack" / "data" / "slf" / "tags" / "entity_type" / "ui" / "panel_mobs.json")
+                         .read_text(encoding="utf-8"))
+        self.assertEqual(tag["values"], [f"minecraft:{m}" for m in self.cfg["mob_panels"]["mobs"]])
+
+    def test_hit_advancement_uses_the_26_entity_type_key(self):
+        """26.x entity predicates name the type 'minecraft:entity_type' (plain 'type' fails to load)."""
+        adv = json.loads((ROOT / "data_pack" / "data" / "slf" / "advancement" / "ui" / "hit_mob.json")
+                         .read_text(encoding="utf-8"))
+        pred = adv["criteria"]["hit"]["conditions"]["entity"][0]["predicate"]
+        self.assertEqual(pred, {"minecraft:entity_type": "#slf:ui/panel_mobs"})
+
+    def test_panel_text_slots_match_the_functions(self):
+        t = self.panel.text()["extra"]
+        self.assertEqual((t[0]["text"], t[3]["text"], t[5]["text"]), ("", "", ""))
+        write = (FN / "ui" / "panel" / "write.mcfunction").read_text(encoding="utf-8")
+        self.assertIn("text.extra[3].text", write)
+        self.assertIn("text.extra[5].text", write)
+        self.assertIn("text.extra[0] set from storage slf:ui panel.name",
+                      (FN / "ui" / "panel" / "create.mcfunction").read_text(encoding="utf-8"))
+
+
 class TestTextures(unittest.TestCase):
     def test_every_status_icon_is_holo(self):
         """Half, blinking, hardcore, poisoned... hearts and the food/armor/air icons all exist, so the game never
