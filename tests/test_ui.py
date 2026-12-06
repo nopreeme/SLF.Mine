@@ -283,6 +283,80 @@ class TestBars(unittest.TestCase):
         self.assertIn("as @a run function slf:ui/second", tick)
 
 
+class TestAreas(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cfg = gen_ui.load_config()
+        cls.areas = gen_ui.area_list(cls.cfg)
+
+    def banners(self):
+        return [gen_ui.AreaBanner(self.cfg, i, k, raw) for i, (k, raw) in enumerate(self.areas)]
+
+    def test_banner_fonts_are_valid(self):
+        for name in ("banner", "banner_caption", "banner_name"):
+            for p in font(name)["providers"]:
+                if p["type"] == "bitmap":
+                    self.assertLessEqual(p["ascent"], p["height"], f"{name}: {p['file']}")
+                    self.assertGreaterEqual(p["ascent"], 0, f"{name}: {p['file']}")
+                    img = image(texture(p["file"]))
+                    self.assertEqual(img.height, p["height"] * len(p["chars"]), f"{name}: {p['file']}")
+
+    def test_subtitle_is_exactly_the_banner_wide(self):
+        """The game centres the subtitle by its width: it must equal the art's width, and the lines must land
+        where the art expects them."""
+        adv = gen_ui.shifts.space_advances()
+        for b in self.banners():
+            x, starts = 0, []
+            for part in b.component()["extra"]:
+                first = None
+                for ch in part["text"]:
+                    if ch == b.char:
+                        x += b.bg_adv
+                    elif ch in adv and ch != " ":
+                        x += adv[ch]
+                    else:
+                        font = gen_ui.banner_art.NAME_FONT if part["font"] == gen_ui.NAME_ID \
+                            else gen_ui.banner_art.CAPTION_FONT
+                        first = x if first is None else first
+                        x += gen_ui.fonts.char_advance(ch, font)
+                if first is not None:
+                    starts.append(first)
+            self.assertEqual(x, b.width, b.key)
+            self.assertEqual(starts, [line.x for line in b.lines], b.key)
+
+    def test_banners_fit_the_screen(self):
+        """At GUI scale 4 on a 1920x1080 screen the GUI is 480 px wide; a subtitle is drawn at 2x."""
+        for b in self.banners():
+            self.assertLessEqual(b.width * 2, 480, f"{b.key}: shorten its name or caption")
+
+    def test_towns_are_checked_before_biomes(self):
+        kinds = [raw["kind"] for _, raw in self.areas]
+        self.assertEqual(kinds, sorted(kinds, key=lambda k: k != "town"))
+        which = (FN / "area" / "which.mcfunction").read_text(encoding="utf-8")
+        returns = [int(n) for n in re.findall(r"run return (\d+)", which)]
+        self.assertEqual(sorted(set(returns)), list(range(1, len(self.areas) + 1)))
+        self.assertTrue(which.rstrip().endswith("return 0"))
+
+    def test_every_area_has_its_functions(self):
+        for key, raw in self.areas:
+            self.assertTrue((FN / "area" / "banner" / f"{key}.mcfunction").exists(), key)
+            if raw["kind"] == "town":
+                self.assertTrue((FN / "area" / "set" / f"{key}.mcfunction").exists(), key)
+                self.assertTrue((FN / "area" / "remove" / f"{key}.mcfunction").exists(), key)
+            else:
+                tag = json.loads((ROOT / "data_pack" / "data" / "slf" / "tags" / "worldgen" / "biome" / "area" /
+                                  f"{key}.json").read_text(encoding="utf-8"))
+                self.assertIn({"id": raw["custom_biome"], "required": False}, tag["values"],
+                              f"{key}: the custom biome must be optional until it exists")
+
+    def test_area_check_runs(self):
+        tick = (FN / "ui" / "tick.mcfunction").read_text(encoding="utf-8")
+        self.assertIn("function slf:area/tick", tick)
+        load = (FN / "ui" / "load.mcfunction").read_text(encoding="utf-8")
+        for obj in ("slf.area", "slf.area_last", "slf.area_time"):
+            self.assertIn(f"scoreboard objectives add {obj} dummy", load)
+
+
 class TestTextures(unittest.TestCase):
     def test_every_status_icon_is_holo(self):
         """Half, blinking, hardcore, poisoned... hearts and the food/armor/air icons all exist, so the game never

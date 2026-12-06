@@ -81,5 +81,25 @@
     "hp":  {"label": "HP",  "colors": {"hp": "#FF4678", "poisoned": "#78CD3C", "withered": "#6A5A78", "frozen": "#8CD7FF", "absorbing": "#FFCD46"}},
     "stm": {"label": "STM", "colors": {"stm": "#FFC83C", "stm_low": "#FF6A3A", "stm_hunger": "#9CC83C"}, "sprint_below": 6},
     "mp":  {"label": "MP",  "colors": {"mp": "#4C9BFF"}}
+  },
+
+  "areas": {
+    "_about": "A Holo banner when a player enters a town or a region. Towns: an admin stands in the middle and runs /function slf:area/set/<town>; the banner shows within 'radius' blocks. Regions: the vanilla biomes listed, plus 'custom_biome' once the pack's own biomes exist (optional until then). Towns are checked first, so a town inside a forest wins. English only: the pixel font has no Japanese.",
+    "enabled": true,
+    "check_every": 10,
+    "cooldown_seconds": 60,
+    "town_hold": 8,
+    "times": [10, 70, 20],
+    "top": -44,
+    "sound": "minecraft:block.amethyst_block.chime",
+    "accent": "#8FE4FF",
+    "name_color": "#BEF5FF",
+    "caption_color": "#DCF6FF",
+    "list": {
+      "firstia":        {"kind": "town",  "name": "Firstia",        "caption": "Town of Beginnings",            "radius": 48},
+      "secondil":       {"kind": "town",  "name": "Secondil",       "caption": "Gateway to the Diremarsh",      "radius": 48},
+      "rampant_forest": {"kind": "biome", "name": "Rampant Forest", "caption": "Between Firstia and Secondil",  "biomes": ["#minecraft:is_forest", "#minecraft:is_taiga"], "custom_biome": "slf:rampant_forest", "accent": "#7CE07C"},
+      "diremarsh":      {"kind": "biome", "name": "Diremarsh",      "caption": "Mind your footing",             "biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"], "custom_biome": "slf:diremarsh", "accent": "#9CC83C"}
+    }
   }
 }
