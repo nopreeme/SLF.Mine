@@ -6,7 +6,7 @@
 
 See tests/live/README.md. One server is started for the whole module.
 """
-import os, re, sys, time, unittest
+import math, os, re, sys, time, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import LiveServer, REPO, PORT
@@ -1578,6 +1578,62 @@ class HoloUI(Base):
         for fn in ("player/hud", "ui/bars", "ui/second", "ui/notice/mahni", "ui/notice/watch_away"):
             out = S.as_player(f"function slf:{fn}")
             self.assertNotIn("rror", out, fn); self.assertNotIn("Unknown", out, fn)
+
+
+class MobPanels(Base):
+    """slf:ui/panel/*: a hit mob gets a Holo plate (a text_display riding it) with its name and HP, for a few seconds."""
+
+    def tearDown(self):
+        S.cmd("kill @e[tag=slf.test]"); S.cmd("kill @e[tag=slf.mob]"); S.cmd("kill @e[type=minecraft:text_display,tag=slf.ui.panel]")
+
+    def panel_text(self, mob):
+        return S.cmd(f"execute as {mob} on passengers if entity @s[tag=slf.ui.panel] run data get entity @s text")
+
+    def test_hit_zombie_gets_a_panel_that_follows_hp_and_goes_away(self):
+        S.platform()
+        S.as_player('summon minecraft:zombie ~3 ~ ~ {NoAI:1b,PersistenceRequired:1b,Tags:["slf.test"]}'); S.wait_ticks(3)
+        z = "@n[type=minecraft:zombie,tag=slf.test]"
+        self.assertIn("Applied", S.as_player(f"damage {z} 5 minecraft:player_attack by @s")); S.wait_ticks(3)
+        self.assertIn("slf.ui.has_panel", S.cmd(f"tag {z} list"))
+        text = self.panel_text(z)
+        self.assertIn("entity.minecraft.zombie", text)
+        self.assertIn(" 15/20", text)
+        S.wait_ticks(12)                                                                   # past the hurt cooldown
+        S.as_player(f"damage {z} 6 minecraft:player_attack by @s"); S.wait_ticks(3)        # (zombies have armor)
+        health = float(re.search(r"([\d.]+)f", S.cmd(f"data get entity {z} Health")).group(1))
+        self.assertIn(f" {math.ceil(health)}/20", self.panel_text(z))
+        self.assertIn("panel_fill", S.cmd("data get storage slf:ui p") + "panel_fill")      # storage in use
+        S.wait_ticks(20 * 6 + 10)                                                          # 5 s after the last hit
+        self.assertNotIn("slf.ui.has_panel", S.cmd(f"tag {z} list"))
+        self.assertIn("No entity", S.cmd("data get entity @n[type=minecraft:text_display,tag=slf.ui.panel] text"))
+
+    def test_slf_mob_shows_its_level_name_and_hides_the_floating_name_meanwhile(self):
+        S.platform(); S.as_player("function slf:test/mob/goblin"); S.wait_ticks(3)
+        g = "@n[tag=slf.goblin]"
+        self.assertIn("1b", S.cmd(f"data get entity {g} CustomNameVisible"))
+        S.as_player(f"damage {g} 1 minecraft:player_attack by @s"); S.wait_ticks(3)
+        self.assertRegex(self.panel_text(g), r"Goblin Lv\.\d+")
+        self.assertNotIn("1b", S.cmd(f"data get entity {g} CustomNameVisible"))           # hidden (the game omits 0b)
+        S.as_player(f"function slf:ui/panel/remove"); S.cmd(f"execute as {g} run function slf:ui/panel/remove")
+        self.assertIn("1b", S.cmd(f"data get entity {g} CustomNameVisible"))
+
+    def test_panel_of_a_killed_mob_is_cleaned_up(self):
+        S.platform()
+        S.as_player('summon minecraft:skeleton ~3 ~ ~ {NoAI:1b,PersistenceRequired:1b,Tags:["slf.test"]}'); S.wait_ticks(3)
+        sk = "@n[type=minecraft:skeleton,tag=slf.test]"
+        S.as_player(f"damage {sk} 2 minecraft:player_attack by @s"); S.wait_ticks(3)
+        self.assertNotIn("No entity", S.cmd("data get entity @n[type=minecraft:text_display,tag=slf.ui.panel] text"))
+        S.as_player(f"damage {sk} 1000 minecraft:player_attack by @s"); S.wait_ticks(12)
+        self.assertIn("No entity", S.cmd("data get entity @n[type=minecraft:text_display,tag=slf.ui.panel] text"))
+
+    def test_no_panel_on_bosses_or_villagers(self):
+        S.platform()
+        S.as_player('summon minecraft:villager ~3 ~ ~ {NoAI:1b,Tags:["slf.test"]}'); S.wait_ticks(3)
+        S.as_player("damage @n[type=minecraft:villager,tag=slf.test] 1 minecraft:player_attack by @s"); S.wait_ticks(3)
+        self.assertNotIn("slf.ui.has_panel", S.cmd("tag @n[type=minecraft:villager,tag=slf.test] list"))
+        S.as_player('summon minecraft:zombie ~-3 ~ ~ {NoAI:1b,Tags:["slf.test","slf.boss"]}'); S.wait_ticks(3)
+        S.as_player("damage @n[type=minecraft:zombie,tag=slf.boss] 1 minecraft:player_attack by @s"); S.wait_ticks(3)
+        self.assertNotIn("slf.ui.has_panel", S.cmd("tag @n[type=minecraft:zombie,tag=slf.boss] list"))
 
 
 class WeaponsPack(Base):

@@ -301,6 +301,11 @@ python tools/gen_ui.py --preview hud.png  # also saves a picture of every status
   `custom_biome` (optional until the pack adds it, so nothing breaks before then). Towns are checked first. Each
   player is checked every `check_every` ticks; coming back to the same area within `cooldown_seconds` shows nothing.
 
+- **`mob_panels`**: the plate over a mob after a player hits it: its name (SLF mobs show "Goblin Lv.3") and an HP
+  bar that turns yellow, then red. It is a `text_display` riding the mob, refreshed on every hit and once a second,
+  and removed `seconds` after the last hit (or when the mob dies). `mobs` is the list of mob types that get one;
+  it leaves out mounts (a rider would take the saddle), villagers (NPCs), and bosses (they have boss bars).
+
 Every live score is printed twice: in `slf:hud`, then in `slf:hud_back`, a font whose digits move the cursor back
 by their own width. So the pills stay put while the numbers change. The bars are part of the same action bar, drawn
 33 px lower in the hearts row; they are redrawn when health or hunger changes (`slf:ui/tick`) and once a second. The pixel font has no Japanese; keep Japanese

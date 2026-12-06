@@ -101,5 +101,23 @@
       "rampant_forest": {"kind": "biome", "name": "Rampant Forest", "caption": "Between Firstia and Secondil",  "biomes": ["#minecraft:is_forest", "#minecraft:is_taiga"], "custom_biome": "slf:rampant_forest", "accent": "#7CE07C"},
       "diremarsh":      {"kind": "biome", "name": "Diremarsh",      "caption": "Mind your footing",             "biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"], "custom_biome": "slf:diremarsh", "accent": "#9CC83C"}
     }
+  },
+
+  "mob_panels": {
+    "_about": "A Holo plate over a mob for a few seconds after a player hits it: its name (SLF mobs: 'Goblin Lv.3') and an HP bar with numbers. It rides the mob, so it follows smoothly; the mob's own floating name hides meanwhile. Bosses (tag slf.boss) keep their boss bars instead. 'mobs' leaves out mounts (a panel would take the saddle), villagers (NPCs), the Wither and the Ender Dragon. thresholds: % of max HP where the bar turns to the next color.",
+    "enabled": true,
+    "seconds": 5,
+    "bar_width": 42,
+    "bar_height": 6,
+    "font": "slim",
+    "scale": 0.6,
+    "y": 0.2,
+    "background": "C00A162A",
+    "edge": "#5ADCFF",
+    "name_color": "#BEF5FF",
+    "number_color": "#E6F4FF",
+    "colors": {"high": "#5AE68C", "mid": "#FFD24A", "low": "#FF5A5A"},
+    "thresholds": [50, 25],
+    "mobs": ["allay", "armadillo", "axolotl", "bat", "bee", "blaze", "bogged", "breeze", "cat", "cave_spider", "chicken", "cod", "copper_golem", "cow", "creaking", "creeper", "dolphin", "drowned", "elder_guardian", "enderman", "endermite", "evoker", "fox", "frog", "ghast", "giant", "glow_squid", "goat", "guardian", "hoglin", "husk", "illusioner", "iron_golem", "magma_cube", "mooshroom", "ocelot", "panda", "parched", "parrot", "phantom", "piglin", "piglin_brute", "pillager", "polar_bear", "pufferfish", "rabbit", "ravager", "salmon", "sheep", "shulker", "silverfish", "skeleton", "slime", "sniffer", "snow_golem", "spider", "squid", "stray", "sulfur_cube", "tadpole", "tropical_fish", "turtle", "vex", "vindicator", "warden", "witch", "wither_skeleton", "wolf", "zoglin", "zombie", "zombie_villager", "zombified_piglin"]
   }
 }

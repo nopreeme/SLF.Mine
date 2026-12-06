@@ -6,6 +6,7 @@
   * short notices (quest counts, Mahni pickups...) shown in that line for a few seconds (slf:ui/notice/<name>)
   * the HP, MP and STM bars that replace the hearts, hunger and armor icons (slf:ui/*)
   * area banners: a Holo banner when a player enters a town or a region (slf:area/*)
+  * mob panels: a Holo name plate and HP bar over a mob for a few seconds after a player hits it (slf:ui/panel/*)
 
 Run from the repo root:
 
@@ -51,7 +52,11 @@ UI_PRED = DP / "data" / "slf" / "predicate" / "ui"                  # owned by t
 AREA_FN = DP / "data" / "slf" / "function" / "area"                 # owned by this generator
 AREA_TAGS = DP / "data" / "slf" / "tags" / "worldgen" / "biome" / "area"   # owned by this generator
 BANNER_TEX = RP / "assets" / "slf" / "textures" / "font" / "banner"  # owned by this generator
-OWNED_DIRS = (HUD_TEX, UI_FN, UI_PRED, AREA_FN, AREA_TAGS, BANNER_TEX)
+UI_ADV = DP / "data" / "slf" / "advancement" / "ui"                 # owned by this generator
+UI_ENTITY_TAGS = DP / "data" / "slf" / "tags" / "entity_type" / "ui"  # owned by this generator
+OWNED_DIRS = (HUD_TEX, UI_FN, UI_PRED, AREA_FN, AREA_TAGS, BANNER_TEX, UI_ADV, UI_ENTITY_TAGS)
+PANEL_ID = "slf:panel"
+PANEL_BG, PANEL_FILL_BASE = "\ue500", 0xE510
 BANNER_ID, CAPTION_ID, NAME_ID = "slf:banner", "slf:banner_caption", "slf:banner_name"
 BANNER_BASE = 0xE300
 SUBTITLE_TOP = 7 + 5        # a subtitle glyph's top is drawn (12 - ascent) px from the screen centre, in 2x units
@@ -320,6 +325,8 @@ def hud_font_files(cfg: dict) -> dict[Path, bytes]:
     out[UI_FN / "tick.mcfunction"] = tick_function(cfg)
     if cfg["areas"]["enabled"]:
         out.update(area_files(cfg))
+    if cfg["mob_panels"]["enabled"]:
+        out.update(panel_files(cfg))
     if cfg["bars"]["enabled"]:
         out.update(bar_files(cfg))
     return out
@@ -583,6 +590,15 @@ def tick_function(cfg: dict) -> bytes:
                   "scoreboard players add #area slf.timer 1",
                   f"execute if score #area slf.timer matches {every}.. run function slf:area/tick",
                   f"execute if score #area slf.timer matches {every}.. run scoreboard players set #area slf.timer 0"]
+    if cfg["mob_panels"]["enabled"]:
+        lines += ["# Mob panels: tidy up every 5 ticks, age once a second.",
+                  "scoreboard players add #panel slf.timer 1",
+                  "execute if score #panel slf.timer matches 5 run function slf:ui/panel/cleanup",
+                  "execute if score #panel slf.timer matches 10 run function slf:ui/panel/cleanup",
+                  "execute if score #panel slf.timer matches 15 run function slf:ui/panel/cleanup",
+                  "execute if score #panel slf.timer matches 20.. run function slf:ui/panel/cleanup",
+                  "execute if score #panel slf.timer matches 20.. run function slf:ui/panel/second",
+                  "execute if score #panel slf.timer matches 20.. run scoreboard players set #panel slf.timer 0"]
     return _fn(["# Every tick."] + lines)
 
 
@@ -719,6 +735,200 @@ def area_files(cfg: dict) -> dict[Path, bytes]:
     return out
 
 
+# ---------------------------------------------------------------------------
+# Mob panels
+# ---------------------------------------------------------------------------
+class Panel:
+    """The floating plate over a hit mob: a text_display riding it, two lines (name, then HP bar + numbers)."""
+
+    def __init__(self, cfg: dict):
+        p = cfg["mob_panels"]
+        self.cfg = p
+        self.width, self.height = p["bar_width"], p["bar_height"]
+        self.inner = self.width - 2
+        self.fill_h = self.height - 2
+        self.font = p["font"]
+        self.tints = dict(p["colors"])                   # name -> color, highest first
+        # See-through track: in the world the game may draw the frame after the fill (see bar_art.background).
+        self.bg = bar_art.background(self.width, next(iter(self.tints.values())), p["edge"], self.height, track=False)
+        self.bg_adv = glyph_advance(self.bg)
+
+    def piece_char(self, tint: str, i: int) -> str:
+        return chr(PANEL_FILL_BASE + 8 * list(self.tints).index(tint) + i)
+
+    def fill(self, tint: str, k: int) -> str:
+        """Fill k px wide, then back to where it started (net width 0)."""
+        out = ""
+        for i in reversed(range(len(bar_art.PIECES))):
+            if k & bar_art.PIECES[i]:
+                out += self.piece_char(tint, i) + shifts.shift(-1)
+        return out + shifts.shift(-k)
+
+    def table(self) -> dict:
+        return {t: [self.fill(t, k) for k in range(self.inner + 1)] for t in self.tints}
+
+    def text(self) -> dict:
+        """extra: [0] name, [1] line break, [2] bar frame, [3] fill (from the table), [4] to the bar's end, [5] numbers."""
+        return {"text": "", "extra": [
+            {"text": ""},
+            {"text": "\n"},
+            {"text": PANEL_BG + shifts.shift(-self.bg_adv + 1), "font": PANEL_ID},
+            {"text": "", "font": PANEL_ID},
+            {"text": shifts.shift(self.width - 1), "font": PANEL_ID},
+            {"text": "", "font": PANEL_ID, "color": self.cfg["number_color"]}]}
+
+    def font_files(self) -> dict[Path, bytes]:
+        fs = fonts.style(self.font)
+        out = {HUD_TEX / "panel_text.png": png_bytes(fonts.text_sheet(fs.key)),
+               HUD_TEX / "panel_bar.png": png_bytes(self.bg)}
+        # A text line is 9 px; centre the bar and the numbers on it.
+        bar_asc = 7 - (9 - self.height) // 2 + 1
+        providers = [{"type": "bitmap", "file": "slf:font/hud/panel_text.png", "height": fs.height,
+                      "ascent": min(fs.height, 7 - (9 - fs.height) // 2 + 1), "chars": fonts.sheet_rows()},
+                     {"type": "bitmap", "file": "slf:font/hud/panel_bar.png", "height": self.height,
+                      "ascent": min(self.height, bar_asc), "chars": [PANEL_BG]}]
+        for tint, color in self.tints.items():
+            out[HUD_TEX / f"panel_fill_{tint}.png"] = png_bytes(bar_art.fill_sheet(color, self.fill_h))
+            providers.append({"type": "bitmap", "file": f"slf:font/hud/panel_fill_{tint}.png", "height": self.fill_h,
+                              "ascent": min(self.fill_h, bar_asc - 1),
+                              "chars": ["".join(self.piece_char(tint, i) for i in range(len(bar_art.PIECES)))]})
+        providers.append({"type": "space", "advances": shifts.space_advances()})
+        out[RP / "assets" / "slf" / "font" / "panel.json"] = json_bytes({"providers": providers})
+        return out
+
+
+def _argb(hex8: str) -> int:
+    """'AARRGGBB' -> the signed int a text_display's background wants."""
+    v = int(hex8.lstrip("#"), 16)
+    return v - (1 << 32) if v >= 1 << 31 else v
+
+
+def _snbt_key(obj) -> str:
+    """Compact SNBT with unquoted keys (for /summon)."""
+    if isinstance(obj, dict):
+        return "{" + ",".join(f"{k}:{_snbt_key(v)}" for k, v in obj.items()) + "}"
+    if isinstance(obj, list):
+        return "[" + ",".join(_snbt_key(v) for v in obj) + "]"
+    if isinstance(obj, bool):
+        return "true" if obj else "false"
+    if isinstance(obj, float):
+        return f"{obj}f"
+    return json.dumps(obj, ensure_ascii=False)
+
+
+def panel_files(cfg: dict) -> dict[Path, bytes]:
+    p = cfg["mob_panels"]
+    panel = Panel(cfg)
+    out = panel.font_files()
+    mobs = p["mobs"]
+    out[UI_ENTITY_TAGS / "panel_mobs.json"] = json_bytes({"values": [f"minecraft:{m}" for m in mobs]})
+    out[UI_ADV / "hit_mob.json"] = json_bytes({
+        "criteria": {"hit": {"trigger": "minecraft:player_hurt_entity",
+                             "conditions": {"entity": [{"condition": "minecraft:entity_properties", "entity": "this",
+                                                        "predicate": {"minecraft:entity_type": "#slf:ui/panel_mobs"}}]}}},
+        "rewards": {"function": "slf:ui/panel/on_hit"}})
+    sel = "@e[type=#slf:ui/panel_mobs,tag=!slf.boss,distance=..{},nbt={{HurtTime:10s}}]"
+    out[UI_FN / "panel" / "on_hit.mcfunction"] = _fn([
+        "# Reward of advancement slf:ui/hit_mob: this player just hurt a mob. Find it (it was hurt this tick) - close",
+        "# first, so a melee hit never scans far - and show or refresh its panel.",
+        "advancement revoke @s only slf:ui/hit_mob",
+        "scoreboard players set #panel_hit slf.tmp 0",
+        f"execute as {sel.format(6)} at @s run function slf:ui/panel/hit",
+        "execute if score #panel_hit slf.tmp matches 1.. run return 0",
+        f"execute as {sel.format(64)} at @s run function slf:ui/panel/hit"])
+    seconds = p["seconds"]
+    out[UI_FN / "panel" / "hit.mcfunction"] = _fn([
+        f"# As a mob a player just hurt: its panel stays {seconds} s after the last hit.",
+        "scoreboard players add #panel_hit slf.tmp 1",
+        "execute store result score #hp10 slf.tmp run data get entity @s Health 10",
+        "execute if score #hp10 slf.tmp matches ..0 run return 0",
+        f"scoreboard players set @s slf.ui.panel_t {seconds}",
+        "execute unless entity @s[tag=slf.ui.has_panel] run function slf:ui/panel/create",
+        "function slf:ui/panel/update"])
+    text = panel.text()
+    nbt = {"Tags": ["slf.ui.panel", "slf.ui.panel_new"], "billboard": "center",
+           "background": _argb(p["background"]), "shadow": False, "line_width": 200,
+           "brightness": {"block": 15, "sky": 15}, "view_range": 0.5,
+           "transformation": {"left_rotation": [0.0, 0.0, 0.0, 1.0], "right_rotation": [0.0, 0.0, 0.0, 1.0],
+                              "translation": [0.0, float(p["y"]), 0.0], "scale": [float(p["scale"])] * 3},
+           "text": text}
+    out[UI_FN / "panel" / "create.mcfunction"] = _fn([
+        "# As the mob: a text_display rides it (so it follows smoothly); the mob's own floating name hides meanwhile.",
+        "function slf:ui/panel/name",
+        f"summon minecraft:text_display ~ ~ ~ {_snbt_key(nbt)}",
+        "data modify entity @n[type=minecraft:text_display,tag=slf.ui.panel_new] text.extra[0] set from storage slf:ui "
+        "panel.name",
+        "ride @n[type=minecraft:text_display,tag=slf.ui.panel_new] mount @s",
+        "tag @n[type=minecraft:text_display,tag=slf.ui.panel_new] remove slf.ui.panel_new",
+        "tag @s add slf.ui.has_panel",
+        "execute if data entity @s {CustomNameVisible:1b} run tag @s add slf.ui.name_shown",
+        "execute if entity @s[tag=slf.ui.name_shown] run data modify entity @s CustomNameVisible set value 0b"])
+    name_color = p["name_color"]
+    names = ["# The panel's first line: the mob's own name (SLF mobs: 'Goblin Lv.3'), else its kind.",
+             "execute if data entity @s CustomName run return run data modify storage slf:ui panel.name set from entity @s "
+             "CustomName"]
+    names += [f'execute if entity @s[type=minecraft:{m}] run return run data modify storage slf:ui panel.name set value '
+              f'{{translate:"entity.minecraft.{m}",color:"{name_color}"}}' for m in mobs]
+    out[UI_FN / "panel" / "name.mcfunction"] = _fn(names)
+    inner = panel.inner
+    tints = list(panel.tints)
+    cuts = p["thresholds"]                         # % of max HP where the color changes, high to low
+    tint_lines = [f'data modify storage slf:ui p.t set value "{tints[0]}"']
+    for tint, pct in zip(tints[1:], cuts):
+        tint_lines.append(f"execute if score #pct slf.tmp matches ..{pct} run data modify storage slf:ui p.t set value "
+                          f'"{tint}"')
+    out[UI_FN / "panel" / "update.mcfunction"] = _fn([
+        "# As the mob: HP (rounded up, like hearts), max HP, bar length and color, written into its panel.",
+        "execute store result score #hp10 slf.tmp run data get entity @s Health 10",
+        "scoreboard players operation #hp slf.tmp = #hp10 slf.tmp",
+        "scoreboard players add #hp slf.tmp 9",
+        "scoreboard players set #10 slf.tmp 10",
+        "scoreboard players operation #hp slf.tmp /= #10 slf.tmp",
+        "execute store result score #max slf.tmp run attribute @s minecraft:max_health get",
+        "execute if score #max slf.tmp matches ..0 run scoreboard players set #max slf.tmp 1",
+        f"scoreboard players set #track slf.tmp {inner}",
+        "scoreboard players operation #k slf.tmp = #hp10 slf.tmp",
+        "scoreboard players operation #k slf.tmp *= #track slf.tmp",
+        "scoreboard players operation #max10 slf.tmp = #max slf.tmp",
+        "scoreboard players operation #max10 slf.tmp *= #10 slf.tmp",
+        "scoreboard players operation #k slf.tmp /= #max10 slf.tmp",
+        "execute if score #k slf.tmp matches ..-1 run scoreboard players set #k slf.tmp 0",
+        f"execute if score #k slf.tmp matches {inner + 1}.. run scoreboard players set #k slf.tmp {inner}",
+        "execute if score #hp10 slf.tmp matches 1.. if score #k slf.tmp matches 0 run scoreboard players set #k slf.tmp 1",
+        "scoreboard players set #100 slf.tmp 100",
+        "scoreboard players operation #pct slf.tmp = #hp10 slf.tmp",
+        "scoreboard players operation #pct slf.tmp *= #10 slf.tmp",
+        "scoreboard players operation #pct slf.tmp /= #max slf.tmp",
+        *tint_lines,
+        "execute store result storage slf:ui p.k int 1 run scoreboard players get #k slf.tmp",
+        "execute store result storage slf:ui p.hp int 1 run scoreboard players get #hp slf.tmp",
+        "execute store result storage slf:ui p.max int 1 run scoreboard players get #max slf.tmp",
+        "execute on passengers if entity @s[tag=slf.ui.panel] run function slf:ui/panel/write with storage slf:ui p"])
+    out[UI_FN / "panel" / "write.mcfunction"] = _fn([
+        "# As the panel (macro: k = bar length, t = color, hp / max).",
+        "$data modify entity @s text.extra[3].text set from storage slf:ui panel_fill.$(t)[$(k)]",
+        '$data modify entity @s text.extra[5].text set value " $(hp)/$(max)"'])
+    out[UI_FN / "panel" / "second.mcfunction"] = _fn([
+        "# Once a second: panels age, follow HP changes (regeneration, poison) and go away after the last hit.",
+        "execute as @e[tag=slf.ui.has_panel] at @s run function slf:ui/panel/age"])
+    out[UI_FN / "panel" / "age.mcfunction"] = _fn([
+        "scoreboard players remove @s slf.ui.panel_t 1",
+        "execute if score @s slf.ui.panel_t matches ..0 run return run function slf:ui/panel/remove",
+        "function slf:ui/panel/update"])
+    out[UI_FN / "panel" / "remove.mcfunction"] = _fn([
+        "# As the mob: its panel goes, its own floating name comes back.",
+        "execute on passengers if entity @s[tag=slf.ui.panel] run kill @s",
+        "tag @s remove slf.ui.has_panel",
+        "execute if entity @s[tag=slf.ui.name_shown] run data modify entity @s CustomNameVisible set value 1b",
+        "tag @s remove slf.ui.name_shown"])
+    out[UI_FN / "panel" / "cleanup.mcfunction"] = _fn([
+        "# Every 5 ticks: a panel whose mob died (or was removed) falls off it - remove it.",
+        "tag @e[type=minecraft:text_display,tag=slf.ui.panel] add slf.ui.orphan",
+        "execute as @e[tag=slf.ui.has_panel] on passengers run tag @s remove slf.ui.orphan",
+        "kill @e[type=minecraft:text_display,tag=slf.ui.orphan]"])
+    return out
+
+
 def load_function(cfg: dict) -> bytes:
     lines = ["# On load: the UI's scoreboards and tables.",
              "scoreboard objectives add slf.notice dummy",
@@ -727,6 +937,9 @@ def load_function(cfg: dict) -> bytes:
              "scoreboard objectives add slf.area dummy",
              "scoreboard objectives add slf.area_last dummy",
              "scoreboard objectives add slf.area_time dummy"]
+    if cfg["mob_panels"]["enabled"]:
+        lines += ["scoreboard objectives add slf.ui.panel_t dummy",
+                  f"data modify storage slf:ui panel_fill set value {_snbt(Panel(cfg).table())}"]
     if cfg["bars"]["enabled"]:
         bars = Bars(cfg)
         lines += ["scoreboard objectives add slf.ui.hp health",
@@ -909,6 +1122,9 @@ def preview(cfg: dict, values: dict[str, int], path: str) -> None:
     rows = [r.resize((r.width * 2, r.height * 2), Image.NEAREST) for r in rows]
     if cfg["areas"]["enabled"]:
         rows += [render_banner(cfg, key) for key, _ in area_list(cfg)]
+    if cfg["mob_panels"]["enabled"]:
+        rows += [render_panel(cfg, n, hp, mx) for n, hp, mx in (("Goblin Lv.3", 13, 13), ("Zombie", 12, 20),
+                                                                  ("Orc Lv.12", 5, 32), ("Skeleton", 2, 20))]
     sheet = Image.new("RGBA", (max(r.width for r in rows), sum(r.height + 6 for r in rows)), (24, 24, 30, 255))
     y = 0
     for r in rows:
@@ -942,6 +1158,46 @@ def render_banner(cfg: dict, key: str) -> Image.Image:
     img = Image.new("RGBA", (big.width + 40, big.height + 20), (54, 70, 60, 255))
     img.alpha_composite(big, (20, 10))
     return img
+
+
+def render_panel(cfg: dict, name: str, hp: int, max_hp: int) -> Image.Image:
+    """A mob panel, roughly as the game draws it (the name is shown in the pixel font here; the game uses its own)."""
+    panel = Panel(cfg)
+    p = cfg["mob_panels"]
+    inner = panel.inner
+    k = max(1 if hp > 0 else 0, min(inner, hp * 10 * inner // (max_hp * 10)))
+    pct = hp * 100 // max_hp
+    tints = list(panel.tints)
+    tint = tints[0]
+    for t, cut in zip(tints[1:], p["thresholds"]):
+        if pct <= cut:
+            tint = t
+    nums = f" {hp}/{max_hp}"
+    line2 = panel.width + fonts.text_width(nums, panel.font)
+    line1 = fonts.text_width(name, "plain")
+    w = max(line1, line2) + 4
+    img = Image.new("RGBA", (w, 21), pills.hex_rgba("#" + p["background"][2:], int(p["background"][:2], 16)))
+    x = (w - line1) // 2
+    for ch in name:
+        if ch != " ":
+            img.alpha_composite(_tinted(fonts.glyph(ch, "plain"), p["name_color"]), (x, 2))
+        x += fonts.char_advance(ch, "plain")
+    x0 = (w - line2) // 2
+    img.alpha_composite(panel.bg, (x0, 13))
+    sheet = bar_art.fill_sheet(panel.tints[tint], panel.fill_h)
+    fill = Image.new("RGBA", (max(1, k), panel.fill_h), (0, 0, 0, 0))
+    fill.paste(sheet.crop((0, 0, 1, panel.fill_h)).resize((max(1, k), panel.fill_h)), (0, 0))
+    if k:
+        img.alpha_composite(fill, (x0 + 1, 14))
+    x = x0 + panel.width
+    for ch in nums:
+        if ch != " ":
+            img.alpha_composite(_tinted(fonts.glyph(ch, panel.font), p["number_color"]), (x, 12))
+        x += fonts.char_advance(ch, panel.font)
+    big = img.resize((img.width * 4, img.height * 4), Image.NEAREST)
+    out = Image.new("RGBA", (big.width + 40, big.height + 20), (70, 110, 60, 255))
+    out.alpha_composite(big, (20, 10))
+    return out
 
 
 SAMPLE = {"slf.level": 27, "slf.exp": 1840, "slf.exp_next": 2400, "slf.mana": 64, "slf.mana_max": 120,
