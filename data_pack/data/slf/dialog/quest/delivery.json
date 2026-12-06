@@ -1,0 +1,77 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Distressed Farmer",
+    "color": "#FFFF55"
+  },
+  "external_title": "Secondil Supply Delivery",
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "width": 200,
+      "contents": [
+        "",
+        {
+          "text": "",
+          "font": "slf:portrait",
+          "color": "white"
+        },
+        {
+          "text": "\n \n \n \n \n \n "
+        }
+      ]
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": {
+        "text": "“The bridge is open! Then I have one more favour. My brother Garren runs the armor shop in Secondil - take him this beef?”"
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": [
+        {
+          "text": "Main quest: ",
+          "color": "gray"
+        },
+        {
+          "text": "Secondil Supply Delivery",
+          "color": "gold",
+          "bold": true
+        },
+        {
+          "text": "\nTravel through the Rampant Forest to Secondil and deliver the sealed beef to Garren.",
+          "color": "#B4C8DC"
+        },
+        {
+          "text": "\nReward: 150 EXP, Basic Armor Piece, unlocks Garren's shop",
+          "color": "#8FE4FF"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "label": {
+        "text": "Accept",
+        "color": "#55FF55"
+      },
+      "tooltip": "Accept \"Secondil Supply Delivery\"",
+      "width": 120,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.quest set 7"
+      }
+    }
+  ],
+  "columns": 1,
+  "exit_action": {
+    "label": "Not now",
+    "width": 120
+  },
+  "can_close_with_escape": true,
+  "pause": false,
+  "after_action": "close"
+}

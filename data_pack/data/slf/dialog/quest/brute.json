@@ -1,0 +1,77 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Guard Captain",
+    "color": "#55FFFF"
+  },
+  "external_title": "The Brute Threat",
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "width": 200,
+      "contents": [
+        "",
+        {
+          "text": "",
+          "font": "slf:portrait",
+          "color": "white"
+        },
+        {
+          "text": "\n \n \n \n \n \n "
+        }
+      ]
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": {
+        "text": "“You did well with the goblins. But larger, meaner Orcs have started leading their scouting parties.”"
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": [
+        {
+          "text": "Quest: ",
+          "color": "gray"
+        },
+        {
+          "text": "The Brute Threat",
+          "color": "gold",
+          "bold": true
+        },
+        {
+          "text": "\nDefeat 2 Orcs near the forest tree line.",
+          "color": "#B4C8DC"
+        },
+        {
+          "text": "\nReward: 150 EXP, Beginner Leather Chestplate, 40 Mahni",
+          "color": "#8FE4FF"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "label": {
+        "text": "Accept",
+        "color": "#55FF55"
+      },
+      "tooltip": "Accept \"The Brute Threat\"",
+      "width": 120,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.quest set 3"
+      }
+    }
+  ],
+  "columns": 1,
+  "exit_action": {
+    "label": "Not now",
+    "width": 120
+  },
+  "can_close_with_escape": true,
+  "pause": false,
+  "after_action": "close"
+}
