@@ -4,7 +4,7 @@
       "type": "bitmap",
       "file": "slf:font/hud/panel_text.png",
       "height": 7,
-      "ascent": 7,
+      "ascent": 6,
       "chars": [
         "!\"#$%&'()*+,-./0",
         "123456789:;<=>?@",
@@ -18,7 +18,7 @@
       "type": "bitmap",
       "file": "slf:font/hud/panel_bar.png",
       "height": 6,
-      "ascent": 6,
+      "ascent": 5,
       "chars": [
         "\ue500"
       ]
@@ -48,6 +48,42 @@
       "ascent": 4,
       "chars": [
         "\ue520\ue521\ue522\ue523\ue524\ue525\ue526"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/panel_card_passive.png",
+      "height": 23,
+      "ascent": 18,
+      "chars": [
+        "\ue530"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/panel_card_neutral.png",
+      "height": 23,
+      "ascent": 18,
+      "chars": [
+        "\ue531"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/panel_card_hostile.png",
+      "height": 23,
+      "ascent": 18,
+      "chars": [
+        "\ue532"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/panel_card_elite.png",
+      "height": 23,
+      "ascent": 18,
+      "chars": [
+        "\ue533"
       ]
     },
     {

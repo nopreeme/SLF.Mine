@@ -402,12 +402,79 @@ class TestMobPanels(unittest.TestCase):
 
     def test_panel_text_slots_match_the_functions(self):
         t = self.panel.text()["extra"]
-        self.assertEqual((t[0]["text"], t[3]["text"], t[5]["text"]), ("", "", ""))
+        self.assertEqual((t[0]["text"], t[3]["text"], t[5]["text"], t[6]["text"]), ("", "", "", ""))
+        self.assertEqual(t[5]["font"], gen_ui.PANEL_BACK_ID)
         write = (FN / "ui" / "panel" / "write.mcfunction").read_text(encoding="utf-8")
-        self.assertIn("text.extra[3].text", write)
-        self.assertIn("text.extra[5].text", write)
+        for slot in ("text.extra[3].text", "text.extra[5].text", "text.extra[6].text"):
+            self.assertIn(slot, write)
         self.assertIn("text.extra[0] set from storage slf:ui panel.name",
                       (FN / "ui" / "panel" / "create.mcfunction").read_text(encoding="utf-8"))
+        for tier in gen_ui.TIER_NAMES:
+            style = (FN / "ui" / "panel" / "style" / f"{tier}.mcfunction").read_text(encoding="utf-8")
+            self.assertIn("text.extra[2].text", style)
+            self.assertIn(self.panel.frame_char(tier), style)
+
+    def card_line_advance(self, tier: str, k: int, numbers: str) -> int:
+        """Line 2 as the game lays it out: frame + bar head, fill, shift, numbers (back font, then visible), tail."""
+        adv = gen_ui.shifts.space_advances()
+        font = self.panel.font
+        glyphs = {gen_ui.PANEL_BG: self.panel.bg_adv}
+        glyphs.update({self.panel.frame_char(t): self.panel.frame_adv for t in gen_ui.TIER_NAMES})
+        glyphs.update({self.panel.piece_char(t, i): w + 1 for t in self.panel.tints
+                       for i, w in enumerate(gen_ui.bar_art.PIECES)})
+        t = self.panel.text()["extra"]
+        x = sum(adv.get(c) or glyphs[c] for c in self.panel.head(tier) + self.panel.fill("high", k) + t[4]["text"])
+        x -= gen_ui.fonts.text_width(numbers, font)                  # slf:panel_back
+        x += gen_ui.fonts.text_width(numbers, font)
+        return x + sum(adv[c] for c in t[7]["text"])
+
+    def test_card_bar_line_is_always_the_card_width(self):
+        """The frame lines up with the name only if line 2 is exactly card_width, whatever the HP and numbers."""
+        for tier in gen_ui.TIER_NAMES:
+            for k, numbers in ((0, "0/20"), (17, "7/20"), (self.panel.inner, "500/500")):
+                self.assertEqual(self.card_line_advance(tier, k, numbers), self.panel.card_w, (tier, k, numbers))
+
+    def test_name_clears_the_frame_and_the_rule(self):
+        """Frame top = 1 px above line 1; the name starts 2 px into line 1 and ends above the rule."""
+        name_top = 1 + (7 - self.panel.name_ascent())               # in frame pixels
+        name_bottom = name_top + gen_ui.fonts.style(self.panel.font).height - 1
+        self.assertGreaterEqual(name_top, 3, "at least 2 px between the frame's edge (and its inner glow) and the name")
+        rule = self.panel.gap + 1
+        self.assertLess(name_bottom, rule - 1, "a free row between the name and the rule")
+        self.assertLess(rule, self.panel.gap + 1 + 2, "and between the rule and the bar")
+        name_font = font("panel_name")["providers"]
+        self.assertEqual(name_font[-1], {"type": "reference", "id": "minecraft:default"}, "other alphabets fall back")
+
+    def test_longest_names_fit_the_card(self):
+        for n in ("Redcap Goblin Lv.22", "Vorpal Bunny Lv.30", "Zombified Piglin", "Wither Skeleton"):
+            self.assertLessEqual(gen_ui.fonts.text_width(n, self.panel.font), self.panel.card_w - 8, n)
+
+    def test_numbers_fit_between_bar_and_edge(self):
+        right = self.panel.card_w - self.panel.pad
+        bar_end = self.panel.pad + self.panel.bg_adv
+        self.assertLessEqual(bar_end + 2 + gen_ui.fonts.text_width("500/500", self.panel.font), right)
+
+    def test_backspace_font_covers_every_number_character(self):
+        back = font("panel_back")["providers"][0]["advances"]
+        for ch in "0123456789/-":
+            self.assertEqual(back[ch], -gen_ui.fonts.char_advance(ch, self.panel.font), ch)
+
+    def test_hostility_tiers(self):
+        cfg = gen_ui.load_config()
+        tiers = cfg["mob_panels"]["tiers"]
+        mobs = set(cfg["mob_panels"]["mobs"])
+        passive, neutral = set(tiers["passive"]["mobs"]), set(tiers["neutral"]["mobs"])
+        self.assertFalse(passive & neutral, "a mob can't be passive and neutral")
+        self.assertLessEqual(passive | neutral, mobs, "tiers name mobs that never get a card")
+        tier_fn = (FN / "ui" / "panel" / "tier.mcfunction").read_text(encoding="utf-8").splitlines()
+        returns = [int(l.rsplit(" ", 1)[1]) for l in tier_fn if "run return" in l or l == "return 3"]
+        self.assertEqual(returns[-1], 3, "anything unlisted is hostile")
+        first = {n: returns.index(n) for n in (4, 3, 1, 2)}
+        self.assertLess(first[4], first[3], "elite is checked before the hostile tags")
+        self.assertLess(first[3], first[1], "SLF's monsters (rabbits, frogs) are hostile, not passive")
+        for t in gen_ui.TIER_NAMES:
+            with Image.open(texture(f"slf:font/hud/panel_card_{t}.png")) as img:
+                self.assertEqual(img.width, self.panel.card_w + 2, t)
 
 
 class TestTextures(unittest.TestCase):

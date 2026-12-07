@@ -7,14 +7,14 @@ scoreboard players set #10 slf.tmp 10
 scoreboard players operation #hp slf.tmp /= #10 slf.tmp
 execute store result score #max slf.tmp run attribute @s minecraft:max_health get
 execute if score #max slf.tmp matches ..0 run scoreboard players set #max slf.tmp 1
-scoreboard players set #track slf.tmp 40
+scoreboard players set #track slf.tmp 54
 scoreboard players operation #k slf.tmp = #hp10 slf.tmp
 scoreboard players operation #k slf.tmp *= #track slf.tmp
 scoreboard players operation #max10 slf.tmp = #max slf.tmp
 scoreboard players operation #max10 slf.tmp *= #10 slf.tmp
 scoreboard players operation #k slf.tmp /= #max10 slf.tmp
 execute if score #k slf.tmp matches ..-1 run scoreboard players set #k slf.tmp 0
-execute if score #k slf.tmp matches 41.. run scoreboard players set #k slf.tmp 40
+execute if score #k slf.tmp matches 55.. run scoreboard players set #k slf.tmp 54
 execute if score #hp10 slf.tmp matches 1.. if score #k slf.tmp matches 0 run scoreboard players set #k slf.tmp 1
 scoreboard players set #100 slf.tmp 100
 scoreboard players operation #pct slf.tmp = #hp10 slf.tmp

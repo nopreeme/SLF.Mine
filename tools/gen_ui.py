@@ -34,7 +34,7 @@ from PIL import Image, ImageDraw
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
-from ui import banner_art, bar_art, fonts, pills, placeholder_art, shifts, status_icons, styles, vanilla  # noqa: E402
+from ui import banner_art, bar_art, card_art, fonts, pills, placeholder_art, shifts, status_icons, styles, vanilla  # noqa: E402
 from ui.font5x7 import CHARSET, GLYPHS  # noqa: E402
 
 RP, DP = ROOT / "resource_pack", ROOT / "data_pack"
@@ -55,7 +55,9 @@ BANNER_TEX = RP / "assets" / "slf" / "textures" / "font" / "banner"  # owned by 
 UI_ADV = DP / "data" / "slf" / "advancement" / "ui"                 # owned by this generator
 UI_ENTITY_TAGS = DP / "data" / "slf" / "tags" / "entity_type" / "ui"  # owned by this generator
 OWNED_DIRS = (HUD_TEX, UI_FN, UI_PRED, AREA_FN, AREA_TAGS, BANNER_TEX, UI_ADV, UI_ENTITY_TAGS)
-PANEL_ID = "slf:panel"
+PANEL_ID, PANEL_BACK_ID, PANEL_NAME_ID = "slf:panel", "slf:panel_back", "slf:panel_name"
+PANEL_FRAME_BASE = 0xE530                                            # + tier index
+TIER_NAMES = ("passive", "neutral", "hostile", "elite")              # slf:ui/panel/tier returns 1..4
 PANEL_BG, PANEL_FILL_BASE = "\ue500", 0xE510
 BANNER_ID, CAPTION_ID, NAME_ID = "slf:banner", "slf:banner_caption", "slf:banner_name"
 BANNER_BASE = 0xE300
@@ -739,19 +741,39 @@ def area_files(cfg: dict) -> dict[Path, bytes]:
 # Mob panels
 # ---------------------------------------------------------------------------
 class Panel:
-    """The floating plate over a hit mob: a text_display riding it, two lines (name, then HP bar + numbers)."""
+    """The card over a hit mob: a text_display riding it, two lines.
+
+    Line 1 is the mob's name (centred by the game, colored by hostility). Line 2 is always exactly the card's width:
+    the card frame (one glyph reaching up around the name), the HP bar, and the numbers right-aligned with a backspace
+    font, so the frame and the name line up whatever the numbers are.
+    """
 
     def __init__(self, cfg: dict):
         p = cfg["mob_panels"]
         self.cfg = p
+        self.card_w, self.pad, self.gap = p["card_width"], p["padding"], p["line_gap"]
         self.width, self.height = p["bar_width"], p["bar_height"]
         self.inner = self.width - 2
         self.fill_h = self.height - 2
         self.font = p["font"]
-        self.tints = dict(p["colors"])                   # name -> color, highest first
+        self.tints = dict(p["colors"])                   # HP fill: name -> color, highest first
+        self.tiers = {t: p["tiers"][t] for t in TIER_NAMES}
         # See-through track: in the world the game may draw the frame after the fill (see bar_art.background).
         self.bg = bar_art.background(self.width, next(iter(self.tints.values())), p["edge"], self.height, track=False)
         self.bg_adv = glyph_advance(self.bg)
+        # The card frame: 1 px outside the text_display's background on every side, from the top of line 1 to the
+        # bottom of line 2, with the rule in the gap between the name and the bar.
+        self.frame_h = 2 * self.gap + 3
+        self.frames = {t: card_art.frame(self.card_w + 2, self.frame_h, v["color"], rule_y=self.gap + 1,
+                                         elite=(t == "elite")) for t, v in self.tiers.items()}
+        self.frame_adv = glyph_advance(next(iter(self.frames.values())))
+
+    def name_ascent(self) -> int:
+        """The name's top sits 2 px below line 1's top: 3 px under the frame's top edge."""
+        return fonts.style(self.font).height - 2
+
+    def frame_char(self, tier: str) -> str:
+        return chr(PANEL_FRAME_BASE + TIER_NAMES.index(tier))
 
     def piece_char(self, tint: str, i: int) -> str:
         return chr(PANEL_FILL_BASE + 8 * list(self.tints).index(tint) + i)
@@ -767,24 +789,35 @@ class Panel:
     def table(self) -> dict:
         return {t: [self.fill(t, k) for k in range(self.inner + 1)] for t in self.tints}
 
+    def head(self, tier: str) -> str:
+        """Line 2 up to the bar's track: the frame (from 1 px left of the card), then the bar's frame."""
+        return (shifts.shift(-1) + self.frame_char(tier) + shifts.shift(-self.frame_adv + 1)
+                + shifts.shift(self.pad) + PANEL_BG + shifts.shift(-self.bg_adv + 1))
+
     def text(self) -> dict:
-        """extra: [0] name, [1] line break, [2] bar frame, [3] fill (from the table), [4] to the bar's end, [5] numbers."""
+        """extra: [0] name, [1] line break, [2] frame + bar frame (per tier), [3] fill (from the table), [4] to the
+        numbers' right edge, [5] numbers in the backspace font, [6] numbers, [7] to the card's right edge."""
+        right = self.card_w - self.pad
         return {"text": "", "extra": [
             {"text": ""},
             {"text": "\n"},
-            {"text": PANEL_BG + shifts.shift(-self.bg_adv + 1), "font": PANEL_ID},
+            {"text": self.head("hostile"), "font": PANEL_ID},
             {"text": "", "font": PANEL_ID},
-            {"text": shifts.shift(self.width - 1), "font": PANEL_ID},
-            {"text": "", "font": PANEL_ID, "color": self.cfg["number_color"]}]}
+            {"text": shifts.shift(right - (self.pad + 1)), "font": PANEL_ID},
+            {"text": "", "font": PANEL_BACK_ID},
+            {"text": "", "font": PANEL_ID, "color": self.cfg["number_color"]},
+            {"text": shifts.shift(self.pad), "font": PANEL_ID}]}
 
     def font_files(self) -> dict[Path, bytes]:
         fs = fonts.style(self.font)
         out = {HUD_TEX / "panel_text.png": png_bytes(fonts.text_sheet(fs.key)),
                HUD_TEX / "panel_bar.png": png_bytes(self.bg)}
-        # A text line is 9 px; centre the bar and the numbers on it.
-        bar_asc = 7 - (9 - self.height) // 2 + 1
+        # Line 2: the bar starts 2 px below the line's top (clear of the rule under the name); the numbers are
+        # centred on it.
+        bar_asc = 7 - 2
+        num_asc = min(fs.height, bar_asc + 1 - (fs.height - self.height) // 2)
         providers = [{"type": "bitmap", "file": "slf:font/hud/panel_text.png", "height": fs.height,
-                      "ascent": min(fs.height, 7 - (9 - fs.height) // 2 + 1), "chars": fonts.sheet_rows()},
+                      "ascent": num_asc, "chars": fonts.sheet_rows()},
                      {"type": "bitmap", "file": "slf:font/hud/panel_bar.png", "height": self.height,
                       "ascent": min(self.height, bar_asc), "chars": [PANEL_BG]}]
         for tint, color in self.tints.items():
@@ -792,8 +825,23 @@ class Panel:
             providers.append({"type": "bitmap", "file": f"slf:font/hud/panel_fill_{tint}.png", "height": self.fill_h,
                               "ascent": min(self.fill_h, bar_asc - 1),
                               "chars": ["".join(self.piece_char(tint, i) for i in range(len(bar_art.PIECES)))]})
+        # The frame sits on line 2 but starts 1 px above line 1: its top is (gap + 1) px above line 2's top.
+        for tier, img in self.frames.items():
+            out[HUD_TEX / f"panel_card_{tier}.png"] = png_bytes(img)
+            providers.append({"type": "bitmap", "file": f"slf:font/hud/panel_card_{tier}.png", "height": img.height,
+                              "ascent": 7 + self.gap + 1, "chars": [self.frame_char(tier)]})
         providers.append({"type": "space", "advances": shifts.space_advances()})
-        out[RP / "assets" / "slf" / "font" / "panel.json"] = json_bytes({"providers": providers})
+        font_dir = RP / "assets" / "slf" / "font"
+        out[font_dir / "panel.json"] = json_bytes({"providers": providers})
+        # The name: the pixel font sitting 2 px lower than a normal line (clear of the frame's top edge); anything
+        # it doesn't have (other alphabets) falls back to the game's own font.
+        out[font_dir / "panel_name.json"] = json_bytes({"providers": [
+            {"type": "bitmap", "file": "slf:font/hud/panel_text.png", "height": fs.height,
+             "ascent": self.name_ascent(), "chars": fonts.sheet_rows()},
+            {"type": "space", "advances": {" ": fonts.char_advance(" ", fs.key)}},
+            {"type": "reference", "id": "minecraft:default"}]})
+        back = {c: -fonts.char_advance(c, fs.key) for c in SCORE_CHARS + "/"}
+        out[font_dir / "panel_back.json"] = json_bytes({"providers": [{"type": "space", "advances": back}]})
         return out
 
 
@@ -822,6 +870,18 @@ def panel_files(cfg: dict) -> dict[Path, bytes]:
     out = panel.font_files()
     mobs = p["mobs"]
     out[UI_ENTITY_TAGS / "panel_mobs.json"] = json_bytes({"values": [f"minecraft:{m}" for m in mobs]})
+    for tier in ("passive", "neutral"):
+        out[UI_ENTITY_TAGS / f"tier_{tier}.json"] = json_bytes(
+            {"values": [f"minecraft:{m}" for m in p["tiers"][tier]["mobs"]]})
+    elite = p["tiers"]["elite"]
+    tier_lines = ["# Returns the mob's hostility tier: 1 passive, 2 neutral, 3 hostile, 4 elite. First match wins."]
+    tier_lines += [f"execute if entity @s[type={t}] run return 4" for t in elite.get("types", [])]
+    tier_lines += [f"execute if entity @s[tag={t}] run return 4" for t in elite.get("tags", [])]
+    tier_lines += [f"execute if entity @s[tag={t}] run return 3" for t in p["tiers"]["hostile"].get("tags", [])]
+    tier_lines += ["execute if entity @s[type=#slf:ui/tier_passive] run return 1",
+                   "execute if entity @s[type=#slf:ui/tier_neutral] run return 2",
+                   "return 3"]
+    out[UI_FN / "panel" / "tier.mcfunction"] = _fn(tier_lines)
     out[UI_ADV / "hit_mob.json"] = json_bytes({
         "criteria": {"hit": {"trigger": "minecraft:player_hurt_entity",
                              "conditions": {"entity": [{"condition": "minecraft:entity_properties", "entity": "this",
@@ -831,11 +891,20 @@ def panel_files(cfg: dict) -> dict[Path, bytes]:
     out[UI_FN / "panel" / "on_hit.mcfunction"] = _fn([
         "# Reward of advancement slf:ui/hit_mob: this player just hurt a mob. Find it (it was hurt this tick) - close",
         "# first, so a melee hit never scans far - and show or refresh its panel.",
+        "# A mob already hurt a moment ago (burning in daylight, poison...) keeps its hurt time, so if none was just hurt,",
+        "# fall back to nearby mobs whose last attacker is this player.",
         "advancement revoke @s only slf:ui/hit_mob",
         "scoreboard players set #panel_hit slf.tmp 0",
+        "tag @s add slf.ui.hitter",
         f"execute as {sel.format(6)} at @s run function slf:ui/panel/hit",
-        "execute if score #panel_hit slf.tmp matches 1.. run return 0",
-        f"execute as {sel.format(64)} at @s run function slf:ui/panel/hit"])
+        f"execute if score #panel_hit slf.tmp matches 0 as {sel.format(64)} at @s run function slf:ui/panel/hit",
+        "execute if score #panel_hit slf.tmp matches 0 as @e[type=#slf:ui/panel_mobs,tag=!slf.boss,distance=..8] at @s "
+        "if function slf:ui/panel/hit_by_me run function slf:ui/panel/hit",
+        "tag @s remove slf.ui.hitter"])
+    out[UI_FN / "panel" / "hit_by_me.mcfunction"] = _fn([
+        "# As a mob: did the player running slf:ui/panel/on_hit (tagged slf.ui.hitter) hurt it last?",
+        "execute on attacker if entity @s[tag=slf.ui.hitter] run return 1",
+        "return fail"])
     seconds = p["seconds"]
     out[UI_FN / "panel" / "hit.mcfunction"] = _fn([
         f"# As a mob a player just hurt: its panel stays {seconds} s after the last hit.",
@@ -847,7 +916,7 @@ def panel_files(cfg: dict) -> dict[Path, bytes]:
         "function slf:ui/panel/update"])
     text = panel.text()
     nbt = {"Tags": ["slf.ui.panel", "slf.ui.panel_new"], "billboard": "center",
-           "background": _argb(p["background"]), "shadow": False, "line_width": 200,
+           "background": _argb(p["tiers"]["hostile"]["background"]), "shadow": False, "line_width": 200,
            "brightness": {"block": 15, "sky": 15}, "view_range": 0.5,
            "transformation": {"left_rotation": [0.0, 0.0, 0.0, 1.0], "right_rotation": [0.0, 0.0, 0.0, 1.0],
                               "translation": [0.0, float(p["y"]), 0.0], "scale": [float(p["scale"])] * 3},
@@ -858,12 +927,24 @@ def panel_files(cfg: dict) -> dict[Path, bytes]:
         f"summon minecraft:text_display ~ ~ ~ {_snbt_key(nbt)}",
         "data modify entity @n[type=minecraft:text_display,tag=slf.ui.panel_new] text.extra[0] set from storage slf:ui "
         "panel.name",
+        "execute store result score #tier slf.tmp run function slf:ui/panel/tier",
+        *[f"execute if score #tier slf.tmp matches {i} run function slf:ui/panel/style/{t}"
+          for i, t in enumerate(TIER_NAMES, start=1)],
         "ride @n[type=minecraft:text_display,tag=slf.ui.panel_new] mount @s",
         "tag @n[type=minecraft:text_display,tag=slf.ui.panel_new] remove slf.ui.panel_new",
         "tag @s add slf.ui.has_panel",
         "execute if data entity @s {CustomNameVisible:1b} run tag @s add slf.ui.name_shown",
         "execute if entity @s[tag=slf.ui.name_shown] run data modify entity @s CustomNameVisible set value 0b"])
-    name_color = p["name_color"]
+    for tier in TIER_NAMES:
+        t = p["tiers"][tier]
+        new = "@n[type=minecraft:text_display,tag=slf.ui.panel_new]"
+        out[UI_FN / "panel" / "style" / f"{tier}.mcfunction"] = _fn([
+            f"# The card's look for a {tier} mob: frame, background tint and name color.",
+            f"data modify entity {new} text.extra[2].text set value {json.dumps(panel.head(tier), ensure_ascii=False)}",
+            f"data modify entity {new} background set value {_argb(t['background'])}",
+            f'data modify entity {new} text.extra[0].color set value "{t["color"]}"',
+            f'data modify entity {new} text.extra[0].font set value "{PANEL_NAME_ID}"'])
+    name_color = p["tiers"]["hostile"]["color"]
     names = ["# The panel's first line: the mob's own name (SLF mobs: 'Goblin Lv.3'), else its kind.",
              "execute if data entity @s CustomName run return run data modify storage slf:ui panel.name set from entity @s "
              "CustomName"]
@@ -907,7 +988,8 @@ def panel_files(cfg: dict) -> dict[Path, bytes]:
     out[UI_FN / "panel" / "write.mcfunction"] = _fn([
         "# As the panel (macro: k = bar length, t = color, hp / max).",
         "$data modify entity @s text.extra[3].text set from storage slf:ui panel_fill.$(t)[$(k)]",
-        '$data modify entity @s text.extra[5].text set value " $(hp)/$(max)"'])
+        '$data modify entity @s text.extra[5].text set value "$(hp)/$(max)"',
+        '$data modify entity @s text.extra[6].text set value "$(hp)/$(max)"'])
     out[UI_FN / "panel" / "second.mcfunction"] = _fn([
         "# Once a second: panels age, follow HP changes (regeneration, poison) and go away after the last hit.",
         "execute as @e[tag=slf.ui.has_panel] at @s run function slf:ui/panel/age"])
@@ -1123,8 +1205,9 @@ def preview(cfg: dict, values: dict[str, int], path: str) -> None:
     if cfg["areas"]["enabled"]:
         rows += [render_banner(cfg, key) for key, _ in area_list(cfg)]
     if cfg["mob_panels"]["enabled"]:
-        rows += [render_panel(cfg, n, hp, mx) for n, hp, mx in (("Goblin Lv.3", 13, 13), ("Zombie", 12, 20),
-                                                                  ("Orc Lv.12", 5, 32), ("Skeleton", 2, 20))]
+        rows += [render_panel(cfg, n, hp, mx, t) for n, hp, mx, t in (
+            ("Cow", 10, 10, "passive"), ("Wolf", 5, 8, "neutral"), ("Goblin Lv.3", 9, 13, "hostile"),
+            ("Redcap Goblin Lv.22", 7, 36, "elite"))]
     sheet = Image.new("RGBA", (max(r.width for r in rows), sum(r.height + 6 for r in rows)), (24, 24, 30, 255))
     y = 0
     for r in rows:
@@ -1160,39 +1243,39 @@ def render_banner(cfg: dict, key: str) -> Image.Image:
     return img
 
 
-def render_panel(cfg: dict, name: str, hp: int, max_hp: int) -> Image.Image:
-    """A mob panel, roughly as the game draws it (the name is shown in the pixel font here; the game uses its own)."""
+def render_panel(cfg: dict, name: str, hp: int, max_hp: int, tier: str = "hostile") -> Image.Image:
+    """A mob card, laid out like the game draws it (the name is shown in the pixel font here; the game uses its own)."""
     panel = Panel(cfg)
     p = cfg["mob_panels"]
-    inner = panel.inner
+    t = p["tiers"][tier]
+    inner, gap, pad, cw = panel.inner, panel.gap, panel.pad, panel.card_w
     k = max(1 if hp > 0 else 0, min(inner, hp * 10 * inner // (max_hp * 10)))
     pct = hp * 100 // max_hp
     tints = list(panel.tints)
     tint = tints[0]
-    for t, cut in zip(tints[1:], p["thresholds"]):
+    for tn, cut in zip(tints[1:], p["thresholds"]):
         if pct <= cut:
-            tint = t
-    nums = f" {hp}/{max_hp}"
-    line2 = panel.width + fonts.text_width(nums, panel.font)
-    line1 = fonts.text_width(name, "plain")
-    w = max(line1, line2) + 4
-    img = Image.new("RGBA", (w, 21), pills.hex_rgba("#" + p["background"][2:], int(p["background"][:2], 16)))
-    x = (w - line1) // 2
+            tint = tn
+    bg = t["background"]
+    # card coordinates: line 1 top = 1, line 2 top = gap + 1; the frame and the background start at 0
+    img = Image.new("RGBA", (cw + 2, panel.frame_h), (0, 0, 0, 0))
+    ImageDraw.Draw(img).rectangle((0, 0, cw + 1, 2 * gap), fill=pills.hex_rgba("#" + bg[2:], int(bg[:2], 16)))
+    x = 1 + (cw - fonts.text_width(name, panel.font)) // 2
     for ch in name:
         if ch != " ":
-            img.alpha_composite(_tinted(fonts.glyph(ch, "plain"), p["name_color"]), (x, 2))
-        x += fonts.char_advance(ch, "plain")
-    x0 = (w - line2) // 2
-    img.alpha_composite(panel.bg, (x0, 13))
-    sheet = bar_art.fill_sheet(panel.tints[tint], panel.fill_h)
-    fill = Image.new("RGBA", (max(1, k), panel.fill_h), (0, 0, 0, 0))
-    fill.paste(sheet.crop((0, 0, 1, panel.fill_h)).resize((max(1, k), panel.fill_h)), (0, 0))
+            img.alpha_composite(_tinted(fonts.glyph(ch, panel.font), t["color"]), (x, 1 + 7 - panel.name_ascent()))
+        x += fonts.char_advance(ch, panel.font)
+    line2 = gap + 1
+    img.alpha_composite(panel.frames[tier], (0, 0))
+    img.alpha_composite(panel.bg, (1 + pad, line2 + 2))
     if k:
-        img.alpha_composite(fill, (x0 + 1, 14))
-    x = x0 + panel.width
+        sheet = bar_art.fill_sheet(panel.tints[tint], panel.fill_h)
+        img.alpha_composite(sheet.crop((0, 0, 1, panel.fill_h)).resize((k, panel.fill_h)), (2 + pad, line2 + 3))
+    nums = f"{hp}/{max_hp}"
+    x = 1 + cw - pad - fonts.text_width(nums, panel.font)
     for ch in nums:
         if ch != " ":
-            img.alpha_composite(_tinted(fonts.glyph(ch, panel.font), p["number_color"]), (x, 12))
+            img.alpha_composite(_tinted(fonts.glyph(ch, panel.font), p["number_color"]), (x, line2 + 2))
         x += fonts.char_advance(ch, panel.font)
     big = img.resize((img.width * 4, img.height * 4), Image.NEAREST)
     out = Image.new("RGBA", (big.width + 40, big.height + 20), (70, 110, 60, 255))

@@ -1597,11 +1597,11 @@ class MobPanels(Base):
         self.assertIn("slf.ui.has_panel", S.cmd(f"tag {z} list"))
         text = self.panel_text(z)
         self.assertIn("entity.minecraft.zombie", text)
-        self.assertIn(" 15/20", text)
+        self.assertIn("15/20", text)
         S.wait_ticks(12)                                                                   # past the hurt cooldown
         S.as_player(f"damage {z} 6 minecraft:player_attack by @s"); S.wait_ticks(3)        # (zombies have armor)
         health = float(re.search(r"([\d.]+)f", S.cmd(f"data get entity {z} Health")).group(1))
-        self.assertIn(f" {math.ceil(health)}/20", self.panel_text(z))
+        self.assertIn(f"{math.ceil(health)}/20", self.panel_text(z))
         self.assertIn("panel_fill", S.cmd("data get storage slf:ui p") + "panel_fill")      # storage in use
         S.wait_ticks(20 * 6 + 10)                                                          # 5 s after the last hit
         self.assertNotIn("slf.ui.has_panel", S.cmd(f"tag {z} list"))
@@ -1625,6 +1625,19 @@ class MobPanels(Base):
         self.assertNotIn("No entity", S.cmd("data get entity @n[type=minecraft:text_display,tag=slf.ui.panel] text"))
         S.as_player(f"damage {sk} 1000 minecraft:player_attack by @s"); S.wait_ticks(12)
         self.assertIn("No entity", S.cmd("data get entity @n[type=minecraft:text_display,tag=slf.ui.panel] text"))
+
+    def test_card_shade_follows_hostility(self):
+        """passive / neutral / hostile / elite cards: each gets its own frame glyph (slf:ui/panel/style/*)."""
+        S.platform()
+        frames = {"cow": "\ue530", "wolf": "\ue531", "zombie": "\ue532", "evoker": "\ue533"}
+        for mob, frame in frames.items():
+            with self.subTest(mob):
+                S.as_player(f'summon minecraft:{mob} ~3 ~ ~ {{NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["shade"]}}')
+                S.wait_ticks(2)
+                S.as_player(f"damage @n[tag=shade] 1 minecraft:player_attack by @s"); S.wait_ticks(3)
+                text = self.panel_text("@n[tag=shade]")
+                self.assertTrue(frame in text or frame.encode("unicode_escape").decode() in text, text[:200])
+                S.cmd("kill @e[tag=shade]"); S.cmd("kill @e[type=minecraft:text_display,tag=slf.ui.panel]")
 
     def test_no_panel_on_bosses_or_villagers(self):
         S.platform()
