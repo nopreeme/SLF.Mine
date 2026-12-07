@@ -1,0 +1,27 @@
+{
+  "values": [
+    "minecraft:allay",
+    "minecraft:armadillo",
+    "minecraft:axolotl",
+    "minecraft:bat",
+    "minecraft:cat",
+    "minecraft:chicken",
+    "minecraft:cod",
+    "minecraft:copper_golem",
+    "minecraft:cow",
+    "minecraft:frog",
+    "minecraft:glow_squid",
+    "minecraft:mooshroom",
+    "minecraft:ocelot",
+    "minecraft:parrot",
+    "minecraft:rabbit",
+    "minecraft:salmon",
+    "minecraft:sheep",
+    "minecraft:sniffer",
+    "minecraft:snow_golem",
+    "minecraft:squid",
+    "minecraft:tadpole",
+    "minecraft:tropical_fish",
+    "minecraft:turtle"
+  ]
+}

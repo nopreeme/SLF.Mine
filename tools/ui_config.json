@@ -115,20 +115,31 @@
   },
 
   "mob_panels": {
-    "_about": "A Holo plate over a mob for a few seconds after a player hits it: its name (SLF mobs: 'Goblin Lv.3') and an HP bar with numbers. It rides the mob, so it follows smoothly; the mob's own floating name hides meanwhile. Bosses (tag slf.boss) keep their boss bars instead. 'mobs' leaves out mounts (a panel would take the saddle), villagers (NPCs), the Wither and the Ender Dragon. thresholds: % of max HP where the bar turns to the next color.",
+    "_about": "An anime-style card over a mob for a few seconds after a player hits it: its name (SLF mobs: 'Goblin Lv.3') over a rule, and an HP bar with numbers. The frame, name and background are shaded by hostility: passive, neutral, hostile (the default; SLF's own monsters always), elite (SLF's elite list, Redcaps, Orcs). It rides the mob, so it follows smoothly; the mob's own floating name hides meanwhile. Bosses keep their boss bars. card_width fits the longest name ('Redcap Goblin Lv.22'). line_gap: px between the name line and the bar line in a text_display.",
     "enabled": true,
     "seconds": 5,
-    "bar_width": 42,
+    "card_width": 116,
+    "padding": 6,
+    "line_gap": 10,
+    "bar_width": 56,
     "bar_height": 6,
-    "font": "slim",
+    "font": "plain",
     "scale": 0.6,
     "y": 0.2,
-    "background": "C00A162A",
     "edge": "#5ADCFF",
-    "name_color": "#BEF5FF",
     "number_color": "#E6F4FF",
     "colors": {"high": "#5AE68C", "mid": "#FFD24A", "low": "#FF5A5A"},
     "thresholds": [50, 25],
+    "tiers": {
+      "passive": {
+        "color": "#6CF0A0",
+        "background": "C0061C14",
+        "mobs": ["allay", "armadillo", "axolotl", "bat", "cat", "chicken", "cod", "copper_golem", "cow", "frog", "glow_squid", "mooshroom", "ocelot", "parrot", "rabbit", "salmon", "sheep", "sniffer", "snow_golem", "squid", "tadpole", "tropical_fish", "turtle"]
+      },
+      "neutral": {"color": "#FFB648", "background": "C0201606", "mobs": ["bee", "dolphin", "fox", "goat", "iron_golem", "panda", "piglin", "polar_bear", "pufferfish", "wolf", "zombified_piglin"]},
+      "hostile": {"color": "#FF4A66", "background": "C824080E", "tags": ["slf.mob", "slf.goblin", "slf.vorpal_bunny", "slf.mud_frog"]},
+      "elite": {"color": "#FF2448", "background": "D02C040A", "types": ["#slf:exp_elite"], "tags": ["slf.orc", "slf.red_hat_goblin"]}
+    },
     "mobs": ["allay", "armadillo", "axolotl", "bat", "bee", "blaze", "bogged", "breeze", "cat", "cave_spider", "chicken", "cod", "copper_golem", "cow", "creaking", "creeper", "dolphin", "drowned", "elder_guardian", "enderman", "endermite", "evoker", "fox", "frog", "ghast", "giant", "glow_squid", "goat", "guardian", "hoglin", "husk", "illusioner", "iron_golem", "magma_cube", "mooshroom", "ocelot", "panda", "parched", "parrot", "phantom", "piglin", "piglin_brute", "pillager", "polar_bear", "pufferfish", "rabbit", "ravager", "salmon", "sheep", "shulker", "silverfish", "skeleton", "slime", "sniffer", "snow_golem", "spider", "squid", "stray", "sulfur_cube", "tadpole", "tropical_fish", "turtle", "vex", "vindicator", "warden", "witch", "wither_skeleton", "wolf", "zoglin", "zombie", "zombie_villager", "zombified_piglin"]
   }
 }
