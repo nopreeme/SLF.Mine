@@ -14,6 +14,9 @@ How worn armour works in 26.2
 
 The art is drawn pixel by pixel as letter grids (one palette letter per pixel), from reference shots of each set. To
 use art made in an editor instead, save it over the PNGs and drop the set from main(); keep the names and the 64x32 layout. tools/render_armor_preview.py draws a player wearing a set, for checking without a client.
+
+After adding a set (its give commands with minecraft:equippable), re-run python tools/gen_showcase.py so the armour
+appears in the showcase plaza; tests/test_showcase.py fails until you do.
 """
 import json, os
 from PIL import Image
