@@ -6,28 +6,8 @@
       {
         "when": "slf.mask_splitblade",
         "model": {
-          "type": "minecraft:select",
-          "property": "minecraft:display_context",
-          "cases": [
-            {
-              "when": "gui",
-              "model": {
-                "type": "minecraft:model",
-                "model": "slf:item/mask_splitblade"
-              }
-            },
-            {
-              "when": "head",
-              "model": {
-                "type": "minecraft:model",
-                "model": "slf:item/splitblade_mask_3d"
-              }
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "slf:item/mask_splitblade"
-          }
+          "type": "minecraft:model",
+          "model": "slf:item/mask_splitblade"
         }
       }
     ],
