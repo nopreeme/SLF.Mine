@@ -1,0 +1,70 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Garren",
+    "color": "#FFAA00"
+  },
+  "external_title": "Red Hoods in the Reeds",
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "width": 200,
+      "contents": [
+        "",
+        {
+          "text": "",
+          "font": "slf:portrait",
+          "color": "white"
+        },
+        {
+          "text": "\n \n \n \n \n \n "
+        }
+      ]
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": [
+        {
+          "text": "Garren's quest: ",
+          "color": "gray"
+        },
+        {
+          "text": "Red Hoods in the Reeds",
+          "color": "gold",
+          "bold": true
+        },
+        {
+          "text": "\nShow Tomic's journal to Guard Halvor, then lead a patrol into the marsh at nightfall.",
+          "color": "#B4C8DC"
+        },
+        {
+          "text": "\nReward: 400 EXP, Unknown Sigil Banner, Redcap Iron Axe, 125 Mahni",
+          "color": "#8FE4FF"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "label": {
+        "text": "Accept",
+        "color": "#55FF55"
+      },
+      "tooltip": "Accept \"Red Hoods in the Reeds\"",
+      "width": 120,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.quest set 17"
+      }
+    }
+  ],
+  "columns": 1,
+  "exit_action": {
+    "label": "Not now",
+    "width": 120
+  },
+  "can_close_with_escape": true,
+  "pause": false,
+  "after_action": "close"
+}

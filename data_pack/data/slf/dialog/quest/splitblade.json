@@ -1,0 +1,77 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Garren",
+    "color": "#FFAA00"
+  },
+  "external_title": "Splitblade Set",
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "width": 200,
+      "contents": [
+        "",
+        {
+          "text": "",
+          "font": "slf:portrait",
+          "color": "white"
+        },
+        {
+          "text": "\n \n \n \n \n \n "
+        }
+      ]
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": {
+        "text": "“Ore's flowing again. Now let's get you dressed for what comes next. Those Redcaps carry blades - I can make leather that turns a blade, from Mud Frog skin.”"
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": [
+        {
+          "text": "Garren's quest: ",
+          "color": "gray"
+        },
+        {
+          "text": "Splitblade Set",
+          "color": "gold",
+          "bold": true
+        },
+        {
+          "text": "\nHunt Mud Frogs in the Diremarsh and bring 4 Mud Frog Skins. Their mud turns swords - use something blunt.",
+          "color": "#B4C8DC"
+        },
+        {
+          "text": "\nReward: 250 EXP, Splitblade Leather Set (body, pants, mask), 50 Mahni",
+          "color": "#8FE4FF"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "label": {
+        "text": "Accept",
+        "color": "#55FF55"
+      },
+      "tooltip": "Accept \"Splitblade Set\"",
+      "width": 120,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.quest set 15"
+      }
+    }
+  ],
+  "columns": 1,
+  "exit_action": {
+    "label": "Not now",
+    "width": 120
+  },
+  "can_close_with_escape": true,
+  "pause": false,
+  "after_action": "close"
+}

@@ -23,23 +23,15 @@
     "_about": "The action-bar status line (slf:player/hud). Each segment is a pill: an icon, then text and live scores. 'reserve' is the widest text the pill must fit: sized from SLF's real limits (EXP needed tops out at 5000, focus thresholds at 8000, mana stays under 10000). 'states' are checked top to bottom; the first whose condition matches is shown (players without a class or with the status line hidden get no pills, but still get the bars and notices).",
     "font": "chunky",
     "gap": 3,
-    "pill": {
-      "pill_shape": "angled",
-      "pill_border": "glow",
-      "pill_fill_mode": "gradient",
-      "pill_fill": "#0C1A30",
-      "pill_outline": "#5ADCFF",
-      "pill_opacity": 82,
-      "decoration": "corner nubs"
-    },
+    "pill": {"pill_shape": "angled", "pill_border": "glow", "pill_fill_mode": "gradient", "pill_fill": "#0C1A30", "pill_outline": "#5ADCFF", "pill_opacity": 82, "decoration": "corner nubs"},
     "segments": {
-      "level":   {"icon": "star",   "color": "#BEF5FF", "parts": ["Lv ", {"score": "slf.level"}], "reserve": "Lv 150"},
-      "exp":     {"icon": "flask",  "color": "#A6FF4D", "parts": [{"score": "slf.exp"}, "/", {"score": "slf.exp_next"}], "reserve": "9999/9999"},
-      "focus":   {"icon": "focus",  "color": "#7FE8FF", "parts": [{"score": "slf.sp"}, "/", {"score": "slf.threshold"}], "reserve": "9999/9999"},
-      "points":  {"icon": "points", "color": "#FFD648", "parts": [{"score": "slf.sp_points"}], "reserve": "9999"},
-      "mahni":   {"icon": "coin",   "color": "#FFAA00", "parts": [{"score": "slf.mahni"}, " M"], "reserve": "999999 M"},
-      "standby": {"icon": "none",   "color": "#FF8CF0", "parts": ["STANDBY"], "reserve": "STANDBY"},
-      "max":     {"icon": "none",   "color": "#FFD648", "parts": ["MAX"], "reserve": "MAX"}
+      "level": {"icon": "star", "color": "#BEF5FF", "parts": ["Lv ", {"score": "slf.level"}], "reserve": "Lv 150"},
+      "exp": {"icon": "flask", "color": "#A6FF4D", "parts": [{"score": "slf.exp"}, "/", {"score": "slf.exp_next"}], "reserve": "9999/9999"},
+      "focus": {"icon": "focus", "color": "#7FE8FF", "parts": [{"score": "slf.sp"}, "/", {"score": "slf.threshold"}], "reserve": "9999/9999"},
+      "points": {"icon": "points", "color": "#FFD648", "parts": [{"score": "slf.sp_points"}], "reserve": "9999"},
+      "mahni": {"icon": "coin", "color": "#FFAA00", "parts": [{"score": "slf.mahni"}, " M"], "reserve": "999999 M"},
+      "standby": {"icon": "none", "color": "#FF8CF0", "parts": ["STANDBY"], "reserve": "STANDBY"},
+      "max": {"icon": "none", "color": "#FFD648", "parts": ["MAX"], "reserve": "MAX"}
     },
     "states": [
       {"when": "unless entity @s[tag=slf.class_chosen,tag=!slf.hud_off]", "show": []},
@@ -54,14 +46,26 @@
     "_about": "Short messages shown in place of the status line for a few seconds. Show one with: function slf:ui/notice/<name> (set slf.notice_v first for notices that print it). English only: the pixel font has no Japanese.",
     "seconds": 3,
     "list": {
-      "mahni":       {"_about": "Mahni purse picked up", "icon": "coin", "color": "#FFAA00", "parts": ["+", {"score": "slf.notice_v"}, " Mahni"], "reserve": "+9999 Mahni"},
-      "orcs":        {"_about": "Orc kills for the Guard Captain", "icon": "sword", "color": "#FFD648", "parts": ["Orcs ", {"score": "slf.q.orcs"}, "/2"], "reserve": "Orcs 9/2"},
-      "goblins":     {"_about": "Goblin kills for the Guard Captain", "icon": "sword", "color": "#FFD648", "parts": ["Goblins ", {"score": "slf.q.goblins"}, "/5"], "reserve": "Goblins 9/5"},
-      "cows":        {"_about": "Cows brought home (The Missing Herd)", "icon": "points", "color": "#FFD648", "parts": ["Cows home ", {"score": "slf.notice_v"}, "/3"], "reserve": "Cows home 9/3"},
-      "watch":       {"_about": "The Night Watch timer", "icon": "clock", "color": "#7FE8FF", "parts": ["On watch ", {"score": "slf.q.watch_t"}, "/45 s"], "reserve": "On watch 45/45 s"},
-      "watch_away":  {"_about": "Too far from Guard Halvor", "icon": "clock", "color": "#7FE8FF", "parts": ["Stand the watch near Guard Halvor"], "reserve": "Stand the watch near Guard Halvor"},
-      "marsh_quake": {"_about": "The Mud Digger's quake", "icon": "none", "color": "#7CE07C", "parts": ["The marsh quakes - you are stuck in the mud!"], "reserve": "The marsh quakes - you are stuck in the mud!"},
-      "marsh_stuck": {"_about": "Walking into the Diremarsh mud", "icon": "none", "color": "#7CE07C", "parts": ["The marsh grips your legs - find solid ground"], "reserve": "The marsh grips your legs - find solid ground"}
+      "mahni": {"_about": "Mahni purse picked up", "icon": "coin", "color": "#FFAA00", "parts": ["+", {"score": "slf.notice_v"}, " Mahni"], "reserve": "+9999 Mahni"},
+      "orcs": {"_about": "Orc kills for the Guard Captain", "icon": "sword", "color": "#FFD648", "parts": ["Orcs ", {"score": "slf.q.orcs"}, "/2"], "reserve": "Orcs 9/2"},
+      "goblins": {"_about": "Goblin kills for the Guard Captain", "icon": "sword", "color": "#FFD648", "parts": ["Goblins ", {"score": "slf.q.goblins"}, "/5"], "reserve": "Goblins 9/5"},
+      "cows": {"_about": "Cows brought home (The Missing Herd)", "icon": "points", "color": "#FFD648", "parts": ["Cows home ", {"score": "slf.notice_v"}, "/3"], "reserve": "Cows home 9/3"},
+      "watch": {"_about": "The Night Watch timer", "icon": "clock", "color": "#7FE8FF", "parts": ["On watch ", {"score": "slf.q.watch_t"}, "/45 s"], "reserve": "On watch 45/45 s"},
+      "watch_away": {"_about": "Too far from Guard Halvor", "icon": "clock", "color": "#7FE8FF", "parts": ["Stand the watch near Guard Halvor"], "reserve": "Stand the watch near Guard Halvor"},
+      "marsh_quake": {
+        "_about": "The Mud Digger's quake",
+        "icon": "none",
+        "color": "#7CE07C",
+        "parts": ["The marsh quakes - you are stuck in the mud!"],
+        "reserve": "The marsh quakes - you are stuck in the mud!"
+      },
+      "marsh_stuck": {
+        "_about": "Walking into the Diremarsh mud",
+        "icon": "none",
+        "color": "#7CE07C",
+        "parts": ["The marsh grips your legs - find solid ground"],
+        "reserve": "The marsh grips your legs - find solid ground"
+      }
     }
   },
 
@@ -78,8 +82,53 @@
     "padding": 2,
     "edge": "#5ADCFF",
     "label_color": "#E6F4FF",
-    "hp":  {"label": "HP",  "colors": {"hp": "#FF4678", "poisoned": "#78CD3C", "withered": "#6A5A78", "frozen": "#8CD7FF", "absorbing": "#FFCD46"}},
+    "hp": {"label": "HP", "colors": {"hp": "#FF4678", "poisoned": "#78CD3C", "withered": "#6A5A78", "frozen": "#8CD7FF", "absorbing": "#FFCD46"}},
     "stm": {"label": "STM", "colors": {"stm": "#FFC83C", "stm_low": "#FF6A3A", "stm_hunger": "#9CC83C"}, "sprint_below": 6},
-    "mp":  {"label": "MP",  "colors": {"mp": "#4C9BFF"}}
+    "mp": {"label": "MP", "colors": {"mp": "#4C9BFF"}}
+  },
+
+  "areas": {
+    "_about": "A Holo banner when a player enters a town or a region. Towns: an admin stands in the middle and runs /function slf:area/set/<town>; the banner shows within 'radius' blocks. Regions: the vanilla biomes listed, plus 'custom_biome' once the pack's own biomes exist (optional until then). Towns are checked first, so a town inside a forest wins. English only: the pixel font has no Japanese.",
+    "enabled": true,
+    "check_every": 10,
+    "cooldown_seconds": 60,
+    "town_hold": 8,
+    "times": [10, 70, 20],
+    "top": -44,
+    "sound": "minecraft:block.amethyst_block.chime",
+    "accent": "#8FE4FF",
+    "name_color": "#BEF5FF",
+    "caption_color": "#DCF6FF",
+    "list": {
+      "firstia": {"kind": "town", "name": "Firstia", "caption": "Town of Beginnings", "radius": 48},
+      "secondil": {"kind": "town", "name": "Secondil", "caption": "Gateway to the Diremarsh", "radius": 48},
+      "rampant_forest": {
+        "kind": "biome",
+        "name": "Rampant Forest",
+        "caption": "Between Firstia and Secondil",
+        "biomes": ["#minecraft:is_forest", "#minecraft:is_taiga"],
+        "custom_biome": "slf:rampant_forest",
+        "accent": "#7CE07C"
+      },
+      "diremarsh": {"kind": "biome", "name": "Diremarsh", "caption": "Mind your footing", "biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"], "custom_biome": "slf:diremarsh", "accent": "#9CC83C"}
+    }
+  },
+
+  "mob_panels": {
+    "_about": "A Holo plate over a mob for a few seconds after a player hits it: its name (SLF mobs: 'Goblin Lv.3') and an HP bar with numbers. It rides the mob, so it follows smoothly; the mob's own floating name hides meanwhile. Bosses (tag slf.boss) keep their boss bars instead. 'mobs' leaves out mounts (a panel would take the saddle), villagers (NPCs), the Wither and the Ender Dragon. thresholds: % of max HP where the bar turns to the next color.",
+    "enabled": true,
+    "seconds": 5,
+    "bar_width": 42,
+    "bar_height": 6,
+    "font": "slim",
+    "scale": 0.6,
+    "y": 0.2,
+    "background": "C00A162A",
+    "edge": "#5ADCFF",
+    "name_color": "#BEF5FF",
+    "number_color": "#E6F4FF",
+    "colors": {"high": "#5AE68C", "mid": "#FFD24A", "low": "#FF5A5A"},
+    "thresholds": [50, 25],
+    "mobs": ["allay", "armadillo", "axolotl", "bat", "bee", "blaze", "bogged", "breeze", "cat", "cave_spider", "chicken", "cod", "copper_golem", "cow", "creaking", "creeper", "dolphin", "drowned", "elder_guardian", "enderman", "endermite", "evoker", "fox", "frog", "ghast", "giant", "glow_squid", "goat", "guardian", "hoglin", "husk", "illusioner", "iron_golem", "magma_cube", "mooshroom", "ocelot", "panda", "parched", "parrot", "phantom", "piglin", "piglin_brute", "pillager", "polar_bear", "pufferfish", "rabbit", "ravager", "salmon", "sheep", "shulker", "silverfish", "skeleton", "slime", "sniffer", "snow_golem", "spider", "squid", "stray", "sulfur_cube", "tadpole", "tropical_fish", "turtle", "vex", "vindicator", "warden", "witch", "wither_skeleton", "wolf", "zoglin", "zombie", "zombie_villager", "zombified_piglin"]
   }
 }

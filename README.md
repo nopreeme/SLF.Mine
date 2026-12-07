@@ -498,6 +498,8 @@ facing you:
 |---|---|
 | `/function slf:wanderer/set_firstia_inn` | Marks where Wanderers wake from the dream |
 | `/function slf:wanderer/set_forest` | Marks the Rampant Forest's centre; Wanderers start within 64 blocks |
+| `/function slf:area/set/<town>` | Marks the town's centre for its area banner (`firstia`, `secondil`); `slf:area/remove/<town>` undoes it |
+| `/function slf:area/banner/<area>` | Shows you an area's banner, to check how it looks |
 | `/function slf:altar/place` | Builds the Altar of Awakening four blocks south of you (otherwise it rises on its own) |
 | `/function slf:altar/remove` | Retires the altar; a new one rises when someone needs it |
 | `/function slf:admin/reset_player` | Wipes your own SLF progress |
@@ -562,7 +564,8 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_mob_models.py` | Mob bodies and heads, and the newer item icons |
 | `tools/gen_skill_passives.py` | Skill bonuses and `SKILL_EFFECTS.md` |
 | `tools/gen_item_textures.py` | The flat item textures (placeholders: hand-made pixel art is very welcome) |
-| `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status line (`slf:player/hud`), notices and the HP / MP / STM bars (`slf:ui/*`) |
+| `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status line (`slf:player/hud`), notices, the HP / MP / STM bars (`slf:ui/*`) area banners (`slf:area/*`) and mob health panels (`slf:ui/panel/*`) |
+| `tools/gen_dialogs.py` | Quest-giver dialog windows from `tools/dialogs.json`, with NPC portraits (`slf:dialog/offer/*`) |
 | `weapons/tools/java_build.py` | Everything under `weapons/java_out/` |
 
 ### Tests
@@ -572,7 +575,7 @@ python -m unittest discover tests
 ```
 
 These read files only and take seconds. `tests/live/` starts a real 26.2 server, logs a real player in and plays
-through the pack (131 tests, about 8 minutes); see [tests/live/README.md](tests/live/README.md).
+through the pack (141 tests, about 8 minutes); see [tests/live/README.md](tests/live/README.md).
 
 ---
 

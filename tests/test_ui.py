@@ -283,6 +283,133 @@ class TestBars(unittest.TestCase):
         self.assertIn("as @a run function slf:ui/second", tick)
 
 
+class TestAreas(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cfg = gen_ui.load_config()
+        cls.areas = gen_ui.area_list(cls.cfg)
+
+    def banners(self):
+        return [gen_ui.AreaBanner(self.cfg, i, k, raw) for i, (k, raw) in enumerate(self.areas)]
+
+    def test_banner_fonts_are_valid(self):
+        for name in ("banner", "banner_caption", "banner_name"):
+            for p in font(name)["providers"]:
+                if p["type"] == "bitmap":
+                    self.assertLessEqual(p["ascent"], p["height"], f"{name}: {p['file']}")
+                    self.assertGreaterEqual(p["ascent"], 0, f"{name}: {p['file']}")
+                    img = image(texture(p["file"]))
+                    self.assertEqual(img.height, p["height"] * len(p["chars"]), f"{name}: {p['file']}")
+
+    def test_subtitle_is_exactly_the_banner_wide(self):
+        """The game centres the subtitle by its width: it must equal the art's width, and the lines must land
+        where the art expects them."""
+        adv = gen_ui.shifts.space_advances()
+        for b in self.banners():
+            x, starts = 0, []
+            for part in b.component()["extra"]:
+                first = None
+                for ch in part["text"]:
+                    if ch == b.char:
+                        x += b.bg_adv
+                    elif ch in adv and ch != " ":
+                        x += adv[ch]
+                    else:
+                        font = gen_ui.banner_art.NAME_FONT if part["font"] == gen_ui.NAME_ID \
+                            else gen_ui.banner_art.CAPTION_FONT
+                        first = x if first is None else first
+                        x += gen_ui.fonts.char_advance(ch, font)
+                if first is not None:
+                    starts.append(first)
+            self.assertEqual(x, b.width, b.key)
+            self.assertEqual(starts, [line.x for line in b.lines], b.key)
+
+    def test_banners_fit_the_screen(self):
+        """At GUI scale 4 on a 1920x1080 screen the GUI is 480 px wide; a subtitle is drawn at 2x."""
+        for b in self.banners():
+            self.assertLessEqual(b.width * 2, 480, f"{b.key}: shorten its name or caption")
+
+    def test_towns_are_checked_before_biomes(self):
+        kinds = [raw["kind"] for _, raw in self.areas]
+        self.assertEqual(kinds, sorted(kinds, key=lambda k: k != "town"))
+        which = (FN / "area" / "which.mcfunction").read_text(encoding="utf-8")
+        returns = [int(n) for n in re.findall(r"run return (\d+)", which)]
+        self.assertEqual(sorted(set(returns)), list(range(1, len(self.areas) + 1)))
+        self.assertTrue(which.rstrip().endswith("return 0"))
+
+    def test_every_area_has_its_functions(self):
+        for key, raw in self.areas:
+            self.assertTrue((FN / "area" / "banner" / f"{key}.mcfunction").exists(), key)
+            if raw["kind"] == "town":
+                self.assertTrue((FN / "area" / "set" / f"{key}.mcfunction").exists(), key)
+                self.assertTrue((FN / "area" / "remove" / f"{key}.mcfunction").exists(), key)
+            else:
+                tag = json.loads((ROOT / "data_pack" / "data" / "slf" / "tags" / "worldgen" / "biome" / "area" /
+                                  f"{key}.json").read_text(encoding="utf-8"))
+                self.assertIn({"id": raw["custom_biome"], "required": False}, tag["values"],
+                              f"{key}: the custom biome must be optional until it exists")
+
+    def test_area_check_runs(self):
+        tick = (FN / "ui" / "tick.mcfunction").read_text(encoding="utf-8")
+        self.assertIn("function slf:area/tick", tick)
+        load = (FN / "ui" / "load.mcfunction").read_text(encoding="utf-8")
+        for obj in ("slf.area", "slf.area_last", "slf.area_time"):
+            self.assertIn(f"scoreboard objectives add {obj} dummy", load)
+
+
+class TestMobPanels(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cfg = gen_ui.load_config()
+        cls.panel = gen_ui.Panel(cls.cfg)
+
+    def test_panel_font_is_valid(self):
+        for p in font("panel")["providers"]:
+            if p["type"] == "bitmap":
+                self.assertLessEqual(p["ascent"], p["height"], p["file"])
+                self.assertEqual(image(texture(p["file"])).height, p["height"] * len(p["chars"]), p["file"])
+
+    def test_every_fill_returns_to_its_start(self):
+        adv = gen_ui.shifts.space_advances()
+        for tint in self.panel.tints:
+            for k in range(self.panel.inner + 1):
+                x, covered = 0, set()
+                for ch in self.panel.fill(tint, k):
+                    if ch in adv:
+                        x += adv[ch]
+                    else:
+                        i = (ord(ch) - gen_ui.PANEL_FILL_BASE) % 8
+                        w = gen_ui.bar_art.PIECES[i]
+                        covered |= set(range(x, x + w)); x += w + 1
+                self.assertEqual((x, covered), (0, set(range(k))), f"{tint} {k}")
+
+    def test_mob_list_leaves_out_mounts_npcs_and_bosses(self):
+        mobs = set(self.cfg["mob_panels"]["mobs"])
+        for m in ("horse", "donkey", "mule", "llama", "trader_llama", "camel", "camel_husk", "pig", "strider",
+                  "skeleton_horse", "zombie_horse", "happy_ghast", "nautilus", "zombie_nautilus", "villager",
+                  "wandering_trader", "wither", "ender_dragon", "player", "armor_stand"):
+            self.assertNotIn(m, mobs)
+        tag = json.loads((ROOT / "data_pack" / "data" / "slf" / "tags" / "entity_type" / "ui" / "panel_mobs.json")
+                         .read_text(encoding="utf-8"))
+        self.assertEqual(tag["values"], [f"minecraft:{m}" for m in self.cfg["mob_panels"]["mobs"]])
+
+    def test_hit_advancement_uses_the_26_entity_type_key(self):
+        """26.x entity predicates name the type 'minecraft:entity_type' (plain 'type' fails to load)."""
+        adv = json.loads((ROOT / "data_pack" / "data" / "slf" / "advancement" / "ui" / "hit_mob.json")
+                         .read_text(encoding="utf-8"))
+        pred = adv["criteria"]["hit"]["conditions"]["entity"][0]["predicate"]
+        self.assertEqual(pred, {"minecraft:entity_type": "#slf:ui/panel_mobs"})
+
+    def test_panel_text_slots_match_the_functions(self):
+        t = self.panel.text()["extra"]
+        self.assertEqual((t[0]["text"], t[3]["text"], t[5]["text"]), ("", "", ""))
+        write = (FN / "ui" / "panel" / "write.mcfunction").read_text(encoding="utf-8")
+        self.assertIn("text.extra[3].text", write)
+        self.assertIn("text.extra[5].text", write)
+        self.assertIn("text.extra[0] set from storage slf:ui panel.name",
+                      (FN / "ui" / "panel" / "create.mcfunction").read_text(encoding="utf-8"))
+
+
 class TestTextures(unittest.TestCase):
     def test_every_status_icon_is_holo(self):
         """Half, blinking, hardcore, poisoned... hearts and the food/armor/air icons all exist, so the game never

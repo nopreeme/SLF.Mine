@@ -6,7 +6,7 @@
 
 See tests/live/README.md. One server is started for the whole module.
 """
-import os, re, sys, time, unittest
+import json, math, os, re, sys, time, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import LiveServer, REPO, PORT
@@ -1487,6 +1487,51 @@ class Diremarsh(Base):
         self.assertGreaterEqual(full - plain, 2, (bare, full, plain))                               # the full set takes about half off a blade's hit
 
 
+class AreaBanners(Base):
+    """slf:area/*: towns marked in the world, regions by biome, a banner once per entry."""
+
+    def tearDown(self):
+        S.cmd("kill @e[type=minecraft:marker,tag=slf.area]")
+        S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 minecraft:plains")
+
+    def area(self): S.wait_ticks(14); return S.score("slf.area")
+
+    def test_town_banner_shows_once_and_releases(self):
+        S.platform(); S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 minecraft:plains")
+        x, _, z = [int(float(v)) for v in re.findall(r"(-?[\d.]+)d", S.cmd(f"data get entity {S.player} Pos"))]
+        at = lambda dx: S.cmd(f"tp {S.player} {x + dx}.5 200 {z}.5")   # noqa: E731  (same height as the marker)
+        self.assertEqual(self.area(), 0)
+        S.as_player("function slf:area/set/firstia")
+        self.assertEqual(self.area(), 1)
+        self.assertEqual(S.score("slf.area_last"), 1, "entering Firstia showed no banner")
+        shown = S.score("slf.area_time")
+        at(64)                                                # past the radius (48) and the hold (8)
+        self.assertEqual(self.area(), 0)
+        at(0)                                                 # back within the cooldown: no second banner
+        self.assertEqual(self.area(), 1)
+        self.assertEqual(S.score("slf.area_time"), shown, "the banner showed again within the cooldown")
+        at(52)                                                # inside radius + hold: still in town
+        self.assertEqual(self.area(), 1)
+        at(0)
+
+    def test_region_banner_from_biome(self):
+        S.platform(); S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 minecraft:swamp")
+        self.assertEqual(self.area(), 4)                      # the Diremarsh
+        self.assertEqual(S.score("slf.area_last"), 4)
+        S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 minecraft:birch_forest")
+        self.assertEqual(self.area(), 3)                      # the Rampant Forest (any forest)
+
+    def test_town_wins_over_region(self):
+        S.platform(); S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 minecraft:swamp")
+        S.as_player("function slf:area/set/secondil")
+        self.assertEqual(self.area(), 2)
+
+    def test_banners_and_admin_functions_run(self):
+        for fn in ("area/banner/firstia", "area/banner/secondil", "area/banner/rampant_forest", "area/banner/diremarsh",
+                   "area/set/firstia", "area/remove/firstia"):
+            out = S.as_player(f"function slf:{fn}")
+            self.assertNotIn("Unknown", out, fn)
+            self.assertNotIn("rror", out, fn)
 class HoloUI(Base):
     """slf:player/hud, slf:ui/*: the bars, their redraws and notices (what the screen shows is checked offline by
     tests/test_ui.py; here: that the commands, macros and storage work on a real server)."""
@@ -1533,6 +1578,82 @@ class HoloUI(Base):
         for fn in ("player/hud", "ui/bars", "ui/second", "ui/notice/mahni", "ui/notice/watch_away"):
             out = S.as_player(f"function slf:{fn}")
             self.assertNotIn("rror", out, fn); self.assertNotIn("Unknown", out, fn)
+
+
+class MobPanels(Base):
+    """slf:ui/panel/*: a hit mob gets a Holo plate (a text_display riding it) with its name and HP, for a few seconds."""
+
+    def tearDown(self):
+        S.cmd("kill @e[tag=slf.test]"); S.cmd("kill @e[tag=slf.mob]"); S.cmd("kill @e[type=minecraft:text_display,tag=slf.ui.panel]")
+
+    def panel_text(self, mob):
+        return S.cmd(f"execute as {mob} on passengers if entity @s[tag=slf.ui.panel] run data get entity @s text")
+
+    def test_hit_zombie_gets_a_panel_that_follows_hp_and_goes_away(self):
+        S.platform()
+        S.as_player('summon minecraft:zombie ~3 ~ ~ {NoAI:1b,PersistenceRequired:1b,Tags:["slf.test"]}'); S.wait_ticks(3)
+        z = "@n[type=minecraft:zombie,tag=slf.test]"
+        self.assertIn("Applied", S.as_player(f"damage {z} 5 minecraft:player_attack by @s")); S.wait_ticks(3)
+        self.assertIn("slf.ui.has_panel", S.cmd(f"tag {z} list"))
+        text = self.panel_text(z)
+        self.assertIn("entity.minecraft.zombie", text)
+        self.assertIn(" 15/20", text)
+        S.wait_ticks(12)                                                                   # past the hurt cooldown
+        S.as_player(f"damage {z} 6 minecraft:player_attack by @s"); S.wait_ticks(3)        # (zombies have armor)
+        health = float(re.search(r"([\d.]+)f", S.cmd(f"data get entity {z} Health")).group(1))
+        self.assertIn(f" {math.ceil(health)}/20", self.panel_text(z))
+        self.assertIn("panel_fill", S.cmd("data get storage slf:ui p") + "panel_fill")      # storage in use
+        S.wait_ticks(20 * 6 + 10)                                                          # 5 s after the last hit
+        self.assertNotIn("slf.ui.has_panel", S.cmd(f"tag {z} list"))
+        self.assertIn("No entity", S.cmd("data get entity @n[type=minecraft:text_display,tag=slf.ui.panel] text"))
+
+    def test_slf_mob_shows_its_level_name_and_hides_the_floating_name_meanwhile(self):
+        S.platform(); S.as_player("function slf:test/mob/goblin"); S.wait_ticks(3)
+        g = "@n[tag=slf.goblin]"
+        self.assertIn("1b", S.cmd(f"data get entity {g} CustomNameVisible"))
+        S.as_player(f"damage {g} 1 minecraft:player_attack by @s"); S.wait_ticks(3)
+        self.assertRegex(self.panel_text(g), r"Goblin Lv\.\d+")
+        self.assertNotIn("1b", S.cmd(f"data get entity {g} CustomNameVisible"))           # hidden (the game omits 0b)
+        S.as_player(f"function slf:ui/panel/remove"); S.cmd(f"execute as {g} run function slf:ui/panel/remove")
+        self.assertIn("1b", S.cmd(f"data get entity {g} CustomNameVisible"))
+
+    def test_panel_of_a_killed_mob_is_cleaned_up(self):
+        S.platform()
+        S.as_player('summon minecraft:skeleton ~3 ~ ~ {NoAI:1b,PersistenceRequired:1b,Tags:["slf.test"]}'); S.wait_ticks(3)
+        sk = "@n[type=minecraft:skeleton,tag=slf.test]"
+        S.as_player(f"damage {sk} 2 minecraft:player_attack by @s"); S.wait_ticks(3)
+        self.assertNotIn("No entity", S.cmd("data get entity @n[type=minecraft:text_display,tag=slf.ui.panel] text"))
+        S.as_player(f"damage {sk} 1000 minecraft:player_attack by @s"); S.wait_ticks(12)
+        self.assertIn("No entity", S.cmd("data get entity @n[type=minecraft:text_display,tag=slf.ui.panel] text"))
+
+    def test_no_panel_on_bosses_or_villagers(self):
+        S.platform()
+        S.as_player('summon minecraft:villager ~3 ~ ~ {NoAI:1b,Tags:["slf.test"]}'); S.wait_ticks(3)
+        S.as_player("damage @n[type=minecraft:villager,tag=slf.test] 1 minecraft:player_attack by @s"); S.wait_ticks(3)
+        self.assertNotIn("slf.ui.has_panel", S.cmd("tag @n[type=minecraft:villager,tag=slf.test] list"))
+        S.as_player('summon minecraft:zombie ~-3 ~ ~ {NoAI:1b,Tags:["slf.test","slf.boss"]}'); S.wait_ticks(3)
+        S.as_player("damage @n[type=minecraft:zombie,tag=slf.boss] 1 minecraft:player_attack by @s"); S.wait_ticks(3)
+        self.assertNotIn("slf.ui.has_panel", S.cmd("tag @n[type=minecraft:zombie,tag=slf.boss] list"))
+
+
+class QuestDialogs(Base):
+    """slf:dialog/offer/*: quest offers open as dialog windows (tools/gen_dialogs.py)."""
+
+    def test_every_quest_dialog_opens_for_a_player(self):
+        offers = json.load(open(os.path.join(REPO, "tools", "dialogs.json"), encoding="utf-8"))["offers"]
+        for oid in offers:
+            with self.subTest(oid):
+                self.assertIn("Displayed dialog", S.cmd(f"dialog show {S.player} slf:quest/{oid}"))
+        S.cmd(f"dialog clear {S.player}")
+
+    def test_offer_opens_the_window_and_leaves_a_record_with_open_and_accept(self):
+        mark = S.bot.mark(); S.as_player("function slf:dialog/offer/outskirts"); S.wait_ticks(4)
+        chat = S.bot.chat_since(mark); clicks = S.bot.clicks_since(mark)
+        self.assertTrue(any("Clearing the Outskirts" in c for c in chat), chat)
+        self.assertTrue(any(cmd == "/trigger slf.quest set 2" for _, cmd in clicks), clicks)
+        self.assertIn("Cleared dialog", S.cmd(f"dialog clear {S.player}"))
+        S.as_player("trigger slf.quest set 2"); S.wait_ticks(3)
+        self.assertEqual(S.score("slf.q.outskirts"), 1)
 
 
 class WeaponsPack(Base):

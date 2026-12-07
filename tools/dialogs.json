@@ -1,0 +1,389 @@
+{
+  "_about": "Quest-giver dialogs (tools/gen_dialogs.py). Each offer opens as a window with the NPC's portrait, what they say, the quest card and buttons; a button runs /trigger slf.quest set <trigger>, the same as the old [Accept] links. Show one with: function slf:dialog/offer/<id>. Speech can be any language (the game's own font).",
+  "npcs": {
+    "bartender": {
+      "name": "Bartender",
+      "color": "#FFFF55"
+    },
+    "borric": {
+      "name": "Old Borric",
+      "color": "#AAAAAA"
+    },
+    "elder": {
+      "name": "Town Elder",
+      "color": "#FFAA00"
+    },
+    "farmer": {
+      "name": "Distressed Farmer",
+      "color": "#FFFF55"
+    },
+    "garren": {
+      "name": "Garren",
+      "color": "#FFAA00"
+    },
+    "guard_captain": {
+      "name": "Guard Captain",
+      "color": "#55FFFF"
+    },
+    "halvor": {
+      "name": "Guard Halvor",
+      "color": "#55FFFF"
+    },
+    "lysa": {
+      "name": "Lysa",
+      "color": "#FF55FF"
+    },
+    "marrow": {
+      "name": "Innkeeper Marrow",
+      "color": "#FFAA00"
+    }
+  },
+  "offers": {
+    "bar_truth": {
+      "npc": "bartender",
+      "speech": [
+        "So, you sat through Borric. The marsh story - the humming at the deep pools. Truth, or drink talking?"
+      ],
+      "kind": "",
+      "quest": "",
+      "objective": "",
+      "reward": "",
+      "buttons": [
+        {
+          "label": "It's true",
+          "trigger": 12,
+          "color": "#55FF55",
+          "tooltip": "The humming is real"
+        },
+        {
+          "label": "It's nonsense",
+          "trigger": 13,
+          "color": "#FF5555",
+          "tooltip": "Just Borric's drinking"
+        }
+      ]
+    },
+    "bar": {
+      "npc": "borric",
+      "speech": [
+        "Sit, sit! You want a story? I've got a hundred. The bartender pays anyone who can tell which ones are true."
+      ],
+      "kind": "Quest",
+      "quest": "Bar Talk",
+      "objective": "Listen to three of Old Borric's stories, then confirm or deny the marsh rumor to the Bartender.",
+      "reward": "60 EXP, Strong Ale, 20 Mahni",
+      "buttons": [
+        {
+          "label": "Accept",
+          "trigger": 11,
+          "color": "#55FF55",
+          "tooltip": "Accept \"Bar Talk\""
+        }
+      ]
+    },
+    "awaken": {
+      "npc": "elder",
+      "speech": [
+        "Welcome to Firstia, pioneer. Monsters block the trade roads and our medicine runs short."
+      ],
+      "kind": "Quest",
+      "quest": "A Pioneer's Awakening",
+      "objective": "Speak with the Local Alchemist, then gather 5 Wild Herbs.",
+      "reward": "50 EXP, 3 Basic Health Potions",
+      "buttons": [
+        {
+          "label": "Accept",
+          "trigger": 1,
+          "color": "#55FF55",
+          "tooltip": "Accept \"A Pioneer's Awakening\""
+        }
+      ]
+    },
+    "herd": {
+      "npc": "farmer",
+      "speech": [
+        "Pioneer, please! Goblins raided my pastures, drove off my cattle - and they took my daughter!"
+      ],
+      "kind": "Main quest",
+      "quest": "The Missing Herd",
+      "objective": "Find the goblin raiders in the woods, rescue the farmer's daughter, herd 3 cows back to the farm.",
+      "reward": "120 EXP, Fresh Milk Bundle, 30 Mahni",
+      "buttons": [
+        {
+          "label": "Accept",
+          "trigger": 4,
+          "color": "#55FF55",
+          "tooltip": "Accept \"The Missing Herd\""
+        }
+      ]
+    },
+    "delivery": {
+      "npc": "farmer",
+      "speech": [
+        "The bridge is open! Then I have one more favour. My brother Garren runs the armor shop in Secondil - take him this beef?"
+      ],
+      "kind": "Main quest",
+      "quest": "Secondil Supply Delivery",
+      "objective": "Travel through the Rampant Forest to Secondil and deliver the sealed beef to Garren.",
+      "reward": "150 EXP, Basic Armor Piece, unlocks Garren's shop",
+      "buttons": [
+        {
+          "label": "Accept",
+          "trigger": 7,
+          "color": "#55FF55",
+          "tooltip": "Accept \"Secondil Supply Delivery\""
+        }
+      ]
+    },
+    "serpent": {
+      "npc": "farmer",
+      "speech": [
+        "But... those goblins weren't raiding. They were running - from something monstrous deeper in the woods.",
+        "Don't go to Secondil without talking to the Guard Captain. He's locked down the trade bridge because of a beast."
+      ],
+      "kind": "Main quest",
+      "quest": "The Serpent's Shadow",
+      "objective": "Return to the town gates and speak with the Guard Captain about the Rampant Forest bridge.",
+      "reward": "50 EXP",
+      "buttons": [
+        {
+          "label": "Accept",
+          "trigger": 5,
+          "color": "#55FF55",
+          "tooltip": "Accept \"The Serpent's Shadow\""
+        }
+      ]
+    },
+    "outskirts": {
+      "npc": "guard_captain",
+      "speech": [
+        "Goblins have been scouting the western walls, stealing supplies and harassing farmers. I need the gates secured."
+      ],
+      "kind": "Quest",
+      "quest": "Clearing the Outskirts",
+      "objective": "Defeat 5 Goblins.",
+      "reward": "100 EXP, Starter Iron Dagger, 20 Mahni",
+      "buttons": [
+        {
+          "label": "Accept",
+          "trigger": 2,
+          "color": "#55FF55",
+          "tooltip": "Accept \"Clearing the Outskirts\""
+        }
+      ]
+    },
+    "brute": {
+      "npc": "guard_captain",
+      "speech": [
+        "You did well with the goblins. But larger, meaner Orcs have started leading their scouting parties."
+      ],
+      "kind": "Quest",
+      "quest": "The Brute Threat",
+      "objective": "Defeat 2 Orcs near the forest tree line.",
+      "reward": "150 EXP, Beginner Leather Chestplate, 40 Mahni",
+      "buttons": [
+        {
+          "label": "Accept",
+          "trigger": 3,
+          "color": "#55FF55",
+          "tooltip": "Accept \"The Brute Threat\""
+        }
+      ]
+    },
+    "watch": {
+      "npc": "halvor",
+      "speech": [
+        "(quietly) Red-hooded goblins have been seen at the tree line by the marsh. Armed with iron, not wood. I can't spare men - I need eyes, not soldiers."
+      ],
+      "kind": "Quest",
+      "quest": "The Night Watch",
+      "objective": "Stand watch at night near Guard Halvor, report what you see - and do not engage.",
+      "reward": "125 EXP, Guard Issue Cloak, 40 Mahni, Garren's first quest",
+      "buttons": [
+        {
+          "label": "Accept",
+          "trigger": 10,
+          "color": "#55FF55",
+          "tooltip": "Accept \"The Night Watch\""
+        }
+      ]
+    },
+    "antidote": {
+      "npc": "lysa",
+      "speech": [
+        "I'm swamped. Every day more of them stagger in from the forest, poisoned. Could you run these to the inn?"
+      ],
+      "kind": "Quest",
+      "quest": "Antidote Run",
+      "objective": "Deliver 3 Antidote Bundles to Innkeeper Marrow at the inn.",
+      "reward": "100 EXP, 2 Antidotes, 30 Mahni",
+      "buttons": [
+        {
+          "label": "Accept",
+          "trigger": 9,
+          "color": "#55FF55",
+          "tooltip": "Accept \"Antidote Run\""
+        }
+      ]
+    },
+    "bed": {
+      "npc": "marrow",
+      "speech": [
+        "Another pioneer! You look half-dead. Before anything else: rent a room, and lie in the bed so Secondil remembers you."
+      ],
+      "kind": "Quest",
+      "quest": "A Soft Bed at Last",
+      "objective": "Rent a room and lie in a bed to register your respawn point.",
+      "reward": "75 EXP, Secondil respawn point, a meal voucher (Secondil Stew)",
+      "buttons": [
+        {
+          "label": "Accept",
+          "trigger": 8,
+          "color": "#55FF55",
+          "tooltip": "Accept \"A Soft Bed at Last\""
+        }
+      ]
+    },
+    "miner": {
+      "npc": "garren",
+      "speech": [
+        "(quietly) Tomic's mined the marsh for me two years. He didn't come back from his last run. That was three days ago."
+      ],
+      "kind": "Garren's quest",
+      "quest": "The Missing Miner",
+      "objective": "Search the marsh's eastern reach for Tomic. Bring back whatever you find.",
+      "reward": "300 EXP, Iron Pickaxe (Reinforced), 100 Mahni",
+      "buttons": [
+        {
+          "label": "Accept",
+          "trigger": 16,
+          "color": "#55FF55",
+          "tooltip": "Accept \"The Missing Miner\""
+        }
+      ]
+    },
+    "pickaxe": {
+      "npc": "garren",
+      "speech": [
+        "Ore from the Diremarsh has slowed to a trickle and my miners come back shaken - or not at all. I need someone who can work."
+      ],
+      "kind": "Garren's quest",
+      "quest": "The Iron Pickaxe",
+      "objective": "Take Garren's pickaxe to the Diremarsh (west, the swamps) and bring back 5 raw iron. Be back before dusk.",
+      "reward": "200 EXP, Basic Iron Chestplate, 75 Mahni, the Diremarsh",
+      "buttons": [
+        {
+          "label": "Accept",
+          "trigger": 14,
+          "color": "#55FF55",
+          "tooltip": "Accept \"The Iron Pickaxe\""
+        }
+      ]
+    },
+    "splitblade": {
+      "npc": "garren",
+      "speech": [
+        "Ore's flowing again. Now let's get you dressed for what comes next. Those Redcaps carry blades - I can make leather that turns a blade, from Mud Frog skin."
+      ],
+      "kind": "Garren's quest",
+      "quest": "Splitblade Set",
+      "objective": "Hunt Mud Frogs in the Diremarsh and bring 4 Mud Frog Skins. Their mud turns swords - use something blunt.",
+      "reward": "250 EXP, Splitblade Leather Set (body, pants, mask), 50 Mahni",
+      "buttons": [
+        {
+          "label": "Accept",
+          "trigger": 15,
+          "color": "#55FF55",
+          "tooltip": "Accept \"Splitblade Set\""
+        }
+      ]
+    },
+    "thirdrema": {
+      "npc": "garren",
+      "speech": [
+        "Whatever's organising those Redcaps can't be fought from here. The trail leads west - to Thirdrema. The capital may have answers.",
+        "But the only road goes through the Mud Digger. The Solo Killer. Take the best I've got, and send word if you make it."
+      ],
+      "kind": "Garren's quest",
+      "quest": "Path to Thirdrema",
+      "objective": "Travel to the western edge of the Diremarsh and defeat the Mud Digger.",
+      "reward": "500 EXP, Garren's Plated Vambraces, 200 Mahni, the road to Thirdrema",
+      "buttons": [
+        {
+          "label": "Accept",
+          "trigger": 18,
+          "color": "#55FF55",
+          "tooltip": "Accept \"Path to Thirdrema\""
+        }
+      ]
+    },
+    "reeds": {
+      "npc": "garren",
+      "speech": [],
+      "kind": "Garren's quest",
+      "quest": "Red Hoods in the Reeds",
+      "objective": "Show Tomic's journal to Guard Halvor, then lead a patrol into the marsh at nightfall.",
+      "reward": "400 EXP, Unknown Sigil Banner, Redcap Iron Axe, 125 Mahni",
+      "buttons": [
+        {
+          "label": "Accept",
+          "trigger": 17,
+          "color": "#55FF55",
+          "tooltip": "Accept \"Red Hoods in the Reeds\""
+        }
+      ]
+    },
+    "guardian": {
+      "npc": "guard_captain",
+      "speech": [],
+      "kind": "Main quest",
+      "quest": "The Rampant Forest Guardian",
+      "objective": "Defeat the Ravenous Snake. Recommended: level 10, a party of three.",
+      "reward": "300 EXP, Devourer's Scale, Python White Hair, 100 Mahni",
+      "buttons": [
+        {
+          "label": "Accept",
+          "trigger": 6,
+          "color": "#55FF55",
+          "tooltip": "Accept \"The Rampant Forest Guardian\""
+        }
+      ]
+    },
+    "guardian_again": {
+      "npc": "guard_captain",
+      "speech": [
+        "The Ravenous Snake still holds the bridge to Secondil."
+      ],
+      "kind": "Main quest",
+      "quest": "The Rampant Forest Guardian",
+      "objective": "Defeat the Ravenous Snake. Recommended: level 10, a party of three.",
+      "reward": "300 EXP, Devourer's Scale, Python White Hair, 100 Mahni",
+      "buttons": [
+        {
+          "label": "Accept",
+          "trigger": 6,
+          "color": "#55FF55",
+          "tooltip": "Accept \"The Rampant Forest Guardian\""
+        }
+      ]
+    },
+    "letter": {
+      "npc": "farmer",
+      "speech": [
+        "Garren... is he well? (He takes a sealed letter from a drawer, sets it on the table, and says nothing more.)"
+      ],
+      "kind": "",
+      "quest": "",
+      "objective": "",
+      "reward": "",
+      "buttons": [
+        {
+          "label": "Pick up the letter",
+          "trigger": 19,
+          "color": "#FFFF55",
+          "tooltip": "A Brother's Letter: carry it back across the forest to Garren"
+        }
+      ]
+    }
+  }
+}

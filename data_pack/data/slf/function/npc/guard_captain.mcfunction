@@ -12,6 +12,4 @@ execute if score @s slf.q.brute matches 1 if score @s slf.q.orcs matches 2.. run
 execute if score @s slf.q.brute matches 1 run return run tellraw @s ["",{"text":"[Guard Captain] ","color":"aqua"},{"text":"Orcs down: ","color":"white"},{"score":{"name":"@s","objective":"slf.q.orcs"},"color":"yellow"},{"text":"/2.","color":"white"}]
 execute if score @s slf.q.brute matches 2 run return run tellraw @s ["",{"text":"[Guard Captain] ","color":"aqua"},{"text":"The goblins are scattering, but something bigger has the bridge to Secondil. Get stronger before you go near it.","color":"white"}]
 execute if score @s slf.q.outskirts matches 2 run return run function slf:npc/guard_captain_brute
-tellraw @s ["",{"text":"[Guard Captain] ","color":"aqua"},{"text":"Goblins have been scouting the western walls, stealing supplies and harassing farmers. I need the gates secured.","color":"white"}]
-scoreboard players enable @s slf.quest
-tellraw @s ["",{"text":" Quest: ","color":"gray"},{"text":"Clearing the Outskirts","color":"gold","bold":true},{"text":"  Defeat 5 Goblins.  ","color":"gray"},{"text":"Reward: 100 EXP, Starter Iron Dagger, 20 Mahni  ","color":"dark_gray"},{"text":"[Accept]","color":"green","bold":true,"click_event":{"action":"run_command","command":"/trigger slf.quest set 2"},"hover_event":{"action":"show_text","value":"Accept \"Clearing the Outskirts\""}}]
+function slf:dialog/offer/outskirts

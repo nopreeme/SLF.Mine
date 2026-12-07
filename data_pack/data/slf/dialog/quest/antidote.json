@@ -1,0 +1,77 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Lysa",
+    "color": "#FF55FF"
+  },
+  "external_title": "Antidote Run",
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "width": 200,
+      "contents": [
+        "",
+        {
+          "text": "",
+          "font": "slf:portrait",
+          "color": "white"
+        },
+        {
+          "text": "\n \n \n \n \n \n "
+        }
+      ]
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": {
+        "text": "“I'm swamped. Every day more of them stagger in from the forest, poisoned. Could you run these to the inn?”"
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": [
+        {
+          "text": "Quest: ",
+          "color": "gray"
+        },
+        {
+          "text": "Antidote Run",
+          "color": "gold",
+          "bold": true
+        },
+        {
+          "text": "\nDeliver 3 Antidote Bundles to Innkeeper Marrow at the inn.",
+          "color": "#B4C8DC"
+        },
+        {
+          "text": "\nReward: 100 EXP, 2 Antidotes, 30 Mahni",
+          "color": "#8FE4FF"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "label": {
+        "text": "Accept",
+        "color": "#55FF55"
+      },
+      "tooltip": "Accept \"Antidote Run\"",
+      "width": 120,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.quest set 9"
+      }
+    }
+  ],
+  "columns": 1,
+  "exit_action": {
+    "label": "Not now",
+    "width": 120
+  },
+  "can_close_with_escape": true,
+  "pause": false,
+  "after_action": "close"
+}

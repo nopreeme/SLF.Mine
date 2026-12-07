@@ -1,0 +1,77 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Old Borric",
+    "color": "#AAAAAA"
+  },
+  "external_title": "Bar Talk",
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "width": 200,
+      "contents": [
+        "",
+        {
+          "text": "",
+          "font": "slf:portrait",
+          "color": "white"
+        },
+        {
+          "text": "\n \n \n \n \n \n "
+        }
+      ]
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": {
+        "text": "“Sit, sit! You want a story? I've got a hundred. The bartender pays anyone who can tell which ones are true.”"
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": [
+        {
+          "text": "Quest: ",
+          "color": "gray"
+        },
+        {
+          "text": "Bar Talk",
+          "color": "gold",
+          "bold": true
+        },
+        {
+          "text": "\nListen to three of Old Borric's stories, then confirm or deny the marsh rumor to the Bartender.",
+          "color": "#B4C8DC"
+        },
+        {
+          "text": "\nReward: 60 EXP, Strong Ale, 20 Mahni",
+          "color": "#8FE4FF"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "label": {
+        "text": "Accept",
+        "color": "#55FF55"
+      },
+      "tooltip": "Accept \"Bar Talk\"",
+      "width": 120,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.quest set 11"
+      }
+    }
+  ],
+  "columns": 1,
+  "exit_action": {
+    "label": "Not now",
+    "width": 120
+  },
+  "can_close_with_escape": true,
+  "pause": false,
+  "after_action": "close"
+}
