@@ -435,10 +435,6 @@ ITEMS = {
     "mercenary_twin_blades_icon": ("sword",  (214, 0.10, 0.90), (28, 0.55, 0.42), (0, 0.0, 1.0)),
     # ---- armour
     "helm_battlehorn":          ("horned_helm", STEEL, BONE, (0, 0, 1)),
-    "mask_splitblade":          ("mask",       (190, 0.34, 0.36), (2, 0.72, 0.70), (2, 0.8, 1.0)),
-    "chest_splitblade":         ("chestplate", (190, 0.34, 0.36), (2, 0.72, 0.70), (2, 0.8, 1.0)),
-    "pants_splitblade":         ("leggings",   (190, 0.34, 0.36), (2, 0.72, 0.70), (0, 0, 1)),
-    "boots_splitblade":         ("boots",      (190, 0.34, 0.36), (2, 0.72, 0.70), (0, 0, 1)),
     "helm_lacedaemon":          ("helmet",     (30, 0.62, 0.78), (355, 0.74, 0.70), (0, 0, 1)),
     "belt_lacedaemon":          ("belt",       (30, 0.62, 0.78), (355, 0.74, 0.70), (48, 0.7, 1.0)),
     "helm_guardian":            ("helmet",     (208, 0.26, 0.90), GOLD, (0, 0, 1)),

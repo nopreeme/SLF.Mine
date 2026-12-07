@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "slf:splitblade"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "slf:splitblade"
+   }
+  ]
+ }
+}
