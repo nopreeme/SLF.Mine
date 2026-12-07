@@ -93,6 +93,20 @@ class TestItemDefinitions(unittest.TestCase):
         for f in sorted(ITEM_DEFS.glob("*.json")):
             self.assertIn("fallback", load(f)["model"], f"{f.name}: without a fallback the plain vanilla item has no model")
 
+    def test_no_empty_case_lists(self):
+        """26.2 rejects a select with no cases ("Empty case list") and the item then shows as a checkerboard."""
+        def walk(node, where):
+            if isinstance(node, dict):
+                if "cases" in node:
+                    self.assertTrue(node["cases"], f"{where}: empty case list")
+                for k, v in node.items():
+                    walk(v, f"{where}/{k}")
+            elif isinstance(node, list):
+                for i, v in enumerate(node):
+                    walk(v, f"{where}[{i}]")
+        for f in sorted(ITEM_DEFS.glob("*.json")) + sorted(SLF_ITEM_DEFS.glob("*.json")):
+            walk(load(f), f.name)
+
     def test_3d_items_have_an_inventory_icon(self):
         """A Blockbench model seen in the inventory is often edge-on (a thin line). Like Togetsu, every 3D item model
         sits behind a display_context switch whose "gui" case is a flat icon."""
