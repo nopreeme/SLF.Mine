@@ -498,6 +498,8 @@ facing you:
 |---|---|
 | `/function slf:wanderer/set_firstia_inn` | Marks where Wanderers wake from the dream |
 | `/function slf:wanderer/set_forest` | Marks the Rampant Forest's centre; Wanderers start within 64 blocks |
+| `/function slf:area/set/<town>` | Marks the town's centre for its area banner (`firstia`, `secondil`); `slf:area/remove/<town>` undoes it |
+| `/function slf:area/banner/<area>` | Shows you an area's banner, to check how it looks |
 | `/function slf:altar/place` | Builds the Altar of Awakening four blocks south of you (otherwise it rises on its own) |
 | `/function slf:altar/remove` | Retires the altar; a new one rises when someone needs it |
 | `/function slf:admin/reset_player` | Wipes your own SLF progress |
@@ -515,6 +517,14 @@ facing you:
 
 Set a monster's level first with `/scoreboard players set #spawn_lv slf.mob_level <level>`.
 
+### The showcase
+
+`/function slf:test/showcase` builds a 49 x 49 plaza where you stand (it asks first, because it clears the area: use a
+flat test world). Every item floats on a display with its name, SLF's monsters and one mob per card shade stand still
+for you to hit, all ten quest givers stand ready to talk, and signs hand out kits and summon the area bosses.
+`/function slf:test/showcase/mobs` puts the monsters back after a fight; `/function slf:test/showcase/remove` takes
+the displays, mobs and NPCs away. New items, monsters and NPCs appear after `python tools/gen_showcase.py`.
+
 ### The test menu
 
 `/function slf:test/menu` opens a clickable menu with every tool:
@@ -526,7 +536,7 @@ Set a monster's level first with `/scoreboard players set #spawn_lv slf.mob_leve
 | Level | Set your level, jump to 99 (99 Extend), +1,000 EXP, record a boss kill |
 | Stats | +10 points, every stat to 20 or 0, fill mana |
 | Skills | Learn every skill, finish the one you are focusing, +1 Knight Trial |
-| World | Karma 100 or 0, place or remove the altar, an Altar Compass |
+| World | Karma 100 or 0, place or remove the altar, an Altar Compass, build the showcase |
 | Mobs | Spawn each monster; remove SLF mobs nearby |
 | Bosses | Spawn each area boss and Colossus; set midnight or morning |
 | NPCs / Secondil | Place each NPC; 5 Wild Herbs; the quest log |
@@ -562,16 +572,19 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_mob_models.py` | Mob bodies and heads, and the newer item icons |
 | `tools/gen_skill_passives.py` | Skill bonuses and `SKILL_EFFECTS.md` |
 | `tools/gen_item_textures.py` | The flat item textures (placeholders: hand-made pixel art is very welcome) |
+| `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status line (`slf:player/hud`), notices, the HP / MP / STM bars (`slf:ui/*`) area banners (`slf:area/*`) and mob health panels (`slf:ui/panel/*`) |
+| `tools/gen_dialogs.py` | Quest-giver dialog windows from `tools/dialogs.json`, with NPC portraits (`slf:dialog/offer/*`) |
+| `tools/gen_showcase.py` | The showcase plaza (`slf:test/showcase/*`): every item, monster, boss and quest giver |
 | `weapons/tools/java_build.py` | Everything under `weapons/java_out/` |
 
 ### Tests
 
 ```
-python -m unittest tests/test_datapack.py tests/test_resource_pack.py tests/test_test_suite.py
+python -m unittest discover tests
 ```
 
 These read files only and take seconds. `tests/live/` starts a real 26.2 server, logs a real player in and plays
-through the pack (127 tests, about 8 minutes); see [tests/live/README.md](tests/live/README.md).
+through the pack (141 tests, about 8 minutes); see [tests/live/README.md](tests/live/README.md).
 
 ---
 

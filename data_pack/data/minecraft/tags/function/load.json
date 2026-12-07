@@ -1,5 +1,6 @@
 {
   "values": [
-    "slf:setup"
+    "slf:setup",
+    "slf:ui/load"
   ]
 }

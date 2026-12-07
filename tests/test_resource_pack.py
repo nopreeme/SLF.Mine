@@ -50,8 +50,8 @@ def datapack_model_strings():
     found = {}
     def add(base, strings, f):
         for s in strings: found.setdefault((base.replace("minecraft:", ""), s), []).append(f.relative_to(DP).as_posix())
-    for f in DP.rglob("*.mcfunction"):
-        for m in re.finditer(r"(?:minecraft:)?([a-z_]+)\[[^\n]*?custom_model_data\s*=\s*\{[^}]*?strings\s*:\s*\[([^\]]*)\]", f.read_text(encoding="utf-8")):
+    for f in DP.rglob("*.mcfunction"):                                        # (?<!@) skips selectors like @n[...]
+        for m in re.finditer(r"(?<![@\w:])(?:minecraft:)?([a-z_]+)\[[^\n]*?custom_model_data\s*=\s*\{[^}]*?strings\s*:\s*\[([^\]]*)\]", f.read_text(encoding="utf-8")):
             add(m.group(1), re.findall(r'"([^"]+)"', m.group(2)), f)
     def walk(node, f, item=None):
         if isinstance(node, dict):
@@ -92,6 +92,20 @@ class TestItemDefinitions(unittest.TestCase):
     def test_definitions_keep_a_fallback(self):
         for f in sorted(ITEM_DEFS.glob("*.json")):
             self.assertIn("fallback", load(f)["model"], f"{f.name}: without a fallback the plain vanilla item has no model")
+
+    def test_no_empty_case_lists(self):
+        """26.2 rejects a select with no cases ("Empty case list") and the item then shows as a checkerboard."""
+        def walk(node, where):
+            if isinstance(node, dict):
+                if "cases" in node:
+                    self.assertTrue(node["cases"], f"{where}: empty case list")
+                for k, v in node.items():
+                    walk(v, f"{where}/{k}")
+            elif isinstance(node, list):
+                for i, v in enumerate(node):
+                    walk(v, f"{where}[{i}]")
+        for f in sorted(ITEM_DEFS.glob("*.json")) + sorted(SLF_ITEM_DEFS.glob("*.json")):
+            walk(load(f), f.name)
 
     def test_3d_items_have_an_inventory_icon(self):
         """A Blockbench model seen in the inventory is often edge-on (a thin line). Like Togetsu, every 3D item model

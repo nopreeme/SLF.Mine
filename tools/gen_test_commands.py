@@ -179,7 +179,8 @@ def main():
                               run("[Karma 0]", "dark_gray", "/scoreboard players set @s slf.karma 0", "Clear your karma"),
                               run("[Place altar]", "light_purple", "/function slf:altar/place", "Altar of Awakening four blocks south of you"),
                               run("[Altar compass]", "light_purple", "/function slf:test/altar_compass", "A compass to the current altar"),
-                              run("[Remove altar]", "dark_gray", "/function slf:altar/remove", "Retire the altar (run near it)")]))
+                              run("[Remove altar]", "dark_gray", "/function slf:altar/remove", "Retire the altar (run near it)"),
+                              run("[Showcase]", "aqua", "/function slf:test/showcase", "Build a plaza with every item, mob and quest giver here (asks first: it clears a 49 x 17 x 49 area)")]))
     menu.append(row("Mobs", [run("[Vorpal Bunny]", "red", "/function slf:test/mob/vorpal_bunny", "A Vorpal Bunny (random level 8-30) three blocks ahead"),
                              run("[Vorpal Bunny Lv.30]", "dark_red", "/function slf:test/mob/vorpal_bunny_30", "A level 30 Vorpal Bunny: a Vorpal Soul for any player at level 10 or below"),
                              run("[Goblin]", "green", "/function slf:test/mob/goblin", "A Goblin (random level 3-10) three blocks ahead"),

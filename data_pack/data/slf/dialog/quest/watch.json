@@ -1,0 +1,77 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Guard Halvor",
+    "color": "#55FFFF"
+  },
+  "external_title": "The Night Watch",
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "width": 200,
+      "contents": [
+        "",
+        {
+          "text": "",
+          "font": "slf:portrait",
+          "color": "white"
+        },
+        {
+          "text": "\n \n \n \n \n \n "
+        }
+      ]
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": {
+        "text": "“(quietly) Red-hooded goblins have been seen at the tree line by the marsh. Armed with iron, not wood. I can't spare men - I need eyes, not soldiers.”"
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 260,
+      "contents": [
+        {
+          "text": "Quest: ",
+          "color": "gray"
+        },
+        {
+          "text": "The Night Watch",
+          "color": "gold",
+          "bold": true
+        },
+        {
+          "text": "\nStand watch at night near Guard Halvor, report what you see - and do not engage.",
+          "color": "#B4C8DC"
+        },
+        {
+          "text": "\nReward: 125 EXP, Guard Issue Cloak, 40 Mahni, Garren's first quest",
+          "color": "#8FE4FF"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "label": {
+        "text": "Accept",
+        "color": "#55FF55"
+      },
+      "tooltip": "Accept \"The Night Watch\"",
+      "width": 120,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.quest set 10"
+      }
+    }
+  ],
+  "columns": 1,
+  "exit_action": {
+    "label": "Not now",
+    "width": 120
+  },
+  "can_close_with_escape": true,
+  "pause": false,
+  "after_action": "close"
+}
