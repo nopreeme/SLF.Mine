@@ -160,6 +160,14 @@ def sign(x: int, z: int, lines: list[str], command: str, color: str = "aqua", fa
             f"setblock ~{x} ~ ~{z} minecraft:dark_oak_sign[rotation={8 if facing_north else 0}]{_snbt(nbt)}"]
 
 
+def remove_mobs(near: str) -> list[str]:
+    """Removes the gallery's mobs and SLF mobs nearby without loot: they drop it far below the world, not on the plaza."""
+    return [f"tag @e[tag=slf.mob,distance=..{near}] add slf.showcase_gone",
+            "tag @e[tag=slf.showcase_mob] add slf.showcase_gone",
+            "execute as @e[tag=slf.showcase_gone] at @s run tp @s ~ -500 ~",
+            "kill @e[tag=slf.showcase_gone]"]
+
+
 def build_lines() -> list[str]:
     h = HALF
     lines = ["# Builds the plaza at your feet (run it through slf:test/showcase, which asks first).",
@@ -167,7 +175,7 @@ def build_lines() -> list[str]:
              "# The plaza's centre, so the gallery can be rebuilt from anywhere",
              f'summon minecraft:marker ~ ~ ~ {{Tags:["{TAG}","slf.showcase_origin"]}}',
              f"kill @e[tag=slf.npc,distance=..{h + 8}]",
-             "kill @e[tag=slf.mob,distance=..40]",
+             *remove_mobs("40"),
              "# Clear the space and lay the floor: dark glass with a cyan grid, a lit edge",
              f"fill ~-{h} ~ ~-{h} ~{h} ~{HEIGHT // 2} ~{h} minecraft:air",
              f"fill ~-{h} ~{HEIGHT // 2 + 1} ~-{h} ~{h} ~{HEIGHT} ~{h} minecraft:air",
@@ -243,8 +251,7 @@ def npc_lines() -> list[str]:
 
 def mob_lines() -> list[str]:
     out = ["# The gallery's mobs, standing still (NoAI) so you can look at them and hit them",
-           "kill @e[tag=slf.showcase_mob]",
-           "execute as @e[tag=slf.mob,distance=..40] run kill @s"]
+           *remove_mobs("40")]
     spots = [(-21 + (i % 4) * 5, 9 if i < 4 else 15) for i in range(len(SLF_MOBS))]
     for (label_text, fn, lv), (x, z) in zip(SLF_MOBS, spots):
         if lv is not None:
@@ -261,7 +268,8 @@ def mob_lines() -> list[str]:
         x, z = -21 + i * 5, 21
         out += [f"setblock ~{x} ~-1 ~{z} minecraft:sea_lantern",
                 f"summon minecraft:{mob} ~{x} ~ ~{z} {{NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f],"
-                f'Tags:["slf.showcase_mob"],equipment:{{head:{{id:"minecraft:leather_helmet",count:1}}}}}}',
+                f'Tags:["slf.showcase_mob"],equipment:{{head:{{id:"minecraft:leather_helmet",count:1,'
+                f'components:{{"minecraft:unbreakable":{{}}}}}}}}}}',      # unbreakable: the zombie never burns
                 label(x, 0.35, z - 1.6, f"{tier} card: hit me", scale=0.4)]
     out.append('tellraw @s ["",{"text":"[SLF Test] ","color":"gold"},{"text":"Gallery mobs are back.","color":"yellow"}]')
     return out
@@ -289,7 +297,7 @@ def files() -> dict[Path, bytes]:
         OUT / "mobs_here.mcfunction": _fn(mob_lines()),
         OUT / "remove.mcfunction": _fn([
             "# Removes the showcase's displays, labels, gallery mobs and the NPCs near you (the floor stays).",
-            f"kill @e[tag={TAG}]", "kill @e[tag=slf.showcase_mob]", f"kill @e[tag=slf.npc,distance=..{h + 8}]",
+            f"kill @e[tag={TAG}]", *remove_mobs(str(h + 8)), f"kill @e[tag=slf.npc,distance=..{h + 8}]",
             'tellraw @s ["",{"text":"[SLF Test] ","color":"gold"},{"text":"Showcase removed.","color":"yellow"}]']),
     }
 

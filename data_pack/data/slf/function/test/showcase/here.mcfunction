@@ -4,7 +4,10 @@ kill @e[tag=slf.showcase]
 # The plaza's centre, so the gallery can be rebuilt from anywhere
 summon minecraft:marker ~ ~ ~ {Tags:["slf.showcase","slf.showcase_origin"]}
 kill @e[tag=slf.npc,distance=..32]
-kill @e[tag=slf.mob,distance=..40]
+tag @e[tag=slf.mob,distance=..40] add slf.showcase_gone
+tag @e[tag=slf.showcase_mob] add slf.showcase_gone
+execute as @e[tag=slf.showcase_gone] at @s run tp @s ~ -500 ~
+kill @e[tag=slf.showcase_gone]
 # Clear the space and lay the floor: dark glass with a cyan grid, a lit edge
 fill ~-24 ~ ~-24 ~24 ~7 ~24 minecraft:air
 fill ~-24 ~8 ~-24 ~24 ~15 ~24 minecraft:air
