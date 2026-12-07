@@ -432,6 +432,7 @@ Before opening a pull request:
 - [ ] If you added a class: grant fires, class ID is correct, was_* tag is set
 - [ ] If you added an item: give function works, item renders with correct model
 - [ ] If you changed the UI: you ran `python tools/gen_ui.py` and `python -m unittest discover tests`
+- [ ] If you added an item, monster, boss or NPC: you ran `python tools/gen_showcase.py` (it adds them to the showcase)
 - [ ] No new objectives or tags outside the `slf.*` namespace
 - [ ] No hardcoded player names — use `@s` / `@a` / fake-player names like `#counter`
 - [ ] Function files use Unix line endings (LF) and UTF-8 encoding
