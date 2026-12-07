@@ -50,8 +50,8 @@ def datapack_model_strings():
     found = {}
     def add(base, strings, f):
         for s in strings: found.setdefault((base.replace("minecraft:", ""), s), []).append(f.relative_to(DP).as_posix())
-    for f in DP.rglob("*.mcfunction"):
-        for m in re.finditer(r"(?:minecraft:)?([a-z_]+)\[[^\n]*?custom_model_data\s*=\s*\{[^}]*?strings\s*:\s*\[([^\]]*)\]", f.read_text(encoding="utf-8")):
+    for f in DP.rglob("*.mcfunction"):                                        # (?<!@) skips selectors like @n[...]
+        for m in re.finditer(r"(?<![@\w:])(?:minecraft:)?([a-z_]+)\[[^\n]*?custom_model_data\s*=\s*\{[^}]*?strings\s*:\s*\[([^\]]*)\]", f.read_text(encoding="utf-8")):
             add(m.group(1), re.findall(r'"([^"]+)"', m.group(2)), f)
     def walk(node, f, item=None):
         if isinstance(node, dict):
