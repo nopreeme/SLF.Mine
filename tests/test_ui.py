@@ -434,6 +434,21 @@ class TestMobPanels(unittest.TestCase):
             for k, numbers in ((0, "0/20"), (17, "7/20"), (self.panel.inner, "500/500")):
                 self.assertEqual(self.card_line_advance(tier, k, numbers), self.panel.card_w, (tier, k, numbers))
 
+    def test_name_clears_the_frame_and_the_rule(self):
+        """Frame top = 1 px above line 1; the name starts 2 px into line 1 and ends above the rule."""
+        name_top = 1 + (7 - self.panel.name_ascent())               # in frame pixels
+        name_bottom = name_top + gen_ui.fonts.style(self.panel.font).height - 1
+        self.assertGreaterEqual(name_top, 3, "at least 2 px between the frame's edge (and its inner glow) and the name")
+        rule = self.panel.gap + 1
+        self.assertLess(name_bottom, rule - 1, "a free row between the name and the rule")
+        self.assertLess(rule, self.panel.gap + 1 + 2, "and between the rule and the bar")
+        name_font = font("panel_name")["providers"]
+        self.assertEqual(name_font[-1], {"type": "reference", "id": "minecraft:default"}, "other alphabets fall back")
+
+    def test_longest_names_fit_the_card(self):
+        for n in ("Redcap Goblin Lv.22", "Vorpal Bunny Lv.30", "Zombified Piglin", "Wither Skeleton"):
+            self.assertLessEqual(gen_ui.fonts.text_width(n, self.panel.font), self.panel.card_w - 8, n)
+
     def test_numbers_fit_between_bar_and_edge(self):
         right = self.panel.card_w - self.panel.pad
         bar_end = self.panel.pad + self.panel.bg_adv

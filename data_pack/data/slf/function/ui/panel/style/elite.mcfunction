@@ -3,3 +3,4 @@
 data modify entity @n[type=minecraft:text_display,tag=slf.ui.panel_new] text.extra[2].text set value ""
 data modify entity @n[type=minecraft:text_display,tag=slf.ui.panel_new] background set value -802421750
 data modify entity @n[type=minecraft:text_display,tag=slf.ui.panel_new] text.extra[0].color set value "#FF2448"
+data modify entity @n[type=minecraft:text_display,tag=slf.ui.panel_new] text.extra[0].font set value "slf:panel_name"

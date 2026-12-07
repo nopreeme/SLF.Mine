@@ -55,7 +55,7 @@ BANNER_TEX = RP / "assets" / "slf" / "textures" / "font" / "banner"  # owned by 
 UI_ADV = DP / "data" / "slf" / "advancement" / "ui"                 # owned by this generator
 UI_ENTITY_TAGS = DP / "data" / "slf" / "tags" / "entity_type" / "ui"  # owned by this generator
 OWNED_DIRS = (HUD_TEX, UI_FN, UI_PRED, AREA_FN, AREA_TAGS, BANNER_TEX, UI_ADV, UI_ENTITY_TAGS)
-PANEL_ID, PANEL_BACK_ID = "slf:panel", "slf:panel_back"
+PANEL_ID, PANEL_BACK_ID, PANEL_NAME_ID = "slf:panel", "slf:panel_back", "slf:panel_name"
 PANEL_FRAME_BASE = 0xE530                                            # + tier index
 TIER_NAMES = ("passive", "neutral", "hostile", "elite")              # slf:ui/panel/tier returns 1..4
 PANEL_BG, PANEL_FILL_BASE = "\ue500", 0xE510
@@ -764,9 +764,13 @@ class Panel:
         # The card frame: 1 px outside the text_display's background on every side, from the top of line 1 to the
         # bottom of line 2, with the rule in the gap between the name and the bar.
         self.frame_h = 2 * self.gap + 3
-        self.frames = {t: card_art.frame(self.card_w + 2, self.frame_h, v["color"], rule_y=self.gap,
+        self.frames = {t: card_art.frame(self.card_w + 2, self.frame_h, v["color"], rule_y=self.gap + 1,
                                          elite=(t == "elite")) for t, v in self.tiers.items()}
         self.frame_adv = glyph_advance(next(iter(self.frames.values())))
+
+    def name_ascent(self) -> int:
+        """The name's top sits 2 px below line 1's top: 3 px under the frame's top edge."""
+        return fonts.style(self.font).height - 2
 
     def frame_char(self, tier: str) -> str:
         return chr(PANEL_FRAME_BASE + TIER_NAMES.index(tier))
@@ -829,6 +833,13 @@ class Panel:
         providers.append({"type": "space", "advances": shifts.space_advances()})
         font_dir = RP / "assets" / "slf" / "font"
         out[font_dir / "panel.json"] = json_bytes({"providers": providers})
+        # The name: the pixel font sitting 2 px lower than a normal line (clear of the frame's top edge); anything
+        # it doesn't have (other alphabets) falls back to the game's own font.
+        out[font_dir / "panel_name.json"] = json_bytes({"providers": [
+            {"type": "bitmap", "file": "slf:font/hud/panel_text.png", "height": fs.height,
+             "ascent": self.name_ascent(), "chars": fonts.sheet_rows()},
+            {"type": "space", "advances": {" ": fonts.char_advance(" ", fs.key)}},
+            {"type": "reference", "id": "minecraft:default"}]})
         back = {c: -fonts.char_advance(c, fs.key) for c in SCORE_CHARS + "/"}
         out[font_dir / "panel_back.json"] = json_bytes({"providers": [{"type": "space", "advances": back}]})
         return out
@@ -931,7 +942,8 @@ def panel_files(cfg: dict) -> dict[Path, bytes]:
             f"# The card's look for a {tier} mob: frame, background tint and name color.",
             f"data modify entity {new} text.extra[2].text set value {json.dumps(panel.head(tier), ensure_ascii=False)}",
             f"data modify entity {new} background set value {_argb(t['background'])}",
-            f'data modify entity {new} text.extra[0].color set value "{t["color"]}"'])
+            f'data modify entity {new} text.extra[0].color set value "{t["color"]}"',
+            f'data modify entity {new} text.extra[0].font set value "{PANEL_NAME_ID}"'])
     name_color = p["tiers"]["hostile"]["color"]
     names = ["# The panel's first line: the mob's own name (SLF mobs: 'Goblin Lv.3'), else its kind.",
              "execute if data entity @s CustomName run return run data modify storage slf:ui panel.name set from entity @s "
@@ -1248,11 +1260,11 @@ def render_panel(cfg: dict, name: str, hp: int, max_hp: int, tier: str = "hostil
     # card coordinates: line 1 top = 1, line 2 top = gap + 1; the frame and the background start at 0
     img = Image.new("RGBA", (cw + 2, panel.frame_h), (0, 0, 0, 0))
     ImageDraw.Draw(img).rectangle((0, 0, cw + 1, 2 * gap), fill=pills.hex_rgba("#" + bg[2:], int(bg[:2], 16)))
-    x = 1 + (cw - fonts.text_width(name, "plain")) // 2
+    x = 1 + (cw - fonts.text_width(name, panel.font)) // 2
     for ch in name:
         if ch != " ":
-            img.alpha_composite(_tinted(fonts.glyph(ch, "plain"), t["color"]), (x, 1))
-        x += fonts.char_advance(ch, "plain")
+            img.alpha_composite(_tinted(fonts.glyph(ch, panel.font), t["color"]), (x, 1 + 7 - panel.name_ascent()))
+        x += fonts.char_advance(ch, panel.font)
     line2 = gap + 1
     img.alpha_composite(panel.frames[tier], (0, 0))
     img.alpha_composite(panel.bg, (1 + pad, line2 + 2))
