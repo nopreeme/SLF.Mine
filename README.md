@@ -60,15 +60,17 @@ Worlds using the packs open normally: nothing here uses world generation, so Min
 Join the world
   └─ Choose an origin: Average Joe, or Wanderer (hard mode)
        └─ Choose a class → you get your class and its starting skills
-            └─ /trigger slf.menu — everything else is in this menu
+            └─ Right-click the Status Crystal (always in hotbar slot 9): your status window
+                 │  class, level, EXP, health, mana, stats, points and Mahni, with buttons:
                  ├─ [Skills]  focus a skill, then earn it by playing
                  ├─ [Stats]   spend stat points
-                 ├─ [Evolve]  evolve your class once you meet the level
-                 ├─ [Quests]  your quest log
-                 └─ [Status]  class, level, EXP, stats, mana, Mahni
+                 ├─ [Class]   evolve your class once you meet the level
+                 └─ [Quests]  your quest log
 ```
 
-`/trigger slf.menu` works **without OP**. A status line above the hotbar shows your level, EXP, mana, focus progress,
+The same window opens with `/trigger slf.menu`, and the **Quick Actions key (G by default, in Options → Controls)**
+opens a launcher with the window and every page. All of them work **without OP**. The crystal can't be dropped,
+moved or lost: whatever you put in slot 9 drops at your feet and the crystal goes back. A status line above the hotbar shows your level, EXP, mana, focus progress,
 unspent points and Mahni; you can switch it off from the menu.
 
 Kill monsters for EXP. Each level gives **5 stat points** (10 above level 99). Talk to NPCs by right-clicking them.
@@ -574,6 +576,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_item_textures.py` | The flat item textures (placeholders: hand-made pixel art is very welcome) |
 | `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status line (`slf:player/hud`), notices, the HP / MP / STM bars (`slf:ui/*`) area banners (`slf:area/*`) and mob health panels (`slf:ui/panel/*`) |
 | `tools/gen_dialogs.py` | Quest-giver dialog windows from `tools/dialogs.json`, with NPC portraits (`slf:dialog/offer/*`) |
+| `tools/gen_menu.py` | The status window, the Status Crystal in slot 9 and the Quick Actions launcher (`slf:menu/window`, `slf:menu/crystal/*`) |
 | `tools/gen_showcase.py` | The showcase plaza (`slf:test/showcase/*`): every item, monster, boss and quest giver |
 | `weapons/tools/java_build.py` | Everything under `weapons/java_out/` |
 
