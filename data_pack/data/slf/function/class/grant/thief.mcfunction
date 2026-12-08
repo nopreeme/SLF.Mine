@@ -3,6 +3,7 @@ execute if entity @s[tag=slf.class_chosen] run return fail
 tag @s add slf.class_chosen
 tag @s add slf.classes_v2
 tag @s add slf.was_thief
+function slf:ui/fanfare/class/thief
 scoreboard players set @s slf.class 3
 scoreboard players set @s slf.level 1
 tag @s add slf.skill.dirty_sword

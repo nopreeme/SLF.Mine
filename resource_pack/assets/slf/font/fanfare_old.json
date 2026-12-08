@@ -1,0 +1,94 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/fanfare_old_0.png",
+      "height": 52,
+      "ascent": 52,
+      "chars": [
+        "0"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/fanfare_old_1.png",
+      "height": 52,
+      "ascent": 52,
+      "chars": [
+        "1"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/fanfare_old_2.png",
+      "height": 52,
+      "ascent": 52,
+      "chars": [
+        "2"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/fanfare_old_3.png",
+      "height": 52,
+      "ascent": 52,
+      "chars": [
+        "3"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/fanfare_old_4.png",
+      "height": 52,
+      "ascent": 52,
+      "chars": [
+        "4"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/fanfare_old_5.png",
+      "height": 52,
+      "ascent": 52,
+      "chars": [
+        "5"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/fanfare_old_6.png",
+      "height": 52,
+      "ascent": 52,
+      "chars": [
+        "6"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/fanfare_old_7.png",
+      "height": 52,
+      "ascent": 52,
+      "chars": [
+        "7"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/fanfare_old_8.png",
+      "height": 52,
+      "ascent": 52,
+      "chars": [
+        "8"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/fanfare_old_9.png",
+      "height": 52,
+      "ascent": 52,
+      "chars": [
+        "9"
+      ]
+    }
+  ]
+}

@@ -100,7 +100,9 @@ def grant(job):
         head = ["execute if entity @s[tag=slf.class_chosen] run return fail", "tag @s add slf.class_chosen", "tag @s add slf.classes_v2"]
     else:
         head = ["execute " + " ".join(f"unless entity @s[tag=slf.was_{p}]" for p in frm) + " run return fail"]
-    lines = [GENERATED] + head + [f"tag @s add slf.was_{key}", f"scoreboard players set @s slf.class {cid}"]
+    # the CLASS CHANGE banner (tools/gen_ui.py) reads slf.class before it changes, to name the class left behind
+    lines = [GENERATED] + head + [f"tag @s add slf.was_{key}", f"function slf:ui/fanfare/class/{key}",
+                                  f"scoreboard players set @s slf.class {cid}"]
     if not frm: lines.append("scoreboard players set @s slf.level 1")
     lines += [f"tag @s add slf.skill.{s}" for s in skills] + extra
     if key in APEX: lines.append("playsound minecraft:ui.toast.challenge_complete master @s")

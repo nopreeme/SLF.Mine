@@ -7,6 +7,8 @@
   * the HP, MP and STM bars that replace the hearts, hunger and armor icons (slf:ui/*)
   * area banners: a Holo banner when a player enters a town or a region (slf:area/*)
   * mob panels: a Holo name plate and HP bar over a mob for a few seconds after a player hits it (slf:ui/panel/*)
+  * fanfare: big gold LEVEL UP / CLASS CHANGE / boss-defeated banners, and a card when a boss appears (slf:ui/fanfare/*,
+    slf:ui/boss_intro/*)
 
 Run from the repo root:
 
@@ -34,7 +36,7 @@ from PIL import Image, ImageDraw
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
-from ui import banner_art, bar_art, card_art, fonts, pills, placeholder_art, shifts, status_icons, styles, vanilla  # noqa: E402
+from ui import banner_art, bar_art, card_art, fanfare_art, fonts, pills, placeholder_art, shifts, status_icons, styles, vanilla  # noqa: E402
 from ui.font5x7 import CHARSET, GLYPHS  # noqa: E402
 
 RP, DP = ROOT / "resource_pack", ROOT / "data_pack"
@@ -54,7 +56,8 @@ AREA_TAGS = DP / "data" / "slf" / "tags" / "worldgen" / "biome" / "area"   # own
 BANNER_TEX = RP / "assets" / "slf" / "textures" / "font" / "banner"  # owned by this generator
 UI_ADV = DP / "data" / "slf" / "advancement" / "ui"                 # owned by this generator
 UI_ENTITY_TAGS = DP / "data" / "slf" / "tags" / "entity_type" / "ui"  # owned by this generator
-OWNED_DIRS = (HUD_TEX, UI_FN, UI_PRED, AREA_FN, AREA_TAGS, BANNER_TEX, UI_ADV, UI_ENTITY_TAGS)
+FANFARE_TEX = RP / "assets" / "slf" / "textures" / "font" / "fanfare"  # owned by this generator
+OWNED_DIRS = (HUD_TEX, UI_FN, UI_PRED, AREA_FN, AREA_TAGS, BANNER_TEX, UI_ADV, UI_ENTITY_TAGS, FANFARE_TEX)
 PANEL_ID, PANEL_BACK_ID, PANEL_NAME_ID = "slf:panel", "slf:panel_back", "slf:panel_name"
 PANEL_FRAME_BASE = 0xE530                                            # + tier index
 TIER_NAMES = ("passive", "neutral", "hostile", "elite")              # slf:ui/panel/tier returns 1..4
@@ -331,6 +334,8 @@ def hud_font_files(cfg: dict) -> dict[Path, bytes]:
         out.update(panel_files(cfg))
     if cfg["bars"]["enabled"]:
         out.update(bar_files(cfg))
+    if cfg["fanfare"]["enabled"]:
+        out.update(fanfare_files(cfg))
     return out
 
 
@@ -592,6 +597,9 @@ def tick_function(cfg: dict) -> bytes:
                   "scoreboard players add #area slf.timer 1",
                   f"execute if score #area slf.timer matches {every}.. run function slf:area/tick",
                   f"execute if score #area slf.timer matches {every}.. run scoreboard players set #area slf.timer 0"]
+    if cfg["fanfare"]["enabled"]:
+        lines += ["# The level-up banner, once this tick's level-ups are done (stats/level_up tags the player).",
+                  "execute as @a[tag=slf.lvup] run function slf:ui/fanfare/level_up"]
     if cfg["mob_panels"]["enabled"]:
         lines += ["# Mob panels: tidy up every 5 ticks, age once a second.",
                   "scoreboard players add #panel slf.timer 1",
@@ -734,6 +742,263 @@ def area_files(cfg: dict) -> dict[Path, bytes]:
                 f"# Admin: removes {name}'s centre (run it near the town, so its marker is loaded).",
                 f"kill @e[type=minecraft:marker,tag=slf.area.{b.key}]",
                 f'tellraw @s {{"text":"{name} no longer has a banner.","color":"gold"}}'])
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Fanfare: level-up, class-change and boss banners, boss intro cards
+# ---------------------------------------------------------------------------
+FANFARE_ID = "slf:fanfare"
+FAN_OLD, FAN_NEW = "slf:fanfare_old", "slf:fanfare_new"
+FAN_OLD_BACK, FAN_NEW_BACK = "slf:fanfare_old_back", "slf:fanfare_new_back"
+FANFARE_BASE = 0xE600
+FAN_TOP = -64              # top of every fanfare banner, in subtitle units (screen centre = 0)
+DIGIT_K = 6                # level digits: the pixel font blown up 6x (shown at half size: 21 units tall)
+FAN_SLICE = 256            # widest glyph texture the game accepts
+
+
+def half_advance(img: Image.Image) -> int:
+    """Advance of a glyph drawn at half its texture size (height = rows / 2), as the game computes it."""
+    bbox = img.getchannel("A").getbbox()
+    w = bbox[2] if bbox else 0
+    return int(0.5 + w * 0.5) + 1
+
+
+def half_glyph(img: Image.Image, top: int, char: str, file: str) -> tuple[dict, bytes]:
+    """A bitmap provider showing img at half size with its top `top` units from the screen centre (subtitle)."""
+    asc = SUBTITLE_TOP - top
+    rows = max(img.height, 2 * asc)
+    rows += rows % 2
+    tex = fanfare_art.raised(img, rows - img.height)
+    return ({"type": "bitmap", "file": f"slf:font/fanfare/{file}.png", "height": rows // 2, "ascent": asc,
+             "chars": [char]}, png_bytes(tex))
+
+
+def boss_list(cfg: dict) -> list[tuple[str, dict]]:
+    return [(k, v) for k, v in cfg["bosses"].items() if not k.startswith("_")]
+
+
+def class_jobs() -> list[tuple]:
+    """(key, id, name, parents) for every job, from tools/gen_classes.py's table."""
+    import gen_classes
+    return [(j[0], j[1], j[2], list(j[6])) for j in gen_classes.JOBS]
+
+
+def _hcat(parts: list[Image.Image], gap: int = 4) -> Image.Image:
+    """Images side by side, centred vertically."""
+    w = sum(p.width for p in parts) + gap * (len(parts) - 1)
+    h = max(p.height for p in parts)
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    x = 0
+    for p in parts:
+        out.alpha_composite(p, (x, (h - p.height) // 2))
+        x += p.width + gap
+    return out
+
+
+def fanfare_header(text: str, max_w: int) -> Image.Image:
+    img = fanfare_art.header(text, 3)
+    return img if img.width <= max_w else fanfare_art.header(text, 2)
+
+
+def class_banner(header: str, old: str | None, new: str, max_w: int) -> Image.Image:
+    """CLASS CHANGE over 'OLD > NEW' (one row if it fits, else the old class small above the new one)."""
+    head = fanfare_header(header, max_w)
+    if old is None:
+        row = fanfare_art.fit(new.upper(), (4, 3, 2), max_w, "gold", glow=True)
+        return fanfare_art.stack([(head, 0), (row, 2)])
+    for kn, ko in ((3, 2), (2, 2)):
+        row = _hcat([fanfare_art.metal_text(old.upper(), ko, "silver"), fanfare_art.arrow(ko),
+                     fanfare_art.metal_text(new.upper(), kn, "gold", glow=True)])
+        if row.width <= max_w:
+            return fanfare_art.stack([(head, 0), (row, 2)])
+    top = _hcat([fanfare_art.metal_text(old.upper(), 2, "silver"), fanfare_art.arrow(2)])
+    row = fanfare_art.fit(new.upper(), (3, 2), max_w, "gold", glow=True)
+    return fanfare_art.stack([(head, 0), (top, 2), (row, 1)])
+
+
+def boss_kill_banner(header: str, name: str, max_w: int) -> Image.Image:
+    head = fanfare_header(header, max_w)
+    row = fanfare_art.fit(name.upper(), (5, 4, 3, 2), max_w, "gold", glow=True)
+    return fanfare_art.stack([(head, 0), (row, 2)])
+
+
+def _title(text_component: dict, times: list[int]) -> list[str]:
+    text = json.dumps(text_component, ensure_ascii=True, separators=(",", ":"))
+    fi, stay, fo = times
+    return [f"title @s times {fi} {stay} {fo}", f"title @s subtitle {text}", 'title @s title ""']
+
+
+def _one_glyph(char: str) -> dict:
+    return {"text": "", "shadow_color": 0, "extra": [{"text": char, "font": FANFARE_ID}]}
+
+
+class LevelUpLine:
+    """The level-up subtitle: the header, then 'old > new' with the arrow fixed in the middle. The old level is right-
+    aligned against the arrow and the new one left-aligned after it, whatever their digits: each score is printed in
+    its font and in a font whose digits move back by their own width (as the status line does)."""
+
+    def __init__(self, header_text: str, header_adv: int, arrow_text: str, arrow_adv: int,
+                 old_adv: dict[str, int], new_adv: dict[str, int]):
+        self.header_char, self.arrow_char = header_text, arrow_text
+        self.total = header_adv
+        self.arrow = arrow_adv
+        self.gap = 1
+        self.old_adv, self.new_adv = old_adv, new_adv
+
+    def component(self) -> dict:
+        t, a, g = self.total, self.arrow, self.gap
+        x1 = t // 2 - a // 2 - g
+        x2 = x1 + 2 * g + a
+        old = {"name": "@s", "objective": "slf.lvup_from"}
+        new = {"name": "@s", "objective": "slf.level"}
+        return {"text": "", "shadow_color": 0, "extra": [
+            {"text": self.header_char + shifts.shift(-t) + shifts.shift(x1), "font": FANFARE_ID},
+            {"score": old, "font": FAN_OLD_BACK}, {"score": old, "font": FAN_OLD},
+            {"text": shifts.shift(g) + self.arrow_char + shifts.shift(g), "font": FANFARE_ID},
+            {"score": new, "font": FAN_NEW}, {"score": new, "font": FAN_NEW_BACK},
+            {"text": shifts.shift(t - x2), "font": FANFARE_ID}]}
+
+    def layout(self, old: int, new: int) -> list[tuple[str, int]]:
+        """Where each piece starts (x from the line's left edge), for tests and previews."""
+        t, a, g = self.total, self.arrow, self.gap
+        x1 = t // 2 - a // 2 - g
+        ow = sum(self.old_adv[c] for c in str(old))
+        return [("header", 0), ("old", x1 - ow), ("arrow", x1 + g), ("new", x1 + 2 * g + a), ("end", t)]
+
+
+def fanfare_files(cfg: dict) -> dict[Path, bytes]:
+    f, bi = cfg["fanfare"], cfg["fanfare"]["boss_intro"]
+    max_w = f["max_width"] * 2                                     # texels (glyphs show at half size)
+    times = f["times"]
+    out: dict[Path, bytes] = {}
+    providers: list[dict] = []
+    counter = iter(range(FANFARE_BASE, FANFARE_BASE + 0x400))
+
+    def add(img: Image.Image, top: int, file: str) -> tuple[str, int]:
+        """Register img as glyphs; returns (text, advance). The game drops any glyph over 256 px (its font
+        texture pages are 256 x 256), so wide art is cut into slices drawn edge to edge."""
+        if img.width % 2:
+            img = img.crop((0, 0, img.width + 1, img.height))
+        n = -(-img.width // FAN_SLICE)
+        text, adv = "", 0
+        for i in range(n):
+            part = img.crop((i * FAN_SLICE, 0, min(img.width, (i + 1) * FAN_SLICE), img.height))
+            ch = chr(next(counter))
+            name = file if n == 1 else f"{file}_{i}"
+            prov, data = half_glyph(part, top, ch, name)
+            providers.append(prov)
+            out[FANFARE_TEX / f"{name}.png"] = data
+            if i < n - 1:                                    # step exactly one slice, whatever its own advance
+                text += ch + shifts.shift(part.width // 2 - half_advance(part))
+                adv += part.width // 2
+            else:
+                text += ch
+                adv += half_advance(part)
+        return text, adv
+
+    fn = UI_FN / "fanfare"
+    # -- level up: header, arrow, and the two digit fonts
+    head = fanfare_header(f["level_up"]["header"], max_w)
+    head_text, head_adv = add(head, FAN_TOP, "level_up")
+    glow_pad = 6
+    new_top = FAN_TOP + (head.height + 1) // 2 + 1
+    old_top = new_top + glow_pad // 2
+    arrow = fanfare_art.arrow(DIGIT_K)
+    arrow_text, arrow_adv = add(arrow, old_top, "arrow")
+    font_dir = RP / "assets" / "slf" / "font"
+    advs = {}
+    for font_id, palette, glow, top in ((FAN_OLD, "silver", False, old_top), (FAN_NEW, "gold", True, new_top)):
+        name = font_id.split(":")[1]
+        provs, adv = [], {}
+        for d in "0123456789":
+            img = fanfare_art.metal_text(d, DIGIT_K, palette, glow)
+            if glow:                     # keep the glow above and below; at the sides it would space digits apart
+                img = img.crop((glow_pad, 0, img.width - glow_pad, img.height))
+            prov, data = half_glyph(img, top, d, f"{name}_{d}")
+            provs.append(prov)
+            out[FANFARE_TEX / f"{name}_{d}.png"] = data
+            adv[d] = half_advance(img)
+        out[font_dir / f"{name}.json"] = json_bytes({"providers": provs})
+        out[font_dir / f"{name}_back.json"] = json_bytes(
+            {"providers": [{"type": "space", "advances": {d: -v for d, v in adv.items()}}]})
+        advs[font_id] = adv
+    line = LevelUpLine(head_text, head_adv, arrow_text, arrow_adv, advs[FAN_OLD], advs[FAN_NEW])
+    fi, stay, fo = times
+    window = fi + stay
+    out[fn / "note_level_up.mcfunction"] = _fn([
+        "# As a player about to go up a level (stats/level_up, before the level changes). While the last LEVEL UP",
+        f"# banner is still up ({window} ticks), the banner keeps counting from the level it started at: 12 > 13 > 14.",
+        "execute store result score #now slf.tmp run time query gametime",
+        "scoreboard players operation #since slf.tmp = #now slf.tmp",
+        "scoreboard players operation #since slf.tmp -= @s slf.lvup_time",
+        "tag @s remove slf.lvup_more",
+        f"execute if score #since slf.tmp matches 0..{window} run tag @s add slf.lvup_more",
+        "execute unless entity @s[tag=slf.lvup_more] run scoreboard players operation @s slf.lvup_from = @s slf.level",
+        "scoreboard players operation @s slf.lvup_time = #now slf.tmp",
+        "tag @s add slf.lvup"])
+    title = _title(line.component(), times)
+    out[fn / "level_up.mcfunction"] = _fn([
+        "# As a player whose level just went up (slf:ui/tick, after note_level_up tagged them). A banner already on",
+        "# screen is updated without fading in again.",
+        "tag @s remove slf.lvup",
+        "execute unless score @s slf.level > @s slf.lvup_from run return 0",
+        f"execute if entity @s[tag=slf.lvup_more] run title @s times 0 {stay} {fo}",
+        f"execute unless entity @s[tag=slf.lvup_more] run {title[0]}",
+        *title[1:]])
+    # -- class change: one banner per (old class, new class), and one for a class with no known old class
+    cc = f["class_change"]
+    jobs = class_jobs()
+    names = {k: n for k, _i, n, _p in jobs}
+    ids = {k: i for k, i, _n, _p in jobs}
+    for key, _cid, name, parents in jobs:
+        disp = [f"# As a player about to become {'an' if name[0] in 'AEIOU' else 'a'} {name} (class/grant/{key}, "
+                "before slf.class changes): the banner for the class they leave."]
+        for parent in parents:
+            ch, _ = add(class_banner(cc["header"], names[parent], name, max_w), FAN_TOP, f"class_{key}_from_{parent}")
+            out[fn / "class" / key / f"{parent}.mcfunction"] = _fn([f"# {names[parent]} > {name}",
+                                                                    *_title(_one_glyph(ch), times)])
+            disp.append(f"execute if score @s slf.class matches {ids[parent]} run return run "
+                        f"function slf:ui/fanfare/class/{key}/{parent}")
+        ch, _ = add(class_banner(cc["header"] if parents else cc["first_header"], None, name, max_w), FAN_TOP,
+                 f"class_{key}")
+        out[fn / "class" / key / "new.mcfunction"] = _fn([f"# {name}, with no known class before it",
+                                                         *_title(_one_glyph(ch), times)])
+        disp.append(f"function slf:ui/fanfare/class/{key}/new")
+        out[fn / "class" / f"{key}.mcfunction"] = _fn(disp)
+    # -- bosses: the defeated banner (advancement on the kill) and the intro card (from mob/boss/bar)
+    bk = f["boss_kill"]
+    intro_ticks = bi["seconds"] * 20
+    for bid, b in boss_list(cfg):
+        ch, _ = add(boss_kill_banner(bk["headers"][b["type"]], b["name"], max_w), FAN_TOP, f"defeated_{bid}")
+        out[UI_ADV / "boss_kill" / f"{bid}.json"] = json_bytes({
+            "criteria": {"kill": {"trigger": "minecraft:player_killed_entity", "conditions": {"entity": [
+                {"condition": "minecraft:entity_properties", "entity": "this",
+                 "predicate": {"nbt": "{Tags:[\"slf.boss_%s\"]}" % bid}}]}}},
+            "rewards": {"function": f"slf:ui/fanfare/boss_kill/{bid}"}})
+        out[fn / "boss_kill" / f"{bid}.mcfunction"] = _fn([
+            f"# Reward of advancement slf:ui/boss_kill/{bid}: this player killed {b['name']}. Everyone within "
+            f"{bk['range']} blocks sees the banner.",
+            f"advancement revoke @s only slf:ui/boss_kill/{bid}",
+            f"execute as @a[distance=..{bk['range']}] at @s run function slf:ui/fanfare/boss_kill/{bid}/show"])
+        out[fn / "boss_kill" / bid / "show.mcfunction"] = _fn([
+            f"# {bk['headers'][b['type']]}: {b['name']}", *_title(_one_glyph(ch), times),
+            f"playsound {bk['sound']} master @s ~ ~ ~ 0.8 1"])
+        card = fanfare_art.boss_card(b["type"], bi["labels"][b["type"]], b["name"], b["epithet"], b["level"], max_w)
+        ch, _ = add(card, FAN_TOP, f"intro_{bid}")
+        stay = max(10, intro_ticks - 10)
+        out[UI_FN / "boss_intro" / f"{bid}.mcfunction"] = _fn([
+            f"# As {b['name']}, the first time its bar would show (mob/boss/bar): the intro card for everyone within "
+            f"{bi['range']} blocks; the bar waits {bi['seconds']} s.",
+            "tag @s add slf.intro_shown",
+            f"scoreboard players set @s slf.intro {intro_ticks}",
+            f"execute as @a[distance=..{bi['range']}] at @s run function slf:ui/boss_intro/{bid}/show"])
+        out[UI_FN / "boss_intro" / bid / "show.mcfunction"] = _fn([
+            f"# {b['name']}, {b['epithet']} ({bi['labels'][b['type']]}, Lv. {b['level']})",
+            *_title(_one_glyph(ch), [5, stay, 15]),
+            f"playsound {bi['sound']} master @s ~ ~ ~ 0.5 0.8"])
+    providers.append({"type": "space", "advances": shifts.space_advances()})
+    out[font_dir / "fanfare.json"] = json_bytes({"providers": providers})
     return out
 
 
@@ -1018,7 +1283,10 @@ def load_function(cfg: dict) -> bytes:
              "scoreboard objectives add slf.notice_v dummy",
              "scoreboard objectives add slf.area dummy",
              "scoreboard objectives add slf.area_last dummy",
-             "scoreboard objectives add slf.area_time dummy"]
+             "scoreboard objectives add slf.area_time dummy",
+             "scoreboard objectives add slf.lvup_from dummy",
+             "scoreboard objectives add slf.lvup_time dummy",
+             "scoreboard objectives add slf.intro dummy"]
     if cfg["mob_panels"]["enabled"]:
         lines += ["scoreboard objectives add slf.ui.panel_t dummy",
                   f"data modify storage slf:ui panel_fill set value {_snbt(Panel(cfg).table())}"]

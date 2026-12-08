@@ -308,6 +308,18 @@ python tools/gen_ui.py --preview hud.png  # also saves a picture of every status
   `seconds` after the last hit (or when the mob dies). `mobs` is the list of mob types that get one; it leaves out
   mounts (a rider would take the saddle), villagers (NPCs), and bosses (they have boss bars).
 
+- **`fanfare`**: the big gold banners. **LEVEL UP** shows `old > new` (level-ups that follow each other while it is
+  on screen count up on the same banner: 12 > 13 > 14; the stat points go to chat). **CLASS CHANGE** shows
+  `old class > new class` (a first class shows **NEW CLASS**); it is called from every `class/grant/*` function,
+  which `tools/gen_classes.py` writes, before the class score changes. The **boss-defeated** banner (its header by
+  boss type) shows to everyone within `range` blocks of the player who landed the kill. Headers and names are drawn
+  as beveled metal letters from the pixel font, so English only; each banner uses the biggest letters that fit
+  `max_width`. The game drops any font glyph wider than 256 px, so wide banners are cut into slices (a test checks).
+- **`bosses`**: every boss's intro card and defeated banner: its type (`colossus` or `area_boss`), name, epithet
+  and level (tests check they match the boss's `init` function). When a boss's bar would first show
+  (`slf:mob/boss/bar`), players within `boss_intro.range` see the card and the bar waits `seconds`. **Adding a
+  boss?** Give it an entry here, or its bar won't show (a test checks every `mob/boss/bar` id has one).
+
 Every live score is printed twice: in `slf:hud`, then in `slf:hud_back`, a font whose digits move the cursor back
 by their own width. So the pills stay put while the numbers change. The bars are part of the same action bar, drawn
 33 px lower in the hearts row; they are redrawn when health or hunger changes (`slf:ui/tick`) and once a second. The pixel font has no Japanese; keep Japanese

@@ -141,5 +141,29 @@
       "elite": {"color": "#FF2448", "background": "D02C040A", "types": ["#slf:exp_elite"], "tags": ["slf.orc", "slf.red_hat_goblin"]}
     },
     "mobs": ["allay", "armadillo", "axolotl", "bat", "bee", "blaze", "bogged", "breeze", "cat", "cave_spider", "chicken", "cod", "copper_golem", "cow", "creaking", "creeper", "dolphin", "drowned", "elder_guardian", "enderman", "endermite", "evoker", "fox", "frog", "ghast", "giant", "glow_squid", "goat", "guardian", "hoglin", "husk", "illusioner", "iron_golem", "magma_cube", "mooshroom", "ocelot", "panda", "parched", "parrot", "phantom", "piglin", "piglin_brute", "pillager", "polar_bear", "pufferfish", "rabbit", "ravager", "salmon", "sheep", "shulker", "silverfish", "skeleton", "slime", "sniffer", "snow_golem", "spider", "squid", "stray", "sulfur_cube", "tadpole", "tropical_fish", "turtle", "vex", "vindicator", "warden", "witch", "wither_skeleton", "wolf", "zoglin", "zombie", "zombie_villager", "zombified_piglin"]
+  },
+
+  "fanfare": {
+    "_about": "Big gold banners shown with /title: LEVEL UP (old level > new level), CLASS CHANGE (old class > new class) and the boss-defeated banner, to everyone within 'range' blocks of the killer. Letters are beveled metal drawn from the pixel font (English only); each banner uses the biggest letters that fit 'max_width' (subtitle pixels; 1 = 2 screen pixels at GUI scale 1).",
+    "enabled": true,
+    "times": [5, 60, 20],
+    "max_width": 180,
+    "level_up": {"header": "LEVEL UP"},
+    "class_change": {"header": "CLASS CHANGE", "first_header": "NEW CLASS"},
+    "boss_kill": {"headers": {"colossus": "COLOSSUS DEFEATED", "area_boss": "AREA BOSS DEFEATED"}, "range": 64,
+                  "sound": "minecraft:ui.toast.challenge_complete"},
+    "boss_intro": {"_about": "The card players within 'range' blocks see when a boss appears; its boss bar shows after 'seconds'.",
+                   "seconds": 3, "range": 64, "sound": "minecraft:entity.elder_guardian.curse",
+                   "labels": {"colossus": "COLOSSUS", "area_boss": "AREA BOSS"}}
+  },
+
+  "bosses": {
+    "_about": "Every boss with an intro card and a defeated banner. The key is the boss's id (its slf.boss_<id> tag and slf:<id> boss bar); name and level must match its init function (tests check). Add the next Colossi here.",
+    "ravenous_snake": {"type": "area_boss", "name": "Ravenous Snake", "epithet": "Rampant Forest Guardian", "level": 15},
+    "mud_digger": {"type": "area_boss", "name": "Mud Digger", "epithet": "The Solo Killer", "level": 25},
+    "ctarnidd": {"type": "colossus", "name": "Ctarnidd", "epithet": "of the Abyss", "level": 110},
+    "lycagon": {"type": "colossus", "name": "Lycagon", "epithet": "the Nightslayer", "level": 115},
+    "siegwurm": {"type": "colossus", "name": "Siegwurm", "epithet": "the Sky Ruler", "level": 120},
+    "wethermon": {"type": "colossus", "name": "Wethermon", "epithet": "the Tombguard", "level": 125}
   }
 }
