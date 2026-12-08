@@ -7,6 +7,18 @@
   "body": [
     {
       "type": "minecraft:plain_message",
+      "width": 320,
+      "contents": [
+        "",
+        {
+          "text": "",
+          "font": "slf:window",
+          "color": "white"
+        }
+      ]
+    },
+    {
+      "type": "minecraft:plain_message",
       "width": 280,
       "contents": {
         "text": "You haven't chosen a class yet. Choose one to begin your adventure.",

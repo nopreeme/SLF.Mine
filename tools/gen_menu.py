@@ -25,6 +25,7 @@ TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 import gen_classes  # noqa: E402
+from ui import window_art  # noqa: E402
 
 DP, RP = ROOT / "data_pack" / "data", ROOT / "resource_pack" / "assets"
 FN = DP / "slf" / "function" / "menu"
@@ -160,7 +161,7 @@ def window_files() -> dict[Path, bytes]:
               "execute store result storage slf:menu v.n int 1 run scoreboard players get #n slf.tmp",
               "function slf:menu/window/bar with storage slf:menu v",
               "function slf:menu/window/class",
-              "data modify storage slf:menu v.body set value []",
+              f"data modify storage slf:menu v.body set value [{snbt(window_art.message())}]",
               "function slf:menu/window/body with storage slf:menu v",
               "function slf:menu/window/buttons",
               "function slf:menu/window/show with storage slf:menu v"]
@@ -200,14 +201,14 @@ def window_files() -> dict[Path, bytes]:
 
 def static_dialogs() -> dict[Path, bytes]:
     no_class = {"type": "minecraft:notice", "title": {"text": "Status", "color": TITLE},
-                "body": [_msg({"text": "You haven't chosen a class yet. Choose one to begin your adventure.",
+                "body": [window_art.message(), _msg({"text": "You haven't chosen a class yet. Choose one to begin your adventure.",
                                "color": "gray"})],
                 "action": {"label": {"text": "Choose your class", "color": "aqua"}, "width": 150,
                            "action": {"type": "minecraft:run_command", "command": "trigger slf.menu set 2"}},
                 "can_close_with_escape": True, "pause": False, "after_action": "close"}
     quick = {"type": "minecraft:multi_action", "title": {"text": "Shangri-La Frontier", "color": TITLE},
              "external_title": {"text": "SLF menu"},
-             "body": [_msg({"text": "Your status window, or straight to a page. Right-click the Status Crystal in "
+             "body": [window_art.message(), _msg({"text": "Your status window, or straight to a page. Right-click the Status Crystal in "
                                     "slot 9 to open the window too.", "color": "gray"})],
              "actions": [_button(label, color, trig, tip, 120 if i == 0 else 90)
                          for i, (label, color, trig, tip) in enumerate(QUICK)],
@@ -299,7 +300,7 @@ def crystal_texture() -> Image.Image:
 
 
 def files() -> dict[Path, bytes]:
-    out = {}
+    out = dict(window_art.resource_files(RP))                         # the panel behind every window
     out.update(window_files())
     out.update(static_dialogs())
     out.update(crystal_files())

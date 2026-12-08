@@ -1,0 +1,28 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "slf:font/window/panel_0.png",
+      "height": 256,
+      "ascent": 12,
+      "chars": [
+        "\ue900"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/window/panel_1.png",
+      "height": 256,
+      "ascent": 12,
+      "chars": [
+        "\ue901"
+      ]
+    },
+    {
+      "type": "space",
+      "advances": {
+        "\ue90f": -1
+      }
+    }
+  ]
+}

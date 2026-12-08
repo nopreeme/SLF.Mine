@@ -10,6 +10,18 @@
   "body": [
     {
       "type": "minecraft:plain_message",
+      "width": 320,
+      "contents": [
+        "",
+        {
+          "text": "",
+          "font": "slf:window",
+          "color": "white"
+        }
+      ]
+    },
+    {
+      "type": "minecraft:plain_message",
       "width": 280,
       "contents": {
         "text": "Your status window, or straight to a page. Right-click the Status Crystal in slot 9 to open the window too.",
