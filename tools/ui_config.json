@@ -189,5 +189,20 @@
       "hunger": {"name": "Hunger", "effect": "minecraft:hunger", "color": "#A8B04A", "text": "Your STM drains much faster."},
       "mining_fatigue": {"name": "Mining Fatigue", "effect": "minecraft:mining_fatigue", "unless": ["paralysis"], "color": "#C08A5A", "text": "You mine and swing much more slowly."}
     }
+  },
+
+  "quest_tracker": {
+    "_about": "The tracked quest on the right of the screen (drawn in each player's action bar, so everyone sees their own): its name and current step, with live counts. Steps come from the quest log (quest/log.mcfunction). x: the panel's left edge, in GUI pixels right of the screen centre; top: how far above the action bar its top is. Keep x + width <= 240 so it fits at GUI scale 4 on a 1080p screen.",
+    "enabled": true,
+    "font": "plain",
+    "x": 86,
+    "top": 176,
+    "width": 150,
+    "pad": 6,
+    "line_gap": 9,
+    "max_name_lines": 2,
+    "max_step_lines": 4,
+    "name_color": "#FFD24A",
+    "label": "QUEST"
   }
 }

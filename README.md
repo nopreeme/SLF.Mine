@@ -65,12 +65,16 @@ Join the world
                  ├─ [Skills]  focus a skill, then earn it by playing
                  ├─ [Stats]   spend stat points
                  ├─ [Class]   evolve your class once you meet the level
-                 └─ [Quests]  your quest log
+                 └─ [Quests]  your quests (also the Quest Journal in slot 8)
 ```
 
 The same window opens with `/trigger slf.menu`, and the **Quick Actions key (G by default, in Options → Controls)**
 opens a launcher with the window and every page. All of them work **without OP**. The crystal can't be dropped,
-moved or lost: whatever you put in slot 9 drops at your feet and the crystal goes back. A status line above the hotbar shows your level, EXP, mana, focus progress,
+moved or lost: whatever you put in slot 9 drops at your feet and the crystal goes back.
+
+The **Quest Journal** sits in slot 8 the same way. Right-click it for your quests: each active one with its current
+step and counts, the ones you've finished below. The quest you're on shows on the right of the screen (the newest one
+you took, or the one you pick in the journal); Hide tracker turns it off. A status line above the hotbar shows your level, EXP, mana, focus progress,
 unspent points and Mahni; you can switch it off from the menu.
 
 Kill monsters for EXP. Each level gives **5 stat points** (10 above level 99). Talk to NPCs by right-clicking them.

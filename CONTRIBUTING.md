@@ -354,6 +354,12 @@ class (the window names the class from `tools/gen_classes.py`'s table).
   `tools/gen_skill_passives.py` / `SKILL_EFFECTS.md`. Add a skill there and re-run the generators: it appears in the
   window. Learn shows each skill's state; picking one while focusing another asks first (the old progress is lost);
   Hide locked is a per-player tag (`slf.skills_hide`). My skills lists every `slf.skill.*` the player has.
+- The **quest window** (Quest Journal in slot 8, `/trigger slf.menu set 10`, `slf:menu/quests/*`) and the **quest
+  tracker** (`slf:ui/track/*`, `quest_tracker` in `tools/ui_config.json`) are both read from the quest log,
+  `quest/log.mcfunction` (`tools/quest_log.py`). Keep writing each step there as
+  `execute <conditions> run tellraw @s ["",{"text":" <Quest name>: ","color":"gold"}, <step>]`, with
+  `"complete"` as the last step, then run `python tools/gen_menu.py` and `python tools/gen_ui.py`. A step may hold
+  scores (`Goblins <score>/5`); keep steps short enough for 4 tracker lines (the generator says if one isn't).
 - Every window starts with the Holo panel (`tools/ui/window_art.py`): a 300 x 512 glyph in four slices, clipped by
   the game to the window's body.
 - The crystal is a carrot on a stick with `custom_data {slf_crystal:true}` and the model `slf:status_crystal`;

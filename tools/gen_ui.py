@@ -10,6 +10,7 @@
   * fanfare: big gold LEVEL UP / CLASS CHANGE / boss-defeated banners, and a card when a boss appears (slf:ui/fanfare/*,
     slf:ui/boss_intro/*)
   * status cards: a card on the left when a harmful effect starts, saying what it does (slf:ui/status/*)
+  * quest tracker: the tracked quest's name and step on the right of the screen (slf:ui/track/*)
 
 Run from the repo root:
 
@@ -29,7 +30,7 @@ Needs Pillow. The art code lives in tools/ui/ (vendored from MCGUI Maker).
 """
 from __future__ import annotations
 
-import io, json, shutil, sys
+import io, json, re, shutil, sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -37,6 +38,7 @@ from PIL import Image, ImageDraw
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
+import quest_log  # noqa: E402
 from ui import banner_art, bar_art, card_art, fanfare_art, fonts, status_art, pills, placeholder_art, shifts, status_icons, styles, vanilla  # noqa: E402
 from ui.font5x7 import CHARSET, GLYPHS  # noqa: E402
 
@@ -57,8 +59,9 @@ AREA_TAGS = DP / "data" / "slf" / "tags" / "worldgen" / "biome" / "area"   # own
 BANNER_TEX = RP / "assets" / "slf" / "textures" / "font" / "banner"  # owned by this generator
 UI_ADV = DP / "data" / "slf" / "advancement" / "ui"                 # owned by this generator
 UI_ENTITY_TAGS = DP / "data" / "slf" / "tags" / "entity_type" / "ui"  # owned by this generator
+TRACK_TEX = RP / "assets" / "slf" / "textures" / "font" / "track"   # owned by this generator
 FANFARE_TEX = RP / "assets" / "slf" / "textures" / "font" / "fanfare"  # owned by this generator
-OWNED_DIRS = (HUD_TEX, UI_FN, UI_PRED, AREA_FN, AREA_TAGS, BANNER_TEX, UI_ADV, UI_ENTITY_TAGS, FANFARE_TEX)
+OWNED_DIRS = (HUD_TEX, UI_FN, UI_PRED, AREA_FN, AREA_TAGS, BANNER_TEX, UI_ADV, UI_ENTITY_TAGS, FANFARE_TEX, TRACK_TEX)
 PANEL_ID, PANEL_BACK_ID, PANEL_NAME_ID = "slf:panel", "slf:panel_back", "slf:panel_name"
 PANEL_FRAME_BASE = 0xE530                                            # + tier index
 TIER_NAMES = ("passive", "neutral", "hostile", "elite")              # slf:ui/panel/tier returns 1..4
@@ -285,6 +288,12 @@ def full_line(cfg: dict, show: list[str]) -> dict:
         extra += [{"text": shifts.shift(to_hearts), "font": FONT_ID},
                   {"nbt": "bars", "storage": "slf:hud", "interpret": True},
                   {"text": shifts.shift(-to_hearts), "font": FONT_ID}]
+    if cfg["quest_tracker"]["enabled"]:
+        # The tracker (storage slf:hud track, net width 0) is drawn from the screen centre + x.
+        to_tracker = line_width(cfg, show) // 2 + cfg["quest_tracker"]["x"]
+        extra += [{"text": shifts.shift(to_tracker), "font": FONT_ID},
+                  {"nbt": "track", "storage": "slf:hud", "interpret": True},
+                  {"text": shifts.shift(-to_tracker), "font": FONT_ID}]
     return {"text": "", "shadow_color": 0, "extra": extra + line_components(cfg, show)}
 
 
@@ -296,6 +305,8 @@ def hud_function(cfg: dict) -> str:
              "# Every live score is printed twice (slf:hud, then slf:hud_back) so the pills never move."]
     if cfg["bars"]["enabled"]:
         lines.append("function slf:ui/bars")
+    if cfg["quest_tracker"]["enabled"]:
+        lines.append("function slf:ui/track/build")
     rows = states(cfg)
     for i, (when, show) in enumerate(rows):
         text = json.dumps(full_line(cfg, show), ensure_ascii=True, separators=(",", ":"))
@@ -339,6 +350,8 @@ def hud_font_files(cfg: dict) -> dict[Path, bytes]:
         out.update(fanfare_files(cfg))
     if cfg["status_cards"]["enabled"]:
         out.update(status_files(cfg))
+    if cfg["quest_tracker"]["enabled"]:
+        out.update(tracker_files(cfg))
     return out
 
 
@@ -1086,6 +1099,181 @@ def status_files(cfg: dict) -> dict[Path, bytes]:
 
 
 # ---------------------------------------------------------------------------
+# Quest tracker
+# ---------------------------------------------------------------------------
+TRACK_BG_BASE = 0xE7C0
+TRACK_LABEL_H = 8                     # the label row at the top of the panel
+
+
+def _track_tokens(parts: list, font: str) -> list[dict]:
+    """Words and scores of a step, each with its width (a score reserves room for its digits: as many as the
+    number after the "/" that follows it, else one)."""
+    toks = []
+    for i, p in enumerate(parts):
+        if "score" in p:
+            nxt = next((q.get("text", "") for q in parts[i + 1:] if "text" in q), "")
+            m = re.match(r"/(\d+)", nxt)
+            digits = len(m.group(1)) if m else 1
+            toks.append({"score": p["score"], "color": p.get("color", "white"),
+                         "w": digits * fonts.char_advance("0", font), "glue": True})
+            continue
+        for word in re.split(r"(\s+)", p.get("text", "")):
+            if not word:
+                continue
+            if word.isspace():
+                toks.append({"space": True})
+            else:
+                color = p.get("color", "white")
+                toks.append({"text": word, "color": "#D6E2EE" if color == "yellow" else color,
+                             "w": fonts.text_width(word, font),
+                             "glue": bool(toks) and "score" in toks[-1]})
+    return toks
+
+
+def _wrap_tokens(toks: list[dict], width: int, font: str) -> list[list[dict]]:
+    """Greedy word wrap; a score and the text right after it ("3" + "/5,") stay together."""
+    space = fonts.char_advance(" ", font)
+    lines, cur, w, gap = [], [], 0, False
+    for t in toks:
+        if t.get("space"):
+            gap = bool(cur)
+            continue
+        glued = t.get("glue") and not gap
+        add = t["w"] + (space if gap else 0)
+        if cur and w + add > width and not glued:
+            lines.append(cur)
+            cur, w, gap, add = [], 0, False, t["w"]
+        if gap:
+            cur.append({"space": True})
+        cur.append(t)
+        w += add
+        gap = False
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def _track_panel(w: int, h: int, label: str) -> Image.Image:
+    """The tracker's Holo panel: dark glass, a cyan edge with cut corners, the label at the top."""
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    cut = 3
+    poly = [(cut, 0), (w - 1, 0), (w - 1, h - 1 - cut), (w - 1 - cut, h - 1), (0, h - 1), (0, cut)]
+    d.polygon(poly, fill=(8, 18, 34, 205), outline=(90, 210, 250, 230))
+    d.line([(cut + 1, 1), (w - 2, 1)], fill=(140, 232, 255, 70))
+    d.rectangle([1, 2, 2, 8], fill=(140, 232, 255, 255))
+    x = 6
+    for ch in label:
+        if ch != " ":
+            g = fonts.glyph(ch, "tiny")
+            tinted = Image.new("RGBA", g.size, (143, 228, 255, 0))
+            tinted.putalpha(g.getchannel("A"))
+            img.alpha_composite(tinted, (x, 3))
+        x += fonts.char_advance(ch, "tiny")
+    d.line([(x + 3, 6), (w - 8, 6)], fill=(90, 210, 250, 110))
+    return img
+
+
+def tracker_component(lines: list[list[dict]], bg: dict, tc: dict, font: str) -> dict:
+    """The panel and every line, each returning to where it started (the whole thing has width 0)."""
+    ch, adv = bg[len(lines)]
+    extra = [{"text": ch + shifts.shift(-adv), "font": "slf:track_bg"}]
+    space = fonts.char_advance(" ", font)
+    for i, line in enumerate(lines):
+        fid = f"slf:track{i}"
+        parts = [{"text": shifts.shift(tc["pad"]), "font": fid}]
+        w = 0
+        for t in line:
+            if t.get("space"):
+                parts.append({"text": " ", "font": fid})
+                w += space
+            elif "score" in t:
+                parts += [{"score": t["score"], "font": fid, "color": t["color"]},
+                          {"score": t["score"], "font": "slf:track_back"},
+                          {"text": shifts.shift(t["w"]), "font": fid}]
+                w += t["w"]
+            else:
+                parts.append({"text": t["text"], "font": fid, "color": t["color"]})
+                w += t["w"]
+        parts.append({"text": shifts.shift(-(tc["pad"] + w)), "font": fid})
+        merged = []                                               # join neighbours with the same font and colour
+        for part in parts:
+            if merged and "text" in part and "text" in merged[-1] and part.get("color") == merged[-1].get("color") \
+                    and part["font"] == merged[-1]["font"]:
+                merged[-1] = dict(merged[-1], text=merged[-1]["text"] + part["text"])
+            elif merged and "text" in part and part["text"] == " " and "text" in merged[-1] and \
+                    part["font"] == merged[-1]["font"]:
+                merged[-1] = dict(merged[-1], text=merged[-1]["text"] + " ")
+            else:
+                merged.append(part)
+        extra += merged
+    return {"text": "", "extra": extra}
+
+
+def tracker_lines(q, step, tc: dict) -> list[list[dict]]:
+    font = tc["font"]
+    inner = tc["width"] - 2 * tc["pad"]
+    name = _wrap_tokens(_track_tokens([{"text": q.name, "color": tc["name_color"]}], font), inner, font)
+    body = _wrap_tokens(_track_tokens(step.parts, font), inner, font)
+    if len(body) > tc["max_step_lines"]:
+        raise SystemExit(f"quest_tracker: {q.name}: a step needs {len(body)} lines (max_step_lines "
+                         f"{tc['max_step_lines']}): shorten it in the quest log")
+    return name[:tc["max_name_lines"]] + body
+
+
+def tracker_files(cfg: dict) -> dict[Path, bytes]:
+    tc = cfg["quest_tracker"]
+    font = tc["font"]
+    fs = fonts.style(font)
+    out: dict[Path, bytes] = {}
+    font_dir = RP / "assets" / "slf" / "font"
+    max_lines = tc["max_name_lines"] + tc["max_step_lines"]
+    top = tc["top"]
+    # -- one font per line, raised to its row (an action bar glyph's top is drawn at 7 - ascent below the line)
+    for i in range(max_lines):
+        lift = top - TRACK_LABEL_H - tc["pad"] + 2 - i * tc["line_gap"]
+        asc = 7 + lift
+        raise_px = max(0, asc - fs.height)
+        out[TRACK_TEX / f"line{i}.png"] = png_bytes(fonts.text_sheet(font, raise_px))
+        out[font_dir / f"track{i}.json"] = json_bytes({"providers": [
+            {"type": "bitmap", "file": f"slf:font/track/line{i}.png", "height": fs.height + raise_px, "ascent": asc,
+             "chars": fonts.sheet_rows()},
+            {"type": "space", "advances": shifts.space_advances()}]})
+    out[font_dir / "track_back.json"] = json_bytes({"providers": [
+        {"type": "space", "advances": {c: -fonts.char_advance(c, font) for c in SCORE_CHARS}}]})
+    # -- the panel, one height per line count
+    providers, bg = [], {}
+    for n in range(1, max_lines + 1):
+        h = TRACK_LABEL_H + 2 * tc["pad"] + n * tc["line_gap"] - 3
+        img = _track_panel(tc["width"], h, tc["label"])
+        asc = 7 + top
+        rows = max(img.height, asc)
+        tex = Image.new("RGBA", (img.width, rows), (0, 0, 0, 0))
+        tex.paste(img, (0, 0))
+        out[TRACK_TEX / f"panel{n}.png"] = png_bytes(tex)
+        ch = chr(TRACK_BG_BASE + n)
+        providers.append({"type": "bitmap", "file": f"slf:font/track/panel{n}.png", "height": rows, "ascent": asc,
+                          "chars": [ch]})
+        bg[n] = (ch, glyph_advance(tex))
+    providers.append({"type": "space", "advances": shifts.space_advances()})
+    out[font_dir / "track_bg.json"] = json_bytes({"providers": providers})
+    # -- each quest step's tracker, and the function that picks it
+    build = ["# As a player, before their action bar is sent (slf:player/hud): their tracked quest into storage",
+             "# slf:hud track (nothing when hidden or not tracking). The quest window sets slf.q_track.",
+             'data modify storage slf:hud track set value {text:""}',
+             "execute if entity @s[tag=slf.track_off] run return 0"]
+    for q in quest_log.quests():
+        build.append(f"execute if score @s slf.q_track matches {q.index} run return run function slf:ui/track/q/{q.key}")
+        fn = [f"# {q.name}: the tracker for the step this player is on."]
+        for step in q.active_steps:
+            comp = tracker_component(tracker_lines(q, step, tc), bg, tc, font)
+            fn.append(f"execute {step.conds} run return run data modify storage slf:hud track set value {_snbt(comp)}")
+        out[UI_FN / "track" / "q" / f"{q.key}.mcfunction"] = _fn(fn)
+    out[UI_FN / "track" / "build.mcfunction"] = _fn(build)
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Mob panels
 # ---------------------------------------------------------------------------
 class Panel:
@@ -1372,6 +1560,8 @@ def load_function(cfg: dict) -> bytes:
              "scoreboard objectives add slf.intro dummy"]
     if cfg["status_cards"]["enabled"]:
         lines += [f"scoreboard objectives add slf.fx_t.{k} dummy" for k, _ in status_list(cfg)]
+    if cfg["quest_tracker"]["enabled"]:
+        lines += ["scoreboard objectives add slf.q_track dummy"]
     if cfg["mob_panels"]["enabled"]:
         lines += ["scoreboard objectives add slf.ui.panel_t dummy",
                   f"data modify storage slf:ui panel_fill set value {_snbt(Panel(cfg).table())}"]
@@ -1499,7 +1689,7 @@ def layout(table: dict, comp, values: dict[str, int], storage: dict, x: int = 0,
         comp = {"text": comp}
     font, color = comp.get("font", font), comp.get("color", color)
     if "nbt" in comp:
-        x = layout(table, storage[comp["nbt"]], values, storage, x, font, color, draws)
+        x = layout(table, storage.get(comp["nbt"], {"text": ""}), values, storage, x, font, color, draws)
     else:
         text = str(values[comp["score"]["objective"]]) if "score" in comp else comp.get("text", "")
         for ch in text:

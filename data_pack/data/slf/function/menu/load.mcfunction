@@ -4,6 +4,10 @@ scoreboard objectives add slf.crystal_use minecraft.used:minecraft.carrot_on_a_s
 scoreboard objectives add slf.stat_plan trigger
 scoreboard objectives add slf.plan_total dummy
 scoreboard objectives add slf.skill_ui trigger
+scoreboard objectives add slf.quest_ui trigger
+scoreboard objectives add slf.journal_use minecraft.used:minecraft.warped_fungus_on_a_stick
+scoreboard objectives add slf.q_track dummy
+data modify storage slf:menu quest_names set value {1:"The Missing Herd",2:"The Serpent's Shadow",3:"The Rampant Forest Guardian",4:"Secondil Supply Delivery",5:"A Soft Bed at Last",6:"Antidote Run",7:"The Night Watch",8:"Bar Talk",9:"The Iron Pickaxe",10:"Splitblade Set",11:"The Missing Miner",12:"Red Hoods in the Reeds",13:"Path to Thirdrema",14:"The Wanderer's Path",15:"A Brother's Letter",16:"A Pioneer's Awakening",17:"Clearing the Outskirts",18:"The Brute Threat"}
 scoreboard objectives add slf.skill_pending dummy
 data modify storage slf:menu skill_names set value {1:"Power Slash",2:"Megaton Swing",3:"Knuckle Rush",4:"Banbu Futō",5:"Aranami no Tachi",6:"Spin Slash",7:"Slide Step",8:"Spirit of Guardian",9:"Futō Fukutsu",10:"Parrying Protect",11:"Flash Counter",12:"Full Body Parrying",13:"Bloodburn Burst",14:"Ignition",15:"Duelism",16:"One Inch Impact",25:"Big Tantrum",26:"Ricochet Step",20:"Rush Slash",21:"Gigaton Swing",22:"Strong Puncher",23:"Slash Ignition",24:"Formula Drift",30:"Jūō Mujin",31:"Teraton Collapsar",32:"Skatefoot",33:"Skywalker"}
 scoreboard objectives add slf.plan.hp dummy
