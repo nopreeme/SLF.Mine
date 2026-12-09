@@ -8,6 +8,10 @@ execute if score #area slf.timer matches 10.. run function slf:area/tick
 execute if score #area slf.timer matches 10.. run scoreboard players set #area slf.timer 0
 # The level-up banner, once this tick's level-ups are done (stats/level_up tags the player).
 execute as @a[tag=slf.lvup] run function slf:ui/fanfare/level_up
+# Status cards: who has just got a harmful effect, every 5 ticks.
+scoreboard players add #status slf.timer 1
+execute if score #status slf.timer matches 5.. as @a[gamemode=!spectator] run function slf:ui/status/check
+execute if score #status slf.timer matches 5.. run scoreboard players set #status slf.timer 0
 # Mob panels: tidy up every 5 ticks, age once a second.
 scoreboard players add #panel slf.timer 1
 execute if score #panel slf.timer matches 5 run function slf:ui/panel/cleanup

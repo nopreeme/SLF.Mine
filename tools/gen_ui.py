@@ -9,6 +9,7 @@
   * mob panels: a Holo name plate and HP bar over a mob for a few seconds after a player hits it (slf:ui/panel/*)
   * fanfare: big gold LEVEL UP / CLASS CHANGE / boss-defeated banners, and a card when a boss appears (slf:ui/fanfare/*,
     slf:ui/boss_intro/*)
+  * status cards: a card on the left when a harmful effect starts, saying what it does (slf:ui/status/*)
 
 Run from the repo root:
 
@@ -36,7 +37,7 @@ from PIL import Image, ImageDraw
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
-from ui import banner_art, bar_art, card_art, fanfare_art, fonts, pills, placeholder_art, shifts, status_icons, styles, vanilla  # noqa: E402
+from ui import banner_art, bar_art, card_art, fanfare_art, fonts, status_art, pills, placeholder_art, shifts, status_icons, styles, vanilla  # noqa: E402
 from ui.font5x7 import CHARSET, GLYPHS  # noqa: E402
 
 RP, DP = ROOT / "resource_pack", ROOT / "data_pack"
@@ -336,6 +337,8 @@ def hud_font_files(cfg: dict) -> dict[Path, bytes]:
         out.update(bar_files(cfg))
     if cfg["fanfare"]["enabled"]:
         out.update(fanfare_files(cfg))
+    if cfg["status_cards"]["enabled"]:
+        out.update(status_files(cfg))
     return out
 
 
@@ -600,6 +603,13 @@ def tick_function(cfg: dict) -> bytes:
     if cfg["fanfare"]["enabled"]:
         lines += ["# The level-up banner, once this tick's level-ups are done (stats/level_up tags the player).",
                   "execute as @a[tag=slf.lvup] run function slf:ui/fanfare/level_up"]
+    if cfg["status_cards"]["enabled"]:
+        every = cfg["status_cards"]["check_every"]
+        lines += [f"# Status cards: who has just got a harmful effect, every {every} ticks.",
+                  "scoreboard players add #status slf.timer 1",
+                  f"execute if score #status slf.timer matches {every}.. as @a[gamemode=!spectator] run "
+                  "function slf:ui/status/check",
+                  f"execute if score #status slf.timer matches {every}.. run scoreboard players set #status slf.timer 0"]
     if cfg["mob_panels"]["enabled"]:
         lines += ["# Mob panels: tidy up every 5 ticks, age once a second.",
                   "scoreboard players add #panel slf.timer 1",
@@ -1003,6 +1013,79 @@ def fanfare_files(cfg: dict) -> dict[Path, bytes]:
 
 
 # ---------------------------------------------------------------------------
+# Status cards
+# ---------------------------------------------------------------------------
+STATUS_BASE = 0xE7A0                 # one glyph per card, in the fanfare font (subtitle)
+
+
+def status_list(cfg: dict) -> list[tuple[str, dict]]:
+    return [(k, v) for k, v in cfg["status_cards"]["list"].items() if not k.startswith("_")]
+
+
+def status_files(cfg: dict) -> dict[Path, bytes]:
+    sc = cfg["status_cards"]
+    out: dict[Path, bytes] = {}
+    providers = []
+    top, left = sc["top"], sc["left"]
+    asc = SUBTITLE_TOP - top
+    check = ["# As each player, every few ticks (slf:ui/tick): a card for a harmful effect that just started.",
+             "execute store result score #now slf.tmp run time query gametime",
+             "tag @s remove slf.fx_shown"]
+    cooldown = sc["cooldown_seconds"] * 20
+    fi, stay, fo = sc["times"]
+    for i, (key, fx) in enumerate(status_list(cfg)):
+        # -- predicate: has the effect (in the amplifier range)
+        eff = {}
+        if "min_amplifier" in fx or "max_amplifier" in fx:
+            eff["amplifier"] = {k: v for k, v in (("min", fx.get("min_amplifier")), ("max", fx.get("max_amplifier")))
+                                if v is not None}
+        out[UI_PRED / "status" / f"{key}.json"] = json_bytes({
+            "condition": "minecraft:entity_properties", "entity": "this",
+            "predicate": {"effects": {fx["effect"]: eff}}})
+        cond = f"if predicate slf:ui/status/{key}" + "".join(f" unless predicate slf:ui/status/{u}"
+                                                            for u in fx.get("unless", []))
+        check += [f"execute {cond} run function slf:ui/status/start/{key}",
+                  f"execute unless predicate slf:ui/status/{key} run tag @s remove slf.fx.{key}"]
+        out[UI_FN / "status" / "start" / f"{key}.mcfunction"] = _fn([
+            f"# {fx['name']} is on: a card if it has just started, unless this player saw it in the last "
+            f"{sc['cooldown_seconds']} s or another card just showed.",
+            f"execute if entity @s[tag=slf.fx.{key}] run return 0",
+            f"tag @s add slf.fx.{key}",
+            "# Never shown: count it as long ago (an unset score would read as 0, i.e. the world's first tick)",
+            f"execute unless score @s slf.fx_t.{key} matches -2147483648.. run "
+            f"scoreboard players set @s slf.fx_t.{key} -1000000000",
+            "scoreboard players operation #since slf.tmp = #now slf.tmp",
+            f"scoreboard players operation #since slf.tmp -= @s slf.fx_t.{key}",
+            f"execute if score #since slf.tmp matches 0..{cooldown} run return 0",
+            "execute if entity @s[tag=slf.fx_shown] run return 0",
+            "tag @s add slf.fx_shown",
+            f"scoreboard players operation @s slf.fx_t.{key} = #now slf.tmp",
+            f"function slf:ui/status/card/{key}"])
+        # -- the card: a glyph drawn at a quarter size, placed by space shifts so the line's width is 0
+        img = status_art.card(fx["name"], fx["text"], fx["color"])
+        rows = max(img.height, 4 * asc)
+        rows += (-rows) % 4
+        tex = fanfare_art.raised(img, rows - img.height)
+        ch = chr(STATUS_BASE + i)
+        providers.append({"type": "bitmap", "file": f"slf:font/fanfare/status_{key}.png", "height": rows // 4,
+                          "ascent": asc, "chars": [ch]})
+        out[FANFARE_TEX / f"status_{key}.png"] = png_bytes(tex)
+        bbox = img.getchannel("A").getbbox()
+        adv = int(0.5 + (bbox[2] if bbox else 0) * 0.25) + 1
+        comp = {"text": "", "shadow_color": 0, "extra": [
+            {"text": shifts.shift(left) + ch + shifts.shift(-left - adv), "font": "slf:status"}]}
+        out[UI_FN / "status" / "card" / f"{key}.mcfunction"] = _fn([
+            f"# The {fx['name']} card. Also for testing: /function slf:ui/status/card/{key}",
+            *_title(comp, [fi, stay, fo]),
+            f"playsound {sc['sound']} master @s ~ ~ ~ 0.6 1.4"])
+    check.append("tag @s remove slf.fx_shown")
+    out[UI_FN / "status" / "check.mcfunction"] = _fn(check)
+    providers.append({"type": "space", "advances": shifts.space_advances()})
+    out[RP / "assets" / "slf" / "font" / "status.json"] = json_bytes({"providers": providers})
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Mob panels
 # ---------------------------------------------------------------------------
 class Panel:
@@ -1287,6 +1370,8 @@ def load_function(cfg: dict) -> bytes:
              "scoreboard objectives add slf.lvup_from dummy",
              "scoreboard objectives add slf.lvup_time dummy",
              "scoreboard objectives add slf.intro dummy"]
+    if cfg["status_cards"]["enabled"]:
+        lines += [f"scoreboard objectives add slf.fx_t.{k} dummy" for k, _ in status_list(cfg)]
     if cfg["mob_panels"]["enabled"]:
         lines += ["scoreboard objectives add slf.ui.panel_t dummy",
                   f"data modify storage slf:ui panel_fill set value {_snbt(Panel(cfg).table())}"]
