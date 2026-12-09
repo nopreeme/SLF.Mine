@@ -1,0 +1,128 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Shangri-La Frontier",
+    "color": "#BEF5FF"
+  },
+  "external_title": {
+    "text": "SLF menu"
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "width": 320,
+      "contents": [
+        "",
+        {
+          "text": "",
+          "font": "slf:window",
+          "color": "white"
+        }
+      ]
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 280,
+      "contents": {
+        "text": "Your status window, or straight to a page. Right-click the Status Crystal in slot 9 to open the window too.",
+        "color": "gray"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "label": {
+        "text": "Status window",
+        "color": "aqua"
+      },
+      "tooltip": {
+        "text": "Your class, level, stats and Mahni"
+      },
+      "width": 120,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.menu set 1"
+      }
+    },
+    {
+      "label": {
+        "text": "Stats",
+        "color": "green"
+      },
+      "tooltip": {
+        "text": "Spend your stat points"
+      },
+      "width": 90,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.menu set 4"
+      }
+    },
+    {
+      "label": {
+        "text": "Skills",
+        "color": "aqua"
+      },
+      "tooltip": {
+        "text": "Your skills and skill focus"
+      },
+      "width": 90,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.menu set 3"
+      }
+    },
+    {
+      "label": {
+        "text": "Class",
+        "color": "gold"
+      },
+      "tooltip": {
+        "text": "Evolve into a new class"
+      },
+      "width": 90,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.menu set 5"
+      }
+    },
+    {
+      "label": {
+        "text": "Quests",
+        "color": "yellow"
+      },
+      "tooltip": {
+        "text": "Your quest log"
+      },
+      "width": 90,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.menu set 10"
+      }
+    },
+    {
+      "label": {
+        "text": "HUD on/off",
+        "color": "gray"
+      },
+      "tooltip": {
+        "text": "Show or hide the status line"
+      },
+      "width": 90,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.menu set 9"
+      }
+    }
+  ],
+  "columns": 3,
+  "exit_action": {
+    "label": {
+      "text": "Close"
+    },
+    "width": 90
+  },
+  "can_close_with_escape": true,
+  "pause": false,
+  "after_action": "close"
+}

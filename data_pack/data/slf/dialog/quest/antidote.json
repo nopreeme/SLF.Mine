@@ -8,6 +8,18 @@
   "body": [
     {
       "type": "minecraft:plain_message",
+      "width": 320,
+      "contents": [
+        "",
+        {
+          "text": "",
+          "font": "slf:window",
+          "color": "white"
+        }
+      ]
+    },
+    {
+      "type": "minecraft:plain_message",
       "width": 200,
       "contents": [
         "",

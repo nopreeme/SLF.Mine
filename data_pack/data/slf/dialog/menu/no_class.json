@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:notice",
+  "title": {
+    "text": "Status",
+    "color": "#BEF5FF"
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "width": 320,
+      "contents": [
+        "",
+        {
+          "text": "",
+          "font": "slf:window",
+          "color": "white"
+        }
+      ]
+    },
+    {
+      "type": "minecraft:plain_message",
+      "width": 280,
+      "contents": {
+        "text": "You haven't chosen a class yet. Choose one to begin your adventure.",
+        "color": "gray"
+      }
+    }
+  ],
+  "action": {
+    "label": {
+      "text": "Choose your class",
+      "color": "aqua"
+    },
+    "width": 150,
+    "action": {
+      "type": "minecraft:run_command",
+      "command": "trigger slf.menu set 2"
+    }
+  },
+  "can_close_with_escape": true,
+  "pause": false,
+  "after_action": "close"
+}

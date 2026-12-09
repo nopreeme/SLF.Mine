@@ -82,9 +82,15 @@ class TestDialogs(unittest.TestCase):
     def test_portrait_font_does_not_leak_into_the_blank_lines(self):
         """In-game check found this: a text list's first entry styles the rest, so it must be an empty string."""
         for name, d in self.dialogs():
-            first = d["body"][0]["contents"]
-            self.assertEqual(first[0], "", name)
-            self.assertNotIn("font", first[2], name)
+            portrait = next(b["contents"] for b in d["body"] if isinstance(b["contents"], list)
+                            and any(isinstance(c, dict) and c.get("font") == "slf:portrait" for c in b["contents"]))
+            self.assertEqual(portrait[0], "", name)
+            self.assertNotIn("font", portrait[2], name)
+
+    def test_panel_behind_the_text(self):
+        """The Holo panel glyph (tools/ui/window_art.py) must be the first body line, so it is drawn first."""
+        for name, d in self.dialogs():
+            self.assertEqual(d["body"][0]["contents"][1].get("font"), "slf:window", name)
 
     def test_every_npc_has_a_portrait_glyph(self):
         font = json.loads(gen_dialogs.PORTRAIT_FONT.read_text(encoding="utf-8"))
