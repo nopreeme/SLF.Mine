@@ -7,3 +7,6 @@ execute if score #crystal slf.timer matches 10.. run function slf:menu/crystal/s
 # The Stats window's buttons (/trigger slf.stat_plan, which works without OP)
 scoreboard players enable @a[tag=slf.class_chosen] slf.stat_plan
 execute as @a[scores={slf.stat_plan=1..}] run function slf:menu/stats/act
+# The Skills window's buttons (/trigger slf.skill_ui)
+scoreboard players enable @a[tag=slf.class_chosen] slf.skill_ui
+execute as @a[scores={slf.skill_ui=1..}] run function slf:menu/skills/act

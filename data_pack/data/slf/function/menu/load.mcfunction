@@ -3,6 +3,9 @@
 scoreboard objectives add slf.crystal_use minecraft.used:minecraft.carrot_on_a_stick
 scoreboard objectives add slf.stat_plan trigger
 scoreboard objectives add slf.plan_total dummy
+scoreboard objectives add slf.skill_ui trigger
+scoreboard objectives add slf.skill_pending dummy
+data modify storage slf:menu skill_names set value {1:"Power Slash",2:"Megaton Swing",3:"Knuckle Rush",4:"Banbu Futō",5:"Aranami no Tachi",6:"Spin Slash",7:"Slide Step",8:"Spirit of Guardian",9:"Futō Fukutsu",10:"Parrying Protect",11:"Flash Counter",12:"Full Body Parrying",13:"Bloodburn Burst",14:"Ignition",15:"Duelism",16:"One Inch Impact",25:"Big Tantrum",26:"Ricochet Step",20:"Rush Slash",21:"Gigaton Swing",22:"Strong Puncher",23:"Slash Ignition",24:"Formula Drift",30:"Jūō Mujin",31:"Teraton Collapsar",32:"Skatefoot",33:"Skywalker"}
 scoreboard objectives add slf.plan.hp dummy
 scoreboard objectives add slf.plan.mp dummy
 scoreboard objectives add slf.plan.str dummy

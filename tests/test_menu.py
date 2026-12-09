@@ -152,5 +152,48 @@ class TestStatsWindow(unittest.TestCase):
                 elif not line.startswith("#"):
                     self.assertNotIn("$(", line, f"{p.name}:{n}")
 
+
+class TestSkillsWindow(unittest.TestCase):
+    def setUp(self):
+        self.skills = gen_menu.focus_skills()
+
+    def test_every_focusable_skill(self):
+        focus = sorted(p.stem for p in (DATA / "slf" / "function" / "skills" / "focus").glob("*.mcfunction"))
+        self.assertEqual(sorted(s["key"] for s in self.skills), focus)
+        tick = _text(DATA / "slf" / "function" / "skills" / "tick.mcfunction")
+        for s in self.skills:                         # the window's id is the one /trigger slf.focus_choose uses
+            self.assertIn(f"focus_choose matches {s['id']} run function slf:skills/focus/{s['key']}", tick, s["key"])
+            self.assertTrue(s["effect"], f"{s['key']}: no effect in SKILL_EFFECTS.md")
+
+    def test_buttons_are_handled(self):
+        act = _text(FN / "skills" / "act.mcfunction")
+        handled = {int(c) for c in re.findall(r"slf\.tmp matches (\d+) run", act)}
+        codes = set()
+        for p in (FN / "skills").rglob("*.mcfunction"):
+            codes |= {int(c) for c in re.findall(r"trigger slf\.skill_ui set (\d+)", _text(p))}
+        self.assertTrue(codes)
+        self.assertEqual(sorted(codes - handled - {1}), [])                # 1 (Learn page) is the fallthrough
+        for s in self.skills:
+            self.assertIn(f"matches {100 + s['id']} run return run function slf:menu/skills/pick/{s['key']}", act)
+
+    def test_switching_asks_first(self):
+        for s in self.skills:
+            pick = _text(FN / "skills" / "pick" / f"{s['key']}.mcfunction")
+            self.assertLess(pick.index("function slf:menu/skills/ask"), pick.index(f"function slf:skills/focus/{s['key']}"))
+        switch = _text(FN / "skills" / "switch.mcfunction")
+        for s in self.skills:
+            self.assertIn(f"slf.skill_pending matches {s['id']} run function slf:skills/focus/{s['key']}", switch)
+
+    def test_opened_by_the_skills_button(self):
+        self.assertIn("matches 3 run return run function slf:menu/skills/learn", _text(FN / "dispatch.mcfunction"))
+
+    def test_macro_lines(self):
+        for p in sorted((FN / "skills").rglob("*.mcfunction")):
+            for n, line in enumerate(_text(p).splitlines(), 1):
+                if line.startswith("$"):
+                    self.assertIn("$(", line, f"{p.name}:{n}")
+                elif not line.startswith("#"):
+                    self.assertNotIn("$(", line, f"{p.name}:{n}")
+
 if __name__ == "__main__":
     unittest.main()
