@@ -582,6 +582,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_dialogs.py` | Quest-giver dialog windows from `tools/dialogs.json`, with NPC portraits (`slf:dialog/offer/*`) |
 | `tools/gen_menu.py` | The status window, the Status Crystal in slot 9 and the Quick Actions launcher (`slf:menu/window`, `slf:menu/crystal/*`) |
 | `tools/gen_showcase.py` | The showcase plaza (`slf:test/showcase/*`): every item, monster, boss and quest giver |
+| `tools/gen_armor.py` | Worn armour: equipment assets, the 64x32 worn textures (hand-placed pixel grids) and their icons. New armour also needs `gen_showcase.py` re-run; `tools/render_armor_preview.py <set> out.png` draws a player wearing a set |
 | `weapons/tools/java_build.py` | Everything under `weapons/java_out/` |
 
 ### Tests

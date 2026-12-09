@@ -147,7 +147,8 @@ def chance_in(loot, key):
 FOUND = {"tomic_journal": "Found at Tomic's dig site (The Missing Miner)", "sigil_banner": "Left at the Redcap camp (Red Hoods in the Reeds)"}
 
 
-def sources(item):
+def sources(item, give=None):
+    """give: the item's give function, so quest rewards that call it (function slf:give/<name>) count too."""
     key, out = item["key"], []
     if not key and item["name"]:                                             # a plain vanilla item: find it by its name
         key = None; names = (f'text:"{item["name"]}"', f'"text": "{item["name"]}"', f'"{item["name"]}"')
@@ -157,8 +158,9 @@ def sources(item):
     for f in sorted(DP.rglob("*")):
         if not f.is_file() or "give" in f.parts or "test" in f.parts: continue
         text = f.read_text(encoding="utf-8", errors="replace")
-        if key and key not in text: continue
-        if names and not any(n in text for n in names): continue
+        calls = give is not None and re.search(rf"function slf:give/{give}\b", text)
+        if key and key not in text and not calls: continue
+        if names and not any(n in text for n in names) and not calls: continue
         rel = f.relative_to(DP).as_posix(); stem = f.stem
         if rel.startswith("loot_table/"):
             if rel.startswith("loot_table/quest/"): out.append(FOUND.get(stem, "Quest item")); continue
@@ -228,7 +230,7 @@ def main():
         else:
             item = parse_give(line)
         if not item: continue
-        srcs = sources(item)
+        srcs = sources(item, f.stem)
         groups[section(item, srcs)].append((item["name"] or f.stem, row(item, srcs, f"/function slf:give/{f.stem}", stem=f.stem), f.stem))
         count += 1
     weapons = []

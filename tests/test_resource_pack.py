@@ -213,5 +213,29 @@ class TestPackMetadata(unittest.TestCase):
             self.assertNotIn("supported_formats", meta, pack)
 
 
+
+class TestWornArmour(unittest.TestCase):
+    """Armour with an equippable asset_id is drawn from assets/<ns>/equipment/<id>.json and its layer textures; without
+    them the game falls back to nothing (or the base item's look). tools/gen_armor.py writes them."""
+    ROOT = Path(__file__).resolve().parent.parent
+
+    def test_every_equipment_asset_the_datapack_uses_exists(self):
+        import re as _re
+        used = set()
+        for f in (self.ROOT / "data_pack").rglob("*"):
+            if f.suffix in (".mcfunction", ".json"):
+                used |= set(_re.findall(r'asset_id"?\s*:\s*"([a-z0-9_]+:[a-z0-9_/]+)"', f.read_text(encoding="utf-8", errors="replace")))
+        self.assertTrue(used, "no worn armour found: the regex no longer matches the give commands")
+        for aid in sorted(used):
+            ns, name = aid.split(":")
+            eq = self.ROOT / "resource_pack" / "assets" / ns / "equipment" / f"{name}.json"
+            self.assertTrue(eq.exists(), f"{aid}: no equipment asset {eq}")
+            for layer, entries in json.loads(eq.read_text(encoding="utf-8"))["layers"].items():
+                for e in entries:
+                    tns, tname = e["texture"].split(":")
+                    tex = self.ROOT / "resource_pack" / "assets" / tns / "textures" / "entity" / "equipment" / layer / f"{tname}.png"
+                    self.assertTrue(tex.exists(), f"{aid}: missing {layer} texture {tex}")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
