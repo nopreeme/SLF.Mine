@@ -2,6 +2,8 @@
 # Every tick: a right-click on the crystal opens the window; slot 9 always holds the crystal.
 execute as @a[scores={slf.crystal_use=1..}] run function slf:menu/crystal/use
 execute as @a[gamemode=!spectator] unless items entity @s hotbar.8 *[minecraft:custom_data~{slf_crystal:true}] at @s run function slf:menu/crystal/fix
+execute as @a[scores={slf.journal_use=1..}] run function slf:menu/journal/use
+execute as @a[gamemode=!spectator] unless items entity @s hotbar.7 *[minecraft:custom_data~{slf_journal:true}] at @s run function slf:menu/journal/fix
 scoreboard players add #crystal slf.timer 1
 execute if score #crystal slf.timer matches 10.. run function slf:menu/crystal/sweep
 # The Stats window's buttons (/trigger slf.stat_plan, which works without OP)
@@ -10,3 +12,6 @@ execute as @a[scores={slf.stat_plan=1..}] run function slf:menu/stats/act
 # The Skills window's buttons (/trigger slf.skill_ui)
 scoreboard players enable @a[tag=slf.class_chosen] slf.skill_ui
 execute as @a[scores={slf.skill_ui=1..}] run function slf:menu/skills/act
+# The quest window's buttons (/trigger slf.quest_ui), and which quest the tracker follows (once a second)
+scoreboard players enable @a slf.quest_ui
+execute as @a[scores={slf.quest_ui=1..}] run function slf:menu/quests/act

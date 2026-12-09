@@ -124,22 +124,28 @@ def _container(spec: TextureSpec, st: StylePreset) -> Image.Image:
 
 
 def _hotbar(spec, st):
-    """Slots 1-8 on one panel; slot 9 (SLF's Status Crystal) set apart after a gap and a dotted divider, in its own
-    crystal frame. The game draws items at fixed places, so only the frames move."""
+    """Slots 1-7 on one panel; slot 8 (SLF's Quest Journal) and slot 9 (the Status Crystal) set apart, each in its
+    own frame: gold for the journal, crystal cyan for the crystal. The game draws items at fixed places, so only the
+    frames move."""
     img = Image.new("RGBA", spec.size, (0, 0, 0, 0))
-    panel(img, (0, 0, 159, 21), st, cut=3)
+    panel(img, (0, 0, 139, 21), st, cut=3)
     d = ImageDraw.Draw(img)
-    for i in range(8):
+    for i in range(7):
         x = 1 + i * 20
         d.polygon(_cut_poly(x + 2, 3, x + 17, 18, 2), fill=st.slot_fill, outline=st.slot_edge)
     glow, bright = _rgba(st.glow, 255), (205, 248, 255, 255)
-    for y in range(4, 18, 2):                                     # the divider in the gap
-        img.putpixel((160, y), _rgba(st.edge, 150))
+    gold, gold_hi = (236, 176, 60, 255), (255, 226, 140, 255)
+    # slot 8: the journal, gold
+    d.polygon(_cut_poly(141, 0, 160, 21, 4), fill=(24, 16, 8, 238), outline=gold_hi)
+    d.polygon(_cut_poly(142, 1, 159, 20, 3), outline=gold[:3] + (140,))
+    d.polygon(_cut_poly(143, 3, 158, 18, 2), fill=st.slot_fill, outline=gold)
+    # slot 9: the crystal, cyan
     d.polygon(_cut_poly(161, 0, 181, 21, 4), fill=(8, 20, 38, 238), outline=bright)
     d.polygon(_cut_poly(162, 1, 180, 20, 3), outline=glow[:3] + (150,))
     d.polygon(_cut_poly(163, 3, 178, 18, 2), fill=st.slot_fill, outline=glow)
-    for cy, dy in ((0, 1), (21, -1)):                             # small diamonds top and bottom
-        d.polygon([(170, cy), (171, cy - dy), (172, cy), (171, cy + dy)], fill=bright)
+    for cx, col in ((150, gold_hi), (171, bright)):                     # small diamonds top and bottom
+        for cy, dy in ((0, 1), (21, -1)):
+            d.polygon([(cx - 1, cy), (cx, cy - dy), (cx + 1, cy), (cx, cy + dy)], fill=col)
     return img
 
 

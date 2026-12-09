@@ -195,5 +195,47 @@ class TestSkillsWindow(unittest.TestCase):
                 elif not line.startswith("#"):
                     self.assertNotIn("$(", line, f"{p.name}:{n}")
 
+
+class TestMacroLinesEverywhere(unittest.TestCase):
+    def test_every_generated_menu_function(self):
+        """A macro line must use a variable, or the game won't load the function (found in game: the quest window's
+        'Tracking' line)."""
+        for p in sorted(FN.rglob("*.mcfunction")):
+            for n, line in enumerate(_text(p).splitlines(), 1):
+                if line.startswith("$"):
+                    self.assertIn("$(", line, f"{p.relative_to(FN)}:{n}")
+
+
+class TestQuests(unittest.TestCase):
+    def setUp(self):
+        import quest_log
+        self.quests = quest_log.quests()
+
+    def test_every_quest_in_the_log_is_read(self):
+        import re as _re
+        log = _text(DATA / "slf" / "function" / "quest" / "log.mcfunction")
+        named = set(_re.findall(r'\{"text":" ([^"]+): ","color":"(?:gold|dark_red)"\}', log))
+        self.assertEqual(sorted(named), sorted(q.name for q in self.quests))
+
+    def test_window_tracker_and_update_cover_every_quest(self):
+        update = _text(FN / "quests" / "update.mcfunction")
+        window = _text(FN / "quests" / "window.mcfunction")
+        build = _text(DATA / "slf" / "function" / "ui" / "track" / "build.mcfunction")
+        act = _text(FN / "quests" / "act.mcfunction")
+        self.assertIn("matches 100.. run function slf:menu/quests/pin", act)
+        for q in self.quests:
+            self.assertIn(f"function slf:menu/quests/active/{q.key}", update, q.key)
+            self.assertIn(f"trigger slf.quest_ui set {100 + q.index}", window, q.key)
+            self.assertIn(f"matches {q.index} run return run function slf:ui/track/q/{q.key}", build, q.key)
+            track = _text(DATA / "slf" / "function" / "ui" / "track" / "q" / f"{q.key}.mcfunction")
+            for st in q.active_steps:
+                self.assertIn(f"execute {st.conds} run", track, q.key)
+
+    def test_quests_button_and_journal(self):
+        self.assertIn("matches 10 run return run function slf:menu/quests/window", _text(FN / "dispatch.mcfunction"))
+        tick = _text(FN / "tick.mcfunction")
+        self.assertIn(f"unless items entity @s hotbar.7 {gen_menu.JOURNAL_MATCH}", tick)
+        self.assertIn("vanishing_curse", gen_menu.JOURNAL_ITEM)
+
 if __name__ == "__main__":
     unittest.main()
