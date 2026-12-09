@@ -56,7 +56,7 @@ execute if score #n slf.tmp matches ..-1 run scoreboard players set #n slf.tmp 0
 execute store result storage slf:menu v.n int 1 run scoreboard players get #n slf.tmp
 function slf:menu/window/bar with storage slf:menu v
 function slf:menu/window/class
-data modify storage slf:menu v.body set value [{type:"minecraft:plain_message",width:320,contents:["",{text:"",font:"slf:window",color:"white"}]}]
+data modify storage slf:menu v.body set value [{type:"minecraft:plain_message",width:320,contents:["",{text:"",font:"slf:window",color:"white"}]}]
 function slf:menu/window/body with storage slf:menu v
 function slf:menu/window/buttons
 function slf:menu/window/show with storage slf:menu v

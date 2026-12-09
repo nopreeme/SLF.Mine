@@ -4,3 +4,6 @@ execute as @a[scores={slf.crystal_use=1..}] run function slf:menu/crystal/use
 execute as @a[gamemode=!spectator] unless items entity @s hotbar.8 *[minecraft:custom_data~{slf_crystal:true}] at @s run function slf:menu/crystal/fix
 scoreboard players add #crystal slf.timer 1
 execute if score #crystal slf.timer matches 10.. run function slf:menu/crystal/sweep
+# The Stats window's buttons (/trigger slf.stat_plan, which works without OP)
+scoreboard players enable @a[tag=slf.class_chosen] slf.stat_plan
+execute as @a[scores={slf.stat_plan=1..}] run function slf:menu/stats/act

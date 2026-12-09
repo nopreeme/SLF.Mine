@@ -19,9 +19,28 @@
       ]
     },
     {
+      "type": "bitmap",
+      "file": "slf:font/window/panel_lower_0.png",
+      "height": 256,
+      "ascent": -244,
+      "chars": [
+        "\ue902"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/window/panel_lower_1.png",
+      "height": 256,
+      "ascent": -244,
+      "chars": [
+        "\ue903"
+      ]
+    },
+    {
       "type": "space",
       "advances": {
-        "\ue90f": -1
+        "\ue90f": -1,
+        "\ue90e": -301
       }
     }
   ]

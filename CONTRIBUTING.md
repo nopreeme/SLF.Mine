@@ -345,6 +345,12 @@ class (the window names the class from `tools/gen_classes.py`'s table).
   copies the player's scores into storage `slf:menu v`, builds the lines and buttons there, and shows them with a
   macro, because dialogs can't read scores. A new number in the window: add it to `SCORES` and use `$(key)` in a line.
 - Buttons run `/trigger slf.menu set <n>` (see `slf:menu/dispatch`), so they work without OP.
+- The **Stats window** (`/trigger slf.menu set 4`, `slf:menu/stats/*`): +1 / +5 buttons add to a plan
+  (`slf.plan.<stat>`, never more than the unspent points), Reset forgets it, Confirm spends it exactly as the old
+  one-point triggers do. Its buttons use `/trigger slf.stat_plan`. The stats, their colors and tooltips are
+  `STAT_INFO` in `tools/gen_menu.py`; keep the tooltips in step with the stat table in the README.
+- Every window starts with the Holo panel (`tools/ui/window_art.py`): a 300 x 512 glyph in four slices, clipped by
+  the game to the window's body.
 - The crystal is a carrot on a stick with `custom_data {slf_crystal:true}` and the model `slf:status_crystal`;
   `slf:menu/tick` keeps exactly one in slot 9. Don't give players carrots on a stick for anything else: using one
   counts as a crystal click (it only opens the window if it is the crystal, but the counter is shared).

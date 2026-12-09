@@ -115,5 +115,42 @@ class TestCrystal(unittest.TestCase):
         self.assertIn("vanishing_curse", gen_menu.CRYSTAL_ITEM)                 # never dropped on death
 
 
+
+class TestStatsWindow(unittest.TestCase):
+    def test_every_button_code_is_handled(self):
+        act = _text(FN / "stats" / "act.mcfunction")
+        buttons = _text(FN / "stats" / "buttons.mcfunction")
+        codes = {int(c) for c in re.findall(r"trigger slf\.stat_plan set (\d+)", buttons)}
+        handled = {int(c) for c in re.findall(r"slf\.tmp matches (\d+) run", act)}
+        self.assertEqual(sorted(codes - handled), [])
+        self.assertEqual(len(codes), 2 * len(gen_menu.STAT_INFO) + 2)       # +1 and +5 per stat, Reset, Confirm
+
+    def test_every_stat_exists_and_is_confirmed(self):
+        setup = _text(DATA / "slf" / "function" / "setup.mcfunction")
+        confirm = _text(FN / "stats" / "confirm.mcfunction")
+        for key, *_ in gen_menu.STAT_INFO:
+            self.assertIn(f"objectives add slf.stat.{key} ", setup, key)
+            self.assertIn(f"slf.stat.{key} += @s slf.plan.{key}", confirm, key)
+        self.assertLess(confirm.index("slf.plan_total > @s slf.sp_points"), confirm.index("slf.stat.hp +="))
+        self.assertIn("slf.sp_points -= @s slf.plan_total", confirm)
+
+    def test_plans_never_exceed_the_points(self):
+        for key, *_ in gen_menu.STAT_INFO:
+            add = _text(FN / "stats" / "add" / f"{key}.mcfunction")
+            self.assertLess(add.index("#n slf.tmp > #left slf.tmp"), add.index(f"slf.plan.{key} +="), key)
+
+    def test_opened_by_the_stats_button(self):
+        self.assertIn("matches 4 run return run function slf:menu/stats/window",
+                      _text(FN / "dispatch.mcfunction"))
+        self.assertIn("enable @a[tag=slf.class_chosen] slf.stat_plan", _text(FN / "tick.mcfunction"))
+
+    def test_macro_lines(self):
+        for p in sorted((FN / "stats").rglob("*.mcfunction")):
+            for n, line in enumerate(_text(p).splitlines(), 1):
+                if line.startswith("$"):
+                    self.assertIn("$(", line, f"{p.name}:{n}")
+                elif not line.startswith("#"):
+                    self.assertNotIn("$(", line, f"{p.name}:{n}")
+
 if __name__ == "__main__":
     unittest.main()
