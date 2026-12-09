@@ -329,6 +329,11 @@ class (the window names the class from `tools/gen_classes.py`'s table).
   (`slf.plan.<stat>`, never more than the unspent points), Reset forgets it, Confirm spends it exactly as the old
   one-point triggers do. Its buttons use `/trigger slf.stat_plan`. The stats, their colors and tooltips are
   `STAT_INFO` in `tools/gen_menu.py`; keep the tooltips in step with the stat table in the README.
+- The **Skills window** (`/trigger slf.menu set 3`, `slf:menu/skills/*`) reads every focusable skill from
+  `skills/focus/*` (id, focus type, required skill; tiers follow the requirements) and names and effects from
+  `tools/gen_skill_passives.py` / `SKILL_EFFECTS.md`. Add a skill there and re-run the generators: it appears in the
+  window. Learn shows each skill's state; picking one while focusing another asks first (the old progress is lost);
+  Hide locked is a per-player tag (`slf.skills_hide`). My skills lists every `slf.skill.*` the player has.
 - Every window starts with the Holo panel (`tools/ui/window_art.py`): a 300 x 512 glyph in four slices, clipped by
   the game to the window's body.
 - The crystal is a carrot on a stick with `custom_data {slf_crystal:true}` and the model `slf:status_crystal`;

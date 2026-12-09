@@ -3,7 +3,7 @@ scoreboard players operation #id slf.tmp = @s slf.menu
 scoreboard players reset @s slf.menu
 execute if score #id slf.tmp matches 1 run return run function slf:menu/window
 execute if score #id slf.tmp matches 2 run return run function slf:class/select
-execute if score #id slf.tmp matches 3 run return run function slf:skills/menu
+execute if score #id slf.tmp matches 3 run return run function slf:menu/skills/learn
 execute if score #id slf.tmp matches 4 run return run function slf:menu/stats/window
 execute if score #id slf.tmp matches 5 run return run function slf:class/evolve
 execute if score #id slf.tmp matches 6 run return run function slf:altar/guide
