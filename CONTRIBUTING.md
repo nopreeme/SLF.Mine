@@ -325,6 +325,10 @@ python tools/gen_ui.py --preview hud.png  # also saves a picture of every status
   together, the first in the list wins. Paralysis is Slowness 255, told apart by `min_amplifier`; `unless` skips a
   card while another is on. A new ailment in the pack? Add it here. Show one by hand with
   `/function slf:ui/status/card/<name>`.
+- **`damage_numbers`**: a number pops off a mob when a player hurts it (melee, arrows, skills): the health it lost
+  x10 (health is kept in tenths), so armour and resistance are already counted. Gold and bigger for a jump crit.
+  Each hit mob remembers its health (`slf.ui.hp_last`, refreshed every 5 ticks so poison and regeneration don't
+  count); a mob hit for the first time is assumed to have been at full health.
 - **The 256 px rule**: the game drops any font glyph wider or taller than 256 px and shows a box instead. Keep notice
   text short; wide art is sliced. `tests/test_ui.py` checks every glyph.
 

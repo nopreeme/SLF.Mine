@@ -534,5 +534,35 @@ class TestGlyphLimit(unittest.TestCase):
                     too_wide.append(f"{font.name}: {prov['file']} glyph {gw} x {gh}")
         self.assertEqual(too_wide, [])
 
+
+class TestDamageNumbers(unittest.TestCase):
+    FN = ROOT / "data_pack" / "data" / "slf" / "function" / "ui" / "dmg"
+
+    def test_every_hit_is_handled(self):
+        adv = json.loads((ROOT / "data_pack" / "data" / "slf" / "advancement" / "ui" / "dmg_hit.json")
+                         .read_text(encoding="utf-8"))
+        self.assertEqual(adv["criteria"]["hit"]["trigger"], "minecraft:player_hurt_entity")
+        self.assertEqual(adv["rewards"]["function"], "slf:ui/dmg/on_hit")
+        on_hit = (self.FN / "on_hit.mcfunction").read_text(encoding="utf-8")
+        self.assertLess(on_hit.index("advancement revoke @s only slf:ui/dmg_hit"), on_hit.index("function slf:ui/dmg/hit"))
+        tick = (ROOT / "data_pack" / "data" / "slf" / "function" / "ui" / "tick.mcfunction").read_text(encoding="utf-8")
+        self.assertIn("function slf:ui/dmg/age", tick)
+        self.assertIn("function slf:ui/dmg/refresh", tick)
+
+    def test_once_per_mob_per_tick_and_never_negative(self):
+        hit = (self.FN / "hit.mcfunction").read_text(encoding="utf-8")
+        self.assertLess(hit.index("slf.ui.dmg_t = #now slf.tmp run return 0"), hit.index("dmg.d int 1"))
+        self.assertLess(hit.index("#dmg slf.tmp matches ..0 run return 0"), hit.index("dmg.d int 1"))
+
+    def test_numbers_use_the_digit_font(self):
+        font = json.loads((ROOT / "resource_pack" / "assets" / "slf" / "font" / "dmg.json").read_text(encoding="utf-8"))
+        chars = "".join("".join(p["chars"]) for p in font["providers"] if p["type"] == "bitmap")
+        for d in "0123456789":
+            self.assertIn(d, chars)
+        for name in ("show", "show_crit"):
+            line = (self.FN / f"{name}.mcfunction").read_text(encoding="utf-8").splitlines()[-1]
+            self.assertTrue(line.startswith("$summon minecraft:text_display"), name)
+            self.assertIn('text:"$(d)",font:"slf:dmg"', line)
+
 if __name__ == "__main__":
     unittest.main()

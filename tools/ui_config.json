@@ -204,5 +204,19 @@
     "max_step_lines": 4,
     "name_color": "#FFD24A",
     "label": "QUEST"
+  },
+
+  "damage_numbers": {
+    "_about": "A number pops off a mob when a player hurts it (melee, arrows, skills): the health it lost, x10 (health is kept in tenths, so a 6-point hit shows 60). A hit while falling (Minecraft's jump crit) shows gold and bigger. Everyone nearby sees it. ticks: how long a number lasts; rise: how far it floats up (blocks).",
+    "enabled": true,
+    "multiplier": 10,
+    "ticks": 20,
+    "rise": 0.9,
+    "scatter": 0.45,
+    "color": "#FFFFFF",
+    "crit_color": "#FFD24A",
+    "scale": 1.3,
+    "crit_scale": 2.0,
+    "font": "chunky"
   }
 }

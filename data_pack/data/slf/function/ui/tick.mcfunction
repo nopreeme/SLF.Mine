@@ -12,6 +12,13 @@ execute as @a[tag=slf.lvup] run function slf:ui/fanfare/level_up
 scoreboard players add #status slf.timer 1
 execute if score #status slf.timer matches 5.. as @a[gamemode=!spectator] run function slf:ui/status/check
 execute if score #status slf.timer matches 5.. run scoreboard players set #status slf.timer 0
+# Damage numbers: start floating the ones that just popped, remove old ones, and keep every hit
+# mob's last known health current (regeneration, poison) every 5 ticks.
+execute as @e[type=minecraft:text_display,tag=slf.ui.dmg] run function slf:ui/dmg/age
+execute if score #panel slf.timer matches 5 run function slf:ui/dmg/refresh
+execute if score #panel slf.timer matches 10 run function slf:ui/dmg/refresh
+execute if score #panel slf.timer matches 15 run function slf:ui/dmg/refresh
+execute if score #panel slf.timer matches 20.. run function slf:ui/dmg/refresh
 # Mob panels: tidy up every 5 ticks, age once a second.
 scoreboard players add #panel slf.timer 1
 execute if score #panel slf.timer matches 5 run function slf:ui/panel/cleanup
