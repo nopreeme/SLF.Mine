@@ -320,6 +320,14 @@ python tools/gen_ui.py --preview hud.png  # also saves a picture of every status
   (`slf:mob/boss/bar`), players within `boss_intro.range` see the card and the bar waits `seconds`. **Adding a
   boss?** Give it an entry here, or its bar won't show (a test checks every `mob/boss/bar` id has one).
 
+- **`status_cards`**: the card on the left when a harmful effect starts (Poison, the Mud Digger's Paralysis, Wither,
+  Blindness...): its name and what it does. Each effect shows at most once per `cooldown_seconds`; if several start
+  together, the first in the list wins. Paralysis is Slowness 255, told apart by `min_amplifier`; `unless` skips a
+  card while another is on. A new ailment in the pack? Add it here. Show one by hand with
+  `/function slf:ui/status/card/<name>`.
+- **The 256 px rule**: the game drops any font glyph wider or taller than 256 px and shows a box instead. Keep notice
+  text short; wide art is sliced. `tests/test_ui.py` checks every glyph.
+
 Every live score is printed twice: in `slf:hud`, then in `slf:hud_back`, a font whose digits move the cursor back
 by their own width. So the pills stay put while the numbers change. The bars are part of the same action bar, drawn
 33 px lower in the hearts row; they are redrawn when health or hunger changes (`slf:ui/tick`) and once a second. The pixel font has no Japanese; keep Japanese

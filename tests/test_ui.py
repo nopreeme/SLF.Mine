@@ -514,5 +514,25 @@ class TestTextures(unittest.TestCase):
             json.loads(f.read_text(encoding="utf-8"))
 
 
+
+class TestGlyphLimit(unittest.TestCase):
+    def test_no_font_glyph_wider_than_256(self):
+        """The game drops any font glyph over 256 px and draws a box instead (found in game: long notices lost
+        their pill and pushed the HP bar aside). Shorten the text, or slice the art."""
+        from PIL import Image
+        too_wide = []
+        assets = ROOT / "resource_pack" / "assets"
+        for font in sorted((assets / "slf" / "font").glob("*.json")):
+            for prov in json.loads(font.read_text(encoding="utf-8"))["providers"]:
+                if prov["type"] != "bitmap":
+                    continue
+                ns, path = prov["file"].split(":")
+                with Image.open(assets / ns / "textures" / path) as img:
+                    cols = max(len(row) for row in prov["chars"])
+                    gw, gh = img.width // cols, img.height // len(prov["chars"])
+                if gw > 256 or gh > 256:
+                    too_wide.append(f"{font.name}: {prov['file']} glyph {gw} x {gh}")
+        self.assertEqual(too_wide, [])
+
 if __name__ == "__main__":
     unittest.main()

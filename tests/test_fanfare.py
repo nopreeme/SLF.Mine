@@ -157,5 +157,45 @@ class TestBosses(unittest.TestCase):
             self.assertEqual(adv["rewards"]["function"], f"slf:ui/fanfare/boss_kill/{bid}")
 
 
+
+class TestStatusCards(unittest.TestCase):
+    def setUp(self):
+        self.cfg = gen_ui.load_config()
+        self.cards = dict(gen_ui.status_list(self.cfg))
+
+    def test_every_card_is_checked_and_drawn(self):
+        check = (FN / "ui" / "status" / "check.mcfunction").read_text(encoding="utf-8")
+        font = _font("status")
+        chars = {p["chars"][0] for p in font["providers"] if p["type"] == "bitmap"}
+        for key, fx in self.cards.items():
+            self.assertIn(f"run function slf:ui/status/start/{key}", check, key)
+            card = (FN / "ui" / "status" / "card" / f"{key}.mcfunction").read_text(encoding="utf-8")
+            comp = json.loads(re.search(r"title @s subtitle (\{.*\})", card).group(1))
+            self.assertEqual(comp["extra"][0]["font"], "slf:status")
+            self.assertTrue(set(comp["extra"][0]["text"]) & chars, key)
+            pred = json.loads((ROOT / "data_pack" / "data" / "slf" / "predicate" / "ui" / "status" /
+                               f"{key}.json").read_text(encoding="utf-8"))
+            self.assertIn(fx["effect"], pred["predicate"]["effects"], key)
+
+    def test_card_line_has_no_width(self):
+        """The card is placed with space shifts that add up to nothing, so it can't push other text around."""
+        adv = _advances("status")
+        for key in self.cards:
+            card = (FN / "ui" / "status" / "card" / f"{key}.mcfunction").read_text(encoding="utf-8")
+            text = json.loads(re.search(r"title @s subtitle (\{.*\})", card).group(1))["extra"][0]["text"]
+            self.assertEqual(sum(adv[c] for c in text), 0, key)
+
+    def test_unless_names_exist(self):
+        for key, fx in self.cards.items():
+            for other in fx.get("unless", []):
+                self.assertIn(other, self.cards, key)
+
+    def test_paralysis_is_the_mud_digger(self):
+        """Paralysis is told apart from Slowness by its amplifier: it must match what the Mud Digger gives."""
+        para = (FN / "mob" / "boss" / "mud_digger" / "paralyse.mcfunction").read_text(encoding="utf-8")
+        amp = int(re.search(r"minecraft:slowness \d+ (\d+)", para).group(1))
+        self.assertGreaterEqual(amp, self.cards["paralysis"]["min_amplifier"])
+        self.assertLess(self.cards["slowness"]["max_amplifier"], self.cards["paralysis"]["min_amplifier"])
+
 if __name__ == "__main__":
     unittest.main()
