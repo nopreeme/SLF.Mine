@@ -1,0 +1,1652 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/level_up.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue600"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/arrow.png",
+      "height": 52,
+      "ascent": 52,
+      "chars": [
+        "\ue601"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_swordsman_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue602"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_swordsman_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue603"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_fighter.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue604"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_brawler.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue605"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_mercenary_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue606"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_mercenary_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue607"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_thief.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue608"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_monk.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue609"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_priest.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue60a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_magician.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue60b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_barbarian_from_fighter_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue60c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_barbarian_from_fighter_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue60d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_barbarian_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue60e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_barbarian_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue60f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_sword_master_from_swordsman_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue610"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_sword_master_from_swordsman_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue611"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_sword_master_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue612"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_sword_master_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue613"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_magic_swordsman_from_swordsman_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue614"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_magic_swordsman_from_swordsman_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue615"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_magic_swordsman_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue616"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_magic_swordsman_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue617"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_destroyer_from_brawler_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue618"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_destroyer_from_brawler_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue619"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_destroyer_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue61a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_destroyer_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue61b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_veteran_from_mercenary_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue61c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_veteran_from_mercenary_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue61d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_veteran_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue61e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_veteran_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue61f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_monk_soldier_from_monk_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue620"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_monk_soldier_from_monk_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue621"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_monk_soldier_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue622"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_monk_soldier_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue623"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_master_thief_from_thief_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue624"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_master_thief_from_thief_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue625"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_master_thief_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue626"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_master_thief_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue627"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_assassin_from_thief_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue628"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_assassin_from_thief_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue629"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_assassin_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue62a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_assassin_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue62b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_bishop_from_priest_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue62c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_bishop_from_priest_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue62d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_bishop_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue62e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_bishop_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue62f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_cleric_from_priest_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue630"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_cleric_from_priest_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue631"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_cleric_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue632"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_cleric_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue633"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_enchanter_from_priest_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue634"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_enchanter_from_priest_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue635"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_enchanter_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue636"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_enchanter_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue637"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_pilgrim_from_priest_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue638"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_pilgrim_from_priest_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue639"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_pilgrim_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue63a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_pilgrim_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue63b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_sorcerer_from_magician_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue63c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_sorcerer_from_magician_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue63d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_sorcerer_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue63e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_sorcerer_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue63f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_knight_from_swordsman_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue640"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_knight_from_swordsman_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue641"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_knight_from_fighter_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue642"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_knight_from_fighter_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue643"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_knight_from_brawler_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue644"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_knight_from_brawler_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue645"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_knight_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue646"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_knight_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue647"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_phantom_thief_from_thief_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue648"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_phantom_thief_from_thief_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue649"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_phantom_thief_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue64a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_phantom_thief_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue64b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_ninja_from_thief_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue64c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_ninja_from_thief_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue64d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_ninja_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue64e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_ninja_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue64f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_war_king_from_barbarian_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue650"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_war_king_from_barbarian_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue651"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_war_king_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue652"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_war_king_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue653"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_master_swordsman_from_sword_master_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue654"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_master_swordsman_from_sword_master_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue655"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_master_swordsman_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue656"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_master_swordsman_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue657"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_mysterious_swordsman_from_magic_swordsman_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue658"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_mysterious_swordsman_from_magic_swordsman_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue659"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_mysterious_swordsman_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue65a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_mysterious_swordsman_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue65b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_berserker_from_destroyer_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue65c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_berserker_from_destroyer_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue65d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_berserker_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue65e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_berserker_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue65f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_warlord_from_veteran_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue660"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_warlord_from_veteran_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue661"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_warlord_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue662"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_warlord_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue663"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_warrior_monk_from_monk_soldier_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue664"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_warrior_monk_from_monk_soldier_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue665"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_warrior_monk_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue666"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_warrior_monk_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue667"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_great_stealth_from_master_thief_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue668"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_great_stealth_from_master_thief_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue669"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_great_stealth_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue66a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_great_stealth_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue66b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_star_ninja_from_ninja_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue66c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_star_ninja_from_ninja_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue66d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_star_ninja_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue66e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_star_ninja_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue66f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_jonin_from_ninja_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue670"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_jonin_from_ninja_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue671"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_jonin_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue672"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_jonin_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue673"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_sage_from_sorcerer_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue674"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_sage_from_sorcerer_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue675"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_sage_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue676"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_sage_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue677"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_holy_knight_from_knight_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue678"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_holy_knight_from_knight_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue679"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_holy_knight_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue67a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_holy_knight_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue67b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_dark_knight_from_knight_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue67c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_dark_knight_from_knight_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue67d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_dark_knight_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue67e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_dark_knight_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue67f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_paladin_from_holy_knight_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue680"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_paladin_from_holy_knight_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue681"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_paladin_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue682"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_paladin_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue683"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_dark_crusader_from_dark_knight_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue684"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_dark_crusader_from_dark_knight_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue685"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_dark_crusader_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue686"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_dark_crusader_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue687"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_killing_joker_from_assassin_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue688"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_killing_joker_from_assassin_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue689"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_killing_joker_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue68a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_killing_joker_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue68b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_still_joker_from_phantom_thief_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue68c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_still_joker_from_phantom_thief_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue68d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_still_joker_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue68e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_still_joker_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue68f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_sacred_star_ninja_from_star_ninja_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue690"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_sacred_star_ninja_from_star_ninja_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue691"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_sacred_star_ninja_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue692"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_sacred_star_ninja_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue693"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_shinobi_from_jonin_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue694"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_shinobi_from_jonin_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue695"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_shinobi_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue696"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_shinobi_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue697"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_the_saint_from_pilgrim_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue698"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_the_saint_from_pilgrim_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue699"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_the_saint_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue69a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/class_the_saint_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue69b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/defeated_ravenous_snake_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue69c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/defeated_ravenous_snake_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue69d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/intro_ravenous_snake_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue69e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/intro_ravenous_snake_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue69f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/defeated_mud_digger_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6a0"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/defeated_mud_digger_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6a1"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/intro_mud_digger_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6a2"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/intro_mud_digger_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6a3"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/defeated_ctarnidd_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6a4"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/defeated_ctarnidd_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6a5"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/intro_ctarnidd_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6a6"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/intro_ctarnidd_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6a7"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/defeated_lycagon_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6a8"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/defeated_lycagon_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6a9"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/intro_lycagon_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6aa"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/intro_lycagon_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6ab"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/defeated_siegwurm_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6ac"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/defeated_siegwurm_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6ad"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/intro_siegwurm_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6ae"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/intro_siegwurm_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6af"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/defeated_wethermon_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6b0"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/defeated_wethermon_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6b1"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/intro_wethermon_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6b2"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/intro_wethermon_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6b3"
+      ]
+    },
+    {
+      "type": "space",
+      "advances": {
+        " ": 4,
+        "\ue000": 1,
+        "\ue010": -1,
+        "\ue001": 2,
+        "\ue011": -2,
+        "\ue002": 4,
+        "\ue012": -4,
+        "\ue003": 8,
+        "\ue013": -8,
+        "\ue004": 16,
+        "\ue014": -16,
+        "\ue005": 32,
+        "\ue015": -32,
+        "\ue006": 64,
+        "\ue016": -64,
+        "\ue007": 128,
+        "\ue017": -128,
+        "\ue008": 256,
+        "\ue018": -256,
+        "\ue009": 512,
+        "\ue019": -512,
+        "\ue00a": 1024,
+        "\ue01a": -1024
+      }
+    }
+  ]
+}

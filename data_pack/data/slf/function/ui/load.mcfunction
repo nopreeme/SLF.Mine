@@ -6,6 +6,20 @@ scoreboard objectives add slf.notice_v dummy
 scoreboard objectives add slf.area dummy
 scoreboard objectives add slf.area_last dummy
 scoreboard objectives add slf.area_time dummy
+scoreboard objectives add slf.lvup_from dummy
+scoreboard objectives add slf.lvup_time dummy
+scoreboard objectives add slf.intro dummy
+scoreboard objectives add slf.fx_t.paralysis dummy
+scoreboard objectives add slf.fx_t.poison dummy
+scoreboard objectives add slf.fx_t.wither dummy
+scoreboard objectives add slf.fx_t.blindness dummy
+scoreboard objectives add slf.fx_t.darkness dummy
+scoreboard objectives add slf.fx_t.levitation dummy
+scoreboard objectives add slf.fx_t.nausea dummy
+scoreboard objectives add slf.fx_t.weakness dummy
+scoreboard objectives add slf.fx_t.slowness dummy
+scoreboard objectives add slf.fx_t.hunger dummy
+scoreboard objectives add slf.fx_t.mining_fatigue dummy
 scoreboard objectives add slf.ui.panel_t dummy
 data modify storage slf:ui panel_fill set value {"high":["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""],"mid":["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""],"low":["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]}
 scoreboard objectives add slf.ui.hp health

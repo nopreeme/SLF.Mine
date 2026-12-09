@@ -51,20 +51,20 @@
       "goblins": {"_about": "Goblin kills for the Guard Captain", "icon": "sword", "color": "#FFD648", "parts": ["Goblins ", {"score": "slf.q.goblins"}, "/5"], "reserve": "Goblins 9/5"},
       "cows": {"_about": "Cows brought home (The Missing Herd)", "icon": "points", "color": "#FFD648", "parts": ["Cows home ", {"score": "slf.notice_v"}, "/3"], "reserve": "Cows home 9/3"},
       "watch": {"_about": "The Night Watch timer", "icon": "clock", "color": "#7FE8FF", "parts": ["On watch ", {"score": "slf.q.watch_t"}, "/45 s"], "reserve": "On watch 45/45 s"},
-      "watch_away": {"_about": "Too far from Guard Halvor", "icon": "clock", "color": "#7FE8FF", "parts": ["Stand the watch near Guard Halvor"], "reserve": "Stand the watch near Guard Halvor"},
+      "watch_away": {"_about": "Too far from Guard Halvor", "icon": "clock", "color": "#7FE8FF", "parts": ["Stay near Guard Halvor"], "reserve": "Stay near Guard Halvor"},
       "marsh_quake": {
         "_about": "The Mud Digger's quake",
         "icon": "none",
         "color": "#7CE07C",
-        "parts": ["The marsh quakes - you are stuck in the mud!"],
-        "reserve": "The marsh quakes - you are stuck in the mud!"
+        "parts": ["Quake! Stuck in the mud"],
+        "reserve": "Quake! Stuck in the mud"
       },
       "marsh_stuck": {
         "_about": "Walking into the Diremarsh mud",
         "icon": "none",
         "color": "#7CE07C",
-        "parts": ["The marsh grips your legs - find solid ground"],
-        "reserve": "The marsh grips your legs - find solid ground"
+        "parts": ["Mud! Find solid ground"],
+        "reserve": "Mud! Find solid ground"
       }
     }
   },
@@ -141,5 +141,53 @@
       "elite": {"color": "#FF2448", "background": "D02C040A", "types": ["#slf:exp_elite"], "tags": ["slf.orc", "slf.red_hat_goblin"]}
     },
     "mobs": ["allay", "armadillo", "axolotl", "bat", "bee", "blaze", "bogged", "breeze", "cat", "cave_spider", "chicken", "cod", "copper_golem", "cow", "creaking", "creeper", "dolphin", "drowned", "elder_guardian", "enderman", "endermite", "evoker", "fox", "frog", "ghast", "giant", "glow_squid", "goat", "guardian", "hoglin", "husk", "illusioner", "iron_golem", "magma_cube", "mooshroom", "ocelot", "panda", "parched", "parrot", "phantom", "piglin", "piglin_brute", "pillager", "polar_bear", "pufferfish", "rabbit", "ravager", "salmon", "sheep", "shulker", "silverfish", "skeleton", "slime", "sniffer", "snow_golem", "spider", "squid", "stray", "sulfur_cube", "tadpole", "tropical_fish", "turtle", "vex", "vindicator", "warden", "witch", "wither_skeleton", "wolf", "zoglin", "zombie", "zombie_villager", "zombified_piglin"]
+  },
+
+  "fanfare": {
+    "_about": "Big gold banners shown with /title: LEVEL UP (old level > new level), CLASS CHANGE (old class > new class) and the boss-defeated banner, to everyone within 'range' blocks of the killer. Letters are beveled metal drawn from the pixel font (English only); each banner uses the biggest letters that fit 'max_width' (subtitle pixels; 1 = 2 screen pixels at GUI scale 1).",
+    "enabled": true,
+    "times": [5, 60, 20],
+    "max_width": 180,
+    "level_up": {"header": "LEVEL UP"},
+    "class_change": {"header": "CLASS CHANGE", "first_header": "NEW CLASS"},
+    "boss_kill": {"headers": {"colossus": "COLOSSUS DEFEATED", "area_boss": "AREA BOSS DEFEATED"}, "range": 64,
+                  "sound": "minecraft:ui.toast.challenge_complete"},
+    "boss_intro": {"_about": "The card players within 'range' blocks see when a boss appears; its boss bar shows after 'seconds'.",
+                   "seconds": 3, "range": 64, "sound": "minecraft:entity.elder_guardian.curse",
+                   "labels": {"colossus": "COLOSSUS", "area_boss": "AREA BOSS"}}
+  },
+
+  "bosses": {
+    "_about": "Every boss with an intro card and a defeated banner. The key is the boss's id (its slf.boss_<id> tag and slf:<id> boss bar); name and level must match its init function (tests check). Add the next Colossi here.",
+    "ravenous_snake": {"type": "area_boss", "name": "Ravenous Snake", "epithet": "Rampant Forest Guardian", "level": 15},
+    "mud_digger": {"type": "area_boss", "name": "Mud Digger", "epithet": "The Solo Killer", "level": 25},
+    "ctarnidd": {"type": "colossus", "name": "Ctarnidd", "epithet": "of the Abyss", "level": 110},
+    "lycagon": {"type": "colossus", "name": "Lycagon", "epithet": "the Nightslayer", "level": 115},
+    "siegwurm": {"type": "colossus", "name": "Siegwurm", "epithet": "the Sky Ruler", "level": 120},
+    "wethermon": {"type": "colossus", "name": "Wethermon", "epithet": "the Tombguard", "level": 125}
+  },
+
+  "status_cards": {
+    "_about": "A card on the left of the screen when a harmful effect starts (each at most once per cooldown_seconds). Listed in priority order: if several start at once, the first one's card shows. 'effect' is the vanilla effect; Paralysis is the Mud Digger's Slowness 255, told apart by min_amplifier. 'unless' skips a card while another listed effect is on (Paralysis also brings Mining Fatigue). English only. left/top place the card's top-left corner, in subtitle pixels from the screen centre (keep left >= -100 so it fits at GUI scale 4 on a 1080p screen).",
+    "enabled": true,
+    "check_every": 5,
+    "cooldown_seconds": 60,
+    "times": [3, 70, 15],
+    "left": -100,
+    "top": -46,
+    "sound": "minecraft:block.beacon.deactivate",
+    "list": {
+      "paralysis": {"name": "Paralysis", "effect": "minecraft:slowness", "min_amplifier": 100, "color": "#FFD84A", "text": "You can't move or swing. Get out of the mud and wait it out."},
+      "poison": {"name": "Poison", "effect": "minecraft:poison", "color": "#B45AE0", "text": "Lose health every few seconds. It can't kill you. An Antidote or milk cures it."},
+      "wither": {"name": "Wither", "effect": "minecraft:wither", "color": "#8A8A9A", "text": "Lose health over time, and this one can kill. Milk cures it."},
+      "blindness": {"name": "Blindness", "effect": "minecraft:blindness", "color": "#6A7A9A", "text": "You can barely see, and you can't sprint."},
+      "darkness": {"name": "Darkness", "effect": "minecraft:darkness", "color": "#4A5A8A", "text": "The world goes dark around you and pulses."},
+      "levitation": {"name": "Levitation", "effect": "minecraft:levitation", "color": "#D8B4FF", "text": "You float upwards. Mind the fall when it wears off."},
+      "nausea": {"name": "Nausea", "effect": "minecraft:nausea", "color": "#7CC86A", "text": "Your view sways and warps."},
+      "weakness": {"name": "Weakness", "effect": "minecraft:weakness", "color": "#A0A0B0", "text": "Your attacks deal less damage."},
+      "slowness": {"name": "Slowness", "effect": "minecraft:slowness", "max_amplifier": 99, "color": "#7A9AC8", "text": "You move more slowly."},
+      "hunger": {"name": "Hunger", "effect": "minecraft:hunger", "color": "#A8B04A", "text": "Your STM drains much faster."},
+      "mining_fatigue": {"name": "Mining Fatigue", "effect": "minecraft:mining_fatigue", "unless": ["paralysis"], "color": "#C08A5A", "text": "You mine and swing much more slowly."}
+    }
   }
 }
