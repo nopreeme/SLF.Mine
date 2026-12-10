@@ -20,6 +20,7 @@ appears in the showcase plaza; tests/test_showcase.py fails until you do.
 """
 import json, os
 from PIL import Image
+from png_out import save_png
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RP = os.path.join(REPO, "resource_pack", "assets", "slf")
@@ -220,7 +221,7 @@ def icon(rows):
 
 # ---------------------------------------------------------------------------- write everything
 def save(img, *parts):
-    p = os.path.join(RP, *parts); os.makedirs(os.path.dirname(p), exist_ok=True); img.save(p)
+    save_png(img, os.path.join(RP, *parts))                  # only when the pixels changed
 
 
 def wj(path, data):

@@ -81,15 +81,31 @@ def component_clicks(c, out=None):
     return out
 
 
+def dialog_parts(d, texts=None, clicks=None):
+    """What a dialog window shows: (texts, [(label, command)]) from its title, body and buttons, in order."""
+    texts = [] if texts is None else texts; clicks = [] if clicks is None else clicks
+    if isinstance(d, list):
+        for x in d: dialog_parts(x, texts, clicks)
+    elif isinstance(d, dict):
+        act = d.get("action")
+        if isinstance(act, dict) and "command" in act:              # a button: label + what clicking it runs
+            clicks.append((component_text(d.get("label")), act["command"]))
+        for k, v in d.items():
+            if k in ("title", "contents", "label", "external_title"): texts.append(component_text(v))
+            elif k == "action" and isinstance(v, dict) and "command" in v: continue          # this button's own click, taken above
+            elif k != "tooltip": dialog_parts(v, texts, clicks)                              # e.g. a notice's single button
+    return texts, clicks
+
+
 class Bot:
     PROTOCOL = 776   # Minecraft 26.2
     # clientbound (L_/C_/P_) and serverbound (LS_/CS_/PS_) packet ids per phase, 26.2
     L_DISCONNECT, L_FINISHED, L_COMPRESSION, LS_ACK = 0, 2, 3, 3
-    C_DISCONNECT, C_FINISH, C_KEEPALIVE, C_PING, C_KNOWN_PACKS = 2, 3, 4, 5, 14
+    C_DISCONNECT, C_FINISH, C_KEEPALIVE, C_PING, C_KNOWN_PACKS, C_REGISTRY_DATA = 2, 3, 4, 5, 14, 7
     CS_FINISH, CS_KEEPALIVE, CS_PONG, CS_KNOWN_PACKS = 3, 4, 5, 7
     P_CHUNK_BATCH, P_DISCONNECT, P_KEEPALIVE, P_PING, P_POSITION, P_HEALTH, P_START_CONFIG, P_CHAT = 11, 32, 44, 61, 72, 104, 118, 121
     PS_TELEPORT, PS_CHUNK_BATCH, PS_RESPAWN, PS_CONFIG_ACK, PS_KEEPALIVE, PS_LOADED, PS_PONG = 0, 11, 12, 16, 28, 44, 45
-    P_ADD_ENTITY, P_LOGIN = 1, 49
+    P_ADD_ENTITY, P_LOGIN, P_CLEAR_DIALOG, P_SHOW_DIALOG = 1, 49, 139, 140
     PS_ATTACK, PS_MOVE_POS, PS_MOVE_STATUS, PS_PLAYER_COMMAND = 1, 30, 33, 42
     START_SPRINTING, STOP_SPRINTING = 1, 2
 
@@ -98,6 +114,7 @@ class Bot:
         self.threshold = -1; self.state = "login"; self.chat = []; self.raw_chat = []; self.error = None
         self.in_game = threading.Event(); self.closed = False; self.lock = threading.Lock(); self.deaths = 0
         self.entity_id = None; self.pos = None; self.entities = {}   # entities: uuid bytes -> network id
+        self.dialogs = []; self.dialog_registry = []   # dialogs shown: (registry id or None, inline dialog NBT or None)
 
     # ---- framing
     def _send(self, pid, payload=b""):
@@ -158,6 +175,14 @@ class Bot:
         elif pid == self.C_KEEPALIVE: self._send(self.CS_KEEPALIVE, r.take(8))
         elif pid == self.C_PING: self._send(self.CS_PONG, r.take(4))
         elif pid == self.C_FINISH: self._send(self.CS_FINISH); self.state = "play"
+        elif pid == self.C_REGISTRY_DATA:                       # the dialog registry's order gives registry dialogs their ids
+            reg = r.string()
+            if reg == "minecraft:dialog":
+                names = []
+                for _ in range(r.varint()):
+                    names.append(r.string())
+                    if r.take(1) == b"\x01": read_nbt(r)
+                self.dialog_registry = names
         elif pid == self.C_DISCONNECT: raise ConnectionError("kicked in configuration: " + component_text(read_nbt(r)))
 
     def _on_play(self, pid, r):
@@ -172,6 +197,10 @@ class Bot:
             self._move(False)   # a real client reports its position right after a teleport; the server only then loads the area
             if not self.in_game.is_set(): self._send(self.PS_LOADED); self.in_game.set()
         elif pid == self.P_CHUNK_BATCH: self._send(self.PS_CHUNK_BATCH, struct.pack(">f", 20.0))
+        elif pid == self.P_SHOW_DIALOG:                         # Holder<Dialog>: 0 then the dialog inline, or registry id + 1
+            h = r.varint()
+            self.dialogs.append((None, read_nbt(r)) if h == 0 else
+                                (self.dialog_registry[h - 1] if h - 1 < len(self.dialog_registry) else f"#{h - 1}", None))
         elif pid == self.P_CHAT:
             c = read_nbt(r); self.raw_chat.append(c); self.chat.append(component_text(c))
         elif pid == self.P_HEALTH:
@@ -212,6 +241,8 @@ class Bot:
     def mark(self): return len(self.chat)
     def chat_since(self, mark): return self.chat[mark:]
     def clicks_since(self, mark): return [x for c in self.raw_chat[mark:] for x in component_clicks(c)]
+    def dialog_mark(self): return len(self.dialogs)
+    def dialogs_since(self, mark): return self.dialogs[mark:]
 
 
 class Rcon:

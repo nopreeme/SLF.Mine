@@ -17,6 +17,7 @@ Run: python tools/gen_mob_models.py
 import json
 from pathlib import Path
 from PIL import Image
+from png_out import save_png
 
 ROOT = Path(__file__).resolve().parent.parent
 RP = ROOT / "resource_pack" / "assets" / "slf"
@@ -285,7 +286,7 @@ def snake_tail_model():
 
 
 def item_icon(name, draw):
-    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); draw(im.load()); im.save(RP / "textures" / "item" / f"{name}.png")
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); draw(im.load()); save_png(im, RP / "textures" / "item" / f"{name}.png")
     return {"parent": "minecraft:item/generated", "textures": {"layer0": f"slf:item/{name}"}}
 
 
@@ -563,12 +564,12 @@ def mud_frog_model(leap=False):
 
 def main():
     (RP / "textures" / "item").mkdir(parents=True, exist_ok=True)
-    head_texture().save(RP / "textures" / "item" / "goblin_head.png")
-    axe_texture().save(RP / "textures" / "item" / "goblin_axe.png")
-    orc_texture().save(RP / "textures" / "item" / "orc_head.png")
-    snake_texture().save(RP / "textures" / "item" / "ravenous_snake.png")
-    digger_texture().save(RP / "textures" / "item" / "mud_digger.png")
-    mob_atlas().save(RP / "textures" / "item" / "mob_atlas.png")
+    save_png(head_texture(), RP / "textures" / "item" / "goblin_head.png")
+    save_png(axe_texture(), RP / "textures" / "item" / "goblin_axe.png")
+    save_png(orc_texture(), RP / "textures" / "item" / "orc_head.png")
+    save_png(snake_texture(), RP / "textures" / "item" / "ravenous_snake.png")
+    save_png(digger_texture(), RP / "textures" / "item" / "mud_digger.png")
+    save_png(mob_atlas(), RP / "textures" / "item" / "mob_atlas.png")
     models = {"goblin_head": head_model(False), "red_hat_goblin_head": head_model(True), "goblin_axe": axe_model(), "orc_head": orc_head_model(),
               "ravenous_snake_head": snake_head_model(), "ravenous_snake_body": snake_body_model(), "ravenous_snake_tail": snake_tail_model(),
               "devourers_scale": item_icon("devourers_scale", draw_scale), "python_white_hair": item_icon("python_white_hair", draw_hair),

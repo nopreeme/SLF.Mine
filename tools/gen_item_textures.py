@@ -14,6 +14,7 @@ Needs Pillow. These are placeholders in the pack's own style; replace any PNG by
 """
 import colorsys, os, sys
 from PIL import Image
+from png_out import save_png
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "resource_pack", "assets", "slf", "textures", "item")
 
@@ -478,7 +479,7 @@ def draw(name):
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     images = {n: draw(n) for n in ITEMS}
-    for n, im in images.items(): im.save(os.path.join(OUT, n + ".png"))
+    for n, im in images.items(): save_png(im, os.path.join(OUT, n + ".png"))   # only when the pixels changed
     print(f"wrote {len(images)} textures to {OUT}")
     if "--sheet" in sys.argv:
         cols, cell = 10, 16 * 6 + 12; names = list(images)

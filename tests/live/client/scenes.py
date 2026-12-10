@@ -1,6 +1,6 @@
 """Ready-made scenes for checking the UI in the real client (after `game.py start`), each saving screenshots:
 
-    python tests/live/client/scenes.py hud level class boss status menu stats skills quests damage showcase
+    python tests/live/client/scenes.py hud level class boss status menu stats skills quests damage showcase armor
 
     hud       the status line, HP / MP / STM bars, the hotbar (crystal and journal)
     level     LEVEL UP 12 > 14
@@ -13,6 +13,7 @@
     quests    quest tracker and quest window
     damage    floating damage numbers on three zombies
     showcase  builds the showcase plaza and shoots it from above
+    armor     the Splitblade set worn by armour stands and the player (add sets to ARMOUR_SETS)
 
 Screenshots land in the current folder. Scenes leave the world as they found it where they can, but a scene can
 change the player (class, level, standby after a boss): run `game.py start` again for a clean slate.
@@ -161,8 +162,45 @@ def showcase() -> None:
     g.cmd("gamemode survival Holo")
 
 
+ARMOUR_SETS = {"splitblade": {"head": "mask_splitblade", "chest": "chest_splitblade", "legs": "pants_splitblade",
+                              "feet": "boots_splitblade"}}   # worn armour sets (tools/gen_armor.py): slot -> give function
+
+
+def _give_spec(name: str) -> str:
+    """The item part of give/<name>'s 'give @s <item>[...] 1' line, so the worn piece matches the real one."""
+    from pathlib import Path
+    f = Path(__file__).resolve().parents[3] / "data_pack" / "data" / "slf" / "function" / "give" / f"{name}.mcfunction"
+    line = next(l for l in f.read_text(encoding="utf-8").splitlines() if l.startswith("give @s "))
+    return line[len("give @s "):].rsplit(" ", 1)[0].strip()
+
+
+def armor(name: str = "splitblade") -> None:
+    """A worn armour set: three armour stands (front, turned, back) seen first person, then the player wearing it in
+    third person from behind and in front."""
+    setup("creative")
+    pieces = {slot: _give_spec(give) for slot, give in ARMOUR_SETS[name].items()}
+    g.cmd("kill @e[type=minecraft:armor_stand]")
+    g.cmd("tp Holo 0.5 -60 0.5 180 0")
+    for slot, spec in pieces.items():
+        g.cmd(f"item replace entity Holo armor.{slot} with {spec}")
+    for x, z, yaw, pose in ((-2.0, -4.5, 0, ""), (0.5, -5.0, 45, ",Pose:{RightArm:[-30f,0f,10f],LeftArm:[-20f,0f,-10f]}"),
+                            (3.0, -4.5, 180, "")):
+        g.cmd(f"summon minecraft:armor_stand {x} -60 {z} {{ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[{yaw}f,0f]{pose}}}")
+        for slot, spec in pieces.items():
+            g.cmd(f"item replace entity @e[type=minecraft:armor_stand,limit=1,sort=nearest,x={x},y=-60,z={z}] armor.{slot} with {spec}")
+    time.sleep(3)
+    g.key("F1"); time.sleep(1)                       # hide the HUD
+    g.shot(f"{name}_stands")
+    g.key("F5"); time.sleep(1); g.shot(f"{name}_back")
+    g.key("F5"); time.sleep(1); g.shot(f"{name}_front")
+    g.key("F5"); time.sleep(0.5); g.key("F1")
+    g.cmd("kill @e[type=minecraft:armor_stand]")
+    for slot in pieces: g.cmd(f"item replace entity Holo armor.{slot} with minecraft:air")
+
+
 SCENES = {"hud": hud, "level": level, "class": class_change, "boss": boss, "status": status, "menu": menu,
-          "stats": stats, "skills": skills, "quests": quests, "damage": damage, "showcase": showcase}
+          "stats": stats, "skills": skills, "quests": quests, "damage": damage, "showcase": showcase,
+          "armor": armor}
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(SCENES)
