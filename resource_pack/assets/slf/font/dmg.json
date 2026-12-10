@@ -1,0 +1,24 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "slf:font/dmg/digits.png",
+      "height": 9,
+      "ascent": 8,
+      "chars": [
+        "!\"#$%&'()*+,-./0",
+        "123456789:;<=>?@",
+        "ABCDEFGHIJKLMNOP",
+        "QRSTUVWXYZ[\\]^_`",
+        "abcdefghijklmnop",
+        "qrstuvwxyz{|}~\u0000\u0000"
+      ]
+    },
+    {
+      "type": "space",
+      "advances": {
+        " ": 4
+      }
+    }
+  ]
+}

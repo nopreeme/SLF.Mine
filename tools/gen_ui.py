@@ -11,6 +11,7 @@
     slf:ui/boss_intro/*)
   * status cards: a card on the left when a harmful effect starts, saying what it does (slf:ui/status/*)
   * quest tracker: the tracked quest's name and step on the right of the screen (slf:ui/track/*)
+  * damage numbers: the health a mob lost pops off it when a player hits it (slf:ui/dmg/*)
 
 Run from the repo root:
 
@@ -60,8 +61,9 @@ BANNER_TEX = RP / "assets" / "slf" / "textures" / "font" / "banner"  # owned by 
 UI_ADV = DP / "data" / "slf" / "advancement" / "ui"                 # owned by this generator
 UI_ENTITY_TAGS = DP / "data" / "slf" / "tags" / "entity_type" / "ui"  # owned by this generator
 TRACK_TEX = RP / "assets" / "slf" / "textures" / "font" / "track"   # owned by this generator
+DMG_TEX = RP / "assets" / "slf" / "textures" / "font" / "dmg"       # owned by this generator
 FANFARE_TEX = RP / "assets" / "slf" / "textures" / "font" / "fanfare"  # owned by this generator
-OWNED_DIRS = (HUD_TEX, UI_FN, UI_PRED, AREA_FN, AREA_TAGS, BANNER_TEX, UI_ADV, UI_ENTITY_TAGS, FANFARE_TEX, TRACK_TEX)
+OWNED_DIRS = (HUD_TEX, UI_FN, UI_PRED, AREA_FN, AREA_TAGS, BANNER_TEX, UI_ADV, UI_ENTITY_TAGS, FANFARE_TEX, TRACK_TEX, DMG_TEX)
 PANEL_ID, PANEL_BACK_ID, PANEL_NAME_ID = "slf:panel", "slf:panel_back", "slf:panel_name"
 PANEL_FRAME_BASE = 0xE530                                            # + tier index
 TIER_NAMES = ("passive", "neutral", "hostile", "elite")              # slf:ui/panel/tier returns 1..4
@@ -352,6 +354,8 @@ def hud_font_files(cfg: dict) -> dict[Path, bytes]:
         out.update(status_files(cfg))
     if cfg["quest_tracker"]["enabled"]:
         out.update(tracker_files(cfg))
+    if cfg["damage_numbers"]["enabled"]:
+        out.update(damage_files(cfg))
     return out
 
 
@@ -623,6 +627,14 @@ def tick_function(cfg: dict) -> bytes:
                   f"execute if score #status slf.timer matches {every}.. as @a[gamemode=!spectator] run "
                   "function slf:ui/status/check",
                   f"execute if score #status slf.timer matches {every}.. run scoreboard players set #status slf.timer 0"]
+    if cfg["damage_numbers"]["enabled"]:
+        lines += ["# Damage numbers: start floating the ones that just popped, remove old ones, and keep every hit",
+                  "# mob's last known health current (regeneration, poison) every 5 ticks.",
+                  "execute as @e[type=minecraft:text_display,tag=slf.ui.dmg] run function slf:ui/dmg/age",
+                  "execute if score #panel slf.timer matches 5 run function slf:ui/dmg/refresh",
+                  "execute if score #panel slf.timer matches 10 run function slf:ui/dmg/refresh",
+                  "execute if score #panel slf.timer matches 15 run function slf:ui/dmg/refresh",
+                  "execute if score #panel slf.timer matches 20.. run function slf:ui/dmg/refresh"]
     if cfg["mob_panels"]["enabled"]:
         lines += ["# Mob panels: tidy up every 5 ticks, age once a second.",
                   "scoreboard players add #panel slf.timer 1",
@@ -1274,6 +1286,98 @@ def tracker_files(cfg: dict) -> dict[Path, bytes]:
 
 
 # ---------------------------------------------------------------------------
+# Damage numbers
+# ---------------------------------------------------------------------------
+DMG_ID = "slf:dmg"
+
+
+def damage_files(cfg: dict) -> dict[Path, bytes]:
+    dc = cfg["damage_numbers"]
+    out: dict[Path, bytes] = {}
+    fs = fonts.style(dc["font"])
+    out[DMG_TEX / "digits.png"] = png_bytes(fonts.text_sheet(fs.key))
+    out[RP / "assets" / "slf" / "font" / "dmg.json"] = json_bytes({"providers": [
+        {"type": "bitmap", "file": "slf:font/dmg/digits.png", "height": fs.height, "ascent": fs.ascent,
+         "chars": fonts.sheet_rows()},
+        {"type": "space", "advances": {" ": 4}}]})
+    out[UI_ADV / "dmg_hit.json"] = json_bytes({
+        "criteria": {"hit": {"trigger": "minecraft:player_hurt_entity", "conditions": {"entity": [
+            {"condition": "minecraft:inverted", "term": {"condition": "minecraft:entity_properties", "entity": "this",
+                                                        "predicate": {"minecraft:entity_type": "minecraft:player"}}}]}}},
+        "rewards": {"function": "slf:ui/dmg/on_hit"}})
+    out[UI_PRED / "crit.json"] = json_bytes({
+        "condition": "minecraft:entity_properties", "entity": "this",
+        "predicate": {"flags": {"is_on_ground": False}, "movement": {"fall_distance": {"min": 0.01}}}})
+    fn = UI_FN / "dmg"
+    out[fn / "on_hit.mcfunction"] = _fn([
+        "# Reward of advancement slf:ui/dmg_hit: this player just hurt a mob (melee, arrow, skill). The mob's health",
+        "# is already lower: find it (hurt this tick, close first) and show how much it lost.",
+        "advancement revoke @s only slf:ui/dmg_hit",
+        "scoreboard players set #dmg_crit slf.tmp 0",
+        "execute if predicate slf:ui/crit run scoreboard players set #dmg_crit slf.tmp 1",
+        "execute store result score #now slf.tmp run time query gametime",
+        "scoreboard players set #dmg_found slf.tmp 0",
+        "execute as @e[type=!minecraft:player,distance=..6,nbt={HurtTime:10s}] at @s run function slf:ui/dmg/hit",
+        "execute if score #dmg_found slf.tmp matches 0 as @e[type=!minecraft:player,distance=..64,nbt={HurtTime:10s}] "
+        "at @s run function slf:ui/dmg/hit"])
+    mult = dc["multiplier"]
+    out[fn / "hit.mcfunction"] = _fn([
+        "# As a mob hurt this tick: the health it lost since we last looked (or since full health), in tenths.",
+        "# A sweep hits several mobs and reports each hit: every mob shows its number once per tick.",
+        "execute if score @s slf.ui.dmg_t = #now slf.tmp run return 0",
+        "scoreboard players operation @s slf.ui.dmg_t = #now slf.tmp",
+        "scoreboard players add #dmg_found slf.tmp 1",
+        "execute store result score #hp10 slf.tmp run data get entity @s Health 10",
+        "execute unless score @s slf.ui.hp_last matches 0.. store result score @s slf.ui.hp_last run "
+        "attribute @s minecraft:max_health get 10",
+        "scoreboard players operation #dmg slf.tmp = @s slf.ui.hp_last",
+        "scoreboard players operation #dmg slf.tmp -= #hp10 slf.tmp",
+        "scoreboard players operation @s slf.ui.hp_last = #hp10 slf.tmp",
+        "execute if score #dmg slf.tmp matches ..0 run return 0",
+        f"scoreboard players set #k slf.tmp {mult // 10 if mult >= 10 else 1}",
+        "scoreboard players operation #dmg slf.tmp *= #k slf.tmp",
+        "execute store result storage slf:ui dmg.d int 1 run scoreboard players get #dmg slf.tmp",
+        "# A little sideways scatter, so numbers in a row don't sit on each other",
+        "execute store result storage slf:ui dmg.x float 0.01 run random value -45..45",
+        "execute store result storage slf:ui dmg.z float 0.01 run random value -45..45",
+        "execute if score #dmg_crit slf.tmp matches 1 run return run function slf:ui/dmg/show_crit with storage slf:ui dmg",
+        "function slf:ui/dmg/show with storage slf:ui dmg"])
+
+    def show(color, scale):
+        nbt = ("{Tags:[\"slf.ui.dmg\",\"slf.ui.dmg_new\"],billboard:\"center\",background:0,shadow:false,"
+               "see_through:false,text_opacity:-1b,brightness:{block:15,sky:15},view_range:0.6f,"
+               "teleport_duration:0,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],"
+               f"translation:[0f,0f,0f],scale:[{scale * 0.5}f,{scale * 0.5}f,{scale * 0.5}f]}},"
+               f"text:{{text:\"$(d)\",font:\"{DMG_ID}\",color:\"{color}\"}}}}")
+        return [f"# Macro: a number above the mob (d = the damage, x/z = scatter).",
+                f"$summon minecraft:text_display ~$(x) ~2.7 ~$(z) {nbt}"]
+    out[fn / "show.mcfunction"] = _fn(show(dc["color"], dc["scale"]))
+    out[fn / "show_crit.mcfunction"] = _fn(show(dc["crit_color"], dc["crit_scale"]))
+    t = dc["ticks"]
+    sc, cs = dc["scale"], dc["crit_scale"]
+    out[fn / "age.mcfunction"] = _fn([
+        f"# As a damage number, every tick: the tick after it appears it pops to full size and starts rising over "
+        f"{t} ticks; then it goes.",
+        "scoreboard players add @s slf.ui.dmg_t 1",
+        "execute if score @s slf.ui.dmg_t matches 1 run function slf:ui/dmg/fly",
+        f"execute if score @s slf.ui.dmg_t matches {t}.. run kill @s"])
+    out[fn / "fly.mcfunction"] = _fn([
+        "# As a number that has just appeared: grow from half size and float up (the client animates it).",
+        "tag @s remove slf.ui.dmg_new",
+        "data modify entity @s start_interpolation set value 0",
+        f"data modify entity @s interpolation_duration set value {t}",
+        f"data modify entity @s transformation.translation set value [0f,{dc['rise']}f,0f]",
+        "execute store result entity @s transformation.scale[0] float 0.02 run data get entity @s transformation.scale[0] 100",
+        "execute store result entity @s transformation.scale[1] float 0.02 run data get entity @s transformation.scale[1] 100",
+        "execute store result entity @s transformation.scale[2] float 0.02 run data get entity @s transformation.scale[2] 100"])
+    out[fn / "refresh.mcfunction"] = _fn([
+        "# Every 5 ticks: every mob that was hit keeps its health up to date (so regeneration and poison between",
+        "# hits aren't counted as a player's damage).",
+        "execute as @e[scores={slf.ui.hp_last=0..}] store result score @s slf.ui.hp_last run data get entity @s Health 10"])
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Mob panels
 # ---------------------------------------------------------------------------
 class Panel:
@@ -1562,6 +1666,9 @@ def load_function(cfg: dict) -> bytes:
         lines += [f"scoreboard objectives add slf.fx_t.{k} dummy" for k, _ in status_list(cfg)]
     if cfg["quest_tracker"]["enabled"]:
         lines += ["scoreboard objectives add slf.q_track dummy"]
+    if cfg["damage_numbers"]["enabled"]:
+        lines += ["scoreboard objectives add slf.ui.hp_last dummy",
+                  "scoreboard objectives add slf.ui.dmg_t dummy"]
     if cfg["mob_panels"]["enabled"]:
         lines += ["scoreboard objectives add slf.ui.panel_t dummy",
                   f"data modify storage slf:ui panel_fill set value {_snbt(Panel(cfg).table())}"]
