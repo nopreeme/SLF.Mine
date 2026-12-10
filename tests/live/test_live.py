@@ -10,7 +10,7 @@ import json, math, os, re, sys, time, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import LiveServer, REPO, PORT
-from mcbot import Bot
+from mcbot import Bot, dialog_parts
 
 S = None
 HOME = None   # where the test player first spawned; every test starts from here
@@ -55,14 +55,27 @@ class Base(unittest.TestCase):
         for n in names: S.as_player(f"function slf:class/grant/{n}")
         S.wait_ticks(3)
 
+    def window(self, command, ticks=4):
+        """Run command as the player; return (text, [(label, command)]) of what it showed: chat, and the dialog
+        windows the client received (the Holo menus are dialogs). Registry dialogs are read from the pack."""
+        mark, dmark = S.bot.mark(), S.bot.dialog_mark()
+        S.as_player(command); S.wait_ticks(ticks)
+        texts, clicks = [], []
+        for name, nbt in S.bot.dialogs_since(dmark):
+            if nbt is None and name.startswith("slf:"):
+                f = os.path.join(REPO, "data_pack", "data", "slf", "dialog", name.split(":", 1)[1] + ".json")
+                nbt = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else None
+            if nbt is not None: dialog_parts(nbt, texts, clicks)
+        texts += S.bot.chat_since(mark); clicks += S.bot.clicks_since(mark)
+        return "\n".join(texts), [(l, c.lstrip("/")) for l, c in clicks]
+
     def click(self, label_part, menu_command):
         """Open a menu as the player, find the button whose label contains label_part, and run what it would run."""
-        mark = S.bot.mark(); S.as_player(menu_command); S.wait_ticks(4)
-        buttons = S.bot.clicks_since(mark)
+        _, buttons = self.window(menu_command)
         match = [c for l, c in buttons if label_part in l]
         self.assertTrue(match, f"no button containing {label_part!r} in {[l for l, _ in buttons]}")
-        mark = S.bot.mark(); S.as_player(match[0].lstrip("/")); S.wait_ticks(4)
-        return S.bot.chat_since(mark)
+        text, _ = self.window(match[0])
+        return text.split("\n")
 
 
 class PackLoad(Base):
@@ -87,14 +100,14 @@ class PackLoad(Base):
 
 class Menus(Base):
     def test_main_menu_without_class_offers_class_choice(self):
-        mark = S.bot.mark(); S.as_player("trigger slf.menu"); S.wait_ticks(4)
-        self.assertEqual([c for _, c in S.bot.clicks_since(mark)], ["trigger slf.menu set 2"])
+        _, clicks = self.window("trigger slf.menu")
+        self.assertEqual([c for _, c in clicks], ["trigger slf.menu set 2"])
 
     def test_main_menu_with_class_links_everything(self):
         self.grant("swordsman")
-        mark = S.bot.mark(); S.as_player("trigger slf.menu"); S.wait_ticks(4)
-        cmds = [c for _, c in S.bot.clicks_since(mark)]
-        for n in (7, 4, 3, 5, 9, 10): self.assertIn(f"trigger slf.menu set {n}", cmds)
+        _, clicks = self.window("trigger slf.menu")          # the menu is the status window, with a button per page
+        cmds = [c for _, c in clicks]
+        for n in (4, 3, 5, 9, 10): self.assertIn(f"trigger slf.menu set {n}", cmds)
 
     def test_menu_trigger_is_reenabled_after_use(self):
         for _ in range(3):
@@ -102,16 +115,14 @@ class Menus(Base):
 
     def test_status_sheet_shows_class_and_numbers(self):
         self.grant("fighter"); self.set("slf.sp_points", 7); S.wait_cycle()
-        mark = S.bot.mark(); S.as_player("trigger slf.menu set 7"); S.wait_ticks(4)
-        text = "\n".join(S.bot.chat_since(mark))
-        self.assertIn("Class: Fighter", text); self.assertIn("Level 1", text); self.assertIn("EXP 0/100", text); self.assertIn("Unspent points 7", text)
+        text, _ = self.window("trigger slf.menu set 7")
+        self.assertIn("Fighter", text); self.assertIn("Lv. 1", text); self.assertIn("0 / 100", text); self.assertIn("Stat points 7", text)
 
     def test_fresh_player_sees_numbers_not_blanks(self):
         """Regression: a player whose scores were never set saw "EXP /100" and stat names without values."""
         S.cmd(f"scoreboard players reset {S.player}"); self.grant("swordsman")
-        mark = S.bot.mark(); S.as_player("trigger slf.menu set 7"); S.wait_ticks(4)
-        text = "\n".join(S.bot.chat_since(mark))
-        self.assertIn("EXP 0/100", text); self.assertIn("Unspent points 0", text)
+        text, _ = self.window("trigger slf.menu set 7")
+        self.assertIn("0 / 100", text); self.assertIn("Stat points 0", text)
         for label in ("HP 0", "MP 0", "STR 0", "DEX 0", "VIT 0", "AGI 0", "TEC 0", "LUC 0", "STM 0"): self.assertIn(label, text)
         S.cmd(f"scoreboard players reset {S.player}"); self.grant("fighter"); S.wait_cycle()   # the once-per-second pass covers players who never open a menu
         self.assertEqual((S.score("slf.exp"), S.score("slf.stat.hp"), S.score("slf.vorpal_soul")), (0, 0, 0))
@@ -195,7 +206,7 @@ class Evolution(Base):
 class Skills(Base):
     def test_focus_then_learn(self):
         self.grant("swordsman")
-        chat = self.click("[Megaton Swing]", "trigger slf.menu set 3")
+        chat = self.click("Megaton Swing", "trigger slf.menu set 3")          # a button in the Skills window
         self.assertEqual((S.score("slf.focus"), S.score("slf.focus_stat"), S.score("slf.threshold")), (2, 1, 500))
         self.assertTrue(any("Focusing: Megaton Swing [0/500]" in c for c in chat), chat)
         self.set("slf.sp", 500); mark = S.bot.mark(); S.wait_cycle()
@@ -252,10 +263,13 @@ class Skills(Base):
 class Stats(Base):
     def test_spend_each_stat_through_the_menu(self):
         self.grant("swordsman"); self.set("slf.sp_points", 9)
-        mark = S.bot.mark(); S.as_player("trigger slf.menu set 4"); S.wait_ticks(4)
-        buttons = [(l, c) for l, c in S.bot.clicks_since(mark) if c.startswith("trigger slf.stat_")]
-        self.assertEqual(len(buttons), 9, buttons)
-        for _, c in buttons: S.as_player(c); S.wait_ticks(3)
+        _, clicks = self.window("trigger slf.menu set 4")      # the Stats window: plan with +1 / +5, then Confirm
+        plus_one = [c for l, c in clicks if l == "+1"]
+        self.assertEqual(len(plus_one), 9, clicks)
+        for c in plus_one: S.as_player(c); S.wait_ticks(3)
+        self.assertEqual(S.score("slf.sp_points"), 9, "planning spent points before Confirm")
+        confirm = [c for l, c in self.window("trigger slf.menu set 4")[1] if l == "Confirm"]
+        self.assertTrue(confirm); S.as_player(confirm[0]); S.wait_ticks(3)
         self.assertEqual(S.score("slf.sp_points"), 0)
         for k in "hp mp str dex vit agi tec lck stm".split(): self.assertEqual(S.score(f"slf.stat.{k}"), 1, k)
 
@@ -735,8 +749,11 @@ class Bosses(Base):
                 self.assertIn(f"is {scale}", S.cmd(f"attribute {self.boss(bid)} minecraft:scale base get"))
                 health = float(re.search(r"([\d.]+)f", S.cmd(f"data get entity {self.boss(bid)} Health")).group(1))
                 self.assertGreater(health, lv * 4 - 10)   # full health, give or take a scrape from the terrain it spawned in
+                S.wait_ticks(65)                          # the bar waits while the boss's intro card shows (60 ticks)
                 bar = int(re.search(r"value of (\d+)", S.cmd(f"bossbar get slf:{bid} value")).group(1))
-                self.assertGreater(bar, lv * 4 - 10)
+                now = float(re.search(r"([\d.]+)f", S.cmd(f"data get entity {self.boss(bid)} Health")).group(1))
+                self.assertLessEqual(abs(bar - now), 2, "the bar does not follow the boss's health")   # Ctarnidd dries out on land
+                self.assertGreater(bar, lv * 4 - 40)
                 self.assertIn("shown", S.cmd(f"bossbar get slf:{bid} visible"))
         S.cmd("kill @e[tag=slf.mob]"); S.wait_cycle()
         for bid in self.BOSSES: self.assertIn("hidden", S.cmd(f"bossbar get slf:{bid} visible"), bid)
@@ -942,12 +959,15 @@ class RavenousSnake(Base):
         S.cmd("kill @e[tag=slf.snake]"); S.wait_ticks(2); S.cmd(f"gamemode creative {S.player}"); S.cmd(f"effect clear {S.player}")
 
     def test_stats_body_and_one_at_a_time(self):
+        S.cmd(f"tag {S.player} remove slf.ume_ravenous_snake"); self.set("slf.sp_points", 0)
         S.platform(); S.as_player("function slf:test/mob/boss_ravenous_snake"); S.wait_ticks(4)
         self.assertIn("Ravenous Snake Lv.15", S.cmd(f"data get entity {self.SNAKE} CustomName"))
         self.assertIn("is 150.0", S.cmd(f"attribute {self.SNAKE} minecraft:max_health base get"))
         self.assertIn("minecraft:invisibility", S.cmd(f"data get entity {self.SNAKE} active_effects"))
         self.assertIn("Count: 9", S.cmd("execute if entity @e[tag=slf.snake_part]"))         # head, 7 body segments, tail
+        S.wait_ticks(65)                                                                       # its intro card shows first
         self.assertIn("shown", S.cmd("bossbar get slf:ravenous_snake visible"))
+        self.assertEqual(S.score("slf.sp_points"), 0, "an area boss is not a Unique Monster: no encounter points")
         S.as_player("function slf:mob/boss/ravenous_snake/spawn"); S.wait_ticks(2)
         self.assertIn("Count: 1", S.cmd("execute if entity @e[tag=slf.snake]"))               # an area boss is unique
 
@@ -1049,8 +1069,8 @@ class Mahni(Base):
 
     def test_status_sheet_and_reset(self):
         self.grant("swordsman"); self.set("slf.mahni", 123)
-        mark = S.bot.mark(); S.as_player("trigger slf.menu set 7"); S.wait_ticks(4)
-        self.assertTrue(any("Mahni 123" in c for c in S.bot.chat_since(mark)), S.bot.chat_since(mark)[-5:])
+        text, _ = self.window("trigger slf.menu set 7")
+        self.assertIn("Mahni 123", text)
         S.as_player("function slf:admin/reset_player"); self.assertEqual(S.score("slf.mahni"), 0)
 
     def test_monsters_drop_purses(self):
@@ -1132,11 +1152,11 @@ class Quests(Base):
         self.assertEqual(S.score("slf.q.goblins"), 0)
 
     def test_quest_log_and_herbs_from_grass(self):
-        mark = S.bot.mark(); S.as_player("trigger slf.menu set 10"); S.wait_ticks(3)
-        self.assertTrue(any("No quests yet" in c for c in S.bot.chat_since(mark)))
+        text, _ = self.window("trigger slf.menu set 10")
+        self.assertIn("No quests on", text)
         self.set("slf.q.outskirts", 1); self.set("slf.q.goblins", 3)
-        mark = S.bot.mark(); S.as_player("trigger slf.menu set 10"); S.wait_ticks(3)
-        self.assertTrue(any("Clearing the Outskirts" in c and "3/5" in c for c in S.bot.chat_since(mark)), S.bot.chat_since(mark)[-3:])
+        text, _ = self.window("trigger slf.menu set 10")
+        self.assertIn("Clearing the Outskirts", text); self.assertIn("3/5", text)
         S.cmd("kill @e[type=minecraft:item]")
         for i in range(60):                                    # 8% each: 60 grass blocks give none ~0.7% of the time
             S.as_player(f"setblock ~{i % 8 - 4} ~ ~{i // 8 + 2} minecraft:short_grass")
@@ -1535,6 +1555,10 @@ class AreaBanners(Base):
 class HoloUI(Base):
     """slf:player/hud, slf:ui/*: the bars, their redraws and notices (what the screen shows is checked offline by
     tests/test_ui.py; here: that the commands, macros and storage work on a real server)."""
+
+    def setUp(self):
+        super().setUp()
+        S.cmd(f"effect give {S.player} minecraft:instant_health 1 20 true"); S.wait_ticks(2)   # full health: earlier tests can leave the player hurt
 
     def tearDown(self):
         S.cmd(f"gamemode creative {S.player}"); S.cmd(f"effect clear {S.player}")
