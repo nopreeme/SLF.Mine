@@ -546,7 +546,7 @@ class Altar(Base):
             for bad in ("minecraft:air", "minecraft:water", "minecraft:lava", "#minecraft:leaves"):
                 self.assertNotIn("passed", S.cmd(f"execute if block {ax + dx} {ay - 2} {az + dz} {bad}"), f"the altar stands on {bad} at offset {dx},{dz}")
         self.assertIn("passed", S.cmd(f"execute positioned {ax} {ay} {az} if entity @e[type=minecraft:text_display,tag=slf.altar_label,distance=..6]"))
-        mark = S.bot.mark(); self.click("[Altar of Awakening]", "trigger slf.menu"); S.wait_ticks(4)
+        mark = S.bot.mark(); self.click("Altar of Awakening", "trigger slf.menu"); S.wait_ticks(4)
         self.assertTrue(any("compass points the way" in c for c in S.bot.chat_since(mark)), S.bot.chat_since(mark))
         self.assertEqual(self.compasses(), 1, "asking again handed out a second compass")
         S.cmd(f"tp {S.player} {ax + 1}.5 {ay + 1} {az + 2}.5"); S.wait_cycle(); S.wait_cycle()
@@ -598,7 +598,7 @@ class Altar(Base):
     def test_menu_points_to_the_altar_once_placed(self):
         self.grant("swordsman"); self.set("slf.level", 99); S.wait_cycle(); self.place()   # no level 100+ kill yet: the altar stays dormant
         S.as_player("tp @s ~ ~ ~-12"); S.wait_cycle(); self.set("slf.standby", 1)
-        chat = self.click("[Altar of Awakening]", "trigger slf.menu")
+        chat = self.click("Altar of Awakening", "trigger slf.menu")
         self.assertTrue(any("Altar of Awakening stands at" in c for c in chat), chat)
         self.assertEqual(S.score("slf.awakened"), 0)   # the menu only gives directions: no shortcut past the altar
 
