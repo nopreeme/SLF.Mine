@@ -174,6 +174,10 @@ def sources(item, give=None):
             q = QUESTS.get(stem) or QUESTS.get(f.parent.name) or stem.replace("_", " ")
             if "start" in f.parts: out.append(f"Given when you accept {q}")
             else: out.append(f"Quest reward: {q}")
+        elif rel.startswith("function/mob/boss/") and stem == "spoils" and calls:      # a Colossus's drops from the series
+            line = next(l for l in text.splitlines() if re.search(rf"function slf:give/{give}\b", l))
+            who = "to one of the participants" if "slf.spoils_pick" in line else "everyone in the fight"
+            out.append(f"Drop: {MOBS.get(f.parent.name, f.parent.name)} ({who})")
         elif rel.startswith("function/mob/"): out.append(f"Carried by {MOBS.get(f.parent.name, f.parent.name.replace('_', ' '))}")
         elif rel.startswith("advancement/"):
             title = LANG.get(f"advancements.slf.{stem}.title")

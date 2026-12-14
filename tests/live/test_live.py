@@ -633,14 +633,9 @@ class TestSuite(Base):
 
     def test_boss_drops_have_real_names(self):
         """Regression: loot tables stored names as JSON strings, shown in game as {"translate":...}."""
-        for table in ("wezaemon_drops",):
-            with self.subTest(table):
-                for _ in range(8):   # drops are random: roll until the unique item comes
-                    S.cmd(f"clear {S.player}"); S.cmd(f"loot give {S.player} loot slf:{table}")
-                    out = S.cmd(f'data get entity {S.player} Inventory[{{components:{{"minecraft:custom_model_data":{{}}}}}}].components."minecraft:item_name"')
-                    if "translate" in out: break
-                self.assertIn("translate:", out, f"no unique item dropped from {table} in 8 rolls: {out}")
-                self.assertNotIn("'{", out)
+        S.cmd(f"clear {S.player}"); S.cmd(f"loot give {S.player} loot slf:ravenous_snake_drops")   # the Ravenous Fang always drops
+        out = S.cmd(f'data get entity {S.player} Inventory[{{components:{{"minecraft:item_model":"slf:ravenous_fang"}}}}].components."minecraft:item_name"')
+        self.assertIn("Ravenous Fang", out); self.assertNotIn("'{", out)
         S.cmd(f"clear {S.player}")
 
     def test_every_class_setup(self):
@@ -772,6 +767,25 @@ class Bosses(Base):
         self.assertEqual(S.score("slf.exp"), 125 + 2 + 2400)   # its level + every kill's 2 + the boss reward; not also an elite (wither skeleton) kill
         self.assertEqual((S.score("slf.boss_gate"), S.score("slf.boss_kills"), S.score("slf.vorpal_soul")), (1, 1, 1))
         self.assertEqual(S.score("slf.sp_points"), 20 + 200)   # Unique Monster Encounter + Unique Monster Break
+
+    def count(self, model):
+        m = re.search(r"Count: (\d+)", S.cmd(f'execute if items entity {S.player} container.* *[minecraft:item_model="{model}"]'))
+        return int(m.group(1)) if m else 0
+
+    def test_colossus_spoils(self):
+        """The drops from the series: Wethermon's and Ctarnidd's, once per player."""
+        S.cmd(f"clear {S.player}"); S.cmd(f"tag {S.player} remove slf.spoils_wethermon"); S.cmd(f"tag {S.player} remove slf.spoils_ctarnidd")
+        wethermon = ("slf:tome_of_truth_tombguard", "slf:inventoria_key", "slf:ether_reactor", "slf:brooch_of_faraway_prayer")
+        for kill in (1, 2):   # a second win gives nothing new
+            S.as_player("function slf:test/mob/boss_wethermon"); S.wait_ticks(3)
+            S.as_player(f"damage {self.boss('wethermon')} 100000 minecraft:player_attack by @s"); S.wait_ticks(6)
+            for model in wethermon: self.assertEqual(self.count(model), 1, f"{model} after win {kill}")
+            self.assertIn("Count: 1", S.cmd(f'execute if items entity {S.player} container.* *[minecraft:custom_model_data={{strings:["slf.seiten_skillbook"]}}]'))
+        self.assertIn("slf.spoils_wethermon", S.tags()); self.assertNotIn("slf.spoils", S.tags())
+        S.as_player("function slf:test/mob/boss_ctarnidd"); S.wait_ticks(3)
+        S.as_player(f"damage {self.boss('ctarnidd')} 100000 minecraft:player_attack by @s"); S.wait_ticks(6)
+        self.assertEqual((self.count("slf:tome_of_truth_abyss"), self.count("slf:abyssal_warning_bell")), (1, 1))
+        S.cmd(f"clear {S.player}")
 
     def test_lycagon_keeps_its_health(self):
         S.cmd("time set 1000"); S.as_player("function slf:test/mob/boss_lycagon"); S.wait_cycle(); S.wait_cycle()

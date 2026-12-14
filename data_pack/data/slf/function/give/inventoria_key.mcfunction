@@ -1,0 +1,1 @@
+give @s minecraft:paper[minecraft:item_model="slf:inventoria_key",minecraft:max_stack_size=1,minecraft:rarity="epic",minecraft:item_name={text:"Inventoria Key",color:"gold",italic:false},minecraft:lore=[{text:"A key to Inventoria.",color:"gray",italic:true},{text:"Given to everyone who defeated Wethermon the Tombguard.",color:"dark_gray",italic:true}]] 1

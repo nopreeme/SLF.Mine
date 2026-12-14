@@ -18,7 +18,7 @@ all vanilla — no mods — and built from the project's design document (V9).
 - **Quests and NPCs** for Firstia and Secondil, Garren's questline, and a quest log
 - **Mahni** currency and shops
 - **Origins**: the Wanderer's Path, a hard-mode origin with the Dream Penalty; Average Joe; six more origins planned
-- **Items**: 62 in the main packs and 28 weapons with 3D held models — see **[ITEMS.md](ITEMS.md)**
+- **Items**: 68 in the main packs and 28 weapons with 3D held models — see **[ITEMS.md](ITEMS.md)**
 
 ---
 
@@ -339,12 +339,16 @@ closest one until it gets a proper model.
 
 | Colossus | Appears | Player level | Level | Stand-in body | Drops (from the series) |
 |---|---|---|---|---|---|
-| **Ctarnidd of the Abyss** | Swimming in a deep ocean | 40+ | 110 | Giant elder guardian | Tome of Truth: Abyss Edition and Abyssal Warning Bell (everyone who fought); one of Ctarnidd's eight grails each |
+| **Ctarnidd of the Abyss** | Swimming in a deep ocean | 40+ | 110 | Giant elder guardian | Tome of Truth: Abyss Edition and Abyssal Warning Bell (everyone who fought); one of Ctarnidd's eight grails each (planned) |
 | **Lycagon the Nightslayer** | Open sky at night | 50+ | 115 | Giant black wolf, always hunting | Lycagon's Fang |
 | **Siegwurm the Sky Ruler** | Open sky above y=150 | 55+ | 120 | Giant ghast | — |
 | **Wethermon the Tombguard** | The Nether | 60+ | 125 | Wither skeleton | Tome of Truth: The Tombguard and the Inventoria Key (everyone who fought); the Seiten Skillbook, the Non-Standard Ether Reactor and the Brooch of Faraway Prayer |
 
 Lycagon leaves at dawn without dropping anything. The vanilla bosses still count as boss kills too.
+
+**Drops.** As in the series, everyone within 64 blocks when a Colossus falls gets its shared drops (the Tome of Truth
+and the rest), and Wethermon's three named drops go one each to different players (a player alone gets all three).
+Each player gets a Colossus's drops once: winning again gives the EXP and stat points, but no second set.
 
 **Ctarnidd's grails** — each invert or nullify something for the one who holds it:
 
@@ -615,8 +619,7 @@ Described in the design or the lore, but not built yet:
 - **Race conversion** in the Altar of Awakening's lower floor (elf, fishfolk, beastfolk, birdfolk, insectfolk,
   dwarf, giant), each with its own stat boost
 - **Goldhuneenay the Inexhaustible**, **the Orchestra of the Doom Echo** and **Vysache the Undying**
-- The Colossi's drops from the series: the Tomes of Truth, the Inventoria Key, the Non-Standard Ether Reactor, the
-  Brooch of Faraway Prayer, the Abyssal Warning Bell and Ctarnidd's grails; and real models in place of the stand-ins
+- Ctarnidd's grails, and real models for the Colossi in place of the stand-ins
 - **The Ravenous Serpent Spear** (貪食の蛇槍), a poison spear made from the Ravenous Snake's materials
 - **Shop armour from the series:** the Mercenary's Helm (傭兵の兜), the Snakeskin set (蛇革) and the Hard Chain set,
   and the Stone Shield
