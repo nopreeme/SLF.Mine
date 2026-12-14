@@ -170,6 +170,9 @@ def sources(item, give=None):
             price = re.search(r"remove @s slf.mahni (\d+)", text)
             npc = "Lysa (florist)" if stem in ("1", "2") else "the Bartender"
             out.append(f"Shop: {npc}, {price.group(1) if price else '?'} Mahni")
+        elif rel.startswith("function/quest/garren/spear"):                     # Garren makes the Ravenous Serpent Spear
+            out.append("Made by Garren (Secondil) from a Ravenous Fang, 2 Devourer's Scales, a Python White Hair and 100 Mahni"
+                       if give == "ravenous_serpent_spear" else "Used for the Ravenous Serpent Spear (Garren)")
         elif rel.startswith(("function/quest/", "function/wanderer/")) and stem not in ("log",):
             q = QUESTS.get(stem) or QUESTS.get(f.parent.name) or stem.replace("_", " ")
             if "start" in f.parts: out.append(f"Given when you accept {q}")
@@ -194,7 +197,7 @@ def section(item, srcs):
     b, k = item["base"], item["key"] or ""
     if k == "slf:mahni_purse": return "Currency"
     if b == "enchanted_book" or "skill" in k: return "Skill books"
-    if any(b.endswith(s) for s in ("_sword", "_axe", "_pickaxe", "mace", "trident", "bow")) or "dagger" in k: return "Weapons"
+    if any(b.endswith(s) for s in ("_sword", "_spear", "_axe", "_pickaxe", "mace", "trident", "bow")) or "dagger" in k: return "Weapons"
     if any(b.endswith(s) for s in ("_helmet", "_chestplate", "_leggings", "_boots")) or "vambraces" in k: return "Armour and accessories"
     if b in ("potion", "honey_bottle", "mushroom_stew", "bread", "milk_bucket"): return "Consumables"
     if any(s.startswith(("Given when", "Quest reward")) for s in srcs) and not any(s.startswith(("Drop", "Shop")) for s in srcs): return "Quest items"

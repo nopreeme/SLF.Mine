@@ -1,0 +1,3 @@
+# Ravenous Serpent Spear (貪食の蛇槍): a spear made from the Ravenous Snake's fang, scales and white hair. An iron spear
+# underneath (jab and charge); its slf:serpent_venom enchantment poisons what it hits. Garren makes it (quest/garren/spear).
+give @s minecraft:iron_spear[minecraft:item_model="slf:ravenous_serpent_spear",minecraft:item_name={text:"Ravenous Serpent Spear",color:"dark_purple",italic:false},minecraft:rarity="rare",minecraft:enchantments={"slf:serpent_venom":1},minecraft:enchantment_glint_override=false,minecraft:lore=[{text:"Its head is the Ravenous Snake's fang: what it pierces is poisoned.",color:"gray",italic:true}]] 1

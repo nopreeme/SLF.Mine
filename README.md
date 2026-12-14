@@ -18,7 +18,7 @@ all vanilla — no mods — and built from the project's design document (V9).
 - **Quests and NPCs** for Firstia and Secondil, Garren's questline, and a quest log
 - **Mahni** currency and shops
 - **Origins**: the Wanderer's Path, a hard-mode origin with the Dream Penalty; Average Joe; six more origins planned
-- **Items**: 68 in the main packs and 28 weapons with 3D held models — see **[ITEMS.md](ITEMS.md)**
+- **Items**: 69 in the main packs and 28 weapons with 3D held models — see **[ITEMS.md](ITEMS.md)**
 
 ---
 
@@ -300,6 +300,7 @@ red beads, an olive body with a cream belly, and a white-plumed tail.
 - Appears in forests near players of level 8–25 (2% a minute), or when you accept *The Rampant Forest Guardian*
 - Reward: its level in EXP + 300. Drops the **Ravenous Fang** (貪食の牙, always), **Devourer's Scale** (1–2), **Python White Hair**
   (50%), 5–8 Mahni Purses
+- Garren makes the **Ravenous Serpent Spear** (貪食の蛇槍) from its materials — see [Garren's questline](#garrens-questline)
 
 ### The Mud Digger — the Diremarsh
 
@@ -411,6 +412,12 @@ Opens after the beef delivery or The Night Watch.
 | The Missing Miner | Find **Tomic's Journal** at his dig site and bring it to Garren | 300 EXP, Iron Pickaxe (Reinforced), 100 Mahni |
 | Red Hoods in the Reeds | Show the journal to Halvor; at night, lead two Secondil Guards against a Redcap camp (two waves) and bring back its banner | 400 EXP, Redcap Iron Axe, 125 Mahni |
 | Path to Thirdrema | Defeat the Mud Digger | 500 EXP, Garren's Plated Vambraces, 200 Mahni |
+
+**The Ravenous Serpent Spear** (貪食の蛇槍): talk to Garren carrying a **Ravenous Fang**, two **Devourer's Scales**, a
+**Python White Hair** and 100 Mahni, and he makes the spear (any time, alongside his quests; carry just the fang
+and he tells you what it takes). It is an iron spear — jab and charge — that poisons what it hits for 6 seconds.
+The undead shrug off vanilla poison, so goblins, orcs and Redcaps (zombies underneath) take the pack's own venom
+instead, 1 damage a second. Like poison, neither kills.
 
 ---
 
@@ -620,7 +627,6 @@ Described in the design or the lore, but not built yet:
   dwarf, giant), each with its own stat boost
 - **Goldhuneenay the Inexhaustible**, **the Orchestra of the Doom Echo** and **Vysache the Undying**
 - Ctarnidd's grails, and real models for the Colossi in place of the stand-ins
-- **The Ravenous Serpent Spear** (貪食の蛇槍), a poison spear made from the Ravenous Snake's materials
 - **Shop armour from the series:** the Mercenary's Helm (傭兵の兜), the Snakeskin set (蛇革) and the Hard Chain set,
   and the Stone Shield
 - **Crescent Blade** (formerly Bilac's Crescent Blade) sold in a shop in another town
