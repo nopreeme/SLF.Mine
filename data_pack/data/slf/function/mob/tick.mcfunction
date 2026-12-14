@@ -7,6 +7,8 @@ execute as @a at @s as @e[type=minecraft:zombie,tag=!slf.seen,distance=..64] at 
 # Vorpal Bunnies and Mud Frogs from before their 3D bodies existed get one (mob/body)
 execute as @e[tag=slf.vorpal_bunny,tag=!slf.bodied] at @s run function slf:mob/body/bunny
 execute as @e[tag=slf.mud_frog,tag=!slf.bodied] at @s run function slf:mob/body/frog
+# Serpent Venom on the undead (mob/venom)
+execute as @e[scores={slf.venom=1..}] at @s run function slf:mob/venom/second
 # Bosses: upkeep every second, encounter rolls once a minute (mob/boss/roll)
 function slf:mob/boss/tick
 execute as @e[tag=slf.snake] at @s run function slf:mob/boss/ravenous_snake/second

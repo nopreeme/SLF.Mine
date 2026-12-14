@@ -14,6 +14,8 @@
     damage    floating damage numbers on three zombies
     showcase  builds the showcase plaza and shoots it from above
     armor     the Splitblade set worn by armour stands and the player (add sets to ARMOUR_SETS)
+    items     the inventory holding the items in SHOW_ITEMS (new item icons)
+    spear     the Ravenous Serpent Spear in hand (first and third person), then a real jab at a pig and a zombie
 
 Screenshots land in the current folder. Scenes leave the world as they found it where they can, but a scene can
 change the player (class, level, standby after a boss): run `game.py start` again for a clean slate.
@@ -198,9 +200,43 @@ def armor(name: str = "splitblade") -> None:
     for slot in pieces: g.cmd(f"item replace entity Holo armor.{slot} with minecraft:air")
 
 
+SHOW_ITEMS = ["tome_of_truth_tombguard", "inventoria_key", "seiten_skillbook", "ether_reactor", "brooch_of_faraway_prayer",
+              "tome_of_truth_abyss", "abyssal_warning_bell", "ravenous_serpent_spear", "ravenous_fang"]   # give functions
+
+
+def items() -> None:
+    setup("survival")
+    g.cmd("clear Holo")
+    for n in SHOW_ITEMS: g.as_player(f"function slf:give/{n}")
+    time.sleep(1)
+    g.key("e"); time.sleep(1.5); g.shot("items_inventory")
+    g.key("Escape"); time.sleep(0.5)
+
+
+def spear() -> None:
+    """The spear held, then a real jab (left click) at a pig and at a zombie 3 blocks ahead. Prints what each was left
+    with: the pig poisoned, the zombie with Serpent Venom (slf.venom) as vanilla poison does nothing to the undead."""
+    setup("survival")
+    g.cmd("clear Holo"); g.as_player("function slf:give/ravenous_serpent_spear"); g.key("1")
+    g.cmd("tp Holo 0.5 -60 0.5 180 15"); time.sleep(2)
+    g.shot("spear_first_person")                    # with the HUD: F1 would hide the held item too
+    g.key("F1"); g.key("F5"); g.key("F5"); time.sleep(1); g.shot("spear_third_person")
+    g.key("F5"); time.sleep(0.5); g.key("F1")
+    for mob in ("pig", "zombie"):
+        g.cmd("kill @e[tag=slf.scene]")
+        g.cmd(f'summon minecraft:{mob} 0.5 -60 -2.5 {{NoAI:1b,PersistenceRequired:1b,Tags:["slf.scene"],Rotation:[0f,0f]}}')
+        time.sleep(2); g.click(1); time.sleep(0.6)
+        g.shot(f"spear_jab_{mob}")
+        print(mob, g.cmd("data get entity @e[tag=slf.scene,limit=1] Health"), g.cmd("data get entity @e[tag=slf.scene,limit=1] active_effects"),
+              g.cmd("scoreboard players get @e[tag=slf.scene,limit=1] slf.venom"))
+        time.sleep(3)
+        print(mob, "3 s later", g.cmd("data get entity @e[tag=slf.scene,limit=1] Health"))
+    g.cmd("kill @e[tag=slf.scene]")
+
+
 SCENES = {"hud": hud, "level": level, "class": class_change, "boss": boss, "status": status, "menu": menu,
           "stats": stats, "skills": skills, "quests": quests, "damage": damage, "showcase": showcase,
-          "armor": armor}
+          "armor": armor, "items": items, "spear": spear}
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(SCENES)

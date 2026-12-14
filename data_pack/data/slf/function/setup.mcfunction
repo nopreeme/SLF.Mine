@@ -156,5 +156,6 @@ scoreboard objectives add slf.lck_save_cd dummy
 # --- Misc ---
 scoreboard objectives add slf.timer dummy
 scoreboard objectives add slf.hp dummy
+scoreboard objectives add slf.venom dummy
 
 tellraw @a[gamemode=creative] {"text":"[SLF] Shangri-La Frontier pack loaded.","color":"gold"}
