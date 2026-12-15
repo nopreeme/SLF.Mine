@@ -284,6 +284,9 @@ creature types). Each shows its level in its name.
 - **Mud Frog** — a full 3D teal frog. Passive, but splashes mud back when attacked (2 damage and Slowness).
   **Slash weapons barely hurt it**; blunt, piercing and fire weapons work
 
+Like vanilla mobs, they all flash red when hurt, 3D heads and bodies included; so do the Ravenous Snake and the Mud
+Digger below.
+
 ---
 
 ## Area bosses

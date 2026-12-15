@@ -16,6 +16,8 @@
     armor     the Splitblade set worn by armour stands and the player (add sets to ARMOUR_SETS)
     items     the inventory holding the items in SHOW_ITEMS (new item icons)
     spear     the Ravenous Serpent Spear in hand (first and third person), then a real jab at a pig and a zombie
+    flash     the custom mobs flashing red when hit (goblin, Redcap, orc, Vorpal Bunny, Mud Frog; Ravenous Snake; Mud Digger;
+              needs ffmpeg)
 
 Screenshots land in the current folder. Scenes leave the world as they found it where they can, but a scene can
 change the player (class, level, standby after a boss): run `game.py start` again for a clean slate.
@@ -234,9 +236,56 @@ def spear() -> None:
     g.cmd("kill @e[tag=slf.scene]")
 
 
+FLASH_ROWS = {"small": ([("goblin", -3.5), ("red_hat_goblin", -1.5), ("orc", 0.5), ("vorpal_bunny", 2.5), ("mud_frog", 4.5)],
+                        "0.5 -59 1 180 12"),
+              "snake": ([("boss/ravenous_snake", 0.5)], "0.5 -56 7 180 25"),
+              "digger": ([("boss/mud_digger", 0.5)], "0.5 -55 10 180 22")}
+FLASH_TAGS = ("slf.goblin", "slf.red_hat_goblin", "slf.orc", "slf.vorpal_bunny", "slf.mud_frog", "slf.snake", "slf.mud_digger")
+
+
+def flash() -> None:
+    """Each custom mob standing still, hit once. The flash lasts half a second, shorter than a screenshot takes, so
+    this records the screen with ffmpeg and keeps a frame before the hit (flash_<row>_before) and one during the
+    flash (flash_<row>_hit). The snake and the digger are bosses, so each gets a row and a wider view of its own."""
+    import subprocess
+    setup("creative")
+    for row, (mobs, cam) in FLASH_ROWS.items():
+        g.cmd("kill @e[tag=slf.mob]"); g.cmd("kill @e[tag=slf.mob_body]"); g.cmd("kill @e[type=minecraft:item]")
+        for fn, x in mobs:
+            g.cmd(f"execute positioned {x} -60 -5 run function slf:mob/{fn}/spawn")
+        for t in FLASH_TAGS:
+            g.cmd(f"execute as @e[tag={t}] run data merge entity @s {{NoAI:1b,Rotation:[0f,0f]}}")
+        for fn, x in mobs:                               # the first of each kind into its place in the row, the rest gone
+            tag = "slf." + fn.split("/")[-1].replace("ravenous_", "")
+            g.cmd(f"tag @e[tag={tag},limit=1] add slf.scene"); g.cmd(f"tp @e[tag={tag},tag=slf.scene] {x} -60 -5 0 0")
+        g.cmd("kill @e[tag=slf.mob,tag=!slf.scene]")
+        g.cmd(f"tp Holo {cam}"); time.sleep(3)           # mob/tick (once a second) tags them slf.flash_mob
+        g.key("F1"); time.sleep(0.5)
+        rec = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "x11grab", "-framerate", "20",
+                                "-video_size", "1920x1080", "-i", g_display(), "-t", "1.6", f"flash_{row}_%02d.png"])
+        time.sleep(0.4)
+        g.cmd("execute as @e[tag=slf.flash_mob] run damage @s 1 minecraft:player_attack by Holo")
+        rec.wait(); g.key("F1")
+        from pathlib import Path
+        from PIL import Image
+        frames = sorted(Path(".").glob(f"flash_{row}_[0-9][0-9].png"))
+        def red(f):                                      # how red the middle of the screen is: the flash frame is the reddest
+            im = Image.open(f).convert("RGB").crop((260, 200, 1660, 800)).resize((70, 30)); px = im.load()
+            return sum(px[x, y][0] - (px[x, y][1] + px[x, y][2]) / 2 for x in range(70) for y in range(30))
+        hit = max(frames, key=red)
+        frames[1].rename(f"flash_{row}_before.png"); hit.rename(f"flash_{row}_hit.png")
+        for f in frames: f.unlink(missing_ok=True)
+    g.cmd("kill @e[tag=slf.mob]"); g.cmd("kill @e[tag=slf.mob_body]"); g.cmd("kill @e[type=minecraft:item]")
+
+
+def g_display() -> str:
+    from game import DISPLAY
+    return DISPLAY
+
+
 SCENES = {"hud": hud, "level": level, "class": class_change, "boss": boss, "status": status, "menu": menu,
           "stats": stats, "skills": skills, "quests": quests, "damage": damage, "showcase": showcase,
-          "armor": armor, "items": items, "spear": spear}
+          "armor": armor, "items": items, "spear": spear, "flash": flash}
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(SCENES)

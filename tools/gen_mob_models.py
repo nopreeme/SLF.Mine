@@ -11,6 +11,11 @@ Writes:
   resource_pack/assets/slf/textures/item/{goblin_head,goblin_axe}.png
   resource_pack/assets/slf/models/item/{goblin_head,red_hat_goblin_head,goblin_axe}.json
   resource_pack/assets/slf/items/{goblin_head,red_hat_goblin_head,goblin_axe}.json
+  and a red "hurt" copy of every mob texture and model (HURT_MODELS, see hurt_texture).
+
+Hurt flash: the client draws vanilla's red hurt flash on a mob's own body only, not on a model in its head slot or on an
+item display riding it. So each mob model's item definition picks a red copy of the model while the item's
+custom_model_data flag 0 is on, and data_pack/.../mob/flash turns that flag on while the mob is hurt.
 
 Run: python tools/gen_mob_models.py
 """
@@ -701,14 +706,35 @@ def spear_in_hand():
     return {"parent": "minecraft:item/spear_in_hand", "textures": {"layer0": "slf:item/ravenous_serpent_spear_in_hand"}}
 
 
+# ---------------------------------------------------------------- hurt flash
+# The models a mob wears or is drawn with; each gets a "<name>_hurt" twin drawn with red copies of its textures.
+HURT_MODELS = ("goblin_head", "red_hat_goblin_head", "orc_head", "ravenous_snake_head", "ravenous_snake_body", "ravenous_snake_tail",
+               "mud_digger", "vorpal_bunny", "vorpal_bunny_leap", "mud_frog", "mud_frog_leap")
+MOB_TEXTURES = {"goblin_head": head_texture, "orc_head": orc_texture, "ravenous_snake": snake_texture, "mud_digger": digger_texture,
+                "mob_atlas": mob_atlas}
+
+
+def hurt_texture(im):
+    """Vanilla's hurt flash: the overlay texture is red at alpha 0xB2, and the entity shader mixes the colour 30% of the way to red."""
+    out = im.copy(); px = out.load()
+    for x in range(out.width):
+        for y in range(out.height):
+            r, g, b, a = px[x, y]
+            px[x, y] = (round(r * 0.698 + 255 * 0.302), round(g * 0.698), round(b * 0.698), a)
+    return out
+
+
+def hurt_model(m):
+    return {**m, "textures": {k: f"{v}_hurt" for k, v in m["textures"].items()}}
+
+
 def main():
     (RP / "textures" / "item").mkdir(parents=True, exist_ok=True)
-    save_png(head_texture(), RP / "textures" / "item" / "goblin_head.png")
     save_png(axe_texture(), RP / "textures" / "item" / "goblin_axe.png")
-    save_png(orc_texture(), RP / "textures" / "item" / "orc_head.png")
-    save_png(snake_texture(), RP / "textures" / "item" / "ravenous_snake.png")
-    save_png(digger_texture(), RP / "textures" / "item" / "mud_digger.png")
-    save_png(mob_atlas(), RP / "textures" / "item" / "mob_atlas.png")
+    for name, draw in MOB_TEXTURES.items():
+        im = draw()
+        save_png(im, RP / "textures" / "item" / f"{name}.png")
+        save_png(hurt_texture(im), RP / "textures" / "item" / f"{name}_hurt.png")
     models = {"goblin_head": head_model(False), "red_hat_goblin_head": head_model(True), "goblin_axe": axe_model(), "orc_head": orc_head_model(),
               "ravenous_snake_head": snake_head_model(), "ravenous_snake_body": snake_body_model(), "ravenous_snake_tail": snake_tail_model(),
               "devourers_scale": item_icon("devourers_scale", draw_scale), "python_white_hair": item_icon("python_white_hair", draw_hair),
@@ -725,8 +751,12 @@ def main():
     (RP / "items").mkdir(parents=True, exist_ok=True)
     for name, m in models.items():
         (RP / "models" / "item" / f"{name}.json").write_text(json.dumps(m, indent=1) + "\n", encoding="utf-8", newline="\n")
-        (RP / "items" / f"{name}.json").write_text(json.dumps({"model": {"type": "minecraft:model", "model": f"slf:item/{name}"}}, indent=1) + "\n",
-                                                   encoding="utf-8", newline="\n")
+        look = {"type": "minecraft:model", "model": f"slf:item/{name}"}
+        if name in HURT_MODELS:
+            (RP / "models" / "item" / f"{name}_hurt.json").write_text(json.dumps(hurt_model(m), indent=1) + "\n", encoding="utf-8", newline="\n")
+            look = {"type": "minecraft:condition", "property": "minecraft:custom_model_data", "index": 0,
+                    "on_true": {"type": "minecraft:model", "model": f"slf:item/{name}_hurt"}, "on_false": look}
+        (RP / "items" / f"{name}.json").write_text(json.dumps({"model": look}, indent=1) + "\n", encoding="utf-8", newline="\n")
     (RP / "items" / "ravenous_serpent_spear_in_hand.json").unlink(missing_ok=True)
     (RP / "items" / "ravenous_serpent_spear.json").write_text(json.dumps({"model": {
         "type": "minecraft:select", "property": "minecraft:display_context",

@@ -1758,6 +1758,49 @@ class QuestDialogs(Base):
         self.assertEqual(S.score("slf.q.outskirts"), 1)
 
 
+class MobFlash(Base):
+    """Mobs drawn with their own 3D model flash red when hurt, like vanilla mobs: the model's custom_model_data flag 0
+    picks its red copy while the mob's HurtTime is above 0 (mob/flash, tools/gen_mob_models.py)."""
+    FLAG = re.compile(r'"minecraft:custom_model_data": \{flags: \[(\d)b\]\}')
+
+    def tearDown(self):
+        S.cmd("kill @e[tag=slf.mob]"); S.cmd("kill @e[tag=slf.mob_body]"); S.cmd("kill @e[type=minecraft:item]")
+
+    def spawn(self, fn, tag):
+        S.platform(); S.cmd("kill @e[tag=slf.mob]")
+        S.as_player(f"execute positioned ~ ~ ~-3 run function slf:mob/{fn}/spawn")
+        S.cmd(f"execute as @e[tag={tag}] run data merge entity @s {{NoAI:1b}}")
+        S.wait_cycle()                                   # mob/tick tags it slf.flash_mob
+        sel = f"@e[tag={tag},limit=1,sort=nearest]"
+        self.assertIn("slf.flash_mob", S.cmd(f"tag {sel} list"))
+        return sel
+
+    def flags(self, sel, path): return self.FLAG.findall(S.cmd(f"execute as {sel} run data get entity @s {path}"))
+
+    def hit(self, sel): S.cmd(f"execute as {sel} run damage @s 1 minecraft:player_attack by {S.player}")
+
+    def test_goblin_head(self):
+        goblin = self.spawn("goblin", "slf.goblin")
+        self.hit(goblin); S.wait_ticks(2)
+        self.assertEqual(self.flags(goblin, "equipment.head"), ["1"])
+        S.wait_ticks(14)
+        self.assertEqual(self.flags(goblin, "equipment.head"), ["0"], "still red after the hurt time")
+        self.assertNotIn("slf.flashing", S.cmd(f"tag {goblin} list"))
+
+    def test_vorpal_bunny_body(self):
+        bunny = self.spawn("vorpal_bunny", "slf.vorpal_bunny")
+        body = f"@e[tag=slf.mob_body,limit=1,sort=nearest]"
+        self.hit(bunny); S.wait_ticks(2)
+        self.assertEqual(self.flags(body, "item.components"), ["1"])
+        S.wait_ticks(14)
+        self.assertEqual(self.flags(body, "item.components"), ["0"])
+
+    def test_every_part_of_the_snake(self):
+        snake = self.spawn("boss/ravenous_snake", "slf.snake")
+        self.hit(snake); S.wait_ticks(2)
+        self.assertEqual(self.flags("@e[tag=slf.snake_part]", "item.components"), ["1"] * 9)
+
+
 class WeaponsPack(Base):
     """The separate weapons data pack, loaded next to the main one (both add a tick function tag)."""
     TWIN = "*[minecraft:custom_data~{slf:{is_twin:1b}}]"
