@@ -1,0 +1,1 @@
+give @s minecraft:paper[minecraft:item_model="slf:brooch_of_faraway_prayer",minecraft:max_stack_size=1,minecraft:rarity="epic",minecraft:item_name={text:"Brooch of Faraway Prayer",color:"aqua",italic:false},minecraft:lore=[{text:"A brooch that holds a prayer from long ago.",color:"gray",italic:true},{text:"Dropped by Wethermon the Tombguard.",color:"dark_gray",italic:true}]] 1

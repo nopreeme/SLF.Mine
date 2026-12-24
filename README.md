@@ -18,7 +18,7 @@ all vanilla — no mods — and built from the project's design document (V9).
 - **Quests and NPCs** for Firstia and Secondil, Garren's questline, and a quest log
 - **Mahni** currency and shops
 - **Origins**: the Wanderer's Path, a hard-mode origin with the Dream Penalty; Average Joe; six more origins planned
-- **Items**: 62 in the main packs and 28 weapons with 3D held models — see **[ITEMS.md](ITEMS.md)**
+- **Items**: 69 in the main packs and 28 weapons with 3D held models — see **[ITEMS.md](ITEMS.md)**
 
 ---
 
@@ -284,6 +284,9 @@ creature types). Each shows its level in its name.
 - **Mud Frog** — a full 3D teal frog. Passive, but splashes mud back when attacked (2 damage and Slowness).
   **Slash weapons barely hurt it**; blunt, piercing and fire weapons work
 
+Like vanilla mobs, they all flash red when hurt, 3D heads and bodies included; so do the Ravenous Snake and the Mud
+Digger below.
+
 ---
 
 ## Area bosses
@@ -300,6 +303,7 @@ red beads, an olive body with a cream belly, and a white-plumed tail.
 - Appears in forests near players of level 8–25 (2% a minute), or when you accept *The Rampant Forest Guardian*
 - Reward: its level in EXP + 300. Drops the **Ravenous Fang** (貪食の牙, always), **Devourer's Scale** (1–2), **Python White Hair**
   (50%), 5–8 Mahni Purses
+- Garren makes the **Ravenous Serpent Spear** (貪食の蛇槍) from its materials — see [Garren's questline](#garrens-questline)
 
 ### The Mud Digger — the Diremarsh
 
@@ -339,12 +343,16 @@ closest one until it gets a proper model.
 
 | Colossus | Appears | Player level | Level | Stand-in body | Drops (from the series) |
 |---|---|---|---|---|---|
-| **Ctarnidd of the Abyss** | Swimming in a deep ocean | 40+ | 110 | Giant elder guardian | Tome of Truth: Abyss Edition and Abyssal Warning Bell (everyone who fought); one of Ctarnidd's eight grails each |
+| **Ctarnidd of the Abyss** | Swimming in a deep ocean | 40+ | 110 | Giant elder guardian | Tome of Truth: Abyss Edition and Abyssal Warning Bell (everyone who fought); one of Ctarnidd's eight grails each (planned) |
 | **Lycagon the Nightslayer** | Open sky at night | 50+ | 115 | Giant black wolf, always hunting | Lycagon's Fang |
 | **Siegwurm the Sky Ruler** | Open sky above y=150 | 55+ | 120 | Giant ghast | — |
 | **Wethermon the Tombguard** | The Nether | 60+ | 125 | Wither skeleton | Tome of Truth: The Tombguard and the Inventoria Key (everyone who fought); the Seiten Skillbook, the Non-Standard Ether Reactor and the Brooch of Faraway Prayer |
 
 Lycagon leaves at dawn without dropping anything. The vanilla bosses still count as boss kills too.
+
+**Drops.** As in the series, everyone within 64 blocks when a Colossus falls gets its shared drops (the Tome of Truth
+and the rest), and Wethermon's three named drops go one each to different players (a player alone gets all three).
+Each player gets a Colossus's drops once: winning again gives the EXP and stat points, but no second set.
 
 **Ctarnidd's grails** — each invert or nullify something for the one who holds it:
 
@@ -407,6 +415,12 @@ Opens after the beef delivery or The Night Watch.
 | The Missing Miner | Find **Tomic's Journal** at his dig site and bring it to Garren | 300 EXP, Iron Pickaxe (Reinforced), 100 Mahni |
 | Red Hoods in the Reeds | Show the journal to Halvor; at night, lead two Secondil Guards against a Redcap camp (two waves) and bring back its banner | 400 EXP, Redcap Iron Axe, 125 Mahni |
 | Path to Thirdrema | Defeat the Mud Digger | 500 EXP, Garren's Plated Vambraces, 200 Mahni |
+
+**The Ravenous Serpent Spear** (貪食の蛇槍): talk to Garren carrying a **Ravenous Fang**, two **Devourer's Scales**, a
+**Python White Hair** and 100 Mahni, and he makes the spear (any time, alongside his quests; carry just the fang
+and he tells you what it takes). It is an iron spear — jab and charge — that poisons what it hits for 6 seconds.
+The undead shrug off vanilla poison, so goblins, orcs and Redcaps (zombies underneath) take the pack's own venom
+instead, 1 damage a second. Like poison, neither kills.
 
 ---
 
@@ -615,9 +629,7 @@ Described in the design or the lore, but not built yet:
 - **Race conversion** in the Altar of Awakening's lower floor (elf, fishfolk, beastfolk, birdfolk, insectfolk,
   dwarf, giant), each with its own stat boost
 - **Goldhuneenay the Inexhaustible**, **the Orchestra of the Doom Echo** and **Vysache the Undying**
-- The Colossi's drops from the series: the Tomes of Truth, the Inventoria Key, the Non-Standard Ether Reactor, the
-  Brooch of Faraway Prayer, the Abyssal Warning Bell and Ctarnidd's grails; and real models in place of the stand-ins
-- **The Ravenous Serpent Spear** (貪食の蛇槍), a poison spear made from the Ravenous Snake's materials
+- Ctarnidd's grails, and real models for the Colossi in place of the stand-ins
 - **Shop armour from the series:** the Mercenary's Helm (傭兵の兜), the Snakeskin set (蛇革) and the Hard Chain set,
   and the Stone Shield
 - **Crescent Blade** (formerly Bilac's Crescent Blade) sold in a shop in another town

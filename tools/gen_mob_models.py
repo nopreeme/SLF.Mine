@@ -11,6 +11,11 @@ Writes:
   resource_pack/assets/slf/textures/item/{goblin_head,goblin_axe}.png
   resource_pack/assets/slf/models/item/{goblin_head,red_hat_goblin_head,goblin_axe}.json
   resource_pack/assets/slf/items/{goblin_head,red_hat_goblin_head,goblin_axe}.json
+  and a red "hurt" copy of every mob texture and model (HURT_MODELS, see hurt_texture).
+
+Hurt flash: the client draws vanilla's red hurt flash on a mob's own body only, not on a model in its head slot or on an
+item display riding it. So each mob model's item definition picks a red copy of the model while the item's
+custom_model_data flag 0 is on, and data_pack/.../mob/flash turns that flag on while the mob is hurt.
 
 Run: python tools/gen_mob_models.py
 """
@@ -562,27 +567,202 @@ def mud_frog_model(leap=False):
     return mob_model(els)
 
 
+# ---------------------------------------------------------------- the Colossi's drops (from the series)
+def tome(cover, cover_d, trim, emblem):
+    """A Tome of Truth (世界の真理書): a thick bound volume, cover colour per edition, gold trim, an emblem on the front.
+    emblem: [(x, y, colour)]."""
+    def draw(px):
+        for y in range(2, 15):
+            for x in range(3, 13):
+                c = cover_d if x == 3 or y == 14 else trim if x == 4 or y in (2, 13) else cover
+                px[x, y] = c + (255,)
+        for y in range(3, 14): px[13, y] = (236, 228, 200, 255)                     # page edges
+        for y in range(4, 13, 2): px[13, y] = (200, 190, 160, 255)
+        for x, y, c in emblem: px[x, y] = c + (255,)
+    return draw
+
+
+STEEL, GOLD, HILT = (220, 224, 232), (222, 182, 76), (40, 30, 30)
+TOMBGUARD_EMBLEM = ([(11 - i, 4 + i, STEEL) for i in range(5)]                     # Wethermon's katana, on the diagonal
+                    + [(6, 8, GOLD), (5, 7, GOLD), (7, 9, GOLD)] + [(5, 9, HILT), (6, 10, HILT), (5, 10, HILT)])
+TEAL = (96, 220, 210)
+ABYSS_EMBLEM = [(x, y, TEAL) for x, y in ((6, 7), (7, 6), (8, 6), (9, 6), (10, 7), (6, 9), (7, 10), (8, 10), (9, 10), (10, 9),
+                                          (5, 8), (11, 8), (8, 8))]                     # an eye from the deep
+draw_tome_tombguard = tome((112, 22, 26), (66, 10, 14), GOLD, TOMBGUARD_EMBLEM)
+draw_tome_abyss = tome((22, 40, 98), (10, 20, 56), TEAL, ABYSS_EMBLEM)
+
+
+def draw_inventoria_key(px):
+    """Inventoria Key: an ornate golden key with a ring bow and a blue gem."""
+    G, GD, GL, GEM = (226, 184, 64), (160, 118, 30), (250, 226, 130), (70, 140, 230)
+    for x in range(2, 8):
+        for y in range(2, 8):
+            d = (x - 4.5) ** 2 + (y - 4.5) ** 2
+            if 3.5 <= d <= 8: px[x, y] = (GL if x + y < 8 else G if x + y < 11 else GD) + (255,)
+    px[4, 4] = px[5, 4] = px[4, 5] = px[5, 5] = GEM + (255,)
+    for i in range(7, 14): px[i, i] = G + (255,); px[i - 1, i] = GD + (255,)          # the shaft, on the diagonal
+    for x, y in ((11, 13), (12, 12), (10, 12), (13, 10), (12, 10)): px[x, y] = GD + (255,)   # the bit
+    px[13, 11] = G + (255,)
+
+
+def draw_ether_reactor(px):
+    """Non-Standard Ether Reactor (Damaged): a metal canister, a cyan ether core, and a crack through it."""
+    M, MD, ML, CORE, CORE_L, CRACK = (140, 146, 156), (86, 90, 100), (196, 200, 208), (40, 200, 220), (180, 250, 255), (30, 30, 36)
+    for y in range(2, 15):
+        for x in range(4, 12):
+            px[x, y] = (MD if x in (4, 11) or y in (2, 14) else ML if x == 5 else M) + (255,)
+    for y in (4, 12):
+        for x in range(3, 13): px[x, y] = MD + (255,)
+    for y in range(6, 11):
+        for x in range(6, 10): px[x, y] = (CORE_L if (x, y) in ((7, 7), (8, 8)) else CORE) + (255,)
+    for x, y in ((9, 2), (9, 3), (8, 4), (8, 5), (9, 6), (8, 7), (9, 8), (10, 9), (10, 10), (9, 11)): px[x, y] = CRACK + (255,)
+
+
+def draw_brooch(px):
+    """Brooch of Faraway Prayer: an oval pale-blue stone in a silver setting, a small star on it."""
+    S, SD, ST, STL, STAR = (200, 204, 214), (120, 124, 138), (120, 170, 220), (176, 214, 246), (250, 250, 236)
+    for x in range(2, 14):
+        for y in range(3, 13):
+            d = ((x - 7.5) / 5.5) ** 2 + ((y - 7.5) / 4.5) ** 2
+            if d <= 1: px[x, y] = (SD if d > 0.72 and x + y > 15 else S if d > 0.6 else STL if x + y < 13 else ST) + (255,)
+    for x, y in ((7, 6), (7, 7), (7, 8), (6, 7), (8, 7)): px[x, y] = STAR + (255,)
+    for x in range(6, 10): px[x, 13] = SD + (255,)                                     # the pin
+
+
+def draw_warning_bell(px):
+    """Abyssal Warning Bell: a dark sea-blue bell, a teal glow along its lip and clapper."""
+    B, BD, BL, GLOW = (36, 58, 104), (20, 32, 64), (70, 100, 160), (96, 230, 210)
+    rows = {1: (7, 8), 2: (6, 9), 3: (5, 10), 4: (5, 10), 5: (5, 10), 6: (5, 10), 7: (5, 10), 8: (4, 11), 9: (3, 12), 10: (2, 13)}
+    for y, (a, b) in rows.items():
+        for x in range(a, b + 1): px[x, y] = (BD if x in (a, b) or y == 1 else BL if x <= a + 1 else B) + (255,)
+    for x in range(2, 14): px[x, 11] = GLOW + (255,)
+    px[7, 12] = px[8, 12] = px[7, 13] = px[8, 13] = GLOW + (255,)
+
+# ---------------------------------------------------------------- the Ravenous Serpent Spear (貪食の蛇槍)
+# A spear made from the Ravenous Snake: its fang for the head, with a purple venom groove; a collar of olive scales with
+# a lock of its white mane for a tassel; a scale-wrapped shaft. A vanilla spear underneath (26.2), so like the vanilla
+# ones it has a 16 px icon and a 32 px in-hand sprite drawn on the diagonal (head at the top left in hand, top right as an icon).
+def serpent_spear(size=32):
+    head, hw, wide = 11, 1, 4.6
+    IVORY, IVORY_D, OUTLINE = (236, 230, 210), (196, 186, 160), (70, 60, 52)
+    def draw(px):
+        def put(x, y, c):
+            if 0 <= x < size and 0 <= y < size: px[x, y] = c + (255,)
+        for x in range(size):
+            for y in range(size):
+                t, sx = (x + y) / 2, x - y                                   # along the spear, across it
+                if t < head:                                                 # the fang: widest near its base, curving
+                    w = wide * min(1, (t + 0.5) / (head * 0.6)) * (1 if t < head - 1.5 else 0.6)
+                    off = (head - t) ** 2 / (head * 9.0)
+                    d = sx + off
+                    if abs(d) <= w:
+                        c = OUTLINE if abs(d) > w - 1 and t > 1 else IVORY if d < 0 else IVORY_D
+                        if abs(d) < 0.6 and 2 < t < head - 2: c = POISON
+                        put(x, y, c)
+                elif t < head + 2:                    # the scale collar
+                    if abs(sx) <= hw + 1: put(x, y, SN_L if sx < 0 else SN_D if abs(sx) == hw + 1 else SN)
+                elif abs(sx) <= hw:                                          # the shaft, wrapped in scales
+                    band = int(t) % 3
+                    c = STRIPE if t > size - 2 else SN_L if sx == -hw and band != 2 else SN_D if band == 2 or sx == hw else SN
+                    put(x, y, c)
+        cx = head + 1                                                       # a lock of white mane hangs under the collar
+        put(cx - 1, cx + 1, BEAD); put(cx - 2, cx + 1, BEAD_L)
+        for k in range(1, 6):
+            put(cx - 2, cx + 1 + k, HAIR if k % 2 else HAIR_D)
+            put(cx - 1, cx + 1 + k, HAIR_D if k % 2 else HAIR)
+    return draw
+
+
+SPEAR_ICON = ["..............oI",
+              "............oIIo",
+              "...........oIpio",
+              "..........oIpio.",
+              ".........oIpio..",
+              "........oIpio...",
+              "........oIio....",
+              "......sLSs......",
+              "......LSsB......",
+              ".....LSs.H......",
+              "....LSs..H......",
+              "...LSs...h......",
+              "..LSs...........",
+              ".LSs............",
+              "LSs.............",
+              "kk.............."]
+
+
+def draw_serpent_spear_icon(px):
+    """The 16 px icon, placed by hand (the drawn-on-the-diagonal version is too muddy at this size); head top right."""
+    pal = {"o": (70, 60, 52), "I": (236, 230, 210), "i": (196, 186, 160), "p": POISON, "S": SN, "s": SN_D, "L": SN_L,
+           "B": BEAD, "H": HAIR, "h": HAIR_D, "k": STRIPE}
+    for y, row in enumerate(SPEAR_ICON):
+        for x, ch in enumerate(row):
+            if ch in pal: px[x, y] = pal[ch] + (255,)
+
+
+def spear_in_hand():
+    im = Image.new("RGBA", (32, 32), (0, 0, 0, 0)); serpent_spear(32)(im.load())
+    save_png(im, RP / "textures" / "item" / "ravenous_serpent_spear_in_hand.png")
+    return {"parent": "minecraft:item/spear_in_hand", "textures": {"layer0": "slf:item/ravenous_serpent_spear_in_hand"}}
+
+
+# ---------------------------------------------------------------- hurt flash
+# The models a mob wears or is drawn with; each gets a "<name>_hurt" twin drawn with red copies of its textures.
+HURT_MODELS = ("goblin_head", "red_hat_goblin_head", "orc_head", "ravenous_snake_head", "ravenous_snake_body", "ravenous_snake_tail",
+               "mud_digger", "vorpal_bunny", "vorpal_bunny_leap", "mud_frog", "mud_frog_leap")
+MOB_TEXTURES = {"goblin_head": head_texture, "orc_head": orc_texture, "ravenous_snake": snake_texture, "mud_digger": digger_texture,
+                "mob_atlas": mob_atlas}
+
+
+def hurt_texture(im):
+    """Vanilla's hurt flash: the overlay texture is red at alpha 0xB2, and the entity shader mixes the colour 30% of the way to red."""
+    out = im.copy(); px = out.load()
+    for x in range(out.width):
+        for y in range(out.height):
+            r, g, b, a = px[x, y]
+            px[x, y] = (round(r * 0.698 + 255 * 0.302), round(g * 0.698), round(b * 0.698), a)
+    return out
+
+
+def hurt_model(m):
+    return {**m, "textures": {k: f"{v}_hurt" for k, v in m["textures"].items()}}
+
+
 def main():
     (RP / "textures" / "item").mkdir(parents=True, exist_ok=True)
-    save_png(head_texture(), RP / "textures" / "item" / "goblin_head.png")
     save_png(axe_texture(), RP / "textures" / "item" / "goblin_axe.png")
-    save_png(orc_texture(), RP / "textures" / "item" / "orc_head.png")
-    save_png(snake_texture(), RP / "textures" / "item" / "ravenous_snake.png")
-    save_png(digger_texture(), RP / "textures" / "item" / "mud_digger.png")
-    save_png(mob_atlas(), RP / "textures" / "item" / "mob_atlas.png")
+    for name, draw in MOB_TEXTURES.items():
+        im = draw()
+        save_png(im, RP / "textures" / "item" / f"{name}.png")
+        save_png(hurt_texture(im), RP / "textures" / "item" / f"{name}_hurt.png")
     models = {"goblin_head": head_model(False), "red_hat_goblin_head": head_model(True), "goblin_axe": axe_model(), "orc_head": orc_head_model(),
               "ravenous_snake_head": snake_head_model(), "ravenous_snake_body": snake_body_model(), "ravenous_snake_tail": snake_tail_model(),
               "devourers_scale": item_icon("devourers_scale", draw_scale), "python_white_hair": item_icon("python_white_hair", draw_hair),
               "mud_digger": digger_model(), "mud_digger_tooth": item_icon("mud_digger_tooth", draw_tooth), "digger_hide": item_icon("digger_hide", draw_hide),
               "ravenous_fang": item_icon("ravenous_fang", draw_fang), "rabbit_neckband": item_icon("rabbit_neckband", draw_neckband),
               "mahni_purse": item_icon("mahni_purse", draw_purse), "wild_herb": item_icon("wild_herb", draw_herb), "beef_package": item_icon("beef_package", draw_package), "antidote_bundle": item_icon("antidote_bundle", draw_antidote_bundle), "tomic_journal": item_icon("tomic_journal", draw_journal), "plated_vambraces": item_icon("plated_vambraces", draw_vambraces), "sealed_letter": item_icon("sealed_letter", draw_letter),
+              "tome_of_truth_tombguard": item_icon("tome_of_truth_tombguard", draw_tome_tombguard), "tome_of_truth_abyss": item_icon("tome_of_truth_abyss", draw_tome_abyss),
+              "inventoria_key": item_icon("inventoria_key", draw_inventoria_key), "ether_reactor": item_icon("ether_reactor", draw_ether_reactor),
+              "brooch_of_faraway_prayer": item_icon("brooch_of_faraway_prayer", draw_brooch), "abyssal_warning_bell": item_icon("abyssal_warning_bell", draw_warning_bell),
+              "ravenous_serpent_spear": item_icon("ravenous_serpent_spear", draw_serpent_spear_icon),
+              "ravenous_serpent_spear_in_hand": spear_in_hand(),
               "vorpal_bunny": vorpal_bunny_model(), "vorpal_bunny_leap": vorpal_bunny_model(True),
               "mud_frog": mud_frog_model(), "mud_frog_leap": mud_frog_model(True)}
     (RP / "items").mkdir(parents=True, exist_ok=True)
     for name, m in models.items():
         (RP / "models" / "item" / f"{name}.json").write_text(json.dumps(m, indent=1) + "\n", encoding="utf-8", newline="\n")
-        (RP / "items" / f"{name}.json").write_text(json.dumps({"model": {"type": "minecraft:model", "model": f"slf:item/{name}"}}, indent=1) + "\n",
-                                                   encoding="utf-8", newline="\n")
+        look = {"type": "minecraft:model", "model": f"slf:item/{name}"}
+        if name in HURT_MODELS:
+            (RP / "models" / "item" / f"{name}_hurt.json").write_text(json.dumps(hurt_model(m), indent=1) + "\n", encoding="utf-8", newline="\n")
+            look = {"type": "minecraft:condition", "property": "minecraft:custom_model_data", "index": 0,
+                    "on_true": {"type": "minecraft:model", "model": f"slf:item/{name}_hurt"}, "on_false": look}
+        (RP / "items" / f"{name}.json").write_text(json.dumps({"model": look}, indent=1) + "\n", encoding="utf-8", newline="\n")
+    (RP / "items" / "ravenous_serpent_spear_in_hand.json").unlink(missing_ok=True)
+    (RP / "items" / "ravenous_serpent_spear.json").write_text(json.dumps({"model": {
+        "type": "minecraft:select", "property": "minecraft:display_context",
+        "cases": [{"when": ["gui", "ground", "fixed", "on_shelf"], "model": {"type": "minecraft:model", "model": "slf:item/ravenous_serpent_spear"}}],
+        "fallback": {"type": "minecraft:model", "model": "slf:item/ravenous_serpent_spear_in_hand"}}, "swap_animation_scale": 1.95}, indent=1) + "\n",
+        encoding="utf-8", newline="\n")
     print("wrote", ", ".join(models))
 
 

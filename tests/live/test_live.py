@@ -633,14 +633,9 @@ class TestSuite(Base):
 
     def test_boss_drops_have_real_names(self):
         """Regression: loot tables stored names as JSON strings, shown in game as {"translate":...}."""
-        for table in ("wezaemon_drops",):
-            with self.subTest(table):
-                for _ in range(8):   # drops are random: roll until the unique item comes
-                    S.cmd(f"clear {S.player}"); S.cmd(f"loot give {S.player} loot slf:{table}")
-                    out = S.cmd(f'data get entity {S.player} Inventory[{{components:{{"minecraft:custom_model_data":{{}}}}}}].components."minecraft:item_name"')
-                    if "translate" in out: break
-                self.assertIn("translate:", out, f"no unique item dropped from {table} in 8 rolls: {out}")
-                self.assertNotIn("'{", out)
+        S.cmd(f"clear {S.player}"); S.cmd(f"loot give {S.player} loot slf:ravenous_snake_drops")   # the Ravenous Fang always drops
+        out = S.cmd(f'data get entity {S.player} Inventory[{{components:{{"minecraft:item_model":"slf:ravenous_fang"}}}}].components."minecraft:item_name"')
+        self.assertIn("Ravenous Fang", out); self.assertNotIn("'{", out)
         S.cmd(f"clear {S.player}")
 
     def test_every_class_setup(self):
@@ -772,6 +767,25 @@ class Bosses(Base):
         self.assertEqual(S.score("slf.exp"), 125 + 2 + 2400)   # its level + every kill's 2 + the boss reward; not also an elite (wither skeleton) kill
         self.assertEqual((S.score("slf.boss_gate"), S.score("slf.boss_kills"), S.score("slf.vorpal_soul")), (1, 1, 1))
         self.assertEqual(S.score("slf.sp_points"), 20 + 200)   # Unique Monster Encounter + Unique Monster Break
+
+    def count(self, model):
+        m = re.search(r"Count: (\d+)", S.cmd(f'execute if items entity {S.player} container.* *[minecraft:item_model="{model}"]'))
+        return int(m.group(1)) if m else 0
+
+    def test_colossus_spoils(self):
+        """The drops from the series: Wethermon's and Ctarnidd's, once per player."""
+        S.cmd(f"clear {S.player}"); S.cmd(f"tag {S.player} remove slf.spoils_wethermon"); S.cmd(f"tag {S.player} remove slf.spoils_ctarnidd")
+        wethermon = ("slf:tome_of_truth_tombguard", "slf:inventoria_key", "slf:ether_reactor", "slf:brooch_of_faraway_prayer")
+        for kill in (1, 2):   # a second win gives nothing new
+            S.as_player("function slf:test/mob/boss_wethermon"); S.wait_ticks(3)
+            S.as_player(f"damage {self.boss('wethermon')} 100000 minecraft:player_attack by @s"); S.wait_ticks(6)
+            for model in wethermon: self.assertEqual(self.count(model), 1, f"{model} after win {kill}")
+            self.assertIn("Count: 1", S.cmd(f'execute if items entity {S.player} container.* *[minecraft:custom_model_data={{strings:["slf.seiten_skillbook"]}}]'))
+        self.assertIn("slf.spoils_wethermon", S.tags()); self.assertNotIn("slf.spoils", S.tags())
+        S.as_player("function slf:test/mob/boss_ctarnidd"); S.wait_ticks(3)
+        S.as_player(f"damage {self.boss('ctarnidd')} 100000 minecraft:player_attack by @s"); S.wait_ticks(6)
+        self.assertEqual((self.count("slf:tome_of_truth_abyss"), self.count("slf:abyssal_warning_bell")), (1, 1))
+        S.cmd(f"clear {S.player}")
 
     def test_lycagon_keeps_its_health(self):
         S.cmd("time set 1000"); S.as_player("function slf:test/mob/boss_lycagon"); S.wait_cycle(); S.wait_cycle()
@@ -1311,6 +1325,57 @@ class Secondil(Base):
         self.assertEqual((S.score("slf.q.bar"), S.score("slf.exp"), S.score("slf.mahni")), (5, 60, 20))
         self.assertTrue(self.has("minecraft:potion"))
 
+class SerpentSpear(Base):
+    """The Ravenous Serpent Spear: Garren makes it from the Ravenous Snake's materials, and it poisons what it hits."""
+    SPEAR = 'minecraft:iron_spear[minecraft:item_model="slf:ravenous_serpent_spear"]'
+
+    def setUp(self):
+        super().setUp(); S.platform(); S.cmd(f"clear {S.player}"); S.cmd(f"tag {S.player} remove slf.spear_offered")
+
+    def tearDown(self):
+        S.cmd("kill @e[tag=slf.test]"); S.cmd("kill @e[tag=slf.npc]"); S.cmd("kill @e[type=minecraft:item]")
+        S.cmd(f"clear {S.player}"); S.cmd(f"gamemode creative {S.player}")
+
+    def hit(self, kind):
+        """One hit with the spear's enchantment. The test bot can't jab: a 26.2 client jabs with a spear by a 'stab'
+        player action, which the server ignores from the bot. So the hit is a sword carrying the same enchantment, and
+        the spear's own jab was checked in the real client (tests/live/client)."""
+        S.cmd(f"gamemode survival {S.player}"); S.cmd(f"clear {S.player}"); S.as_player("function slf:give/ravenous_serpent_spear")
+        self.assertIn('"slf:serpent_venom": 1', S.cmd(f"data get entity {S.player} SelectedItem.components"))
+        S.cmd(f'item replace entity {S.player} weapon.mainhand with minecraft:iron_sword[minecraft:enchantments={{"slf:serpent_venom":1}}]')
+        S.as_player(f'summon minecraft:{kind} ~1.5 ~ ~ {{NoAI:1b,Tags:["slf.test"],PersistenceRequired:1b,attributes:[{{id:"minecraft:max_health",base:200}}],Health:200f}}')
+        S.wait_ticks(6); target = S.entity_uuid(f"@e[type=minecraft:{kind},tag=slf.test,limit=1]")
+        S.bot.attack(target); S.wait_ticks(4)
+        return f"@e[type=minecraft:{kind},tag=slf.test,limit=1]"
+
+    def health(self, sel): return float(re.search(r"([\d.]+)f", S.cmd(f"data get entity {sel} Health")).group(1))
+
+    def test_poisons_the_living(self):
+        pig = self.hit("pig")
+        self.assertIn("minecraft:poison", S.cmd(f"data get entity {pig} active_effects"))
+
+    def test_venom_on_the_undead(self):
+        """Vanilla poison does nothing to zombies (SLF's goblins, orcs and Redcaps): the pack's own venom hurts them."""
+        zombie = self.hit("zombie")
+        self.assertNotIn("poison", S.cmd(f"data get entity {zombie} active_effects"))
+        self.assertIn("passed", S.cmd(f"execute if entity @e[tag=slf.test,scores={{slf.venom=1..}}]"))
+        before = self.health(zombie); S.wait_cycle(); S.wait_cycle(); S.wait_cycle()
+        self.assertLess(self.health(zombie), before - 1.5, "the venom did no damage over time")
+
+    def test_garren_makes_it(self):
+        S.as_player("execute positioned ~-2 ~ ~2 run function slf:npc/place/garren"); S.wait_ticks(2)
+        talk = lambda: (lambda m: (S.as_player("execute positioned as @e[tag=slf.npc.garren,limit=1] run function slf:npc/talk_nearest"),
+                                   S.wait_ticks(4), S.bot.chat_since(m))[2])(S.bot.mark())
+        S.as_player("function slf:give/ravenous_fang"); self.set("slf.mahni", 0)
+        chat = talk(); self.assertTrue(any("Ravenous Snake's fang" in c for c in chat), chat[-3:])   # says what it takes, once
+        chat = talk(); self.assertFalse(any("Ravenous Snake's fang" in c for c in chat), chat[-3:])
+        S.as_player("function slf:give/devourers_scale"); S.as_player("function slf:give/devourers_scale")
+        S.as_player("function slf:give/python_white_hair"); self.set("slf.mahni", 130)
+        chat = talk(); self.assertTrue(any("Ravenous Serpent Spear" in c for c in chat), chat[-3:])
+        self.assertIn("passed", S.cmd(f"execute if items entity {S.player} container.* {self.SPEAR}"))
+        self.assertIn("failed", S.cmd(f'execute if items entity {S.player} container.* *[minecraft:item_model="slf:ravenous_fang"]'))
+        self.assertEqual(S.score("slf.mahni"), 30)
+
 class GarrensQuests(Base):
     """Garren's questline: The Iron Pickaxe, Splitblade Set, The Missing Miner, Red Hoods in the Reeds, Path to Thirdrema."""
 
@@ -1691,6 +1756,49 @@ class QuestDialogs(Base):
         self.assertIn("Cleared dialog", S.cmd(f"dialog clear {S.player}"))
         S.as_player("trigger slf.quest set 2"); S.wait_ticks(3)
         self.assertEqual(S.score("slf.q.outskirts"), 1)
+
+
+class MobFlash(Base):
+    """Mobs drawn with their own 3D model flash red when hurt, like vanilla mobs: the model's custom_model_data flag 0
+    picks its red copy while the mob's HurtTime is above 0 (mob/flash, tools/gen_mob_models.py)."""
+    FLAG = re.compile(r'"minecraft:custom_model_data": \{flags: \[(\d)b\]\}')
+
+    def tearDown(self):
+        S.cmd("kill @e[tag=slf.mob]"); S.cmd("kill @e[tag=slf.mob_body]"); S.cmd("kill @e[type=minecraft:item]")
+
+    def spawn(self, fn, tag):
+        S.platform(); S.cmd("kill @e[tag=slf.mob]")
+        S.as_player(f"execute positioned ~ ~ ~-3 run function slf:mob/{fn}/spawn")
+        S.cmd(f"execute as @e[tag={tag}] run data merge entity @s {{NoAI:1b}}")
+        S.wait_cycle()                                   # mob/tick tags it slf.flash_mob
+        sel = f"@e[tag={tag},limit=1,sort=nearest]"
+        self.assertIn("slf.flash_mob", S.cmd(f"tag {sel} list"))
+        return sel
+
+    def flags(self, sel, path): return self.FLAG.findall(S.cmd(f"execute as {sel} run data get entity @s {path}"))
+
+    def hit(self, sel): S.cmd(f"execute as {sel} run damage @s 1 minecraft:player_attack by {S.player}")
+
+    def test_goblin_head(self):
+        goblin = self.spawn("goblin", "slf.goblin")
+        self.hit(goblin); S.wait_ticks(2)
+        self.assertEqual(self.flags(goblin, "equipment.head"), ["1"])
+        S.wait_ticks(14)
+        self.assertEqual(self.flags(goblin, "equipment.head"), ["0"], "still red after the hurt time")
+        self.assertNotIn("slf.flashing", S.cmd(f"tag {goblin} list"))
+
+    def test_vorpal_bunny_body(self):
+        bunny = self.spawn("vorpal_bunny", "slf.vorpal_bunny")
+        body = f"@e[tag=slf.mob_body,limit=1,sort=nearest]"
+        self.hit(bunny); S.wait_ticks(2)
+        self.assertEqual(self.flags(body, "item.components"), ["1"])
+        S.wait_ticks(14)
+        self.assertEqual(self.flags(body, "item.components"), ["0"])
+
+    def test_every_part_of_the_snake(self):
+        snake = self.spawn("boss/ravenous_snake", "slf.snake")
+        self.hit(snake); S.wait_ticks(2)
+        self.assertEqual(self.flags("@e[tag=slf.snake_part]", "item.components"), ["1"] * 9)
 
 
 class WeaponsPack(Base):
