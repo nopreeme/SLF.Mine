@@ -6,8 +6,8 @@
 How it works. The spec holds outlines read off the reference in image pixels (grid.py). The engine turns the weapon
 upright, lays it on a texel grid and, for each texel, decides which part it belongs to, what colour it gets (the
 reference's own light and dark, snapped to that part's short palette) and how thick the weapon is there (flat, bevelled
-to an edge, or round). Texels of equal thickness are merged into boxes, front and back painted from the texture and the
-sides taking the colour of the texel they belong to. See SKILL.md for the spec format and the quality checklist.
+to an edge, or round). Only the visible surface is written, in as few quads as possible: one
+front and one back per thickness, and the edges row by row, in the colour of the texel they belong to. See SKILL.md for the spec format and the quality checklist.
 """
 from __future__ import annotations
 import argparse, json, math, os, sys
@@ -141,36 +141,41 @@ def rects(mask):
     return out
 
 
-def boxes(spec, fr, part, depth):
-    """Nested slabs: one per thickness, each covering every texel at least that thick. Hidden faces are left out."""
-    u = spec["unit"]; W, H = fr.W, fr.H; tex = tex_size(fr); els = []
-    x0 = 8 - W * u / 2; top = spec.get("top", 31.5)
+def surfaces(spec, fr, part, col, depth):
+    """The visible surface as few quads as possible, and their texture. Every thickness gets its own cut-out copy of the
+    painting (only the texels exactly that thick). Its front and back are then one quad each, and each row or column of
+    edges is one more, taking its colours from the same copy: the texels between two edges are transparent or buried."""
+    u, W, H = spec["unit"], fr.W, fr.H; x0, top = 8 - W * u / 2, spec.get("top", 31.5)
     assert H * u <= 47.5 and W * u <= 47.5, "too long: 48 units is the most a model can span; lower unit"
-    levels = sorted(set(np.round(depth[part >= 0], 4)))
-    D = np.pad(np.where(part >= 0, depth, 0), 1)
-    for d in levels:
-        region = (part >= 0) & (depth >= d - 1e-6)
-        for x, y, w, h in rects(region):
-            f = {}; uv = lambda a, b, c, e: [round(v * 16 / tex, 4) for v in (a, b, c, e)]
-            if (D[y + 1:y + h + 1, x + 1:x + w + 1] <= d + 1e-6).any():
-                f["south"] = {"uv": uv(x, y, x + w, y + h)}; f["north"] = {"uv": uv(x + w, y, x, y + h)}
-            if (D[y + 1:y + h + 1, x] < d - 1e-6).any(): f["west"] = {"uv": uv(x, y, x + 1, y + h)}
-            if (D[y + 1:y + h + 1, x + w + 1] < d - 1e-6).any(): f["east"] = {"uv": uv(x + w - 1, y, x + w, y + h)}
-            if (D[y, x + 1:x + w + 1] < d - 1e-6).any(): f["up"] = {"uv": uv(x, y, x + w, y + 1)}
-            if (D[y + h + 1, x + 1:x + w + 1] < d - 1e-6).any(): f["down"] = {"uv": uv(x, y + h - 1, x + w, y + h)}
-            if not f: continue
-            for v in f.values(): v["texture"] = "#0"
-            els.append({"from": [round(x0 + x * u, 4), round(top - (y + h) * u, 4), round(8 - d, 4)],
-                        "to": [round(x0 + (x + w) * u, 4), round(top - y * u, 4), round(8 + d, 4)], "faces": f})
-    return els
-
-
-def tex_size(fr): return next(n for n in (16, 32, 64, 128, 256) if n >= max(fr.W, fr.H))
-
-
-def texture(fr, part, col):
-    n = tex_size(fr); a = np.zeros((n, n, 4), np.uint8); a[:fr.H, :fr.W, :3] = col; a[:fr.H, :fr.W, 3] = np.where(part >= 0, 255, 0)
-    return Image.fromarray(a, "RGBA")
+    D = np.pad(np.where(part >= 0, np.round(depth, 4), 0), 1); C = D[1:-1, 1:-1]; layers = []
+    for d in sorted(set(C[C > 0])):
+        m = C == d; ys, xs = np.where(m); layers.append((d, m, xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+    p2 = lambda n: next(k for k in (16, 32, 64, 128, 256, 512) if k >= n)
+    best = None
+    for tw in (32, 64, 128, 256):                          # the painting itself first, then the cut-outs, tallest first, on shelves
+        if tw < W: continue
+        x = y = row = 0; at = {}
+        for k, w, h in [(-1, W, H)] + sorted(((i, l[4] - l[2], l[5] - l[3]) for i, l in enumerate(layers)), key=lambda v: -v[2]):
+            if x + w > tw: x, y, row = 0, y + row, 0
+            at[k] = (x, y); x += w; row = max(row, h)
+        if y + row > 512: continue
+        th = p2(y + row)
+        if best is None or (tw * th, max(tw, th)) < (best[0] * best[1], max(best[:2])): best = (tw, th, at)
+    tw, th, at = best; T = np.zeros((th, tw, 4), np.uint8); T[:H, :W, :3] = col; T[:H, :W, 3] = np.where(part >= 0, 255, 0); els = []
+    def quad(face, lo, hi, box):
+        X, Y = lambda v: round(x0 + v * u, 4), lambda v: round(top - v * u, 4)
+        els.append({"from": [X(lo[0]), Y(hi[1]), round(8 + lo[2], 4)], "to": [X(hi[0]), Y(lo[1]), round(8 + hi[2], 4)],
+                    "faces": {face: {"uv": [round(float(v) * 16 / n, 4) for v, n in zip(box, (tw, th, tw, th))], "texture": "#0"}}})
+    for i, (d, m, a, b, c, e) in enumerate(layers):
+        px, py = at[i]; T[py:py + e - b, px:px + c - a, :3] = col[b:e, a:c]; T[py:py + e - b, px:px + c - a, 3] = np.where(m[b:e, a:c], 255, 0); U, V = px - a, py - b
+        quad("south", (a, b, d), (c, e, d), (a + U, b + V, c + U, e + V)); quad("north", (a, b, -d), (c, e, -d), (c + U, b + V, a + U, e + V))
+        for face, near in (("west", D[1:-1, :-2]), ("east", D[1:-1, 2:]), ("up", D[:-2, 1:-1]), ("down", D[2:, 1:-1])):
+            edge = m & (near < d); side = face in ("west", "east")
+            for k in np.where(edge.any(0 if side else 1))[0]:
+                r = np.where(edge[:, k] if side else edge[k])[0]; p, q = r[0], r[-1] + 1; z = k + (face in ("east", "down"))
+                if side: quad(face, (z, p, -d), (z, q, d), (k + U, p + V, k + 1 + U, q + V))
+                else: quad(face, (p, z, -d), (q, z, d), (p + U, k + V, q + U, k + 1 + V))
+    return els, Image.fromarray(T, "RGBA")
 
 
 def icon(spec, ref=None, size=32):
@@ -233,21 +238,23 @@ def load(path):
     return s
 
 
-def build(spec, ref=None):
-    fr = Frame(spec); part, col, depth = paint(spec, fr, ref); els = boxes(spec, fr, part, depth)
+def build(spec, ref=None, repaint=None):
+    fr = Frame(spec); part, col, depth = paint(spec, fr, ref)
+    if repaint is not None: col = np.asarray(repaint.convert("RGB"))[:fr.H, :fr.W]      # colours polished by hand
+    els, tex = surfaces(spec, fr, part, col, depth)
     g = fr.fwd([spec["grip"]])[0]; u = spec["unit"]
     grip = [round(8 - fr.W * u / 2 + g[0] * u, 3), round(spec.get("top", 31.5) - g[1] * u, 3), 8]
-    return {"frame": fr, "part": part, "col": col, "depth": depth, "elements": els, "texture": texture(fr, part, col), "grip": grip}
+    return {"frame": fr, "part": part, "col": col, "depth": depth, "elements": els, "texture": tex, "grip": grip}
 
 
 if __name__ == "__main__":
     import sheet
-    ap = argparse.ArgumentParser(); ap.add_argument("spec"); ap.add_argument("--ref"); ap.add_argument("--out", required=True); ap.add_argument("--bake"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("spec"); ap.add_argument("--ref"); ap.add_argument("--out", required=True); ap.add_argument("--bake"); ap.add_argument("--repaint", help="a texture polished by hand: its top left painting replaces the colours"); a = ap.parse_args()
     spec = load(a.spec); ref = Image.open(a.ref) if a.ref else None; os.makedirs(a.out, exist_ok=True)
-    b = build(spec, ref); n = spec["name"]; ic = icon(spec, ref)
+    b = build(spec, ref, Image.open(a.repaint) if a.repaint else None); n = spec["name"]; ic = icon(spec, ref)
     b["texture"].save(f"{a.out}/{n}.png"); ic.save(f"{a.out}/{n}_icon.png")
     sheet.sheet(spec, b, ic, ref).save(f"{a.out}/{n}_sheet.png")
-    print(n, f"{b['frame'].W}x{b['frame'].H} texels,", len(b["elements"]), "boxes, texture", b["texture"].size[0], sheet.score(spec, b, ref) if ref else "")
+    print(n, f"{b['frame'].W}x{b['frame'].H} texels,", len(b["elements"]), "faces, texture", "%dx%d" % b["texture"].size, sheet.score(spec, b, ref) if ref else "")
     if a.bake:
         b["texture"].save(f"{a.bake}/{n}.png"); ic.save(f"{a.bake}/{n}_icon.png")
         with open(f"{a.bake}/{n}.json", "w", encoding="utf-8", newline="\n") as f: f.write(json.dumps(item_model(spec, b, spec.get("texture", f"slf:item/{n}"))) + "\n")

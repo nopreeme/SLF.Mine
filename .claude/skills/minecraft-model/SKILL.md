@@ -55,6 +55,10 @@ Scripts are in `.claude/skills/minecraft-model/scripts/` (Python with numpy and 
 - **Size limit:** coordinates must stay in -16..32, so 48 units at most. For a long spear make the texels finer and the shaft
   longer; do not just enlarge the head.
 - **Box count:** about 350 for a held weapon and 200 for a mob. Several mobs are on screen at once.
+- **Face budget:** at most 550 faces for a mob and 520 for a weapon; the scripts print the count and `tests/test_ref_models.py`
+  checks it. The scripts already drop buried faces and join the rest, so an over-budget model needs simpler shapes: a bigger
+  `step`, or `"soft": 0` on arms and shins. Spend faces on the head and outline, not on limbs. Mobs matter most, since a
+  whole group can be on screen.
 - **Armour is painted on boxes.** The game draws only the body's own shape for chest, legs and boots. Only the head slot can
   be a real 3D model: give the helmet no `asset_id` and an item model.
 

@@ -48,6 +48,13 @@ class InThePack(unittest.TestCase):
                 self.assertTrue(all(-16 <= v <= 32 for v in e["from"] + e["to"]), (f.name, e["from"], e["to"]))
                 self.assertTrue(all(0 <= v <= 16 for q in e["faces"].values() for v in q["uv"]), f.name)
 
+    def test_models_stay_light(self):
+        """Every face is drawn for every copy on screen; plain sprites have about 100, the first version of the bunny had 815."""
+        mobs = ("vorpal_bunny", "mud_frog")
+        for f in BAKED.glob("*.json"):
+            faces = sum(len(e["faces"]) for e in json.loads(f.read_text())["elements"])
+            self.assertLessEqual(faces, 550 if f.stem.startswith(mobs) else 520, f.name)
+
     def test_the_pack_has_the_baked_textures(self):
         rp, wp = ROOT / "resource_pack/assets/slf/textures", ROOT / "weapons/java_out/SLF_Weapons_ResourcePack/assets/slf/textures/item"
         for baked, used in (("vorpal_bunny", rp / "item/vorpal_bunny.png"), ("mud_frog", rp / "item/mud_frog.png"),
