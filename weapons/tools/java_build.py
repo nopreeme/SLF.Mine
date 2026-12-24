@@ -6,6 +6,8 @@ import mp
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "java_out")
 RP, DP = f"{OUT}/SLF_Weapons_ResourcePack", f"{OUT}/SLF_Weapons_Datapack"
+# Weapons made from a traced reference with the minecraft-model skill; one found here replaces the cube version in mp.py.
+BAKED = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "tools", "ref_models", "baked")
 
 # name, display, cubes, base item, damage, attack speed, pair display name (or None)
 WEAPONS = [
@@ -214,6 +216,12 @@ def components(name, display, base, dmg, spd, extra):
     c.append("minecraft:custom_data={slf:{%s}}" % extra)
     return f"minecraft:{base}[{','.join(c)}]"
 
+def item_files(name, held):
+    """The flat icon model, and the item definition that shows it in the inventory and `held` everywhere else."""
+    wj(f"{RP}/assets/slf/models/item/{name}_icon.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"slf:item/{name}_icon"}})
+    wj(f"{RP}/assets/slf/items/{name}.json", {"model": {"type": "minecraft:select", "property": "minecraft:display_context",
+        "cases": [{"when": "gui", "model": {"type": "minecraft:model", "model": f"slf:item/{name}_icon"}}], "fallback": held}})
+
 def build():
     shutil.rmtree(OUT, ignore_errors=True)
     # ---------- resource pack ----------
@@ -223,21 +231,23 @@ def build():
     icons = {}
     for name, display, fn, base, dmg, spd, pair in WEAPONS + [(n + "_twin", None, f, "stick", None, None, None) for n, f in TWINS.items()]:
         weapon = base != "shield"
+        baked = os.path.join(BAKED, name)
+        if os.path.exists(baked + ".json"):      # made from a traced reference (the minecraft-model skill): own texture and icon
+            mid = model_id(name); wj(f"{RP}/assets/slf/models/item/{mid}.json", json.load(open(baked + ".json", encoding="utf-8")))
+            shutil.copy(baked + ".png", f"{RP}/assets/slf/textures/item/{name}.png"); icons[name] = Image.open(baked + "_icon.png").convert("RGBA")
+            icons[name].save(f"{RP}/assets/slf/textures/item/{name}_icon.png"); item_files(name, {"type": "minecraft:model", "model": f"slf:item/{mid}"}); continue
         cubes = fn()
         if weapon: m = model(cubes, flip=name in EDGE_DOWN, fp_tilt=FP_TILT, fp_yaw=FP_YAW, fp_shift_x=FP_SHIFT_X)
         else: m, blocking = shield_model(cubes)
         mid = model_id(name)
         wj(f"{RP}/assets/slf/models/item/{mid}.json", m)
         icons[name] = mp.icon_from(cubes); icons[name].save(f"{RP}/assets/slf/textures/item/{name}_icon.png")
-        wj(f"{RP}/assets/slf/models/item/{name}_icon.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"slf:item/{name}_icon"}})
         held = {"type": "minecraft:model", "model": f"slf:item/{mid}"}
         if base == "shield":   # raise it while blocking, like the vanilla shield
             wj(f"{RP}/assets/slf/models/item/{mid}_blocking.json", {"parent": f"slf:item/{mid}", "display": blocking})
             held = {"type": "minecraft:condition", "property": "minecraft:using_item",
                     "on_true": {"type": "minecraft:model", "model": f"slf:item/{mid}_blocking"}, "on_false": held}
-        wj(f"{RP}/assets/slf/items/{name}.json", {"model": {"type": "minecraft:select", "property": "minecraft:display_context",
-            "cases": [{"when": "gui", "model": {"type": "minecraft:model", "model": f"slf:item/{name}_icon"}}],
-            "fallback": held}})
+        item_files(name, held)
     pi = Image.new("RGBA", (128, 128), (24, 44, 84, 255))
     pi.alpha_composite(icons["marsh_dagger"].resize((96, 96), Image.NEAREST), (0, 32))
     pi.alpha_composite(icons["iron_hammer"].resize((96, 96), Image.NEAREST), (32, 0))

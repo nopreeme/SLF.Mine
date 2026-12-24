@@ -47,8 +47,9 @@ CLASSES.md
 # Obsidian
 .obsidian/
 
-# Claude Code — local only
-.claude/
+# Claude Code — local only, except the project's skills
+.claude/*
+!.claude/skills/
 CLAUDE.md
 build.sh
 drift-changelog.md

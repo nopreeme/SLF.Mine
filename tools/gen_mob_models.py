@@ -639,71 +639,20 @@ def draw_warning_bell(px):
     px[7, 12] = px[8, 12] = px[7, 13] = px[8, 13] = GLOW + (255,)
 
 # ---------------------------------------------------------------- the Ravenous Serpent Spear (貪食の蛇槍)
-# A spear made from the Ravenous Snake: its fang for the head, with a purple venom groove; a collar of olive scales with
-# a lock of its white mane for a tassel; a scale-wrapped shaft. A vanilla spear underneath (26.2), so like the vanilla
-# ones it has a 16 px icon and a 32 px in-hand sprite drawn on the diagonal (head at the top left in hand, top right as an icon).
-def serpent_spear(size=32):
-    head, hw, wide = 11, 1, 4.6
-    IVORY, IVORY_D, OUTLINE = (236, 230, 210), (196, 186, 160), (70, 60, 52)
-    def draw(px):
-        def put(x, y, c):
-            if 0 <= x < size and 0 <= y < size: px[x, y] = c + (255,)
-        for x in range(size):
-            for y in range(size):
-                t, sx = (x + y) / 2, x - y                                   # along the spear, across it
-                if t < head:                                                 # the fang: widest near its base, curving
-                    w = wide * min(1, (t + 0.5) / (head * 0.6)) * (1 if t < head - 1.5 else 0.6)
-                    off = (head - t) ** 2 / (head * 9.0)
-                    d = sx + off
-                    if abs(d) <= w:
-                        c = OUTLINE if abs(d) > w - 1 and t > 1 else IVORY if d < 0 else IVORY_D
-                        if abs(d) < 0.6 and 2 < t < head - 2: c = POISON
-                        put(x, y, c)
-                elif t < head + 2:                    # the scale collar
-                    if abs(sx) <= hw + 1: put(x, y, SN_L if sx < 0 else SN_D if abs(sx) == hw + 1 else SN)
-                elif abs(sx) <= hw:                                          # the shaft, wrapped in scales
-                    band = int(t) % 3
-                    c = STRIPE if t > size - 2 else SN_L if sx == -hw and band != 2 else SN_D if band == 2 or sx == hw else SN
-                    put(x, y, c)
-        cx = head + 1                                                       # a lock of white mane hangs under the collar
-        put(cx - 1, cx + 1, BEAD); put(cx - 2, cx + 1, BEAD_L)
-        for k in range(1, 6):
-            put(cx - 2, cx + 1 + k, HAIR if k % 2 else HAIR_D)
-            put(cx - 1, cx + 1 + k, HAIR_D if k % 2 else HAIR)
-    return draw
+# A spear made from the Ravenous Snake: its fang for the blade, its head for the socket, its mane and bead below. A vanilla
+# spear underneath (26.2), held in the vanilla spear pose. Designed in tools/ref_models/ravenous_serpent_spear.json and
+# baked with the minecraft-model skill; change it there, never here.
+BAKED = Path(__file__).resolve().parent / "ref_models" / "baked"
 
 
-SPEAR_ICON = ["..............oI",
-              "............oIIo",
-              "...........oIpio",
-              "..........oIpio.",
-              ".........oIpio..",
-              "........oIpio...",
-              "........oIio....",
-              "......sLSs......",
-              "......LSsB......",
-              ".....LSs.H......",
-              "....LSs..H......",
-              "...LSs...h......",
-              "..LSs...........",
-              ".LSs............",
-              "LSs.............",
-              "kk.............."]
-
-
-def draw_serpent_spear_icon(px):
-    """The 16 px icon, placed by hand (the drawn-on-the-diagonal version is too muddy at this size); head top right."""
-    pal = {"o": (70, 60, 52), "I": (236, 230, 210), "i": (196, 186, 160), "p": POISON, "S": SN, "s": SN_D, "L": SN_L,
-           "B": BEAD, "H": HAIR, "h": HAIR_D, "k": STRIPE}
-    for y, row in enumerate(SPEAR_ICON):
-        for x, ch in enumerate(row):
-            if ch in pal: px[x, y] = pal[ch] + (255,)
+def spear_icon():
+    save_png(Image.open(BAKED / "ravenous_serpent_spear_icon.png").convert("RGBA"), RP / "textures" / "item" / "ravenous_serpent_spear.png")
+    return {"parent": "minecraft:item/generated", "textures": {"layer0": "slf:item/ravenous_serpent_spear"}}
 
 
 def spear_in_hand():
-    im = Image.new("RGBA", (32, 32), (0, 0, 0, 0)); serpent_spear(32)(im.load())
-    save_png(im, RP / "textures" / "item" / "ravenous_serpent_spear_in_hand.png")
-    return {"parent": "minecraft:item/spear_in_hand", "textures": {"layer0": "slf:item/ravenous_serpent_spear_in_hand"}}
+    save_png(Image.open(BAKED / "ravenous_serpent_spear.png").convert("RGBA"), RP / "textures" / "item" / "ravenous_serpent_spear_in_hand.png")
+    return json.loads((BAKED / "ravenous_serpent_spear.json").read_text(encoding="utf-8"))
 
 
 # ---------------------------------------------------------------- hurt flash
@@ -744,7 +693,7 @@ def main():
               "tome_of_truth_tombguard": item_icon("tome_of_truth_tombguard", draw_tome_tombguard), "tome_of_truth_abyss": item_icon("tome_of_truth_abyss", draw_tome_abyss),
               "inventoria_key": item_icon("inventoria_key", draw_inventoria_key), "ether_reactor": item_icon("ether_reactor", draw_ether_reactor),
               "brooch_of_faraway_prayer": item_icon("brooch_of_faraway_prayer", draw_brooch), "abyssal_warning_bell": item_icon("abyssal_warning_bell", draw_warning_bell),
-              "ravenous_serpent_spear": item_icon("ravenous_serpent_spear", draw_serpent_spear_icon),
+              "ravenous_serpent_spear": spear_icon(),
               "ravenous_serpent_spear_in_hand": spear_in_hand(),
               "vorpal_bunny": vorpal_bunny_model(), "vorpal_bunny_leap": vorpal_bunny_model(True),
               "mud_frog": mud_frog_model(), "mud_frog_leap": mud_frog_model(True)}

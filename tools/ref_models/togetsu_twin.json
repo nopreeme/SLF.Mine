@@ -1,0 +1,8 @@
+{
+ "extends": "togetsu.json", "name": "togetsu_twin", "source": "Togetsu.png, the dark lower blade: same forging, seen here in the upper one's pose with the lower one's colours",
+ "palettes": {
+  "white": ["#1f2428", "#2f363b", "#414a50", "#545e64", "#6b777e"],
+  "steel": ["#39434d", "#5b6873", "#86949f", "#b0bdc6", "#dbe5ea"],
+  "bead": ["#4d0b14", "#8e1520", "#cf2c34", "#ff9a90"]
+ }
+}
