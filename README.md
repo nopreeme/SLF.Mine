@@ -276,11 +276,11 @@ creature types). Each shows its level in its name.
 | **Redcap Goblin** | Swamps (the Diremarsh), **night only**: half of the wild zombies; gone at dawn | 14–22 | Redcap Iron Axe 20%, Red Hood 5%, 1–2 Mahni Purses |
 | **Mud Frog** | Swamps: every frog | 14–18 | Mud Frog Skin 50% |
 
-- **Goblin** — small and quick, with a 3D goblin head (big ears, red eyes), a tunic and a stone axe
-- **Orc** — big and slow, hits hard; tusked 3D head and a club. Orcs roam the Rampant Forest, each leading two goblins
+- **Goblin** — small and quick: big ragged ears, red eyes, a tunic, bandaged feet and a stone axe. It walks and swings like the anime one
+- **Orc** — big and slow, hits hard: a brown pig-headed brute with tusks, a wooden club and a tattered loincloth. Orcs roam the Rampant Forest, each leading two goblins
 - **Vorpal Bunny** — an upright grey rabbit with a red scarf (a full 3D body). Fast, armoured and hostile. Its rare
   drop, the **Vorpal Choppers**, are the red twinblades. Beating a high-level one early is the classic way to earn Vorpal Soul
-- **Redcap Goblin** — a deep red hood and a forged iron axe. **It calls for backup if it isn't defeated quickly**
+- **Redcap Goblin** — a tattered red hood, blank eyes, a shark-toothed grin and a forged iron axe. **It calls for backup if it isn't defeated quickly**
 - **Mud Frog** — a full 3D teal frog. Passive, but splashes mud back when attacked (2 damage and Slowness).
   **Slash weapons barely hurt it**; blunt, piercing and fire weapons work
 

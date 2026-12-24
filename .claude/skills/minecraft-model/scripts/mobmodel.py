@@ -9,8 +9,10 @@ left, the viewer's right when it faces you. Parts:
   {"plate": [[a, b], ...], "axis": "z", "at": 8, "d": 1, "cell": 0.6}   an outline with thickness; axis z: (x, y), axis x: (z, y), axis y: (x, z)
   {"box": [x0, y0, z0, x1, y1, z1]}
 Each has name, pal, and optionally group (turned as one by "groups": {name: {"axis", "angle", "pivot"}}; "poses" gives
-other angles for a second model on the same texture; {"carry": p, "to": q} instead of a pivot also moves point p to q), base / light (brightness, contrast), fur (streaks), mirror (a copy on
-the other side, named <name>_m). "decals" are drawn onto parts from one side: {"on", "from", "poly" | "oval" | "line", "pal", "level"}.
+other angles for a second model on the same texture; {"carry": p, "to": q} instead of a pivot also moves point p to q;
+{"follow": group, "carry": p, "angle"} is held at point p by another group), base / light (brightness, contrast), fur (streaks), mirror (a copy on
+the other side, named <name>_m). "sides" (whole spec, about 0.15) lightens sides and back, which the
+game darkens by itself. "decals" are drawn onto parts from one side: {"on", "from", "poly" | "oval" | "line", "pal", "level"}.
 """
 from __future__ import annotations
 import argparse, json, math, os
@@ -46,9 +48,9 @@ def expand(spec):
             if q["axis"] == "x": q["at"] = 16 - q["at"]
             else: q["plate"] = [[16 - a, b] for a, b in q["plate"]]
         if "group" in q:
-            g = q["group"]; q["group"] = g + "_m"; groups[g + "_m"] = flip(groups[g])
+            g = q["group"]; q["group"] = g + "_m"; groups.setdefault(g + "_m", flip(groups[g]))
             for v in poses.values():
-                if g in v: v[g + "_m"] = flip({**groups[g], **v[g]})
+                if g in v and g + "_m" not in v: v[g + "_m"] = flip({**groups[g], **v[g]})
         out.append(q)
     return out, groups, poses
 
@@ -58,6 +60,19 @@ def pivot_for(g):
     if "carry" not in g: return g["pivot"]
     a = math.radians(g["angle"]); M = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]]); h, t = np.array(g["carry"][1:], float), np.array(g["to"][1:], float)
     return [g["carry"][0], *[round(float(v), 3) for v in np.linalg.solve(np.eye(2) - M, t - M @ h)]]
+
+
+def stance(groups, over):
+    """Every group's axis, angle and pivot in one pose. {"follow": "arm", "carry": point, "angle": a}: held by another group
+    (an axe in a hand): it goes where that group takes the point, turned `a` further."""
+    out = {}
+    for g, v in sorted(groups.items(), key=lambda q: "follow" in q[1]):
+        r = {**v, **over.get(g, {})}
+        if "follow" in r:
+            h = out[r["follow"]]; a = math.radians(h["angle"]); (_, py, pz), (cx, cy, cz) = h["pivot"], r["carry"]; dy, dz = cy - py, cz - pz
+            r["to"] = [cx, py + dy * math.cos(a) - dz * math.sin(a), pz + dy * math.sin(a) + dz * math.cos(a)]; r["axis"] = "x"; r["angle"] = r["angle"] + h["angle"] or 0.1
+        out[g] = {"axis": r["axis"], "angle": r["angle"], "pivot": pivot_for(r)}
+    return out
 
 
 def solids(p):
@@ -109,8 +124,7 @@ def build(spec):
     stances = []                                           # per pose: each group's rotation matrix and pivot
     for over in [{}] + list(poses.values()):
         T = {"None": (np.eye(3), np.zeros(3))}
-        for g, v in groups.items():
-            r = {**v, **over.get(g, {})}; T[g] = (np.array(turned({"rotation": {"axis": r["axis"], "angle": r["angle"], "origin": [0, 0, 0]}}, list(np.eye(3)))).T, np.array(pivot_for(r), float))
+        for g, r in stance(groups, over).items(): T[g] = (np.array(turned({"rotation": {"axis": r["axis"], "angle": r["angle"], "origin": [0, 0, 0]}}, list(np.eye(3)))).T, np.array(r["pivot"], float))
         stances.append(T)
     def buried(P, g):                                      # inside some part in every pose: never seen
         for T in stances:
@@ -120,7 +134,7 @@ def build(spec):
         return True
     def shade(P, nf, p, i, nrm, same):
         N = nrm(P, nf); N = N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-6) * 0.8 + nf * 0.2
-        k = p.get("base", 0.55) + p.get("light", 0.34) * (N @ L)
+        k = p.get("base", 0.55) + p.get("light", 0.34) * (N @ L) + spec.get("sides", 0) * np.maximum(np.abs(N[:, 0]), -N[:, 2])
         for d, amt in ((0.5, 0.12), (1.2, 0.09)): k -= amt * covered(P + (N + nf) * d * 0.6, same & (own != i))     # dark where parts meet
         if p.get("fur"):
             q = P * den; q[:, 1] = q[:, 1] / 2.5 + 7 * noise(np.stack([q[:, 0], 0 * q[:, 0], q[:, 2]], 1), 3); r = noise(q, 1); k += p["fur"] * ((r > 0.8) * 1.0 - (r < 0.2))
@@ -208,10 +222,10 @@ def build(spec):
         c = v[0]["_c"]; h, w = c.shape[:2]; T[y:y + h, x:x + w] = c
         for f in v: f["uv"] = [round(q * 16 / n, 4) for q in (x, y, x + w, y + h)]; f["texture"] = "#0"; del f["_c"]
     def posed(over):
-        out = []
+        out, now = [], stance(groups, over)
         for e in els:
             e = {**e}; g = e.pop("_g")
-            if g: r = {**groups[g], **over.get(g, {})}; e["rotation"] = {"angle": r["angle"], "axis": r["axis"], "origin": pivot_for(r)}
+            if g: e["rotation"] = {"angle": now[g]["angle"], "axis": now[g]["axis"], "origin": now[g]["pivot"]}
             out.append(e)
         return out
     return {"": posed({}), **{f"_{k}": posed(v) for k, v in poses.items()}}, Image.fromarray(T, "RGBA")

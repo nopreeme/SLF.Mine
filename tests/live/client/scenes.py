@@ -17,7 +17,7 @@
     items     the inventory holding the items in SHOW_ITEMS (new item icons)
     spear     the Ravenous Serpent Spear in hand (first and third person), then a real jab at a pig and a zombie
     held      a weapon in hand, first person and third (front and side); HELD picks the give functions
-    mobs      close-ups of the full-body mobs in CLOSE_UPS, standing (front and side) and leaping
+    mobs      close-ups of the full-body mobs in CLOSE_UPS, standing (front and side) and in another pose
     flash     the custom mobs flashing red when hit (goblin, Redcap, orc, Vorpal Bunny, Mud Frog; Ravenous Snake; Mud Digger;
               needs ffmpeg)
 
@@ -238,7 +238,7 @@ def spear() -> None:
     g.cmd("kill @e[tag=slf.scene]")
 
 
-HELD = ("weapons/give/togetsu", "give/ravenous_serpent_spear")
+HELD = ("weapons/give/togetsu", "give/ravenous_serpent_spear", "give/goblin_hand_axe")
 
 
 def held() -> None:
@@ -255,15 +255,16 @@ def held() -> None:
     g.cmd("kill @e[type=minecraft:armor_stand]")
 
 
-CLOSE_UPS = ("vorpal_bunny", "mud_frog")
+CLOSE_UPS = {"goblin": "_strike", "red_hat_goblin": "_a", "orc": "_raise", "vorpal_bunny": "_leap", "mud_frog": "_leap"}   # name: the other pose to show
 
 
 def mobs() -> None:
-    """Each mob's model close up: turned a little, from the side, and in its leap pose."""
+    """Each mob's model close up: turned a little, from the side, and in another pose."""
     setup("creative"); g.cmd("clear Holo"); g.cmd("gamemode spectator Holo")
-    for n in CLOSE_UPS:
+    for t in ("slf.mob", "slf.mob_body"): g.cmd(f"kill @e[tag={t}]")
+    for n, pose in CLOSE_UPS.items():
         g.cmd("kill @e[type=minecraft:item_display,tag=slf.scene]")
-        for x, yaw, m in ((-1.5, 25, n), (0.5, 90, n), (2.5, -25, f"{n}_leap")):
+        for x, yaw, m in ((-1.5, 25, n), (0.5, 90, n), (2.5, -25, n + pose)):
             g.cmd(f'summon minecraft:item_display {x} -59.5 -2 {{Tags:["slf.scene"],Rotation:[{yaw}f,0f],item:{{id:"minecraft:paper",count:1,components:{{"minecraft:item_model":"slf:{m}"}}}},transformation:{{left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1f,1f,1f]}}}}')
         g.cmd("tp Holo 0.5 -60.4 1.2 180 8"); time.sleep(1.5); g.key("F1"); time.sleep(0.6); g.shot(f"mob_{n}"); g.key("F1")
     g.cmd("kill @e[type=minecraft:item_display,tag=slf.scene]"); g.cmd("gamemode creative Holo")

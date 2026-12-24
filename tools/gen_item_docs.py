@@ -181,6 +181,7 @@ def sources(item, give=None):
             line = next(l for l in text.splitlines() if re.search(rf"function slf:give/{give}\b", l))
             who = "to one of the participants" if "slf.spoils_pick" in line else "everyone in the fight"
             out.append(f"Drop: {MOBS.get(f.parent.name, f.parent.name)} ({who})")
+        elif rel.startswith("function/mob/body/"): out.append(f"Carried by {MOBS[{'redcap': 'red_hat_goblin'}.get(stem, stem)]}")
         elif rel.startswith("function/mob/"): out.append(f"Carried by {MOBS.get(f.parent.name, f.parent.name.replace('_', ' '))}")
         elif rel.startswith("advancement/"):
             title = LANG.get(f"advancements.slf.{stem}.title")

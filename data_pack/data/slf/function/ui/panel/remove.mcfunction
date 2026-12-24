@@ -3,4 +3,5 @@
 execute on passengers if entity @s[tag=slf.ui.panel] run kill @s
 tag @s remove slf.ui.has_panel
 execute if entity @s[tag=slf.ui.name_shown] run data modify entity @s CustomNameVisible set value 1b
+execute if entity @s[tag=slf.bodied] run function slf:mob/body/name
 tag @s remove slf.ui.name_shown

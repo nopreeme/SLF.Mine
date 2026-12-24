@@ -231,10 +231,15 @@ def item_model(spec, b, texture):
 
 
 def load(path):
-    """A spec; {"extends": "other.json", ...} takes everything it does not set from the other one (palettes merge)."""
+    """A spec; {"extends": "other.json", ...} takes everything it does not set from the other one (palettes merge). For
+    mobs, "drop": [names] leaves out parts of the other one, "change": {name: {...}} alters them and "add": [...] adds more;
+    "repaint": [names] forgets the decals on those parts and "add_decals": [...] adds new ones."""
     s = json.loads(Path(path).read_text(encoding="utf-8"))
     if "extends" in s:
         o = load(Path(path).parent / s.pop("extends")); s["palettes"] = {**o["palettes"], **s.get("palettes", {})}; s = {**o, **s}
+        drop, change, add = (s.pop(k, v) for k, v in (("drop", ()), ("change", {}), ("add", [])))
+        if drop or change or add: s["parts"] = [{**p, **change.get(p["name"], {})} for p in s["parts"] if p["name"] not in drop] + add
+        gone = {*drop, *s.pop("repaint", ())}; s["decals"] = [d for d in s.get("decals", []) if not gone & set(d["on"])] + s.pop("add_decals", [])
     return s
 
 

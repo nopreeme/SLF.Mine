@@ -850,7 +850,7 @@ class Goblins(Base):
                 self.assertIn(f"is {hp + lv}.0", S.cmd(f"attribute {sel} minecraft:max_health base get"))
                 self.assertIn(f"is {atk + lv // 3}.0", S.cmd(f"attribute {sel} minecraft:attack_damage base get"))
                 self.assertIn("is 0.6", S.cmd(f"attribute {sel} minecraft:scale base get"))
-                self.assertIn(f'"slf:{gid}_head"', S.cmd(f"data get entity {sel} equipment.head"))   # the 3D head model
+                self.assertIn(f'"slf:{gid}"', S.cmd(f"execute as {sel} on passengers if entity @s[tag=slf.mob_body] run data get entity @s item"))   # the 3D body
                 self.assertIn(f"slf:{gid}_drops", S.cmd(f"data get entity {sel} DeathLootTable"))
 
     def test_kill_gives_level_exp_not_zombie_exp(self):
@@ -934,7 +934,7 @@ class OrcsAndFrogs(Base):
         self.assertIn("is 32.0", S.cmd(f"attribute {orc} minecraft:max_health base get"))     # 20 + level
         self.assertIn("is 7.0", S.cmd(f"attribute {orc} minecraft:attack_damage base get"))    # 3 + level/3
         self.assertIn("is 1.25", S.cmd(f"attribute {orc} minecraft:scale base get"))
-        self.assertIn('"slf:orc_head"', S.cmd(f"data get entity {orc} equipment.head"))
+        self.assertIn('"slf:orc"', S.cmd(f"execute as {orc} on passengers if entity @s[tag=slf.mob_body] run data get entity @s item"))
         self.assertIn("Count: 2", S.cmd("execute at @e[tag=slf.orc,limit=1] if entity @e[tag=slf.goblin,distance=..6]"))   # its scouting party
 
     def test_mud_frog_shrugs_off_swords_and_hits_back(self):
@@ -1779,13 +1779,35 @@ class MobFlash(Base):
 
     def hit(self, sel): S.cmd(f"execute as {sel} run damage @s 1 minecraft:player_attack by {S.player}")
 
-    def test_goblin_head(self):
-        goblin = self.spawn("goblin", "slf.goblin")
+    def test_goblin_body(self):
+        goblin = self.spawn("goblin", "slf.goblin"); body = "@e[tag=slf.body_goblin,limit=1,sort=nearest]"
         self.hit(goblin); S.wait_ticks(2)
-        self.assertEqual(self.flags(goblin, "equipment.head"), ["1"])
+        self.assertEqual(self.flags(body, "item.components"), ["1"])
         S.wait_ticks(14)
-        self.assertEqual(self.flags(goblin, "equipment.head"), ["0"], "still red after the hurt time")
+        self.assertEqual(self.flags(body, "item.components"), ["0"], "still red after the hurt time")
         self.assertNotIn("slf.flashing", S.cmd(f"tag {goblin} list"))
+
+    def test_the_body_carries_the_name(self):
+        """The game hides an invisible mob's name; the body shows it, except while the health card is up."""
+        for mob in ("goblin", "vorpal_bunny"):
+            with self.subTest(mob):
+                sel = self.spawn(mob, f"slf.{mob}"); shown = lambda: S.cmd(f"execute as {sel} on passengers if entity @s[tag=slf.mob_body] run data get entity @s")
+                self.assertRegex(shown(), r"CustomName: \{[^}]*Lv\.\d+"); self.assertIn("CustomNameVisible: 1b", shown())
+                S.as_player(f"damage {sel} 1 minecraft:player_attack by @s"); S.wait_ticks(3); self.assertNotIn("CustomNameVisible: 1b", shown())
+                S.cmd(f"execute as {sel} run function slf:ui/panel/remove"); self.assertIn("CustomNameVisible: 1b", shown())
+
+    def test_goblins_walk_and_swing(self):
+        """The body steps while the mob walks, swings when its target is near, and stands still otherwise (mob/body/step)."""
+        look = lambda: re.search(r'item_model": "slf:(\w+)"', S.cmd("data get entity @e[tag=slf.body_goblin,limit=1,sort=nearest] item")).group(1)
+        goblin = self.spawn("goblin", "slf.goblin"); S.wait_ticks(6); self.assertEqual(look(), "goblin")
+        seen = set()
+        S.cmd(f"gamemode survival {S.player}"); S.cmd(f"effect give {S.player} minecraft:resistance 30 4 true")
+        S.cmd(f"execute as {goblin} at {S.player} run tp @s ~ ~ ~-7"); S.cmd(f"data merge entity {goblin} {{NoAI:0b}}")
+        for _ in range(60):
+            seen.add(look()); S.wait_ticks(1)
+            if {"goblin_a", "goblin_b", "goblin_raise", "goblin_strike"} <= seen: break
+        self.assertLessEqual({"goblin_a", "goblin_b"}, seen, "no steps while walking")
+        self.assertLessEqual({"goblin_raise", "goblin_strike"}, seen, "no swing next to its target")
 
     def test_vorpal_bunny_body(self):
         bunny = self.spawn("vorpal_bunny", "slf.vorpal_bunny")

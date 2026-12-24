@@ -13,6 +13,9 @@ except ImportError:
     numpy = None
 
 
+MOBS = ("vorpal_bunny", "mud_frog", "goblin", "red_hat_goblin", "orc")
+
+
 def same(a, b): return a.size == b.size and a.convert("RGBA").tobytes() == b.convert("RGBA").tobytes()
 
 
@@ -22,7 +25,7 @@ class RefModels(unittest.TestCase):
 
     def test_mobs_match_their_specs(self):
         import mobmodel, refmodel
-        for n in ("vorpal_bunny", "mud_frog"):
+        for n in MOBS:
             models, tex = mobmodel.build(refmodel.load(SPECS / f"{n}.json"))
             self.assertTrue(same(tex, Image.open(BAKED / f"{n}.png")), f"{n}: bake again")
             for pose, els in models.items():
@@ -50,14 +53,14 @@ class InThePack(unittest.TestCase):
 
     def test_models_stay_light(self):
         """Every face is drawn for every copy on screen; plain sprites have about 100, the first version of the bunny had 815."""
-        mobs = ("vorpal_bunny", "mud_frog")
+        mobs = tuple(MOBS)
         for f in BAKED.glob("*.json"):
             faces = sum(len(e["faces"]) for e in json.loads(f.read_text())["elements"])
             self.assertLessEqual(faces, 550 if f.stem.startswith(mobs) else 520, f.name)
 
     def test_the_pack_has_the_baked_textures(self):
         rp, wp = ROOT / "resource_pack/assets/slf/textures", ROOT / "weapons/java_out/SLF_Weapons_ResourcePack/assets/slf/textures/item"
-        for baked, used in (("vorpal_bunny", rp / "item/vorpal_bunny.png"), ("mud_frog", rp / "item/mud_frog.png"),
+        for baked, used in (*((n, rp / f"item/{n}.png") for n in MOBS), ("goblin_axe", rp / "item/goblin_axe_in_hand.png"),
                             ("ravenous_serpent_spear", rp / "item/ravenous_serpent_spear_in_hand.png"),
                             ("splitblade_humanoid", rp / "entity/equipment/humanoid/splitblade.png"),
                             ("togetsu", wp / "togetsu.png"), ("togetsu_twin", wp / "togetsu_twin.png")):

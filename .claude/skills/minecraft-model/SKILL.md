@@ -15,7 +15,7 @@ then look at it in the real client.** Never place boxes by eye from memory.
 |---|---|---|
 | Weapon or tool, seen flat in the art | `refmodel.py` | `togetsu.json` (traced, colours from the art) |
 | Weapon nobody has drawn | `refmodel.py` | `ravenous_serpent_spear.json` (designed, painted by the light) |
-| Mob, creature, anything rounded | `mobmodel.py` | `vorpal_bunny.json`, `mud_frog.json` |
+| Mob, creature, anything rounded | `mobmodel.py` | `vorpal_bunny.json`, `mud_frog.json`; on two legs with a weapon: `goblin.json`, `orc.json`; a variant of another mob: `red_hat_goblin.json` (`extends`) |
 | Worn armour | `armorpaint.py` | `splitblade.json` |
 
 Scripts are in `.claude/skills/minecraft-model/scripts/` (Python with numpy and Pillow); each explains its options at the top.
@@ -54,7 +54,6 @@ Scripts are in `.claude/skills/minecraft-model/scripts/` (Python with numpy and 
 - **Texel size:** weapons about 0.5 units, armour `res` 4, mobs `density` 3. They are close to each other on purpose; keep it so.
 - **Size limit:** coordinates must stay in -16..32, so 48 units at most. For a long spear make the texels finer and the shaft
   longer; do not just enlarge the head.
-- **Box count:** about 350 for a held weapon and 200 for a mob. Several mobs are on screen at once.
 - **Face budget:** at most 550 faces for a mob and 520 for a weapon; the scripts print the count and `tests/test_ref_models.py`
   checks it. The scripts already drop buried faces and join the rest, so an over-budget model needs simpler shapes: a bigger
   `step`, or `"soft": 0` on arms and shins. Spend faces on the head and outline, not on limbs. Mobs matter most, since a
@@ -68,8 +67,12 @@ Add `--bake tools/ref_models/baked`. The generators read the baked files, so the
 
 - **Weapon in the weapons pack:** name the spec like the weapon in `weapons/tools/java_build.py`. A baked file replaces the old
   cube version by itself. Rebuild: `cd weapons/tools && python java_build.py`. An off-hand twin is a small spec with `extends`.
-- **Mob:** add it to `MOB_TEXTURES`, `HURT_MODELS` and the models in `tools/gen_mob_models.py`, then run that. The red hurt copy is
+- **Mob:** add its name and poses to `POSES` in `tools/gen_mob_models.py`, then run that. The red hurt copy is
   made there. A `leap` pose becomes `<name>_leap`.
+  In the data pack the vanilla mob turns invisible and the model rides it: copy `mob/body/goblin.mcfunction`. Height above the
+  feet: translation = scale / 2 - 2.0125 x the zombie's scale. Clear its invisibility once in the client: the body must cover it.
+- **Mob on two legs:** give it the poses `a`, `b`, `raise`, `strike` and the tag `slf.walker`; `mob/body/step` walks and swings it.
+  Hold the weapon with `{"follow": "arm_m", "carry": <the hand>, "angle": ...}`, so it stays in the fist in every pose.
 - **Armour:** `tools/gen_armor.py`, one block per set.
 - Change the spec and bake again; never edit generated files. A texture polished by hand can be saved over the baked PNG,
   but the next bake would overwrite it, so say so in the spec's `source`.
@@ -81,6 +84,7 @@ Add `--bake tools/ref_models/baked`. The generators read the baked files, so the
 
 - First person: the whole weapon is on screen and clear of the crosshair. Set `size` to `[third, first person]`.
 - Third person: the hand is on the grip (`grip` in the spec), the edge faces the right way (`edge`).
-- The game darkens side faces, so whites turn grey: judge brightness here, not on the sheet.
+- The game darkens side faces, so whites turn grey: judge brightness here, not on the sheet. For mobs set `"sides": 0.2`.
+- The game never shows an invisible mob's name; `mob/body/name` puts it on the body. Check that name and level are there.
 
 Finish with `python3 -m unittest discover -s tests -p 'test_*.py'`, and show the user the reference beside the in-game shot.

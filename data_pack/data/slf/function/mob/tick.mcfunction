@@ -4,9 +4,14 @@ execute as @a at @s as @e[type=minecraft:rabbit,tag=!slf.seen,distance=..64] at 
 execute as @a at @s as @e[type=minecraft:frog,tag=!slf.seen,distance=..64] at @s run function slf:mob/frog_seen
 # Wild surface zombies near players: goblins and Vorpal Bunnies in forests, Redcaps in swamps at night (mob/zombie_seen).
 execute as @a at @s as @e[type=minecraft:zombie,tag=!slf.seen,distance=..64] at @s run function slf:mob/zombie_seen
-# Vorpal Bunnies and Mud Frogs from before their 3D bodies existed get one (mob/body)
+# Mobs from before their 3D bodies existed get one (mob/body)
+execute as @e[tag=slf.goblin,tag=!slf.bodied] at @s run function slf:mob/body/goblin
+execute as @e[tag=slf.red_hat_goblin,tag=!slf.bodied] at @s run function slf:mob/body/redcap
+execute as @e[tag=slf.orc,tag=!slf.bodied] at @s run function slf:mob/body/orc
 execute as @e[tag=slf.vorpal_bunny,tag=!slf.bodied] at @s run function slf:mob/body/bunny
 execute as @e[tag=slf.mud_frog,tag=!slf.bodied] at @s run function slf:mob/body/frog
+# Bodies from before they carried the mob's name
+execute as @e[tag=slf.mob_body,tag=!slf.named] on vehicle run function slf:mob/body/name
 # Mobs drawn with their own 3D model flash red when hurt (mob/flash).
 tag @e[tag=slf.goblin,tag=!slf.flash_mob] add slf.flash_mob
 tag @e[tag=slf.red_hat_goblin,tag=!slf.flash_mob] add slf.flash_mob
