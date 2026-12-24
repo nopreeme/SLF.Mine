@@ -15,7 +15,7 @@ Server: 127.0.0.1:25601, RCON 25576 (password slfshot), offline mode, operator p
 """
 from __future__ import annotations
 
-import os, shutil, subprocess, sys, time, uuid
+import os, shutil, signal, subprocess, sys, time, uuid
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
@@ -185,7 +185,10 @@ class Game:
 
     def stop(self) -> None:
         subprocess.run(["pkill", "-f", "net.minecraft.client.main.Main"], capture_output=True)
-        subprocess.run(["pkill", "-f", f"{SRV}.*server.jar|server.jar nogui"], capture_output=True)
+        for pid in subprocess.run(["pgrep", "-f", "server.jar nogui"], capture_output=True, text=True).stdout.split():
+            try: ours = os.path.realpath(f"/proc/{pid}/cwd") == os.path.realpath(SRV)   # other servers (live tests, your own) keep running
+            except OSError: continue
+            if ours: os.kill(int(pid), signal.SIGTERM)
         self._rcon = None
         time.sleep(3)
 

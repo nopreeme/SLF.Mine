@@ -1672,6 +1672,9 @@ class HoloUI(Base):
 class MobPanels(Base):
     """slf:ui/panel/*: a hit mob gets a Holo plate (a text_display riding it) with its name and HP, for a few seconds."""
 
+    def setUp(self):
+        super().setUp(); S.cmd("time set 18000"); self.addCleanup(S.cmd, "time set 1000")   # by day a zombie may burn: less HP, and hits ignored
+
     def tearDown(self):
         S.cmd("kill @e[tag=slf.test]"); S.cmd("kill @e[tag=slf.mob]"); S.cmd("kill @e[type=minecraft:text_display,tag=slf.ui.panel]")
 
@@ -1721,6 +1724,7 @@ class MobPanels(Base):
         frames = {"cow": "\ue530", "wolf": "\ue531", "zombie": "\ue532", "evoker": "\ue533"}
         for mob, frame in frames.items():
             with self.subTest(mob):
+                S.cmd("kill @e[tag=shade]")
                 S.as_player(f'summon minecraft:{mob} ~3 ~ ~ {{NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["shade"]}}')
                 S.wait_ticks(2)
                 S.as_player(f"damage @n[tag=shade] 1 minecraft:player_attack by @s"); S.wait_ticks(3)
