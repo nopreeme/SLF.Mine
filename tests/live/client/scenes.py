@@ -17,6 +17,7 @@
     items     the inventory holding the items in SHOW_ITEMS (new item icons)
     spear     the Ravenous Serpent Spear in hand (first and third person), then a real jab at a pig and a zombie
     held      a weapon in hand, first person and third (front and side); HELD picks the give functions
+    mobs      close-ups of the full-body mobs in CLOSE_UPS, standing (front and side) and leaping
     flash     the custom mobs flashing red when hit (goblin, Redcap, orc, Vorpal Bunny, Mud Frog; Ravenous Snake; Mud Digger;
               needs ffmpeg)
 
@@ -254,6 +255,20 @@ def held() -> None:
     g.cmd("kill @e[type=minecraft:armor_stand]")
 
 
+CLOSE_UPS = ("vorpal_bunny", "mud_frog")
+
+
+def mobs() -> None:
+    """Each mob's model close up: turned a little, from the side, and in its leap pose."""
+    setup("creative"); g.cmd("clear Holo"); g.cmd("gamemode spectator Holo")
+    for n in CLOSE_UPS:
+        g.cmd("kill @e[type=minecraft:item_display,tag=slf.scene]")
+        for x, yaw, m in ((-1.5, 25, n), (0.5, 90, n), (2.5, -25, f"{n}_leap")):
+            g.cmd(f'summon minecraft:item_display {x} -59.5 -2 {{Tags:["slf.scene"],Rotation:[{yaw}f,0f],item:{{id:"minecraft:paper",count:1,components:{{"minecraft:item_model":"slf:{m}"}}}},transformation:{{left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1f,1f,1f]}}}}')
+        g.cmd("tp Holo 0.5 -60.4 1.2 180 8"); time.sleep(1.5); g.key("F1"); time.sleep(0.6); g.shot(f"mob_{n}"); g.key("F1")
+    g.cmd("kill @e[type=minecraft:item_display,tag=slf.scene]"); g.cmd("gamemode creative Holo")
+
+
 FLASH_ROWS = {"small": ([("goblin", -3.5), ("red_hat_goblin", -1.5), ("orc", 0.5), ("vorpal_bunny", 2.5), ("mud_frog", 4.5)],
                         "0.5 -59 1 180 12"),
               "snake": ([("boss/ravenous_snake", 0.5)], "0.5 -56 7 180 25"),
@@ -303,7 +318,7 @@ def g_display() -> str:
 
 SCENES = {"hud": hud, "level": level, "class": class_change, "boss": boss, "status": status, "menu": menu,
           "stats": stats, "skills": skills, "quests": quests, "damage": damage, "showcase": showcase,
-          "armor": armor, "items": items, "spear": spear, "held": held, "flash": flash}
+          "armor": armor, "items": items, "spear": spear, "held": held, "mobs": mobs, "flash": flash}
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(SCENES)

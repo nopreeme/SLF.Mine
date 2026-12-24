@@ -1,0 +1,190 @@
+"""Builds a painted 3D mob (or any rounded thing) from a spec: rounded bodies, tapering limbs, cut-out ears and cloth.
+
+    python .claude/skills/minecraft-model/scripts/mobmodel.py tools/ref_models/vorpal_bunny.json --ref art.png --out DIR [--bake tools/ref_models/baked]
+
+The model faces +z, stands on y = 0 and is centred on x = z = 8 (coordinates must stay within -16..32). +x is the mob's own
+left, the viewer's right when it faces you. Parts:
+  {"blob": [cx, cy, cz], "r": [rx, ry, rz], "step": 1.2}         a rounded body, built from slabs `step` high
+  {"rows": [[y, half_x, half_z, cx, cz], ...], "step": 1}        a limb or neck: cross-sections joined up, `soft` rounds corners
+  {"plate": [[a, b], ...], "axis": "z", "at": 8, "d": 1, "cell": 0.6}   an outline with thickness; axis z: (x, y), axis x: (z, y), axis y: (x, z)
+  {"box": [x0, y0, z0, x1, y1, z1]}
+Each has name, pal, and optionally group (turned as one by "groups": {name: {"axis", "angle", "pivot"}}; "poses" gives
+other angles for a second model on the same texture; {"carry": p, "to": q} instead of a pivot also moves point p to q), base / light (brightness, contrast), fur (streaks), mirror (a copy on
+the other side, named <name>_m). "decals" are drawn onto parts from one side: {"on", "from", "poly" | "oval" | "line", "pal", "level"}.
+"""
+from __future__ import annotations
+import argparse, json, math, os
+import numpy as np
+from PIL import Image, ImageDraw
+from refmodel import rgb, rects, load, segdist
+
+F = {"south": (2, 1), "north": (2, -1), "east": (0, 1), "west": (0, -1), "up": (1, 1), "down": (1, -1)}
+VIEW = {"front": ((0, 1), 1, (2, 1)), "back": ((0, 1), 1, (2, -1)), "left": ((2, 1), 1, (0, 1)), "right": ((2, 1), 1, (0, -1)), "top": ((0, 2), 1, (1, 1)), "bottom": ((0, 2), 1, (1, -1))}
+
+
+def inside(P, poly):
+    """Which points (n, 2) are inside a polygon."""
+    c = np.zeros(len(P), bool); x, y = P.T
+    for (ax, ay), (bx, by) in zip(poly, poly[1:] + poly[:1]):
+        if ay != by: c ^= ((ay > y) != (by > y)) & (x < (bx - ax) * (y - ay) / (by - ay) + ax)
+    return c
+
+
+def expand(spec):
+    """Mirrored copies become parts of their own (and groups turn the other way round)."""
+    out, groups = [], dict(spec.get("groups", {})); poses = {k: dict(v) for k, v in spec.get("poses", {}).items()}
+    def flip(g): return {**g, "angle": g["angle"] * (1 if g["axis"] == "x" else -1), "pivot": [16 - g["pivot"][0], *g["pivot"][1:]]}
+    for p in spec["parts"]:
+        out.append(p)
+        if not p.get("mirror"): continue
+        q = {**p, "name": p["name"] + "_m"}
+        if "blob" in q: q["blob"] = [16 - q["blob"][0], *q["blob"][1:]]
+        if "rows" in q: q["rows"] = [[y, a, b, 16 - cx, cz] for y, a, b, cx, cz in q["rows"]]
+        if "box" in q: b = q["box"]; q["box"] = [16 - b[3], b[1], b[2], 16 - b[0], b[4], b[5]]
+        if "plate" in q:
+            if q["axis"] == "x": q["at"] = 16 - q["at"]
+            else: q["plate"] = [[16 - a, b] for a, b in q["plate"]]
+        if "group" in q:
+            g = q["group"]; q["group"] = g + "_m"; groups[g + "_m"] = flip(groups[g])
+            for v in poses.values():
+                if g in v: v[g + "_m"] = flip({**groups[g], **v[g]})
+        out.append(q)
+    return out, groups, poses
+
+
+def pivot_for(g):
+    """{"carry": point, "to": point}: the pivot that turns the group by its angle AND brings `carry` to `to` (x-axis groups)."""
+    if "carry" not in g: return g["pivot"]
+    a = math.radians(g["angle"]); M = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]]); h, t = np.array(g["carry"][1:], float), np.array(g["to"][1:], float)
+    return [g["carry"][0], *[round(float(v), 3) for v in np.linalg.solve(np.eye(2) - M, t - M @ h)]]
+
+
+def solids(p):
+    """A part as boxes (lo, hi) plus a function giving the smooth surface normal it stands for."""
+    soft = p.get("soft", 0.32)
+    def slabs(rows, step):
+        rows = sorted(rows); y0, y1 = rows[0][0], rows[-1][0]; n = max(1, round((y1 - y0) / step)); R = np.array(rows, float); out = []
+        for i in range(n):
+            a, b = y0 + (y1 - y0) * i / n, y0 + (y1 - y0) * (i + 1) / n; hx, hz, cx, cz = (np.interp((a + b) / 2, R[:, 0], R[:, j]) for j in (1, 2, 3, 4))
+            for fx, fz in (((1, 1 - soft), (1 - soft, 1)) if soft else ((1, 1),)): out.append(((cx - hx * fx, a, cz - hz * fz), (cx + hx * fx, b, cz + hz * fz)))
+        return out
+    if "blob" in p:
+        c, r = np.array(p["blob"], float), np.array(p["r"], float); e = p.get("power", 2.3); n = max(2, round(2 * r[1] / p.get("step", 1.2))); rows = []
+        for i in range(n):
+            t = abs((i + 0.5) / n * 2 - 1); k = (1 - t ** e) ** (1 / e); a = c[1] - r[1] + 2 * r[1] * i / n; rows.append((a, a + 2 * r[1] / n, r[0] * k, r[2] * k))
+        bs = [((c[0] - x * fx, a, c[2] - z * fz), (c[0] + x * fx, b, c[2] + z * fz)) for a, b, x, z in rows for fx, fz in ((1, 1 - soft), (1 - soft, 1))]
+        return bs, lambda P, nf: (P - c) / r ** 2
+    if "rows" in p:
+        R = np.array(sorted(p["rows"]), float)
+        def nrm(P, nf):
+            v = [np.interp(P[:, 1], R[:, 0], R[:, j]) for j in (1, 2, 3, 4)]; e = 0.3; s = np.interp(P[:, 1] + e, R[:, 0], R[:, 1]) - np.interp(P[:, 1] - e, R[:, 0], R[:, 1])
+            return np.stack([(P[:, 0] - v[2]) / v[0], -s / (2 * e), (P[:, 2] - v[3]) / v[1]], 1) + 0.25 * nf
+        return slabs(p["rows"], p.get("step", 1.2)), nrm
+    if "plate" in p:
+        k = {"z": (0, 1, 2), "x": (2, 1, 0), "y": (0, 2, 1)}[p["axis"]]; c = p.get("cell", 0.6); Q = np.array(p["plate"], float); lo = Q.min(0); W, H = np.ceil((Q.max(0) - lo) / c - 1e-6).astype(int)
+        gx, gy = np.meshgrid(lo[0] + (np.arange(W) + 0.5) * c, lo[1] + (np.arange(H) + 0.5) * c); m = inside(np.stack([gx.ravel(), gy.ravel()], 1), p["plate"]).reshape(H, W); bs = []
+        for x, y, w, h in rects(m):
+            a, b = np.zeros(3), np.zeros(3); a[k[0]], b[k[0]] = lo[0] + x * c, lo[0] + (x + w) * c; a[k[1]], b[k[1]] = lo[1] + y * c, lo[1] + (y + h) * c; a[k[2]], b[k[2]] = p["at"] - p["d"] / 2, p["at"] + p["d"] / 2; bs.append((a, b))
+        return bs, lambda P, nf: np.repeat(nf, len(P), 0)
+    b = p["box"]; c, r = (np.array(b[:3]) + b[3:]) / 2, (np.array(b[3:]) - b[:3]) / 2 + 0.01
+    return [(b[:3], b[3:])], lambda P, nf: nf + 0.5 * ((P - c) / r) ** 3
+
+
+def noise(P, seed=0):
+    q = np.floor(P).astype(np.int64); h = (q[:, 0] * 73856093 ^ q[:, 1] * 19349663 ^ q[:, 2] * 83492791 ^ seed * 2654435761) & 0xffffffff
+    h = (h ^ h >> 13) * 1274126177 & 0xffffffff; return ((h ^ h >> 16) & 0xffff) / 65535
+
+
+def build(spec):
+    parts, groups, poses = expand(spec); den = spec.get("density", 3); pals = {k: np.array([rgb(c) for c in v]) for k, v in spec["palettes"].items()}
+    faces = []; els = []; L = np.array([0, 0.8, 0.6]); allb = []
+    for i, p in enumerate(parts):
+        bs, nrm = solids(p); allb += [(p.get("group"), i, np.array(a, float), np.array(b, float), nrm) for a, b in bs]
+    lo, hi = np.array([b[2] for b in allb]), np.array([b[3] for b in allb]); grp = np.array([str(b[0]) for b in allb]); own = np.array([b[1] for b in allb])
+    def covered(P, mask):                                  # which points are inside any of the masked boxes
+        o = np.zeros(len(P), bool)
+        for a, b in zip(lo[mask], hi[mask]): o |= ((P > a) & (P < b)).all(1)
+        return o
+    for g, i, a, b, nrm in allb:
+        p = parts[i]; el = {"from": [round(float(v), 3) for v in a], "to": [round(float(v), 3) for v in b], "faces": {}, "_g": g}; els.append(el)
+        assert min(el["from"]) >= -16 and max(el["to"]) <= 32, (p["name"], el["from"], el["to"])
+        for name, (ax, sg) in F.items():
+            u, v = {0: (2, 1), 1: (0, 2), 2: (0, 1)}[ax]; w, h = max(1, round((b[u] - a[u]) * den)), max(1, round((b[v] - a[v]) * den))
+            s, t = np.meshgrid((np.arange(w) + 0.5) / w, (np.arange(h) + 0.5) / h); s, t = s.ravel(), t.ravel(); P = np.zeros((w * h, 3)); P[:, ax] = b[ax] if sg > 0 else a[ax]
+            P[:, u] = b[u] - s * (b[u] - a[u]) if name in ("north", "east") else a[u] + s * (b[u] - a[u])
+            P[:, v] = (a[v] + t * (b[v] - a[v])) if name == "up" else b[v] - t * (b[v] - a[v])
+            nf = np.zeros((1, 3)); nf[0, ax] = sg; same = grp == str(g)
+            if covered(P + nf * 0.02, same).all(): continue
+            N = nrm(P, nf); N = N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-6) * 0.8 + nf * 0.2
+            k = p.get("base", 0.55) + p.get("light", 0.34) * (N @ L)
+            for d, amt in ((0.5, 0.12), (1.2, 0.09)): k -= amt * covered(P + (N + nf) * d * 0.6, same & (own != i))     # dark where parts meet
+            if p.get("fur"):
+                q = P * den; q[:, 1] = q[:, 1] / 2.5 + 7 * noise(np.stack([q[:, 0], 0 * q[:, 0], q[:, 2]], 1), 3); r = noise(q, 1); k += p["fur"] * ((r > 0.8) * 1.0 - (r < 0.2))
+            pal = pals[p["pal"]]; col = pal[np.clip(np.round(k * (len(pal) - 1)), 0, len(pal) - 1).astype(int)].copy()
+            for q in spec.get("decals", []):
+                base = p["name"][:-2] if p["name"].endswith("_m") else p["name"]
+                if p["name"] not in q["on"] and not (base in q["on"] and base != p["name"]): continue
+                (c0, c1), _, (dax, dsg) = VIEW[q["from"]]; ok = N[:, dax] * dsg > q.get("facing", 0.12)
+                if not ok.any(): continue
+                m = np.zeros(len(P), bool)
+                for mir in ((False, True) if q.get("mirror") else (p["name"] != base,)):
+                    R = P[:, [c0, c1]].copy()
+                    if mir and c0 == 0: R[:, 0] = 16 - R[:, 0]
+                    if "poly" in q: m |= inside(R, q["poly"])
+                    elif "oval" in q: x, y, rx, ry = q["oval"]; m |= ((R[:, 0] - x) / rx) ** 2 + ((R[:, 1] - y) / ry) ** 2 <= 1
+                    else: m |= segdist(R[:, 0], R[:, 1], q["line"]) <= q.get("w", 0.35) / 2
+                m &= ok; dp = pals[q["pal"]]; lv = k + q.get("level", 0) if "at" not in q else np.full(len(P), q["at"])
+                col[m] = dp[np.clip(np.round(lv * (len(dp) - 1)), 0, len(dp) - 1).astype(int)][m]
+            f = {"_c": col.reshape(h, w, 3)}; el["faces"][name] = f; faces.append(f)
+    els = [e for e in els if e["faces"]]
+    # ---- pack the faces into one square texture (identical ones share)
+    uniq = {}
+    for f in faces: uniq.setdefault((f["_c"].shape, f["_c"].tobytes()), []).append(f)
+    order = sorted(uniq.values(), key=lambda v: (-v[0]["_c"].shape[0], -v[0]["_c"].shape[1])); n = 32
+    while True:
+        x = y = row = 0; spots = []; fits = True
+        for v in order:
+            h, w = v[0]["_c"].shape[:2]
+            if x + w > n: x, y, row = 0, y + row, 0
+            if w > n or y + h > n: fits = False; break
+            spots.append((x, y)); x += w; row = max(row, h)
+        if fits: break
+        n *= 2
+    T = np.zeros((n, n, 4), np.uint8)
+    for v, (x, y) in zip(order, spots):
+        c = v[0]["_c"]; h, w = c.shape[:2]; T[y:y + h, x:x + w, :3] = c; T[y:y + h, x:x + w, 3] = 255
+        for f in v: f["uv"] = [round(q * 16 / n, 4) for q in (x, y, x + w, y + h)]; f["texture"] = "#0"; del f["_c"]
+    def posed(over):
+        out = []
+        for e in els:
+            e = {**e}; g = e.pop("_g")
+            if g: r = {**groups[g], **over.get(g, {})}; e["rotation"] = {"angle": r["angle"], "axis": r["axis"], "origin": pivot_for(r)}
+            out.append(e)
+        return out
+    return {"": posed({}), **{f"_{k}": posed(v) for k, v in poses.items()}}, Image.fromarray(T, "RGBA")
+
+
+def sheet(models, tex, ref=None, scale=17):
+    from sheet import render
+    ims = []
+    for n, els in models.items():
+        for t, y, p in (("front", 0, 5), ("three-quarter", -35, 12), ("side", -90, 5), ("back", 145, 14)): ims.append((f"{n[1:]} {t}".strip(), render(els, tex, y, p, scale=scale)))
+    W = 4; rows = [ims[i:i + W] for i in range(0, len(ims), W)]; cw = max(i.width for _, i in ims); hs = [max(i.height for _, i in r) + 22 for r in rows]
+    rw = 0
+    if ref is not None: ref = ref.convert("RGBA"); k = min(560 / ref.width, hs[0] / ref.height); ref = ref.resize((int(ref.width * k), int(ref.height * k))); rw = ref.width
+    out = Image.new("RGB", (rw + cw * W, sum(hs)), (46, 48, 56)); d = ImageDraw.Draw(out); y = 0
+    if ref is not None: out.paste(ref, (0, 0), ref)
+    for r, h in zip(rows, hs):
+        for i, (t, im) in enumerate(r): out.paste(im, (rw + i * cw + (cw - im.width) // 2, y + 20)); d.text((rw + i * cw + 6, y + 4), t, fill=(220, 220, 220))
+        y += h
+    return out
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("spec"); ap.add_argument("--ref"); ap.add_argument("--out", required=True); ap.add_argument("--bake"); a = ap.parse_args()
+    spec = load(a.spec); models, tex = build(spec); n = spec["name"]; os.makedirs(a.out, exist_ok=True)
+    sheet(models, tex, Image.open(a.ref) if a.ref else None).save(f"{a.out}/{n}_sheet.png"); print(n, {k or "stand": len(v) for k, v in models.items()}, "boxes, texture", tex.width)
+    if a.bake:
+        tex.save(f"{a.bake}/{n}.png"); t = spec.get("texture", f"slf:item/{n}")
+        for k, v in models.items():
+            with open(f"{a.bake}/{n}{k}.json", "w", encoding="utf-8", newline="\n") as f: f.write(json.dumps({"credit": "SLF.Mine", "textures": {"0": t, "particle": t}, "elements": v}) + "\n")

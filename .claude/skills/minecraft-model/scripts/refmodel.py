@@ -202,7 +202,7 @@ def held(T, s, rot, at, turn, grip, size):
 
 
 def display(spec, b):
-    """All display poses. pose "handheld" (swords, axes, daggers; `size` relative to a vanilla handheld item) or "spear"
+    """All display poses. pose "handheld" (swords, axes, daggers; `size` relative to a vanilla handheld item, or [third, first person]) or "spear"
     (`size` = [third, first person] scale; the vanilla spear pose, so its own jab and charge animations fit)."""
     f = lambda r, t, s: {"rotation": [round(v, 3) for v in r], "translation": [round(float(v), 3) for v in t], "scale": [round(s, 4)] * 3}
     P = np.array([q for e in b["elements"] for q in (e["from"], e["to"])], float); lo, hi = P.min(0), P.max(0); mid = (lo + hi) / 2; big = (hi - lo).max(); g = b["grip"]
@@ -213,7 +213,7 @@ def display(spec, b):
             out[ctx + "_righthand"] = f(r, t, size); out[ctx + "_lefthand"] = f([r[0], -r[1], -r[2]], [T[0] - off[0], t[1], t[2]], size)
     else:
         for ctx, T, s, rot, tilt, yaw in (("thirdperson", [0, 4, .5], .85, [0, -90, 55], 0, 0), ("firstperson", [1.13, 3.2, 1.13], .68, [0, -90, 25], 12, 10)):
-            size = s * spec["size"]; r = [rot[0], rot[1] + yaw, rot[2] - 45 + tilt]
+            z = spec["size"]; size = s * (z if isinstance(z, (int, float)) else z[ctx == "firstperson"]); r = [rot[0], rot[1] + yaw, rot[2] - 45 + tilt]
             t = np.array(T) + s * (R(rot) @ (np.array([3.0, 3, 8]) - C)) - size * (R(r) @ (np.array(g) - C)); y = r[1] + 180; o = [r[0], y - 360 if y > 180 else y, -r[2]]
             if spec.get("edge", "down") == "up": r, o = o, r   # +x (the viewer's right in the spec) is the sharp side
             out[ctx + "_righthand"], out[ctx + "_lefthand"] = f(o, t, size), f(r, t, size)
