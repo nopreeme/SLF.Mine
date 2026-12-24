@@ -2,6 +2,7 @@
 
 Needs a dedicated server jar and a Java runtime that can run it:
 
+    SLF_PORT, SLF_RCON_PORT   other ports, to run parts of the suite side by side (each with its own server folder)
     SLF_MC_SERVER_DIR   folder containing server.jar (a scratch folder; a world is created and deleted inside it)
     SLF_JAVA            path to the java executable (default: "java")
 
@@ -14,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mcbot import Bot, Rcon
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PORT, RCON_PORT, RCON_PASSWORD = 25599, 25575, "slftest"
+PORT, RCON_PORT, RCON_PASSWORD = int(os.environ.get("SLF_PORT", 25599)), int(os.environ.get("SLF_RCON_PORT", 25575)), "slftest"
 PROPERTIES = f"""server-ip=127.0.0.1
 server-port={PORT}
 online-mode=false

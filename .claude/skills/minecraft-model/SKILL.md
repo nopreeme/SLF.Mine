@@ -1,0 +1,82 @@
+---
+name: minecraft-model
+description: Turns reference images (anime shots, manga, concept art) into finished Minecraft Java 26.2 models for this pack - 3D weapons, mobs and enemies, worn armour, with their textures and icons. Use it whenever someone wants to make, remake or improve how a weapon, tool, mob, boss, enemy, mask or armour set looks, or hands over a picture and wants it in the game.
+---
+
+# Reference image to Minecraft model
+
+The bar: someone who knows the series names the thing at a glance, from a screenshot of the real game. A model that only
+"has the right colours" is not done.
+
+The method is the same for everything: **trace the art, let the scripts build and paint, compare side by side, fix, repeat,
+then look at it in the real client.** Never place boxes by eye from memory.
+
+| Making | Script | Spec to copy from (`tools/ref_models/`) |
+|---|---|---|
+| Weapon or tool, seen flat in the art | `refmodel.py` | `togetsu.json` (traced, colours from the art) |
+| Weapon nobody has drawn | `refmodel.py` | `ravenous_serpent_spear.json` (designed, painted by the light) |
+| Mob, creature, anything rounded | `mobmodel.py` | `vorpal_bunny.json`, `mud_frog.json` |
+| Worn armour | `armorpaint.py` | `splitblade.json` |
+
+Scripts are in `.claude/skills/minecraft-model/scripts/` (Python with numpy and Pillow); each explains its options at the top.
+
+## Steps
+
+1. **Get the art.** Use the user's picture, or `getref.py --search <word>` and `getref.py "<File>.png"` for the wiki. Run it
+   in the scratchpad: the art is not ours, so it never goes in the repo. Look at it full size. If there are several, choose
+   the one that shows the whole thing with the least angle, and use the others for the back and the colours.
+2. **Read it before tracing.** Write down the three or four things that make it recognisable (Togetsu: the crescent, the
+   notch, the seam, the red bead). These must survive at game size. Everything else is optional.
+3. **Trace it.** `grid.py ref.png out.png x0 y0 x1 y1 50 1.8` shows a crop with coordinates in the picture's own pixels.
+   Copy the outlines into a spec, back to front. `grid.py ref.png out.png --spec spec.json` lays them over the art: check
+   it before building, as an outline that is off here is off for good.
+4. **Build.** `<script> spec.json --ref ref.png --out <scratch>` writes a sheet with the reference beside the model from
+   several sides. Open it and go through the checklist.
+5. **Fix and rebuild** until the checklist passes. Expect three to five rounds.
+6. **Bake and wire in** (below), then check in the real client, then run the tests.
+
+## Checklist, with the sheet open
+
+- Squint: is the silhouette the same as the reference? Is each of the recognisable things there?
+- Thickness: turned 40 degrees, does it have depth, a thinner edge, a rounder grip? Flat sheets look like stickers.
+- Colour: four to six steps from dark to light in each palette, the dark ones shifted towards blue or purple and not just
+  black. Sample the art; its shadows are part of the design.
+- Faces: eyes are big enough to read (at least 5 texels across), with a dark rim and a white glint.
+- Symmetric things are symmetric: same number of texels each side of the middle.
+- No stray texels, no colour leaking round a corner (raise that decal's `facing`), no camouflage from too much `fur`.
+- The back is designed too. Players see the back of armour and mobs most of the time.
+- The 32x32 icon can be told apart from its neighbours in the hotbar.
+
+## What the scripts cannot decide
+
+- **No art exists:** design it from what it is made of in the story, say so in the spec's `source`, and show it to the user
+  before calling it final.
+- **Texel size:** weapons about 0.5 units, armour `res` 4, mobs `density` 3. They are close to each other on purpose; keep it so.
+- **Size limit:** coordinates must stay in -16..32, so 48 units at most. For a long spear make the texels finer and the shaft
+  longer; do not just enlarge the head.
+- **Box count:** about 350 for a held weapon and 200 for a mob. Several mobs are on screen at once.
+- **Armour is painted on boxes.** The game draws only the body's own shape for chest, legs and boots. Only the head slot can
+  be a real 3D model: give the helmet no `asset_id` and an item model.
+
+## Wiring in
+
+Add `--bake tools/ref_models/baked`. The generators read the baked files, so the pack builds without the art:
+
+- **Weapon in the weapons pack:** name the spec like the weapon in `weapons/tools/java_build.py`. A baked file replaces the old
+  cube version by itself. Rebuild: `cd weapons/tools && python java_build.py`. An off-hand twin is a small spec with `extends`.
+- **Mob:** add it to `MOB_TEXTURES`, `HURT_MODELS` and the models in `tools/gen_mob_models.py`, then run that. The red hurt copy is
+  made there. A `leap` pose becomes `<name>_leap`.
+- **Armour:** `tools/gen_armor.py`, one block per set.
+- Change the spec and bake again; never edit generated files. A texture polished by hand can be saved over the baked PNG,
+  but the next bake would overwrite it, so say so in the spec's `source`.
+
+## The real client
+
+`tests/live/client/README.md` has the setup. `game.py start`, then `scenes.py held` (list weapons in `HELD`), `mobs` (`CLOSE_UPS`),
+`armor` (`ARMOUR_SETS`), `flash` (hurt look). After a change: `game.py reload`. Look for:
+
+- First person: the whole weapon is on screen and clear of the crosshair. Set `size` to `[third, first person]`.
+- Third person: the hand is on the grip (`grip` in the spec), the edge faces the right way (`edge`).
+- The game darkens side faces, so whites turn grey: judge brightness here, not on the sheet.
+
+Finish with `python3 -m unittest discover -s tests -p 'test_*.py'`, and show the user the reference beside the in-game shot.

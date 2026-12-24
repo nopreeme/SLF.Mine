@@ -227,7 +227,7 @@ def item_model(spec, b, texture):
 
 def load(path):
     """A spec; {"extends": "other.json", ...} takes everything it does not set from the other one (palettes merge)."""
-    s = json.load(open(path, encoding="utf-8"))
+    s = json.loads(Path(path).read_text(encoding="utf-8"))
     if "extends" in s:
         o = load(Path(path).parent / s.pop("extends")); s["palettes"] = {**o["palettes"], **s.get("palettes", {})}; s = {**o, **s}
     return s

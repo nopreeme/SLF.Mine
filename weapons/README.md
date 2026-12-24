@@ -69,6 +69,9 @@ cd weapons/tools
 python java_build.py
 ```
 
+Togetsu is no longer made from cubes in `mp.py`: it is traced from the anime art with the `minecraft-model` skill, and
+`java_build.py` takes the finished model from `tools/ref_models/baked`. Any other weapon baked there is picked up the same way.
+
 Needs Python 3 with `numpy` and `Pillow`. The build deletes and recreates `java_out/` (the `.zip` files it also writes are git-ignored).
 
 | File | Purpose |

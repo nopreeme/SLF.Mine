@@ -1,0 +1,61 @@
+"""The models made from reference art (tools/ref_models): what is baked is what the specs give, and the pack uses it."""
+import json, sys, unittest
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+SPECS, BAKED = ROOT / "tools" / "ref_models", ROOT / "tools" / "ref_models" / "baked"
+sys.path.insert(0, str(ROOT / ".claude" / "skills" / "minecraft-model" / "scripts"))
+try:
+    import numpy  # noqa: F401
+except ImportError:
+    numpy = None
+
+
+def same(a, b): return a.size == b.size and a.convert("RGBA").tobytes() == b.convert("RGBA").tobytes()
+
+
+@unittest.skipUnless(numpy, "needs numpy")
+class RefModels(unittest.TestCase):
+    """Specs coloured from the art itself (paint "ref", like Togetsu) can't be rebuilt here: the art is not in the repo."""
+
+    def test_mobs_match_their_specs(self):
+        import mobmodel, refmodel
+        for n in ("vorpal_bunny", "mud_frog"):
+            models, tex = mobmodel.build(refmodel.load(SPECS / f"{n}.json"))
+            self.assertTrue(same(tex, Image.open(BAKED / f"{n}.png")), f"{n}: bake again")
+            for pose, els in models.items():
+                self.assertEqual(json.loads(json.dumps(els)), json.loads((BAKED / f"{n}{pose}.json").read_text())["elements"], n + pose)
+
+    def test_designed_weapons_match_their_specs(self):
+        import refmodel
+        n = "ravenous_serpent_spear"; spec = refmodel.load(SPECS / f"{n}.json"); b = refmodel.build(spec)
+        self.assertTrue(same(b["texture"], Image.open(BAKED / f"{n}.png")), "bake again")
+        self.assertEqual(json.loads(json.dumps(refmodel.item_model(spec, b, spec["texture"]))), json.loads((BAKED / f"{n}.json").read_text()))
+
+    def test_armour_matches_its_spec(self):
+        import armorpaint
+        spec = json.loads((SPECS / "splitblade.json").read_text())
+        for im, layer in zip(armorpaint.build(spec), ("humanoid", "humanoid_leggings")):
+            self.assertTrue(same(im, Image.open(BAKED / f"splitblade_{layer}.png")), f"{layer}: bake again")
+
+
+class InThePack(unittest.TestCase):
+    def test_models_stay_inside_the_games_limits(self):
+        for f in BAKED.glob("*.json"):
+            for e in json.loads(f.read_text())["elements"]:
+                self.assertTrue(all(-16 <= v <= 32 for v in e["from"] + e["to"]), (f.name, e["from"], e["to"]))
+                self.assertTrue(all(0 <= v <= 16 for q in e["faces"].values() for v in q["uv"]), f.name)
+
+    def test_the_pack_has_the_baked_textures(self):
+        rp, wp = ROOT / "resource_pack/assets/slf/textures", ROOT / "weapons/java_out/SLF_Weapons_ResourcePack/assets/slf/textures/item"
+        for baked, used in (("vorpal_bunny", rp / "item/vorpal_bunny.png"), ("mud_frog", rp / "item/mud_frog.png"),
+                            ("ravenous_serpent_spear", rp / "item/ravenous_serpent_spear_in_hand.png"),
+                            ("splitblade_humanoid", rp / "entity/equipment/humanoid/splitblade.png"),
+                            ("togetsu", wp / "togetsu.png"), ("togetsu_twin", wp / "togetsu_twin.png")):
+            self.assertTrue(same(Image.open(BAKED / f"{baked}.png"), Image.open(used)), f"{baked}: run its generator")
+
+
+if __name__ == "__main__":
+    unittest.main()
