@@ -79,6 +79,10 @@ class InThePack(unittest.TestCase):
             faces = sum(len(e["faces"]) for e in json.loads(f.read_text())["elements"])
             self.assertLessEqual(faces, 800 if f.stem.startswith(BOSSES) else 550 if f.stem.startswith(mobs) else 520, f.name)
 
+    def test_bosses_stay_light_as_a_whole(self):
+        for mob in ("mud_digger", "ravenous_snake_head", "ravenous_snake_tail"):
+            self.assertLessEqual(sum(len(e["faces"]) for f in BAKED.glob(f"{mob}_*.json") for e in json.loads(f.read_text())["elements"]), 850, mob)
+
     def test_the_pack_has_the_baked_textures(self):
         rp, wp = ROOT / "resource_pack/assets/slf/textures", ROOT / "weapons/java_out/SLF_Weapons_ResourcePack/assets/slf/textures/item"
         for baked, used in (*((n, rp / f"item/{n}.png") for n in MOBS), ("goblin_axe", rp / "item/goblin_axe_in_hand.png"),

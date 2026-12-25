@@ -295,7 +295,7 @@ def build(spec):
     if rig:                                                # one model per bone, not turned, its pivot in the middle
         out = {}
         for b, v in rig["bones"].items():
-            es = posed({v["group"]: {"angle": 0}} if "group" in v else {}, b); d = [8 - q for q in v["pivot"]]
+            es = posed({v["group"]: {"angle": 0}} if "group" in v else {}, b); d = [8 - q for q in v.get("center", v["pivot"])]
             mv = lambda q: [round(x + y, 3) for x, y in zip(q, d)]
             if es: out["_" + b] = [{**e, "from": mv(e["from"]), "to": mv(e["to"]), **({"rotation": {**e["rotation"], "origin": mv(e["rotation"]["origin"])}} if e.get("rotation", {}).get("angle") else {})} for e in es]
             for e in out.get("_" + b, ()):

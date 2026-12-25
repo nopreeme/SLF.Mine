@@ -1,14 +1,8 @@
-# Summons the snake's visible body at the ravager: the head on its reared-up neck (seg0), seven body segments, the tail (seg8).
-# mob/boss/ravenous_snake/tick keeps them following each other every tick, so the body slithers after the head. Models:
-# tools/ref_models/ravenous_snake_*.json. Each part is turned 180 degrees (left_rotation) because an item display shows a model's
-# back as its front. Lengthwise every part has the same scale, 1.5, so the scales and belly bands run on from one to the next
-# (1.5 blocks apart = 4 bands); only the thickness changes, fullest in the middle.
-summon minecraft:item_display ~ ~ ~ {Tags:["slf.snake_part","slf.part2","slf.seg0"],teleport_duration:2,item_display:"none",item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"slf:ravenous_snake_head"}},transformation:{left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f],translation:[0f,2.25f,0f],scale:[1.5f,1.5f,1.5f]}}
-summon minecraft:item_display ~ ~ ~ {Tags:["slf.snake_part","slf.part2","slf.seg1"],teleport_duration:2,item_display:"none",item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"slf:ravenous_snake_body"}},transformation:{left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f],translation:[0f,0.689f,0f],scale:[1.575f,1.575f,1.5f]}}
-summon minecraft:item_display ~ ~ ~ {Tags:["slf.snake_part","slf.part2","slf.seg2"],teleport_duration:2,item_display:"none",item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"slf:ravenous_snake_body"}},transformation:{left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f],translation:[0f,0.748f,0f],scale:[1.71f,1.71f,1.5f]}}
-summon minecraft:item_display ~ ~ ~ {Tags:["slf.snake_part","slf.part2","slf.seg3"],teleport_duration:2,item_display:"none",item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"slf:ravenous_snake_body"}},transformation:{left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f],translation:[0f,0.788f,0f],scale:[1.8f,1.8f,1.5f]}}
-summon minecraft:item_display ~ ~ ~ {Tags:["slf.snake_part","slf.part2","slf.seg4"],teleport_duration:2,item_display:"none",item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"slf:ravenous_snake_body"}},transformation:{left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f],translation:[0f,0.788f,0f],scale:[1.8f,1.8f,1.5f]}}
-summon minecraft:item_display ~ ~ ~ {Tags:["slf.snake_part","slf.part2","slf.seg5"],teleport_duration:2,item_display:"none",item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"slf:ravenous_snake_body"}},transformation:{left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f],translation:[0f,0.735f,0f],scale:[1.68f,1.68f,1.5f]}}
-summon minecraft:item_display ~ ~ ~ {Tags:["slf.snake_part","slf.part2","slf.seg6"],teleport_duration:2,item_display:"none",item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"slf:ravenous_snake_body"}},transformation:{left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f],translation:[0f,0.656f,0f],scale:[1.5f,1.5f,1.5f]}}
-summon minecraft:item_display ~ ~ ~ {Tags:["slf.snake_part","slf.part2","slf.seg7"],teleport_duration:2,item_display:"none",item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"slf:ravenous_snake_body"}},transformation:{left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f],translation:[0f,0.578f,0f],scale:[1.32f,1.32f,1.5f]}}
-summon minecraft:item_display ~ ~ ~ {Tags:["slf.snake_part","slf.part2","slf.seg8"],teleport_duration:2,item_display:"none",item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"slf:ravenous_snake_tail"}},transformation:{left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f],translation:[0f,2.25f,0f],scale:[1.5f,1.5f,1.5f]}}
+# Gives the snake its visible body, at it: the head on its reared-up neck (seg0, six moving parts), seven coils (seg1-seg7) and the tail
+# with its seven petals (seg8). tick keeps them following each other, so the body slithers after the head. All made by tools/gen_mob_anim.py from
+# tools/ref_models/ravenous_snake_*.json. What is left of an earlier one goes first.
+kill @e[tag=slf.snake_part]
+function slf:mob/rig/ravenous_snake_head/body
+function slf:mob/rig/ravenous_snake_coils/body
+function slf:mob/rig/ravenous_snake_tail/body
+scoreboard players set @e[tag=slf.main_ravenous_snake_head] slf.hurt 0

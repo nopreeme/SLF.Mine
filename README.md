@@ -296,10 +296,12 @@ Area bosses guard the way between zones. One of each exists at a time, with a bo
 ### The Ravenous Snake — the Rampant Forest
 
 A giant snake built from 3D models: it rears up on a pale banded belly, with a scaled green head, yellow eyes, a crown of
-white hair and two locks tied with red beads. Its long body slithers after the head. Up close its mouth opens to bite.
+white hair and two locks tied with red beads. Its long body slithers after the head. Up close it rears back, unfolds its
+fangs and strikes. When it dies it rolls over and bursts into light.
 
 - Level 15, 150 health, bite 6. Recommended: level 10, a party of three
-- Every 5 seconds the white tuft on its tail opens like a flower and leaves a pool of **poison** that lasts 30 seconds — it is still on you after the fight
+- Every 5 seconds a purple ring appears around its tail; about a second later the white tuft opens like a flower and fills the ring with
+  **poison**. It lasts 30 seconds — it is still on you after the fight
 - Appears in forests near players of level 8–25 (2% a minute), or when you accept *The Rampant Forest Guardian*
 - Reward: its level in EXP + 300. Drops the **Ravenous Fang** (貪食の牙, always), **Devourer's Scale** (1–2), **Python White Hair**
   (50%), 5–8 Mahni Purses
@@ -308,13 +310,14 @@ white hair and two locks tied with red beads. Its long body slithers after the h
 ### The Mud Digger — the Diremarsh
 
 A chimera with a shark's head, fins and tail, a mole's body on long webbed legs, and catfish whiskers. It snaps its jaws
-at anyone close, and while it is dug in little more than its dorsal fin shows above the mud.
+at anyone close, and while it is dug in little more than its dorsal fin shows above the mud: watch where it goes.
 
 - Level 25, 400 health, bite 9. A party of 3–4 is strongly recommended
-- **Dives and bursts:** 8 seconds above ground, then it dives (it cannot be hurt underground) and 3 seconds later
-  bursts out beside its target, ramming everyone within 3 blocks. Alone, you are always the target
-- **Phase 2** (below 20% health): it dives underground and sets off a quake that paralyses everyone standing in the
-  mud, then bursts up from the mud under a **random player**, ramming them and launching them high into the air
+- **Dives and bursts:** 8 seconds above ground, then it dives (it cannot be hurt underground) and its fin comes
+  after its target. A red ring shows where it will come up; when it is full, a second later, it bursts out and rams everyone still in the
+  ring. Alone, you are always the target
+- **Phase 2** (below 20% health): it roars, dives and sets off a quake that paralyses everyone standing in the
+  mud, then bursts up right under a **random player**, ramming them and launching them high into the air
 - Appears in swamps near players of level 14–30 (2% a minute), or when you accept *Path to Thirdrema*
 - Reward: its level in EXP + 800. Drops **Mud Digger Tooth** (1–3), **Digger Hide** (1–2), 10–15 Mahni Purses
 
@@ -593,7 +596,8 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_test_commands.py` | Give commands, kits, class setups and the test menu |
 | `tools/gen_item_docs.py` | `ITEMS.md` |
 | `tools/gen_mob_models.py` | Mob bodies and heads, and the newer item icons |
-| `tools/gen_mob_anim.py` | Smooth mob movement (`mob/rig`), from the `"rig"` part of a mob's file in `tools/ref_models`. Goblins, Redcaps and orcs |
+| `tools/gen_mob_anim.py` | Smooth mob movement (`mob/rig`), from the `"rig"` part of a mob's file in `tools/ref_models`. Goblins, Redcaps, orcs, the Mud Digger and the Ravenous Snake |
+| `tools/gen_effects.py` | Attack effects (`slf:fx/*`): warning rings, cracks, shock waves, splashes, poison pools |
 | `tools/gen_weapon_models.py` | The main pack's weapons: 3D in the hand, an icon in the inventory |
 | `tools/ref_models/*.json` | Every weapon, mob and armour set drawn for the packs, from reference art where there is any. Baked by the `minecraft-model` skill (`.claude/skills/minecraft-model/SKILL.md`) into `tools/ref_models/baked`, where the generators above and below pick them up |
 | `tools/gen_skill_passives.py` | Skill bonuses and `SKILL_EFFECTS.md` |

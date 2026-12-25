@@ -258,8 +258,10 @@ def spear_in_hand():
 # The models a mob wears or is drawn with; each gets a "<name>_hurt" twin drawn with red copies of its textures.
 BONES = ("_body", "_head", "_arm", "_arm_m", "_leg", "_leg_m")                    # split into moving parts (tools/gen_mob_anim.py)
 POSES = {"goblin": BONES, "red_hat_goblin": BONES, "orc": BONES, "vorpal_bunny": ("", "_leap"), "mud_frog": ("", "_leap"),
-         # the bosses (mob/boss/ravenous_snake, mud_digger): mouth open; the tail open like a flower; two steps
-         "ravenous_snake_head": ("", "_bite"), "ravenous_snake_body": ("",), "ravenous_snake_tail": ("", "_open"), "mud_digger": ("", "_a", "_b", "_bite")}
+         # the bosses, in parts too (mob/boss/ravenous_snake, mud_digger)
+         "ravenous_snake_head": ("_neck", "_head", "_jaw", "_tongue", "_fang", "_lfang"), "ravenous_snake_body": ("",),
+         "ravenous_snake_tail": ("_tail", "_t1", "_t2", "_t2_m", "_t3", "_t3_m", "_fan", "_fan_m"),
+         "mud_digger": ("_body", "_head", "_jaw", "_fore", "_fore_m", "_hind", "_hind_m", "_tail")}
 HURT_MODELS = tuple(n + p for n, ps in POSES.items() for p in ps)
 MOB_TEXTURES = {n: (lambda n=n: baked_texture(n)) for n in POSES}
 

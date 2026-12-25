@@ -19,6 +19,7 @@ execute if entity @e[tag=slf.snake_part,limit=1] run function slf:mob/boss/raven
 execute if entity @e[tag=slf.digger_part,limit=1] run function slf:mob/boss/mud_digger/tick
 execute if entity @e[tag=slf.mob_body,limit=1] run function slf:mob/body/tick
 execute as @e[tag=slf.flash_mob] run function slf:mob/flash/check
+execute if entity @e[tag=slf.fx,limit=1] run function slf:fx/tick
 
 # --- Class selection ---
 # Trigger-based (alignment_choice + admin direct grants)

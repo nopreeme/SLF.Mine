@@ -1,7 +1,0 @@
-{
- "parent": "slf:item/mud_digger_bite",
- "textures": {
-  "0": "slf:item/mud_digger_hurt",
-  "particle": "slf:item/mud_digger_hurt"
- }
-}

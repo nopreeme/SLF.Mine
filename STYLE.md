@@ -49,18 +49,21 @@ A hit should read from across a field:
 3. **Strike** in 2 ticks. The damage lands here, not before.
 4. **Settle** slowly, 8 to 12 ticks.
 
-Heavy things are slower and hold longer, but strike just as fast. Six or seven moving parts for a mob.
+Heavy things are slower and hold longer, but strike just as fast. Six or seven moving parts for a mob, more for a boss.
 
 ## 5. Effects
 
 - **Warn on the ground first**: a ring or line shows where a big attack will land, for as long as the wind-up.
 - **Then hit big and short**: a flash, cracks or a shock ring, gone within a second or two.
 - The colour says who did it: earth is brown and gold, poison purple, magic aqua, danger red.
+- Whoever has left the ring when it is full is not hit. That makes a boss fair, and the ring worth looking at.
 - Same pixels as everything else. Prefer one drawn shape to a hundred particles.
+
+Effects are drawn by `tools/gen_effects.py`; start one with `/function slf:fx/<name>`.
 
 ## 6. Limits
 
-At most 550 faces for a mob, 520 for a weapon (most need 80 to 250) and 800 for each boss model. A test checks this.
+At most 550 faces for a mob, 520 for a weapon (most need 80 to 250) and 850 for a boss. A test checks this.
 
 ## Making something
 

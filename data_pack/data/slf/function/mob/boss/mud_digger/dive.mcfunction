@@ -1,6 +1,7 @@
-# Runs as the Mud Digger: it dives underground and vanishes (it can't be hurt while under).
+# Runs as the Mud Digger: it rears up and plunges into the ground (mob/rig/mud_digger/dive), where it can't be hurt. The ground
+# breaks 12 ticks later (slam).
 tag @s add slf.dug
 data merge entity @s {Invulnerable:1b,NoAI:1b,CustomNameVisible:0b}
-particle minecraft:block{block_state:"minecraft:mud"} ~ ~0.5 ~ 1.5 0.5 1.5 0.2 80
-playsound minecraft:block.mud.break hostile @a[distance=..32] ~ ~ ~ 2 0.5
-execute if entity @s[tag=slf.phase2] run function slf:mob/boss/mud_digger/quake
+scoreboard players set @e[tag=slf.main_mud_digger] slf.pose 3
+scoreboard players set @e[tag=slf.main_mud_digger] slf.frame 0
+playsound minecraft:entity.ravager.stunned hostile @a[distance=..32] ~ ~ ~ 2 0.5

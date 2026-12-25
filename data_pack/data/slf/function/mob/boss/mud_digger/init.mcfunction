@@ -1,5 +1,5 @@
-# Runs as the freshly summoned ravager: the Mud Digger's invisible, silent hitbox. What players see is one 3D model
-# (an item display) riding on it: shark head, whiskers and fins on a long-legged mole body (tools/ref_models/mud_digger.json).
+# Runs as the freshly summoned ravager: the Mud Digger's invisible, silent hitbox. What players see is a 3D body
+# in eight moving parts (item displays) that follows it: shark head, whiskers and fins on a long-legged mole body (tools/ref_models/mud_digger.json).
 # Design doc V9: "Solo Killer", area boss of the Diremarsh, a party of 3-4 strongly recommended.
 tag @s add slf.mob
 tag @s add slf.area_boss
@@ -21,5 +21,4 @@ data modify storage slf:mob name set value "Mud Digger"
 data modify storage slf:mob color set value "dark_green"
 function slf:mob/apply_stats with storage slf:mob
 function slf:mob/level_tags
-scoreboard players set @s slf.pose 0
 function slf:mob/boss/mud_digger/body

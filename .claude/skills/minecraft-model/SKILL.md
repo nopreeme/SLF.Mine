@@ -90,9 +90,12 @@ Add `--bake tools/ref_models/baked`. The generators read the baked files, so the
   fight, twice a pose-swapped mob, so keep to six or seven bones. Film it in the client: stills hide jerks.
   Hold the weapon with `{"follow": "arm_m", "carry": <the hand>, "angle": ...}` in `groups`, so it sits in the fist, and list its
   parts under the arm's bone. A variant (`extends`) keeps the movements; its new parts say `"bone": "head"`.
-- **Boss:** it has its own folder in `mob/boss`: `body` summons the displays, `tick` keeps them on the hitbox, and
-  `ravenous_snake/mouth` or `mud_digger/step` picks the pose. When a new body replaces an old one, `rebuild` swaps it on bosses
-  that already exist. A model much longer than its hitbox must sit further back, or its head ends up inside the player.
+- **Boss:** it has its own folder in `mob/boss`. Give it a `"rig"` too and add it to `BOSSES` in `tools/gen_mob_anim.py`, which also
+  starts an effect or a hit at a given tick (`run`). `body` summons the parts, `tick` keeps them on the hitbox, `act` picks the
+  movement, `gone` lets it fall. One boss may have eight parts and more: there is only one at a time.
+- **Attack effects:** `tools/gen_effects.py` draws them and `slf:fx/<name>` starts one. First a warning ring as big as the attack, for
+  as long as the wind-up, then the burst; whoever has left the ring is not hit. When a new body replaces an old one, raise `VERSION` there and in
+  `tick`: `rebuild` then swaps it on bosses that already exist. A model much longer than its hitbox must sit further back, or its head ends up inside the player.
 - **Armour:** `tools/gen_armor.py`, one block per set.
 - Change the spec and bake again; never edit generated files. A texture polished by hand can be saved over the baked PNG,
   but the next bake would overwrite it, so say so in the spec's `source`.

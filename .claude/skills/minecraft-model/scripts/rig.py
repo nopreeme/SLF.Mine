@@ -5,7 +5,10 @@ glides it from one position to the next instead of swapping whole bodies.
 
 A spec with "rig" is built by mobmodel.py as one model per bone, its pivot in the middle of the model:
   "bones": {name: {"pivot": [x, y, z], "parent": bone, "parts": [part names], "group": the group it replaces}}
+     "center": [x, y, z] when the part is too long to have its pivot in the middle of its model (which reaches 24 units each way).
+     Without "group" the bone keeps the angle its groups have in the spec, and its keys turn it from there.
      The first bone takes every part no other bone names. A bone with "parts": [] only carries others (the root).
+  "view": [width, height, middle height] of the film strips, for something bigger than a goblin.
   "anims": {name: {"len": ticks, "every": ticks between two steps (or the list of ticks they start at), "loop": true, "keys": {tick: {bone: [pitch, yaw, roll], "bone.move": [x, y, z]}}}}
      Degrees and model units. Pitch forward is positive for a body, negative for an arm or leg. What a key leaves out glides
      between the keys that do name it. In between, `at` draws a smooth curve. One step may not turn a bone by more than about
@@ -51,6 +54,8 @@ def pose(rig, name, t):
         else: out[b] = (R, o + m)
         return out[b]
     for b in rig["bones"]: place(b)
+    for b, v in rig["bones"].items():                      # a model that is not centred on its pivot
+        if "center" in v: R, p = out[b]; out[b] = (R, p + R @ (np.array(v["center"], float) - np.array(v["pivot"], float)))
     return out
 
 
@@ -75,13 +80,14 @@ def assembled(models, rig, name, t):
     now = pose(rig, name, t); return [{**e, "_at": (now[b][0], now[b][1], np.array([8.0, 8, 8]))} for b in rig["bones"] if "_" + b in models for e in models["_" + b]]
 
 
-def strips(spec, models, tex, out, n=10, scale=11):
+def strips(spec, models, tex, out, n=10):
     from sheet import render
+    w, h, mid = spec["rig"].get("view", (24, 30, 12.5)); scale = 264 / w
     for name, a in spec["rig"]["anims"].items():
-        ts = [a["len"] * i / (n if a.get("loop") else n - 1) for i in range(n)]; W, H = 24 * scale, 30 * scale; im = Image.new("RGB", (n * W, 2 * H)); d = ImageDraw.Draw(im)
+        ts = [a["len"] * i / (n if a.get("loop") else n - 1) for i in range(n)]; W, H = 264, int(h * scale); im = Image.new("RGB", (n * W, 2 * H)); d = ImageDraw.Draw(im)
         for i, t in enumerate(ts):
             e = assembled(models, spec["rig"], name, t)
-            for r, yaw in enumerate((-35, -90)): im.paste(render(e, tex, yaw, 8, scale=scale, size=(W, H), center=(8, 12.5, 8)), (i * W, r * H))
+            for r, yaw in enumerate((-35, -90)): im.paste(render(e, tex, yaw, 8, scale=scale, size=(W, H), center=(8, mid, 8)), (i * W, r * H))
             d.text((i * W + 6, 6), f"{name} {t:.1f}", fill=(220, 220, 220))
         im.save(f"{out}/{spec['name']}_{name}.png")
 
