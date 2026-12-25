@@ -295,11 +295,11 @@ Area bosses guard the way between zones. One of each exists at a time, with a bo
 
 ### The Ravenous Snake — the Rampant Forest
 
-A giant snake built from 3D models: a dark crocodile-like head with yellow diamond eyes, a wild white mane tied with
-red beads, an olive body with a cream belly, and a white-plumed tail.
+A giant snake built from 3D models: it rears up on a pale banded belly, with a scaled green head, yellow eyes, a crown of
+white hair and two locks tied with red beads. Its long body slithers after the head. Up close its mouth opens to bite.
 
 - Level 15, 150 health, bite 6. Recommended: level 10, a party of three
-- Every 5 seconds its tail leaves a pool of **poison** that lasts 30 seconds — it is still on you after the fight
+- Every 5 seconds the white tuft on its tail opens like a flower and leaves a pool of **poison** that lasts 30 seconds — it is still on you after the fight
 - Appears in forests near players of level 8–25 (2% a minute), or when you accept *The Rampant Forest Guardian*
 - Reward: its level in EXP + 300. Drops the **Ravenous Fang** (貪食の牙, always), **Devourer's Scale** (1–2), **Python White Hair**
   (50%), 5–8 Mahni Purses
@@ -307,7 +307,8 @@ red beads, an olive body with a cream belly, and a white-plumed tail.
 
 ### The Mud Digger — the Diremarsh
 
-A chimera with a shark's head, fins and tail, a mole's body on long webbed legs, and catfish whiskers.
+A chimera with a shark's head, fins and tail, a mole's body on long webbed legs, and catfish whiskers. It snaps its jaws
+at anyone close, and while it is dug in little more than its dorsal fin shows above the mud.
 
 - Level 25, 400 health, bite 9. A party of 3–4 is strongly recommended
 - **Dives and bursts:** 8 seconds above ground, then it dives (it cannot be hurt underground) and 3 seconds later

@@ -15,7 +15,7 @@ then look at it in the real client.** Never place boxes by eye from memory.
 |---|---|---|
 | Weapon or tool, seen flat in the art | `refmodel.py` | `togetsu.json` (traced, colours from the art) |
 | Weapon nobody has drawn | `refmodel.py` | `ravenous_serpent_spear.json` (designed, painted by the light) |
-| Mob, creature, anything rounded | `mobmodel.py` | `vorpal_bunny.json`, `mud_frog.json`; on two legs with a weapon: `goblin.json`, `orc.json`; a variant of another mob: `red_hat_goblin.json` (`extends`) |
+| Mob, creature, anything rounded | `mobmodel.py` | `vorpal_bunny.json`, `mud_frog.json`; on two legs with a weapon: `goblin.json`, `orc.json`; a variant of another mob: `red_hat_goblin.json` (`extends`); on four legs with a big mouth: `mud_digger.json`; a snake or anything long, in parts that follow each other: `ravenous_snake_head.json`, `_body`, `_tail` |
 | Worn armour | `armorpaint.py` | `splitblade.json` |
 
 Scripts are in `.claude/skills/minecraft-model/scripts/` (Python with numpy and Pillow); each explains its options at the top.
@@ -57,7 +57,11 @@ Scripts are in `.claude/skills/minecraft-model/scripts/` (Python with numpy and 
 - **Face budget:** at most 550 faces for a mob and 520 for a weapon; the scripts print the count and `tests/test_ref_models.py`
   checks it. The scripts already drop buried faces and join the rest, so an over-budget model needs simpler shapes: a bigger
   `step`, or `"soft": 0` on arms and shins. Spend faces on the head and outline, not on limbs. Mobs matter most, since a
-  whole group can be on screen.
+  whole group can be on screen. A boss, of which there is only ever one, may have 800 for each model.
+- **Teeth, hair, webbing:** thin plates with `"flat": true` cost two faces instead of dozens. A few separate teeth of
+  different sizes read as teeth; a full row reads as a white fence.
+- **Long bodies:** lay the parts along z (`"along": "z"`, `"tube"` for a bent neck) and give every part the same scale lengthwise in
+  the game, so that `"scales"` and belly bands run on from one part to the next. Change only the thickness.
 - **Armour is painted on boxes.** The game draws only the body's own shape for chest, legs and boots. Only the head slot can
   be a real 3D model: give the helmet no `asset_id` and an item model.
 
@@ -73,6 +77,9 @@ Add `--bake tools/ref_models/baked`. The generators read the baked files, so the
   feet: translation = scale / 2 - 2.0125 x the zombie's scale. Clear its invisibility once in the client: the body must cover it.
 - **Mob on two legs:** give it the poses `a`, `b`, `raise`, `strike` and the tag `slf.walker`; `mob/body/step` walks and swings it.
   Hold the weapon with `{"follow": "arm_m", "carry": <the hand>, "angle": ...}`, so it stays in the fist in every pose.
+- **Boss:** it has its own folder in `mob/boss`: `body` summons the displays, `tick` keeps them on the hitbox, and
+  `ravenous_snake/mouth` or `mud_digger/step` picks the pose. When a new body replaces an old one, `rebuild` swaps it on bosses
+  that already exist. A model much longer than its hitbox must sit further back, or its head ends up inside the player.
 - **Armour:** `tools/gen_armor.py`, one block per set.
 - Change the spec and bake again; never edit generated files. A texture polished by hand can be saved over the baked PNG,
   but the next bake would overwrite it, so say so in the spec's `source`.

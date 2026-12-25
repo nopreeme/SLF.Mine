@@ -1,9 +1,9 @@
 """
-Mob look models for the resource pack: the full-body Goblin, Redcap Goblin, Orc, Vorpal Bunny and Mud Frog, the parts of
-the Ravenous Snake and the Mud Digger, and icons for what they drop.
+Mob look models for the resource pack: the full-body Goblin, Redcap Goblin, Orc, Vorpal Bunny and Mud Frog, the Ravenous
+Snake (head, body and tail) and the Mud Digger, and icons for what they drop.
 
 SLF mobs are vanilla creatures (a data pack can't add creature types). The full-body mobs are invisible vanilla ones with
-one 3D model (an item display) riding them, placed and posed by data_pack/.../mob/body. The models come from
+one 3D model (an item display) riding them, placed and posed by data_pack/.../mob/body (the bosses: mob/boss). The models come from
 tools/ref_models (the minecraft-model skill); every pose is a model of its own on one shared texture (POSES).
 
 Writes into resource_pack/assets/slf: textures/item, models/item and items, and for every mob model a red "hurt" copy.
@@ -22,112 +22,11 @@ from png_out import save_png
 ROOT = Path(__file__).resolve().parent.parent
 RP = ROOT / "resource_pack" / "assets" / "slf"
 
-# ---------------------------------------------------------------- models
-def faces(uv_all, overrides=None):
-    f = {d: {"uv": list(uv_all), "texture": "#0"} for d in ("north", "east", "south", "west", "up", "down")}
-    for d, uv in (overrides or {}).items(): f[d] = {"uv": list(uv), "texture": "#0"}
-    return f
-
-
 # ---------------------------------------------------------------- the Ravenous Snake (design doc V9, Rampant Forest area boss)
-# Matched to the anime reference shots: a near-black, crocodile-like head plated with olive-green scutes, yellow diamond eyes,
-# fangs and a forked brown tongue; a wild spiky white mane with two side locks tied by red-brown beads; an olive scaled back
-# over a black side stripe and a pale cream segmented belly; the tail ends in a white plume (its poison is purple).
+# Its body comes from tools/ref_models; these are the colours of the things it drops.
 SN, SN_D, SN_L = (96, 108, 46), (52, 60, 24), (132, 146, 64)                    # olive scales
-HEAD, HEAD_P = (34, 38, 20), (88, 100, 40)                                      # near-black head, olive plates
-BELLY, BELLY_D, STRIPE = (214, 206, 168), (166, 158, 122), (26, 28, 16)
 HAIR, HAIR_D = (238, 236, 242), (184, 180, 196)
-BEAD, BEAD_L = (128, 44, 32), (196, 108, 92)
-EYE, EYE_D, MOUTH_C, TOOTH, TONGUE = (238, 206, 60), (30, 22, 8), (70, 20, 20), (240, 238, 230), (130, 82, 60)
-POISON, POISON_D = (150, 60, 180), (100, 30, 130)
-
-
-def _t(c, r): return (4 * c, 4 * r, 4 * c + 4, 4 * r + 4)    # texture is 64x64: a 4x4 grid of 16 px tiles, 4 uv units each
-TOP_UV, SIDE_UV, BELLY_UV, HEAD_UV = _t(0, 0), _t(1, 0), _t(2, 0), _t(3, 0)
-HA_UV, EY_UV, BD_UV, MO_UV = _t(0, 1), _t(1, 1), _t(2, 1), _t(3, 1)
-TEETH_UV, TONGUE_UV, HAIR2_UV, PO_UV = _t(0, 2), _t(1, 2), _t(2, 2), _t(3, 2)
-
-
-def snake_texture():
-    im = Image.new("RGBA", (64, 64), SN + (255,)); px = im.load()
-    def tile(c, r, fn):
-        for x in range(16):
-            for y in range(16): px[16 * c + x, 16 * r + y] = fn(x, y) + (255,)
-    def scales(x, y):                                                           # overlapping olive scales
-        row = y // 3; xx = (x + 2 * (row % 2)) % 4
-        return SN_D if y % 3 == 0 or xx == 0 else SN_L if xx == 1 and y % 3 == 1 else SN
-    tile(0, 0, scales)
-    tile(1, 0, lambda x, y: scales(x, y) if y < 8 else STRIPE if y < 12 else (BELLY_D if y == 12 else BELLY))   # back, black stripe, belly
-    tile(2, 0, lambda x, y: BELLY_D if y % 4 == 0 else BELLY)                   # ventral plates
-    def scutes(x, y):                                                           # dark head, irregular olive scutes
-        row = y // 5; xx = (x + 3 * (row % 2)) % 7
-        return HEAD_P if (1 <= xx <= 4 and 1 <= y % 5 <= 3) else HEAD
-    tile(3, 0, scutes)
-    tile(0, 1, lambda x, y: HAIR_D if (x + y // 3) % 4 == 0 else HAIR)           # white strands
-    tile(1, 1, lambda x, y: (EYE_D if 7 <= x <= 8 else EYE) if abs(x - 7.5) + abs(y - 7.5) <= 6 else HEAD)   # yellow diamond, slit
-    tile(2, 1, lambda x, y: BEAD_L if (x - 5) ** 2 + (y - 5) ** 2 < 6 else BEAD)
-    tile(3, 1, lambda x, y: MOUTH_C)
-    tile(0, 2, lambda x, y: TOOTH)
-    tile(1, 2, lambda x, y: TONGUE if x % 5 else (100, 60, 44))
-    tile(2, 2, lambda x, y: HAIR_D if x % 3 else HAIR)
-    tile(3, 2, lambda x, y: POISON_D if (x + y) % 3 == 0 else POISON)
-    return im
-
-
-def snake_faces(top=TOP_UV, side=SIDE_UV, bottom=BELLY_UV):
-    f = {d: {"uv": list(side), "texture": "#0"} for d in ("north", "east", "south", "west")}
-    f["up"] = {"uv": list(top), "texture": "#0"}; f["down"] = {"uv": list(bottom), "texture": "#0"}
-    return f
-
-
-def _rx(a, o): return {"angle": a, "axis": "x", "origin": o}
-
-
-def snake_head_model():
-    """Snout along +z. (An item display shows a model turned 180 degrees, so body.mcfunction turns each part back.)"""
-    H = snake_faces(HEAD_UV, HEAD_UV, BELLY_UV)
-    els = [{"from": [3, 1, 0], "to": [13, 9, 10], "faces": H},                                       # skull
-           {"from": [4, 1, 10], "to": [12, 6.5, 19], "faces": H},                                    # long, crocodile-like snout
-           {"from": [3.5, 8.5, 6], "to": [6.5, 9.5, 11], "faces": faces(HEAD_UV)},                   # brow ridges
-           {"from": [9.5, 8.5, 6], "to": [12.5, 9.5, 11], "faces": faces(HEAD_UV)},
-           {"from": [2.7, 6.2, 7], "to": [3.1, 8.6, 10], "faces": faces(EY_UV)},                     # yellow diamond eyes
-           {"from": [12.9, 6.2, 7], "to": [13.3, 8.6, 10], "faces": faces(EY_UV)},
-           {"from": [3.9, 2.6, 10], "to": [12.1, 3.1, 19.1], "faces": faces(MO_UV)},                 # jaw line
-           {"from": [4.6, 1.2, 16.5], "to": [5.6, 2.8, 17.5], "faces": faces(TEETH_UV)},             # fangs
-           {"from": [10.4, 1.2, 16.5], "to": [11.4, 2.8, 17.5], "faces": faces(TEETH_UV)},
-           {"from": [7.5, 2, 19], "to": [8.5, 2.6, 23.5], "faces": faces(TONGUE_UV)},                # forked tongue
-           {"from": [6.4, 2, 23], "to": [7.6, 2.6, 25.5], "faces": faces(TONGUE_UV)},
-           {"from": [8.4, 2, 23], "to": [9.6, 2.6, 25.5], "faces": faces(TONGUE_UV)},
-           # the mane: a wild white crest swept back over the neck, with spikes
-           {"from": [2, 8.5, -4], "to": [14, 12, 8], "faces": faces(HA_UV)},
-           {"from": [3, 6, -9], "to": [13, 11, -3], "faces": faces(HAIR2_UV)},
-           {"from": [3.5, 11, 1], "to": [6, 17, 4], "rotation": _rx(-22.5, [5, 11, 2]), "faces": faces(HA_UV)},
-           {"from": [6.8, 11, 2], "to": [9.2, 19, 5], "rotation": _rx(-22.5, [8, 11, 3]), "faces": faces(HA_UV)},
-           {"from": [10, 11, 1], "to": [12.5, 17, 4], "rotation": _rx(-22.5, [11, 11, 2]), "faces": faces(HA_UV)},
-           {"from": [5, 10, -6], "to": [11, 15, -2], "rotation": _rx(22.5, [8, 10, -4]), "faces": faces(HA_UV)}]
-    for x0, x1 in ((0.2, 2.7), (13.3, 15.8)):                                                       # side locks tied with beads
-        els += [{"from": [x0, 2, 3], "to": [x1, 9, 6.5], "faces": faces(HA_UV)},
-                {"from": [x0 - 0.4, 1, 3.5], "to": [x1 + 0.4, 2.8, 6], "faces": faces(BD_UV)},
-                {"from": [x0 + 0.4, -1.5, 3.8], "to": [x1 - 0.4, 1, 5.7], "faces": faces(HA_UV)}]                # short tip below the bead
-    return {"textures": {"0": "slf:item/ravenous_snake", "particle": "slf:item/ravenous_snake"}, "elements": els}
-
-
-def snake_body_model():
-    return {"textures": {"0": "slf:item/ravenous_snake", "particle": "slf:item/ravenous_snake"},
-            "elements": [{"from": [3, 1, 1], "to": [13, 9.5, 15], "faces": snake_faces()}]}
-
-
-def snake_tail_model():
-    """Tapering tail ending in a white plume (the lock that opens like a flower), pointing along -z."""
-    return {"textures": {"0": "slf:item/ravenous_snake", "particle": "slf:item/ravenous_snake"},
-            "elements": [{"from": [4, 2, 4], "to": [12, 8.5, 16], "faces": snake_faces()},
-                         {"from": [5.5, 3, -2], "to": [10.5, 7.5, 4], "faces": snake_faces()},
-                         {"from": [6.5, 3.5, -6], "to": [9.5, 6.5, -2], "faces": snake_faces()},
-                         {"from": [5, 2.5, -12], "to": [11, 8.5, -6], "faces": faces(HA_UV)},           # the white plume
-                         {"from": [4, 6, -15], "to": [6.5, 12, -9], "rotation": _rx(22.5, [5, 7, -10]), "faces": faces(HA_UV)},
-                         {"from": [9.5, 6, -15], "to": [12, 12, -9], "rotation": _rx(22.5, [11, 7, -10]), "faces": faces(HA_UV)},
-                         {"from": [6.8, 7, -16], "to": [9.2, 13, -10], "rotation": _rx(22.5, [8, 8, -11]), "faces": faces(HAIR2_UV)},
-                         {"from": [6.5, 0.5, -15], "to": [9.5, 3.5, -10], "rotation": _rx(-22.5, [8, 3, -11]), "faces": faces(HA_UV)}]}
+BEAD = (128, 44, 32)
 
 
 def item_icon(name, draw):
@@ -150,51 +49,8 @@ def draw_hair(px):
 
 
 # ---------------------------------------------------------------- the Mud Digger (design doc V9, Diremarsh area boss)
-# "A large chimera with the head, tail, and dorsal fins of a great white shark, the body and limbs of a mole with abnormally
-# long legs and webbed feet, and a catfish's whiskers. Dark green with splotches of light green; clear cold blue eyes."
-MD, MD_D, MD_L, MD_BELLY, MD_EYE, MD_TOOTH, MD_WHISK = (46, 78, 46), (32, 56, 32), (104, 150, 80), (150, 170, 130), (120, 200, 240), (236, 236, 228), (24, 30, 24)
-MD_SKIN, MD_BELLY_UV, MD_EYE_UV, MD_TEETH_UV, MD_WHISK_UV = (0, 0, 8, 8), (8, 0, 16, 8), (0, 8, 4, 12), (8, 8, 12, 12), (12, 8, 16, 12)
-
-
-def digger_texture():
-    im = Image.new("RGBA", (32, 32), MD + (255,)); px = im.load()
-    def put(x, y, c): px[x, y] = c + (255,)
-    for x in range(16):
-        for y in range(16):
-            if (x * 5 + y * 3) % 13 < 3 or (x - 9) ** 2 + (y - 5) ** 2 < 5: put(x, y, MD_L)          # light green splotches
-            elif (x + y * 7) % 11 == 0: put(x, y, MD_D)
-    for x in range(16, 32):
-        for y in range(16): put(x, y, MD_BELLY)
-    for x in range(8):
-        for y in range(16, 24): put(x, y, MD_EYE if 2 <= x <= 5 and 18 <= y <= 21 else MD_D)
-    for x in range(16, 24):
-        for y in range(16, 24): put(x, y, MD_TOOTH if (x + (y > 19)) % 2 else (90, 30, 30))
-    for x in range(24, 32):
-        for y in range(16, 24): put(x, y, MD_WHISK)
-    return im
-
-
-def digger_model():
-    """Snout along +z (turned 180 degrees by the item display, like the snake). About 16 x 15 x 30 units before scaling."""
-    S, B = MD_SKIN, MD_BELLY_UV
-    def box(f, t, uv=S, rot=None, down=None):
-        e = {"from": f, "to": t, "faces": faces(uv)}
-        if down: e["faces"]["down"] = {"uv": list(down), "texture": "#0"}
-        if rot: e["rotation"] = rot
-        return e
-    els = [box([3, 6, 1], [13, 12, 13], down=B),                                      # mole body
-           box([3.5, 6.5, 13], [12.5, 12, 20], down=B),                               # shark head
-           box([5, 6.5, 20], [11, 10.5, 24], down=B),                                 # snout
-           box([5.2, 6, 19.5], [10.8, 7, 23.5], MD_TEETH_UV),                         # jaw full of teeth
-           box([3.2, 9.5, 16.5], [3.5, 11, 18.5], MD_EYE_UV), box([12.5, 9.5, 16.5], [12.8, 11, 18.5], MD_EYE_UV),   # cold blue eyes
-           box([4.5, 7.5, 22], [5, 8, 29], MD_WHISK_UV), box([11, 7.5, 22], [11.5, 8, 29], MD_WHISK_UV),             # catfish whiskers
-           box([7.5, 12, 4], [8.5, 17, 10], rot={"angle": -22.5, "axis": "x", "origin": [8, 12, 7]}),               # dorsal fin
-           box([6, 7, -5], [10, 11, 1]),                                               # tail
-           box([7.5, 5, -10], [8.5, 15, -4], rot={"angle": 22.5, "axis": "x", "origin": [8, 10, -5]})]              # shark tail fin
-    for lx in (3, 11):                                                                # long mole legs on webbed feet
-        for lz in (2.5, 9.5):
-            els += [box([lx, 0.5, lz], [lx + 2, 6.5, lz + 2]), box([lx - 0.75, 0, lz - 1.25], [lx + 2.75, 0.5, lz + 3], MD_BELLY_UV)]
-    return {"textures": {"0": "slf:item/mud_digger", "particle": "slf:item/mud_digger"}, "elements": els}
+# Its body comes from tools/ref_models too.
+MD, MD_D, MD_L, MD_TOOTH = (46, 78, 46), (32, 56, 32), (104, 150, 80), (236, 236, 228)
 
 
 def draw_tooth(px):
@@ -400,9 +256,11 @@ def spear_in_hand():
 # ---------------------------------------------------------------- hurt flash
 # The models a mob wears or is drawn with; each gets a "<name>_hurt" twin drawn with red copies of its textures.
 WALKER = ("", "_a", "_b", "_raise", "_strike")            # standing, two steps, weapon up, weapon down (mob/body/step)
-POSES = {"goblin": WALKER, "red_hat_goblin": WALKER, "orc": WALKER, "vorpal_bunny": ("", "_leap"), "mud_frog": ("", "_leap")}
-HURT_MODELS = ("ravenous_snake_head", "ravenous_snake_body", "ravenous_snake_tail", "mud_digger", *(n + p for n, ps in POSES.items() for p in ps))
-MOB_TEXTURES = {"ravenous_snake": snake_texture, "mud_digger": digger_texture, **{n: (lambda n=n: baked_texture(n)) for n in POSES}}
+POSES = {"goblin": WALKER, "red_hat_goblin": WALKER, "orc": WALKER, "vorpal_bunny": ("", "_leap"), "mud_frog": ("", "_leap"),
+         # the bosses (mob/boss/ravenous_snake, mud_digger): mouth open; the tail open like a flower; two steps
+         "ravenous_snake_head": ("", "_bite"), "ravenous_snake_body": ("",), "ravenous_snake_tail": ("", "_open"), "mud_digger": ("", "_a", "_b", "_bite")}
+HURT_MODELS = tuple(n + p for n, ps in POSES.items() for p in ps)
+MOB_TEXTURES = {n: (lambda n=n: baked_texture(n)) for n in POSES}
 
 
 def hurt_texture(im):
@@ -425,9 +283,8 @@ def main():
         im = draw()
         save_png(im, RP / "textures" / "item" / f"{name}.png")
         save_png(hurt_texture(im), RP / "textures" / "item" / f"{name}_hurt.png")
-    models = {"ravenous_snake_head": snake_head_model(), "ravenous_snake_body": snake_body_model(), "ravenous_snake_tail": snake_tail_model(),
-              "devourers_scale": item_icon("devourers_scale", draw_scale), "python_white_hair": item_icon("python_white_hair", draw_hair),
-              "mud_digger": digger_model(), "mud_digger_tooth": item_icon("mud_digger_tooth", draw_tooth), "digger_hide": item_icon("digger_hide", draw_hide),
+    models = {"devourers_scale": item_icon("devourers_scale", draw_scale), "python_white_hair": item_icon("python_white_hair", draw_hair),
+              "mud_digger_tooth": item_icon("mud_digger_tooth", draw_tooth), "digger_hide": item_icon("digger_hide", draw_hide),
               "ravenous_fang": item_icon("ravenous_fang", draw_fang), "rabbit_neckband": item_icon("rabbit_neckband", draw_neckband),
               "mahni_purse": item_icon("mahni_purse", draw_purse), "wild_herb": item_icon("wild_herb", draw_herb), "beef_package": item_icon("beef_package", draw_package), "antidote_bundle": item_icon("antidote_bundle", draw_antidote_bundle), "tomic_journal": item_icon("tomic_journal", draw_journal), "plated_vambraces": item_icon("plated_vambraces", draw_vambraces), "sealed_letter": item_icon("sealed_letter", draw_letter),
               "tome_of_truth_tombguard": item_icon("tome_of_truth_tombguard", draw_tome_tombguard), "tome_of_truth_abyss": item_icon("tome_of_truth_abyss", draw_tome_abyss),

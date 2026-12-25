@@ -40,6 +40,12 @@ EVOLUTIONS = {j[1]: (_chain(j[6][0]), j[5]) for j in gen_classes.JOBS if j[5] is
 
 
 class Base(unittest.TestCase):
+    def wait_for(self, check, seconds):
+        for _ in range(seconds * 4):
+            if check(): return True
+            S.wait_ticks(5)
+        return False
+
     def setUp(self):
         self.assertIsNone(S.bot.error, "test player lost its connection")
         S.cmd(f"gamemode creative {S.player}"); S.cmd(f"effect clear {S.player}")
@@ -745,9 +751,11 @@ class Bosses(Base):
                 health = float(re.search(r"([\d.]+)f", S.cmd(f"data get entity {self.boss(bid)} Health")).group(1))
                 self.assertGreater(health, lv * 4 - 10)   # full health, give or take a scrape from the terrain it spawned in
                 S.wait_ticks(65)                          # the bar waits while the boss's intro card shows (60 ticks)
-                bar = int(re.search(r"value of (\d+)", S.cmd(f"bossbar get slf:{bid} value")).group(1))
-                now = float(re.search(r"([\d.]+)f", S.cmd(f"data get entity {self.boss(bid)} Health")).group(1))
-                self.assertLessEqual(abs(bar - now), 2, "the bar does not follow the boss's health")   # Ctarnidd dries out on land
+                def read(): return (int(re.search(r"value of (\d+)", S.cmd(f"bossbar get slf:{bid} value")).group(1)),
+                                    float(re.search(r"([\d.]+)f", S.cmd(f"data get entity {self.boss(bid)} Health")).group(1)))
+                self.wait_for(lambda: abs(read()[0] - read()[1]) <= 2, 5)   # a server running behind is still showing the card: the bar is 0
+                bar, now = read()
+                self.assertLessEqual(abs(bar - now), 2, f"the bar ({bar}) does not follow the boss's health ({now})")   # Ctarnidd dries out on land
                 self.assertGreater(bar, lv * 4 - 40)
                 self.assertIn("shown", S.cmd(f"bossbar get slf:{bid} visible"))
         S.cmd("kill @e[tag=slf.mob]"); S.wait_cycle()
@@ -1003,6 +1011,28 @@ class RavenousSnake(Base):
         S.cmd(f"tp {S.player} @e[tag=slf.snake_poison,limit=1]"); S.wait_ticks(30)
         self.assertIn("poison", S.effects())
 
+    def shown(self, seg): return re.search(r'"slf:([a-z_]+)"', S.cmd(f'data get entity @e[tag=slf.{seg},limit=1] item.components."minecraft:item_model"')).group(1)
+
+    def test_bites_with_its_mouth_open_and_opens_its_tail(self):
+        S.platform(); S.cmd(f"gamemode creative {S.player}"); S.cmd(f"effect give {S.player} resistance 30 4 true")
+        S.as_player("execute positioned ^ ^ ^4 run function slf:mob/boss/ravenous_snake/spawn"); S.cmd("tag @e[tag=slf.boss_new] remove slf.boss_new"); S.wait_ticks(3)
+        self.assertEqual((self.shown("seg0"), self.shown("seg8")), ("ravenous_snake_head", "ravenous_snake_tail"))   # it leaves creative players alone
+        S.cmd(f"gamemode survival {S.player}")
+        seen = set()
+        for _ in range(60):
+            seen |= {self.shown("seg0"), self.shown("seg8")}
+            if len(seen) == 4: break
+            S.wait_ticks(1)
+        self.assertEqual(seen, {"ravenous_snake_head", "ravenous_snake_head_bite", "ravenous_snake_tail", "ravenous_snake_tail_open"})
+        S.cmd(f"gamemode creative {S.player}"); S.wait_ticks(60)                               # nobody to fight: both shut again
+        self.assertEqual((self.shown("seg0"), self.shown("seg8")), ("ravenous_snake_head", "ravenous_snake_tail"))
+
+    def test_an_old_snake_gets_the_new_body(self):
+        S.platform(); S.as_player("function slf:test/mob/boss_ravenous_snake"); S.wait_ticks(3)
+        S.cmd("tag @e[tag=slf.snake_part] remove slf.part2"); S.wait_ticks(3)
+        self.assertIn("Count: 9", S.cmd("execute if entity @e[tag=slf.snake_part,tag=slf.part2]"))
+        self.assertIn("Count: 9", S.cmd("execute if entity @e[tag=slf.snake_part]"))
+
     def test_kill_reward_drops_and_cleanup(self):
         S.platform(); self.grant("swordsman"); self.set("slf.level", 10); self.set("slf.exp", 0); self.set("slf.boss_gate", 0)
         S.as_player("execute positioned ^ ^ ^3 run function slf:mob/boss/ravenous_snake/spawn"); S.wait_ticks(4); S.cmd(f"gamemode survival {S.player}")
@@ -1025,12 +1055,6 @@ class MudDigger(Base):
         S.platform(); S.cmd(f"gamemode survival {S.player}"); S.cmd(f"effect give {S.player} resistance 60 4 true")
         S.as_player("execute positioned ^ ^ ^6 run function slf:mob/boss/mud_digger/spawn"); S.cmd("tag @e[tag=slf.boss_new] remove slf.boss_new"); S.wait_ticks(3)
 
-    def wait_for(self, check, seconds):
-        for _ in range(seconds * 4):
-            if check(): return True
-            S.wait_ticks(5)
-        return False
-
     def test_stats_model_and_one_at_a_time(self):
         S.platform(); S.as_player("function slf:test/mob/boss_mud_digger"); S.wait_ticks(4)
         self.assertIn("Mud Digger Lv.25", S.cmd(f"data get entity {self.DIG} CustomName"))
@@ -1039,11 +1063,21 @@ class MudDigger(Base):
         S.as_player("function slf:mob/boss/mud_digger/spawn"); S.wait_ticks(2)
         self.assertIn("Count: 1", S.cmd("execute if entity @e[tag=slf.mud_digger]"))
 
+    def test_walks_and_snaps_its_jaws(self):
+        self.spawn_near(); seen = set(); S.as_player("tp @s ^ ^ ^-7")
+        for _ in range(70):
+            seen.add(re.search(r'"slf:([a-z_]+)"', S.cmd('data get entity @e[tag=slf.digger_part,limit=1] item.components."minecraft:item_model"')).group(1))
+            if len(seen) == 4: break
+            S.wait_ticks(1)
+        self.assertEqual(seen, {"mud_digger", "mud_digger_a", "mud_digger_b", "mud_digger_bite"})
+
     def test_dives_then_bursts_out_at_its_target(self):
         self.spawn_near()
         self.assertTrue(self.wait_for(lambda: "passed" in S.cmd("execute if entity @e[tag=slf.mud_digger,tag=slf.dug]"), 10), "never dived")
         self.assertIn("1b", S.cmd(f"data get entity {self.DIG} Invulnerable"))                 # can't be hurt underground
+        S.wait_ticks(2); self.assertIn("-1.95", S.cmd("data get entity @e[tag=slf.digger_part,limit=1] transformation.translation[1]"))      # only the fin shows
         self.assertTrue(self.wait_for(lambda: "failed" in S.cmd("execute if entity @e[tag=slf.mud_digger,tag=slf.dug]"), 5), "never came back up")
+        S.wait_ticks(2); self.assertIn(" 1.05", S.cmd("data get entity @e[tag=slf.digger_part,limit=1] transformation.translation[1]"))
         # where it comes up: send it under again, move the player away, and make it burst out now; it must come up beside
         # its (solo) target. Measured straight away and horizontally: the burst throws the player and its bite knocks them back.
         S.cmd(f"execute as {self.DIG} at @s run function slf:mob/boss/mud_digger/dive"); S.as_player("tp @s ~10 ~ ~"); S.wait_ticks(3)

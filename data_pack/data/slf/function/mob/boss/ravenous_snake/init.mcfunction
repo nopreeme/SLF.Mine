@@ -9,6 +9,7 @@ tag @s add slf.boss_new
 tag @s add slf.seen
 scoreboard players set @s slf.mob_level 15
 scoreboard players set @s slf.timer 0
+scoreboard players set @s slf.pose 0
 data merge entity @s {Silent:1b,PersistenceRequired:1b,CustomNameVisible:1b,DeathLootTable:"slf:ravenous_snake_drops"}
 effect give @s minecraft:invisibility infinite 0 true
 attribute @s minecraft:scale base set 0.8

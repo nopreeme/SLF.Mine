@@ -13,7 +13,8 @@ except ImportError:
     numpy = None
 
 
-MOBS = ("vorpal_bunny", "mud_frog", "goblin", "red_hat_goblin", "orc")
+MOBS = ("vorpal_bunny", "mud_frog", "goblin", "red_hat_goblin", "orc", "ravenous_snake_head", "ravenous_snake_body", "ravenous_snake_tail", "mud_digger")
+BOSSES = ("ravenous_snake", "mud_digger")                  # only one of each exists at a time, so it may cost more
 
 
 def same(a, b): return a.size == b.size and a.convert("RGBA").tobytes() == b.convert("RGBA").tobytes()
@@ -56,7 +57,7 @@ class InThePack(unittest.TestCase):
         mobs = tuple(MOBS)
         for f in BAKED.glob("*.json"):
             faces = sum(len(e["faces"]) for e in json.loads(f.read_text())["elements"])
-            self.assertLessEqual(faces, 550 if f.stem.startswith(mobs) else 520, f.name)
+            self.assertLessEqual(faces, 800 if f.stem.startswith(BOSSES) else 550 if f.stem.startswith(mobs) else 520, f.name)
 
     def test_the_pack_has_the_baked_textures(self):
         rp, wp = ROOT / "resource_pack/assets/slf/textures", ROOT / "weapons/java_out/SLF_Weapons_ResourcePack/assets/slf/textures/item"

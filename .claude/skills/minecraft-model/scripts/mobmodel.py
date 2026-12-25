@@ -8,11 +8,18 @@ left, the viewer's right when it faces you. Parts:
   {"rows": [[y, half_x, half_z, cx, cz], ...], "step": 1}        a limb or neck: cross-sections joined up, `soft` rounds corners
   {"plate": [[a, b], ...], "axis": "z", "at": 8, "d": 1, "cell": 0.6}   an outline with thickness; axis z: (x, y), axis x: (z, y), axis y: (x, z)
   {"box": [x0, y0, z0, x1, y1, z1]}
+  {"rows": [[z, half_x, half_y, cx, cy], ...], "along": "z"}     the same as a limb, but lying down: a fish, a muzzle, a tail
+  {"tube": [[z, y, half_x, half_y], ...]}                        a bent body (a snake's neck), one straight link per pair of points
+A plate with "flat": true has no edges (two faces in all: teeth, thin hair); "rim": [width, amount] shades it along its outline;
+"whole": true drops loose cubes at thin tips.
+"ring": 3 makes a blob, limb or tube rounder. "scales": {"pal", "edge", "period", "size"} paints snake skin: diamond scales on
+the back, a banded belly in `pal` up to `edge` degrees from straight down.
 Each has name, pal, and optionally group (turned as one by "groups": {name: {"axis", "angle", "pivot"}}; "poses" gives
 other angles for a second model on the same texture; {"carry": p, "to": q} instead of a pivot also moves point p to q;
 {"follow": group, "carry": p, "angle"} is held at point p by another group), base / light (brightness, contrast), fur (streaks), mirror (a copy on
 the other side, named <name>_m). "sides" (whole spec, about 0.15) lightens sides and back, which the
-game darkens by itself. "decals" are drawn onto parts from one side: {"on", "from", "poly" | "oval" | "line", "pal", "level"}.
+game darkens by itself. "decals" are drawn onto parts from one side ("sides": left and right alike): {"on", "from",
+"poly" | "oval" | "line", "pal", "level"}.
 """
 from __future__ import annotations
 import argparse, json, math, os
@@ -22,7 +29,21 @@ from refmodel import rgb, rects, load, segdist
 from sheet import turned
 
 F = {"south": (2, 1), "north": (2, -1), "east": (0, 1), "west": (0, -1), "up": (1, 1), "down": (1, -1)}
-VIEW = {"front": ((0, 1), 1, (2, 1)), "back": ((0, 1), 1, (2, -1)), "left": ((2, 1), 1, (0, 1)), "right": ((2, 1), 1, (0, -1)), "top": ((0, 2), 1, (1, 1)), "bottom": ((0, 2), 1, (1, -1))}
+VIEW = {"front": ((0, 1), 1, (2, 1)), "back": ((0, 1), 1, (2, -1)), "left": ((2, 1), 1, (0, 1)), "right": ((2, 1), 1, (0, -1)), "sides": ((2, 1), 1, (0, 0)), "top": ((0, 2), 1, (1, 1)), "bottom": ((0, 2), 1, (1, -1))}
+
+
+def biggest(m):
+    """Only the largest connected piece of a mask: thin tips otherwise leave loose cubes behind."""
+    left, best = m.copy(), np.zeros_like(m)
+    while left.any():
+        a = np.zeros_like(m); a[tuple(np.argwhere(left)[0])] = True
+        while True:
+            q = np.pad(a, 1); b = left & (a | q[2:, 1:-1] | q[:-2, 1:-1] | q[1:-1, 2:] | q[1:-1, :-2])
+            if (b == a).all(): break
+            a = b
+        left &= ~a
+        if a.sum() > best.sum(): best = a
+    return best
 
 
 def inside(P, poly):
@@ -33,11 +54,27 @@ def inside(P, poly):
     return c
 
 
+def links(p):
+    """A tube's straight links, each lying along z and turned into place by a group of its own."""
+    T, out, groups, s = np.array(p["tube"], float), [], {}, 0.0; d = T[1:, :2] - T[:-1, :2]; ln = np.hypot(*d.T); ang = np.degrees(np.arctan2(d[:, 1], d[:, 0]))
+    for i in range(len(d)):
+        (z, y), n, q = (T[i, :2] + T[i + 1, :2]) / 2, ln[i], {k: v for k, v in p.items() if k != "tube"}; g = f"{p['name']}{i}"
+        more = [T[i + (j > 0), 3] * math.tan(math.radians(min(80, abs(ang[i] - ang[i + j])) / 2)) * 0.8 if 0 <= i + j < len(d) else 0 for j in (-1, 1)]
+        odd = 0.05 * (i % 2)                               # links overlap at a bend: never in the same plane
+        q.update(name=g, group=g, along="z", lit=True, s0=round(s - (z - n / 2), 3), rows=[[round(float(v), 3) for v in (z + e, T[j, 2] + odd, T[j, 3] + odd, p.get("x", 8), y)] for e, j in ((-n / 2 - more[0], i), (n / 2 + more[1], i + 1))])
+        groups[g] = {"axis": "x", "angle": round(-ang[i], 2) or 0.1, "pivot": [p.get("x", 8), round(y, 3), round(z, 3)]}; out.append(q); s += n
+    return out, groups
+
+
 def expand(spec):
     """Mirrored copies become parts of their own (and groups turn the other way round)."""
     out, groups = [], dict(spec.get("groups", {})); poses = {k: dict(v) for k, v in spec.get("poses", {}).items()}
     def flip(g): return {**g, "angle": g["angle"] * (1 if g["axis"] == "x" else -1), "pivot": [16 - g["pivot"][0], *g["pivot"][1:]]}
+    todo = []
     for p in spec["parts"]:
+        if "tube" in p: q, g = links(p); todo += q; groups.update(g)
+        else: todo.append(p)
+    for p in todo:
         out.append(p)
         if not p.get("mirror"): continue
         q = {**p, "name": p["name"] + "_m"}
@@ -47,7 +84,7 @@ def expand(spec):
         if "plate" in q:
             if q["axis"] == "x": q["at"] = 16 - q["at"]
             else: q["plate"] = [[16 - a, b] for a, b in q["plate"]]
-        if "group" in q:
+        if "group" in q and "follow" not in groups[q["group"]]:      # (what follows another group turns about x: both sides alike)
             g = q["group"]; q["group"] = g + "_m"; groups.setdefault(g + "_m", flip(groups[g]))
             for v in poses.values():
                 if g in v and g + "_m" not in v: v[g + "_m"] = flip({**groups[g], **v[g]})
@@ -66,7 +103,8 @@ def stance(groups, over):
     """Every group's axis, angle and pivot in one pose. {"follow": "arm", "carry": point, "angle": a}: held by another group
     (an axe in a hand): it goes where that group takes the point, turned `a` further."""
     out = {}
-    for g, v in sorted(groups.items(), key=lambda q: "follow" in q[1]):
+    def depth(v): return 1 + depth(groups[v["follow"]]) if "follow" in v else 0
+    for g, v in sorted(groups.items(), key=lambda q: depth(q[1])):
         r = {**v, **over.get(g, {})}
         if "follow" in r:
             h = out[r["follow"]]; a = math.radians(h["angle"]); (_, py, pz), (cx, cy, cz) = h["pivot"], r["carry"]; dy, dz = cy - py, cz - pz
@@ -77,18 +115,21 @@ def stance(groups, over):
 
 def solids(p):
     """A part as boxes (lo, hi) plus a function giving the smooth surface normal it stands for."""
-    soft = p.get("soft", 0.32)
+    soft = p.get("soft", 0.32); ring = ((1, 0.38), (0.78, 0.76), (0.38, 1)) if p.get("ring") == 3 else ((1, 1 - soft), (1 - soft, 1)) if soft else ((1, 1),)
+    if p.get("along") == "z":                              # lying down: build it standing, then swap y and z
+        bs, nr = solids({k: v for k, v in p.items() if k != "along"}); sw = [0, 2, 1]
+        return [([a[j] for j in sw], [b[j] for j in sw]) for a, b in bs], lambda P, nf: nr(P[:, sw], nf[:, sw])[:, sw]
     def slabs(rows, step):
         rows = sorted(rows); y0, y1 = rows[0][0], rows[-1][0]; n = max(1, round((y1 - y0) / step)); R = np.array(rows, float); out = []
         for i in range(n):
             a, b = y0 + (y1 - y0) * i / n, y0 + (y1 - y0) * (i + 1) / n; hx, hz, cx, cz = (np.interp((a + b) / 2, R[:, 0], R[:, j]) for j in (1, 2, 3, 4))
-            for fx, fz in (((1, 1 - soft), (1 - soft, 1)) if soft else ((1, 1),)): out.append(((cx - hx * fx, a, cz - hz * fz), (cx + hx * fx, b, cz + hz * fz)))
+            for fx, fz in ring: out.append(((cx - hx * fx, a, cz - hz * fz), (cx + hx * fx, b, cz + hz * fz)))
         return out
     if "blob" in p:
         c, r = np.array(p["blob"], float), np.array(p["r"], float); e = p.get("power", 2.3); n = max(2, round(2 * r[1] / p.get("step", 1.2))); rows = []
         for i in range(n):
             t = abs((i + 0.5) / n * 2 - 1); k = (1 - t ** e) ** (1 / e); a = c[1] - r[1] + 2 * r[1] * i / n; rows.append((a, a + 2 * r[1] / n, r[0] * k, r[2] * k))
-        bs = [((c[0] - x * fx, a, c[2] - z * fz), (c[0] + x * fx, b, c[2] + z * fz)) for a, b, x, z in rows for fx, fz in ((1, 1 - soft), (1 - soft, 1))]
+        bs = [((c[0] - x * fx, a, c[2] - z * fz), (c[0] + x * fx, b, c[2] + z * fz)) for a, b, x, z in rows for fx, fz in (ring if p.get("ring") else ((1, 1 - soft), (1 - soft, 1)))]
         return bs, lambda P, nf: (P - c) / r ** 2
     if "rows" in p:
         R = np.array(sorted(p["rows"]), float)
@@ -99,11 +140,25 @@ def solids(p):
     if "plate" in p:
         k = {"z": (0, 1, 2), "x": (2, 1, 0), "y": (0, 2, 1)}[p["axis"]]; c = p.get("cell", 0.6); Q = np.array(p["plate"], float); lo = Q.min(0); W, H = np.ceil((Q.max(0) - lo) / c - 1e-6).astype(int)
         gx, gy = np.meshgrid(lo[0] + (np.arange(W) + 0.5) * c, lo[1] + (np.arange(H) + 0.5) * c); m = inside(np.stack([gx.ravel(), gy.ravel()], 1), p["plate"]).reshape(H, W); bs = []
+        if p.get("whole"): m = biggest(m)
         for x, y, w, h in rects(m):
             a, b = np.zeros(3), np.zeros(3); a[k[0]], b[k[0]] = lo[0] + x * c, lo[0] + (x + w) * c; a[k[1]], b[k[1]] = lo[1] + y * c, lo[1] + (y + h) * c; a[k[2]], b[k[2]] = p["at"] - p["d"] / 2, p["at"] + p["d"] / 2; bs.append((a, b))
         p["_mask"] = (m, k, lo, c); return bs, lambda P, nf: np.repeat(nf, len(P), 0)
     b = p["box"]; c, r = (np.array(b[:3]) + b[3:]) / 2, (np.array(b[3:]) - b[:3]) / 2 + 0.01
     return [(b[:3], b[3:])], lambda P, nf: nf + 0.5 * ((P - c) / r) ** 3
+
+
+def skin(p, P, k, end):
+    """Snake skin on something lying along z: which texels are belly, and how bright each one is."""
+    c = p["scales"]; R = np.array(sorted(p["rows"]), float); rx, ry, cx, cy = (np.interp(P[:, 2], R[:, 0], R[:, j]) for j in (1, 2, 3, 4))
+    s = P[:, 2] + p.get("s0", 0); a = np.degrees(np.arctan2(np.abs(P[:, 0] - cx) / rx, -(P[:, 1] - cy) / ry)); t, z = c.get("period", 4), c.get("size", 3); r = (rx + ry) / 2
+    saw = np.abs((s / t) % 1 - 0.5) * 2; edge = c.get("edge", 75) + c.get("tip", 16) * (saw - 0.5); belly = a < edge; arc = np.radians(a) * r
+    f = (s / t + 0.5 + 0.1 * np.cos(np.radians(a))) % 1; w = 0.36 / t; kb = k + 0.16 - 0.42 * (f < w) + 0.12 * ((f > w) & (f < 2.2 * w))
+    u, v = (s / z + arc / z) % 1, (s / z - arc / z) % 1; cell = noise(np.stack([np.floor(s / z + arc / z), np.floor(s / z - arc / z), 0 * s], 1), 5)
+    kg = k + 0.14 * (cell - 0.5) - 0.2 * ((u < 0.15) | (v < 0.15)) + 0.12 * ((u > 0.72) & (v > 0.6))
+    row = (a - edge) * np.pi / 180 * r; kg = np.where(row < 1.9, k + 0.1 - 0.4 * (np.abs((s / t + 0.5) % 1 - 0.5) > 0.44) - 0.45 * (row < 0.34) - 0.3 * ((row > 1.6) & (row < 1.9)), kg)     # the big scales along the belly
+    if end: return belly, k - 0.12                         # the end of a link: plain
+    return belly, np.where(belly, kb, kg)
 
 
 def noise(P, seed=0):
@@ -134,15 +189,19 @@ def build(spec):
         return True
     def shade(P, nf, p, i, nrm, same):
         N = nrm(P, nf); N = N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-6) * 0.8 + nf * 0.2
-        k = p.get("base", 0.55) + p.get("light", 0.34) * (N @ L) + spec.get("sides", 0) * np.maximum(np.abs(N[:, 0]), -N[:, 2])
+        W = N @ stances[0][str(p.get("group"))][0].T if p.get("lit") else N     # a tube is turned a lot: light it as it stands
+        k = p.get("base", 0.55) + p.get("light", 0.34) * (W @ L) + spec.get("sides", 0) * np.maximum(np.abs(N[:, 0]), -N[:, 2])
         for d, amt in ((0.5, 0.12), (1.2, 0.09)): k -= amt * covered(P + (N + nf) * d * 0.6, same & (own != i))     # dark where parts meet
         if p.get("fur"):
             q = P * den; q[:, 1] = q[:, 1] / 2.5 + 7 * noise(np.stack([q[:, 0], 0 * q[:, 0], q[:, 2]], 1), 3); r = noise(q, 1); k += p["fur"] * ((r > 0.8) * 1.0 - (r < 0.2))
+        if p.get("rim"): w, amt = p["rim"]; k_ = {"z": (0, 1), "x": (2, 1), "y": (0, 2)}[p["axis"]]; q = [list(v) for v in p["plate"]]; k = k + amt * (segdist(P[:, k_[0]], P[:, k_[1]], q + q[:1]) < w)
+        if "scales" in p: belly, k = skin(p, P, k, abs(nf[0, 2]) > 0.5)
         pal = pals[p["pal"]]; col = pal[np.clip(np.round(k * (len(pal) - 1)), 0, len(pal) - 1).astype(int)].copy()
+        if "scales" in p: pb = pals[p["scales"]["pal"]]; col[belly] = pb[np.clip(np.round(k * (len(pb) - 1)), 0, len(pb) - 1).astype(int)][belly]
         base = p["name"][:-2] if p["name"].endswith("_m") else p["name"]
         for q in spec.get("decals", []):
             if p["name"] not in q["on"] and not (base in q["on"] and base != p["name"]): continue
-            (c0, c1), _, (dax, dsg) = VIEW[q["from"]]; ok = N[:, dax] * dsg > q.get("facing", 0.12)
+            (c0, c1), _, (dax, dsg) = VIEW[q["from"]]; ok = (N[:, dax] * dsg if dsg else np.abs(N[:, 0])) > q.get("facing", 0.12)
             if not ok.any(): continue
             m = np.zeros(len(P), bool)
             for mir in ((False, True) if q.get("mirror") else (p["name"] != base,)):
@@ -175,6 +234,7 @@ def build(spec):
             def cell(P): x = np.clip(np.floor((P[:, k[0]] - o[0]) / c + 1e-6).astype(int), 0, W - 1); y = np.clip(np.floor((P[:, k[1]] - o[1]) / c + 1e-6).astype(int), 0, H - 1); return x, y
             for name, (ax, sg) in F.items():
                 if ax == k[2]: add(A, B, name, g, i, nrm, W * px, H * px, cut=lambda P: m[cell(P)[1], cell(P)[0]]); continue
+                if parts[i].get("flat"): continue
                 along = ax == k[0]; edge = m & ~(q[1:-1, 2:] if sg > 0 else q[1:-1, :-2]) if along else m & ~(q[2:, 1:-1] if sg > 0 else q[:-2, 1:-1])
                 for j in np.where(edge.any(0 if along else 1))[0]:
                     r = np.where(edge[:, j] if along else edge[j])[0]; a_, b_ = A.copy(), B.copy(); f, s0 = (k[1], o[1]) if along else (k[0], o[0])

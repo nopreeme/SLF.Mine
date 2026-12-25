@@ -1,7 +1,7 @@
 {
  "parent": "slf:item/ravenous_snake_tail",
  "textures": {
-  "0": "slf:item/ravenous_snake_hurt",
-  "particle": "slf:item/ravenous_snake_hurt"
+  "0": "slf:item/ravenous_snake_tail_hurt",
+  "particle": "slf:item/ravenous_snake_tail_hurt"
  }
 }
