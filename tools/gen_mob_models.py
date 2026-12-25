@@ -4,7 +4,8 @@ Snake (head, body and tail) and the Mud Digger, and icons for what they drop.
 
 SLF mobs are vanilla creatures (a data pack can't add creature types). The full-body mobs are invisible vanilla ones with
 one 3D model (an item display) riding them, placed and posed by data_pack/.../mob/body (the bosses: mob/boss). The models come from
-tools/ref_models (the minecraft-model skill); every pose is a model of its own on one shared texture (POSES).
+tools/ref_models (the minecraft-model skill); every pose, or every moving part, is a model of its own
+on one shared texture (POSES).
 
 Writes into resource_pack/assets/slf: textures/item, models/item and items, and for every mob model a red "hurt" copy.
 
@@ -256,7 +257,8 @@ def spear_in_hand():
 # ---------------------------------------------------------------- hurt flash
 # The models a mob wears or is drawn with; each gets a "<name>_hurt" twin drawn with red copies of its textures.
 WALKER = ("", "_a", "_b", "_raise", "_strike")            # standing, two steps, weapon up, weapon down (mob/body/step)
-POSES = {"goblin": WALKER, "red_hat_goblin": WALKER, "orc": WALKER, "vorpal_bunny": ("", "_leap"), "mud_frog": ("", "_leap"),
+POSES = {"goblin": ("_body", "_head", "_arm", "_arm_m", "_leg", "_leg_m"),     # split into moving parts (tools/gen_mob_anim.py)
+         "red_hat_goblin": WALKER, "orc": WALKER, "vorpal_bunny": ("", "_leap"), "mud_frog": ("", "_leap"),
          # the bosses (mob/boss/ravenous_snake, mud_digger): mouth open; the tail open like a flower; two steps
          "ravenous_snake_head": ("", "_bite"), "ravenous_snake_body": ("",), "ravenous_snake_tail": ("", "_open"), "mud_digger": ("", "_a", "_b", "_bite")}
 HURT_MODELS = tuple(n + p for n, ps in POSES.items() for p in ps)

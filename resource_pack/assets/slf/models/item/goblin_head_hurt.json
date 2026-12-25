@@ -1,0 +1,7 @@
+{
+ "parent": "slf:item/goblin_head",
+ "textures": {
+  "0": "slf:item/goblin_hurt",
+  "particle": "slf:item/goblin_hurt"
+ }
+}

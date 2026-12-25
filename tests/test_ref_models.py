@@ -45,6 +45,13 @@ class RefModels(unittest.TestCase):
             self.assertTrue(same(im, Image.open(BAKED / f"splitblade_{layer}.png")), f"{layer}: bake again")
 
 
+    def test_movement_matches_its_spec(self):
+        sys.path.insert(0, str(ROOT / "tools")); import gen_mob_anim as g
+        for mob, cfg in g.MOBS.items():
+            want = g.files(mob, cfg); have = {str(f.relative_to(g.OUT / mob).with_suffix("")).replace("\\", "/"): f.read_text(encoding="utf-8") for f in (g.OUT / mob).rglob("*.mcfunction")}
+            self.assertEqual(want, have, f"{mob}: run tools/gen_mob_anim.py")
+
+
 class InThePack(unittest.TestCase):
     def test_models_stay_inside_the_games_limits(self):
         for f in BAKED.glob("*.json"):

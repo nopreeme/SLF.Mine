@@ -18,7 +18,7 @@ Each has name, pal, and optionally group (turned as one by "groups": {name: {"ax
 other angles for a second model on the same texture; {"carry": p, "to": q} instead of a pivot also moves point p to q;
 {"follow": group, "carry": p, "angle"} is held at point p by another group), base / light (brightness, contrast), fur (streaks), mirror (a copy on
 the other side, named <name>_m). "sides" (whole spec, about 0.15) lightens sides and back, which the
-game darkens by itself. "decals" are drawn onto parts from one side ("sides": left and right alike): {"on", "from",
+game darkens by itself. "rig" splits it into moving bones (rig.py). "decals" are drawn onto parts from one side ("sides": left and right alike): {"on", "from",
 "poly" | "oval" | "line", "pal", "level"}.
 """
 from __future__ import annotations
@@ -181,7 +181,10 @@ def build(spec):
         T = {"None": (np.eye(3), np.zeros(3))}
         for g, r in stance(groups, over).items(): T[g] = (np.array(turned({"rotation": {"axis": r["axis"], "angle": r["angle"], "origin": [0, 0, 0]}}, list(np.eye(3)))).T, np.array(r["pivot"], float))
         stances.append(T)
-    def buried(P, g):                                      # inside some part in every pose: never seen
+    rig = spec.get("rig"); bone = [next((b for b, v in rig["bones"].items() if p["name"] in v.get("parts", ())), next(b for b, v in rig["bones"].items() if "parts" not in v)) if rig else None for p in parts]
+    limb = np.array([str(bone[i]) for i in own])
+    def buried(P, g, i):                                   # inside some part in every pose: never seen
+        if rig: return covered(P, limb == str(bone[i])).all()     # bones may turn any way: only what the same bone hides
         for T in stances:
             M, o = T[str(g)]; Q = (P - o) @ M.T + o; hid = np.zeros(len(P), bool)
             for h in set(grp): m, c = T[h]; hid |= covered((Q - c) @ m + c, grp == h)
@@ -220,11 +223,11 @@ def build(spec):
         P[:, u] = b[u] - s * (b[u] - a[u]) if name in ("north", "east") else a[u] + s * (b[u] - a[u])
         P[:, v] = (a[v] + t * (b[v] - a[v])) if name == "up" else b[v] - t * (b[v] - a[v])
         nf = np.zeros((1, 3)); nf[0, ax] = sg; on = cut(P) if cut else np.ones(len(P), bool)
-        if not on.any() or buried(P[on] + nf * 0.02, g): return
+        if not on.any() or buried(P[on] + nf * 0.02, g, i): return
         c = np.zeros((w * h, 4), np.uint8); c[:, :3] = shade(P, nf, p, i, nrm, grp == str(g)); c[:, 3] = 255 * on
         l, u_ = [round(float(q), 3) for q in a], [round(float(q), 3) for q in b]
         assert min(l) >= -16 and max(u_) <= 32, (p["name"], l, u_)
-        l[ax] = u_[ax] = (u_ if sg > 0 else l)[ax]; els.append({"from": l, "to": u_, "faces": {name: {"_c": c.reshape(h, w, 4)}}, "_g": g})
+        l[ax] = u_[ax] = (u_ if sg > 0 else l)[ax]; els.append({"from": l, "to": u_, "faces": {name: {"_c": c.reshape(h, w, 4)}}, "_g": (g, bone[i])})
     done = set()
     for g, i, a, b, nrm in allb:
         if "_mask" not in parts[i]:
@@ -281,19 +284,31 @@ def build(spec):
     for v, (x, y) in zip(order, spots):
         c = v[0]["_c"]; h, w = c.shape[:2]; T[y:y + h, x:x + w] = c
         for f in v: f["uv"] = [round(q * 16 / n, 4) for q in (x, y, x + w, y + h)]; f["texture"] = "#0"; del f["_c"]
-    def posed(over):
+    def posed(over, only=None):
         out, now = [], stance(groups, over)
         for e in els:
-            e = {**e}; g = e.pop("_g")
+            e = {**e}; g, b = e.pop("_g")
+            if only and b != only: continue
             if g: e["rotation"] = {"angle": now[g]["angle"], "axis": now[g]["axis"], "origin": now[g]["pivot"]}
             out.append(e)
         return out
+    if rig:                                                # one model per bone, not turned, its pivot in the middle
+        out = {}
+        for b, v in rig["bones"].items():
+            es = posed({v["group"]: {"angle": 0}} if "group" in v else {}, b); d = [8 - q for q in v["pivot"]]
+            mv = lambda q: [round(x + y, 3) for x, y in zip(q, d)]
+            if es: out["_" + b] = [{**e, "from": mv(e["from"]), "to": mv(e["to"]), **({"rotation": {**e["rotation"], "origin": mv(e["rotation"]["origin"])}} if e.get("rotation", {}).get("angle") else {})} for e in es]
+            for e in out.get("_" + b, ()):
+                if not e.get("rotation", {}).get("angle"): e.pop("rotation", None)
+                assert min(e["from"]) >= -16 and max(e["to"]) <= 32, (b, e["from"], e["to"])
+        return out, Image.fromarray(T, "RGBA")
     return {"": posed({}), **{f"_{k}": posed(v) for k, v in poses.items()}}, Image.fromarray(T, "RGBA")
 
 
-def sheet(models, tex, ref=None, scale=17):
+def sheet(models, tex, ref=None, scale=17, rig=None):
     from sheet import render
     ims = []
+    if rig: import rig as R; models = {"": R.assembled(models, rig, next(iter(rig["anims"])), 0)}
     for n, els in models.items():
         for t, y, p in (("front", 0, 5), ("three-quarter", -35, 12), ("side", -90, 5), ("back", 145, 14)): ims.append((f"{n[1:]} {t}".strip(), render(els, tex, y, p, scale=scale)))
     W = 4; rows = [ims[i:i + W] for i in range(0, len(ims), W)]; cw = max(i.width for _, i in ims); hs = [max(i.height for _, i in r) + 22 for r in rows]
@@ -310,7 +325,7 @@ def sheet(models, tex, ref=None, scale=17):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("spec"); ap.add_argument("--ref"); ap.add_argument("--out", required=True); ap.add_argument("--bake"); a = ap.parse_args()
     spec = load(a.spec); models, tex = build(spec); n = spec["name"]; os.makedirs(a.out, exist_ok=True)
-    sheet(models, tex, Image.open(a.ref) if a.ref else None).save(f"{a.out}/{n}_sheet.png"); print(n, {k or "stand": len(v) for k, v in models.items()}, "faces, texture", tex.width)
+    sheet(models, tex, Image.open(a.ref) if a.ref else None, rig=spec.get("rig")).save(f"{a.out}/{n}_sheet.png"); print(n, {k or "stand": len(v) for k, v in models.items()}, "faces, texture", tex.width)
     if a.bake:
         tex.save(f"{a.bake}/{n}.png"); t = spec.get("texture", f"slf:item/{n}")
         for k, v in models.items():

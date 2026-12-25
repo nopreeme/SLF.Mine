@@ -18,6 +18,8 @@ def corners(e):
 
 def turned(e, pts):
     """Apply an element's own rotation (one axis, or 26.2's x/y/z) to points."""
+    if "_at" in e:                                         # part of a bone (rig.py): turned about the middle of its model, then put in place
+        R, to, mid = e["_at"]; return [R @ (np.array(p, float) - mid) + to for p in turned({k: v for k, v in e.items() if k != "_at"}, pts)]
     r = e.get("rotation")
     if not r: return pts
     o = np.array(r["origin"], float); ang = {r["axis"]: r["angle"]} if "axis" in r else {k: r.get(k, 0) for k in "xyz"}; M = np.eye(3)

@@ -1,6 +1,13 @@
 {
  "extends": "goblin.json",
  "name": "red_hat_goblin", "source": "Redcap Goblin anime.png (Shangri-La Frontier wiki); legs from the goblin's art",
+ "rig": null,
+ "poses": {
+  "a": {"leg": {"angle": 28}, "leg_m": {"angle": -28}, "arm": {"angle": -36}, "arm_m": {"angle": -8}},
+  "b": {"leg": {"angle": -28}, "leg_m": {"angle": 28}, "arm": {"angle": 18}, "arm_m": {"angle": -44}},
+  "raise": {"leg": {"angle": -14}, "leg_m": {"angle": 14}, "arm": {"angle": -50}, "arm_m": {"angle": -158}, "axe": {"angle": 88}},
+  "strike": {"leg": {"angle": 16}, "leg_m": {"angle": -20}, "arm": {"angle": 20}, "arm_m": {"angle": -62}, "axe": {"angle": 118}}
+ },
  "palettes": {
   "skin": ["#211c15", "#352d21", "#4c4130", "#645640", "#7b6b50", "#928264"],
   "cloth": ["#1f1a24", "#322a39", "#463c4d", "#5b4f63", "#73667b"],

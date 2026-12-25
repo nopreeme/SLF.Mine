@@ -1,4 +1,4 @@
-# Every 4 ticks (mob/body/tick) as the body of a mob on two legs (goblins, orcs): picks its pose. slf.pose says where it is:
+# Every 4 ticks (mob/body/tick) as the body of a mob on two legs (Redcap Goblins, orcs): picks its pose. slf.pose says where it is:
 # 0 standing; 1-4 walking (step, stand, other step, stand); 11-15 fighting, one swing a second like the zombie inside
 # (weapon up, then down).
 scoreboard players set #do slf.pose 0

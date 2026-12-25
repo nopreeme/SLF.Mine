@@ -15,7 +15,7 @@ then look at it in the real client.** Never place boxes by eye from memory.
 |---|---|---|
 | Weapon or tool, seen flat in the art | `refmodel.py` | `togetsu.json` (traced, colours from the art) |
 | Weapon nobody has drawn | `refmodel.py` | `ravenous_serpent_spear.json` (designed, painted by the light) |
-| Mob, creature, anything rounded | `mobmodel.py` | `vorpal_bunny.json`, `mud_frog.json`; on two legs with a weapon: `goblin.json`, `orc.json`; a variant of another mob: `red_hat_goblin.json` (`extends`); on four legs with a big mouth: `mud_digger.json`; a snake or anything long, in parts that follow each other: `ravenous_snake_head.json`, `_body`, `_tail` |
+| Mob, creature, anything rounded | `mobmodel.py` | `vorpal_bunny.json`, `mud_frog.json`; on two legs with a weapon, moving smoothly: `goblin.json`; the same with whole-body poses: `orc.json`; a variant of another mob: `red_hat_goblin.json` (`extends`); on four legs with a big mouth: `mud_digger.json`; a snake or anything long, in parts that follow each other: `ravenous_snake_head.json`, `_body`, `_tail` |
 | Worn armour | `armorpaint.py` | `splitblade.json` |
 
 Scripts are in `.claude/skills/minecraft-model/scripts/` (Python with numpy and Pillow); each explains its options at the top.
@@ -75,7 +75,14 @@ Add `--bake tools/ref_models/baked`. The generators read the baked files, so the
   made there. A `leap` pose becomes `<name>_leap`.
   In the data pack the vanilla mob turns invisible and the model rides it: copy `mob/body/goblin.mcfunction`. Height above the
   feet: translation = scale / 2 - 2.0125 x the zombie's scale. Clear its invisibility once in the client: the body must cover it.
-- **Mob on two legs:** give it the poses `a`, `b`, `raise`, `strike` and the tag `slf.walker`; `mob/body/step` walks and swings it.
+- **Mob that moves smoothly (use this for new ones):** give the spec a `"rig"` with bones and movements instead of `"poses"`;
+  `rig.py` explains the keys and `rig.py spec.json --out <scratch>` draws every movement as a film strip. Each bone becomes its
+  own model riding the mob, and the game glides it between steps. List the bones in `POSES`, add the mob to `MOBS` in
+  `tools/gen_mob_anim.py` and run it: it writes `mob/rig/<name>`. Then call that from `mob/body/<name>` and `mob/body/tick`, as
+  the goblin does. What makes it look alive: crouch before a swing, hold the raised weapon, strike in 2 ticks, settle slowly;
+  drop the hips (`root.move`) when the legs are apart, or the feet float. A goblin costs the server about 0.4 ms a tick in a
+  fight, twice a pose-swapped mob, so keep to six or seven bones. Film it in the client: stills hide jerks.
+- **Mob on two legs, whole-body poses (older):** give it the poses `a`, `b`, `raise`, `strike` and the tag `slf.walker`; `mob/body/step` walks and swings it.
   Hold the weapon with `{"follow": "arm_m", "carry": <the hand>, "angle": ...}`, so it stays in the fist in every pose.
 - **Boss:** it has its own folder in `mob/boss`: `body` summons the displays, `tick` keeps them on the hitbox, and
   `ravenous_snake/mouth` or `mud_digger/step` picks the pose. When a new body replaces an old one, `rebuild` swaps it on bosses
