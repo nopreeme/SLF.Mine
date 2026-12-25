@@ -1,7 +1,0 @@
-{
- "parent": "slf:item/red_hat_goblin_strike",
- "textures": {
-  "0": "slf:item/red_hat_goblin_hurt",
-  "particle": "slf:item/red_hat_goblin_hurt"
- }
-}

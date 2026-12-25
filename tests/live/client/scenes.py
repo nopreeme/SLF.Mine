@@ -255,7 +255,7 @@ def held() -> None:
     g.cmd("kill @e[type=minecraft:armor_stand]")
 
 
-CLOSE_UPS = {"red_hat_goblin": "_a", "orc": "_raise", "vorpal_bunny": "_leap", "mud_frog": "_leap",
+CLOSE_UPS = {"vorpal_bunny": "_leap", "mud_frog": "_leap",
              "ravenous_snake_head": "_bite", "ravenous_snake_tail": "_open", "mud_digger": "_bite"}   # name: the other pose to show
 
 

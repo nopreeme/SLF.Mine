@@ -591,7 +591,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_test_commands.py` | Give commands, kits, class setups and the test menu |
 | `tools/gen_item_docs.py` | `ITEMS.md` |
 | `tools/gen_mob_models.py` | Mob bodies and heads, and the newer item icons |
-| `tools/gen_mob_anim.py` | Smooth mob movement (`mob/rig`), from the `"rig"` part of a mob's file in `tools/ref_models`. So far only the goblin |
+| `tools/gen_mob_anim.py` | Smooth mob movement (`mob/rig`), from the `"rig"` part of a mob's file in `tools/ref_models`. Goblins, Redcaps and orcs |
 | `tools/ref_models/*.json` | Models traced from reference art (Togetsu, Ravenous Serpent Spear, Splitblade set, Vorpal Bunny, Mud Frog). Baked by the `minecraft-model` skill (`.claude/skills/minecraft-model/SKILL.md`) into `tools/ref_models/baked`, where the generators above and below pick them up |
 | `tools/gen_skill_passives.py` | Skill bonuses and `SKILL_EFFECTS.md` |
 | `tools/gen_item_textures.py` | The flat item textures (placeholders: hand-made pixel art is very welcome) |

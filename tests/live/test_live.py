@@ -858,7 +858,7 @@ class Goblins(Base):
                 self.assertIn(f"is {hp + lv}.0", S.cmd(f"attribute {sel} minecraft:max_health base get"))
                 self.assertIn(f"is {atk + lv // 3}.0", S.cmd(f"attribute {sel} minecraft:attack_damage base get"))
                 self.assertIn("is 0.6", S.cmd(f"attribute {sel} minecraft:scale base get"))
-                self.assertIn(f'"slf:{gid}{"_body" if gid == "goblin" else ""}"', S.cmd(f"execute as {sel} on passengers if entity @s[tag=slf.mob_body] run data get entity @s item"))   # the 3D body
+                self.assertIn(f'"slf:{gid}_body"', S.cmd(f"execute as {sel} on passengers if entity @s[tag=slf.mob_body] run data get entity @s item"))   # the 3D body
                 self.assertIn(f"slf:{gid}_drops", S.cmd(f"data get entity {sel} DeathLootTable"))
 
     def test_kill_gives_level_exp_not_zombie_exp(self):
@@ -942,7 +942,7 @@ class OrcsAndFrogs(Base):
         self.assertIn("is 32.0", S.cmd(f"attribute {orc} minecraft:max_health base get"))     # 20 + level
         self.assertIn("is 7.0", S.cmd(f"attribute {orc} minecraft:attack_damage base get"))    # 3 + level/3
         self.assertIn("is 1.25", S.cmd(f"attribute {orc} minecraft:scale base get"))
-        self.assertIn('"slf:orc"', S.cmd(f"execute as {orc} on passengers if entity @s[tag=slf.mob_body] run data get entity @s item"))
+        self.assertIn('"slf:orc_body"', S.cmd(f"execute as {orc} on passengers if entity @s[tag=slf.mob_body] run data get entity @s item"))
         self.assertIn("Count: 2", S.cmd("execute at @e[tag=slf.orc,limit=1] if entity @e[tag=slf.goblin,distance=..6]"))   # its scouting party
 
     def test_mud_frog_shrugs_off_swords_and_hits_back(self):
@@ -1835,36 +1835,32 @@ class MobFlash(Base):
                 S.as_player(f"damage {sel} 1 minecraft:player_attack by @s"); S.wait_ticks(3); self.assertNotIn("CustomNameVisible: 1b", shown())
                 S.cmd(f"execute as {sel} run function slf:ui/panel/remove"); self.assertIn("CustomNameVisible: 1b", shown())
 
-    def state(self, sel="@e[tag=slf.body_goblin,limit=1,sort=nearest]"):
-        """What a goblin's body is doing (mob/rig): 0 standing, 1 walking, 2 fighting, 3 dying."""
+    def state(self, sel="@e[tag=slf.rig,limit=1,sort=nearest]"):
+        """What a body in moving parts is doing (mob/rig): 0 standing, 1 walking, 2 fighting, 3 dying."""
         m = re.search(r"has (\d+)", S.cmd(f"scoreboard players get {sel} slf.pose")); return int(m.group(1)) if m else None
 
     def turned(self, bone): return S.cmd(f"data get entity @e[tag=slf.bone_{bone},limit=1,sort=nearest] transformation.left_rotation").split("data:")[-1]
 
-    def test_goblins_walk_fight_and_fall(self):
-        goblin = self.spawn("goblin", "slf.goblin"); S.wait_ticks(6); self.assertEqual(self.state(), 0)
+    def test_goblins_walk_fight_and_fall(self): self.moves("goblin")
+
+    def test_redcaps_walk_fight_and_fall(self): self.moves("red_hat_goblin")
+
+    def test_orcs_walk_fight_and_fall(self): self.moves("orc")
+
+    def moves(self, mob):
+        """Mobs in moving parts (mob/rig): standing, walking up to the player, swinging, and falling over when killed."""
+        goblin = self.spawn(mob, f"slf.{mob}"); S.cmd(f"kill @e[tag=slf.mob,tag=!slf.{mob}]"); S.wait_ticks(30)   # an orc's goblins fall over first
+        self.assertEqual(self.state(), 0)
         seen, legs, arms = set(), set(), set()
         S.cmd(f"gamemode survival {S.player}"); S.cmd(f"effect give {S.player} minecraft:resistance 30 4 true")
         S.cmd(f"execute as {goblin} at {S.player} run tp @s ~ ~ ~-7"); S.cmd(f"data merge entity {goblin} {{NoAI:0b}}")
         for _ in range(80):
             s = self.state(); seen.add(s); (legs if s == 1 else arms).add(self.turned("leg" if s == 1 else "arm_m")); S.wait_ticks(1)
             if {1, 2} <= seen and len(legs) > 1 and len(arms) > 3: break
-        self.assertLessEqual({1, 2}, seen, "did not walk up and fight"); self.assertGreater(len(legs), 1, "the legs don't move"); self.assertGreater(len(arms), 3, "the axe arm doesn't swing")
+        self.assertLessEqual({1, 2}, seen, "did not walk up and fight"); self.assertGreater(len(legs), 1, "the legs don't move"); self.assertGreater(len(arms), 3, "the weapon arm doesn't swing")
         S.cmd(f"damage {goblin} 1000 minecraft:player_attack by {S.player}"); S.wait_ticks(4); self.assertEqual(self.state(), 3, "it does not fall over")
         S.wait_ticks(24)
         for t in ("slf.mob_body", "slf.mob_bone"): self.assertIn("failed", S.cmd(f"execute if entity @e[tag={t}]"), "parts left behind")
-
-    def test_redcaps_walk_and_swing(self):
-        """The body steps while the mob walks, swings when its target is near, and stands still otherwise (mob/body/step)."""
-        look = lambda: re.search(r'item_model": "slf:(\w+)"', S.cmd("data get entity @e[tag=slf.body_red_hat_goblin,limit=1,sort=nearest] item")).group(1)
-        redcap = self.spawn("red_hat_goblin", "slf.red_hat_goblin"); S.wait_ticks(6); self.assertEqual(look(), "red_hat_goblin")
-        seen, walk, swing = set(), {"red_hat_goblin_a", "red_hat_goblin_b"}, {"red_hat_goblin_raise", "red_hat_goblin_strike"}
-        S.cmd(f"gamemode survival {S.player}"); S.cmd(f"effect give {S.player} minecraft:resistance 30 4 true")
-        S.cmd(f"execute as {redcap} at {S.player} run tp @s ~ ~ ~-7"); S.cmd(f"data merge entity {redcap} {{NoAI:0b}}")
-        for _ in range(60):
-            seen.add(look()); S.wait_ticks(1)
-            if walk | swing <= seen: break
-        self.assertLessEqual(walk, seen, "no steps while walking"); self.assertLessEqual(swing, seen, "no swing next to its target")
 
     def test_an_old_goblin_gets_moving_parts(self):
         goblin = self.spawn("goblin", "slf.goblin"); S.cmd("kill @e[tag=slf.mob_bone]"); S.cmd("kill @e[tag=slf.mob_body]")

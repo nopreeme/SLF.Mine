@@ -1,7 +1,0 @@
-{
- "parent": "slf:item/orc_raise",
- "textures": {
-  "0": "slf:item/orc_hurt",
-  "particle": "slf:item/orc_hurt"
- }
-}

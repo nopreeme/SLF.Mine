@@ -256,9 +256,8 @@ def spear_in_hand():
 
 # ---------------------------------------------------------------- hurt flash
 # The models a mob wears or is drawn with; each gets a "<name>_hurt" twin drawn with red copies of its textures.
-WALKER = ("", "_a", "_b", "_raise", "_strike")            # standing, two steps, weapon up, weapon down (mob/body/step)
-POSES = {"goblin": ("_body", "_head", "_arm", "_arm_m", "_leg", "_leg_m"),     # split into moving parts (tools/gen_mob_anim.py)
-         "red_hat_goblin": WALKER, "orc": WALKER, "vorpal_bunny": ("", "_leap"), "mud_frog": ("", "_leap"),
+BONES = ("_body", "_head", "_arm", "_arm_m", "_leg", "_leg_m")                    # split into moving parts (tools/gen_mob_anim.py)
+POSES = {"goblin": BONES, "red_hat_goblin": BONES, "orc": BONES, "vorpal_bunny": ("", "_leap"), "mud_frog": ("", "_leap"),
          # the bosses (mob/boss/ravenous_snake, mud_digger): mouth open; the tail open like a flower; two steps
          "ravenous_snake_head": ("", "_bite"), "ravenous_snake_body": ("",), "ravenous_snake_tail": ("", "_open"), "mud_digger": ("", "_a", "_b", "_bite")}
 HURT_MODELS = tuple(n + p for n, ps in POSES.items() for p in ps)

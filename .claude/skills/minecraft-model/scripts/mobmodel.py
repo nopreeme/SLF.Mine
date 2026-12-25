@@ -18,7 +18,7 @@ Each has name, pal, and optionally group (turned as one by "groups": {name: {"ax
 other angles for a second model on the same texture; {"carry": p, "to": q} instead of a pivot also moves point p to q;
 {"follow": group, "carry": p, "angle"} is held at point p by another group), base / light (brightness, contrast), fur (streaks), mirror (a copy on
 the other side, named <name>_m). "sides" (whole spec, about 0.15) lightens sides and back, which the
-game darkens by itself. "rig" splits it into moving bones (rig.py). "decals" are drawn onto parts from one side ("sides": left and right alike): {"on", "from",
+game darkens by itself. "rig" splits it into moving bones (rig.py; a part can name its "bone" itself). "decals" are drawn onto parts from one side ("sides": left and right alike): {"on", "from",
 "poly" | "oval" | "line", "pal", "level"}.
 """
 from __future__ import annotations
@@ -181,7 +181,7 @@ def build(spec):
         T = {"None": (np.eye(3), np.zeros(3))}
         for g, r in stance(groups, over).items(): T[g] = (np.array(turned({"rotation": {"axis": r["axis"], "angle": r["angle"], "origin": [0, 0, 0]}}, list(np.eye(3)))).T, np.array(r["pivot"], float))
         stances.append(T)
-    rig = spec.get("rig"); bone = [next((b for b, v in rig["bones"].items() if p["name"] in v.get("parts", ())), next(b for b, v in rig["bones"].items() if "parts" not in v)) if rig else None for p in parts]
+    rig = spec.get("rig"); bone = [p.get("bone") or next((b for b, v in rig["bones"].items() if p["name"] in v.get("parts", ())), next(b for b, v in rig["bones"].items() if "parts" not in v)) if rig else None for p in parts]
     limb = np.array([str(bone[i]) for i in own])
     def buried(P, g, i):                                   # inside some part in every pose: never seen
         if rig: return covered(P, limb == str(bone[i])).all()     # bones may turn any way: only what the same bone hides

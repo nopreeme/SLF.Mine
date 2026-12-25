@@ -5,9 +5,9 @@ execute as @a at @s as @e[type=minecraft:frog,tag=!slf.seen,distance=..64] at @s
 # Wild surface zombies near players: goblins and Vorpal Bunnies in forests, Redcaps in swamps at night (mob/zombie_seen).
 execute as @a at @s as @e[type=minecraft:zombie,tag=!slf.seen,distance=..64] at @s run function slf:mob/zombie_seen
 # Mobs from before their 3D bodies existed get one (mob/body)
-# (goblins with the one-piece body get the one with moving parts)
-execute as @e[tag=slf.body_goblin,tag=slf.walker] on vehicle run tag @s remove slf.bodied
-kill @e[tag=slf.body_goblin,tag=slf.walker]
+# (goblins, Redcaps and orcs with the one-piece body get the one with moving parts)
+execute as @e[tag=slf.mob_body,tag=slf.walker] on vehicle run tag @s remove slf.bodied
+kill @e[tag=slf.mob_body,tag=slf.walker]
 execute as @e[tag=slf.goblin,tag=!slf.bodied] at @s run function slf:mob/body/goblin
 execute as @e[tag=slf.red_hat_goblin,tag=!slf.bodied] at @s run function slf:mob/body/redcap
 execute as @e[tag=slf.orc,tag=!slf.bodied] at @s run function slf:mob/body/orc
