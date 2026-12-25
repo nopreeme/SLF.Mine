@@ -1,0 +1,43 @@
+{
+ "name": "super_cat_teaser",
+ "source": "Traced from the colour art, 'Super Cat-Teaser.png' (Shangri-La Frontier wiki): a jointed cactus-green blade full of thorns, brass knuckle piece, red wrapped grip, hooked end.",
+ "texels": 58,
+ "up": [35, -490],
+ "mirror": true,
+ "grip": [90, 395],
+ "palettes": {"green": ["#143a2a", "#2c6428", "#57952d", "#93c43d", "#d8ec7c"], "spike": ["#6b4338", "#a37a58", "#d6b083", "#f3dcae", "#fffbe0"], "gold": "@gold", "wrap": "@redwrap", "wood": "@leather"},
+ "parts": [
+  {"name": "spike0", "pal": "spike", "poly": [[132, 17], [84, 28.5], [84, 31.5], [132, 27]], "depth": {"type": "flat", "d": 1.0}, "paint": "shade", "base": 0.75, "thin": 0.4},
+  {"name": "spike1", "pal": "spike", "poly": [[130, 43], [80, 42.5], [80, 45.5], [130, 53]], "depth": {"type": "flat", "d": 0.75}, "paint": "shade", "base": 0.55, "thin": 0.4},
+  {"name": "spike2", "pal": "spike", "poly": [[124, 61], [70, 58.5], [70, 61.5], [124, 71]], "depth": {"type": "flat", "d": 1.0}, "paint": "shade", "base": 0.75, "thin": 0.4},
+  {"name": "spike3", "pal": "spike", "poly": [[120, 77], [68, 80.5], [68, 83.5], [120, 87]], "depth": {"type": "flat", "d": 0.75}, "paint": "shade", "base": 0.55, "thin": 0.4},
+  {"name": "spike4", "pal": "spike", "poly": [[115, 95], [62, 102.5], [62, 105.5], [115, 105]], "depth": {"type": "flat", "d": 1.0}, "paint": "shade", "base": 0.75, "thin": 0.4},
+  {"name": "spike5", "pal": "spike", "poly": [[112, 113], [56, 124.5], [56, 127.5], [112, 123]], "depth": {"type": "flat", "d": 0.75}, "paint": "shade", "base": 0.55, "thin": 0.4},
+  {"name": "spike6", "pal": "spike", "poly": [[109, 133], [58, 144.5], [58, 147.5], [109, 143]], "depth": {"type": "flat", "d": 1.0}, "paint": "shade", "base": 0.75, "thin": 0.4},
+  {"name": "spike7", "pal": "spike", "poly": [[106, 153], [52, 166.5], [52, 169.5], [106, 163]], "depth": {"type": "flat", "d": 0.75}, "paint": "shade", "base": 0.55, "thin": 0.4},
+  {"name": "spike8", "pal": "spike", "poly": [[104, 173], [48, 186.5], [48, 189.5], [104, 183]], "depth": {"type": "flat", "d": 1.0}, "paint": "shade", "base": 0.75, "thin": 0.4},
+  {"name": "spike9", "pal": "spike", "poly": [[102, 193], [44, 206.5], [44, 209.5], [102, 203]], "depth": {"type": "flat", "d": 0.75}, "paint": "shade", "base": 0.55, "thin": 0.4},
+  {"name": "spike10", "pal": "spike", "poly": [[101, 213], [46, 228.5], [46, 231.5], [101, 223]], "depth": {"type": "flat", "d": 1.0}, "paint": "shade", "base": 0.75, "thin": 0.4},
+  {"name": "spike11", "pal": "spike", "poly": [[100, 233], [48, 248.5], [48, 251.5], [100, 243]], "depth": {"type": "flat", "d": 0.75}, "paint": "shade", "base": 0.55, "thin": 0.4},
+  {"name": "spike12", "pal": "spike", "poly": [[99, 251], [56, 266.5], [56, 269.5], [99, 261]], "depth": {"type": "flat", "d": 1.0}, "paint": "shade", "base": 0.75, "thin": 0.4},
+  {"name": "top0", "pal": "spike", "poly": [[122, 4], [150, -8], [151, -4], [132, 14]], "depth": {"type": "flat", "d": 0.75}, "paint": "shade", "base": 0.65, "thin": 0.4},
+  {"name": "top1", "pal": "spike", "poly": [[139, 21], [172, 10], [173, 14], [149, 31]], "depth": {"type": "flat", "d": 0.75}, "paint": "shade", "base": 0.65, "thin": 0.4},
+  {"name": "top2", "pal": "spike", "poly": [[154, 38], [188, 34], [189, 38], [164, 48]], "depth": {"type": "flat", "d": 0.75}, "paint": "shade", "base": 0.65, "thin": 0.4},
+  {"name": "top3", "pal": "spike", "poly": [[154, 56], [184, 78], [185, 82], [164, 66]], "depth": {"type": "flat", "d": 0.75}, "paint": "shade", "base": 0.65, "thin": 0.4},
+  {"name": "grip", "pal": "wrap", "poly": [[86, 340], [116, 340], [106, 375], [99, 410], [98, 450], [92, 478], [68, 478], [72, 445], [78, 405], [84, 370]], "depth": {"type": "round", "d": 1.5, "axis": [[101, 340], [80, 478], [86, 400]]}, "paint": "shade"},
+  {"name": "hook", "pal": "wood", "poly": [[72, 474], [93, 474], [95, 490], [84, 503], [70, 498], [82, 489]], "depth": {"type": "flat", "d": 1.5}, "paint": "shade", "base": 0.55, "thin": 0.35},
+  {"name": "blade", "pal": "green", "poly": [[118, 68], [147, 92], [128, 132], [116, 190], [113, 266], [84, 266], [88, 190], [102, 112]], "depth": {"type": "bevel", "lo": 1.0, "hi": 1.5, "width": 1.5}, "paint": "shade", "grad": [0.05, -0.05], "base": 0.55},
+  {"name": "blade2", "pal": "green", "poly": [[94, 12], [104, -4], [124, -4], [170, 45], [166, 58], [156, 86], [130, 84], [112, 56]], "depth": {"type": "bevel", "lo": 1.0, "hi": 1.75, "width": 1.5}, "paint": "shade", "base": 0.62},
+  {"name": "bolt1", "pal": "gold", "poly": [[134, 108], [152, 120], [146, 134], [130, 126]], "depth": {"type": "flat", "d": 1.0}, "paint": "shade", "base": 0.7, "thin": 0.3},
+  {"name": "bolt2", "pal": "gold", "poly": [[112, 234], [124, 236], [122, 250], [110, 252]], "depth": {"type": "flat", "d": 1.0}, "paint": "shade", "base": 0.7, "thin": 0.3},
+  {"name": "joint", "pal": "gold", "poly": [[124, 72], [138, 72], [140, 88], [126, 90]], "depth": {"type": "flat", "d": 2.0}, "paint": "shade", "base": 0.7},
+  {"name": "knuckle", "pal": "gold", "poly": [[82, 264], [108, 260], [118, 280], [130, 300], [122, 345], [108, 340], [112, 308], [102, 296], [96, 306], [104, 338], [92, 338], [84, 304], [76, 286]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.6}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "wrap", "every": 3, "slant": 0.3}
+ ],
+ "strokes": [
+  {"pts": [[107, 130], [100, 200], [99, 250]], "pal": "green", "shade": 4, "w": 0.45, "on": ["blade"]},
+  {"pts": [[104, 8], [136, 44]], "pal": "green", "shade": 4, "w": 0.45, "on": ["blade2"]}
+ ]
+}

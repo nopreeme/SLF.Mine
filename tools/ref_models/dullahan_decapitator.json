@@ -1,0 +1,27 @@
+{
+ "name": "dullahan_decapitator",
+ "source": "Anime, 'General Dullahan's Decapitator.png' (Shangri-La Frontier wiki): a long wedge of pitted steel with swept-back corners on a black hub with a red eye, spiked guard.",
+ "grip": [0, 55],
+ "palettes": {"blade": ["#4a4468", "#756f98", "#a19cc0", "#cbc8de", "#f4f3fb"], "dark": ["#110e1c", "#221c34", "#372f4f", "#544a70", "#7d729a"], "wrap": "@blackwrap", "eye": "@ruby"},
+ "parts": [
+  {"name": "grip", "pal": "wrap", "poly": [[-1.6, 48], [1.6, 48], [1.6, 61], [-1.6, 61]], "depth": {"type": "round", "d": 1.5, "axis": [[0, 48], [0, 61]]}, "paint": "shade"},
+  {"name": "spike", "pal": "dark", "poly": [[2, 45.4], [8.4, 49.4], [10, 48.8], [9.8, 52], [6.6, 51.6], [7, 50.8], [2, 48.4]], "depth": {"type": "flat", "d": 1.25}, "paint": "shade", "base": 0.6, "mirror": true, "thin": 0.3},
+  {"name": "blade", "pal": "blade", "poly": [[0, 0], [1.4, 8], [3, 18], [4.6, 29], [6, 38], [7.4, 44], [3.4, 41], [1.4, 43], [-1.4, 43], [-3.4, 41], [-7.4, 44], [-6, 38], [-4.6, 29], [-3, 18], [-1.4, 8]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.5, "width": 3}, "paint": "shade", "grad": [0.12, -0.12], "base": 0.6, "light": 0.6, "thin": 0.3},
+  {"name": "spine", "pal": "dark", "poly": [[0, 14], [1.4, 26], [2, 43], [-2, 43], [-1.4, 26]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.5, "light": 0.4},
+  {"name": "hub", "pal": "dark", "poly": [[-1.8, 41.5], [1.8, 41.5], [3.4, 43.4], [3.4, 46.8], [1.8, 48.8], [-1.8, 48.8], [-3.4, 46.8], [-3.4, 43.4]], "depth": {"type": "flat", "d": 2.5}, "paint": "shade", "base": 0.55},
+  {"name": "eye", "pal": "eye", "poly": [[-1, 44], [1, 44], [1, 46.4], [-1, 46.4]], "depth": {"type": "flat", "d": 2.75}, "paint": "shade", "base": 0.65},
+  {"name": "pommel", "pal": "dark", "poly": [[-1.4, 60], [1.4, 60], [2.4, 61.2], [2.4, 63], [1.2, 64.2], [-1.2, 64.2], [-2.4, 63], [-2.4, 61.2]], "depth": {"type": "flat", "d": 2.0}, "paint": "shade", "base": 0.6}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "wrap", "every": 3, "slant": 0.5}
+ ],
+ "strokes": [
+  {"pts": [[3.4, 33], [4.4, 34]], "pal": "dark", "shade": 2, "w": 0.55, "on": ["blade"]},
+  {"pts": [[-4.2, 36.4], [-2.8, 37.2]], "pal": "dark", "shade": 2, "w": 0.55, "on": ["blade"]},
+  {"pts": [[2.6, 24], [2.7, 25.6]], "pal": "dark", "shade": 2, "w": 0.55, "on": ["blade"]},
+  {"pts": [[-2.6, 29], [-3.4, 30]], "pal": "dark", "shade": 2, "w": 0.55, "on": ["blade"]},
+  {"pts": [[-1.4, 16], [-1.5, 17]], "pal": "dark", "shade": 2, "w": 0.55, "on": ["blade"]},
+  {"pts": [[4.4, 40], [5.4, 40.6]], "pal": "dark", "shade": 2, "w": 0.55, "on": ["blade"]},
+  {"pts": [[0.5, 11], [0.6, 12]], "pal": "dark", "shade": 2, "w": 0.55, "on": ["blade"]}
+ ]
+}

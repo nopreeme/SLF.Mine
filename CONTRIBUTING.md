@@ -8,7 +8,7 @@ Thank you for helping bring the world of Shangri-La Frontier into Minecraft. Thi
 
 | Priority | Contribution | Where |
 |---|---|---|
-| 🔥 High | 16×16 pixel art textures | `resource_pack/assets/slf/textures/item/` |
+| 🔥 High | Item textures and models, following [STYLE.md](STYLE.md) | `resource_pack/assets/slf/textures/item/`, `tools/ref_models/` |
 | 🔥 High | Quest advancement JSON for class transitions | `data_pack/data/slf/advancement/` |
 | ⬆ Medium | New skills (focus + learn + passive) | `data_pack/data/slf/function/skills/` |
 | ⬆ Medium | New class nodes | `tools/gen_classes.py` |

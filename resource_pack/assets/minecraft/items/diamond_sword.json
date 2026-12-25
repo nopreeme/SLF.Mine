@@ -1,26 +1,62 @@
 {
-  "model": {
-    "type": "minecraft:select",
-    "property": "minecraft:custom_model_data",
-    "cases": [
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:custom_model_data",
+  "cases": [
+   {
+    "when": "slf.whalelore_goldsheen",
+    "model": {
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
       {
-        "when": "slf.whalelore_goldsheen",
-        "model": {
-          "type": "minecraft:model",
-          "model": "slf:item/whalelore_goldsheen"
-        }
-      },
-      {
-        "when": "slf.whalelore_netherlight",
-        "model": {
-          "type": "minecraft:model",
-          "model": "slf:item/whalelore_netherlight"
-        }
+       "when": [
+        "gui",
+        "ground",
+        "fixed",
+        "on_shelf"
+       ],
+       "model": {
+        "type": "minecraft:model",
+        "model": "slf:item/whalelore_goldsheen_icon"
+       }
       }
-    ],
-    "fallback": {
+     ],
+     "fallback": {
       "type": "minecraft:model",
-      "model": "minecraft:item/diamond_sword"
+      "model": "slf:item/whalelore_goldsheen"
+     }
     }
+   },
+   {
+    "when": "slf.whalelore_netherlight",
+    "model": {
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": [
+        "gui",
+        "ground",
+        "fixed",
+        "on_shelf"
+       ],
+       "model": {
+        "type": "minecraft:model",
+        "model": "slf:item/whalelore_netherlight_icon"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "slf:item/whalelore_netherlight"
+     }
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "minecraft:item/diamond_sword"
   }
+ }
 }

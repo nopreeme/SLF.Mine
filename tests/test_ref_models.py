@@ -14,6 +14,7 @@ except ImportError:
 
 
 MOBS = ("vorpal_bunny", "mud_frog", "goblin", "red_hat_goblin", "orc", "ravenous_snake_head", "ravenous_snake_body", "ravenous_snake_tail", "mud_digger")
+WEAPONS = sorted(p.stem.removesuffix("_icon") for p in BAKED.glob("*_icon.png"))   # only weapons have an icon there
 BOSSES = ("ravenous_snake", "mud_digger")                  # only one of each exists at a time, so it may cost more
 
 
@@ -32,11 +33,23 @@ class RefModels(unittest.TestCase):
             for pose, els in models.items():
                 self.assertEqual(json.loads(json.dumps(els)), json.loads((BAKED / f"{n}{pose}.json").read_text())["elements"], n + pose)
 
-    def test_designed_weapons_match_their_specs(self):
+    def test_weapons_match_their_specs(self):
         import refmodel
-        n = "ravenous_serpent_spear"; spec = refmodel.load(SPECS / f"{n}.json"); b = refmodel.build(spec)
-        self.assertTrue(same(b["texture"], Image.open(BAKED / f"{n}.png")), "bake again")
-        self.assertEqual(json.loads(json.dumps(refmodel.item_model(spec, b, spec["texture"]))), json.loads((BAKED / f"{n}.json").read_text()))
+        for n in WEAPONS:
+            spec = refmodel.load(SPECS / f"{n}.json")
+            if any(p.get("paint") != "shade" for p in spec["parts"]): continue            # coloured from the art
+            b = refmodel.build(spec)
+            self.assertTrue(same(b["texture"], Image.open(BAKED / f"{n}.png")), f"{n}: bake again")
+            self.assertEqual(json.loads(json.dumps(refmodel.item_model(spec, b, spec.get("texture", f"slf:item/{n}")))), json.loads((BAKED / f"{n}.json").read_text()), n)
+
+    def test_held_weapons_share_one_pixel_size(self):
+        """STYLE.md: 1/32 block in another player's hand, whatever the weapon's length."""
+        import refmodel
+        for n in WEAPONS:
+            spec = refmodel.load(SPECS / f"{n}.json")
+            if spec.get("pose") == "shield": continue                                   # java_build.py gives it the vanilla shield's size
+            scale = json.loads((BAKED / f"{n}.json").read_text())["display"]["thirdperson_righthand"]["scale"][0]
+            self.assertAlmostEqual(16 / (spec["unit"] * scale * 0.9375), 32, delta=7 if n == "ravenous_serpent_spear" else 0.2, msg=n)
 
     def test_armour_matches_its_spec(self):
         import armorpaint
@@ -71,7 +84,7 @@ class InThePack(unittest.TestCase):
         for baked, used in (*((n, rp / f"item/{n}.png") for n in MOBS), ("goblin_axe", rp / "item/goblin_axe_in_hand.png"),
                             ("ravenous_serpent_spear", rp / "item/ravenous_serpent_spear_in_hand.png"),
                             ("splitblade_humanoid", rp / "entity/equipment/humanoid/splitblade.png"),
-                            ("togetsu", wp / "togetsu.png"), ("togetsu_twin", wp / "togetsu_twin.png")):
+                            *((n, wp / f"{n}.png") for n in WEAPONS if n not in ("goblin_axe", "redcap_axe", "ravenous_serpent_spear"))):
             self.assertTrue(same(Image.open(BAKED / f"{baked}.png"), Image.open(used)), f"{baked}: run its generator")
 
 

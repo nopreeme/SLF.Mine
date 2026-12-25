@@ -1,0 +1,24 @@
+{
+ "name": "iron_hammer",
+ "source": "No art of it exists; the project's own design. A mason's war hammer: iron-bound block head, flat face one side, wedge the other.",
+ "grip": [0, 40],
+ "palettes": {"iron": "@iron", "wrap": "@leather", "dark": "@blacksteel", "wood": "@wood"},
+ "parts": [
+  {"name": "shaft", "pal": "wood", "poly": [[-1.4, 10], [1.4, 10], [1.4, 56], [-1.4, 56]], "depth": {"type": "round", "d": 1.5, "axis": [[0, 10], [0, 56]]}, "paint": "shade"},
+  {"name": "wedge", "pal": "iron", "poly": [[-5, 3], [-8, 4], [-11, 7.6], [-11, 8.6], [-8, 11], [-5, 12]], "depth": {"type": "bevel", "lo": 1.0, "hi": 3.0, "width": 3}, "paint": "shade", "base": 0.62},
+  {"name": "head", "pal": "iron", "poly": [[-5, 2], [5, 2], [5, 13], [-5, 13]], "depth": {"type": "flat", "d": 3.5}, "paint": "shade", "base": 0.5, "light": 0.4},
+  {"name": "bandl", "pal": "dark", "poly": [[-5.4, 1.4], [-3.4, 1.4], [-3.4, 13.6], [-5.4, 13.6]], "depth": {"type": "flat", "d": 4}, "paint": "shade", "base": 0.5},
+  {"name": "bandr", "pal": "dark", "poly": [[5, 1.4], [7, 1.4], [7, 13.6], [5, 13.6]], "depth": {"type": "flat", "d": 4}, "paint": "shade", "base": 0.5},
+  {"name": "face", "pal": "iron", "poly": [[7, 2], [11, 2], [11, 13], [7, 13]], "depth": {"type": "flat", "d": 4}, "paint": "shade", "base": 0.72},
+  {"name": "cap", "pal": "dark", "poly": [[-2, 0], [2, 0], [2.4, 2], [-2.4, 2]], "depth": {"type": "flat", "d": 2}, "paint": "shade", "base": 0.6},
+  {"name": "collar", "pal": "dark", "poly": [[-2.2, 13], [2.2, 13], [2.2, 16], [-2.2, 16]], "depth": {"type": "flat", "d": 2.25}, "paint": "shade", "base": 0.55},
+  {"name": "grip", "pal": "wrap", "poly": [[-1.6, 34], [1.6, 34], [1.6, 48], [-1.6, 48]], "depth": {"type": "round", "d": 1.75, "axis": [[0, 34], [0, 48]]}, "paint": "shade"},
+  {"name": "butt", "pal": "dark", "poly": [[-2, 54], [2, 54], [2.2, 57], [1, 58.4], [-1, 58.4], [-2.2, 57]], "depth": {"type": "flat", "d": 2}, "paint": "shade", "base": 0.6}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "wrap", "every": 3, "slant": 0.5}
+ ],
+ "strokes": [
+  {"pts": [[0.5, 5], [2.5, 7.5], [0.5, 10], [-1.5, 7.5], [0.5, 5]], "pal": "iron", "shade": 4, "w": 0.5, "on": ["head"]}
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "name": "ducusram",
+ "source": "Traced from the anime, 'Ducusram.png' (Shangri-La Frontier wiki), the blade on the left; the grip is hidden by the hand there and follows the Marsh Daggers it evolves from.",
+ "texels": 48,
+ "up": [-720, -790],
+ "mirror": true,
+ "grip": [1096, 929],
+ "palettes": {"blade": "@sapphire", "edge": "@aqua", "guard": "@teal", "wrap": "@blackwrap"},
+ "parts": [
+  {"name": "grip", "pal": "wrap", "poly": [[939, 808], [995, 758], [1247, 1040], [1192, 1091]], "depth": {"type": "round", "d": 1.5, "axis": [[970, 788], [1217, 1066]]}, "paint": "shade"},
+  {"name": "pommel", "pal": "guard", "poly": [[1162, 1060], [1222, 1000], [1283, 1060], [1273, 1101], [1222, 1121]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.45},
+  {"name": "blade", "pal": "blade", "poly": [[212, -5], [404, 50], [566, 141], [687, 263], [758, 384], [798, 505], [838, 631], [874, 672], [874, 606], [848, 566], [914, 656], [970, 768], [919, 858], [869, 768], [808, 692], [773, 697], [778, 778], [838, 871], [707, 778], [606, 667], [535, 545], [505, 434], [566, 495], [646, 525], [672, 505], [606, 404], [525, 328], [444, 313], [394, 192], [303, 96]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.0, "width": 2}, "paint": "shade", "grad": [0.0, 0.0], "base": 0.5, "light": 0.4, "thin": 0.35},
+  {"name": "edge1", "pal": "edge", "poly": [[212, -5], [303, 96], [394, 192], [429, 252], [444, 192], [399, 101], [313, 35]], "depth": {"type": "flat", "d": 0.5}, "paint": "shade", "base": 0.72, "thin": 0.35},
+  {"name": "edge2", "pal": "edge", "poly": [[525, 328], [606, 404], [672, 505], [656, 527], [606, 510], [631, 485], [596, 414]], "depth": {"type": "flat", "d": 0.5}, "paint": "shade", "base": 0.72, "thin": 0.3},
+  {"name": "edge3", "pal": "edge", "poly": [[505, 434], [535, 545], [606, 667], [707, 778], [838, 871], [798, 788], [697, 697], [616, 596], [556, 495]], "depth": {"type": "flat", "d": 0.5}, "paint": "shade", "base": 0.72, "thin": 0.35},
+  {"name": "edge4", "pal": "edge", "poly": [[808, 692], [869, 768], [929, 858], [914, 879], [848, 778], [808, 727]], "depth": {"type": "flat", "d": 0.5}, "paint": "shade", "base": 0.72, "thin": 0.35},
+  {"name": "guard", "pal": "guard", "poly": [[965, 732], [1005, 725], [1020, 798], [1076, 858], [1050, 889], [970, 909], [909, 995], [869, 1080], [853, 1071], [864, 990], [924, 858], [944, 788]], "depth": {"type": "bevel", "lo": 1.25, "hi": 2.0, "width": 2}, "paint": "shade", "grad": [0.1, -0.05]}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "wrap", "every": 3, "slant": -0.4}
+ ],
+ "strokes": [
+  {"pts": [[454, 172], [505, 192], [566, 242], [606, 232]], "pal": "edge", "shade": 3, "w": 0.4, "on": ["blade"]},
+  {"pts": [[606, 343], [656, 303], [697, 333]], "pal": "edge", "shade": 3, "w": 0.4, "on": ["blade"]},
+  {"pts": [[646, 596], [697, 545], [747, 465]], "pal": "edge", "shade": 3, "w": 0.4, "on": ["blade"]},
+  {"pts": [[687, 687], [747, 646], [808, 656]], "pal": "edge", "shade": 3, "w": 0.4, "on": ["blade"]},
+  {"pts": [[980, 768], [995, 828], [949, 858], [889, 990]], "pal": "guard", "shade": 4, "w": 0.45, "on": ["guard"]}
+ ]
+}

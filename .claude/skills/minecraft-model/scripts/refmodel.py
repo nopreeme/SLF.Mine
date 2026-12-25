@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw
 
 SS = 6                                                    # samples per texel, each way
 FACES = ("north", "south", "east", "west", "up", "down")
+PIXEL = 32                                                # STYLE.md: a pixel of a held weapon is 1/32 block, half a vanilla one
 
 
 def rgb(h): h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
@@ -26,6 +27,9 @@ def lum(c): c = np.asarray(c, float); return c[..., 0] * 0.299 + c[..., 1] * 0.5
 class Frame:
     """Reference pixels -> texels. The spec's `up` (a direction in the image, grip to tip) becomes straight up."""
     def __init__(self, spec, texels=None, angle=0.0, pad=0, size=None):
+        if spec.get("grid") and not size:                 # drawn in texels already: x from the middle, y down from the tip
+            P = np.array([q for p in spec["parts"] for q in p["poly"]], float); self.M = np.eye(2); self.s = 1.0; self.o = np.floor(P.min(0) + 1e-6)
+            self.W, self.H = (int(v) for v in np.ceil(P.max(0) - 1e-6) - self.o); return
         u = np.array(spec["up"], float); u /= np.linalg.norm(u); r = np.array([-u[1], u[0]])
         if spec.get("mirror"): r = -r
         self.M = np.array([r, -u])                        # rows: texel x, texel y (down)
@@ -100,7 +104,8 @@ def paint(spec, fr, ref=None):
         c = rgb(spec["palettes"][st["pal"]][st.get("shade", 0)]); d = segdist(X, Y, fr.fwd(st["pts"])); hit = (d <= st.get("w", 0.55)) & (part >= 0)
         if "on" in st: hit &= np.isin(part, [j for j, p in enumerate(parts) if p["name"] in st["on"]])
         col[hit] = c; depth[hit] = np.maximum(depth[hit] - st.get("cut", 0), 0.1)
-    step = spec.get("depth_step", 0.15); depth = np.where(part >= 0, np.maximum(np.round(depth / step), 1) * step, 0)
+    step = spec.get("depth_step", 0.25 if spec.get("pixel") else 0.15); depth = np.where(part >= 0, np.maximum(np.round(depth / step), 1) * step, 0)
+    if spec.get("pixel"): depth = depth * unit            # thickness is given in texels too
     return part, col, depth
 
 
@@ -230,16 +235,36 @@ def item_model(spec, b, texture):
     return {"credit": "SLF.Mine", "textures": {"0": texture, "particle": texture}, "elements": b["elements"], "display": display(spec, b)}
 
 
+SHARED = Path(__file__).resolve().parents[4] / "tools" / "ref_models" / "palettes.json"
+
+
 def load(path):
     """A spec; {"extends": "other.json", ...} takes everything it does not set from the other one (palettes merge). For
     mobs, "drop": [names] leaves out parts of the other one, "change": {name: {...}} alters them and "add": [...] adds more;
-    "repaint": [names] forgets the decals on those parts and "add_decals": [...] adds new ones."""
+    "repaint": [names] forgets the decals on those parts and "add_decals": [...] adds new ones.
+    A palette may be "@name", a shared material from palettes.json. A weapon without "unit" and "size" gets the pack's own pixel
+    size (STYLE.md): its thickness is then given in texels as well. Without "texels" it is drawn on the grid itself, in texels: x from
+    the middle, y down from the tip. "mirror": true on a part or stroke adds its copy on the other side (x to -x)."""
     s = json.loads(Path(path).read_text(encoding="utf-8"))
     if "extends" in s:
         o = load(Path(path).parent / s.pop("extends")); s["palettes"] = {**o["palettes"], **s.get("palettes", {})}; s = {**o, **s}
         drop, change, add = (s.pop(k, v) for k, v in (("drop", ()), ("change", {}), ("add", [])))
         if drop or change or add: s["parts"] = [{**p, **change.get(p["name"], {})} for p in s["parts"] if p["name"] not in drop] + add
         gone = {*drop, *s.pop("repaint", ())}; s["decals"] = [d for d in s.get("decals", []) if not gone & set(d["on"])] + s.pop("add_decals", [])
+    shared = json.loads(SHARED.read_text(encoding="utf-8")); s["palettes"] = {k: shared[v[1:]] if isinstance(v, str) else v for k, v in s.get("palettes", {}).items()}
+    if any("poly" in p and "depth" in p for p in s.get("parts", ())) and "unit" not in s and "density" not in s:
+        flip = lambda pts: [[-x, y] for x, y in pts][::-1]; parts = []
+        for p in s["parts"]:
+            parts.append(p)
+            if p.pop("mirror", False):
+                q = {**p, "poly": flip(p["poly"]), "depth": {k: flip(v) if k in ("axis", "edge") else v for k, v in p["depth"].items()}}
+                if "axis" in q["depth"]: q["depth"]["axis"] = q["depth"]["axis"][::-1]
+                parts.append(q)
+        s["parts"] = parts; s["strokes"] = [t for k in s.get("strokes", []) for t in ([k, {**k, "pts": flip(k["pts"])}] if k.pop("mirror", False) else [k])]
+        s["grid"] = "texels" not in s; s.setdefault("up", [0, -1]); s["pixel"] = PIXEL; fr = Frame(s)
+        if s["grid"]: s["texels"] = fr.H
+        s["unit"] = u = round(min(1, 47 / max(fr.W, fr.H)), 4); hand = 1 if s.get("pose") in ("spear", "shield") else 0.85     # 0.85: vanilla's handheld scale
+        s["size"] = [round(16 / PIXEL / 0.9375 / hand / u, 4), round(16 / PIXEL / 0.9375 / hand / u * 0.8, 4)]                     # 0.9375: a player's own scale
     return s
 
 

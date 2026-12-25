@@ -1,0 +1,28 @@
+{
+ "name": "empire_bee_twinblade",
+ "source": "Traced from the anime, 'Empire Bee Twinblade.png' (Shangri-La Frontier wiki), the estoc.",
+ "texels": 60,
+ "up": [-1400, -990],
+ "mirror": true,
+ "grip": [1202, 954],
+ "palettes": {"blade": "@amethyst", "gold": "@gold", "black": "@blackwrap", "bone": "@linen", "sting": ["#3c0b2c", "#7b1c4c", "#bb3b6e", "#e8799a", "#ffc4d0"]},
+ "parts": [
+  {"name": "bow", "pal": "black", "poly": [[808, 646], [858, 636], [899, 687], [939, 808], [995, 929], [1091, 980], [1303, 1045], [1288, 1079], [1141, 1055], [944, 970], [899, 879], [858, 788], [833, 737]], "depth": {"type": "flat", "d": 1.0}, "paint": "shade", "base": 0.55},
+  {"name": "grip", "pal": "black", "poly": [[1071, 889], [1101, 838], [1333, 1010], [1298, 1055]], "depth": {"type": "round", "d": 1.5, "axis": [[1086, 864], [1313, 1030]]}, "paint": "shade"},
+  {"name": "horn", "pal": "bone", "poly": [[899, 697], [970, 722], [1040, 778], [1091, 838], [1060, 889], [970, 858], [929, 798]], "depth": {"type": "round", "d": 1.75, "axis": [[899, 697], [1076, 869]]}, "paint": "shade"},
+  {"name": "blade", "pal": "blade", "poly": [[5, 113], [101, 162], [303, 293], [505, 434], [651, 535], [697, 596], [646, 596], [454, 465], [252, 328], [61, 172]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.0, "width": 1.5}, "paint": "shade", "grad": [0.15, 0], "base": 0.6, "thin": 0.25},
+  {"name": "collar", "pal": "black", "poly": [[644, 535], [672, 535], [808, 606], [858, 656], [846, 742], [798, 707], [677, 621]], "depth": {"type": "round", "d": 1.75, "axis": [[646, 561], [848, 707]]}, "paint": "shade"},
+  {"name": "twist1", "pal": "gold", "poly": [[677, 561], [712, 561], [732, 596], [747, 662], [707, 646], [697, 596]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.65},
+  {"name": "twist2", "pal": "gold", "poly": [[778, 616], [818, 626], [846, 672], [846, 742], [808, 727], [798, 667]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.65},
+  {"name": "ring1", "pal": "gold", "poly": [[1081, 818], [1096, 838], [1055, 894], [1032, 879]], "depth": {"type": "flat", "d": 2.0}, "paint": "shade", "base": 0.6, "thin": 0.3},
+  {"name": "ring2", "pal": "gold", "poly": [[1318, 1000], [1341, 1010], [1313, 1066], [1293, 1045]], "depth": {"type": "flat", "d": 2.0}, "paint": "shade", "base": 0.6, "thin": 0.3},
+  {"name": "sting", "pal": "sting", "poly": [[1338, 1020], [1414, 1116], [1303, 1066]], "depth": {"type": "round", "d": 1.25, "axis": [[1318, 1045], [1414, 1116]]}, "paint": "shade", "thin": 0.3}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "black", "every": 3, "slant": 0.5}
+ ],
+ "strokes": [
+  {"pts": [[152, 237], [252, 313], [454, 451], [667, 596]], "pal": "blade", "shade": 1, "w": 0.45, "on": ["blade"]},
+  {"pts": [[924, 747], [960, 778], [1010, 838]], "pal": "gold", "shade": 2, "w": 0.45, "on": ["horn"]}
+ ]
+}

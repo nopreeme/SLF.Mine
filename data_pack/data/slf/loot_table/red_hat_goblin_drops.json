@@ -20,6 +20,7 @@
             {
               "function": "minecraft:set_components",
               "components": {
+                "minecraft:item_model": "slf:redcap_axe",
                 "minecraft:item_name": {
                   "text": "Redcap Iron Axe",
                   "color": "red",

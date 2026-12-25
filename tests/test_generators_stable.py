@@ -8,7 +8,7 @@ import shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GENERATORS = ["gen_item_textures.py", "gen_mob_models.py", "gen_armor.py"]
+GENERATORS = ["gen_item_textures.py", "gen_mob_models.py", "gen_weapon_models.py", "gen_armor.py"]
 
 
 def snapshot(root: Path) -> dict:

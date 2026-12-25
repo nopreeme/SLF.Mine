@@ -13,7 +13,7 @@
   ],
   "fallback": {
    "type": "minecraft:model",
-   "model": "slf:item/iron_dagger"
+   "model": "slf:item/weapon_iron_dagger"
   }
  }
 }

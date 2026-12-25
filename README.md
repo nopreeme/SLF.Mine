@@ -493,6 +493,8 @@ It also marks the 24 items that nothing in survival gives yet.
 The **3D weapons pack** has 28 weapons with 3D held models and flat inventory icons, including paired weapons and a
 shield that raises when blocking. See [weapons/README.md](weapons/README.md).
 
+**[STYLE.md](STYLE.md)** is the style guide: pixel size, colours, movement and effects for anything new.
+
 ---
 
 ## For server admins
@@ -592,7 +594,8 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_item_docs.py` | `ITEMS.md` |
 | `tools/gen_mob_models.py` | Mob bodies and heads, and the newer item icons |
 | `tools/gen_mob_anim.py` | Smooth mob movement (`mob/rig`), from the `"rig"` part of a mob's file in `tools/ref_models`. Goblins, Redcaps and orcs |
-| `tools/ref_models/*.json` | Models traced from reference art (Togetsu, Ravenous Serpent Spear, Splitblade set, Vorpal Bunny, Mud Frog). Baked by the `minecraft-model` skill (`.claude/skills/minecraft-model/SKILL.md`) into `tools/ref_models/baked`, where the generators above and below pick them up |
+| `tools/gen_weapon_models.py` | The main pack's weapons: 3D in the hand, an icon in the inventory |
+| `tools/ref_models/*.json` | Every weapon, mob and armour set drawn for the packs, from reference art where there is any. Baked by the `minecraft-model` skill (`.claude/skills/minecraft-model/SKILL.md`) into `tools/ref_models/baked`, where the generators above and below pick them up |
 | `tools/gen_skill_passives.py` | Skill bonuses and `SKILL_EFFECTS.md` |
 | `tools/gen_item_textures.py` | The flat item textures (placeholders: hand-made pixel art is very welcome) |
 | `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status line (`slf:player/hud`), notices, the HP / MP / STM bars (`slf:ui/*`) area banners (`slf:area/*`), mob health panels (`slf:ui/panel/*`), the LEVEL UP / CLASS CHANGE / boss-defeated banners and boss intro cards (`slf:ui/fanfare/*`, `slf:ui/boss_intro/*`), status-effect cards (`slf:ui/status/*`), the quest tracker (`slf:ui/track/*`), damage numbers (`slf:ui/dmg/*`) |

@@ -190,19 +190,36 @@ def shield_model(cubes):
         el["faces"]["north"], el["faces"]["south"] = el["faces"]["south"], el["faces"]["north"]
         if "rotation" in el: el["rotation"]["origin"] = [r4(el["rotation"]["origin"][0] - 8), el["rotation"]["origin"][1], 2]
         els.append(el)
+    rest, block = shield_display()
+    return ({"credit": "SLF.Mine weapons", "texture_size": [mp.ATLAS_W, mp.ATLAS_H],
+             "textures": {"0": "slf:item/weapons_atlas", "particle": "slf:item/weapons_atlas"},
+             "elements": els, "display": rest}, block)
+
+def baked_shield(m, png):
+    """The same for a round shield from the minecraft-model skill: brought to the board's size, put where the vanilla board is
+    (z 2 to 4), with the handle the fist closes round."""
+    P = np.array([p for e in m["elements"] for p in (e["from"], e["to"])], float); lo, hi = P.min(0), P.max(0)
+    k = 2 * SHIELD_R / (hi - lo)[:2].max(); mid = (lo + hi) / 2; w, h = Image.open(png).size; x = round((hi - lo)[0] / 2)      # texel x, 0: the rim
+    at = lambda p: [r4(v) for v in (np.array(p, float) - mid) * k + (0, 0, 3)]
+    els = [{**e, "from": at(e["from"]), "to": at(e["to"])} for e in m["elements"]]
+    uv = [r4((x + 0.25) * 16 / w), r4(0.25 * 16 / h), r4((x + 0.75) * 16 / w), r4(0.75 * 16 / h)]
+    els.append({"from": [-1, -3, -5], "to": [1, 3, 2.5], "faces": {f: {"uv": uv, "texture": "#0"} for f in ("north", "east", "west", "up", "down")}})
+    rest, block = shield_display()
+    return {**m, "elements": els, "display": rest}, block
+
+def shield_display():
     rest, block = {}, {}
     for ctx, ((rn, tn), (rb, tb)) in SHIELD_VANILLA.items():
         view = ctx[:5]; s_v = 1.25 if view == "first" else 1; left = ctx.endswith("lefthand")
         rest[ctx], block[ctx] = shield_pose(rn, tn, s_v, left, view), shield_pose(rb, tb, s_v, left, view)
     bc = np.array([0.0, 0, 3])
     rest.update({"ground": centered([0, 0, 0], 0.5, bc, 2), "fixed": centered([0, 180, 0], 0.8, bc), "head": centered([0, 0, 0], 1, bc, 14)})
-    return ({"credit": "SLF.Mine weapons", "texture_size": [mp.ATLAS_W, mp.ATLAS_H],
-             "textures": {"0": "slf:item/weapons_atlas", "particle": "slf:item/weapons_atlas"},
-             "elements": els, "display": rest}, block)
+    return rest, block
 
 def wj(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w") as f: json.dump(obj, f, indent=1)
+    big = len(obj.get("elements", ())) > 40                    # one number a line would make thousands of lines
+    with open(path, "w") as f: json.dump(obj, f, **({"separators": (",", ":")} if big else {"indent": 1}))
 def wt(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f: f.write(text)
@@ -227,21 +244,17 @@ def build():
     # ---------- resource pack ----------
     wj(f"{RP}/pack.mcmeta", {"pack": {"description": "SLF.Mine weapons (3D in hand, flat icons)", "min_format": 88, "max_format": 88}})
     os.makedirs(f"{RP}/assets/slf/textures/item", exist_ok=True)
-    mp.texture().save(f"{RP}/assets/slf/textures/item/weapons_atlas.png")
     icons = {}
     for name, display, fn, base, dmg, spd, pair in WEAPONS + [(n + "_twin", None, f, "stick", None, None, None) for n, f in TWINS.items()]:
-        weapon = base != "shield"
-        baked = os.path.join(BAKED, name)
-        if os.path.exists(baked + ".json"):      # made from a traced reference (the minecraft-model skill): own texture and icon
-            mid = model_id(name); wj(f"{RP}/assets/slf/models/item/{mid}.json", json.load(open(baked + ".json", encoding="utf-8")))
-            shutil.copy(baked + ".png", f"{RP}/assets/slf/textures/item/{name}.png"); icons[name] = Image.open(baked + "_icon.png").convert("RGBA")
-            icons[name].save(f"{RP}/assets/slf/textures/item/{name}_icon.png"); item_files(name, {"type": "minecraft:model", "model": f"slf:item/{mid}"}); continue
-        cubes = fn()
-        if weapon: m = model(cubes, flip=name in EDGE_DOWN, fp_tilt=FP_TILT, fp_yaw=FP_YAW, fp_shift_x=FP_SHIFT_X)
-        else: m, blocking = shield_model(cubes)
-        mid = model_id(name)
-        wj(f"{RP}/assets/slf/models/item/{mid}.json", m)
-        icons[name] = mp.icon_from(cubes); icons[name].save(f"{RP}/assets/slf/textures/item/{name}_icon.png")
+        baked, png, mid = os.path.join(BAKED, name), f"{RP}/assets/slf/textures/item/{name}.png", model_id(name)
+        if os.path.exists(baked + ".json"):      # drawn with the minecraft-model skill: own texture and icon
+            m = json.load(open(baked + ".json", encoding="utf-8")); shutil.copy(baked + ".png", png); icons[name] = Image.open(baked + "_icon.png").convert("RGBA")
+            if base == "shield": m, blocking = baked_shield(m, png)
+        else:                                    # made of cubes in mp.py
+            cubes = fn(); mp.texture().save(f"{RP}/assets/slf/textures/item/weapons_atlas.png"); icons[name] = mp.icon_from(cubes)
+            if base == "shield": m, blocking = shield_model(cubes)
+            else: m = model(cubes, flip=name in EDGE_DOWN, fp_tilt=FP_TILT, fp_yaw=FP_YAW, fp_shift_x=FP_SHIFT_X)
+        wj(f"{RP}/assets/slf/models/item/{mid}.json", m); icons[name].save(f"{RP}/assets/slf/textures/item/{name}_icon.png")
         held = {"type": "minecraft:model", "model": f"slf:item/{mid}"}
         if base == "shield":   # raise it while blocking, like the vanilla shield
             wj(f"{RP}/assets/slf/models/item/{mid}_blocking.json", {"parent": f"slf:item/{mid}", "display": blocking})

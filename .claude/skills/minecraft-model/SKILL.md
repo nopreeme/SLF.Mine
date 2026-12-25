@@ -6,15 +6,16 @@ description: Turns reference images (anime shots, manga, concept art) into finis
 # Reference image to Minecraft model
 
 The bar: someone who knows the series names the thing at a glance, from a screenshot of the real game. A model that only
-"has the right colours" is not done.
+"has the right colours" is not done. **`STYLE.md` in the repo root sets the pixel size, colours, movement and effects: read it first.**
 
 The method is the same for everything: **trace the art, let the scripts build and paint, compare side by side, fix, repeat,
 then look at it in the real client.** Never place boxes by eye from memory.
 
 | Making | Script | Spec to copy from (`tools/ref_models/`) |
 |---|---|---|
-| Weapon or tool, seen flat in the art | `refmodel.py` | `togetsu.json` (traced, colours from the art) |
-| Weapon nobody has drawn | `refmodel.py` | `ravenous_serpent_spear.json` (designed, painted by the light) |
+| Weapon or tool, seen flat in the art | `refmodel.py` | `marsh_dagger.json`, `gilta_brille.json` (traced, shared colours); `togetsu.json` (colours taken from the art itself) |
+| Weapon seen at an angle, in a manga panel, or never drawn | `refmodel.py` | `iron_sword.json`, `slaughter_bringer.json`, `giant_killing_skewer.json` (drawn straight on the pixel grid) |
+| Shield | `refmodel.py` | `wood_shield.json` (`"pose": "shield"`, a 28 pixel circle) |
 | Mob, creature, anything rounded | `mobmodel.py` | `vorpal_bunny.json`, `mud_frog.json`; on two legs with a weapon, moving smoothly: `goblin.json`, `orc.json` (heavy and slow); a variant of another mob: `red_hat_goblin.json` (`extends`); on four legs with a big mouth: `mud_digger.json`; a snake or anything long, in parts that follow each other: `ravenous_snake_head.json`, `_body`, `_tail` |
 | Worn armour | `armorpaint.py` | `splitblade.json` |
 
@@ -51,7 +52,11 @@ Scripts are in `.claude/skills/minecraft-model/scripts/` (Python with numpy and 
 
 - **No art exists:** design it from what it is made of in the story, say so in the spec's `source`, and show it to the user
   before calling it final.
-- **Texel size:** weapons about 0.5 units, armour `res` 4, mobs `density` 3. They are close to each other on purpose; keep it so.
+- **Pixel size:** see STYLE.md. For a weapon leave out `unit` and `size`: it then gets 1/32 block pixels in the hand by itself, and
+  thickness (`depth`) is given in pixels. Leave out `texels` too to draw on the grid: x from the middle, y down from the tip.
+  With traced art give `texels`, the length in pixels. +x is the sharp side; use `"mirror": true` in the spec if the art has it on
+  the other side. On a part or stroke `"mirror": true` adds its copy on the other side.
+- **Calm blades:** set `light` to about 0.4 and `base` near 0.5 on big surfaces, or every step of the outline throws its own stripe.
 - **Size limit:** coordinates must stay in -16..32, so 48 units at most. For a long spear make the texels finer and the shaft
   longer; do not just enlarge the head.
 - **Face budget:** at most 550 faces for a mob and 520 for a weapon; the scripts print the count and `tests/test_ref_models.py`
@@ -69,6 +74,7 @@ Scripts are in `.claude/skills/minecraft-model/scripts/` (Python with numpy and 
 
 Add `--bake tools/ref_models/baked`. The generators read the baked files, so the pack builds without the art:
 
+- **Weapon in the main pack:** add it to `CMD` or `ITEMS` in `tools/gen_weapon_models.py` and run that.
 - **Weapon in the weapons pack:** name the spec like the weapon in `weapons/tools/java_build.py`. A baked file replaces the old
   cube version by itself. Rebuild: `cd weapons/tools && python java_build.py`. An off-hand twin is a small spec with `extends`.
 - **Mob:** add its name and poses to `POSES` in `tools/gen_mob_models.py`, then run that. The red hurt copy is

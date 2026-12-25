@@ -1,0 +1,21 @@
+{
+ "name": "flame_decapitator",
+ "source": "Anime, 'Flame General's Decapitator.png' (Shangri-La Frontier wiki): long straight blade with a broad fuller, bright cross-guard, black diamond wrap, a second guard inlaid with silver flames.",
+ "grip": [0, 54],
+ "palettes": {"blade": "@steel", "iron": "@steel", "wrap": "@blackwrap", "inlay": ["#1a1c3a", "#2b3163", "#444e8c", "#7f8cc0", "#dfe6f6"]},
+ "parts": [
+  {"name": "grip", "pal": "wrap", "poly": [[-1.5, 40], [1.5, 40], [1.5, 61], [-1.5, 61]], "depth": {"type": "round", "d": 1.5, "axis": [[0, 40], [0, 61]]}, "paint": "shade"},
+  {"name": "blade", "pal": "blade", "poly": [[0, 0], [1.4, 3], [2.6, 7], [2.6, 40], [-2.6, 40], [-2.6, 7], [-1.4, 3]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.0, "width": 2}, "paint": "shade", "base": 0.66, "light": 0.7},
+  {"name": "guard", "pal": "iron", "poly": [[-8, 41.5], [-7.6, 40.4], [-3, 38.6], [3, 38.6], [7.6, 40.4], [8, 41.5], [6.6, 42], [3, 41.2], [-3, 41.2], [-6.6, 42]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.6},
+  {"name": "guard2", "pal": "inlay", "poly": [[-7.5, 46.5], [-6, 45.6], [6, 45.6], [7.5, 46.5], [6.8, 48], [7.5, 49.4], [-7.5, 49.4], [-6.8, 48]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.35, "light": 0.4},
+  {"name": "pommel", "pal": "iron", "poly": [[-2, 60], [2, 60], [3.4, 61], [2.2, 62], [1.8, 64], [0.8, 65], [-0.8, 65], [-1.8, 64], [-2.2, 62], [-3.4, 61]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.6, "thin": 0.3}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "wrap", "every": 2, "slant": 1}
+ ],
+ "strokes": [
+  {"pts": [[-0.5, 6], [-0.5, 39]], "pal": "blade", "shade": 1, "w": 0.6, "on": ["blade"], "cut": 0.25},
+  {"pts": [[1.5, 8], [1.5, 30]], "pal": "blade", "shade": 4, "w": 0.5, "on": ["blade"]},
+  {"pts": [[-6, 48.5], [-4.5, 46.6], [-3, 48.4], [-1.5, 46.6], [0, 48.4], [1.5, 46.6], [3, 48.4], [4.5, 46.6], [6, 48.5]], "pal": "inlay", "shade": 4, "w": 0.4, "on": ["guard2"]}
+ ]
+}

@@ -1,10 +1,37 @@
 {
-  "model": {
-    "type": "minecraft:select",
-    "property": "minecraft:custom_model_data",
-    "cases": [
-      {"when": "slf.gilta_brille", "model": {"type": "minecraft:model", "model": "slf:item/gilta_brille"}}
-    ],
-    "fallback": {"type": "minecraft:model", "model": "minecraft:item/golden_sword"}
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:custom_model_data",
+  "cases": [
+   {
+    "when": "slf.gilta_brille",
+    "model": {
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": [
+        "gui",
+        "ground",
+        "fixed",
+        "on_shelf"
+       ],
+       "model": {
+        "type": "minecraft:model",
+        "model": "slf:item/gilta_brille_icon"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "slf:item/gilta_brille"
+     }
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "minecraft:item/golden_sword"
   }
+ }
 }

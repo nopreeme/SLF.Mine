@@ -222,7 +222,7 @@ tag @n[tag=slf.showcase_new] remove slf.showcase_new
 summon minecraft:text_display ~11 ~0.55 ~-17 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.6f,0.6f,0.6f]},text:{text:"Ravenous Serpent Spear",color:"#E6F4FF"}}
 setblock ~14 ~-1 ~-17 minecraft:sea_lantern
 summon minecraft:item_display ~14 ~1.3 ~-17 {Tags:["slf.showcase","slf.showcase_new"],billboard:"vertical",item_display:"fixed",brightness:{block:15,sky:15},transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.9f,0.9f,0.9f]}}
-item replace entity @n[tag=slf.showcase_new] contents with minecraft:iron_axe[minecraft:item_name={text:"Redcap Iron Axe",color:"red",italic:false},minecraft:lore=[{text:"Forged iron. Someone is teaching them.",color:"gray",italic:true}]]
+item replace entity @n[tag=slf.showcase_new] contents with minecraft:iron_axe[minecraft:item_model="slf:redcap_axe",minecraft:item_name={text:"Redcap Iron Axe",color:"red",italic:false},minecraft:lore=[{text:"Forged iron. Someone is teaching them.",color:"gray",italic:true}]]
 tag @n[tag=slf.showcase_new] remove slf.showcase_new
 summon minecraft:text_display ~14 ~0.55 ~-17 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.6f,0.6f,0.6f]},text:{text:"Redcap Iron Axe",color:"#E6F4FF"}}
 setblock ~17 ~-1 ~-17 minecraft:sea_lantern
