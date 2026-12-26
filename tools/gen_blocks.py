@@ -21,7 +21,7 @@ import block_art  # noqa: E402
 from png_out import save_png  # noqa: E402
 
 A = ROOT / "resource_pack" / "assets"; D = ROOT / "data_pack" / "data"; FN = D / "slf" / "function" / "block"
-# id: (name, top and bottom texture or None for the same all round, looks to vary between, what the stonecutter makes it from)
+# New blocks go at the END: a block's place in this list picks its state, and moving one would change what is already built. id: (name, top and bottom texture or None for the same all round, looks to vary between, what the stonecutter makes it from)
 BLOCKS = {
     "red_roof_tiles": ("Red Roof Tiles", None, 2, "minecraft:bricks"), "cream_plaster": ("Cream Plaster", None, 2, "minecraft:white_terracotta"),
     "timbered_cream_plaster": ("Timbered Cream Plaster", "oak_ends", 1, "minecraft:white_terracotta"), "rabbit_crest": ("Rabbit Crest", "cream_plaster", 1, "minecraft:white_terracotta"),
@@ -29,6 +29,7 @@ BLOCKS = {
     "palace_boards": ("Palace Boards", "palace_ends", 1, "minecraft:mangrove_planks"), "palace_roof_tiles": ("Palace Roof Tiles", None, 2, "minecraft:deepslate_tiles"), "paper_window": ("Paper Window", "palace_ends", 1, "minecraft:mangrove_planks"),
     "orange_roof_tiles": ("Orange Roof Tiles", None, 2, "minecraft:bricks"), "warm_plaster": ("Warm Plaster", None, 2, "minecraft:terracotta"), "timbered_warm_plaster": ("Timbered Warm Plaster", "dark_ends", 1, "minecraft:terracotta"),
     "grey_setts": ("Grey Setts", None, 2, "minecraft:stone_bricks"), "grey_town_stone": ("Grey Town Stone", None, 2, "minecraft:stone_bricks"),
+    "palace_wood": ("Red Palace Wood", None, 1, "minecraft:mangrove_planks"),
 }
 SIDES = ("north", "east", "south", "west", "up", "down"); TURN = {"north": {}, "east": {"y": 90}, "south": {"y": 180}, "west": {"y": 270}, "up": {"x": 270}, "down": {"x": 90}}
 X, Z = (("west",), ("east",), ("west", "east")), (("north",), ("south",), ("north", "south"))
@@ -82,8 +83,9 @@ def data():
     write(FN / "give_all.mcfunction", GEN + "# A stack of every building block.\n" + "".join(f"function slf:block/give/{b}\n" for b in BLOCKS))
     write(FN / "find.mcfunction", GEN + "# Along the player's look, a twentieth of a block at a time, to the double slab they just placed.\n$execute if block ~ ~ ~ minecraft:petrified_oak_slab[type=double] align xyz run return run function slf:block/set/$(block)\n"
           "scoreboard players remove #steps slf.timer 1\nexecute if score #steps slf.timer matches ..0 run return fail\n$execute positioned ^ ^ ^0.05 run return run function slf:block/find {block:\"$(block)\"}\n")
-    write(FN / "parity.mcfunction", GEN + "# #odd slf.timer: 1 if x + y + z of this block is odd.\nexecute align xyz run summon minecraft:marker ~ ~ ~ {Tags:[\"slf.parity\"]}\nscoreboard players set #odd slf.timer 0\nscoreboard players set #two slf.timer 2\n"
-          + "".join(f"execute store result score #at slf.timer run data get entity @e[type=minecraft:marker,tag=slf.parity,limit=1] Pos[{i}]\nscoreboard players operation #odd slf.timer += #at slf.timer\n" for i in range(3)) + "scoreboard players operation #odd slf.timer %= #two slf.timer\nkill @e[type=minecraft:marker,tag=slf.parity]\n")
+    write(FN / "parity.mcfunction", GEN + "# #odd slf.timer: 1 if x + y + z of this block is odd. (Works where the ground isn't loaded, too: the marker counts itself, @e would not find it.)\nexecute align xyz summon minecraft:marker run function slf:block/parity_at\n")
+    write(FN / "parity_at.mcfunction", GEN + "# As a new marker in the corner of the block (slf:block/parity).\nscoreboard players set #odd slf.timer 0\nscoreboard players set #two slf.timer 2\n"
+          + "".join(f"execute store result score #at slf.timer run data get entity @s Pos[{i}]\nscoreboard players operation #odd slf.timer += #at slf.timer\n" for i in range(3)) + "scoreboard players operation #odd slf.timer %= #two slf.timer\nkill @s\n")
 
 
 if __name__ == "__main__":

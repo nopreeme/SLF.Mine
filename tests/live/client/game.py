@@ -39,7 +39,7 @@ rcon.port={RCON_PORT}
 rcon.password={RCON_PW}
 function-permission-level=4
 spawn-protection=0
-view-distance=6
+view-distance={os.environ.get("SLF_VIEW", "6")}
 simulation-distance=4
 pause-when-empty-seconds=-1
 gamemode=survival
@@ -47,9 +47,9 @@ difficulty=normal
 level-type=minecraft:flat
 spawn-monsters=false
 """
-OPTIONS = """version:4669
+OPTIONS = f"""version:4669
 guiScale:3
-renderDistance:6
+renderDistance:{os.environ.get("SLF_VIEW", "6")}
 simulationDistance:5
 pauseOnLostFocus:false
 onboardAccessibility:false

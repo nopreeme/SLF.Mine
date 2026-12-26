@@ -818,6 +818,7 @@ class Bosses(Base):
 
     def test_night_encounter_and_dawn_departure(self):
         self.grant("swordsman"); self.set("slf.level", 60); S.cmd("time set 18000"); S.wait_ticks(2)   # on the ground: Lycagon lands within 24 blocks
+        S.as_player("fill ~-12 199 ~-12 ~12 206 ~12 minecraft:air")      # ... but not on an earlier test's platform (S.platform), too high up for its messages to arrive
         self.assertIn("passed", S.cmd("execute if predicate slf:night"))
         self.assertIn("passed", S.cmd("execute if predicate slf:full_moon_night"))
         mark = S.bot.mark()
@@ -889,8 +890,8 @@ class Colossi(Base):
                 self.assertIn("invisibility", S.cmd(f"data get entity @e[tag=slf.boss_{bid},limit=1] active_effects"))
                 S.as_player(f"function slf:mob/boss/{bid}/spawn"); S.wait_ticks(2)
                 self.assertIn("Count: 1", S.cmd(f"execute if entity @e[tag=slf.boss_{bid}]"))
-                S.cmd(f"tag @e[tag=slf.boss_{bid}] remove slf.has_body"); S.cmd(f"kill @e[tag=slf.{bid}_part]"); S.wait_cycle()      # one from before its body
-                self.assertIn(f"Count: {parts}", S.cmd(f"execute if entity @e[tag=slf.{bid}_part]"))
+                S.cmd(f"kill @e[tag=slf.{bid}_part]"); S.cmd(f"tag @e[tag=slf.boss_{bid}] remove slf.has_body")      # one from before its body (in this order: a new one can come at any moment once the tag is gone)
+                self.assertTrue(self.wait_for(lambda: f"Count: {parts}" in S.cmd(f"execute if entity @e[tag=slf.{bid}_part]"), 10), "no new body")
 
     def test_they_fall_and_are_gone(self):
         for bid, wait in (("lycagon", 50), ("wethermon", 76), ("ctarnidd", 60), ("siegwurm", 90)):
@@ -1313,7 +1314,13 @@ class Quests(Base):
         S.cmd("execute as @e[tag=slf.npc.emul] at @s run tp @s ~ ~ ~8"); S.wait_ticks(25); self.assertEqual(count(), (3, 6, 3))        # moved: the head comes along
         self.assertIn("passed", S.cmd("execute at @e[tag=slf.npc.emul] if entity @e[tag=slf.head.emul,distance=..1]"))
         S.cmd("kill @e[tag=slf.npc]"); S.wait_ticks(25); self.assertEqual(count(), (0, 0, 0))
-        for npc, name in (("emul", "[Emul] "), ("vysache", "[Vysache] "), ("rabbit", "[Rabituza Rabbit] ")): self.assertIn(name, " ".join(self.talk(npc)))
+        for npc, name in (("emul", "[Emul] "), ("vysache", "[Vysache] "), ("bilac", "[Bilac] "), ("rabbit", "[Rabituza Rabbit] ")): self.assertIn(name, " ".join(self.talk(npc)))
+
+    def test_bilac_swings_her_mallet_for_a_visitor(self):
+        arm = lambda: S.cmd("data get entity @e[tag=slf.arm.bilac,limit=1] transformation.left_rotation").split("data: ")[1]
+        S.as_player("execute positioned ~ ~ ~12 run function slf:npc/body/bilac"); S.wait_ticks(25); rest = arm(); S.cmd("execute as @e[tag=slf.npc.bilac] at @s run tp @s ~ ~ ~-9"); seen = set()
+        for _ in range(40): seen.add(arm()); S.wait_ticks(0)
+        self.assertGreaterEqual(len(seen), 3, seen); S.wait_ticks(40); self.assertEqual(arm(), rest)
 
     def test_vysache_only_turns_his_head(self):
         S.as_player("execute positioned ~1.5 ~ ~-4 rotated 0 0 run function slf:npc/body/vysache"); S.as_player("execute positioned ~3 ~ ~ rotated 0 0 run function slf:npc/body/emul"); S.wait_ticks(8)
@@ -1572,6 +1579,27 @@ class Building(Base):
             self.assertEqual((bid, wrong), (bid, [])); self.assertEqual((self.count("tag=slf.building"), self.count("tag=slf.build_part")), (1, 1 if plan.els else 0), bid)
             S.as_player("function slf:build/remove"); S.wait_ticks(2); self.assertEqual((self.count("tag=slf.building"), self.count("tag=slf.build_part")), (0, 0), bid)
             a, b = plan.box[:3], plan.box[3:]; at = lambda p: f"{ox + p[0] * left[0] + p[2] * ahead[0]} {y + p[1]} {oz + p[0] * left[1] + p[2] * ahead[1]}"; S.cmd(f"fill {at((a[0], -1, a[2]))} {at((b[0], -1, b[2]))} minecraft:air")
+
+
+class Palace(Base):
+    """The palace on the giant tree (tools/gen_palace.py), at the live server's view distance of 3 chunks: it has to load its own ground."""
+    is_ours, count = Building.is_ours, Building.count
+
+    def test_it_grows_and_goes_in_two_directions(self):
+        import gen_palace as P
+        P.plan(); mine = [(tuple(int(v) for v in q + P.LO), P.names[P.V[tuple(q)]]) for q in P.np.argwhere(P.V > 0)]; ours = [m for m in mine if m[1] in blocks.BLOCKS][::23]; hung = [m for m in mine if "ladder" in m[1] or "lantern" in m[1]]
+        for yaw, left, ahead, x0 in ((0, (1, 0), (0, 1), 600), (90, (0, 1), (-1, 0), 1000)):
+            S.cmd(f"tp {S.player} {x0}.5 -60 600.5 {yaw} 0"); S.wait_ticks(20); S.as_player("function slf:build/palace/start"); S.wait_ticks(20)
+            self.assertTrue(self.wait_for(lambda: self.count("tag=slf.palace,tag=!slf.palace_new"), 90), "never finished"); self.assertIn("No force loaded", S.cmd("forceload query"))
+            ox, oz = [math.floor(x0 + 57 * ahead[0]), 600 + 57 * ahead[1]]; off = (ox - 60 + oz) % 2; ox, oz = ox + off * ahead[0], oz + off * ahead[1]; at = lambda p: (ox + p[0] * left[0] + p[2] * ahead[0], p[1] - 60, oz + p[0] * left[1] + p[2] * ahead[1])
+            S.cmd(f"tp {S.player} {ox}.5 -12 {oz}.5"); S.wait_ticks(40)
+            here = lambda p: "passed" in S.cmd("execute if loaded {} {} {}".format(*at(p)))
+            self.assertEqual([(p, b) for p, b in ours if here(p) and not self.is_ours(b, at(p))], []); self.assertGreater(sum(here(p) for p, _ in ours), 100)
+            self.assertEqual([(p, b) for p, b in hung if "passed" not in S.cmd("execute if block {} {} {} {}".format(*at(p), b.split("[")[0]))], [], "fell off")
+            self.assertEqual([self.count(f"tag={t}") for t in ("slf.palace_part", "slf.npc.vysache", "slf.npc.emul", "slf.npc.bilac", "slf.npc_rabbit")], [5, 1, 1, 1, 7]); self.assertIn("passed", S.cmd(f"execute if biome {ox} -10 {oz} slf:rabituza"))
+            S.as_player("function slf:build/palace/remove"); self.assertTrue(self.wait_for(lambda: not self.count("tag=slf.palace"), 60)); S.wait_ticks(25)
+            self.assertEqual([self.count(f"tag={t}") for t in ("slf.palace_part", "slf.npc", "slf.palace_load")], [0, 0, 0]); self.assertEqual([p for p, _ in ours + hung if here(p) and "passed" not in S.cmd("execute if block {} {} {} minecraft:air".format(*at(p)))], [])
+            self.assertIn("No force loaded", S.cmd("forceload query")); self.assertIn("passed", S.cmd(f"execute if block {ox} -61 {oz} minecraft:grass_block"))
 
 
 class SerpentSpear(Base):

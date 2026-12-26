@@ -1,6 +1,6 @@
 """The people of Rabituza: rabbits, so they can't be mannequins like everyone else. tools/gen_npcs.py calls this.
 
-Each look is a spec in tools/ref_models with a "rig": body, head and (Emul) an arm, one item display each. The body is the person: it has the
+Each look is a spec in tools/ref_models with a "rig": body, head and (Emul, Bilac) an arm, one item display each. The body is the person: it has the
 slf.npc tags, turns to whoever comes close and carries the arm and the name. The head is an entity of its own at the neck, so that it can look
 up at a tall player. slf:npc/rabbit/parts runs every second and gives a body whatever it lacks; parts without a body go.
 """
@@ -20,14 +20,19 @@ PEOPLE = {
                                        "I know a spell for that! ...I know a spell for most things, actually.", "If you go out to fight, take me along! I'm small. I fit on a shoulder.", "Mind the bunnies with the knives out there. Those cousins never learned any manners."]),
     "vysache": ("Vysache", "gold", ["vysache"], ["Hmph. Sit, if you're staying. You're blocking the light.", "I've seen plenty of strong fighters. The ones worth a drink are those who run at something they can't beat.", "Show me your blade. ...You've been swinging it, not using it. There's a difference.",
                                                  "My daughter talks about you. That makes you my business now.", "The scar? I was young, and it was fast. I'm still here. It isn't.", "Nobody in this town goes hungry, and nobody raises a hand to my children. Those are the rules. Easy enough?"]),
+    "bilac": ("Bilac", "#ff8a38", ["bilac"], ["Bilac. I'm the smith here. If it's got an edge, bring it to me. If it doesn't, bring it anyway.", "This was Papa's forge. Every mark on that anvil is his. I'm working on leavin' my own.",
+                                                 "Hold on. You call that a blade? When'd you last oil it?", "Rare stuff. Horns, shells, stingers. You bring it, I'll find out what it wants to be.",
+                                                 "Emul's my little sister. Anything happens to her out there and you'll be havin' words with this mallet.", "Shh. When Papa sings at the anvil, nobody talks. Nobody."]),
     "rabbit": ("Rabituza Rabbit", "gray", ["rabbit_folk_1", "rabbit_folk_2", "rabbit_folk_3", "rabbit_folk_4"], ["A human! In Rabituza! Wait until I tell the burrow!", "Carrots are two for one today. I ate the third.", "The Boss is up at the palace, in the big tree. Wipe your feet first.",
                                              "Your ears are so short. Can you even hear me? HELLO?", "Snakes. I don't want to talk about snakes.", "We don't get many visitors who can't hop."]),
 }
 STILL = ("vysache",)                                           # stays seated: only the head turns
 # look: (size, the click area's width and height, how high the name is)
-SIZE = {"emul": (0.53, 0.9, 1.0, 1.12), "vysache": (1.35, 2.5, 2.3, 3.0), **{f"rabbit_folk_{i}": (0.6, 0.8, 1.05, 1.25) for i in (1, 2, 3, 4)}}
+SIZE = {"emul": (0.53, 0.9, 1.0, 1.12), "bilac": (0.62, 1.0, 1.15, 1.32), "vysache": (1.35, 2.5, 2.3, 3.0), **{f"rabbit_folk_{i}": (0.6, 0.8, 1.05, 1.25) for i in (1, 2, 3, 4)}}
 SMOKE = {"vysache": (-3.0, 20.2, 15.8)}                        # his pipe
 WAVE = ((1, (35, 0, 128), 5), (4, (35, 0, 100), 3), (6, (35, 0, 140), 3), (8, (35, 0, 100), 3), (10, (35, 0, 140), 3), (12, (35, 0, 100), 3), (14, (0, 0, 0), 8))     # step (2 ticks each), the arm's angles, ticks to get there
+SWING = ((1, (-125, 0, 0), 8), (5, (-20, 0, 0), 3), (8, (-120, 0, 0), 6), (12, (-20, 0, 0), 3), (16, (0, 0, 0), 8)); RING = (6, 13)      # Bilac shows her mallet: two blows in the air before her, each with the ring of an anvil
+ARMS = {"emul": WAVE, "bilac": SWING}
 
 
 def write(path, text): path.parent.mkdir(parents=True, exist_ok=True); path.write_text(text, encoding="utf-8", newline="\n")
@@ -61,7 +66,7 @@ def functions():
         if not named: L.append(f"execute store result score #look slf.timer run random value 1..{len(looks)}")
         for i, look in enumerate(looks, 1):
             size, *_, top = SIZE[look]; bones = spec(look)["rig"]["bones"]; riders = []
-            if "arm" in bones: x, y, z = bones["arm"]["pivot"]; riders.append(f'{{id:"minecraft:item_display",{part(look, "arm", ("slf.npc_part", "slf.npc_arm"), ((x - 8) / 16 * size, y / 16 * size, (z - 8) / 16 * size))}}}')
+            if "arm" in bones: x, y, z = bones["arm"]["pivot"]; riders.append(f'{{id:"minecraft:item_display",{part(look, "arm", ("slf.npc_part", "slf.npc_arm", f"slf.arm.{look}"), ((x - 8) / 16 * size, y / 16 * size, (z - 8) / 16 * size))}}}')
             if named: riders.append(f'{{id:"minecraft:text_display",Tags:["slf.npc_part"],billboard:"center",text:{{text:"{name}",color:"{colour}"}},transformation:{{translation:[0f,{num(top)}f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[1f,1f,1f]}}}}')
             tags = ["slf.npc", f"slf.npc.{who}", "slf.npc_person", "slf.npc_folk", "slf.npc_rabbit", f"slf.look.{look}", *(["slf.npc_still"] if who in STILL else []), "slf.npc_new"]
             L.append(("" if named else f"execute if score #look slf.timer matches {i} run ") + f"summon minecraft:item_display ~ ~ ~ {{{part(look, 'body', tags, (0, size / 2, 0), f',shadow_radius:{num(SIZE[look][1] * 0.35)}f' + (',Passengers:[' + ','.join(riders) + ']' if riders else ''))}}}")
@@ -71,7 +76,7 @@ def functions():
               f"execute if entity @p[distance=..16] facing entity @p[distance=..16] feet run function slf:npc/body/{who}\nexecute unless entity @p[distance=..16] run function slf:npc/body/{who}\nfunction slf:npc/upkeep\n")
         T = [f"# {name}: one of these lines at random.", f"execute store result score #line slf.timer run random value 1..{len(lines)}"]
         T += [f"execute if score #line slf.timer matches {i} run tellraw @s {json.dumps(['', {'text': f'[{name}] ', 'color': colour}, {'text': t, 'color': 'white'}], ensure_ascii=False)}" for i, t in enumerate(lines, 1)]
-        if who == "emul": T.append("# She waves again.\nexecute as @e[tag=slf.talking] on passengers if entity @s[tag=slf.npc_arm] run scoreboard players set @s slf.timer 0")
+        if who in ARMS: T.append("# The arm moves again.\nexecute as @e[tag=slf.talking] on passengers if entity @s[tag=slf.npc_arm] run scoreboard players set @s slf.timer 0")
         write(FN / f"{who}.mcfunction", GEN + "\n".join(T) + "\n")
     R = FN / "rabbit"; looks = [(w, l) for w, v in PEOPLE.items() for l in v[2]]
     write(R / "upkeep.mcfunction", GEN + "# Every second (npc/upkeep): every rabbit has all its parts, and parts whose rabbit is gone go too.\nscoreboard players add #breath slf.timer 1\nexecute if score #breath slf.timer matches 2.. run scoreboard players set #breath slf.timer 0\n"
@@ -86,8 +91,8 @@ def functions():
                   f"execute if score #breath slf.timer matches {i} {at} as @e[tag={mine},distance=..0.15,sort=nearest,limit=1] run data merge entity @s {{start_interpolation:0,interpolation_duration:20,transformation:{{translation:[0f,{num((k - 1) * y / 16 * size)}f,0f]}}}}"]
         if l in SMOKE: x, y, z = SMOKE[l]; L.append(f"execute positioned ^{num((x - 8) / 16 * size)} ^{num(y / 16 * size)} ^{num((z - 8) / 16 * size)} run particle minecraft:white_smoke ~ ~ ~ 0.01 0.05 0.01 0.004 2")
         write(R / "parts" / f"{l}.mcfunction", GEN + "\n".join(L) + "\n")
-    arm = spec("emul")["rig"]["bones"]["arm"]; W = ["# As Emul's arm, every 2 ticks while somebody is near: a wave when they arrive, or when they talk to her.", "execute if score @s slf.timer matches 40.. run return 0", "scoreboard players add @s slf.timer 1"]
-    W += [f"execute if score @s slf.timer matches {t} run data merge entity @s {{start_interpolation:0,interpolation_duration:{n},transformation:{{left_rotation:{quat(rig.turn(*a) @ HALF)}}}}}" for t, a, n in WAVE]
+    W = ["# As an arm, every 2 ticks while somebody is near: Emul waves and Bilac swings her mallet when they arrive, or when they talk to her.", "execute if score @s slf.timer matches 40.. run return 0", "scoreboard players add @s slf.timer 1"]
+    W += [f"execute if entity @s[tag=slf.arm.{l}] if score @s slf.timer matches {t} run data merge entity @s {{start_interpolation:0,interpolation_duration:{n},transformation:{{left_rotation:{quat(rig.turn(*a) @ HALF)}}}}}" for l, m in ARMS.items() for t, a, n in m] + [f"execute if entity @s[tag=slf.arm.bilac] if score @s slf.timer matches {t} at @s run playsound minecraft:block.anvil.land neutral @a[distance=..16] ~ ~ ~ 0.25 1.6" for t in RING]
     write(R / "wave.mcfunction", GEN + "\n".join(W) + "\n")
     write(R / "look_at.mcfunction", GEN + """# (npc/look_at) As a rabbit's body, at it: it turns to the player, and the head looks up at their eyes.
 execute if entity @s[tag=!slf.npc_still] facing entity @p[distance=..6,gamemode=!spectator] feet run rotate @s ~ 0

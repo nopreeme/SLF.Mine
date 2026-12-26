@@ -530,7 +530,7 @@ facing you:
 | Firstia | `elder`, `alchemist`, `guard_captain`, `farmer` |
 | Secondil | `marrow`, `lysa`, `halvor`, `borric`, `bartender`, `garren` |
 | Any town (no quest, a few words when clicked, several looks each) | `townsman`, `townswoman`, `town_guard`, `merchant`, `adventurer`, `child` |
-| Rabituza (no quest yet) | `emul`, `vysache` (seated, needs 3 blocks of room), `rabbit` (four looks) |
+| Rabituza (no quest yet) | `emul`, `vysache` (seated, needs 3 blocks of room), `bilac` (the smith, swings her mallet), `rabbit` (four looks) |
 
 Everyone has a body of their own and turns to whoever comes close. Worlds where they were placed as villagers
 get the new bodies by themselves.
@@ -562,12 +562,12 @@ Set a monster's level first with `/scoreboard players set #spawn_lv slf.mob_leve
 
 ### Building blocks and houses
 
-Fourteen blocks of our own, which you place and break like any other. Ordinary blocks keep their look.
+Fifteen blocks of our own, which you place and break like any other. Ordinary blocks keep their look.
 
 | For | `<block>` |
 |---|---|
 | Rabituza | `red_roof_tiles`, `cream_plaster`, `timbered_cream_plaster`, `rabbit_crest`, `pale_paving`, `white_town_bricks` |
-| Vysache's palace | `palace_boards`, `palace_roof_tiles`, `paper_window` |
+| Vysache's palace | `palace_boards`, `palace_wood`, `palace_roof_tiles`, `paper_window` |
 | Human towns | `orange_roof_tiles`, `warm_plaster`, `timbered_warm_plaster`, `grey_setts`, `grey_town_stone` |
 
 ```
@@ -584,6 +584,22 @@ removing it leaves grass, not what was there before**, so try it on open ground 
 They are spare looks of the two huge mushroom blocks, so three things to know: don't put ordinary mushroom blocks
 right next to them, don't push them with pistons, and don't copy them with `/clone` or a structure block by an odd
 number of blocks or turned (they would change their look). They are all full blocks; use ordinary stairs and slabs with them.
+
+### The palace of Rabituza
+
+`/function slf:build/palace` grows Vysache's palace on its giant tree in front of you: 110 blocks wide and 95 high, in about seven
+seconds. It asks first, because it replaces what stands there; stand at the edge of open, flat ground.
+
+- **The way up:** the door at the foot of the trunk, the winding stair inside, the ledge with the two arches, then the long steps to
+  the yard. No jumping needed.
+- **Inside:** the front hall, and behind it Vysache's hall with him, Emul and an attendant on the seat before the gold screen.
+- **Up the ladders:** Bilac's smithy with its brick hearth, anvil and the weapons on the wall (the anvil, smithing table, grindstone and so on all
+  work); the Skill Garden with its file cabinets, desk, enchanting table and flower beds; and Vysache's lookout with his bed.
+- **Rabituza's air:** the place gets a biome of its own (`slf:rabituza`): mint green leaves, a pale sky, and no monsters. A new biome only
+  arrives when the server or world is **restarted** after installing the pack; until then the leaves have the colour of the land around.
+- `/function slf:build/palace/remove` takes it away again: grass where the tree stood, and plains as the biome.
+
+The ground is loaded while it is being built, so the view distance doesn't matter. To remove it, stand under the tree or in the palace.
 
 ### The showcase
 
@@ -608,8 +624,8 @@ the displays, mobs and NPCs away. New items, monsters and NPCs appear after `pyt
 | Mobs | Spawn each monster; remove SLF mobs nearby |
 | Bosses | Spawn each area boss and Colossus; set midnight or morning |
 | NPCs / Secondil | Place each NPC; 5 Wild Herbs; the quest log |
-| Rabituza | Place Emul, Vysache or a resident |
-| Blocks / Buildings | A stack of every building block; put up or remove a ready-made building |
+| Rabituza | Place Emul, Vysache, Bilac or a resident |
+| Blocks / Buildings / Palace | A stack of every building block; put up or remove a ready-made building or the palace |
 | Origin | The origin choice; become a Wanderer; set Firstia's inn and the forest |
 | Me | Status sheet, +100 Mahni, the player menu, reset yourself |
 
@@ -650,6 +666,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_npcs.py` | The people: skins, clothes, hair and what they carry, `slf:npc/body/*` and `slf:npc/place/*`, and what the townsfolk say. Their looks are in `tools/npc_looks.py`; the rabbits of Rabituza are in `tools/rabbit_npcs.py` |
 | `tools/gen_blocks.py` | The building blocks (`slf:block/*`): blockstates, models, items, drops and stonecutter recipes; their textures are drawn by `tools/block_art.py` |
 | `tools/gen_buildings.py` | The ready-made buildings (`slf:build/*`) and their roof models |
+| `tools/gen_palace.py` | The palace on the giant tree (`slf:build/palace`): its structure files, the roof model and Rabituza's biome; its textures are drawn by `tools/palace_art.py` |
 | `tools/gen_dialogs.py` | Quest-giver dialog windows from `tools/dialogs.json`, with NPC portraits (`slf:dialog/offer/*`) |
 | `tools/gen_menu.py` | The status window, the Status Crystal in slot 9 and the Quick Actions launcher (`slf:menu/window`, `slf:menu/crystal/*`) |
 | `tools/gen_showcase.py` | The showcase plaza (`slf:test/showcase/*`): every item, monster, boss and person |
@@ -663,7 +680,7 @@ python -m unittest discover tests
 ```
 
 These read files only and take seconds. `tests/live/` starts a real 26.2 server, logs a real player in and plays
-through the pack (180 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
+through the pack (182 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
 
 ---
 

@@ -206,12 +206,13 @@ def main():
                                  run("[Bartender]", "yellow", "/function slf:npc/place/bartender", "Ends Bar Talk; sells ale and stew")]))
     menu.append(row("Townsfolk", [run(f"[{n}]", c, f"/function slf:npc/place/{k}", f"A {n.lower()} with something to say (one of several looks)") for k, n, c in
                                   (("townsman", "Townsman", "gray"), ("townswoman", "Townswoman", "gray"), ("town_guard", "Town Guard", "aqua"), ("merchant", "Merchant", "yellow"), ("adventurer", "Adventurer", "green"), ("child", "Child", "yellow"))]))
-    menu.append(row("Rabituza", [run("[Emul]", "aqua", "/function slf:npc/place/emul", "The magician; she waves when you come close"), run("[Vysache]", "gold", "/function slf:npc/place/vysache", "The boss of Rabituza, seated (give him 3 blocks of room)"),
+    menu.append(row("Rabituza", [run("[Emul]", "aqua", "/function slf:npc/place/emul", "The magician; she waves when you come close"), run("[Vysache]", "gold", "/function slf:npc/place/vysache", "The boss of Rabituza, seated (give him 3 blocks of room)"), run("[Bilac]", "gold", "/function slf:npc/place/bilac", "The smith, Emul's eldest sister; she swings her mallet when you come close"),
                                  run("[Rabbit]", "gray", "/function slf:npc/place/rabbit", "A resident of Rabituza (one of four looks)")]))
     menu.append(row("Blocks", [run("[All building blocks]", "white", "/function slf:block/give_all", "A stack of each: roof tiles, plaster, paving, palace boards, paper windows ...")]))
     look = "In front of you, facing you. It replaces whatever stands there!"
     menu.append(row("Buildings", [run(f"[{n}]", c, f"/function slf:build/{b}", look) for b, n, c in (("rabbit_house", "House", "red"), ("rabbit_shop", "Shop", "red"), ("round_tower", "Tower", "red"), ("town_gate", "Gate", "red"), ("town_wall", "Wall", "red"), ("rabbit_statue", "Statue", "white"), ("town_house", "Human house", "gold"))]
                     + [run("[Remove]", "gray", "/function slf:build/remove", "Takes the nearest ready-made building within 16 blocks away")]))
+    menu.append(row("Palace", [run("[Palace on the giant tree]", "gold", "/function slf:build/palace", "Asks first: it needs 110 x 110 blocks of open ground in front of you"), run("[Remove]", "gray", "/function slf:build/palace/remove", "Takes the nearest palace within 130 blocks away")]))
     menu.append(row("Origin", [run("[Origin choice]", "gold", "/function slf:wanderer/origin_menu", "The Average Joe / Wanderer choice (only while you have no origin and are level 1)"),
                                run("[Become Wanderer]", "dark_red", "/function slf:wanderer/become_wanderer", "Skip the warning: Wanderer traits, Dream Penalty, drop into a forest"),
                                run("[Set Firstia inn here]", "yellow", "/function slf:wanderer/set_firstia_inn", "Where Wanderers wake from the dream"),

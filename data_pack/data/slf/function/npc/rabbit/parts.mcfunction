@@ -3,6 +3,7 @@
 execute on passengers run tag @s add slf.npc_ok
 execute if entity @s[tag=slf.look.emul] run function slf:npc/rabbit/parts/emul
 execute if entity @s[tag=slf.look.vysache] run function slf:npc/rabbit/parts/vysache
+execute if entity @s[tag=slf.look.bilac] run function slf:npc/rabbit/parts/bilac
 execute if entity @s[tag=slf.look.rabbit_folk_1] run function slf:npc/rabbit/parts/rabbit_folk_1
 execute if entity @s[tag=slf.look.rabbit_folk_2] run function slf:npc/rabbit/parts/rabbit_folk_2
 execute if entity @s[tag=slf.look.rabbit_folk_3] run function slf:npc/rabbit/parts/rabbit_folk_3

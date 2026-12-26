@@ -7,5 +7,5 @@ execute if score #line slf.timer matches 3 run tellraw @s ["", {"text": "[Emul] 
 execute if score #line slf.timer matches 4 run tellraw @s ["", {"text": "[Emul] ", "color": "aqua"}, {"text": "I know a spell for that! ...I know a spell for most things, actually.", "color": "white"}]
 execute if score #line slf.timer matches 5 run tellraw @s ["", {"text": "[Emul] ", "color": "aqua"}, {"text": "If you go out to fight, take me along! I'm small. I fit on a shoulder.", "color": "white"}]
 execute if score #line slf.timer matches 6 run tellraw @s ["", {"text": "[Emul] ", "color": "aqua"}, {"text": "Mind the bunnies with the knives out there. Those cousins never learned any manners.", "color": "white"}]
-# She waves again.
+# The arm moves again.
 execute as @e[tag=slf.talking] on passengers if entity @s[tag=slf.npc_arm] run scoreboard players set @s slf.timer 0

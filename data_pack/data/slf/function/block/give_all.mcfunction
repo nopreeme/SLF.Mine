@@ -14,3 +14,4 @@ function slf:block/give/warm_plaster
 function slf:block/give/timbered_warm_plaster
 function slf:block/give/grey_setts
 function slf:block/give/grey_town_stone
+function slf:block/give/palace_wood
