@@ -530,7 +530,7 @@ facing you:
 | Firstia | `elder`, `alchemist`, `guard_captain`, `farmer` |
 | Secondil | `marrow`, `lysa`, `halvor`, `borric`, `bartender`, `garren` |
 | Any town (no quest, a few words when clicked, several looks each) | `townsman`, `townswoman`, `town_guard`, `merchant`, `adventurer`, `child` |
-| Rabituza (no quest yet) | `emul`, `vysache` (seated, needs 3 blocks of room), `rabbit` (four looks) |
+| Rabituza (no quest yet) | `emul`, `vysache` (seated, needs 3 blocks of room), `bilac` (the smith, swings her mallet), `rabbit` (four looks) |
 
 Everyone has a body of their own and turns to whoever comes close. Worlds where they were placed as villagers
 get the new bodies by themselves.
@@ -592,8 +592,9 @@ seconds. It asks first, because it replaces what stands there; stand at the edge
 
 - **The way up:** the door at the foot of the trunk, the winding stair inside, the ledge with the two arches, then the long steps to
   the yard. No jumping needed.
-- **Inside:** the front hall, and behind it Vysache's hall with him, Emul and an attendant on the seat before the gold screen. Ladders lead up
-  through three more storeys.
+- **Inside:** the front hall, and behind it Vysache's hall with him, Emul and an attendant on the seat before the gold screen.
+- **Up the ladders:** Bilac's smithy with its brick hearth, anvil and the weapons on the wall (the anvil, smithing table, grindstone and so on all
+  work); the Skill Garden with its file cabinets, desk, enchanting table and flower beds; and Vysache's lookout with his bed.
 - **Rabituza's air:** the place gets a biome of its own (`slf:rabituza`): mint green leaves, a pale sky, and no monsters. A new biome only
   arrives when the server or world is **restarted** after installing the pack; until then the leaves have the colour of the land around.
 - `/function slf:build/palace/remove` takes it away again: grass where the tree stood, and plains as the biome.
@@ -623,7 +624,7 @@ the displays, mobs and NPCs away. New items, monsters and NPCs appear after `pyt
 | Mobs | Spawn each monster; remove SLF mobs nearby |
 | Bosses | Spawn each area boss and Colossus; set midnight or morning |
 | NPCs / Secondil | Place each NPC; 5 Wild Herbs; the quest log |
-| Rabituza | Place Emul, Vysache or a resident |
+| Rabituza | Place Emul, Vysache, Bilac or a resident |
 | Blocks / Buildings / Palace | A stack of every building block; put up or remove a ready-made building or the palace |
 | Origin | The origin choice; become a Wanderer; set Firstia's inn and the forest |
 | Me | Status sheet, +100 Mahni, the player menu, reset yourself |
@@ -679,7 +680,7 @@ python -m unittest discover tests
 ```
 
 These read files only and take seconds. `tests/live/` starts a real 26.2 server, logs a real player in and plays
-through the pack (181 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
+through the pack (182 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
 
 ---
 

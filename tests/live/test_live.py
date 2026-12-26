@@ -1314,7 +1314,13 @@ class Quests(Base):
         S.cmd("execute as @e[tag=slf.npc.emul] at @s run tp @s ~ ~ ~8"); S.wait_ticks(25); self.assertEqual(count(), (3, 6, 3))        # moved: the head comes along
         self.assertIn("passed", S.cmd("execute at @e[tag=slf.npc.emul] if entity @e[tag=slf.head.emul,distance=..1]"))
         S.cmd("kill @e[tag=slf.npc]"); S.wait_ticks(25); self.assertEqual(count(), (0, 0, 0))
-        for npc, name in (("emul", "[Emul] "), ("vysache", "[Vysache] "), ("rabbit", "[Rabituza Rabbit] ")): self.assertIn(name, " ".join(self.talk(npc)))
+        for npc, name in (("emul", "[Emul] "), ("vysache", "[Vysache] "), ("bilac", "[Bilac] "), ("rabbit", "[Rabituza Rabbit] ")): self.assertIn(name, " ".join(self.talk(npc)))
+
+    def test_bilac_swings_her_mallet_for_a_visitor(self):
+        arm = lambda: S.cmd("data get entity @e[tag=slf.arm.bilac,limit=1] transformation.left_rotation").split("data: ")[1]
+        S.as_player("execute positioned ~ ~ ~12 run function slf:npc/body/bilac"); S.wait_ticks(25); rest = arm(); S.cmd("execute as @e[tag=slf.npc.bilac] at @s run tp @s ~ ~ ~-9"); seen = set()
+        for _ in range(40): seen.add(arm()); S.wait_ticks(0)
+        self.assertGreaterEqual(len(seen), 3, seen); S.wait_ticks(40); self.assertEqual(arm(), rest)
 
     def test_vysache_only_turns_his_head(self):
         S.as_player("execute positioned ~1.5 ~ ~-4 rotated 0 0 run function slf:npc/body/vysache"); S.as_player("execute positioned ~3 ~ ~ rotated 0 0 run function slf:npc/body/emul"); S.wait_ticks(8)
@@ -1590,7 +1596,7 @@ class Palace(Base):
             here = lambda p: "passed" in S.cmd("execute if loaded {} {} {}".format(*at(p)))
             self.assertEqual([(p, b) for p, b in ours if here(p) and not self.is_ours(b, at(p))], []); self.assertGreater(sum(here(p) for p, _ in ours), 100)
             self.assertEqual([(p, b) for p, b in hung if "passed" not in S.cmd("execute if block {} {} {} {}".format(*at(p), b.split("[")[0]))], [], "fell off")
-            self.assertEqual([self.count(f"tag={t}") for t in ("slf.palace_part", "slf.npc.vysache", "slf.npc.emul", "slf.npc_rabbit")], [2, 1, 1, 5]); self.assertIn("passed", S.cmd(f"execute if biome {ox} -10 {oz} slf:rabituza"))
+            self.assertEqual([self.count(f"tag={t}") for t in ("slf.palace_part", "slf.npc.vysache", "slf.npc.emul", "slf.npc.bilac", "slf.npc_rabbit")], [5, 1, 1, 1, 7]); self.assertIn("passed", S.cmd(f"execute if biome {ox} -10 {oz} slf:rabituza"))
             S.as_player("function slf:build/palace/remove"); self.assertTrue(self.wait_for(lambda: not self.count("tag=slf.palace"), 60)); S.wait_ticks(25)
             self.assertEqual([self.count(f"tag={t}") for t in ("slf.palace_part", "slf.npc", "slf.palace_load")], [0, 0, 0]); self.assertEqual([p for p, _ in ours + hung if here(p) and "passed" not in S.cmd("execute if block {} {} {} minecraft:air".format(*at(p)))], [])
             self.assertIn("No force loaded", S.cmd("forceload query")); self.assertIn("passed", S.cmd(f"execute if block {ox} -61 {oz} minecraft:grass_block"))

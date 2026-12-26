@@ -108,6 +108,42 @@ def tier(cx, cz, a, b, y0, y1, step=4, ceiling=True):
     if ceiling: fill(cx - a, y1, cz - b, cx + a, y1, cz + b, WOOD)
 
 
+RACK = (("vorpal_chopper", -2.8, 60.6, 6.4), ("vorpal_chopper", -1.4, 60.6, 6.4), ("ravenous_serpent_spear", 2, 61.2, 6.4))      # weapons on the wall of the smithy: item, x, y, z from the keep's middle
+def furnish():
+    """The three storeys over Vysache's hall, after the wiki's words on the forge and the Skill Garden: Bilac's smithy, the Skill Garden, and
+    Vysache's lookout. The ladders come up at (8, 6), (6, 4) and (4, 3) from the keep's middle: keep the way between them clear."""
+    kx, kz = KEEP; box = lambda x0, y0, z0, x1, y1, z1, b: fill(kx + x0, y0, kz + z0, kx + x1, y1, kz + z1, b); one = lambda x, y, z, b: box(x, y, z, x, y, z, b)
+    # the smithy: setts, a brick hearth with a hood, a water pit, the anvil, firewood, ore, a workbench under the windows
+    box(-8, 57, -6, 8, 57, 6, "grey_setts"); one(8, 57, 6, "ladder[facing={n}]")
+    box(-8, 58, -3, -6, 58, 3, "bricks"); box(-8, 59, -3, -6, 59, 3, "bricks"); box(-7, 59, -1, -6, 59, 1, "air"); box(-7, 58, -1, -7, 58, 1, "magma_block"); box(-6, 58, -1, -6, 58, 1, "brick_stairs[facing={w}]"); box(-7, 59, -1, -7, 59, 1, "campfire[lit=true,facing={e}]")
+    for z in (-3, 3): box(-8, 60, z, -6, 61, z, "bricks")
+    box(-8, 60, -2, -8, 61, 2, "bricks"); box(-8, 62, -3, -6, 62, 3, "bricks"); box(-7, 62, -1, -7, 62, 1, "air"); box(-8, 63, -2, -7, 63, 2, "bricks"); one(-7, 63, 0, "air"); box(-8, 64, -1, -7, 64, 1, "bricks"); box(-5, 62, -3, -5, 62, 3, "brick_slab[type=bottom]"); box(-6, 63, -3, -6, 63, 3, "brick_slab[type=bottom]")
+    one(-8, 58, 5, "blast_furnace[facing={e},lit=true]"); one(-8, 59, 5, "blast_furnace[facing={e},lit=false]"); one(-8, 58, -5, "barrel[facing={e}]")
+    one(-3, 58, 0, "anvil[facing={n}]"); one(-3, 58, 2, "water_cauldron[level=3]")
+    box(6, 58, -6, 8, 58, -3, "stone_bricks"); box(7, 58, -5, 8, 58, -4, "water[level=0]"); one(6, 59, -6, "decorated_pot[facing={w}]")
+    for x, b in zip(range(-6, 5), ("coal_block", "raw_iron_block", "barrel[facing=up]", "spruce_slab[type=top]", "smithing_table", "spruce_slab[type=top]", "grindstone[face=floor,facing={s}]", "spruce_slab[type=top]", "crafting_table", "raw_copper_block", "raw_gold_block")): one(x, 58, -6, b)
+    one(-5, 59, -6, "coal_block"); one(-3, 59, -6, "lantern"); one(1, 59, -6, "candle[candles=3,lit=true]"); one(-1, 59, -6, "flower_pot")
+    box(-6, 58, 6, -4, 58, 6, "spruce_log[axis=z]"); box(-6, 59, 6, -5, 59, 6, "spruce_log[axis=z]"); one(-6, 60, 6, "stripped_spruce_log[axis=z]"); box(1, 58, 6, 3, 58, 6, "barrel[facing={n}]"); one(2, 59, 6, "barrel[facing={n}]")
+    for x in (0, 4): one(x, 61, 6, "orange_wall_banner[facing={n}]")
+    for x in (-4, 5): one(x, 64, 0, "lantern[hanging=true]")
+    # the Skill Garden: mats, file cabinets, the desk with a blue and a pink cloth, jars, and beds of flowers
+    box(-6, 66, -4, 6, 66, 4, "bamboo_mosaic"); one(6, 66, 4, "ladder[facing={n}]")
+    book = lambda *on: "chiseled_bookshelf[facing={n}," + ",".join(f"slot_{i}_occupied={str(i in on).lower()}" for i in range(6)) + "]"; shelf = (book(0, 1, 2, 4), book(0, 2, 3, 4, 5), book(1, 3, 4)); drawer = "barrel[facing={n}]"
+    for x in range(-6, 3):
+        for y in (67, 68): one(x, y, 4, drawer if (x + y) % 2 else shelf[(x + 6) // 2 % 3])
+    for x, b in ((-6, "potted_fern"), (-5, "decorated_pot[facing={n}]"), (-3, "potted_blue_orchid"), (-2, "decorated_pot[facing={n}]"), (0, "potted_allium"), (1, "decorated_pot[facing={n}]")): one(x, 69, 4, b)
+    for x in (-4, -1, 2): one(x, 70, 4, "magenta_wall_banner[facing={n}]")
+    box(-4, 67, 1, 0, 67, 1, "stripped_spruce_wood"); box(-4, 68, 1, -3, 68, 1, "light_blue_carpet"); box(-2, 68, 1, -1, 68, 1, "pink_carpet"); one(0, 68, 1, "potted_pink_tulip"); one(1, 67, 1, "lectern[facing={n},has_book=false]"); one(0, 67, -3, "enchanting_table")
+    for x, d, fl in ((-6, "{e}", ("blue_orchid", "flowering_azalea", "allium", "pink_petals[facing={n},flower_amount=4]", "azure_bluet", "azalea")), (6, "{w}", ("azalea", "cornflower", "pink_petals[facing={s},flower_amount=4]", "lily_of_the_valley", "flowering_azalea"))):
+        s = -1 if x > 0 else 1
+        for z, b in zip(range(-4, 2), fl): one(x, 67, z, "moss_block"); one(x, 68, z, b); one(x + s, 67, z, f"spruce_trapdoor[facing={d},half=bottom,open=true]")
+    # Vysache's lookout: mats, a low table between two cushions, his alcove with a bonsai and a scroll, and his bed
+    box(-4, 74, -3, 4, 74, 3, "bamboo_mosaic"); one(4, 74, 3, "ladder[facing={n}]")
+    box(-1, 75, -1, 1, 75, -1, "dark_oak_slab[type=bottom]"); box(-1, 75, 0, 1, 75, 0, "red_carpet"); box(-1, 75, -2, 1, 75, -2, "red_carpet")
+    box(-4, 75, 3, 0, 75, 3, WOOD); one(-4, 76, 3, "potted_flowering_azalea_bush"); one(-2, 77, 3, "white_wall_banner[facing={n}]"); one(0, 76, 3, "decorated_pot[facing={n}]"); one(1, 75, 3, "barrel[facing={n}]"); one(1, 76, 3, "candle[candles=2,lit=true]")
+    one(-4, 75, -2, "red_bed[facing={n},part=foot,occupied=false]"); one(-4, 75, -3, "red_bed[facing={n},part=head,occupied=false]"); one(4, 75, -3, "potted_cherry_sapling"); one(-3, 75, -3, "barrel[facing=up]"); one(-3, 76, -3, "lantern")
+
+
 def palace():
     kx, kz = KEEP
     # stone foot, veranda and the front hall
@@ -133,15 +169,16 @@ def palace():
         fill(x, 46, -21, x, 46, -21, "polished_andesite"); fill(x, 47, -21, x, 47, -21, "mangrove_fence"); fill(x, 48, -21, x, 48, -21, "lantern[hanging=true]"); fill(x, 49, -21, x, 49, -21, "stone_brick_slab")
     # the keep: Vysache's hall at the bottom, three storeys above it, and the small tower
     tier(kx, kz, 12, 10, 48, 57); tier(kx, kz, 9, 7, 58, 66); tier(kx, kz, 7, 5, 67, 74, 3); tier(kx, kz, 5, 4, 75, 81, 5); tier(-18, 10, 4, 4, 46, 56); tier(-18, 10, 3, 3, 57, 62, 3)
-    for y in (57, 66, 74): pass
+    fill(kx - 11, 56, kz - 9, kx + 11, 56, kz + 9, WOOD); fill(kx - 8, 65, kz - 6, kx + 8, 65, kz + 6, WOOD); fill(kx - 6, 73, kz - 4, kx + 6, 73, kz + 4, WOOD)     # ceilings of their own: the floors above are of stone and mats
     fill(kx - 11, 47, kz - 9, kx + 11, 47, kz + 9, "bamboo_mosaic"); fill(kx - 1, 47, kz - 9, kx + 1, 47, kz + 6, "red_wool"); fill(kx - 5, 48, kz + 4, kx + 5, 48, kz + 9, WOOD); fill(kx - 4, 48, kz + 4, kx + 4, 48, kz + 8, "bamboo_mosaic")
     fill(kx - 2, 46, -1, kx + 2, 47, 1, WOOD); fill(kx - 2, 48, -2, kx + 2, 51, 2, WOOD); fill(kx - 1, 48, -2, kx + 1, 50, 2, "air")
     for x in (kx - 8, kx + 8):
         for z in (kz - 5, kz + 5): fill(x, 48, z, x, 56, z, WOOD); fill(x, 48, z, x, 48, z, "gold_block")
     for x in (kx - 5, kx, kx + 5):
-        for z in (kz - 4, kz + 3): fill(x, 56, z, x, 56, z, "iron_chain[axis=y]"); fill(x, 55, z, x, 55, z, "lantern[hanging=true]")
+        for z in (kz - 4, kz + 3): fill(x, 55, z, x, 55, z, "iron_chain[axis=y]"); fill(x, 54, z, x, 54, z, "lantern[hanging=true]")
     for x, z, y0, y1 in ((kx + 8, kz + 6, 48, 57), (kx + 6, kz + 4, 58, 66), (kx + 4, kz + 3, 67, 74)): fill(x, y0, z + 1, x, y1, z + 1, WOOD); fill(x, y0, z, x, y1, z, "ladder[facing={n}]")
-    for y in (65, 73, 80): fill(kx, y, kz, kx, y, kz, "lantern[hanging=true]")
+    for y in (64, 72, 80): fill(kx, y, kz, kx, y, kz, "lantern[hanging=true]")
+    furnish()
     for x, z in ((-18, 6),): fill(x, 46, z, x, 47, z, "air")
     fill(-18, 55, 10, -18, 55, 10, "lantern[hanging=true]"); fill(-18, 61, 10, -18, 61, 10, "lantern[hanging=true]")
 
@@ -311,8 +348,8 @@ def functions(P, O):
     w(FN / "step.mcfunction", GEN + "# One piece every four ticks, once the ground is loaded.\n" + wait("step") + "execute as @e[tag=slf.palace_new,limit=1] at @s run function slf:build/palace/piece with storage slf:build palace\nscoreboard players add #palace slf.timer 1\nexecute if entity @e[tag=slf.palace_new] run return run schedule function slf:build/palace/step 4t\nfunction slf:build/palace/unload\n")
     jobs = [[f"fill {c((-30, y, -30))} {c((30, y + 7, 30))} minecraft:air"] for y in range(TOP, 96, 8)] + [[f"$place template slf:palace/o$(n){f} {c(p)} $(turn)"] for f, p in O] + [[f"$place template slf:palace/{f} {c(p)} $(turn)"] for f, p in P]        # ours first: lanterns and ladders hang on them
     disp = lambda n, p, item, k, extra: f'summon minecraft:item_display {c(p)} {{Tags:["slf.palace_part","slf.palace_fresh"],{extra}item:{{id:"minecraft:stick",count:1,components:{{"minecraft:item_model":"slf:build/{item}"}}}},transformation:{{translation:[0f,0f,0f],left_rotation:[0f,1f,0f,0f],scale:[{k}f,{k}f,{k}f],right_rotation:[0f,0f,0f,1f]}}}}'
-    jobs.append(["function slf:build/palace/biome", disp("roofs", (0, MID, 0), "palace", round(16 / UNIT, 5), "view_range:8f,brightness:{sky:15,block:0},"), disp("screen", (kx, 51.5, kz + 8.9), "palace_screen", 9, "view_range:2f,"), "execute as @e[tag=slf.palace_fresh] run rotate @s ~ 0", "tag @e[tag=slf.palace_fresh] remove slf.palace_fresh"])
-    jobs.append([f"execute positioned ^{x} ^{y} ^{z} rotated ~{r} 0 run function slf:npc/body/{n}" for n, x, y, z, r in (("vysache", kx, 49, kz + 6, 180), ("emul", kx + 3, 49, kz + 5, 180), ("rabbit", kx - 4, 49, kz + 5, 180), ("rabbit", -2, 48, -9, 160), ("rabbit", 3, 46, -25, 180))] + [tell(text="The palace of Rabituza stands. The way up starts at the door in the trunk.", color="green"), "function slf:build/palace/unload", "tag @s remove slf.palace_new"])
+    jobs.append(["function slf:build/palace/biome", disp("roofs", (0, MID, 0), "palace", round(16 / UNIT, 5), "view_range:8f,brightness:{sky:15,block:0},"), disp("screen", (kx, 51.5, kz + 8.9), "palace_screen", 9, "view_range:2f,"), *[disp("rack", (kx + x, y, kz + z), item, 1.1, "view_range:0.6f,item_display:\"fixed\",").replace("slf:build/", "slf:") for item, x, y, z in RACK], "execute as @e[tag=slf.palace_fresh] run rotate @s ~ 0", "tag @e[tag=slf.palace_fresh] remove slf.palace_fresh"])
+    jobs.append([f"execute positioned ^{x} ^{y} ^{z} rotated ~{r} 0 run function slf:npc/body/{n}" for n, x, y, z, r in (("vysache", kx, 49, kz + 6, 180), ("emul", kx + 3, 49, kz + 5, 180), ("rabbit", kx - 4, 49, kz + 5, 180), ("bilac", kx - 1, 58, kz, 230), ("rabbit", kx - 2, 67, kz + 2, 180), ("rabbit", -2, 48, -9, 160), ("rabbit", 3, 46, -25, 180))] + [tell(text="The palace of Rabituza stands. The way up starts at the door in the trunk.", color="green"), "function slf:build/palace/unload", "tag @s remove slf.palace_new"])
     w(FN / "piece.mcfunction", GEN + "# As the palace's marker, with the direction: whatever is due now.\n" + "".join(("$" if "$(" in q else "") + f"execute if score #palace slf.timer matches {i} run " + q.lstrip("$") + "\n" for i, j in enumerate(jobs) for q in j))
     load = "".join(f"execute positioned ^{x} ^ ^{z} run function slf:build/palace/load\n" for x in range(-64, 65, 16) for z in range(-64, 65, 16))
     w(FN / "remove.mcfunction", GEN + '# Takes the nearest palace within 130 blocks away, back to grass.\nexecute if entity @e[tag=slf.palace_new] run return run tellraw @s {text:"Wait until the palace stands.",color:"red"}\nexecute unless entity @e[tag=slf.palace,distance=..130] run return run tellraw @s {text:"No palace here: go closer to its middle.",color:"gray"}\n'
