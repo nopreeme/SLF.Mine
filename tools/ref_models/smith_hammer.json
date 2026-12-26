@@ -1,0 +1,212 @@
+{
+ "name": "smith_hammer",
+ "source": "Held by Garren, Secondil's armorer; the project's own design.",
+ "grip": [
+  0,
+  24
+ ],
+ "palettes": {
+  "iron": "@iron",
+  "wood": "@wood",
+  "wrap": "@leather",
+  "brass": "@brass"
+ },
+ "parts": [
+  {
+   "name": "shaft",
+   "pal": "wood",
+   "poly": [
+    [
+     -1.3,
+     6
+    ],
+    [
+     1.3,
+     6
+    ],
+    [
+     1.5,
+     34
+    ],
+    [
+     -1.5,
+     34
+    ]
+   ],
+   "depth": {
+    "type": "round",
+    "d": 1.3,
+    "axis": [
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      34
+     ]
+    ]
+   },
+   "paint": "shade"
+  },
+  {
+   "name": "head",
+   "pal": "iron",
+   "poly": [
+    [
+     -7.6,
+     0.6
+    ],
+    [
+     -6.6,
+     0
+    ],
+    [
+     4.4,
+     0
+    ],
+    [
+     7.4,
+     2.6
+    ],
+    [
+     8.6,
+     5
+    ],
+    [
+     7.4,
+     7.4
+    ],
+    [
+     4.4,
+     9
+    ],
+    [
+     -6.6,
+     9
+    ],
+    [
+     -7.6,
+     8.4
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 3.4
+   },
+   "paint": "shade",
+   "base": 0.6
+  },
+  {
+   "name": "face",
+   "pal": "iron",
+   "poly": [
+    [
+     -9,
+     0
+    ],
+    [
+     -6.6,
+     0
+    ],
+    [
+     -6.6,
+     9
+    ],
+    [
+     -9,
+     9
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 3.9
+   },
+   "paint": "shade",
+   "base": 0.8
+  },
+  {
+   "name": "band",
+   "pal": "brass",
+   "poly": [
+    [
+     -2.2,
+     -0.6
+    ],
+    [
+     2.2,
+     -0.6
+    ],
+    [
+     2.2,
+     9.8
+    ],
+    [
+     -2.2,
+     9.8
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 3.8
+   },
+   "paint": "shade",
+   "base": 0.6
+  },
+  {
+   "name": "grip",
+   "pal": "wrap",
+   "poly": [
+    [
+     -1.8,
+     21
+    ],
+    [
+     1.8,
+     21
+    ],
+    [
+     1.8,
+     32
+    ],
+    [
+     -1.8,
+     32
+    ]
+   ],
+   "depth": {
+    "type": "round",
+    "d": 1.7,
+    "axis": [
+     [
+      0,
+      21
+     ],
+     [
+      0,
+      32
+     ]
+    ]
+   },
+   "paint": "shade"
+  }
+ ],
+ "patterns": [
+  {
+   "type": "wrap",
+   "on": [
+    "grip"
+   ],
+   "pal": "wrap",
+   "every": 3,
+   "slant": 0.5
+  }
+ ],
+ "pose": "upright",
+ "turn": [
+  -55,
+  90,
+  0
+ ],
+ "size": 0.75
+}

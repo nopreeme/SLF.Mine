@@ -1,0 +1,1 @@
+{"type": "minecraft:stonecutting", "ingredient": "minecraft:white_terracotta", "result": {"id": "minecraft:petrified_oak_slab", "count": 1, "components": {"minecraft:item_name": {"text": "Rabbit Crest", "color": "white"}, "minecraft:item_model": "slf:block/rabbit_crest", "minecraft:block_state": {"type": "double"}, "minecraft:custom_data": {"slf_block": "rabbit_crest"}}}}

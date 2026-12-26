@@ -1,0 +1,1 @@
+{"type": "minecraft:stonecutting", "ingredient": "minecraft:bricks", "result": {"id": "minecraft:petrified_oak_slab", "count": 1, "components": {"minecraft:item_name": {"text": "Orange Roof Tiles", "color": "white"}, "minecraft:item_model": "slf:block/orange_roof_tiles", "minecraft:block_state": {"type": "double"}, "minecraft:custom_data": {"slf_block": "orange_roof_tiles"}}}}

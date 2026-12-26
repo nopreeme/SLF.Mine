@@ -18,6 +18,7 @@ then look at it in the real client.** Never place boxes by eye from memory.
 | Shield | `refmodel.py` | `wood_shield.json` (`"pose": "shield"`, a 28 pixel circle) |
 | Mob, creature, anything rounded | `mobmodel.py` | `vorpal_bunny.json`, `mud_frog.json`; on two legs with a weapon, moving smoothly: `goblin.json`, `orc.json` (heavy and slow); a variant of another mob: `red_hat_goblin.json` (`extends`); on four legs with a big mouth: `mud_digger.json`; a snake or anything long, in parts that follow each other: `ravenous_snake_head.json`, `_body`, `_tail` |
 | Worn armour | `armorpaint.py` | `splitblade.json` |
+| Person (NPC): skin, loose clothes, 3D hair, beard or hat | `skinpaint.py` | `elder` or `person(...)` in `tools/npc_looks.py` |
 
 Scripts are in `.claude/skills/minecraft-model/scripts/` (Python with numpy and Pillow); each explains its options at the top.
 
@@ -92,12 +93,21 @@ Add `--bake tools/ref_models/baked`. The generators read the baked files, so the
   parts under the arm's bone. A variant (`extends`) keeps the movements; its new parts say `"bone": "head"`.
 - **Boss:** it has its own folder in `mob/boss`. Give it a `"rig"` too and add it to `BOSSES` in `tools/gen_mob_anim.py`, which also
   starts an effect or a hit at a given tick (`run`). `body` summons the parts, `tick` keeps them on the hitbox, `act` picks the
-  movement, `gone` lets it fall. One boss may have eight parts and more: there is only one at a time. `bright` lists bones that glow, `light` keeps a black mob visible at night.
+  movement, `gone` lets it fall. One boss may have eight parts and more: there is only one at a time. A limb it has many of (tentacles) is one bone and copies of it (`"like"`). `bright` lists bones that glow, `light` keeps a black mob visible at night.
+  If the vanilla hitbox attacks by itself, time the movement to it: see `act` of `siegwurm` (fireballs) and `ctarnidd` (beam).
   Take the hitbox's own items away with another item (`slf:nothing`), not by emptying the slot: players were already sent what it spawned with.
 - **Attack effects:** `tools/gen_effects.py` draws them and `slf:fx/<name>` starts one. First a warning ring as big as the attack, for
   as long as the wind-up, then the burst; whoever has left the ring is not hit. When a new body replaces an old one, raise `VERSION` there and in
   `tick`: `rebuild` then swaps it on bosses that already exist. An attack that strikes later or in several places at once: `mob/boss/strike/place`
   puts a ring and a marker there. The game shades an upright drawing by the side it faces (half as bright at worst); lightning leans back 46° to count as facing up. A model much longer than its hitbox must sit further back, or its head ends up inside the player.
+- **Person:** add a look to `tools/npc_looks.py` (`python3 tools/npc_looks.py --sheet <scratch> <name>` draws it), list it in `PEOPLE` or
+  `FOLK` in `tools/gen_npcs.py` and run that. `person(...)` mixes skin, hair, clothes and hats for townsfolk; a named character gets a
+  function of its own. Shade the head's sides with 3D pieces, keep the eyes free (rows 7 to 10 of the face), and start a skirt below the
+  belt. A quest giver also goes in `BUSTS` in `tools/gen_portraits.py`; then run that and `gen_dialogs.py`. What they carry is a weapon
+  spec with `"pose": "upright"`. At most 300 faces on a head: a town has many.
+- **Building block or house**: a texture in `tools/block_art.py` and a line in `BLOCKS` of `tools/gen_blocks.py` (one spare state is left: `CODES`); a house is a plan in `tools/gen_buildings.py`. Never tilt a face by exactly 45 degrees: the game shades some of them as walls. A roof's entity (`top`) must be in the open, or the whole roof takes the dark of the attic.
+- **Person who isn't human** (the rabbits of Rabituza): a mob spec with a `"rig"` of `body` and `head` (and `arm`), listed in `PEOPLE` and `SIZE` in
+  `tools/rabbit_npcs.py`; `gen_npcs.py` builds it straight from the spec. Copy `rabbit_folk_1.json`, or `vysache.json` for someone seated.
 - **Armour:** `tools/gen_armor.py`, one block per set.
 - Change the spec and bake again; never edit generated files. A texture polished by hand can be saved over the baked PNG,
   but the next bake would overwrite it, so say so in the spec's `source`.

@@ -25,6 +25,9 @@ logs/
 *.zip
 dist/
 build/
+# ... but not the packs' own folders of that name (ready-made buildings)
+!data_pack/**/build/
+!resource_pack/**/build/
 
 # Python
 __pycache__/

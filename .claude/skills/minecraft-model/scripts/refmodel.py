@@ -227,6 +227,9 @@ def display(spec, b):
             t = np.array(T) + s * (R(rot) @ (np.array([3.0, 3, 8]) - C)) - size * (R(r) @ (np.array(g) - C)); y = r[1] + 180; o = [r[0], y - 360 if y > 180 else y, -r[2]]
             if spec.get("edge", "down") == "up": r, o = o, r   # +x (the viewer's right in the spec) is the sharp side
             out[ctx + "_righthand"], out[ctx + "_lefthand"] = f(o, t, size), f(r, t, size)
+    if spec.get("pose") == "upright":                          # a staff or halberd carried upright by someone standing still
+        r = spec.get("turn", [64, 0, 0]); size = spec["size"][0] if isinstance(spec["size"], list) else spec["size"]; T = np.array([0, 4, .5]) + .85 * (R([0, -90, 55]) @ (np.array([3.0, 3, 8]) - C))
+        for side in ("righthand", "lefthand"): out[f"thirdperson_{side}"] = f(r, T - size * (R(r) @ (np.array(g) - C)), size)
     out.update({"ground": cen([0, 0, 0], min(0.5, 14 / big), 2), "fixed": cen([0, 180, -45], min(0.9, 20 / big)), "head": cen([0, 0, 0], 1, 14)})
     return out
 

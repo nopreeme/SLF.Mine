@@ -1,0 +1,1 @@
+{"type": "minecraft:stonecutting", "ingredient": "minecraft:mangrove_planks", "result": {"id": "minecraft:petrified_oak_slab", "count": 1, "components": {"minecraft:item_name": {"text": "Paper Window", "color": "white"}, "minecraft:item_model": "slf:block/paper_window", "minecraft:block_state": {"type": "double"}, "minecraft:custom_data": {"slf_block": "paper_window"}}}}

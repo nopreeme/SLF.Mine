@@ -9,4 +9,7 @@ tellraw @s ["",{"text":"[Farmer's Daughter] ","color":"light_purple"},{"text":"Y
 execute as @e[tag=slf.talking] at @s run particle minecraft:poof ~ ~0.5 ~ 0.3 0.3 0.3 0.02 10
 execute as @e[tag=slf.talking] run tp @s @e[tag=slf.npc.farmer,limit=1,sort=nearest]
 execute as @e[tag=slf.talking] at @s run tp @s ^1 ^ ^1
+# (she faces the way she stands now: npc/look)
+scoreboard players reset @e[tag=slf.talking] slf.npc_yaw
+tag @e[tag=slf.talking] remove slf.looking
 tellraw @s {"text":" Quest updated: the daughter is safe. Now lead the 3 cows back to the farmer.","color":"yellow"}

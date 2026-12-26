@@ -101,7 +101,7 @@ class TestDialogs(unittest.TestCase):
             self.assertLessEqual(p["ascent"], p["height"])
             path = ROOT / "resource_pack" / "assets" / "slf" / "textures" / p["file"].split(":")[1]
             with Image.open(path) as img:
-                self.assertEqual(img.size, (gen_dialogs.SIZE, gen_dialogs.SIZE), p["file"])
+                self.assertEqual(img.size, (gen_dialogs.TEX, gen_dialogs.TEX), p["file"])
 
     def test_offers_name_known_npcs(self):
         for oid, o in self.cfg["offers"].items():

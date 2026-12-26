@@ -1,0 +1,7 @@
+{
+ "parent": "slf:item/siegwurm_hind_m",
+ "textures": {
+  "0": "slf:item/siegwurm_hurt",
+  "particle": "slf:item/siegwurm_hurt"
+ }
+}

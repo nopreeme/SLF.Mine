@@ -19,6 +19,7 @@ PORT, RCON_PORT, RCON_PASSWORD = int(os.environ.get("SLF_PORT", 25599)), int(os.
 PROPERTIES = f"""server-ip=127.0.0.1
 server-port={PORT}
 online-mode=false
+allow-flight=true
 enable-rcon=true
 rcon.port={RCON_PORT}
 rcon.password={RCON_PASSWORD}

@@ -1,6 +1,6 @@
-Put NPC portraits here as `<npc id>.png` (ids are the keys of `npcs` in `../dialogs.json`, e.g. `garren.png`).
-Any size; they're scaled to 48x48 for the dialog windows. Then run `python tools/gen_dialogs.py`.
+The quest givers' portraits, `<npc id>.png` (ids are the keys of `npcs` in `../dialogs.json`, e.g. `garren.png`).
+`python tools/gen_portraits.py` makes them from the characters' own 3D looks in `../npc_looks.py` (add `--sheet out.png`
+for an enlarged review sheet). Then run `python tools/gen_dialogs.py`, which scales them for the dialog windows.
 
-The current ones are drawn by `python tools/gen_portraits.py` (anime-style pixel busts in the Holo frame; add
-`--sheet out.png` for an enlarged review sheet). To finish one by hand, edit its PNG and remove its entry from
-`PORTRAITS` in `tools/gen_portraits.py`, so re-running the script doesn't overwrite it.
+To finish one by hand, edit its PNG (96x96 fits exactly) and remove its entry from `BUSTS` in `tools/gen_portraits.py`,
+so re-running the script doesn't overwrite it.

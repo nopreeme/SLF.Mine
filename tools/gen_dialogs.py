@@ -35,6 +35,7 @@ OWNED_DIRS = (DIALOG_DIR, OFFER_FN, PORTRAIT_TEX)
 ART = TOOLS / "portraits"                                              # hand-made portraits (optional)
 PORTRAIT_BASE = 0xE600
 SIZE = 48                                     # portrait size (GUI px)
+TEX = 96                                      # and in texture pixels: twice as fine
 LINE = 9                                      # a text line in a dialog
 BUTTON_WIDTH = 120
 
@@ -100,9 +101,10 @@ def portrait(npc_id: str, npc: dict) -> Image.Image:
     if not src.exists():
         return placeholder_portrait(npc["color"], npc["name"])
     art = Image.open(src).convert("RGBA")
-    art.thumbnail((SIZE, SIZE), Image.NEAREST if max(art.size) <= SIZE * 2 else Image.LANCZOS)
-    out = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
-    out.paste(art, ((SIZE - art.width) // 2, (SIZE - art.height) // 2))
+    if TEX % max(art.size): art.thumbnail((TEX, TEX), Image.LANCZOS)
+    else: art = art.resize((art.width * TEX // max(art.size), art.height * TEX // max(art.size)), Image.NEAREST)
+    out = Image.new("RGBA", (TEX, TEX), (0, 0, 0, 0))
+    out.paste(art, ((TEX - art.width) // 2, (TEX - art.height) // 2))
     return out
 
 

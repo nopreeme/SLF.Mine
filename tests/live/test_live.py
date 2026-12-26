@@ -11,6 +11,8 @@ import json, math, os, re, sys, time, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import LiveServer, REPO, PORT
 from mcbot import Bot, dialog_parts
+sys.path.insert(0, os.path.join(REPO, "tools"))
+import gen_blocks as blocks, gen_buildings as buildings
 
 S = None
 HOME = None   # where the test player first spawned; every test starts from here
@@ -847,12 +849,12 @@ class Bosses(Base):
 
 
 class Colossi(Base):
-    """Lycagon and Wethermon: their bodies in moving parts, and each special attack: a ring first, a hit inside it, none outside."""
+    """Lycagon, Wethermon, Ctarnidd and Siegwurm: their bodies in moving parts, and each special attack: a ring first, a hit inside it, none outside."""
     LYC, WET = "@e[tag=slf.boss_lycagon,limit=1]", "@e[tag=slf.boss_wethermon,limit=1]"
 
     def tearDown(self):
         S.cmd("kill @e[tag=slf.mob]"); S.cmd("kill @e[tag=slf.strike]"); S.wait_ticks(2)
-        for part in ("lycagon", "wethermon"): S.cmd(f"kill @e[tag=slf.{part}_part]")
+        for part in ("lycagon", "wethermon", "ctarnidd", "siegwurm"): S.cmd(f"kill @e[tag=slf.{part}_part]")
         S.cmd(f"gamemode creative {S.player}"); S.cmd(f"effect clear {S.player}"); S.cmd("time set 1000")
 
     def spawn(self, bid, away):
@@ -880,7 +882,7 @@ class Colossi(Base):
 
     def test_bodies_and_one_at_a_time(self):
         S.platform()
-        for bid, parts in (("lycagon", 16), ("wethermon", 14)):
+        for bid, parts in (("lycagon", 16), ("wethermon", 14), ("ctarnidd", 27), ("siegwurm", 17)):
             with self.subTest(bid):
                 S.as_player(f"function slf:test/mob/boss_{bid}"); S.wait_ticks(4)
                 self.assertIn(f"Count: {parts}", S.cmd(f"execute if entity @e[tag=slf.{bid}_part]"))
@@ -891,11 +893,31 @@ class Colossi(Base):
                 self.assertIn(f"Count: {parts}", S.cmd(f"execute if entity @e[tag=slf.{bid}_part]"))
 
     def test_they_fall_and_are_gone(self):
-        for bid, wait in (("lycagon", 50), ("wethermon", 76)):
+        for bid, wait in (("lycagon", 50), ("wethermon", 76), ("ctarnidd", 60), ("siegwurm", 90)):
             with self.subTest(bid):
                 boss = self.spawn(bid, 5); S.cmd(f"damage {boss} 100000 minecraft:player_attack by {S.player}"); S.wait_ticks(8)
                 self.assertEqual(S.score("slf.pose", f"@e[tag=slf.main_{bid},limit=1]"), 7, "it does not fall over")
                 S.wait_ticks(wait); self.assertIn("failed", S.cmd(f"execute if entity @e[tag=slf.{bid}_part]"))
+
+    def test_siegwurm_falls_out_of_the_sky_in_one_piece(self):
+        boss = self.spawn("siegwurm", 8); S.cmd(f"execute as {boss} at @s run tp @s ~ ~14 ~"); S.wait_ticks(4)
+        def high(): return {round(float(re.search(r"data: ([-\d.]+)d", S.cmd(f"data get entity @e[tag=slf.siegwurm_part,tag=slf.bone_{b},limit=1] Pos[1]")).group(1)), 1) for b in ("body", "head", "wing", "tip")}
+        up = high(); self.assertEqual(len(up), 1); S.cmd(f"damage {boss} 100000 minecraft:player_attack by {S.player}"); S.wait_ticks(50); down = high()
+        self.assertEqual(len(down), 1, "its parts came apart"); self.assertLess(down.pop(), up.pop() - 10)
+
+    def test_siegwurm_and_ctarnidd_move_with_their_attacks(self):
+        main = "@e[tag=slf.main_{},limit=1]"
+        boss = self.spawn("siegwurm", 14); S.cmd(f"effect give {S.player} resistance 30 4 true"); S.cmd("tag @e[tag=slf.boss_siegwurm] add slf.test")
+        S.as_player('execute positioned ~ ~3 ~12 run summon minecraft:fireball ~ ~ ~ {Tags:["other"]}'); S.wait_ticks(4)
+        self.assertNotEqual(S.score("slf.pose", main.format("siegwurm")), 2, "somebody else's fireball")
+        S.cmd("kill @e[type=minecraft:fireball]"); S.cmd(f"data merge entity {boss} {{NoAI:0b}}")
+        self.assertTrue(self.wait_for(lambda: S.score("slf.pose", main.format("siegwurm")) == 2 and S.score("slf.frame", main.format("siegwurm")) >= 18, 12), "he never breathes fire")
+        S.cmd("kill @e[tag=slf.mob]"); S.cmd("kill @e[type=minecraft:fireball]"); S.cmd("kill @e[tag=slf.siegwurm_part]")
+        boss = self.spawn("ctarnidd", 9); S.cmd(f"effect give {S.player} resistance 30 4 true"); S.cmd(f"data merge entity {boss} {{NoAI:0b}}")
+        for _ in range(3):                              # when to cast is up to the guardian, which may swim off first: back in front of the player
+            S.cmd(f"execute at {S.player} run tp {boss} ~ ~ ~9 180 0"); cast = self.wait_for(lambda: S.score("slf.pose", main.format("ctarnidd")) == 2, 10)
+            if cast: break
+        self.assertTrue(cast, "it never casts its beam")
 
     def test_lycagons_howl(self):
         boss = self.spawn("lycagon", 5); self.dodge(lambda: self.do(boss, "lycagon/howl"), "lycagon_howl_warn", 31, "~ ~ ~-4", resist=0)
@@ -1202,7 +1224,7 @@ class MudDigger(Base):
         S.cmd(f"execute as {self.DIG} at @s run function slf:mob/boss/mud_digger/warn"); S.as_player("tp @s ^ ^ ^-5"); S.cmd(f"effect clear {S.player}")
         S.cmd(f"execute as {self.DIG} at @s run function slf:mob/boss/mud_digger/emerge"); S.wait_ticks(3)
         self.assertNotIn("levitation", S.effects(), "hit outside the ring")
-        S.wait_ticks(90); self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.fx]"), "effects stay behind")
+        S.wait_ticks(90); self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.fx,tag=!slf.fx_snap]"), "effects stay behind")    # (a new bite is fine)
 
     def test_phase2_quake_paralyses_in_mud_and_launches(self):
         self.spawn_near(); S.as_player("fill ~-2 ~-1 ~-2 ~2 ~-1 ~2 minecraft:mud")
@@ -1271,11 +1293,51 @@ class Quests(Base):
     def has(self, item):
         return "passed" in S.cmd(f"execute if items entity {S.player} container.* {item}")
 
-    def test_npc_is_a_safe_quiet_villager(self):
+    def count(self, sel):
+        m = re.search(r"Count: (\d+)", S.cmd(f"execute if entity @e[{sel}]")); return int(m[1]) if m else 0
+
+    def yaw(self, npc): return float(re.search(r"\[(-?[\d.]+)f", S.cmd(f"data get entity @e[tag=slf.npc.{npc},limit=1] Rotation"))[1]) % 360
+
+    def test_npc_is_a_safe_person_with_a_click_area(self):
         S.as_player("execute positioned ^ ^ ^2 run function slf:npc/place/elder"); S.wait_ticks(2)
         data = S.cmd("data get entity @e[tag=slf.npc.elder,limit=1]")
-        for part in ("NoAI: 1b", "Invulnerable: 1b", "PersistenceRequired: 1b", "Town Elder", 'profession: "minecraft:librarian"'):
-            self.assertIn(part, data)
+        for part in ("immovable: 1b", "Invulnerable: 1b", "Town Elder", "slf:entity/npc/elder", "slf:npc/elder_head"): self.assertIn(part, data)
+        self.assertEqual(self.count("type=minecraft:interaction,tag=slf.npc_touch"), 1)
+        S.wait_ticks(45); self.assertEqual(self.count("type=minecraft:interaction,tag=slf.npc_touch"), 1)      # not one more every second
+        S.cmd("kill @e[tag=slf.npc]"); S.wait_ticks(25); self.assertEqual(self.count("tag=slf.npc_touch"), 0)  # and it goes with them
+
+    def test_rabbits_of_rabituza(self):
+        S.as_player("execute positioned ~ ~ ~40 run function slf:npc/body/emul"); S.as_player("execute positioned ~ ~ ~44 run function slf:npc/body/rabbit"); S.as_player("execute positioned ~4 ~ ~40 rotated 0 0 run function slf:npc/body/vysache")
+        count = lambda: (self.count("tag=slf.npc_rabbit"), self.count("tag=slf.npc_part"), self.count("tag=slf.npc_touch"))
+        S.wait_ticks(25); self.assertEqual(count(), (3, 6, 3)); S.wait_ticks(45); self.assertEqual(count(), (3, 6, 3))       # head, arm and name; head; head and name - and not more every second
+        S.cmd("execute as @e[tag=slf.npc.emul] at @s run tp @s ~ ~ ~8"); S.wait_ticks(25); self.assertEqual(count(), (3, 6, 3))        # moved: the head comes along
+        self.assertIn("passed", S.cmd("execute at @e[tag=slf.npc.emul] if entity @e[tag=slf.head.emul,distance=..1]"))
+        S.cmd("kill @e[tag=slf.npc]"); S.wait_ticks(25); self.assertEqual(count(), (0, 0, 0))
+        for npc, name in (("emul", "[Emul] "), ("vysache", "[Vysache] "), ("rabbit", "[Rabituza Rabbit] ")): self.assertIn(name, " ".join(self.talk(npc)))
+
+    def test_vysache_only_turns_his_head(self):
+        S.as_player("execute positioned ~1.5 ~ ~-4 rotated 0 0 run function slf:npc/body/vysache"); S.as_player("execute positioned ~3 ~ ~ rotated 0 0 run function slf:npc/body/emul"); S.wait_ticks(8)
+        head = lambda: float(re.search(r"\[(-?[\d.]+)f", S.cmd("data get entity @e[tag=slf.head.vysache,limit=1] Rotation"))[1])
+        self.assertEqual(self.yaw("vysache"), 0); self.assertTrue(5 < abs((head() + 180) % 360 - 180) < 40, head()); self.assertAlmostEqual(self.yaw("emul"), 90, delta=3)
+        S.cmd(f"execute at {S.player} run tp @e[tag=slf.npc.vysache] ~ ~ ~4"); S.wait_ticks(25); self.assertEqual((self.yaw("vysache"), head()), (0, 0))      # behind him: he looks ahead
+
+    def test_old_villager_npcs_become_people(self):
+        for who in ("garren", "elder", "guard_captain"): S.as_player('execute positioned ^ ^ ^12 run summon minecraft:villager ~ ~ ~ {Tags:["slf.npc","slf.npc.%s"],NoAI:1b,Invulnerable:1b,Rotation:[90f,0f]}' % who)
+        S.as_player('execute positioned ^ ^ ^14 run summon minecraft:villager ~ ~ ~ {Tags:["slf.npc","slf.npc.daughter"],NoAI:1b,Invulnerable:1b,Age:-24000}'); S.cmd("scoreboard players set @e[tag=slf.npc.daughter] slf.pid 77")
+        S.wait_ticks(30)
+        self.assertEqual(self.count("type=minecraft:villager,tag=slf.npc"), 0)
+        self.assertIn("has 77 ", S.cmd("scoreboard players get @e[type=minecraft:mannequin,tag=slf.npc.daughter,limit=1] slf.pid"))        # still part of that player's quest
+        for who in ("garren", "elder", "guard_captain"): self.assertEqual((who, self.count(f"type=minecraft:mannequin,tag=slf.npc.{who}"), self.yaw(who)), (who, 1, 90))
+
+    def test_they_look_at_you_and_back(self):
+        S.as_player("execute positioned ~3 ~ ~ rotated 0 0 run function slf:npc/body/garren"); S.wait_ticks(6)
+        self.assertAlmostEqual(self.yaw("garren"), 90, delta=8)                                                # west, to the player
+        S.cmd(f"execute at {S.player} run tp @e[tag=slf.npc.garren] ~ ~ ~20"); S.wait_ticks(6)
+        self.assertAlmostEqual((self.yaw("garren") + 180) % 360, 180, delta=1)
+
+    def test_townsfolk_have_something_to_say(self):
+        for who, name in (("townsman", "Townsman"), ("townswoman", "Townswoman"), ("town_guard", "Town Guard"), ("merchant", "Merchant"), ("adventurer", "Adventurer"), ("child", "Child")):
+            self.assertIn(f"[{name}]", " ".join(self.talk(who)))
 
     def test_a_pioneers_awakening(self):
         chat = self.talk("elder")
@@ -1479,6 +1541,38 @@ class Secondil(Base):
         self.talk("bartender"); self.trig("slf.quest", 12)
         self.assertEqual((S.score("slf.q.bar"), S.score("slf.exp"), S.score("slf.mahni")), (5, 60, 20))
         self.assertTrue(self.has("minecraft:potion"))
+
+class Building(Base):
+    """The building blocks (tools/gen_blocks.py) and ready-made buildings (tools/gen_buildings.py)."""
+    def is_ours(self, block, at): return "passed" in S.cmd(f"execute if block {at[0]} {at[1]} {at[2]} {blocks.block(block, sum(at) % 2)}")
+    def count(self, sel): m = re.search(r"Count: (\d+)", S.cmd(f"execute if entity @e[{sel}]")); return int(m[1]) if m else 0
+    def spot(self): return [math.floor(float(v)) for v in re.findall(r"(-?[\d.]+)d", S.cmd(f"data get entity {S.player} Pos"))]
+
+    def test_blocks_side_by_side_stay_as_they_are_and_drop_themselves(self):
+        x, y, z = self.spot(); y += 6; put = {}
+        for i, b in enumerate(blocks.BLOCKS):
+            for d in range(8): at = (x + i % 4 * 2 + d % 2, y + i // 4 * 2 + d // 2 % 2, z + 6 + d // 4); put[at] = b; S.cmd(f"execute positioned {at[0]} {at[1]} {at[2]} run function slf:block/set/{b}")
+        try:
+            S.wait_ticks(4); self.assertEqual([(b, at) for at, b in put.items() if not self.is_ours(b, at)], [])
+            for at, b in list(put.items())[::8]: self.assertIn(f"[{blocks.BLOCKS[b][0]}]", S.cmd(f"loot spawn {x} {y} {z} mine {at[0]} {at[1]} {at[2]} minecraft:iron_axe"))
+        finally: S.cmd(f"fill {x} {y} {z + 6} {x + 7} {y + 7} {z + 7} minecraft:air"); S.cmd("kill @e[type=minecraft:item]")
+
+    def test_the_item_becomes_the_block(self):
+        x, y, z = self.spot(); at = (x, y + 1, z + 3); S.cmd(f"tp {S.player} {x}.5 {y} {z}.5 0 0"); S.wait_ticks(3); S.cmd(f"setblock {at[0]} {at[1]} {at[2]} minecraft:petrified_oak_slab[type=double]")
+        try: S.as_player("function slf:block/placed/paper_window"); S.wait_ticks(2); self.assertTrue(self.is_ours("paper_window", at))
+        finally: S.cmd(f"setblock {at[0]} {at[1]} {at[2]} minecraft:air")
+
+    def test_buildings_in_every_direction(self):
+        x, y, z = self.spot(); y += 20
+        ways = {0: ((1, 0), (0, 1)), 90: ((0, 1), (-1, 0)), 180: ((-1, 0), (0, -1)), -90: ((0, -1), (1, 0))}
+        for i, bid in enumerate(buildings.BUILDINGS):
+            yaw = list(ways)[i % 4]; left, ahead = ways[yaw]; ox, oz = x + i % 2 + 3 * ahead[0], z + 3 * ahead[1]; plan = buildings.BUILDINGS[bid]()
+            S.cmd(f"execute as {S.player} positioned {x + i % 2}.5 {y} {z}.5 rotated {yaw} 0 run tp @s ~ ~ ~ ~ ~"); S.as_player(f"function slf:build/{bid}"); S.wait_ticks(2)
+            wrong = [p for p, b in plan.b.items() if b in blocks.BLOCKS and not self.is_ours(b, (ox + p[0] * left[0] + p[2] * ahead[0], y + p[1], oz + p[0] * left[1] + p[2] * ahead[1]))]
+            self.assertEqual((bid, wrong), (bid, [])); self.assertEqual((self.count("tag=slf.building"), self.count("tag=slf.build_part")), (1, 1 if plan.els else 0), bid)
+            S.as_player("function slf:build/remove"); S.wait_ticks(2); self.assertEqual((self.count("tag=slf.building"), self.count("tag=slf.build_part")), (0, 0), bid)
+            a, b = plan.box[:3], plan.box[3:]; at = lambda p: f"{ox + p[0] * left[0] + p[2] * ahead[0]} {y + p[1]} {oz + p[0] * left[1] + p[2] * ahead[1]}"; S.cmd(f"fill {at((a[0], -1, a[2]))} {at((b[0], -1, b[2]))} minecraft:air")
+
 
 class SerpentSpear(Base):
     """The Ravenous Serpent Spear: Garren makes it from the Ravenous Snake's materials, and it poisons what it hits."""

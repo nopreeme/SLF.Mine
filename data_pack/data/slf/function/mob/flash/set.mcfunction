@@ -9,3 +9,5 @@ $execute if entity @s[tag=slf.snake] run item modify entity @e[tag=slf.snake_par
 $execute if entity @s[tag=slf.mud_digger] run item modify entity @e[tag=slf.digger_part] contents slf:mob/$(modifier)
 $execute if entity @s[tag=slf.boss_lycagon] run item modify entity @e[tag=slf.lycagon_part] contents slf:mob/$(modifier)
 $execute if entity @s[tag=slf.boss_wethermon] run item modify entity @e[tag=slf.wethermon_part] contents slf:mob/$(modifier)
+$execute if entity @s[tag=slf.boss_ctarnidd] run item modify entity @e[tag=slf.ctarnidd_part] contents slf:mob/$(modifier)
+$execute if entity @s[tag=slf.boss_siegwurm] run item modify entity @e[tag=slf.siegwurm_part] contents slf:mob/$(modifier)

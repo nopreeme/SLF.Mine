@@ -8,6 +8,7 @@ A spec with "rig" is built by mobmodel.py as one model per bone, its pivot in th
      "center": [x, y, z] when the part is too long to have its pivot in the middle of its model (which reaches 24 units each way).
      "joint": [x, y, z] when the part is drawn somewhere else than it sits (a long tail, drawn lying down): the point of its
      parent, as the parent is drawn, where its pivot goes.
+     "like": bone when it looks the same as another bone (an octopus's arms): it uses that one's model, at its own "joint".
      Without "group" the bone keeps the angle its groups have in the spec, and its keys turn it from there.
      The first bone takes every part no other bone names. A bone with "parts": [] only carries others (the root).
   "view": [width, height, middle height] of the film strips, for something bigger than a goblin.
@@ -79,7 +80,7 @@ def quat(R):
 
 def assembled(models, rig, name, t):
     """The bones put together as they stand at one tick, for sheet.render."""
-    now = pose(rig, name, t); return [{**e, "_at": (now[b][0], now[b][1], np.array([8.0, 8, 8]))} for b in rig["bones"] if "_" + b in models for e in models["_" + b]]
+    now = pose(rig, name, t); return [{**e, "_at": (now[b][0], now[b][1], np.array([8.0, 8, 8]))} for b, v in rig["bones"].items() for e in models.get("_" + v.get("like", b), ())]
 
 
 def strips(spec, models, tex, out, n=10):

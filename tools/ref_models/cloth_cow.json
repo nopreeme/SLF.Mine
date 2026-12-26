@@ -1,0 +1,380 @@
+{
+ "name": "cloth_cow",
+ "source": "Held by the Farmer's Daughter; the project's own design. A little cow sewn from scraps.",
+ "pose": "upright",
+ "size": 0.75,
+ "grip": [
+  0,
+  2
+ ],
+ "palettes": {
+  "wool": "@linen",
+  "patch": "@wood",
+  "nose": [
+   "#86365a",
+   "#b8687c",
+   "#dc93a0",
+   "#f2bcc0",
+   "#ffdcdc"
+  ],
+  "horn": "@bone"
+ },
+ "parts": [
+  {
+   "name": "body",
+   "pal": "wool",
+   "poly": [
+    [
+     -3.4,
+     8
+    ],
+    [
+     3.4,
+     8
+    ],
+    [
+     4.2,
+     11
+    ],
+    [
+     4.2,
+     16
+    ],
+    [
+     -4.2,
+     16
+    ],
+    [
+     -4.2,
+     11
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 2.6
+   },
+   "paint": "shade",
+   "base": 0.75
+  },
+  {
+   "name": "patch1",
+   "pal": "patch",
+   "poly": [
+    [
+     1,
+     9
+    ],
+    [
+     4.3,
+     9
+    ],
+    [
+     4.3,
+     13
+    ],
+    [
+     1,
+     13
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 2.8
+   },
+   "paint": "shade",
+   "base": 0.6
+  },
+  {
+   "name": "patch2",
+   "pal": "patch",
+   "poly": [
+    [
+     -4.3,
+     13
+    ],
+    [
+     -1.6,
+     13
+    ],
+    [
+     -1.6,
+     16
+    ],
+    [
+     -4.3,
+     16
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 2.8
+   },
+   "paint": "shade",
+   "base": 0.55
+  },
+  {
+   "name": "legs",
+   "pal": "patch",
+   "poly": [
+    [
+     -4,
+     16
+    ],
+    [
+     -1.4,
+     16
+    ],
+    [
+     -1.4,
+     19
+    ],
+    [
+     -4,
+     19
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 2.2
+   },
+   "paint": "shade",
+   "base": 0.5
+  },
+  {
+   "name": "legs2",
+   "pal": "patch",
+   "poly": [
+    [
+     1.4,
+     16
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     4,
+     19
+    ],
+    [
+     1.4,
+     19
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 2.2
+   },
+   "paint": "shade",
+   "base": 0.5
+  },
+  {
+   "name": "head",
+   "pal": "patch",
+   "poly": [
+    [
+     -3.4,
+     1
+    ],
+    [
+     3.4,
+     1
+    ],
+    [
+     3.8,
+     4
+    ],
+    [
+     3.4,
+     8.4
+    ],
+    [
+     -3.4,
+     8.4
+    ],
+    [
+     -3.8,
+     4
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 3.2
+   },
+   "paint": "shade",
+   "base": 0.6
+  },
+  {
+   "name": "blaze",
+   "pal": "wool",
+   "poly": [
+    [
+     -1.1,
+     1.4
+    ],
+    [
+     1.1,
+     1.4
+    ],
+    [
+     1.1,
+     5.2
+    ],
+    [
+     -1.1,
+     5.2
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 3.4
+   },
+   "paint": "shade",
+   "base": 0.8
+  },
+  {
+   "name": "snout",
+   "pal": "nose",
+   "poly": [
+    [
+     -2.6,
+     5
+    ],
+    [
+     2.6,
+     5
+    ],
+    [
+     2.6,
+     8.2
+    ],
+    [
+     -2.6,
+     8.2
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 4.2
+   },
+   "paint": "shade",
+   "base": 0.7
+  },
+  {
+   "name": "nostril",
+   "pal": "patch",
+   "poly": [
+    [
+     1,
+     6
+    ],
+    [
+     1.8,
+     6
+    ],
+    [
+     1.8,
+     7
+    ],
+    [
+     1,
+     7
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 4.4
+   },
+   "paint": "shade",
+   "base": 0.1,
+   "mirror": true
+  },
+  {
+   "name": "eye",
+   "pal": "patch",
+   "poly": [
+    [
+     1.8,
+     3
+    ],
+    [
+     2.8,
+     3
+    ],
+    [
+     2.8,
+     4.2
+    ],
+    [
+     1.8,
+     4.2
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 3.6
+   },
+   "paint": "shade",
+   "base": 0.0,
+   "mirror": true
+  },
+  {
+   "name": "horn",
+   "pal": "horn",
+   "poly": [
+    [
+     2.2,
+     -0.6
+    ],
+    [
+     3.4,
+     -1.6
+    ],
+    [
+     3.8,
+     0.4
+    ],
+    [
+     3.0,
+     1.4
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 1.2
+   },
+   "paint": "shade",
+   "base": 0.8,
+   "mirror": true
+  },
+  {
+   "name": "ear",
+   "pal": "patch",
+   "poly": [
+    [
+     3.4,
+     1.6
+    ],
+    [
+     6.2,
+     2.2
+    ],
+    [
+     5.8,
+     3.8
+    ],
+    [
+     3.4,
+     3.6
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 1.2
+   },
+   "paint": "shade",
+   "base": 0.55,
+   "mirror": true
+  }
+ ]
+}

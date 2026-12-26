@@ -1,0 +1,172 @@
+{
+ "name": "guard_spear",
+ "source": "Held by the town guards; the project's own design.",
+ "pose": "upright",
+ "size": 0.85,
+ "grip": [
+  0,
+  44
+ ],
+ "palettes": {
+  "steel": "@steel",
+  "wood": "@wood",
+  "teal": [
+   "#0c2c44",
+   "#125a6c",
+   "#1f8a94",
+   "#4cbcb8",
+   "#a5ecdc"
+  ]
+ },
+ "parts": [
+  {
+   "name": "shaft",
+   "pal": "wood",
+   "poly": [
+    [
+     -1.1,
+     12
+    ],
+    [
+     1.1,
+     12
+    ],
+    [
+     1.1,
+     82
+    ],
+    [
+     -1.1,
+     82
+    ]
+   ],
+   "depth": {
+    "type": "round",
+    "d": 1.1,
+    "axis": [
+     [
+      0,
+      12
+     ],
+     [
+      0,
+      82
+     ]
+    ]
+   },
+   "paint": "shade",
+   "base": 0.5
+  },
+  {
+   "name": "tip",
+   "pal": "steel",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     2.4,
+     5
+    ],
+    [
+     3.0,
+     9
+    ],
+    [
+     1.2,
+     13
+    ],
+    [
+     -1.2,
+     13
+    ],
+    [
+     -3.0,
+     9
+    ],
+    [
+     -2.4,
+     5
+    ]
+   ],
+   "depth": {
+    "type": "bevel",
+    "lo": 0.5,
+    "hi": 1.2,
+    "width": 2
+   },
+   "paint": "shade",
+   "base": 0.68,
+   "light": 0.7
+  },
+  {
+   "name": "collar",
+   "pal": "steel",
+   "poly": [
+    [
+     -1.6,
+     12.6
+    ],
+    [
+     1.6,
+     12.6
+    ],
+    [
+     1.6,
+     16
+    ],
+    [
+     -1.6,
+     16
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 1.6
+   },
+   "paint": "shade",
+   "base": 0.45
+  },
+  {
+   "name": "cloth",
+   "pal": "teal",
+   "poly": [
+    [
+     -1.5,
+     16
+    ],
+    [
+     1.5,
+     16
+    ],
+    [
+     2.0,
+     20
+    ],
+    [
+     2.6,
+     24
+    ],
+    [
+     0.8,
+     22.4
+    ],
+    [
+     -0.6,
+     25
+    ],
+    [
+     -2.2,
+     22.6
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 1.5
+   },
+   "paint": "shade",
+   "base": 0.6
+  }
+ ]
+}

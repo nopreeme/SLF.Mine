@@ -126,11 +126,14 @@ def items() -> list[tuple[str, str]]:
 
 
 def npcs() -> list[str]:
-    return sorted(p.stem for p in (FN / "npc" / "place").glob("*.mcfunction"))
+    """The quest givers first, then the general townsfolk (they have no quest: npc/folk names them)."""
+    folk = (FN / "npc" / "folk.mcfunction").read_text(encoding="utf-8")
+    return sorted((p.stem for p in (FN / "npc" / "place").glob("*.mcfunction")), key=lambda n: (f"slf:npc/{n}\n" in folk, n))
 
 
 def npc_label(name: str) -> str:
-    text = (FN / "npc" / "place" / f"{name}.mcfunction").read_text(encoding="utf-8")
+    body = FN / "npc" / "body" / f"{name}.mcfunction"
+    text = (body if body.exists() else FN / "npc" / "place" / f"{name}.mcfunction").read_text(encoding="utf-8")
     m = re.search(r'CustomName:\{text:"([^"]+)"', text)
     return m.group(1) if m else name.replace("_", " ").title()
 
@@ -191,14 +194,14 @@ def build_lines() -> list[str]:
               "# Zone titles",
               label(0, 4.2, -h + 0.5, {"text": "ITEMS", "color": "#BEF5FF", "bold": True}, scale=2.0),
               label(-12, 3.2, 4.5, {"text": "MOBS", "color": "#FF4A66", "bold": True}, scale=1.6),
-              label(12, 3.2, 4.5, {"text": "QUEST GIVERS", "color": "#FFD24A", "bold": True}, scale=1.6),
+              label(12, 3.2, 4.5, {"text": "PEOPLE", "color": "#FFD24A", "bold": True}, scale=1.6),
               label(0, 2.6, 0, {"text": "SLF.Mine showcase", "color": "#BEF5FF", "bold": True}, scale=1.0),
               "function slf:test/showcase/items",
               "function slf:test/showcase/signs",
               "function slf:test/showcase/npcs",
               "function slf:test/showcase/mobs_here",
               'tellraw @s ["",{"text":"[SLF Test] ","color":"gold"},{"text":"Showcase built: items to the north, '
-              'mobs to the south-west, quest givers to the south-east. Signs run the tests (operators).",'
+              'mobs to the south-west, people to the south-east. Signs run the tests (operators).",'
               '"color":"yellow"}]']
     return lines
 
@@ -237,10 +240,10 @@ def sign_lines() -> list[str]:
 
 
 def npc_lines() -> list[str]:
-    out = ["# The quest givers, in two rows facing the middle; right-click one to talk"]
+    out = ["# The quest givers, then general townsfolk, in rows facing the middle; right-click one to talk"]
     for i, n in enumerate(npcs()):
         x = 4 + (i % 5) * 4
-        z = 10 if i < 5 else 17
+        z = 9 + i // 5 * 4
         out += [f"setblock ~{x} ~-1 ~{z} minecraft:sea_lantern",
                 f"execute positioned ~{x} ~ ~{z} run function slf:npc/place/{n}",
                 f"execute positioned ~{x} ~ ~{z} as @n[tag=slf.npc.{n},distance=..1] run tp @s ~ ~ ~ 180 0",
@@ -311,7 +314,7 @@ def main() -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
     print(f"gen_showcase: wrote {len(out)} files ({len(items())} items, {len(SLF_MOBS) + len(TIER_MOBS)} mobs, "
-          f"{len(npcs())} quest givers, {len(BOSSES)} boss signs)")
+          f"{len(npcs())} people, {len(BOSSES)} boss signs)")
 
 
 if __name__ == "__main__":

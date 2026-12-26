@@ -1,0 +1,167 @@
+{
+ "name": "tavern_bottle",
+ "source": "Held by the Bartender; the project's own design.",
+ "pose": "upright",
+ "size": 0.8,
+ "grip": [
+  0,
+  8
+ ],
+ "palettes": {
+  "glass": "@emerald",
+  "cork": "@wood",
+  "label": "@linen"
+ },
+ "parts": [
+  {
+   "name": "neck",
+   "pal": "glass",
+   "poly": [
+    [
+     -1.4,
+     2
+    ],
+    [
+     1.4,
+     2
+    ],
+    [
+     1.4,
+     9
+    ],
+    [
+     -1.4,
+     9
+    ]
+   ],
+   "depth": {
+    "type": "round",
+    "d": 1.4,
+    "axis": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      9
+     ]
+    ]
+   },
+   "paint": "shade",
+   "base": 0.5
+  },
+  {
+   "name": "body",
+   "pal": "glass",
+   "poly": [
+    [
+     -1.4,
+     8.4
+    ],
+    [
+     1.4,
+     8.4
+    ],
+    [
+     3.6,
+     11.4
+    ],
+    [
+     3.6,
+     24
+    ],
+    [
+     -3.6,
+     24
+    ],
+    [
+     -3.6,
+     11.4
+    ]
+   ],
+   "depth": {
+    "type": "round",
+    "d": 3.5,
+    "axis": [
+     [
+      0,
+      8
+     ],
+     [
+      0,
+      24
+     ]
+    ]
+   },
+   "paint": "shade",
+   "base": 0.5
+  },
+  {
+   "name": "label",
+   "pal": "label",
+   "poly": [
+    [
+     -3.7,
+     14
+    ],
+    [
+     3.7,
+     14
+    ],
+    [
+     3.7,
+     20
+    ],
+    [
+     -3.7,
+     20
+    ]
+   ],
+   "depth": {
+    "type": "round",
+    "d": 3.8,
+    "axis": [
+     [
+      0,
+      8
+     ],
+     [
+      0,
+      24
+     ]
+    ]
+   },
+   "paint": "shade",
+   "base": 0.7
+  },
+  {
+   "name": "cork",
+   "pal": "cork",
+   "poly": [
+    [
+     -1.1,
+     0
+    ],
+    [
+     1.1,
+     0
+    ],
+    [
+     1.1,
+     2.4
+    ],
+    [
+     -1.1,
+     2.4
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 1.1
+   },
+   "paint": "shade",
+   "base": 0.65
+  }
+ ]
+}
