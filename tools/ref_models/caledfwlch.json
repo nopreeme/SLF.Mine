@@ -1,0 +1,21 @@
+{
+ "name": "caledfwlch",
+ "source": "Anime, 'Holy Spear Caledfwlch.jpg' and 'Holy Spear Caledfwlch Head.jpg' (Shangri-La Frontier wiki): all gold, a slender head with a diamond opening, a crown of four swept-back points.",
+ "grip": [0, 50],
+ "palettes": {"gold": ["#6a3414", "#a8641a", "#dc9a26", "#f7cf50", "#fff6b8"], "shaft": ["#51280f", "#844917", "#b3702a", "#d8993f", "#f3c46c"]},
+ "parts": [
+  {"name": "shaft", "pal": "shaft", "poly": [[-1.3, 32], [1.3, 32], [1.3, 76], [-1.3, 76]], "depth": {"type": "round", "d": 1.25, "axis": [[0, 32], [0, 76]]}, "paint": "shade"},
+  {"name": "prong", "pal": "gold", "poly": [[1.4, 25], [4, 27.6], [6, 30], [8.6, 38], [5.6, 35.4], [4.6, 39], [2.8, 34.6], [1.2, 32]], "depth": {"type": "bevel", "lo": 0.75, "hi": 1.25, "width": 1.5}, "paint": "shade", "base": 0.6, "grad": [0.15, -0.15], "thin": 0.35, "mirror": true},
+  {"name": "half", "pal": "gold", "poly": [[0, 0], [2.6, 2], [4.6, 5], [4, 11], [2.6, 17], [1.8, 22], [1.6, 27], [0, 27], [0, 15], [1.6, 10], [2, 6.4], [0, 4]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.25, "width": 1.5}, "paint": "shade", "base": 0.62, "grad": [0.15, -0.1], "thin": 0.3, "mirror": true},
+  {"name": "knot", "pal": "gold", "poly": [[-2, 24], [2, 24], [2.6, 27], [1.8, 33], [-1.8, 33], [-2.6, 27]], "depth": {"type": "flat", "d": 2.0}, "paint": "shade", "base": 0.6},
+  {"name": "ring1", "pal": "gold", "poly": [[-2, 34.6], [2, 34.6], [2, 36.8], [-2, 36.8]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.65},
+  {"name": "ring2", "pal": "gold", "poly": [[-1.7, 60], [1.7, 60], [1.7, 61.6], [-1.7, 61.6]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.6},
+  {"name": "butt", "pal": "gold", "poly": [[-1.8, 74.6], [1.8, 74.6], [2, 76.4], [0.6, 79], [-0.6, 79], [-2, 76.4]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.6, "thin": 0.35}
+ ],
+ "strokes": [
+  {"pts": [[0, 17], [0, 31]], "pal": "gold", "shade": 0, "w": 0.5, "on": ["half", "knot"]},
+  {"pts": [[-1.4, 19], [-0.8, 24]], "pal": "gold", "shade": 1, "w": 0.4, "on": ["half"], "mirror": true},
+  {"pts": [[-1, 43], [1, 43]], "pal": "shaft", "shade": 0, "w": 0.4, "on": ["shaft"]},
+  {"pts": [[-1, 56], [1, 56]], "pal": "shaft", "shade": 0, "w": 0.4, "on": ["shaft"]}
+ ]
+}

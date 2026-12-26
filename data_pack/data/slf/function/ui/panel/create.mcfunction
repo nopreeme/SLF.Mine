@@ -13,3 +13,4 @@ tag @n[type=minecraft:text_display,tag=slf.ui.panel_new] remove slf.ui.panel_new
 tag @s add slf.ui.has_panel
 execute if data entity @s {CustomNameVisible:1b} run tag @s add slf.ui.name_shown
 execute if entity @s[tag=slf.ui.name_shown] run data modify entity @s CustomNameVisible set value 0b
+execute if entity @s[tag=slf.bodied] run function slf:mob/body/name

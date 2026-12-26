@@ -1,0 +1,29 @@
+{
+ "name": "blue_predator",
+ "source": "Traced from the manga, 'Blue Predator.png' (Shangri-La Frontier wiki): a pale curved edge on a back of patterned sea-beast hide with teeth. Black and white there, so the blues are a guess from its name.",
+ "texels": 52,
+ "up": [735, -455],
+ "mirror": true,
+ "grip": [110, 410],
+ "palettes": {"hide": ["#0c1438", "#182a66", "#27519c", "#4b8fd0", "#9fd8f5"], "edge": ["#4b6d90", "#86aac8", "#bcd9e8", "#e6f6fa", "#ffffff"], "tooth": "@bone", "wrap": "@blackwrap", "orb": "@aqua"},
+ "parts": [
+  {"name": "grip", "pal": "wrap", "poly": [[168, 322], [206, 352], [90, 458], [50, 430]], "depth": {"type": "round", "d": 1.5, "axis": [[187, 337], [70, 445]]}, "paint": "shade"},
+  {"name": "butt", "pal": "hide", "poly": [[62, 414], [104, 450], [70, 478], [30, 466], [34, 430]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.5},
+  {"name": "tooth0", "pal": "tooth", "poly": [[410, 190], [452, 180], [434, 250]], "depth": {"type": "flat", "d": 0.75}, "paint": "shade", "base": 0.75, "thin": 0.35},
+  {"name": "tooth1", "pal": "tooth", "poly": [[462, 168], [504, 158], [486, 228]], "depth": {"type": "flat", "d": 0.75}, "paint": "shade", "base": 0.75, "thin": 0.35},
+  {"name": "tooth2", "pal": "tooth", "poly": [[516, 154], [558, 144], [540, 214]], "depth": {"type": "flat", "d": 0.75}, "paint": "shade", "base": 0.75, "thin": 0.35},
+  {"name": "fins", "pal": "tooth", "poly": [[222, 316], [300, 296], [262, 318], [296, 330], [240, 334], [262, 352], [214, 344]], "depth": {"type": "flat", "d": 0.75}, "paint": "shade", "base": 0.7, "thin": 0.35},
+  {"name": "hide", "pal": "hide", "poly": [[118, 286], [180, 285], [250, 262], [330, 195], [420, 115], [540, 55], [650, 30], [622, 92], [592, 146], [485, 172], [400, 212], [300, 278], [232, 318], [190, 312]], "depth": {"type": "bevel", "lo": 1.0, "hi": 1.5, "width": 2}, "paint": "shade", "base": 0.45, "light": 0.5},
+  {"name": "edge", "pal": "edge", "poly": [[775, 0], [650, 4], [560, 28], [430, 90], [330, 180], [230, 258], [170, 280], [130, 263], [118, 286], [185, 294], [255, 272], [335, 203], [425, 122], [545, 62], [640, 42], [695, 18]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.0, "width": 2, "edge": [[775, 0], [650, 4], [560, 28], [430, 90], [330, 180], [230, 258], [170, 280], [130, 263], [118, 286]]}, "paint": "shade", "base": 0.66, "light": 0.5, "thin": 0.35},
+  {"name": "guard", "pal": "hide", "poly": [[176, 296], [226, 300], [236, 340], [196, 366], [156, 330]], "depth": {"type": "flat", "d": 2.0}, "paint": "shade", "base": 0.6},
+  {"name": "orb", "pal": "orb", "poly": [[196, 312], [218, 312], [222, 332], [200, 338]], "depth": {"type": "flat", "d": 2.25}, "paint": "shade", "base": 0.7}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "wrap", "every": 3, "slant": 0.5}
+ ],
+ "strokes": [
+  {"pts": [[250, 285], [290, 250], [330, 240], [360, 195]], "pal": "hide", "shade": 3, "w": 0.45, "on": ["hide"]},
+  {"pts": [[400, 170], [450, 130], [490, 145], [540, 90]], "pal": "hide", "shade": 3, "w": 0.45, "on": ["hide"]},
+  {"pts": [[560, 110], [600, 70]], "pal": "hide", "shade": 3, "w": 0.45, "on": ["hide"]}
+ ]
+}

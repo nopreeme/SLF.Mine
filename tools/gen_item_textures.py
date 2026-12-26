@@ -427,12 +427,6 @@ def accent(h, s, v): return {"a": rgb(h - 12, s * 1.05, v * 0.45), "b": rgb(h, s
 STEEL, GOLD, BONE = (215, 0.22, 0.86), (44, 0.78, 0.98), (42, 0.20, 0.93)
 ITEMS = {
     # ---- weapons
-    "wethermon_katana":         ("katana",   (268, 0.38, 0.52), GOLD, (275, 0.6, 1.0)),
-    "rust_saber":               ("saber",    (22, 0.62, 0.62), (30, 0.45, 0.40), (40, 0.6, 0.9)),
-    "gilta_brille":             ("sword",    GOLD, (20, 0.60, 0.50), (190, 0.6, 1.0)),
-    "whalelore_goldsheen":      ("sword",    (50, 0.42, 1.00), (186, 0.60, 0.62), (186, 0.5, 1.0)),
-    "whalelore_netherlight":    ("sword",    (338, 0.68, 0.62), (275, 0.50, 0.42), (20, 0.9, 1.0)),
-    "crescent_blade":     ("crescent", (282, 0.34, 0.80), (40, 0.55, 0.62), (300, 0.5, 1.0)),
     "mercenary_twin_blades_icon": ("sword",  (214, 0.10, 0.90), (28, 0.55, 0.42), (0, 0.0, 1.0)),
     # ---- armour
     "helm_battlehorn":          ("horned_helm", STEEL, BONE, (0, 0, 1)),

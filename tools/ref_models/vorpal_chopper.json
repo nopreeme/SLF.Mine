@@ -1,0 +1,21 @@
+{
+ "name": "vorpal_chopper",
+ "source": "Anime, 'Vorpal Choppers.png' (Shangri-La Frontier wiki): crimson blade, pale bare edge, dark red-brown grip with a rivet.",
+ "texels": 42,
+ "grip": [0, 33],
+ "palettes": {"blade": "@crimson", "edge": ["#6b4a58", "#a08088", "#d3b9b8", "#f1dfd9", "#fffaf5"], "grip": ["#1c0f16", "#351a1e", "#552a28", "#7a3f34", "#a05c46"], "iron": "@iron"},
+ "parts": [
+  {"name": "grip", "pal": "grip", "poly": [[-1.6, 28], [1.7, 28], [1.7, 34], [2.4, 40], [-1, 40.4], [-1.5, 34]], "depth": {"type": "round", "d": 1.5, "axis": [[0, 28], [0, 34], [0.7, 40]]}, "paint": "shade"},
+  {"name": "butt", "pal": "grip", "poly": [[-1.4, 38.6], [2.6, 38.6], [2.6, 41], [1.6, 42], [-0.6, 42], [-1.4, 41]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.3},
+  {"name": "blade", "pal": "blade", "poly": [[2.5, 0], [3.6, 3], [3.2, 7], [4.8, 10], [4.8, 16], [3.8, 22], [2.8, 26], [-2.6, 26], [-3, 20], [-2.2, 12], [0, 5]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.0, "width": 2, "edge": [[2.5, 0], [3.6, 3], [3.2, 7], [4.8, 10], [4.8, 16], [3.8, 22], [2.8, 26]]}, "paint": "shade", "grad": [0.12, -0.1], "base": 0.5, "light": 0.3},
+  {"name": "edge", "pal": "edge", "poly": [[2.5, 0], [3.6, 3], [3.2, 7], [4.8, 10], [4.8, 16], [3.8, 22], [2.8, 26], [1.4, 26], [2, 22], [3, 16], [2.9, 11], [1.4, 7.5], [1.8, 4]], "depth": {"type": "bevel", "lo": 0.25, "hi": 0.5, "width": 2, "edge": [[2.5, 0], [3.6, 3], [3.2, 7], [4.8, 10], [4.8, 16], [3.8, 22], [2.8, 26]]}, "paint": "shade", "base": 0.7},
+  {"name": "bolster", "pal": "grip", "poly": [[-2.8, 25.2], [2.8, 25.2], [2.2, 28.6], [-2.2, 28.6]], "depth": {"type": "flat", "d": 1.5}, "paint": "shade", "base": 0.45}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "grip", "every": 3, "slant": 0.4}
+ ],
+ "strokes": [
+  {"pts": [[-0.6, 25], [-0.8, 19], [0.2, 13]], "pal": "blade", "shade": 1, "w": 0.7, "on": ["blade"]},
+  {"pts": [[0, 27], [0.1, 27]], "pal": "iron", "shade": 4, "w": 0.6}
+ ]
+}

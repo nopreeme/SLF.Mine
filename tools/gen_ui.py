@@ -1574,7 +1574,8 @@ def panel_files(cfg: dict) -> dict[Path, bytes]:
         "tag @n[type=minecraft:text_display,tag=slf.ui.panel_new] remove slf.ui.panel_new",
         "tag @s add slf.ui.has_panel",
         "execute if data entity @s {CustomNameVisible:1b} run tag @s add slf.ui.name_shown",
-        "execute if entity @s[tag=slf.ui.name_shown] run data modify entity @s CustomNameVisible set value 0b"])
+        "execute if entity @s[tag=slf.ui.name_shown] run data modify entity @s CustomNameVisible set value 0b",
+        "execute if entity @s[tag=slf.bodied] run function slf:mob/body/name"])
     for tier in TIER_NAMES:
         t = p["tiers"][tier]
         new = "@n[type=minecraft:text_display,tag=slf.ui.panel_new]"
@@ -1642,6 +1643,7 @@ def panel_files(cfg: dict) -> dict[Path, bytes]:
         "execute on passengers if entity @s[tag=slf.ui.panel] run kill @s",
         "tag @s remove slf.ui.has_panel",
         "execute if entity @s[tag=slf.ui.name_shown] run data modify entity @s CustomNameVisible set value 1b",
+        "execute if entity @s[tag=slf.bodied] run function slf:mob/body/name",
         "tag @s remove slf.ui.name_shown"])
     out[UI_FN / "panel" / "cleanup.mcfunction"] = _fn([
         "# Every 5 ticks: a panel whose mob died (or was removed) falls off it - remove it.",

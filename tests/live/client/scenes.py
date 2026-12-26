@@ -16,6 +16,8 @@
     armor     the Splitblade set worn by armour stands and the player (add sets to ARMOUR_SETS)
     items     the inventory holding the items in SHOW_ITEMS (new item icons)
     spear     the Ravenous Serpent Spear in hand (first and third person), then a real jab at a pig and a zombie
+    held      a weapon in hand, first person and third (front and side); HELD picks the give functions
+    mobs      close-ups of the full-body mobs in CLOSE_UPS, standing (front and side) and in another pose
     flash     the custom mobs flashing red when hit (goblin, Redcap, orc, Vorpal Bunny, Mud Frog; Ravenous Snake; Mud Digger;
               needs ffmpeg)
 
@@ -236,6 +238,39 @@ def spear() -> None:
     g.cmd("kill @e[tag=slf.scene]")
 
 
+HELD = ("weapons/give/togetsu", "give/ravenous_serpent_spear", "give/goblin_hand_axe")
+
+
+def held() -> None:
+    """Each weapon in HELD as the player sees it, then on an armour stand holding it, from the front and turned."""
+    setup("creative")
+    for give in HELD:
+        n = give.split("/")[-1]
+        g.cmd("clear Holo"); g.cmd("kill @e[type=minecraft:armor_stand]"); g.as_player(f"function slf:{give}"); g.key("1")
+        g.cmd("tp Holo 0.5 -60 0.5 180 5"); time.sleep(2); g.shot(f"held_{n}_first")
+        for x, yaw in ((-1.2, 0), (0.6, -90), (2.4, 90)):
+            g.cmd(f"summon minecraft:armor_stand {x} -60 -2.6 {{ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[{yaw}f,0f]}}")
+            g.cmd(f"item replace entity @e[type=minecraft:armor_stand,limit=1,sort=nearest,x={x},y=-60,z=-2.6] weapon.mainhand from entity Holo hotbar.0")
+        g.key("F1"); time.sleep(1.5); g.shot(f"held_{n}_stands"); g.key("F1")
+    g.cmd("kill @e[type=minecraft:armor_stand]")
+
+
+CLOSE_UPS = {"vorpal_bunny": "_leap", "mud_frog": "_leap",
+             "ravenous_snake_head": "_bite", "ravenous_snake_tail": "_open", "mud_digger": "_bite"}   # name: the other pose to show
+
+
+def mobs() -> None:
+    """Each mob's model close up: turned a little, from the side, and in another pose."""
+    setup("creative"); g.cmd("clear Holo"); g.cmd("gamemode spectator Holo")
+    for t in ("slf.mob", "slf.mob_body"): g.cmd(f"kill @e[tag={t}]")
+    for n, pose in CLOSE_UPS.items():
+        g.cmd("kill @e[type=minecraft:item_display,tag=slf.scene]")
+        for x, yaw, m in ((-1.5, 25, n), (0.5, 90, n), (2.5, -25, n + pose)):
+            g.cmd(f'summon minecraft:item_display {x} -59.5 -2 {{Tags:["slf.scene"],Rotation:[{yaw}f,0f],item:{{id:"minecraft:paper",count:1,components:{{"minecraft:item_model":"slf:{m}"}}}},transformation:{{left_rotation:[0f,1f,0f,0f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1f,1f,1f]}}}}')
+        g.cmd("tp Holo 0.5 -60.4 1.2 180 8"); time.sleep(1.5); g.key("F1"); time.sleep(0.6); g.shot(f"mob_{n}"); g.key("F1")
+    g.cmd("kill @e[type=minecraft:item_display,tag=slf.scene]"); g.cmd("gamemode creative Holo")
+
+
 FLASH_ROWS = {"small": ([("goblin", -3.5), ("red_hat_goblin", -1.5), ("orc", 0.5), ("vorpal_bunny", 2.5), ("mud_frog", 4.5)],
                         "0.5 -59 1 180 12"),
               "snake": ([("boss/ravenous_snake", 0.5)], "0.5 -56 7 180 25"),
@@ -285,7 +320,7 @@ def g_display() -> str:
 
 SCENES = {"hud": hud, "level": level, "class": class_change, "boss": boss, "status": status, "menu": menu,
           "stats": stats, "skills": skills, "quests": quests, "damage": damage, "showcase": showcase,
-          "armor": armor, "items": items, "spear": spear, "flash": flash}
+          "armor": armor, "items": items, "spear": spear, "held": held, "mobs": mobs, "flash": flash}
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(SCENES)

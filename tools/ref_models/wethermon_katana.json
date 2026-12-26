@@ -1,0 +1,23 @@
+{
+ "name": "wethermon_katana",
+ "source": "The manga cover (a long nodachi, black grip crossed with rose cord, dark ring guard); the wiki has no clear view of the sword.",
+ "grip": [0.6, 56],
+ "palettes": {"blade": "@steel", "back": ["#1a1d36", "#343b5e", "#5a6488", "#8b97b5", "#c3cddd"], "dark": "@blacksteel", "grip": ["#0f0e18", "#1b1a28", "#2b2a3b", "#403e52", "#5b5870"], "rose": ["#4a1430", "#8a2348", "#c8456a", "#ee7f94", "#ffc2c6"]},
+ "parts": [
+  {"name": "grip", "pal": "grip", "poly": [[-1.4, 48], [2, 48], [1.8, 57], [2.6, 68], [-0.8, 68], [-1.6, 57]], "depth": {"type": "round", "d": 1.5, "axis": [[0.3, 48], [0.1, 57], [0.9, 68]]}, "paint": "shade", "base": 0.4, "light": 0.4},
+  {"name": "blade", "pal": "blade", "poly": [[5.6, 0], [6, 4], [5.6, 12], [4.4, 22], [3.2, 34], [2.4, 46], [-1.4, 46], [-0.6, 34], [0.6, 22], [2, 12], [3.4, 4]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.0, "width": 2, "edge": [[5.6, 0], [6, 4], [5.6, 12], [4.4, 22], [3.2, 34], [2.4, 46]]}, "paint": "shade", "base": 0.72, "light": 0.4, "thin": 0.35},
+  {"name": "back", "pal": "back", "poly": [[3.9, 3], [3.2, 10], [1.6, 22], [0.4, 34], [-0.4, 46], [-1.4, 46], [-0.6, 34], [0.6, 22], [2, 12], [3.4, 4]], "depth": {"type": "flat", "d": 1.0}, "paint": "shade", "base": 0.45, "light": 0.3, "thin": 0.35},
+  {"name": "habaki", "pal": "rose", "poly": [[-1.6, 44], [2.6, 44], [2.6, 47], [-1.6, 47]], "depth": {"type": "flat", "d": 1.25}, "paint": "shade", "base": 0.5},
+  {"name": "tsuba", "pal": "dark", "poly": [[-4, 46.6], [4.8, 46.6], [5.8, 47.6], [4.8, 49], [-4, 49], [-5, 47.6]], "depth": {"type": "flat", "d": 3}, "paint": "shade", "base": 0.6},
+  {"name": "cap", "pal": "dark", "poly": [[-1.4, 67], [3, 67], [3, 69.6], [-1, 69.6]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.6}
+ ],
+ "strokes": [
+  {"pts": [[4.7, 9], [3.9, 13], [4.2, 16], [2.9, 20], [3.4, 24], [2.2, 29], [2.8, 33], [1.5, 38], [2, 42]], "pal": "blade", "shade": 4, "w": 0.35, "on": ["blade"]},
+  {"pts": [[-1.4, 50], [1.8, 53]], "pal": "rose", "shade": 3, "w": 0.4, "on": ["grip"]},
+  {"pts": [[1.8, 50], [-1.4, 53]], "pal": "rose", "shade": 3, "w": 0.4, "on": ["grip"]},
+  {"pts": [[-1.4, 55], [1.8, 58]], "pal": "rose", "shade": 3, "w": 0.4, "on": ["grip"]},
+  {"pts": [[1.8, 55], [-1.4, 58]], "pal": "rose", "shade": 3, "w": 0.4, "on": ["grip"]},
+  {"pts": [[-1.2, 60], [2.2, 63]], "pal": "rose", "shade": 3, "w": 0.4, "on": ["grip"]},
+  {"pts": [[2.2, 60], [-1.2, 63]], "pal": "rose", "shade": 3, "w": 0.4, "on": ["grip"]}
+ ]
+}

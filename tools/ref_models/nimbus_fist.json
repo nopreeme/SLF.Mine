@@ -1,0 +1,21 @@
+{
+ "name": "nimbus_fist", "texture": "slf:item/fx/nimbus_fist", "source": "Wethermon's Nimbus Fist (Nyudogumo): a hand made of cloud, from its description on the Shangri-La Frontier wiki; the shape is ours. Drawn by tools/gen_effects.py", "density": 2, "sides": 0.2,
+ "palettes": {"cloud": ["#5b76b8", "#86a6de", "#b6d0f6", "#def0ff", "#ffffff"], "line": ["#34509a", "#5c7cc4"]},
+ "parts": [
+  {"name": "palm", "pal": "cloud", "blob": [8, 8.2, 8], "r": [6.4, 5.8, 5.6], "step": 1.9, "power": 2.8, "base": 0.6},
+  {"name": "f1", "pal": "cloud", "blob": [3.4, 10.4, 13.4], "r": [1.9, 3.5, 3.0], "step": 1.8, "power": 2.8, "base": 0.72},
+  {"name": "f2", "pal": "cloud", "blob": [6.7, 10.8, 14.1], "r": [1.9, 3.8, 3.2], "step": 1.8, "power": 2.8, "base": 0.76},
+  {"name": "f3", "pal": "cloud", "blob": [10.0, 10.6, 13.9], "r": [1.9, 3.6, 3.1], "step": 1.8, "power": 2.8, "base": 0.74},
+  {"name": "f4", "pal": "cloud", "blob": [13.1, 10.0, 13.0], "r": [1.8, 3.2, 2.8], "step": 1.8, "power": 2.8, "base": 0.7},
+  {"name": "thumb", "pal": "cloud", "blob": [6.0, 5.4, 14.2], "r": [4.4, 1.9, 2.2], "step": 1.9, "base": 0.72},
+  {"name": "wrist", "pal": "cloud", "blob": [8, 7.6, 1.6], "r": [5.4, 5.0, 4.2], "step": 2.0, "base": 0.58},
+  {"name": "p1", "pal": "cloud", "blob": [12.6, 11.4, -1.6], "r": [4.0, 3.4, 4.0], "step": 2.2, "base": 0.6},
+  {"name": "p2", "pal": "cloud", "blob": [3.2, 5.0, -2.6], "r": [4.4, 3.8, 4.4], "step": 2.4, "base": 0.58},
+  {"name": "p3", "pal": "cloud", "blob": [4.6, 12.2, -3.4], "r": [3.4, 2.8, 3.6], "step": 1.9, "base": 0.62},
+  {"name": "p4", "pal": "cloud", "blob": [11.4, 4.6, -6.6], "r": [3.2, 2.8, 3.4], "step": 1.9, "base": 0.55}
+ ],
+ "decals": [
+  {"on": ["f1", "f2", "f3", "f4"], "from": "front", "facing": 0.2, "line": [[1, 9.4], [15.5, 9.4]], "w": 0.6, "pal": "line", "at": 1},
+  {"on": ["thumb"], "from": "front", "facing": 0.2, "line": [[2.4, 6.4], [9.6, 6.4]], "w": 0.5, "pal": "line", "at": 1}
+ ]
+}

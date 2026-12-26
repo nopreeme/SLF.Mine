@@ -1,0 +1,92 @@
+{
+ "textures": {
+  "0": "slf:item/fx/wind",
+  "particle": "slf:item/fx/wind"
+ },
+ "elements": [
+  {
+   "from": [
+    -8,
+    8,
+    -8
+   ],
+   "to": [
+    24,
+    8,
+    24
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      0,
+      16,
+      16,
+      0
+     ],
+     "texture": "#0"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "z",
+    "angle": -32
+   }
+  },
+  {
+   "from": [
+    -8,
+    8,
+    -8
+   ],
+   "to": [
+    24,
+    8,
+    24
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      0,
+      16,
+      16,
+      0
+     ],
+     "texture": "#0"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "z",
+    "angle": 32
+   }
+  }
+ ]
+}

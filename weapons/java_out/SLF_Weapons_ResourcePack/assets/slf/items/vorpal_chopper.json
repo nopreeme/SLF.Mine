@@ -13,7 +13,7 @@
   ],
   "fallback": {
    "type": "minecraft:model",
-   "model": "slf:item/vorpal_chopper"
+   "model": "slf:item/weapon_vorpal_chopper"
   }
  }
 }

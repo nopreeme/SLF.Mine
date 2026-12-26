@@ -1,0 +1,60 @@
+{
+ "name": "ravenous_serpent_spear",
+ "source": "No art of it exists. Designed from the Ravenous Snake's anime design sheet (scales, amber eyes, lavender-white mane, bead) and its item drops on the Shangri-La Frontier wiki. Drawn in texels: x from the middle, y down from the tip.",
+ "texture": "slf:item/ravenous_serpent_spear_in_hand",
+ "up": [0, -1],
+ "texels": 100,
+ "unit": 0.472,
+ "top": 31.6,
+ "grip": [0, 68],
+ "pose": "spear",
+ "size": [0.95, 0.6],
+ "palettes": {
+  "bone": ["#6b5a45", "#a08a68", "#c9b792", "#e8dcc0", "#faf5e6"],
+  "venom": ["#3a1450", "#6d2596", "#9c3fd0", "#d58bff"],
+  "scale": ["#18200f", "#2f3d1c", "#4a5d2a", "#6d7d38", "#98a050"],
+  "hair": ["#6f628f", "#9f92c4", "#c9bfe8", "#e9e4f8", "#ffffff"],
+  "leather": ["#1d120d", "#36221a", "#523527", "#6f4a36"],
+  "brass": ["#3b2a14", "#6e5023", "#a87f3a", "#dcb968"],
+  "bead": ["#4a0d0a", "#8c1f14", "#cf4426", "#ffb27a"],
+  "eye": ["#3b2300", "#b87508", "#ffd23c"]
+ },
+ "parts": [
+  {"name": "mane_l", "pal": "hair", "poly": [[-3, 31], [-6, 31.5], [-9, 34], [-10.5, 38], [-10, 43], [-8.2, 47], [-8.8, 42], [-7.4, 39], [-7.6, 44.5], [-5.6, 49], [-5.4, 43], [-4, 38.5], [-2, 35]], "depth": {"type": "bevel", "lo": 0.35, "hi": 0.95, "width": 2}, "paint": "shade", "grad": [0.15, -0.2], "thin": 0.3},
+  {"name": "mane_r", "pal": "hair", "poly": [[3, 29.5], [6, 30.0], [9, 32.5], [10.5, 36.5], [10, 41.5], [8.2, 45.5], [8.8, 40.5], [7.4, 37.5], [7.6, 43.0], [5.6, 47.5], [5.4, 41.5], [4, 37.0], [2, 33.5]], "depth": {"type": "bevel", "lo": 0.35, "hi": 0.95, "width": 2}, "paint": "shade", "grad": [0.05, -0.3], "thin": 0.3},
+  {"name": "shaft", "pal": "scale", "poly": [[-1.55, 30], [1.55, 30], [1.55, 94], [-1.55, 94]], "depth": {"type": "round", "d": 1.05, "axis": [[0, 30], [0, 94]]}, "paint": "shade", "light": 0.7},
+  {"name": "grip", "pal": "leather", "poly": [[-1.7, 62], [1.7, 62], [1.7, 73], [-1.7, 73]], "depth": {"type": "round", "d": 1.3, "axis": [[0, 62], [0, 73]]}, "paint": "shade"},
+  {"name": "ring_a", "pal": "brass", "poly": [[-2.5, 60.4], [2.5, 60.4], [2.5, 62], [-2.5, 62]], "depth": {"type": "flat", "d": 1.5}, "paint": "shade"},
+  {"name": "ring_b", "pal": "brass", "poly": [[-2.5, 73], [2.5, 73], [2.5, 74.6], [-2.5, 74.6]], "depth": {"type": "flat", "d": 1.5}, "paint": "shade"},
+  {"name": "butt", "pal": "bone", "poly": [[-1.9, 92], [1.9, 92], [1.5, 95], [0.7, 98], [0, 100], [-0.8, 98], [-1.6, 95]], "depth": {"type": "round", "d": 1.0, "axis": [[0, 92], [0, 99]]}, "paint": "shade", "thin": 0.3, "grad": [-0.15, 0.1]},
+  {"name": "ring_c", "pal": "brass", "poly": [[-2.5, 90.6], [2.5, 90.6], [2.5, 92.4], [-2.5, 92.4]], "depth": {"type": "flat", "d": 1.4}, "paint": "shade"},
+  {"name": "fang", "pal": "bone", "poly": [[3.6, 0], [5, 4], [6, 9], [6.2, 14], [5.4, 19], [4, 24.5], [-3.6, 24.5], [-4.8, 20], [-4.6, 14.5], [-2.6, 8.5], [0.6, 3]], "depth": {"type": "bevel", "lo": 0.2, "hi": 1.0, "width": 3}, "paint": "shade", "grad": [0.2, -0.3], "thin": 0.3},
+  {"name": "barb_l", "pal": "bone", "poly": [[-3.2, 28], [-6.5, 26.5], [-8.6, 23], [-9.6, 18.5], [-9.4, 14.5], [-7.4, 18], [-5.6, 21.5], [-3.2, 24]], "depth": {"type": "bevel", "lo": 0.25, "hi": 0.75, "width": 2}, "paint": "shade", "grad": [0.15, -0.3], "thin": 0.3},
+  {"name": "barb_r", "pal": "bone", "poly": [[3.2, 28], [6.5, 26.5], [8.6, 23], [9.6, 18.5], [9.4, 14.5], [7.4, 18], [5.6, 21.5], [3.2, 24]], "depth": {"type": "bevel", "lo": 0.25, "hi": 0.75, "width": 2}, "paint": "shade", "grad": [0.1, -0.35], "thin": 0.3},
+  {"name": "head", "pal": "scale", "poly": [[-3.4, 22.6], [-1.6, 24.4], [1.6, 24.4], [3.4, 22.6], [5.6, 24.6], [6, 28], [4.6, 31.4], [2.6, 34], [-2.6, 34], [-4.6, 31.4], [-6, 28], [-5.6, 24.6]], "depth": {"type": "bevel", "lo": 0.8, "hi": 1.7, "width": 3}, "paint": "shade", "grad": [0.1, -0.15]},
+  {"name": "bead", "pal": "bead", "poly": [[-1.7, 34.6], [-0.8, 33.7], [0.8, 33.7], [1.7, 34.6], [1.7, 36.2], [0.8, 37.1], [-0.8, 37.1], [-1.7, 36.2]], "depth": {"type": "flat", "d": 1.6}, "paint": "shade", "light": 1.1}
+ ],
+ "patterns": [
+  {"type": "scales", "on": ["shaft"], "pal": "scale", "w": 3, "h": 4},
+  {"type": "wrap", "on": ["grip"], "pal": "leather", "every": 3, "slant": 0.6}
+ ],
+ "strokes": [
+  {"pts": [[3.4, 4.5], [2.6, 10], [1.2, 16], [0.4, 23]], "pal": "venom", "shade": 0, "w": 1.0, "on": ["fang"], "cut": 0.3},
+  {"pts": [[3.3, 6.5], [2.5, 11], [1.1, 17], [0.4, 22]], "pal": "venom", "shade": 3, "w": 0.45, "on": ["fang"]},
+  {"pts": [[1.4, 13], [-1.6, 16.5]], "pal": "venom", "shade": 1, "w": 0.4, "on": ["fang"]},
+  {"pts": [[1.2, 17], [3.2, 20]], "pal": "venom", "shade": 1, "w": 0.4, "on": ["fang"]},
+  {"pts": [[3.4, 27.5], [4.6, 26.4]], "pal": "eye", "shade": 2, "w": 0.5, "on": ["head"]},
+  {"pts": [[2.6, 25.8], [5, 24.8]], "pal": "scale", "shade": 0, "w": 0.45, "on": ["head"]},
+  {"pts": [[1.4, 30.8], [2.6, 29]], "pal": "scale", "shade": 0, "w": 0.4, "on": ["head"]},
+  {"pts": [[-3.95, 33], [-5, 39.5], [-4.4, 45]], "pal": "hair", "shade": 1, "w": 0.36, "on": ["mane_l", "mane_r"]},
+  {"pts": [[-5.85, 33], [-7, 38.0], [-6.4, 42]], "pal": "hair", "shade": 1, "w": 0.36, "on": ["mane_l", "mane_r"]},
+  {"pts": [[-7.75, 35], [-9, 39.5], [-8.4, 43]], "pal": "hair", "shade": 1, "w": 0.36, "on": ["mane_l", "mane_r"]},
+  {"pts": [[-3.4, 27.5], [-4.6, 26.4]], "pal": "eye", "shade": 2, "w": 0.5, "on": ["head"]},
+  {"pts": [[-2.6, 25.8], [-5, 24.8]], "pal": "scale", "shade": 0, "w": 0.45, "on": ["head"]},
+  {"pts": [[-1.4, 30.8], [-2.6, 29]], "pal": "scale", "shade": 0, "w": 0.4, "on": ["head"]},
+  {"pts": [[3.95, 33], [5, 39.5], [4.4, 45]], "pal": "hair", "shade": 1, "w": 0.36, "on": ["mane_l", "mane_r"]},
+  {"pts": [[5.85, 33], [7, 38.0], [6.4, 42]], "pal": "hair", "shade": 1, "w": 0.36, "on": ["mane_l", "mane_r"]},
+  {"pts": [[7.75, 35], [9, 39.5], [8.4, 43]], "pal": "hair", "shade": 1, "w": 0.36, "on": ["mane_l", "mane_r"]},
+  {"pts": [[0, 25], [0, 32]], "pal": "scale", "shade": 4, "w": 0.4, "on": ["head"]}
+ ]
+}

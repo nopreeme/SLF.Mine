@@ -1,5 +1,6 @@
-# Runs as the snake: a pool of poison under its tail. The poison lasts 30 seconds, so it is still on you after the fight.
+# Runs as the snake: its tail rises and trembles, with a ring on the ground around it, and 18 ticks later it opens like a flower (burst).
 scoreboard players set @s slf.timer 0
-execute at @e[tag=slf.seg8,limit=1] run summon minecraft:area_effect_cloud ~ ~0.2 ~ {Tags:["slf.snake_poison"],Radius:3.5f,RadiusPerTick:0f,Duration:120,WaitTime:0,ReapplicationDelay:20,potion_contents:{custom_color:9846962,custom_effects:[{id:"minecraft:poison",duration:600,amplifier:1}]}}
-execute at @e[tag=slf.seg8,limit=1] run particle minecraft:dust{color:[0.6,0.24,0.7],scale:2.0} ~ ~1 ~ 1 0.5 1 0 40
-execute at @e[tag=slf.seg8,limit=1] run playsound minecraft:entity.puffer_fish.blow_out hostile @a[distance=..24] ~ ~ ~ 1 0.6
+scoreboard players set @e[tag=slf.main_ravenous_snake_tail] slf.pose 3
+scoreboard players set @e[tag=slf.main_ravenous_snake_tail] slf.frame 0
+execute at @e[tag=slf.seg8,limit=1] rotated ~ 0 run function slf:fx/snake_warn
+execute at @e[tag=slf.seg8,limit=1] run playsound minecraft:entity.puffer_fish.blow_up hostile @a[distance=..24] ~ ~ ~ 1.5 0.6

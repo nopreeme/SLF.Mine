@@ -1,0 +1,7 @@
+{
+ "parent": "slf:item/ravenous_snake_head_tongue",
+ "textures": {
+  "0": "slf:item/ravenous_snake_head_hurt",
+  "particle": "slf:item/ravenous_snake_head_hurt"
+ }
+}

@@ -276,11 +276,11 @@ creature types). Each shows its level in its name.
 | **Redcap Goblin** | Swamps (the Diremarsh), **night only**: half of the wild zombies; gone at dawn | 14–22 | Redcap Iron Axe 20%, Red Hood 5%, 1–2 Mahni Purses |
 | **Mud Frog** | Swamps: every frog | 14–18 | Mud Frog Skin 50% |
 
-- **Goblin** — small and quick, with a 3D goblin head (big ears, red eyes), a tunic and a stone axe
-- **Orc** — big and slow, hits hard; tusked 3D head and a club. Orcs roam the Rampant Forest, each leading two goblins
+- **Goblin** — small and quick: big ragged ears, red eyes, a tunic, bandaged feet and a stone axe. It walks, winds up, chops and falls over in one smooth movement
+- **Orc** — big and slow, hits hard: a brown pig-headed brute with tusks, a wooden club and a tattered loincloth. Orcs roam the Rampant Forest, each leading two goblins
 - **Vorpal Bunny** — an upright grey rabbit with a red scarf (a full 3D body). Fast, armoured and hostile. Its rare
   drop, the **Vorpal Choppers**, are the red twinblades. Beating a high-level one early is the classic way to earn Vorpal Soul
-- **Redcap Goblin** — a deep red hood and a forged iron axe. **It calls for backup if it isn't defeated quickly**
+- **Redcap Goblin** — a tattered red hood, blank eyes, a shark-toothed grin and a forged iron axe. **It calls for backup if it isn't defeated quickly**
 - **Mud Frog** — a full 3D teal frog. Passive, but splashes mud back when attacked (2 damage and Slowness).
   **Slash weapons barely hurt it**; blunt, piercing and fire weapons work
 
@@ -295,11 +295,13 @@ Area bosses guard the way between zones. One of each exists at a time, with a bo
 
 ### The Ravenous Snake — the Rampant Forest
 
-A giant snake built from 3D models: a dark crocodile-like head with yellow diamond eyes, a wild white mane tied with
-red beads, an olive body with a cream belly, and a white-plumed tail.
+A giant snake built from 3D models: it rears up on a pale banded belly, with a scaled green head, yellow eyes, a crown of
+white hair and two locks tied with red beads. Its long body slithers after the head. Up close it rears back, unfolds its
+fangs and strikes. When it dies it rolls over and bursts into light.
 
 - Level 15, 150 health, bite 6. Recommended: level 10, a party of three
-- Every 5 seconds its tail leaves a pool of **poison** that lasts 30 seconds — it is still on you after the fight
+- Every 5 seconds a purple ring appears around its tail; about a second later the white tuft opens like a flower and fills the ring with
+  **poison**. It lasts 30 seconds — it is still on you after the fight
 - Appears in forests near players of level 8–25 (2% a minute), or when you accept *The Rampant Forest Guardian*
 - Reward: its level in EXP + 300. Drops the **Ravenous Fang** (貪食の牙, always), **Devourer's Scale** (1–2), **Python White Hair**
   (50%), 5–8 Mahni Purses
@@ -307,13 +309,15 @@ red beads, an olive body with a cream belly, and a white-plumed tail.
 
 ### The Mud Digger — the Diremarsh
 
-A chimera with a shark's head, fins and tail, a mole's body on long webbed legs, and catfish whiskers.
+A chimera with a shark's head, fins and tail, a mole's body on long webbed legs, and catfish whiskers. It snaps its jaws
+at anyone close, and while it is dug in little more than its dorsal fin shows above the mud: watch where it goes.
 
 - Level 25, 400 health, bite 9. A party of 3–4 is strongly recommended
-- **Dives and bursts:** 8 seconds above ground, then it dives (it cannot be hurt underground) and 3 seconds later
-  bursts out beside its target, ramming everyone within 3 blocks. Alone, you are always the target
-- **Phase 2** (below 20% health): it dives underground and sets off a quake that paralyses everyone standing in the
-  mud, then bursts up from the mud under a **random player**, ramming them and launching them high into the air
+- **Dives and bursts:** 8 seconds above ground, then it dives (it cannot be hurt underground) and its fin comes
+  after its target. A red ring shows where it will come up; when it is full, a second later, it bursts out and rams everyone still in the
+  ring. Alone, you are always the target
+- **Phase 2** (below 20% health): it roars, dives and sets off a quake that paralyses everyone standing in the
+  mud, then bursts up right under a **random player**, ramming them and launching them high into the air
 - Appears in swamps near players of level 14–30 (2% a minute), or when you accept *Path to Thirdrema*
 - Reward: its level in EXP + 800. Drops **Mud Digger Tooth** (1–3), **Digger Hide** (1–2), 10–15 Mahni Purses
 
@@ -338,15 +342,27 @@ player's level fit. One of each exists at a time; each shows a boss bar within 6
 Killing one gives its level in EXP **+ 2,400** and counts as a Knight Trial. Meeting one gives 20 stat points and
 defeating one gives 200 (see [Stat points](#stat-points)).
 
-Their bodies are **stand-ins**: a data pack can only reshape vanilla creatures, so each Colossus borrows the
-closest one until it gets a proper model.
+**Wethermon and Lycagon have 3D bodies** of their own, in moving parts, and fight with the techniques described below.
+Ctarnidd and Siegwurm still have **stand-ins**: a resized vanilla creature until they get a proper model.
 
-| Colossus | Appears | Player level | Level | Stand-in body | Drops (from the series) |
+| Colossus | Appears | Player level | Level | Body | Drops (from the series) |
 |---|---|---|---|---|---|
 | **Ctarnidd of the Abyss** | Swimming in a deep ocean | 40+ | 110 | Giant elder guardian | Tome of Truth: Abyss Edition and Abyssal Warning Bell (everyone who fought); one of Ctarnidd's eight grails each (planned) |
-| **Lycagon the Nightslayer** | Open sky at night | 50+ | 115 | Giant black wolf, always hunting | Lycagon's Fang |
+| **Lycagon the Nightslayer** | Open sky at night | 50+ | 115 | 3D: a black wolf with a burning violet back, always hunting | Lycagon's Fang |
 | **Siegwurm the Sky Ruler** | Open sky above y=150 | 55+ | 120 | Giant ghast | — |
-| **Wethermon the Tombguard** | The Nether | 60+ | 125 | Wither skeleton | Tome of Truth: The Tombguard and the Inventoria Key (everyone who fought); the Seiten Skillbook, the Non-Standard Ether Reactor and the Brooch of Faraway Prayer |
+| **Wethermon the Tombguard** | The Nether | 60+ | 125 | 3D: a horned, armoured swordsman | Tome of Truth: The Tombguard and the Inventoria Key (everyone who fought); the Seiten Skillbook, the Non-Standard Ether Reactor and the Brooch of Faraway Prayer |
+
+**How they fight.** Red on the ground shows where a hit will land: leave it before it fills up. Damage is before armour.
+
+| Attack | What happens | How to avoid it |
+|---|---|---|
+| Lycagon: **Shadow** | It melts into its own shadow (it can't be hurt), comes after you, and leaps out: 22 damage | Leave the 3-block ring within a second |
+| Lycagon: **Terrorizing Howl** | 4 damage, and you can't move for 2 seconds | Be more than 7 blocks away within 1.5 seconds |
+| Lycagon below 40% health | Its shadow splits: with each leap, claws come out of the ground under the other players and in random places, 14 damage each | Watch for the small rings |
+| Wethermon: **Wind Slash** | A crescent of wind runs 11 blocks straight ahead: 26 damage | Step aside |
+| Wethermon: **Nimbus Fist** | A hand of cloud razes the half circle before him: 28 damage, and you are thrown | Get behind him |
+| Wethermon: **Thunderclap** | Four times, lightning strikes where each player stands and around him: 16 damage | Keep moving |
+| Wethermon below 30% health: **Clear Sky Conquest** | A shock wave (18 damage within 8 blocks), then hardly a pause between techniques | Step back when he kneels |
 
 Lycagon leaves at dawn without dropping anything. The vanilla bosses still count as boss kills too.
 
@@ -492,6 +508,8 @@ It also marks the 24 items that nothing in survival gives yet.
 The **3D weapons pack** has 28 weapons with 3D held models and flat inventory icons, including paired weapons and a
 shield that raises when blocking. See [weapons/README.md](weapons/README.md).
 
+**[STYLE.md](STYLE.md)** is the style guide: pixel size, colours, movement and effects for anything new.
+
 ---
 
 ## For server admins
@@ -590,13 +608,17 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_test_commands.py` | Give commands, kits, class setups and the test menu |
 | `tools/gen_item_docs.py` | `ITEMS.md` |
 | `tools/gen_mob_models.py` | Mob bodies and heads, and the newer item icons |
+| `tools/gen_mob_anim.py` | Smooth mob movement (`mob/rig`), from the `"rig"` part of a mob's file in `tools/ref_models`. Goblins, Redcaps, orcs, the Mud Digger, the Ravenous Snake, Lycagon and Wethermon |
+| `tools/gen_effects.py` | Attack effects (`slf:fx/*`): warning rings, cracks, shock waves, splashes, poison pools, lightning, wind, claws |
+| `tools/gen_weapon_models.py` | The main pack's weapons: 3D in the hand, an icon in the inventory |
+| `tools/ref_models/*.json` | Every weapon, mob and armour set drawn for the packs, from reference art where there is any. Baked by the `minecraft-model` skill (`.claude/skills/minecraft-model/SKILL.md`) into `tools/ref_models/baked`, where the generators above and below pick them up |
 | `tools/gen_skill_passives.py` | Skill bonuses and `SKILL_EFFECTS.md` |
 | `tools/gen_item_textures.py` | The flat item textures (placeholders: hand-made pixel art is very welcome) |
 | `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status line (`slf:player/hud`), notices, the HP / MP / STM bars (`slf:ui/*`) area banners (`slf:area/*`), mob health panels (`slf:ui/panel/*`), the LEVEL UP / CLASS CHANGE / boss-defeated banners and boss intro cards (`slf:ui/fanfare/*`, `slf:ui/boss_intro/*`), status-effect cards (`slf:ui/status/*`), the quest tracker (`slf:ui/track/*`), damage numbers (`slf:ui/dmg/*`) |
 | `tools/gen_dialogs.py` | Quest-giver dialog windows from `tools/dialogs.json`, with NPC portraits (`slf:dialog/offer/*`) |
 | `tools/gen_menu.py` | The status window, the Status Crystal in slot 9 and the Quick Actions launcher (`slf:menu/window`, `slf:menu/crystal/*`) |
 | `tools/gen_showcase.py` | The showcase plaza (`slf:test/showcase/*`): every item, monster, boss and quest giver |
-| `tools/gen_armor.py` | Worn armour: equipment assets, the 64x32 worn textures (hand-placed pixel grids) and their icons. New armour also needs `gen_showcase.py` re-run; `tools/render_armor_preview.py <set> out.png` draws a player wearing a set |
+| `tools/gen_armor.py` | Worn armour: equipment assets, worn textures and icons, from the finished art in `tools/ref_models/baked`. New armour also needs `gen_showcase.py` re-run; `tools/render_armor_preview.py <set> out.png` draws a player wearing a set |
 | `weapons/tools/java_build.py` | Everything under `weapons/java_out/` |
 
 ### Tests
@@ -629,7 +651,7 @@ Described in the design or the lore, but not built yet:
 - **Race conversion** in the Altar of Awakening's lower floor (elf, fishfolk, beastfolk, birdfolk, insectfolk,
   dwarf, giant), each with its own stat boost
 - **Goldhuneenay the Inexhaustible**, **the Orchestra of the Doom Echo** and **Vysache the Undying**
-- Ctarnidd's grails, and real models for the Colossi in place of the stand-ins
+- Ctarnidd's grails, and real models for Ctarnidd and Siegwurm in place of the stand-ins
 - **Shop armour from the series:** the Mercenary's Helm (傭兵の兜), the Snakeskin set (蛇革) and the Hard Chain set,
   and the Stone Shield
 - **Crescent Blade** (formerly Bilac's Crescent Blade) sold in a shop in another town

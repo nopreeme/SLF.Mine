@@ -1,0 +1,25 @@
+{
+ "name": "whalelore",
+ "source": "Traced from the manga, 'Whalelore Moonblades.png' (Shangri-La Frontier wiki), Gold Sheen; it is black and white there, the colours follow its name.",
+ "texels": 54,
+ "up": [-547, -1267],
+ "mirror": true,
+ "grip": [778, 1226],
+ "palettes": {"edge": "@gold", "back": ["#0f1330", "#1d2450", "#313f7c", "#5568a8", "#93a8d6"], "wrap": "@linen", "dark": "@blacksteel", "orb": "@gold", "ribbon": "@redwrap"},
+ "parts": [
+  {"name": "ribbon", "pal": "ribbon", "poly": [[463, 303], [544, 264], [631, 272], [669, 307], [613, 303], [526, 315], [607, 399], [687, 494], [625, 451], [555, 388], [480, 330]], "depth": {"type": "flat", "d": 0.5}, "paint": "shade", "base": 0.6, "thin": 0.3},
+  {"name": "grip", "pal": "wrap", "poly": [[688, 1082], [746, 1047], [775, 1117], [804, 1203], [877, 1383], [819, 1402], [752, 1273], [720, 1192]], "depth": {"type": "round", "d": 1.5, "axis": [[717, 1064], [848, 1392], [764, 1203]]}, "paint": "shade"},
+  {"name": "butt", "pal": "dark", "poly": [[810, 1394], [877, 1377], [908, 1440], [868, 1460], [831, 1435]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.5},
+  {"name": "orb", "pal": "orb", "poly": [[927, 1486], [907, 1506], [879, 1506], [859, 1486], [859, 1458], [879, 1438], [907, 1437], [927, 1457]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.6},
+  {"name": "back", "pal": "back", "poly": [[324, 52], [413, 139], [434, 255], [486, 347], [521, 532], [625, 717], [712, 798], [764, 914], [826, 1007], [758, 1012], [654, 1039], [611, 975], [634, 926], [607, 856], [509, 740], [463, 648], [440, 347], [347, 174]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.0, "width": 2}, "paint": "shade", "grad": [0.0, 0.3], "base": 0.42, "light": 0.4},
+  {"name": "edge", "pal": "edge", "poly": [[261, 2], [283, 249], [347, 498], [451, 764], [581, 1036], [548, 914], [515, 810], [484, 648], [469, 463], [457, 370], [474, 307], [428, 278], [382, 220], [312, 104]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.25, "width": 2}, "paint": "shade", "grad": [0.3, -0.15], "base": 0.55, "light": 0.5, "thin": 0.3},
+  {"name": "guard", "pal": "dark", "poly": [[648, 1030], [764, 1001], [758, 1047], [694, 1088]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.45}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "wrap", "every": 3, "slant": 0.4}
+ ],
+ "strokes": [
+  {"pts": [[486, 463], [538, 613], [648, 752], [683, 856], [717, 960]], "pal": "back", "shade": 4, "w": 0.4, "on": ["back"]},
+  {"pts": [[281, 69], [318, 266], [382, 486], [463, 694]], "pal": "edge", "shade": 4, "w": 0.45, "on": ["edge"]}
+ ]
+}

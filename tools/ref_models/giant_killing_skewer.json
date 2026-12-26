@@ -1,0 +1,23 @@
+{
+ "name": "giant_killing_skewer",
+ "source": "Manga, 'Giant-Killing Skewer.png' (Shangri-La Frontier wiki): a broad blade, dark and engraved at the root, bright at the tip, between two long curved tusks; a crescent at the butt. Black and white there; the colours are ours.",
+ "grip": [0, 54],
+ "palettes": {"blade": "@steel", "root": ["#141830", "#262e56", "#40508a", "#6c84bd", "#a9c4e6"], "tusk": ["#6b6076", "#a397a6", "#d3c8cb", "#f1e9e2", "#ffffff"], "shaft": "@blacksteel", "gold": "@gold"},
+ "parts": [
+  {"name": "shaft", "pal": "shaft", "poly": [[-1.3, 38], [1.3, 38], [1.3, 78], [-1.3, 78]], "depth": {"type": "round", "d": 1.25, "axis": [[0, 38], [0, 78]]}, "paint": "shade"},
+  {"name": "tusk", "pal": "tusk", "poly": [[1.4, 40], [5, 38], [8.4, 33], [10.6, 26], [11, 18], [9.8, 8], [8.6, 17], [7.4, 25], [4.6, 31], [1.4, 34]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.25, "width": 1.5}, "paint": "shade", "grad": [0.15, -0.1], "base": 0.62, "mirror": true, "thin": 0.35},
+  {"name": "blade", "pal": "blade", "poly": [[0, 0], [2, 5], [4, 10], [4.8, 14], [3.4, 22], [2.4, 36], [-2.4, 36], [-3.4, 22], [-4.8, 14], [-4, 10], [-2, 5]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.25, "width": 2}, "paint": "shade", "base": 0.68, "light": 0.7, "thin": 0.35},
+  {"name": "root", "pal": "root", "poly": [[0, 16], [1.6, 19], [3.2, 20], [2.6, 28], [2.4, 36], [-2.4, 36], [-2.6, 28], [-3.2, 20], [-1.6, 19]], "depth": {"type": "flat", "d": 1.25}, "paint": "shade", "base": 0.45, "light": 0.4},
+  {"name": "collar", "pal": "gold", "poly": [[-2.6, 34], [2.6, 34], [3, 37], [2, 42], [-2, 42], [-3, 37]], "depth": {"type": "flat", "d": 2.0}, "paint": "shade", "base": 0.6},
+  {"name": "grip", "pal": "shaft", "poly": [[-1.5, 48], [1.5, 48], [1.5, 60], [-1.5, 60]], "depth": {"type": "round", "d": 1.5, "axis": [[0, 48], [0, 60]]}, "paint": "shade"},
+  {"name": "horn", "pal": "shaft", "poly": [[1, 76], [3.6, 77], [5.4, 80], [5, 83], [3.4, 85], [3.6, 81.6], [2.4, 79.4], [0, 79]], "depth": {"type": "flat", "d": 1.25}, "paint": "shade", "base": 0.65, "mirror": true, "thin": 0.35}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "shaft", "every": 3, "slant": 0.5}
+ ],
+ "strokes": [
+  {"pts": [[0, 18], [0, 34]], "pal": "root", "shade": 4, "w": 0.5, "on": ["root"]},
+  {"pts": [[-1.8, 23], [-1.6, 25], [-2, 27]], "pal": "root", "shade": 3, "w": 0.4, "on": ["root"], "mirror": true},
+  {"pts": [[9, 24], [7.4, 30], [4, 35]], "pal": "tusk", "shade": 1, "w": 0.4, "on": ["tusk"], "mirror": true}
+ ]
+}

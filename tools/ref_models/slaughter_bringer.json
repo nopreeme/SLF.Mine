@@ -1,0 +1,22 @@
+{
+ "name": "slaughter_bringer",
+ "source": "Anime, 'Slaughter Bringer.png' (Shangri-La Frontier wiki): long dark blade with a ragged pale-mauve edge, ringed hub with a violet eye and hanging barbs, black wrapped grip.",
+ "grip": [0, 56],
+ "palettes": {"blade": ["#0f0e1c", "#1e1c33", "#34304f", "#524b73", "#7c7399"], "edge": ["#5b3f63", "#8f6a90", "#bd98b9", "#e0c4dc", "#fbeefa"], "wrap": "@blackwrap", "eye": "@amethyst"},
+ "parts": [
+  {"name": "grip", "pal": "wrap", "poly": [[-1.5, 48], [1.5, 48], [1.5, 64], [-1.5, 64]], "depth": {"type": "round", "d": 1.5, "axis": [[0, 48], [0, 64]]}, "paint": "shade"},
+  {"name": "butt", "pal": "blade", "poly": [[-1.8, 63], [1.8, 63], [2.2, 65], [1, 67], [-1, 67], [-2.2, 65]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.5},
+  {"name": "blade", "pal": "blade", "poly": [[1.6, 0], [2.4, 8], [3, 20], [3.2, 32], [3.6, 43], [-2.6, 43], [-3, 36], [-2, 34.6], [-2.6, 26], [-1.4, 24.6], [-1.8, 16], [-0.6, 14.6], [-0.4, 8]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.25, "width": 2}, "paint": "shade", "grad": [0.05, -0.05], "base": 0.5, "light": 0.5, "thin": 0.35},
+  {"name": "edge", "pal": "edge", "poly": [[1.6, 0], [2.6, 8], [3.4, 20], [3.8, 32], [4.8, 41], [3, 40], [2.4, 37], [2, 31], [2.4, 27], [1.6, 21], [1.8, 15], [1, 9]], "depth": {"type": "bevel", "lo": 0.5, "hi": 0.75, "width": 1.5}, "paint": "shade", "grad": [0.15, -0.1], "base": 0.6, "thin": 0.35},
+  {"name": "barb", "pal": "blade", "poly": [[-3, 46], [-5.4, 47], [-6.4, 50], [-5, 49.4], [-4.6, 52], [-3.6, 49.8], [-2, 51.4], [-1.6, 48]], "depth": {"type": "flat", "d": 1.0}, "paint": "shade", "base": 0.6, "thin": 0.35},
+  {"name": "hub", "pal": "blade", "poly": [[-2, 41], [2, 41], [4.2, 43.2], [4.2, 46.8], [2, 49], [-2, 49], [-4.2, 46.8], [-4.2, 43.2]], "depth": {"type": "flat", "d": 2.0}, "paint": "shade", "base": 0.55},
+  {"name": "ring", "pal": "blade", "poly": [[-1.4, 42.6], [1.4, 42.6], [2.4, 44], [2.4, 46], [1.4, 47.4], [-1.4, 47.4], [-2.4, 46], [-2.4, 44]], "depth": {"type": "flat", "d": 2.25}, "paint": "shade", "base": 0.1, "light": 0.2},
+  {"name": "eye", "pal": "eye", "poly": [[-1, 44.2], [1, 44.2], [1, 45.8], [-1, 45.8]], "depth": {"type": "flat", "d": 2.5}, "paint": "shade", "base": 0.7}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "wrap", "every": 3, "slant": 0.6}
+ ],
+ "strokes": [
+  {"pts": [[-1.2, 40], [-1, 30], [0, 20]], "pal": "edge", "shade": 1, "w": 0.4, "on": ["blade"]}
+ ]
+}

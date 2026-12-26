@@ -1,0 +1,22 @@
+{
+ "about": "Shared materials (STYLE.md): five steps, dark to light, the dark ones shifted towards blue or purple. A spec uses one with \"palettes\": {\"blade\": \"@steel\"}.",
+ "steel": ["#39435a", "#64748c", "#98a9ba", "#cad6de", "#f6fbfb"],
+ "iron": ["#262b3d", "#414a61", "#66738a", "#94a3b5", "#cdd8de"],
+ "blacksteel": ["#13131f", "#23253a", "#3a3f58", "#5a627d", "#8d98ae"],
+ "gold": ["#5e2f1c", "#a65f1f", "#e09a2b", "#f8cd4e", "#fff2a6"],
+ "brass": ["#3e2a20", "#735029", "#a97e3c", "#d8b45f", "#f3e0a0"],
+ "wood": ["#33202a", "#5a3a30", "#83573a", "#ad7c4c", "#d3a86c"],
+ "darkwood": ["#1f1620", "#38262b", "#553b38", "#735348", "#94715c"],
+ "leather": ["#2a1722", "#4c2a2c", "#743f35", "#9c5c43", "#c48258"],
+ "redwrap": ["#3a0f1e", "#6b1b27", "#a22b2e", "#d04a3a", "#f08358"],
+ "blackwrap": ["#12121b", "#21222f", "#343746", "#4d5262", "#707788"],
+ "linen": ["#5b4a4c", "#8f7a6b", "#c0ab8d", "#e2d3b1", "#fbf4dc"],
+ "bone": ["#5d4f55", "#93836f", "#c6b797", "#e8dec2", "#fffbea"],
+ "ruby": ["#3d0a24", "#7c1230", "#c2263a", "#ee5a4b", "#ffb08a"],
+ "crimson": ["#2c0a1c", "#5f1127", "#9c1c2f", "#d13a3c", "#f7825f"],
+ "amethyst": ["#231043", "#46207c", "#7a3cba", "#b06fe6", "#e4bcff"],
+ "aqua": ["#123050", "#1f6286", "#3aa3bd", "#82dbe0", "#e0fdf6"],
+ "sapphire": ["#10184f", "#1b339a", "#2b62dd", "#5b9bf7", "#bfe4ff"],
+ "emerald": ["#0b2f35", "#14593f", "#2a9150", "#62c969", "#c9f59b"],
+ "teal": ["#0b2838", "#11505a", "#1f8379", "#56b99a", "#b4ecc4"]
+}

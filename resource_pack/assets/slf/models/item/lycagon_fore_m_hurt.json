@@ -1,0 +1,7 @@
+{
+ "parent": "slf:item/lycagon_fore_m",
+ "textures": {
+  "0": "slf:item/lycagon_hurt",
+  "particle": "slf:item/lycagon_hurt"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "name": "redcap_axe",
+ "source": "The axe the Redcap carries (Redcap Goblin anime.png, Shangri-La Frontier wiki: forged iron on a long haft), with a strip of its red hood tied on.",
+ "grip": [0, 38],
+ "palettes": {"iron": "@iron", "wood": "@darkwood", "red": "@crimson", "wrap": "@leather"},
+ "parts": [
+  {"name": "haft", "pal": "wood", "poly": [[-1.4, 1], [1.4, 1], [1.4, 50], [-1.4, 50]], "depth": {"type": "round", "d": 1.5, "axis": [[0, 1], [0, 50]]}, "paint": "shade"},
+  {"name": "spike", "pal": "iron", "poly": [[-2, 6], [-5, 5.6], [-8.4, 8], [-5, 10.4], [-2, 11.4]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.5, "width": 2}, "paint": "shade", "base": 0.6, "thin": 0.35},
+  {"name": "blade", "pal": "iron", "poly": [[2, 5.4], [6, 5.4], [10, 3.8], [13.4, 1], [14.6, 5], [14.6, 11], [13.4, 16.4], [11.6, 20], [9.6, 15.6], [7, 12.6], [2, 12]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.5, "width": 4, "edge": [[13.4, 1], [14.6, 5], [14.6, 11], [13.4, 16.4], [11.6, 20]]}, "paint": "shade", "base": 0.52, "light": 0.5, "thin": 0.35},
+  {"name": "edge", "pal": "iron", "poly": [[13.4, 1], [14.6, 5], [14.6, 11], [13.4, 16.4], [11.6, 20], [10.6, 17], [12.2, 14], [12.8, 10], [12.8, 5.6], [11.4, 3]], "depth": {"type": "bevel", "lo": 0.5, "hi": 0.75, "width": 2, "edge": [[13.4, 1], [14.6, 5], [14.6, 11], [13.4, 16.4], [11.6, 20]]}, "paint": "shade", "base": 0.85, "light": 0.3, "thin": 0.35},
+  {"name": "eye", "pal": "iron", "poly": [[-2.4, 4], [2.6, 4], [2.6, 13], [-2.4, 13]], "depth": {"type": "flat", "d": 2.25}, "paint": "shade", "base": 0.42},
+  {"name": "cloth", "pal": "red", "poly": [[-2, 14], [2, 14], [2, 17], [3.6, 20], [4.4, 25], [2.6, 23], [1.4, 26], [0.8, 18.4], [-2, 18]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.55, "thin": 0.35},
+  {"name": "grip", "pal": "wrap", "poly": [[-1.6, 31], [1.6, 31], [1.6, 45], [-1.6, 45]], "depth": {"type": "round", "d": 1.75, "axis": [[0, 31], [0, 45]]}, "paint": "shade"},
+  {"name": "butt", "pal": "iron", "poly": [[-2, 48.6], [2, 48.6], [2.2, 51], [1, 52.4], [-1, 52.4], [-2.2, 51]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.5}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "wrap", "every": 3, "slant": 0.5}
+ ],
+ "strokes": [
+  {"pts": [[5, 8], [9, 8.6]], "pal": "iron", "shade": 0, "w": 0.45, "on": ["blade"]},
+  {"pts": [[0, 5.6], [0.1, 5.6]], "pal": "iron", "shade": 4, "w": 0.5, "on": ["eye"]},
+  {"pts": [[0, 11.4], [0.1, 11.4]], "pal": "iron", "shade": 4, "w": 0.5, "on": ["eye"]}
+ ]
+}

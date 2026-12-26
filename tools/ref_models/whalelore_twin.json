@@ -1,0 +1,24 @@
+{
+ "name": "whalelore_twin",
+ "source": "Traced from the manga, 'Whalelore Moonblades.png' (Shangri-La Frontier wiki), Nether Light; it is black and white there, the colours follow its name.",
+ "texels": 42,
+ "up": [110, -292],
+ "grip": [93, 891],
+ "palettes": {"blade": ["#141a4a", "#26357c", "#4059b4", "#7d9be0", "#d8ecff"], "wrap": "@linen", "dark": "@blacksteel", "crystal": "@aqua", "orb": "@amethyst"},
+ "parts": [
+  {"name": "grip", "pal": "wrap", "poly": [[98, 775], [153, 798], [127, 891], [102, 983], [52, 978], [69, 891]], "depth": {"type": "round", "d": 1.5, "axis": [[125, 787], [76, 981]]}, "paint": "shade"},
+  {"name": "butt", "pal": "dark", "poly": [[44, 978], [95, 978], [87, 1047], [37, 1047]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.4},
+  {"name": "orb", "pal": "orb", "poly": [[81, 1089], [62, 1108], [35, 1108], [17, 1089], [17, 1063], [35, 1044], [62, 1044], [81, 1063]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.6},
+  {"name": "collar", "pal": "dark", "poly": [[133, 720], [214, 706], [266, 787], [237, 798], [202, 752], [153, 810], [116, 787]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.4},
+  {"name": "blade", "pal": "blade", "poly": [[119, 510], [237, 573], [315, 671], [355, 810], [336, 949], [241, 1136], [268, 1030], [275, 926], [257, 827], [214, 740], [226, 671], [174, 602]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.0, "width": 2}, "paint": "shade", "grad": [0.35, -0.15], "base": 0.5, "light": 0.4, "thin": 0.3},
+  {"name": "crystal1", "pal": "crystal", "poly": [[93, 625], [145, 607], [231, 671], [220, 694], [121, 665]], "depth": {"type": "flat", "d": 1.5}, "paint": "shade", "base": 0.65},
+  {"name": "crystal2", "pal": "crystal", "poly": [[93, 708], [121, 692], [206, 694], [197, 723], [116, 727]], "depth": {"type": "flat", "d": 1.25}, "paint": "shade", "base": 0.65, "thin": 0.3}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "wrap", "every": 3, "slant": -0.3}
+ ],
+ "strokes": [
+  {"pts": [[237, 723], [289, 845], [299, 949], [272, 1041]], "pal": "blade", "shade": 0, "w": 0.5, "on": ["blade"]},
+  {"pts": [[243, 648], [312, 787], [324, 914]], "pal": "blade", "shade": 4, "w": 0.4, "on": ["blade"]}
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "name": "empire_bee_twinblade_twin",
+ "source": "Traced from the anime, 'Empire Bee Twinblade.png' (Shangri-La Frontier wiki), the main-gauche.",
+ "texels": 46,
+ "up": [705, 600],
+ "mirror": true,
+ "grip": [399, 131],
+ "palettes": {"blade": "@steel", "gold": "@gold", "black": "@blackwrap", "shell": "@amethyst", "sting": ["#3c0b2c", "#7b1c4c", "#bb3b6e", "#e8799a", "#ffc4d0"]},
+ "parts": [
+  {"name": "grip", "pal": "black", "poly": [[323, 91], [359, 56], [485, 172], [460, 217]], "depth": {"type": "round", "d": 1.5, "axis": [[338, 73], [473, 197]]}, "paint": "shade"},
+  {"name": "shell", "pal": "shell", "poly": [[348, 40], [399, 22], [454, 50], [515, 101], [558, 174], [475, 212], [460, 152], [424, 91], [384, 56]], "depth": {"type": "flat", "d": 1.5}, "paint": "shade", "base": 0.35, "light": 0.4},
+  {"name": "rim", "pal": "gold", "poly": [[343, 45], [389, 20], [454, 45], [520, 96], [564, 174], [535, 187], [500, 111], [444, 66], [389, 40]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.65, "thin": 0.35},
+  {"name": "sting", "pal": "sting", "poly": [[273, 20], [333, 48], [311, 96]], "depth": {"type": "round", "d": 1.25, "axis": [[273, 20], [328, 76]]}, "paint": "shade", "thin": 0.3},
+  {"name": "cap", "pal": "gold", "poly": [[333, 42], [351, 56], [323, 101], [308, 86]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.6, "thin": 0.3},
+  {"name": "blade", "pal": "blade", "poly": [[545, 263], [586, 237], [747, 374], [889, 505], [944, 566], [987, 627], [884, 566], [727, 434]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.25, "width": 1.5}, "paint": "shade", "base": 0.65, "thin": 0.3},
+  {"name": "guard", "pal": "gold", "poly": [[374, 293], [444, 232], [566, 167], [621, 149], [631, 160], [566, 202], [475, 247], [389, 306]], "depth": {"type": "flat", "d": 1.5}, "paint": "shade", "base": 0.6, "thin": 0.3},
+  {"name": "block", "pal": "gold", "poly": [[500, 222], [545, 197], [588, 234], [540, 278]], "depth": {"type": "flat", "d": 2.0}, "paint": "shade", "base": 0.6}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "black", "every": 3, "slant": 0.5}
+ ],
+ "strokes": [
+  {"pts": [[566, 258], [727, 402], [970, 611]], "pal": "blade", "shade": 1, "w": 0.45, "on": ["blade"]},
+  {"pts": [[429, 76], [460, 101], [444, 116], [485, 152], [480, 192]], "pal": "gold", "shade": 4, "w": 0.4, "on": ["shell"]},
+  {"pts": [[505, 121], [515, 152], [535, 167]], "pal": "gold", "shade": 3, "w": 0.4, "on": ["shell"]}
+ ]
+}

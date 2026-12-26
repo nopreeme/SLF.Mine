@@ -173,7 +173,8 @@ class TestModels(unittest.TestCase):
     def test_parents_are_namespaced_or_vanilla_shorthand(self):
         for f in sorted(MODELS.glob("*.json")):
             parent = load(f).get("parent")
-            if parent: self.assertRegex(parent, r"^(minecraft:)?(item|block|builtin)/[a-z0-9_/]+$", f.name)
+            if parent and parent.startswith("slf:item/"): self.assertTrue((MODELS / f"{parent[9:]}.json").exists(), f"{f.name}: no {parent}")   # one of ours
+            elif parent: self.assertRegex(parent, r"^(minecraft:)?(item|block|builtin)/[a-z0-9_/]+$", f.name)
 
 
 class TestDatapackLinks(unittest.TestCase):

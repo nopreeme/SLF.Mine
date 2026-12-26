@@ -1,0 +1,28 @@
+{
+ "name": "gilta_brille",
+ "source": "Traced from the anime, 'Gilta Brille Anime.png' (Shangri-La Frontier wiki), the gauntlet on the left.",
+ "texels": 46,
+ "up": [705, -672],
+ "grip": [359, 590],
+ "palettes": {"amber": ["#7a2f12", "#c4620f", "#f09a14", "#ffd02e", "#fff3a0"], "body": ["#14141f", "#262838", "#3b3e52", "#575c74", "#858ba4"], "crystal": "@aqua", "white": ["#5b5f74", "#8f95a8", "#bfc6d2", "#e6ebef", "#ffffff"], "red": "@ruby"},
+ "parts": [
+  {"name": "crystalA", "pal": "crystal", "poly": [[672, 30], [647, 126], [521, 295], [432, 281], [590, 89]], "depth": {"type": "flat", "d": 1.25}, "paint": "shade", "base": 0.6, "thin": 0.3},
+  {"name": "crystalB", "pal": "crystal", "poly": [[898, 173], [873, 278], [727, 480], [665, 425], [809, 222]], "depth": {"type": "flat", "d": 1.25}, "paint": "shade", "base": 0.6, "thin": 0.3},
+  {"name": "blade", "pal": "amber", "poly": [[1063, 121], [960, 93], [823, 121], [699, 169], [576, 230], [494, 315], [590, 452], [658, 432], [768, 350], [905, 236]], "depth": {"type": "bevel", "lo": 0.75, "hi": 1.75, "width": 3}, "paint": "shade", "grad": [0.05, -0.05], "base": 0.58, "thin": 0.3},
+  {"name": "tail", "pal": "amber", "poly": [[75, 823], [162, 864], [329, 754], [267, 880], [165, 949], [93, 1047], [69, 946]], "depth": {"type": "bevel", "lo": 0.75, "hi": 1.5, "width": 2}, "paint": "shade", "base": 0.6, "thin": 0.3},
+  {"name": "body", "pal": "body", "poly": [[350, 295], [452, 278], [548, 258], [606, 318], [633, 398], [603, 452], [452, 603], [411, 727], [315, 771], [162, 891], [80, 832], [110, 727], [226, 500], [281, 411]], "depth": {"type": "bevel", "lo": 1.75, "hi": 3.25, "width": 3}, "paint": "shade", "grad": [0.12, -0.1], "base": 0.5, "light": 0.6},
+  {"name": "clamp", "pal": "body", "poly": [[610, 432], [733, 466], [692, 576], [624, 624], [565, 576], [590, 494]], "depth": {"type": "flat", "d": 2.5}, "paint": "shade", "base": 0.55},
+  {"name": "crystalC", "pal": "crystal", "poly": [[607, 525], [655, 576], [537, 743], [446, 794], [473, 686], [562, 562]], "depth": {"type": "flat", "d": 3}, "paint": "shade", "base": 0.6, "thin": 0.3},
+  {"name": "barrel", "pal": "white", "poly": [[359, 436], [398, 480], [377, 524], [206, 675], [137, 665], [128, 610], [154, 583]], "depth": {"type": "flat", "d": 3.75}, "paint": "shade", "base": 0.62},
+  {"name": "ring", "pal": "white", "poly": [[597, 516], [568, 544], [529, 544], [500, 516], [500, 477], [528, 448], [568, 448], [597, 476]], "depth": {"type": "flat", "d": 3.75}, "paint": "shade", "base": 0.65},
+  {"name": "eye", "pal": "red", "poly": [[567, 507], [556, 518], [541, 518], [529, 507], [529, 491], [540, 480], [556, 480], [567, 491]], "depth": {"type": "flat", "d": 3.5}, "paint": "shade", "base": 0.4}
+ ],
+ "strokes": [
+  {"pts": [[148, 587], [206, 669]], "pal": "body", "shade": 0, "w": 0.6, "on": ["barrel"]},
+  {"pts": [[252, 694], [313, 692]], "pal": "red", "shade": 3, "w": 0.5},
+  {"pts": [[171, 781], [173, 828]], "pal": "red", "shade": 3, "w": 0.5},
+  {"pts": [[411, 295], [535, 281], [603, 356]], "pal": "body", "shade": 4, "w": 0.5, "on": ["body"]},
+  {"pts": [[370, 411], [452, 384], [542, 439]], "pal": "body", "shade": 0, "w": 0.5, "on": ["body"]},
+  {"pts": [[713, 192], [850, 141], [987, 117]], "pal": "amber", "shade": 4, "w": 0.6, "on": ["blade"]}
+ ]
+}

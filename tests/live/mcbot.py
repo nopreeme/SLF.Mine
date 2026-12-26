@@ -5,7 +5,7 @@ respawns). Beyond that it can sprint, walk, jump and melee an entity, which is e
 pack reads (sprint distance, jumps, damage dealt). Tests drive everything else through RCON and read results back from
 RCON and from the chat lines this client records. Packet ids come from the server's own report (`--reports` -> packets.json).
 """
-import socket, struct, threading, time, uuid, zlib
+import socket, struct, threading, time, uuid, zlib, select
 
 
 def varint(n):
@@ -261,8 +261,10 @@ class Rcon:
     def _call(self, kind, body):
         self.rid += 1; payload = struct.pack("<ii", self.rid, kind) + body.encode("utf-8") + b"\x00\x00"
         self.sock.sendall(struct.pack("<i", len(payload)) + payload)
-        data = self._exact(struct.unpack("<i", self._exact(4))[0])
-        return struct.unpack("<i", data[:4])[0], data[8:-2].decode("utf-8", "replace")
+        text = ""
+        while True:                                        # a reply comes in pieces of 4096 characters; the last one is shorter
+            data = self._exact(struct.unpack("<i", self._exact(4))[0]); piece = data[8:-2].decode("utf-8", "replace"); text += piece
+            if len(piece) < 4096 or not select.select([self.sock], [], [], 0.5)[0]: return struct.unpack("<i", data[:4])[0], text
 
     def cmd(self, command): return self._call(2, command)[1]
     def close(self): self.sock.close()

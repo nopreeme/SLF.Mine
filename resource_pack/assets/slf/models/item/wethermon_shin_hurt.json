@@ -1,0 +1,7 @@
+{
+ "parent": "slf:item/wethermon_shin",
+ "textures": {
+  "0": "slf:item/wethermon_hurt",
+  "particle": "slf:item/wethermon_hurt"
+ }
+}

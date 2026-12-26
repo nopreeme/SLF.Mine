@@ -1,0 +1,24 @@
+{
+ "name": "rust_saber",
+ "source": "No art of it exists; the project's own design. A chipped cavalry sabre eaten by rust, with a knuckle guard.",
+ "grip": [0, 40],
+ "palettes": {"rust": ["#3a1620", "#6e2c22", "#a84d24", "#d57f33", "#f2b765"], "steel": "@iron", "wrap": "@darkwood"},
+ "parts": [
+  {"name": "bow", "pal": "rust", "poly": [[2, 33], [6.6, 34], [7.4, 38], [6.6, 43], [3, 46.4], [1, 46.4], [1, 45], [3, 44.6], [5.2, 42], [5.8, 38], [5, 35.6], [2, 35]], "depth": {"type": "flat", "d": 1}, "paint": "shade", "base": 0.55},
+  {"name": "grip", "pal": "wrap", "poly": [[-1.6, 34], [1.6, 34], [1.6, 46], [-1.6, 46]], "depth": {"type": "round", "d": 1.5, "axis": [[0, 34], [0, 46]]}, "paint": "shade"},
+  {"name": "blade", "pal": "rust", "poly": [[4, 0], [5, 5], [5.4, 11], [4.4, 12.6], [5.4, 14], [5, 20], [3.8, 22], [4.6, 24], [3.6, 32], [-1.6, 32], [-1.4, 22], [-0.2, 12], [1.6, 5]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.0, "width": 2, "edge": [[4, 0], [5, 5], [5.4, 11], [4.4, 12.6], [5.4, 14], [5, 20], [3.8, 22], [4.6, 24], [3.6, 32]]}, "paint": "shade", "base": 0.5, "light": 0.4, "grad": [0.1, -0.1], "thin": 0.35},
+  {"name": "bare", "pal": "steel", "poly": [[4, 0], [5, 5], [5.4, 11], [4.2, 11.6], [3.6, 6]], "depth": {"type": "flat", "d": 0.5}, "paint": "shade", "base": 0.75, "thin": 0.35},
+  {"name": "bare2", "pal": "steel", "poly": [[5.4, 14], [5, 20], [3.8, 21.6], [3.8, 15]], "depth": {"type": "flat", "d": 0.5}, "paint": "shade", "base": 0.75, "thin": 0.35},
+  {"name": "bare3", "pal": "steel", "poly": [[4.6, 24], [3.6, 32], [2, 32], [3, 25]], "depth": {"type": "flat", "d": 0.5}, "paint": "shade", "base": 0.7, "thin": 0.35},
+  {"name": "guard", "pal": "rust", "poly": [[-4, 31.6], [4, 31.6], [4.6, 33], [3, 34.6], [-3.4, 34.6], [-4.4, 33]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.5},
+  {"name": "cap", "pal": "rust", "poly": [[-1.8, 45], [2, 45], [2.2, 47.4], [1, 48.6], [-1, 48.6], [-2, 47.4]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.5}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "wrap", "every": 3, "slant": 0.5}
+ ],
+ "strokes": [
+  {"pts": [[1.8, 8], [0.8, 14], [0.6, 19]], "pal": "rust", "shade": 1, "w": 0.6, "on": ["blade"]},
+  {"pts": [[1, 25], [0.6, 29]], "pal": "rust", "shade": 1, "w": 0.6, "on": ["blade"]},
+  {"pts": [[2.8, 12], [2.4, 17]], "pal": "rust", "shade": 4, "w": 0.45, "on": ["blade"]}
+ ]
+}

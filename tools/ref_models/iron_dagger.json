@@ -1,0 +1,19 @@
+{
+ "name": "iron_dagger",
+ "source": "No art of it exists; the project's own design. A short single-edged work knife.",
+ "grip": [0, 24],
+ "palettes": {"iron": "@iron", "wrap": "@leather", "dark": "@blacksteel"},
+ "parts": [
+  {"name": "grip", "pal": "wrap", "poly": [[-1.5, 20], [1.5, 20], [1.5, 29], [-1.5, 29]], "depth": {"type": "round", "d": 1.5, "axis": [[0, 20], [0, 29]]}, "paint": "shade"},
+  {"name": "blade", "pal": "iron", "poly": [[2.4, 0], [3, 4], [3, 19], [-2, 19], [-2, 7], [-1, 4]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.0, "width": 2, "edge": [[2.4, 0], [3, 4], [3, 19]]}, "paint": "shade", "base": 0.66, "light": 0.8, "thin": 0.35},
+  {"name": "guard", "pal": "dark", "poly": [[-3.6, 18.4], [4.6, 18.4], [5.4, 20.6], [3, 21], [-3.6, 21]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.55},
+  {"name": "pommel", "pal": "dark", "poly": [[-1.4, 28], [1.4, 28], [2.4, 29.2], [2.4, 30.6], [1.2, 32], [-1.2, 32], [-2.4, 30.6], [-2.4, 29.2]], "depth": {"type": "flat", "d": 2}, "paint": "shade", "base": 0.6}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "wrap", "every": 3, "slant": 0.5}
+ ],
+ "strokes": [
+  {"pts": [[2.5, 4], [2.5, 18]], "pal": "iron", "shade": 4, "w": 0.4, "on": ["blade"]},
+  {"pts": [[-0.6, 8], [-0.6, 17]], "pal": "iron", "shade": 1, "w": 0.5, "on": ["blade"]}
+ ]
+}

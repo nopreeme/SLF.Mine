@@ -1,0 +1,30 @@
+{
+ "name": "vorpal_sledge",
+ "source": "Manga, 'Vorpal Sledge.png' (Shangri-La Frontier wiki): a socket engraved with a chain of rings, a heavy double-stepped hammer block on one side, a hooked spike on the other, long banded shaft. Black and white there; the colours are ours.",
+ "grip": [0, 46],
+ "palettes": {"iron": ["#17142a", "#2b2745", "#474163", "#6c668c", "#a29dbd"], "gold": "@gold", "red": "@crimson", "shaft": "@darkwood"},
+ "parts": [
+  {"name": "shaft", "pal": "shaft", "poly": [[-1.4, 16], [1.4, 16], [1.4, 66], [-1.4, 66]], "depth": {"type": "round", "d": 1.5, "axis": [[0, 16], [0, 66]]}, "paint": "shade"},
+  {"name": "spike", "pal": "iron", "poly": [[-3, 5], [-6, 5.4], [-9.4, 3.6], [-12, 0.6], [-11, 5.6], [-8, 9.6], [-3, 11]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.5, "width": 2}, "paint": "shade", "grad": [0.2, -0.1], "base": 0.6, "thin": 0.35},
+  {"name": "tip", "pal": "iron", "poly": [[-1.6, 3], [0, -1], [1.6, 3]], "depth": {"type": "flat", "d": 1.0}, "paint": "shade", "base": 0.7, "thin": 0.35},
+  {"name": "socket", "pal": "iron", "poly": [[-4, 2.6], [4, 2.6], [4.4, 14], [2.6, 16.6], [-2.6, 16.6], [-4.4, 14]], "depth": {"type": "flat", "d": 3.0}, "paint": "shade", "base": 0.5},
+  {"name": "wedge", "pal": "red", "poly": [[4, 4], [7, 3], [7, 13.6], [4, 12.6]], "depth": {"type": "flat", "d": 3.0}, "paint": "shade", "base": 0.5},
+  {"name": "step", "pal": "gold", "poly": [[7, 1.6], [9, 1.6], [9, 15], [7, 15]], "depth": {"type": "flat", "d": 4.5}, "paint": "shade", "base": 0.6},
+  {"name": "block", "pal": "iron", "poly": [[9, 2.4], [14, 2.4], [14, 14.2], [9, 14.2]], "depth": {"type": "flat", "d": 4.0}, "paint": "shade", "base": 0.6},
+  {"name": "face", "pal": "gold", "poly": [[14, 1.6], [16, 1.6], [16, 15], [14, 15]], "depth": {"type": "flat", "d": 4.5}, "paint": "shade", "base": 0.65},
+  {"name": "collar", "pal": "gold", "poly": [[-2.4, 16], [2.4, 16], [2.4, 18.4], [-2.4, 18.4]], "depth": {"type": "flat", "d": 2.25}, "paint": "shade", "base": 0.6},
+  {"name": "grip", "pal": "red", "poly": [[-1.6, 38], [1.6, 38], [1.6, 54], [-1.6, 54]], "depth": {"type": "round", "d": 1.75, "axis": [[0, 38], [0, 54]]}, "paint": "shade"},
+  {"name": "ringa", "pal": "gold", "poly": [[-2, 36], [2, 36], [2, 38], [-2, 38]], "depth": {"type": "flat", "d": 2.0}, "paint": "shade", "base": 0.6},
+  {"name": "ringb", "pal": "gold", "poly": [[-2, 54], [2, 54], [2, 56], [-2, 56]], "depth": {"type": "flat", "d": 2.0}, "paint": "shade", "base": 0.6},
+  {"name": "butt", "pal": "iron", "poly": [[-2, 65], [2, 65], [2.2, 67], [0.6, 70], [-0.6, 70], [-2.2, 67]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.6, "thin": 0.35}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "red", "every": 3, "slant": 0.5}
+ ],
+ "strokes": [
+  {"pts": [[-1.4, 4.6], [1.2, 4.6], [1.2, 7.4], [-1.4, 7.4], [-1.4, 4.6]], "pal": "gold", "shade": 3, "w": 0.5, "on": ["socket"]},
+  {"pts": [[-1.4, 7.6], [-1.4, 10.4], [1.2, 10.4], [1.2, 7.6]], "pal": "gold", "shade": 3, "w": 0.5, "on": ["socket"]},
+  {"pts": [[-1.4, 10.6], [-1.4, 13.4], [1.2, 13.4], [1.2, 10.6]], "pal": "gold", "shade": 3, "w": 0.5, "on": ["socket"]},
+  {"pts": [[11.4, 4.4], [11.4, 12]], "pal": "red", "shade": 3, "w": 0.6, "on": ["block"]}
+ ]
+}
