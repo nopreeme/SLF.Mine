@@ -118,6 +118,11 @@ scoreboard players enable @a[tag=slf.class_chosen] slf.stat_stm
 # --- Knight alignment: only after 3 trials ---
 execute as @a[tag=slf.was_knight,tag=!slf.was_holy_knight,tag=!slf.was_dark_knight] if score @s slf.knight_trials matches 3.. run function slf:class/alignment_choice
 
+# --- NPCs look at whoever comes close, every 2 ticks ---
+scoreboard players add #look_at slf.timer 1
+execute if score #look_at slf.timer matches 2.. as @e[tag=slf.npc] at @s run function slf:npc/look
+execute if score #look_at slf.timer matches 2.. run scoreboard players set #look_at slf.timer 0
+
 # --- The Diremarsh walking state, every 4 ticks ---
 scoreboard players add #marsh slf.timer 1
 execute if score #marsh slf.timer matches 4.. run function slf:marsh/tick

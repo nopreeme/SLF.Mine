@@ -18,6 +18,7 @@ then look at it in the real client.** Never place boxes by eye from memory.
 | Shield | `refmodel.py` | `wood_shield.json` (`"pose": "shield"`, a 28 pixel circle) |
 | Mob, creature, anything rounded | `mobmodel.py` | `vorpal_bunny.json`, `mud_frog.json`; on two legs with a weapon, moving smoothly: `goblin.json`, `orc.json` (heavy and slow); a variant of another mob: `red_hat_goblin.json` (`extends`); on four legs with a big mouth: `mud_digger.json`; a snake or anything long, in parts that follow each other: `ravenous_snake_head.json`, `_body`, `_tail` |
 | Worn armour | `armorpaint.py` | `splitblade.json` |
+| Person (NPC): skin, loose clothes, 3D hair, beard or hat | `skinpaint.py` | `elder` or `person(...)` in `tools/npc_looks.py` |
 
 Scripts are in `.claude/skills/minecraft-model/scripts/` (Python with numpy and Pillow); each explains its options at the top.
 
@@ -98,6 +99,11 @@ Add `--bake tools/ref_models/baked`. The generators read the baked files, so the
   as long as the wind-up, then the burst; whoever has left the ring is not hit. When a new body replaces an old one, raise `VERSION` there and in
   `tick`: `rebuild` then swaps it on bosses that already exist. An attack that strikes later or in several places at once: `mob/boss/strike/place`
   puts a ring and a marker there. The game shades an upright drawing by the side it faces (half as bright at worst); lightning leans back 46° to count as facing up. A model much longer than its hitbox must sit further back, or its head ends up inside the player.
+- **Person:** add a look to `tools/npc_looks.py` (`python3 tools/npc_looks.py --sheet <scratch> <name>` draws it), list it in `PEOPLE` or
+  `FOLK` in `tools/gen_npcs.py` and run that. `person(...)` mixes skin, hair, clothes and hats for townsfolk; a named character gets a
+  function of its own. Shade the head's sides with 3D pieces, keep the eyes free (rows 7 to 10 of the face), and start a skirt below the
+  belt. A quest giver also goes in `BUSTS` in `tools/gen_portraits.py`; then run that and `gen_dialogs.py`. What they carry is a weapon
+  spec with `"pose": "upright"`. At most 300 faces on a head: a town has many.
 - **Armour:** `tools/gen_armor.py`, one block per set.
 - Change the spec and bake again; never edit generated files. A texture polished by hand can be saved over the baked PNG,
   but the next bake would overwrite it, so say so in the spec's `source`.

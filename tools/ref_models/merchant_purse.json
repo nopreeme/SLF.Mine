@@ -1,0 +1,188 @@
+{
+ "name": "merchant_purse",
+ "source": "Held by the travelling merchants; the project's own design.",
+ "pose": "upright",
+ "turn": [
+  82,
+  0,
+  0
+ ],
+ "size": 0.7,
+ "grip": [
+  0,
+  2
+ ],
+ "palettes": {
+  "bag": "@leather",
+  "gold": "@gold",
+  "rope": "@linen"
+ },
+ "parts": [
+  {
+   "name": "bag",
+   "pal": "bag",
+   "poly": [
+    [
+     -2,
+     6
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     4.6,
+     9
+    ],
+    [
+     6,
+     13
+    ],
+    [
+     5.4,
+     17
+    ],
+    [
+     3,
+     19
+    ],
+    [
+     -3,
+     19
+    ],
+    [
+     -5.4,
+     17
+    ],
+    [
+     -6,
+     13
+    ],
+    [
+     -4.6,
+     9
+    ]
+   ],
+   "depth": {
+    "type": "round",
+    "d": 4.6,
+    "axis": [
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      19
+     ]
+    ]
+   },
+   "paint": "shade",
+   "base": 0.6
+  },
+  {
+   "name": "neck",
+   "pal": "bag",
+   "poly": [
+    [
+     -2.8,
+     2
+    ],
+    [
+     -1,
+     3
+    ],
+    [
+     0,
+     1.6
+    ],
+    [
+     1.4,
+     3
+    ],
+    [
+     2.8,
+     2
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     -2,
+     6
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 2.2
+   },
+   "paint": "shade",
+   "base": 0.7
+  },
+  {
+   "name": "tie",
+   "pal": "rope",
+   "poly": [
+    [
+     -2.4,
+     5
+    ],
+    [
+     2.4,
+     5
+    ],
+    [
+     2.4,
+     6.6
+    ],
+    [
+     -2.4,
+     6.6
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 2.8
+   },
+   "paint": "shade",
+   "base": 0.6
+  },
+  {
+   "name": "coin",
+   "pal": "gold",
+   "poly": [
+    [
+     -1.8,
+     11
+    ],
+    [
+     1.8,
+     11
+    ],
+    [
+     2.4,
+     13
+    ],
+    [
+     1.8,
+     15.4
+    ],
+    [
+     -1.8,
+     15.4
+    ],
+    [
+     -2.4,
+     13
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 5.0
+   },
+   "paint": "shade",
+   "base": 0.6
+  }
+ ]
+}

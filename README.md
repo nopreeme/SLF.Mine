@@ -529,6 +529,11 @@ facing you:
 |---|---|
 | Firstia | `elder`, `alchemist`, `guard_captain`, `farmer` |
 | Secondil | `marrow`, `lysa`, `halvor`, `borric`, `bartender`, `garren` |
+| Any town (no quest, a few words when clicked, several looks each) | `townsman`, `townswoman`, `town_guard`, `merchant`, `adventurer`, `child` |
+
+The Town Elder, the Guard Captain, Garren and the townsfolk have human bodies of their own, and everyone turns to
+whoever comes close. The other quest givers are still villagers. Worlds that already have the three as villagers get
+the new bodies by themselves.
 
 `/function slf:npc/remove` removes NPCs within 8 blocks.
 
@@ -615,9 +620,10 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_skill_passives.py` | Skill bonuses and `SKILL_EFFECTS.md` |
 | `tools/gen_item_textures.py` | The flat item textures (placeholders: hand-made pixel art is very welcome) |
 | `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status line (`slf:player/hud`), notices, the HP / MP / STM bars (`slf:ui/*`) area banners (`slf:area/*`), mob health panels (`slf:ui/panel/*`), the LEVEL UP / CLASS CHANGE / boss-defeated banners and boss intro cards (`slf:ui/fanfare/*`, `slf:ui/boss_intro/*`), status-effect cards (`slf:ui/status/*`), the quest tracker (`slf:ui/track/*`), damage numbers (`slf:ui/dmg/*`) |
+| `tools/gen_npcs.py` | The people: skins, clothes, hair and what they carry, `slf:npc/body/*` and `slf:npc/place/*`, and what the townsfolk say. Their looks are in `tools/npc_looks.py` |
 | `tools/gen_dialogs.py` | Quest-giver dialog windows from `tools/dialogs.json`, with NPC portraits (`slf:dialog/offer/*`) |
 | `tools/gen_menu.py` | The status window, the Status Crystal in slot 9 and the Quick Actions launcher (`slf:menu/window`, `slf:menu/crystal/*`) |
-| `tools/gen_showcase.py` | The showcase plaza (`slf:test/showcase/*`): every item, monster, boss and quest giver |
+| `tools/gen_showcase.py` | The showcase plaza (`slf:test/showcase/*`): every item, monster, boss and person |
 | `tools/gen_armor.py` | Worn armour: equipment assets, worn textures and icons, from the finished art in `tools/ref_models/baked`. New armour also needs `gen_showcase.py` re-run; `tools/render_armor_preview.py <set> out.png` draws a player wearing a set |
 | `weapons/tools/java_build.py` | Everything under `weapons/java_out/` |
 

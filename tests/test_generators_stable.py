@@ -8,11 +8,11 @@ import shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GENERATORS = ["gen_item_textures.py", "gen_mob_models.py", "gen_weapon_models.py", "gen_effects.py", "gen_mob_anim.py", "gen_armor.py"]
+GENERATORS = ["gen_item_textures.py", "gen_mob_models.py", "gen_weapon_models.py", "gen_effects.py", "gen_mob_anim.py", "gen_armor.py", "gen_npcs.py"]
 
 
 def snapshot(root: Path) -> dict:
-    made = [root / "resource_pack", root / "data_pack/data/slf/function/fx", root / "data_pack/data/slf/function/mob/rig"]
+    made = [root / "resource_pack", root / "data_pack/data/slf/function/fx", root / "data_pack/data/slf/function/mob/rig", root / "data_pack/data/slf/function/npc"]
     return {p.relative_to(root): p.read_bytes() for d in made for p in d.rglob("*") if p.is_file()}
 
 

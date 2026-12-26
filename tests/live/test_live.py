@@ -1271,11 +1271,34 @@ class Quests(Base):
     def has(self, item):
         return "passed" in S.cmd(f"execute if items entity {S.player} container.* {item}")
 
-    def test_npc_is_a_safe_quiet_villager(self):
+    def count(self, sel):
+        m = re.search(r"Count: (\d+)", S.cmd(f"execute if entity @e[{sel}]")); return int(m[1]) if m else 0
+
+    def yaw(self, npc): return float(re.search(r"\[(-?[\d.]+)f", S.cmd(f"data get entity @e[tag=slf.npc.{npc},limit=1] Rotation"))[1]) % 360
+
+    def test_npc_is_a_safe_person_with_a_click_area(self):
         S.as_player("execute positioned ^ ^ ^2 run function slf:npc/place/elder"); S.wait_ticks(2)
         data = S.cmd("data get entity @e[tag=slf.npc.elder,limit=1]")
-        for part in ("NoAI: 1b", "Invulnerable: 1b", "PersistenceRequired: 1b", "Town Elder", 'profession: "minecraft:librarian"'):
-            self.assertIn(part, data)
+        for part in ("immovable: 1b", "Invulnerable: 1b", "Town Elder", "slf:entity/npc/elder", "slf:npc/elder_head"): self.assertIn(part, data)
+        self.assertEqual(self.count("type=minecraft:interaction,tag=slf.npc_touch"), 1)
+        S.wait_ticks(45); self.assertEqual(self.count("type=minecraft:interaction,tag=slf.npc_touch"), 1)      # not one more every second
+        S.cmd("kill @e[tag=slf.npc]"); S.wait_ticks(25); self.assertEqual(self.count("tag=slf.npc_touch"), 0)  # and it goes with them
+
+    def test_old_villager_npcs_become_people(self):
+        for who in ("garren", "elder", "guard_captain"): S.as_player('execute positioned ^ ^ ^12 run summon minecraft:villager ~ ~ ~ {Tags:["slf.npc","slf.npc.%s"],NoAI:1b,Invulnerable:1b,Rotation:[90f,0f]}' % who)
+        S.wait_ticks(30)
+        self.assertEqual(self.count("type=minecraft:villager,tag=slf.npc"), 0)
+        for who in ("garren", "elder", "guard_captain"): self.assertEqual((who, self.count(f"type=minecraft:mannequin,tag=slf.npc.{who}"), self.yaw(who)), (who, 1, 90))
+
+    def test_they_look_at_you_and_back(self):
+        S.as_player("execute positioned ~3 ~ ~ rotated 0 0 run function slf:npc/body/garren"); S.wait_ticks(6)
+        self.assertAlmostEqual(self.yaw("garren"), 90, delta=8)                                                # west, to the player
+        S.cmd(f"execute at {S.player} run tp @e[tag=slf.npc.garren] ~ ~ ~20"); S.wait_ticks(6)
+        self.assertAlmostEqual((self.yaw("garren") + 180) % 360, 180, delta=1)
+
+    def test_townsfolk_have_something_to_say(self):
+        for who, name in (("townsman", "Townsman"), ("townswoman", "Townswoman"), ("town_guard", "Town Guard"), ("merchant", "Merchant"), ("adventurer", "Adventurer"), ("child", "Child")):
+            self.assertIn(f"[{name}]", self.talk(who))
 
     def test_a_pioneers_awakening(self):
         chat = self.talk("elder")

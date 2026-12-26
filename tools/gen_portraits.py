@@ -1,5 +1,5 @@
-"""Draws the quest givers' portraits (anime-style pixel busts, 48 x 48, original art) into tools/portraits/, where
-tools/gen_dialogs.py picks them up for the dialog windows.
+"""Makes the quest givers' portraits into tools/portraits/, where tools/gen_dialogs.py picks them up for the dialog windows.
+Whoever has a 3D look (tools/npc_looks.py) is a picture of that look, 96 x 96; the others are pixel busts drawn here, 48 x 48.
 
     python tools/gen_portraits.py                  # draw every portrait (overwrites tools/portraits/<npc>.png)
     python tools/gen_portraits.py --sheet out.png  # also save all of them side by side, enlarged, for review
@@ -7,10 +7,7 @@ tools/gen_dialogs.py picks them up for the dialog windows.
 A portrait finished by hand in an image editor: remove its entry from PORTRAITS so this doesn't overwrite it.
 The characters (designed from their roles and lines in tools/dialogs.json):
 
-    elder          Town Elder of Firstia: white hair and long beard, kind eyes, green robe with gold trim
     farmer         the Distressed Farmer: Garren's brother, red-brown hair under a straw hat, worried
-    garren         Secondil's armorer: burly, shaved head, thick red-brown beard, leather apron
-    guard_captain  stern veteran in a steel helm with a cyan crest, scar across the cheek
     halvor         young guard, quiet: blond, chainmail hood, cyan cloak
     lysa           Firstia's herbalist: lilac hair in a braid, leaf pin, green apron
     marrow         Secondil's innkeeper: warm, orange hair in a bun, freckles, white apron
@@ -22,34 +19,17 @@ from __future__ import annotations
 import json, sys
 from pathlib import Path
 
-from PIL import Image
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
+from png_out import save_png  # noqa: E402
 from ui import portrait_art as pa  # noqa: E402
 from ui.portrait_art import CX, Canvas  # noqa: E402
 
 OUT = TOOLS / "portraits"
 SKIN, TAN, RUDDY, PALE = "#F2C9A6", "#D9A47C", "#E3AC8C", "#F7DCC6"
-
-
-def elder() -> Canvas:
-    cv = Canvas()
-    cv.layer("#E8ECF0", lambda d: d.ellipse((11, 8, 36, 34)))                       # hair behind
-    pa.shoulders(cv, "#2E6B4A")
-    cv.layer("#D9A93A", lambda d: (d.polygon([(19, 36), (24, 47), (29, 36), (27, 36), (24, 42), (21, 36)])),
-             outline=0.5)                                                           # gold trim
-    pa.neck(cv, SKIN)
-    pa.face(cv, SKIN, jaw=1)
-    cv.layer("#F4F6F8", lambda d: d.polygon([(16, 24), (32, 24), (30, 36), (CX, 42), (18, 36)]))   # beard
-    cv.layer("#F4F6F8", lambda d: (d.polygon([(19, 25), (24, 24), (24, 27), (18, 28)]),
-                                   d.polygon([(29, 25), (24, 24), (24, 27), (30, 28)])), outline=0.35)  # moustache
-    pa.eyes(cv, "#4A7A5A", "closed", y=18)
-    pa.brows(cv, "#FFFFFF", "calm", y=16)
-    pa.nose(cv, SKIN, big=True)
-    cv.layer("#F4F6F8", lambda d: (d.ellipse((13, 12, 18, 22)), d.ellipse((29, 12, 34, 22))))       # side hair
-    cv.layer(SKIN, lambda d: d.chord((17, 7, 30, 18), 180, 360), outline=0.5)        # bald crown
-    return cv
 
 
 def farmer() -> Canvas:
@@ -72,45 +52,6 @@ def farmer() -> Canvas:
     cv.layer(hair, lambda d: d.polygon([(15, 13), (32, 13), (30, 17), (26, 15), (22, 17), (18, 15), (16, 17)]))
     cv.layer("#E2C060", lambda d: (d.ellipse((7, 9, 40, 16)), d.chord((14, 1, 33, 22), 180, 360)))   # straw hat
     cv.line([(15, 10), (32, 10)], (170, 70, 50))                                    # hat band
-    return cv
-
-
-def garren() -> Canvas:
-    cv = Canvas()
-    beard = "#8A3E22"
-    pa.shoulders(cv, "#3A3438", wide=3)
-    cv.layer("#7A5134", lambda d: (d.polygon([(15, 38), (33, 38), (35, 47), (13, 47)]),
-                                   d.rectangle((16, 34, 18, 39)), d.rectangle((29, 34, 31, 39))))   # leather apron
-    pa.neck(cv, RUDDY)
-    pa.face(cv, RUDDY, jaw=3)
-    cv.layer(beard, lambda d: d.polygon([(14, 22), (17, 24), (31, 24), (33, 22), (32, 31), (CX, 37), (16, 31)]))
-    cv.layer(beard, lambda d: (d.polygon([(19, 25), (24, 24), (24, 26), (18, 27)]),
-                               d.polygon([(29, 25), (24, 24), (24, 26), (30, 27)])), outline=0.45)   # moustache
-    cv.line([(22, 29), (26, 29)], (60, 24, 14))                                    # mouth in the beard
-    pa.eyes(cv, "#4A5A6A", "narrow")
-    pa.brows(cv, beard, "stern")
-    pa.nose(cv, RUDDY, big=True)
-    cv.layer(RUDDY, lambda d: d.chord((14, 7, 33, 20), 180, 360), outline=0.45)      # shaved head
-    cv.line([(19, 10), (21, 9)], (240, 210, 190))
-    cv.layer("#2A2A2A", lambda d: d.rectangle((28, 12, 30, 13)), outline=0)          # soot smudge
-    return cv
-
-
-def guard_captain() -> Canvas:
-    cv = Canvas()
-    pa.shoulders(cv, "#7A8794", wide=4)                                             # steel pauldrons
-    cv.layer("#2E8AA0", lambda d: d.polygon([(14, 36), (34, 36), (30, 47), (18, 47)]))  # cyan tabard
-    pa.neck(cv, TAN)
-    pa.face(cv, TAN, jaw=2)
-    pa.eyes(cv, "#3A5A7A", "narrow")
-    pa.brows(cv, "#2A2420", "stern")
-    pa.mouth(cv, "flat")
-    pa.nose(cv, TAN)
-    cv.line([(28, 20), (31, 25)], (170, 100, 90))                                   # scar
-    cv.layer("#A9B4BF", lambda d: (d.chord((13, 4, 34, 26), 180, 360), d.rectangle((13, 14, 15, 26)),
-                                   d.rectangle((32, 14, 34, 26))))                  # open helm
-    cv.layer("#A9B4BF", lambda d: d.rectangle((23, 12, 24, 22)), outline=0.4)        # nose guard
-    cv.layer("#55E0F0", lambda d: d.polygon([(21, 4), (27, 4), (25, 0), (23, 0)]), outline=0.5)  # crest
     return cv
 
 
@@ -211,13 +152,33 @@ def borric() -> Canvas:
     return cv
 
 
-PORTRAITS = {"elder": elder, "farmer": farmer, "garren": garren, "guard_captain": guard_captain,
+def bust(look: str, color: str, size: float = 5.4, lift: float = 26.6) -> Image.Image:
+    """Head and shoulders of the person's own 3D look (tools/npc_looks.py), 96 x 96: soft light behind, a dark outline, the Holo frame."""
+    sys.path.insert(0, str(TOOLS)); import npc_looks, skinpaint; from sheet import render
+    els, tex = skinpaint.figure(npc_looks.look(look)); n, k = 96, 4; key = (255, 0, 255)
+    img = render(els, tex, yaw=-24, pitch=5, scale=size * k, size=(n * k, n * k), center=(8, lift, 8), bg=key); a = np.asarray(img).astype(float); on = (a != key).any(2)
+    a = np.clip((a - 120) * 1.08 + 122, 0, 255); a[~on] = 0
+    small = lambda q: np.asarray(Image.fromarray(q.astype(np.uint8)).resize((n, n), Image.BOX)).astype(float)
+    cov = small(on * 255.0) / 255; rgb = small(a) / np.maximum(cov, 1e-3)[..., None]
+    grow = np.asarray(Image.fromarray((cov * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))).astype(float) / 255
+    y, x = np.mgrid[0:n, 0:n]; c = np.array(pa.rgb(color), float); glow = np.clip(1 - np.hypot(x - 48, y - 40) / 62, 0, 1)[..., None]
+    out = np.array([16, 26, 48.0]) * (1 - glow * 0.62) + c * glow * 0.62; out *= 1 - 0.10 * ((x + y) // 6 % 2)[..., None] * glow          # faint stripes
+    out = out * (1 - grow[..., None]) + np.array([18, 16, 30.0]) * grow[..., None]; out = out * (1 - cov[..., None]) + np.clip(rgb, 0, 255) * cov[..., None]
+    card = Image.fromarray(out.astype(np.uint8)).convert("RGBA"); d = ImageDraw.Draw(card); rim = tuple(int(v * 0.55 + 110) for v in c)
+    d.rectangle((0, 0, n - 1, n - 1), outline=(14, 20, 38, 255)); d.rectangle((1, 1, n - 2, n - 2), outline=rim + (255,), width=1); d.rectangle((2, 2, n - 3, n - 3), outline=(14, 20, 38, 255))
+    for px in ((0, 0), (n - 1, 0), (0, n - 1), (n - 1, n - 1)): card.putpixel(px, (0, 0, 0, 0))
+    for cx, cy in ((1, 1), (n - 7, 1), (1, n - 7), (n - 7, n - 7)): d.rectangle((cx + 1, cy + 1, cx + 4, cy + 4), fill=rim + (255,)); d.rectangle((cx + 2, cy + 2, cx + 3, cy + 3), fill=(255, 255, 255, 255))
+    return card
+
+
+BUSTS = {"elder": (), "garren": (), "guard_captain": (4.7, 28.6)}                  # the ones with a 3D look; the others are still drawn by hand above
+PORTRAITS = {"farmer": farmer,
              "halvor": halvor, "lysa": lysa, "marrow": marrow, "bartender": bartender, "borric": borric}
 
 
 def draw_all() -> dict[str, Image.Image]:
     npcs = json.loads((TOOLS / "dialogs.json").read_text(encoding="utf-8"))["npcs"]
-    return {k: pa.framed(fn(), npcs[k]["color"]) for k, fn in PORTRAITS.items()}
+    return {**{k: pa.framed(fn(), npcs[k]["color"]) for k, fn in PORTRAITS.items()}, **{k: bust(k, npcs[k]["color"], *v) for k, v in BUSTS.items()}}
 
 
 def sheet(images: dict[str, Image.Image], scale: int = 6) -> Image.Image:
@@ -244,7 +205,7 @@ def main(argv: list[str]) -> None:
     OUT.mkdir(exist_ok=True)
     images = draw_all()
     for k, img in images.items():
-        img.save(OUT / f"{k}.png")
+        save_png(img, OUT / f"{k}.png")
     print(f"gen_portraits: wrote {len(images)} portraits to {OUT}")
     if "--sheet" in argv:
         path = argv[argv.index("--sheet") + 1]

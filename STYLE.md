@@ -63,7 +63,7 @@ Effects are drawn by `tools/gen_effects.py`; start one with `/function slf:fx/<n
 
 ## 6. Limits
 
-At most 550 faces for a mob, 520 for a weapon (most need 80 to 250) and 850 for a boss. A test checks this.
+At most 550 faces for a mob, 520 for a weapon (most need 80 to 250), 850 for a boss and 300 on a person's head. A test checks this.
 
 ## Making something
 
