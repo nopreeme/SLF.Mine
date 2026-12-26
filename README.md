@@ -518,7 +518,7 @@ Everything below needs OP.
 
 ### Setting up a world
 
-The towns are not built by the pack, so place the people yourself. Each command places the NPC where you stand,
+The pack does not build the towns, but it has [blocks and houses](#building-blocks-and-houses) for them. Place the people yourself. Each command places the NPC where you stand,
 facing you:
 
 ```
@@ -530,7 +530,6 @@ facing you:
 | Firstia | `elder`, `alchemist`, `guard_captain`, `farmer` |
 | Secondil | `marrow`, `lysa`, `halvor`, `borric`, `bartender`, `garren` |
 | Any town (no quest, a few words when clicked, several looks each) | `townsman`, `townswoman`, `town_guard`, `merchant`, `adventurer`, `child` |
-
 | Rabituza (no quest yet) | `emul`, `vysache` (seated, needs 3 blocks of room), `rabbit` (four looks) |
 
 Everyone has a body of their own and turns to whoever comes close. Worlds where they were placed as villagers
@@ -561,6 +560,31 @@ get the new bodies by themselves.
 
 Set a monster's level first with `/scoreboard players set #spawn_lv slf.mob_level <level>`.
 
+### Building blocks and houses
+
+Fourteen blocks of our own, which you place and break like any other. Ordinary blocks keep their look.
+
+| For | `<block>` |
+|---|---|
+| Rabituza | `red_roof_tiles`, `cream_plaster`, `timbered_cream_plaster`, `rabbit_crest`, `pale_paving`, `white_town_bricks` |
+| Vysache's palace | `palace_boards`, `palace_roof_tiles`, `paper_window` |
+| Human towns | `orange_roof_tiles`, `warm_plaster`, `timbered_warm_plaster`, `grey_setts`, `grey_town_stone` |
+
+```
+/function slf:block/give/<block>       a stack of it (slf:block/give_all: a stack of each)
+/function slf:build/<building>         rabbit_house, rabbit_shop, round_tower, town_gate, town_wall,
+                                       rabbit_statue, town_house
+/function slf:build/remove             takes the nearest of those within 16 blocks away again
+```
+
+A stonecutter makes the blocks too (bricks into roof tiles, terracotta into plaster, stone bricks into paving ...).
+A building appears three blocks in front of you with its door towards you. **It replaces whatever stands there, and
+removing it leaves grass, not what was there before**, so try it on open ground first.
+
+They are spare looks of the two huge mushroom blocks, so three things to know: don't put ordinary mushroom blocks
+right next to them, don't push them with pistons, and don't copy them with `/clone` or a structure block by an odd
+number of blocks or turned (they would change their look). They are all full blocks; use ordinary stairs and slabs with them.
+
 ### The showcase
 
 `/function slf:test/showcase` builds a 49 x 49 plaza where you stand (it asks first, because it clears the area: use a
@@ -584,6 +608,8 @@ the displays, mobs and NPCs away. New items, monsters and NPCs appear after `pyt
 | Mobs | Spawn each monster; remove SLF mobs nearby |
 | Bosses | Spawn each area boss and Colossus; set midnight or morning |
 | NPCs / Secondil | Place each NPC; 5 Wild Herbs; the quest log |
+| Rabituza | Place Emul, Vysache or a resident |
+| Blocks / Buildings | A stack of every building block; put up or remove a ready-made building |
 | Origin | The origin choice; become a Wanderer; set Firstia's inn and the forest |
 | Me | Status sheet, +100 Mahni, the player menu, reset yourself |
 
@@ -622,6 +648,8 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_item_textures.py` | The flat item textures (placeholders: hand-made pixel art is very welcome) |
 | `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status line (`slf:player/hud`), notices, the HP / MP / STM bars (`slf:ui/*`) area banners (`slf:area/*`), mob health panels (`slf:ui/panel/*`), the LEVEL UP / CLASS CHANGE / boss-defeated banners and boss intro cards (`slf:ui/fanfare/*`, `slf:ui/boss_intro/*`), status-effect cards (`slf:ui/status/*`), the quest tracker (`slf:ui/track/*`), damage numbers (`slf:ui/dmg/*`) |
 | `tools/gen_npcs.py` | The people: skins, clothes, hair and what they carry, `slf:npc/body/*` and `slf:npc/place/*`, and what the townsfolk say. Their looks are in `tools/npc_looks.py`; the rabbits of Rabituza are in `tools/rabbit_npcs.py` |
+| `tools/gen_blocks.py` | The building blocks (`slf:block/*`): blockstates, models, items, drops and stonecutter recipes; their textures are drawn by `tools/block_art.py` |
+| `tools/gen_buildings.py` | The ready-made buildings (`slf:build/*`) and their roof models |
 | `tools/gen_dialogs.py` | Quest-giver dialog windows from `tools/dialogs.json`, with NPC portraits (`slf:dialog/offer/*`) |
 | `tools/gen_menu.py` | The status window, the Status Crystal in slot 9 and the Quick Actions launcher (`slf:menu/window`, `slf:menu/crystal/*`) |
 | `tools/gen_showcase.py` | The showcase plaza (`slf:test/showcase/*`): every item, monster, boss and person |
@@ -635,7 +663,7 @@ python -m unittest discover tests
 ```
 
 These read files only and take seconds. `tests/live/` starts a real 26.2 server, logs a real player in and plays
-through the pack (177 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
+through the pack (180 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
 
 ---
 

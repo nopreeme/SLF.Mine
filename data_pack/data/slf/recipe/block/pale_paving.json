@@ -1,0 +1,1 @@
+{"type": "minecraft:stonecutting", "ingredient": "minecraft:smooth_stone", "result": {"id": "minecraft:petrified_oak_slab", "count": 1, "components": {"minecraft:item_name": {"text": "Pale Paving", "color": "white"}, "minecraft:item_model": "slf:block/pale_paving", "minecraft:block_state": {"type": "double"}, "minecraft:custom_data": {"slf_block": "pale_paving"}}}}

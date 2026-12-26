@@ -11,6 +11,8 @@ import json, math, os, re, sys, time, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import LiveServer, REPO, PORT
 from mcbot import Bot, dialog_parts
+sys.path.insert(0, os.path.join(REPO, "tools"))
+import gen_blocks as blocks, gen_buildings as buildings
 
 S = None
 HOME = None   # where the test player first spawned; every test starts from here
@@ -912,7 +914,10 @@ class Colossi(Base):
         self.assertTrue(self.wait_for(lambda: S.score("slf.pose", main.format("siegwurm")) == 2 and S.score("slf.frame", main.format("siegwurm")) >= 18, 12), "he never breathes fire")
         S.cmd("kill @e[tag=slf.mob]"); S.cmd("kill @e[type=minecraft:fireball]"); S.cmd("kill @e[tag=slf.siegwurm_part]")
         boss = self.spawn("ctarnidd", 9); S.cmd(f"effect give {S.player} resistance 30 4 true"); S.cmd(f"data merge entity {boss} {{NoAI:0b}}")
-        self.assertTrue(self.wait_for(lambda: S.score("slf.pose", main.format("ctarnidd")) == 2, 12), "it never casts its beam")
+        for _ in range(3):                              # when to cast is up to the guardian, which may swim off first: back in front of the player
+            S.cmd(f"execute at {S.player} run tp {boss} ~ ~ ~9 180 0"); cast = self.wait_for(lambda: S.score("slf.pose", main.format("ctarnidd")) == 2, 10)
+            if cast: break
+        self.assertTrue(cast, "it never casts its beam")
 
     def test_lycagons_howl(self):
         boss = self.spawn("lycagon", 5); self.dodge(lambda: self.do(boss, "lycagon/howl"), "lycagon_howl_warn", 31, "~ ~ ~-4", resist=0)
@@ -1536,6 +1541,38 @@ class Secondil(Base):
         self.talk("bartender"); self.trig("slf.quest", 12)
         self.assertEqual((S.score("slf.q.bar"), S.score("slf.exp"), S.score("slf.mahni")), (5, 60, 20))
         self.assertTrue(self.has("minecraft:potion"))
+
+class Building(Base):
+    """The building blocks (tools/gen_blocks.py) and ready-made buildings (tools/gen_buildings.py)."""
+    def is_ours(self, block, at): return "passed" in S.cmd(f"execute if block {at[0]} {at[1]} {at[2]} {blocks.block(block, sum(at) % 2)}")
+    def count(self, sel): m = re.search(r"Count: (\d+)", S.cmd(f"execute if entity @e[{sel}]")); return int(m[1]) if m else 0
+    def spot(self): return [math.floor(float(v)) for v in re.findall(r"(-?[\d.]+)d", S.cmd(f"data get entity {S.player} Pos"))]
+
+    def test_blocks_side_by_side_stay_as_they_are_and_drop_themselves(self):
+        x, y, z = self.spot(); y += 6; put = {}
+        for i, b in enumerate(blocks.BLOCKS):
+            for d in range(8): at = (x + i % 4 * 2 + d % 2, y + i // 4 * 2 + d // 2 % 2, z + 6 + d // 4); put[at] = b; S.cmd(f"execute positioned {at[0]} {at[1]} {at[2]} run function slf:block/set/{b}")
+        try:
+            S.wait_ticks(4); self.assertEqual([(b, at) for at, b in put.items() if not self.is_ours(b, at)], [])
+            for at, b in list(put.items())[::8]: self.assertIn(f"[{blocks.BLOCKS[b][0]}]", S.cmd(f"loot spawn {x} {y} {z} mine {at[0]} {at[1]} {at[2]} minecraft:iron_axe"))
+        finally: S.cmd(f"fill {x} {y} {z + 6} {x + 7} {y + 7} {z + 7} minecraft:air"); S.cmd("kill @e[type=minecraft:item]")
+
+    def test_the_item_becomes_the_block(self):
+        x, y, z = self.spot(); at = (x, y + 1, z + 3); S.cmd(f"tp {S.player} {x}.5 {y} {z}.5 0 0"); S.wait_ticks(3); S.cmd(f"setblock {at[0]} {at[1]} {at[2]} minecraft:petrified_oak_slab[type=double]")
+        try: S.as_player("function slf:block/placed/paper_window"); S.wait_ticks(2); self.assertTrue(self.is_ours("paper_window", at))
+        finally: S.cmd(f"setblock {at[0]} {at[1]} {at[2]} minecraft:air")
+
+    def test_buildings_in_every_direction(self):
+        x, y, z = self.spot(); y += 20
+        ways = {0: ((1, 0), (0, 1)), 90: ((0, 1), (-1, 0)), 180: ((-1, 0), (0, -1)), -90: ((0, -1), (1, 0))}
+        for i, bid in enumerate(buildings.BUILDINGS):
+            yaw = list(ways)[i % 4]; left, ahead = ways[yaw]; ox, oz = x + i % 2 + 3 * ahead[0], z + 3 * ahead[1]; plan = buildings.BUILDINGS[bid]()
+            S.cmd(f"execute as {S.player} positioned {x + i % 2}.5 {y} {z}.5 rotated {yaw} 0 run tp @s ~ ~ ~ ~ ~"); S.as_player(f"function slf:build/{bid}"); S.wait_ticks(2)
+            wrong = [p for p, b in plan.b.items() if b in blocks.BLOCKS and not self.is_ours(b, (ox + p[0] * left[0] + p[2] * ahead[0], y + p[1], oz + p[0] * left[1] + p[2] * ahead[1]))]
+            self.assertEqual((bid, wrong), (bid, [])); self.assertEqual((self.count("tag=slf.building"), self.count("tag=slf.build_part")), (1, 1 if plan.els else 0), bid)
+            S.as_player("function slf:build/remove"); S.wait_ticks(2); self.assertEqual((self.count("tag=slf.building"), self.count("tag=slf.build_part")), (0, 0), bid)
+            a, b = plan.box[:3], plan.box[3:]; at = lambda p: f"{ox + p[0] * left[0] + p[2] * ahead[0]} {y + p[1]} {oz + p[0] * left[1] + p[2] * ahead[1]}"; S.cmd(f"fill {at((a[0], -1, a[2]))} {at((b[0], -1, b[2]))} minecraft:air")
+
 
 class SerpentSpear(Base):
     """The Ravenous Serpent Spear: Garren makes it from the Ravenous Snake's materials, and it poisons what it hits."""

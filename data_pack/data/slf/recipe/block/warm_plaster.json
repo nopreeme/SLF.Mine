@@ -1,0 +1,1 @@
+{"type": "minecraft:stonecutting", "ingredient": "minecraft:terracotta", "result": {"id": "minecraft:petrified_oak_slab", "count": 1, "components": {"minecraft:item_name": {"text": "Warm Plaster", "color": "white"}, "minecraft:item_model": "slf:block/warm_plaster", "minecraft:block_state": {"type": "double"}, "minecraft:custom_data": {"slf_block": "warm_plaster"}}}}

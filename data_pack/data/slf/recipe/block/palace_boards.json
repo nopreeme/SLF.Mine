@@ -1,0 +1,1 @@
+{"type": "minecraft:stonecutting", "ingredient": "minecraft:mangrove_planks", "result": {"id": "minecraft:petrified_oak_slab", "count": 1, "components": {"minecraft:item_name": {"text": "Palace Boards", "color": "white"}, "minecraft:item_model": "slf:block/palace_boards", "minecraft:block_state": {"type": "double"}, "minecraft:custom_data": {"slf_block": "palace_boards"}}}}

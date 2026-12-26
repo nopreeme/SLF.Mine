@@ -1,0 +1,1 @@
+{"criteria": {"placed": {"trigger": "minecraft:placed_block", "conditions": {"location": [{"condition": "minecraft:match_tool", "predicate": {"predicates": {"minecraft:custom_data": {"slf_block": "timbered_warm_plaster"}}}}]}}}, "rewards": {"function": "slf:block/placed/timbered_warm_plaster"}}

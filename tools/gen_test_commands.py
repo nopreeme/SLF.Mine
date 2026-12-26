@@ -208,6 +208,10 @@ def main():
                                   (("townsman", "Townsman", "gray"), ("townswoman", "Townswoman", "gray"), ("town_guard", "Town Guard", "aqua"), ("merchant", "Merchant", "yellow"), ("adventurer", "Adventurer", "green"), ("child", "Child", "yellow"))]))
     menu.append(row("Rabituza", [run("[Emul]", "aqua", "/function slf:npc/place/emul", "The magician; she waves when you come close"), run("[Vysache]", "gold", "/function slf:npc/place/vysache", "The boss of Rabituza, seated (give him 3 blocks of room)"),
                                  run("[Rabbit]", "gray", "/function slf:npc/place/rabbit", "A resident of Rabituza (one of four looks)")]))
+    menu.append(row("Blocks", [run("[All building blocks]", "white", "/function slf:block/give_all", "A stack of each: roof tiles, plaster, paving, palace boards, paper windows ...")]))
+    look = "In front of you, facing you. It replaces whatever stands there!"
+    menu.append(row("Buildings", [run(f"[{n}]", c, f"/function slf:build/{b}", look) for b, n, c in (("rabbit_house", "House", "red"), ("rabbit_shop", "Shop", "red"), ("round_tower", "Tower", "red"), ("town_gate", "Gate", "red"), ("town_wall", "Wall", "red"), ("rabbit_statue", "Statue", "white"), ("town_house", "Human house", "gold"))]
+                    + [run("[Remove]", "gray", "/function slf:build/remove", "Takes the nearest ready-made building within 16 blocks away")]))
     menu.append(row("Origin", [run("[Origin choice]", "gold", "/function slf:wanderer/origin_menu", "The Average Joe / Wanderer choice (only while you have no origin and are level 1)"),
                                run("[Become Wanderer]", "dark_red", "/function slf:wanderer/become_wanderer", "Skip the warning: Wanderer traits, Dream Penalty, drop into a forest"),
                                run("[Set Firstia inn here]", "yellow", "/function slf:wanderer/set_firstia_inn", "Where Wanderers wake from the dream"),
