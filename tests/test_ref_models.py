@@ -13,9 +13,9 @@ except ImportError:
     numpy = None
 
 
-MOBS = ("vorpal_bunny", "mud_frog", "goblin", "red_hat_goblin", "orc", "ravenous_snake_head", "ravenous_snake_body", "ravenous_snake_tail", "mud_digger")
+MOBS = ("vorpal_bunny", "mud_frog", "goblin", "red_hat_goblin", "orc", "ravenous_snake_head", "ravenous_snake_body", "ravenous_snake_tail", "mud_digger", "lycagon", "wethermon")
 WEAPONS = sorted(p.stem.removesuffix("_icon") for p in BAKED.glob("*_icon.png"))   # only weapons have an icon there
-BOSSES = ("ravenous_snake", "mud_digger")                  # only one of each exists at a time, so it may cost more
+BOSSES = ("ravenous_snake", "mud_digger", "lycagon", "wethermon")                  # only one of each exists at a time, so it may cost more
 
 
 def same(a, b): return a.size == b.size and a.convert("RGBA").tobytes() == b.convert("RGBA").tobytes()
@@ -80,12 +80,12 @@ class InThePack(unittest.TestCase):
             self.assertLessEqual(faces, 800 if f.stem.startswith(BOSSES) else 550 if f.stem.startswith(mobs) else 520, f.name)
 
     def test_bosses_stay_light_as_a_whole(self):
-        for mob in ("mud_digger", "ravenous_snake_head", "ravenous_snake_tail"):
-            self.assertLessEqual(sum(len(e["faces"]) for f in BAKED.glob(f"{mob}_*.json") for e in json.loads(f.read_text())["elements"]), 850, mob)
+        for mob in ("mud_digger", "ravenous_snake_head", "ravenous_snake_tail", "lycagon", "wethermon"):
+            self.assertLessEqual(sum(len(e["faces"]) for f in BAKED.glob(f"{mob}_*.json") if f.stem not in WEAPONS for e in json.loads(f.read_text())["elements"]), 850, mob)
 
     def test_the_pack_has_the_baked_textures(self):
         rp, wp = ROOT / "resource_pack/assets/slf/textures", ROOT / "weapons/java_out/SLF_Weapons_ResourcePack/assets/slf/textures/item"
-        for baked, used in (*((n, rp / f"item/{n}.png") for n in MOBS), ("goblin_axe", rp / "item/goblin_axe_in_hand.png"),
+        for baked, used in (*((n, rp / f"item/{n}.png") for n in MOBS), ("nimbus_fist", rp / "item/fx/nimbus_fist.png"), ("goblin_axe", rp / "item/goblin_axe_in_hand.png"),
                             ("ravenous_serpent_spear", rp / "item/ravenous_serpent_spear_in_hand.png"),
                             ("splitblade_humanoid", rp / "entity/equipment/humanoid/splitblade.png"),
                             *((n, wp / f"{n}.png") for n in WEAPONS if n not in ("goblin_axe", "redcap_axe", "ravenous_serpent_spear"))):

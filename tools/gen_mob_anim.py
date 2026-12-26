@@ -28,7 +28,13 @@ MOBS = {"goblin": {"scale": 0.8, "y": -0.81}, "red_hat_goblin": {"scale": 0.84, 
 # part: the tag of all of a boss's parts (mob/flash); tags: more tags; run: what else happens at a tick of an animation
 BOSSES = {"mud_digger": {"scale": 2.1, "y": 1.05, "z": -1.3, "part": "slf.digger_part", "run": {("dive", 12): "slf:mob/boss/mud_digger/slam", ("attack", 12): "slf:mob/boss/mud_digger/snap"}},
           "ravenous_snake_head": {"scale": 1.5, "y": 2.25, "part": "slf.snake_part", "tags": ["slf.seg0"], "run": {("attack", 12): "slf:mob/boss/ravenous_snake/snap"}},
-          "ravenous_snake_tail": {"scale": 1.5, "y": 2.25, "part": "slf.snake_part", "tags": ["slf.seg8"], "run": {("poison", 18): "slf:mob/boss/ravenous_snake/burst"}}}
+          "ravenous_snake_tail": {"scale": 1.5, "y": 2.25, "part": "slf.snake_part", "tags": ["slf.seg8"], "run": {("poison", 18): "slf:mob/boss/ravenous_snake/burst"}},
+          # bright: bones that glow in the dark; light: how light the rest is at least (0-15), so that a black wolf can be seen at night
+          "lycagon": {"scale": 2.0, "y": 1.0, "z": -1.2, "part": "slf.lycagon_part", "light": 11, "bright": ("eyes", "aura", "pool"),
+                      "run": {("attack", 12): "slf:mob/boss/lycagon/snap", ("howl", 30): "slf:mob/boss/lycagon/howl_hit"}},
+          "wethermon": {"scale": 1.5, "y": 0.75, "z": -0.2, "part": "slf.wethermon_part", "bright": ("eyes",),
+                        "run": {("attack", 12): "slf:mob/boss/wethermon/cut", ("slash", 18): "slf:mob/boss/wethermon/slash_hit", ("fist", 26): "slf:mob/boss/wethermon/fist_hit",
+                                **{("thunder", k): "slf:mob/boss/wethermon/volley" for k in (14, 26, 38, 50)}, ("awaken", 34): "slf:mob/boss/wethermon/awaken_hit"}}}
 COILS = [1.575, 1.71, 1.8, 1.8, 1.68, 1.5, 1.32]           # how thick each of the snake's coils is (seg1-seg7), fullest in the middle
 VERSION = "slf.part3"                                      # bosses from before this look get a new body: raise it with the shapes
 STATES = ("idle", "walk", "attack", "death")               # slf.pose 0-3
@@ -98,7 +104,8 @@ def boss_files(mob, cfg):
     rest = R.pose(rig, "idle", 0); t = head + "# At the boss: its visible body, one item display per bone. The main bone keeps the state (slf.pose, slf.frame).\n"
     for b in bones:
         tags = ",".join(f'"{x}"' for x in [cfg["part"], VERSION, *cfg.get("tags", ()), f"slf.rig_{mob}", f"slf.bone_{b}"] + [f"slf.main_{mob}"] * (b == main))
-        t += f'summon minecraft:item_display ~ ~ ~ {{Tags:[{tags}],item_display:"none",teleport_duration:2,item:{{id:"minecraft:paper",count:1,components:{{"minecraft:item_model":"slf:{mob}_{b}"}}}},transformation:{{{place(rest[b], cfg)},right_rotation:[0f,0f,0f,1f],scale:{nums([cfg["scale"]] * 3)}}}}}\n'
+        lit = 15 if b in cfg.get("bright", ()) else cfg.get("light"); lit = f"brightness:{{sky:15,block:{lit}}}," if lit else ""
+        t += f'summon minecraft:item_display ~ ~ ~ {{Tags:[{tags}],item_display:"none",teleport_duration:2,{lit}item:{{id:"minecraft:paper",count:1,components:{{"minecraft:item_model":"slf:{mob}_{b}"}}}},transformation:{{{place(rest[b], cfg)},right_rotation:[0f,0f,0f,1f],scale:{nums([cfg["scale"]] * 3)}}}}}\n'
     out["body"] = t + f"scoreboard players set @e[tag=slf.main_{mob}] slf.pose 0\nscoreboard players set @e[tag=slf.main_{mob}] slf.frame 0\n"
     for a, an in rig["anims"].items():
         assert all(k % 2 == 0 for s in R.steps(an) for k in s), a; run = {k: f for (n, k), f in cfg.get("run", {}).items() if n == a}

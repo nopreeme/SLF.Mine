@@ -763,8 +763,10 @@ class Bosses(Base):
 
     def test_wethermon_carries_its_blade_and_does_not_drop_its_gear(self):
         S.as_player("function slf:test/mob/boss_wethermon"); S.wait_ticks(3)
-        self.assertIn("slf.wethermon_katana", S.cmd(f"data get entity {self.boss('wethermon')} equipment.mainhand"))
+        # the blade is part of its body; what the skeleton holds can't be seen, and its strength and armour are its own
+        self.assertIn("slf:nothing", S.cmd(f"data get entity {self.boss('wethermon')} equipment.mainhand"))
         self.assertIn("mainhand: 0.0f", S.cmd(f"data get entity {self.boss('wethermon')} drop_chances"))
+        for name, value in (("attack_damage", 23), ("armor", 20), ("armor_toughness", 12)): self.assertIn(f"is {value}.0", S.cmd(f"attribute {self.boss('wethermon')} minecraft:{name} get"), name)
 
     def test_boss_kill_gives_exp_soul_and_opens_the_gate(self):
         self.grant("swordsman"); self.set("slf.exp", 0); self.set("slf.vorpal_soul", 0); self.set("slf.boss_gate", 0); self.set("slf.boss_kills", 0)
@@ -824,6 +826,7 @@ class Bosses(Base):
         S.wait_cycle(); S.cmd("kill @e[type=minecraft:item]"); S.cmd("time set 1000"); S.wait_cycle(); S.wait_ticks(5)
         self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.boss_lycagon]"), "Lycagon stayed after dawn")
         self.assertIn("failed", S.cmd('execute if entity @e[type=minecraft:item,distance=..64]'), "Lycagon dropped loot when it left")
+        self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.lycagon_part]"), "its body stayed behind")
         self.assertTrue(self.wait_for(lambda: any("vanishes with the dawn" in c for c in S.bot.chat_since(mark)), 3), S.bot.chat_since(mark))
 
     def test_night_boss_spawned_by_day_stays_until_after_a_night(self):
@@ -841,6 +844,104 @@ class Bosses(Base):
         self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.boss_wethermon]"))   # Nether only
         self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.boss_ctarnidd]"))    # deep ocean, in the water only
 
+
+
+class Colossi(Base):
+    """Lycagon and Wethermon: their bodies in moving parts, and each special attack: a ring first, a hit inside it, none outside."""
+    LYC, WET = "@e[tag=slf.boss_lycagon,limit=1]", "@e[tag=slf.boss_wethermon,limit=1]"
+
+    def tearDown(self):
+        S.cmd("kill @e[tag=slf.mob]"); S.cmd("kill @e[tag=slf.strike]"); S.wait_ticks(2)
+        for part in ("lycagon", "wethermon"): S.cmd(f"kill @e[tag=slf.{part}_part]")
+        S.cmd(f"gamemode creative {S.player}"); S.cmd(f"effect clear {S.player}"); S.cmd("time set 1000")
+
+    def spawn(self, bid, away):
+        """The boss stands still, away blocks before the player and facing them; its own timer never runs out."""
+        S.platform(); S.cmd("time set 18000"); S.cmd(f"gamemode survival {S.player}"); S.as_player(f"tp @s ~ ~ ~ 0 0")
+        S.as_player(f"execute positioned ~ ~ ~{away} run function slf:mob/boss/{bid}/spawn"); S.cmd("tag @e[tag=slf.boss_new] remove slf.boss_new")
+        boss = f"@e[tag=slf.boss_{bid},limit=1]"
+        S.cmd(f"data merge entity {boss} {{NoAI:1b,Rotation:[180f,0f]}}"); S.cmd(f"scoreboard players set {boss} slf.timer 1000"); S.wait_ticks(3); return boss
+
+    def do(self, boss, name): S.cmd(f"execute as {boss} at @s run function slf:mob/boss/{name}")
+
+    def life(self): return float(re.search(r"([\d.]+)f", S.cmd(f"data get entity {S.player} Health")).group(1))
+
+    def dodge(self, start, ring, wait, step, resist=3):
+        """Starts an attack twice: whoever steps out of the ring (step: where to) is not hit, whoever stays is."""
+        for leave in (True, False):
+            S.cmd(f"effect clear {S.player}"); S.cmd(f"effect give {S.player} instant_health 1 10"); S.cmd(f"effect give {S.player} resistance 20 {resist} true"); S.as_player("tp @s ~ ~ ~ 0 0"); S.wait_ticks(12)
+            before = self.life(); start(); S.wait_ticks(2)
+            self.assertIn("passed", S.cmd(f"execute if entity @e[tag=slf.fx_{ring}]"), f"no {ring}")
+            if leave: S.as_player(f"tp @s {step}")
+            S.wait_ticks(wait)
+            if leave: self.assertGreaterEqual(self.life(), before, f"{ring}: hit outside it"); S.as_player("tp @s " + " ".join("~" if v == "~" else f"~{-int(v[1:])}" for v in step.split()))
+            else: self.assertLess(self.life(), before, f"{ring}: not hit inside it")
+            S.wait_ticks(30)
+
+    def test_bodies_and_one_at_a_time(self):
+        S.platform()
+        for bid, parts in (("lycagon", 16), ("wethermon", 14)):
+            with self.subTest(bid):
+                S.as_player(f"function slf:test/mob/boss_{bid}"); S.wait_ticks(4)
+                self.assertIn(f"Count: {parts}", S.cmd(f"execute if entity @e[tag=slf.{bid}_part]"))
+                self.assertIn("invisibility", S.cmd(f"data get entity @e[tag=slf.boss_{bid},limit=1] active_effects"))
+                S.as_player(f"function slf:mob/boss/{bid}/spawn"); S.wait_ticks(2)
+                self.assertIn("Count: 1", S.cmd(f"execute if entity @e[tag=slf.boss_{bid}]"))
+                S.cmd(f"tag @e[tag=slf.boss_{bid}] remove slf.has_body"); S.cmd(f"kill @e[tag=slf.{bid}_part]"); S.wait_cycle()      # one from before its body
+                self.assertIn(f"Count: {parts}", S.cmd(f"execute if entity @e[tag=slf.{bid}_part]"))
+
+    def test_they_fall_and_are_gone(self):
+        for bid, wait in (("lycagon", 50), ("wethermon", 76)):
+            with self.subTest(bid):
+                boss = self.spawn(bid, 5); S.cmd(f"damage {boss} 100000 minecraft:player_attack by {S.player}"); S.wait_ticks(8)
+                self.assertEqual(S.score("slf.pose", f"@e[tag=slf.main_{bid},limit=1]"), 7, "it does not fall over")
+                S.wait_ticks(wait); self.assertIn("failed", S.cmd(f"execute if entity @e[tag=slf.{bid}_part]"))
+
+    def test_lycagons_howl(self):
+        boss = self.spawn("lycagon", 5); self.dodge(lambda: self.do(boss, "lycagon/howl"), "lycagon_howl_warn", 31, "~ ~ ~-4", resist=0)
+
+    def test_lycagons_howl_holds_you(self):
+        boss = self.spawn("lycagon", 5); self.do(boss, "lycagon/howl"); self.assertTrue(self.wait_for(lambda: "slowness" in S.effects(), 4), "free to walk after the howl")
+
+    def test_lycagon_hunts_as_a_shadow(self):
+        boss = self.spawn("lycagon", 10); S.cmd(f"effect give {S.player} resistance 60 3 true"); before = self.life(); self.do(boss, "lycagon/sink"); S.wait_ticks(5)
+        self.assertIn("1b", S.cmd(f"data get entity {boss} Invulnerable"))                      # can't be hurt as a shadow
+        self.assertTrue(self.wait_for(lambda: "passed" in S.cmd("execute if entity @e[tag=slf.fx_lycagon_pounce_warn]"), 4), "no ring")
+        self.assertIn("passed", S.cmd(f"execute at {S.player} if entity @e[tag=slf.boss_lycagon,distance=..3]"), "it did not come after its target")
+        S.wait_ticks(26); self.assertIn("0b", S.cmd(f"data get entity {boss} Invulnerable")); self.assertLess(self.life(), before, "not hit in the ring")
+
+    def test_lycagons_leap_can_be_dodged(self):
+        boss = self.spawn("lycagon", 8); self.do(boss, "lycagon/sink")
+        self.assertTrue(self.wait_for(lambda: "passed" in S.cmd("execute if entity @e[tag=slf.fx_lycagon_pounce_warn]"), 4)); before = self.life()
+        S.as_player("tp @s ~ ~ ~-5"); S.wait_ticks(21); self.assertGreaterEqual(self.life(), before, "hit outside the ring")
+
+    def test_lycagons_shadow_splits(self):
+        boss = self.spawn("lycagon", 8); S.cmd(f"effect give {S.player} resistance 60 4 true"); S.cmd(f"data merge entity {boss} {{Health:150f}}")
+        self.assertTrue(self.wait_for(lambda: "passed" in S.cmd("execute if entity @e[tag=slf.boss_lycagon,tag=slf.phase2]"), 4), "no second phase")
+        self.do(boss, "lycagon/sink"); self.assertTrue(self.wait_for(lambda: "passed" in S.cmd("execute if entity @e[tag=slf.strike,tag=slf.claws]"), 4), "only one shadow")
+        self.assertTrue(self.wait_for(lambda: "failed" in S.cmd("execute if entity @e[tag=slf.strike]"), 4), "marks stay behind")
+
+    def test_wind_slash(self):
+        boss = self.spawn("wethermon", 8); self.dodge(lambda: self.do(boss, "wethermon/slash"), "wethermon_slash_warn", 22, "~3 ~ ~")
+
+    def test_nimbus_fist_is_safe_behind_him(self):
+        boss = self.spawn("wethermon", 4); self.dodge(lambda: self.do(boss, "wethermon/fist"), "wethermon_fist_warn", 30, "~ ~ ~7")
+
+    def test_thunderclap_strikes_where_you_stood(self):
+        boss = self.spawn("wethermon", 12); main = "@e[tag=slf.main_wethermon,limit=1]"
+        self.dodge(lambda: S.as_player('function slf:mob/boss/strike/place {kind:"bolt",by:"wethermon",x:0,z:0}'), "wethermon_bolt_warn", 20, "~4 ~ ~")
+        self.do(boss, "wethermon/thunder"); S.wait_ticks(18); self.assertEqual(S.score("slf.pose", main), 4)
+        self.assertIn("passed", S.cmd(f"execute at {S.player} if entity @e[tag=slf.strike,distance=..2]"), "no ring under the player")
+        S.wait_ticks(70); self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.strike]")); self.assertNotEqual(S.score("slf.pose", main), 4)
+        self.assertNotIn("1b", S.cmd(f"data get entity {boss} NoAI"))                              # he moves again
+
+    def test_wethermon_wakes_at_low_health(self):
+        boss = self.spawn("wethermon", 5); S.cmd(f"effect give {S.player} resistance 60 3 true"); before = self.life(); S.cmd(f"data merge entity {boss} {{Health:140f}}")
+        self.assertTrue(self.wait_for(lambda: S.score("slf.pose", "@e[tag=slf.main_wethermon,limit=1]") == 6, 4), "he never wakes")
+        S.wait_ticks(40); self.assertLess(self.life(), before, "no shock wave")
+        S.cmd(f"scoreboard players set {boss} slf.timer 1")
+        self.assertTrue(self.wait_for(lambda: S.score("slf.pose", "@e[tag=slf.main_wethermon,limit=1]") in (3, 4, 5), 5), "no technique after waking")
+        self.assertEqual(S.score("slf.timer", boss), 1, "no faster than before")
 
 
 class Goblins(Base):

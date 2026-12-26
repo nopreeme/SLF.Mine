@@ -17,6 +17,9 @@ execute as @a[tag=slf.mob_kill] run function slf:mob/kill_process
 execute if entity @e[tag=slf.boss,limit=1] run function slf:mob/boss/bars
 execute if entity @e[tag=slf.snake_part,limit=1] run function slf:mob/boss/ravenous_snake/tick
 execute if entity @e[tag=slf.digger_part,limit=1] run function slf:mob/boss/mud_digger/tick
+execute if entity @e[tag=slf.lycagon_part,limit=1] run function slf:mob/boss/lycagon/tick
+execute if entity @e[tag=slf.wethermon_part,limit=1] run function slf:mob/boss/wethermon/tick
+execute if entity @e[tag=slf.strike,limit=1] run function slf:mob/boss/strike/tick
 execute if entity @e[tag=slf.mob_body,limit=1] run function slf:mob/body/tick
 execute as @e[tag=slf.flash_mob] run function slf:mob/flash/check
 execute if entity @e[tag=slf.fx,limit=1] run function slf:fx/tick

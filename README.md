@@ -342,15 +342,27 @@ player's level fit. One of each exists at a time; each shows a boss bar within 6
 Killing one gives its level in EXP **+ 2,400** and counts as a Knight Trial. Meeting one gives 20 stat points and
 defeating one gives 200 (see [Stat points](#stat-points)).
 
-Their bodies are **stand-ins**: a data pack can only reshape vanilla creatures, so each Colossus borrows the
-closest one until it gets a proper model.
+**Wethermon and Lycagon have 3D bodies** of their own, in moving parts, and fight with the techniques described below.
+Ctarnidd and Siegwurm still have **stand-ins**: a resized vanilla creature until they get a proper model.
 
-| Colossus | Appears | Player level | Level | Stand-in body | Drops (from the series) |
+| Colossus | Appears | Player level | Level | Body | Drops (from the series) |
 |---|---|---|---|---|---|
 | **Ctarnidd of the Abyss** | Swimming in a deep ocean | 40+ | 110 | Giant elder guardian | Tome of Truth: Abyss Edition and Abyssal Warning Bell (everyone who fought); one of Ctarnidd's eight grails each (planned) |
-| **Lycagon the Nightslayer** | Open sky at night | 50+ | 115 | Giant black wolf, always hunting | Lycagon's Fang |
+| **Lycagon the Nightslayer** | Open sky at night | 50+ | 115 | 3D: a black wolf with a burning violet back, always hunting | Lycagon's Fang |
 | **Siegwurm the Sky Ruler** | Open sky above y=150 | 55+ | 120 | Giant ghast | — |
-| **Wethermon the Tombguard** | The Nether | 60+ | 125 | Wither skeleton | Tome of Truth: The Tombguard and the Inventoria Key (everyone who fought); the Seiten Skillbook, the Non-Standard Ether Reactor and the Brooch of Faraway Prayer |
+| **Wethermon the Tombguard** | The Nether | 60+ | 125 | 3D: a horned, armoured swordsman | Tome of Truth: The Tombguard and the Inventoria Key (everyone who fought); the Seiten Skillbook, the Non-Standard Ether Reactor and the Brooch of Faraway Prayer |
+
+**How they fight.** Red on the ground shows where a hit will land: leave it before it fills up. Damage is before armour.
+
+| Attack | What happens | How to avoid it |
+|---|---|---|
+| Lycagon: **Shadow** | It melts into its own shadow (it can't be hurt), comes after you, and leaps out: 22 damage | Leave the 3-block ring within a second |
+| Lycagon: **Terrorizing Howl** | 4 damage, and you can't move for 2 seconds | Be more than 7 blocks away within 1.5 seconds |
+| Lycagon below 40% health | Its shadow splits: with each leap, claws come out of the ground under the other players and in random places, 14 damage each | Watch for the small rings |
+| Wethermon: **Wind Slash** | A crescent of wind runs 11 blocks straight ahead: 26 damage | Step aside |
+| Wethermon: **Nimbus Fist** | A hand of cloud razes the half circle before him: 28 damage, and you are thrown | Get behind him |
+| Wethermon: **Thunderclap** | Four times, lightning strikes where each player stands and around him: 16 damage | Keep moving |
+| Wethermon below 30% health: **Clear Sky Conquest** | A shock wave (18 damage within 8 blocks), then hardly a pause between techniques | Step back when he kneels |
 
 Lycagon leaves at dawn without dropping anything. The vanilla bosses still count as boss kills too.
 
@@ -596,8 +608,8 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_test_commands.py` | Give commands, kits, class setups and the test menu |
 | `tools/gen_item_docs.py` | `ITEMS.md` |
 | `tools/gen_mob_models.py` | Mob bodies and heads, and the newer item icons |
-| `tools/gen_mob_anim.py` | Smooth mob movement (`mob/rig`), from the `"rig"` part of a mob's file in `tools/ref_models`. Goblins, Redcaps, orcs, the Mud Digger and the Ravenous Snake |
-| `tools/gen_effects.py` | Attack effects (`slf:fx/*`): warning rings, cracks, shock waves, splashes, poison pools |
+| `tools/gen_mob_anim.py` | Smooth mob movement (`mob/rig`), from the `"rig"` part of a mob's file in `tools/ref_models`. Goblins, Redcaps, orcs, the Mud Digger, the Ravenous Snake, Lycagon and Wethermon |
+| `tools/gen_effects.py` | Attack effects (`slf:fx/*`): warning rings, cracks, shock waves, splashes, poison pools, lightning, wind, claws |
 | `tools/gen_weapon_models.py` | The main pack's weapons: 3D in the hand, an icon in the inventory |
 | `tools/ref_models/*.json` | Every weapon, mob and armour set drawn for the packs, from reference art where there is any. Baked by the `minecraft-model` skill (`.claude/skills/minecraft-model/SKILL.md`) into `tools/ref_models/baked`, where the generators above and below pick them up |
 | `tools/gen_skill_passives.py` | Skill bonuses and `SKILL_EFFECTS.md` |
@@ -639,7 +651,7 @@ Described in the design or the lore, but not built yet:
 - **Race conversion** in the Altar of Awakening's lower floor (elf, fishfolk, beastfolk, birdfolk, insectfolk,
   dwarf, giant), each with its own stat boost
 - **Goldhuneenay the Inexhaustible**, **the Orchestra of the Doom Echo** and **Vysache the Undying**
-- Ctarnidd's grails, and real models for the Colossi in place of the stand-ins
+- Ctarnidd's grails, and real models for Ctarnidd and Siegwurm in place of the stand-ins
 - **Shop armour from the series:** the Mercenary's Helm (傭兵の兜), the Snakeskin set (蛇革) and the Hard Chain set,
   and the Stone Shield
 - **Crescent Blade** (formerly Bilac's Crescent Blade) sold in a shop in another town

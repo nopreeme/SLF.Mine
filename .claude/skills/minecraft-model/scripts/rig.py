@@ -6,6 +6,8 @@ glides it from one position to the next instead of swapping whole bodies.
 A spec with "rig" is built by mobmodel.py as one model per bone, its pivot in the middle of the model:
   "bones": {name: {"pivot": [x, y, z], "parent": bone, "parts": [part names], "group": the group it replaces}}
      "center": [x, y, z] when the part is too long to have its pivot in the middle of its model (which reaches 24 units each way).
+     "joint": [x, y, z] when the part is drawn somewhere else than it sits (a long tail, drawn lying down): the point of its
+     parent, as the parent is drawn, where its pivot goes.
      Without "group" the bone keeps the angle its groups have in the spec, and its keys turn it from there.
      The first bone takes every part no other bone names. A bone with "parts": [] only carries others (the root).
   "view": [width, height, middle height] of the film strips, for something bigger than a goblin.
@@ -50,7 +52,7 @@ def pose(rig, name, t):
     def place(b):
         if b in out: return out[b]
         v = rig["bones"][b]; o = np.array(v["pivot"], float); R, m = turn(*at(anim, b, t)), at(anim, b + ".move", t)
-        if v.get("parent"): PR, pp = place(v["parent"]); out[b] = (PR @ R, pp + PR @ (o - np.array(rig["bones"][v["parent"]]["pivot"], float) + m))
+        if v.get("parent"): PR, pp = place(v["parent"]); out[b] = (PR @ R, pp + PR @ (np.array(v.get("joint", o), float) - np.array(rig["bones"][v["parent"]]["pivot"], float) + m))
         else: out[b] = (R, o + m)
         return out[b]
     for b in rig["bones"]: place(b)

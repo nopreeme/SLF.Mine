@@ -4,6 +4,8 @@ execute if score @s slf.hurt matches 0 run tag @s remove slf.flashing
 # Goblins, Redcap Goblins, orcs, Vorpal Bunnies and Mud Frogs: their body rides them (mob/body).
 $execute on passengers if entity @s[tag=slf.mob_body] run item modify entity @s contents slf:mob/$(modifier)
 $execute on passengers if entity @s[tag=slf.mob_bone] run item modify entity @s contents slf:mob/$(modifier)
-# The Ravenous Snake and the Mud Digger: their parts follow them.
+# The bosses: their parts follow them.
 $execute if entity @s[tag=slf.snake] run item modify entity @e[tag=slf.snake_part] contents slf:mob/$(modifier)
 $execute if entity @s[tag=slf.mud_digger] run item modify entity @e[tag=slf.digger_part] contents slf:mob/$(modifier)
+$execute if entity @s[tag=slf.boss_lycagon] run item modify entity @e[tag=slf.lycagon_part] contents slf:mob/$(modifier)
+$execute if entity @s[tag=slf.boss_wethermon] run item modify entity @e[tag=slf.wethermon_part] contents slf:mob/$(modifier)

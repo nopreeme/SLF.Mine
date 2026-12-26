@@ -226,7 +226,7 @@ def build(spec):
         if not on.any() or buried(P[on] + nf * 0.02, g, i): return
         c = np.zeros((w * h, 4), np.uint8); c[:, :3] = shade(P, nf, p, i, nrm, grp == str(g)); c[:, 3] = 255 * on
         l, u_ = [round(float(q), 3) for q in a], [round(float(q), 3) for q in b]
-        assert min(l) >= -16 and max(u_) <= 32, (p["name"], l, u_)
+        assert rig or min(l) >= -16 and max(u_) <= 32, (p["name"], l, u_)     # (a rig: each bone is checked by itself)
         l[ax] = u_[ax] = (u_ if sg > 0 else l)[ax]; els.append({"from": l, "to": u_, "faces": {name: {"_c": c.reshape(h, w, 4)}}, "_g": (g, bone[i])})
     done = set()
     for g, i, a, b, nrm in allb:

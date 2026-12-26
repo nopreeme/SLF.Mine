@@ -7,8 +7,9 @@ An effect is a few item displays (tag slf.fx), each one flat drawing or splash t
 It faces the way the command faces (a pitch tilts it). slf:fx/tick (skills/tick) moves them on; the player's game glides between the steps.
 
 SHAPES are the drawings, EFFECTS what happens when. A layer of an effect:
-  (shape, height above the ground, [(tick, glide ticks, radius or (radius, height), turned by degrees), ...], life, bright)
-The first step is how it looks when it appears. bright: glows in the dark.
+  (shape, height above the ground, [(tick, glide ticks, size, turned by degrees, moved by (left, up, forward)), ...], life, bright)
+size: a radius, (radius, height) or (half width, height, half length). The first step is how it looks when it appears; a step without
+a move keeps the last one. bright: glows in the dark. The top of a flat drawing points the way the command faces.
 Run: python tools/gen_effects.py (needs numpy)
 """
 import json, math, shutil
@@ -25,6 +26,9 @@ MUD = [rgb(c) for c in ("#2a1c1a", "#4a3226", "#6f4d33", "#96704a", "#c4a06c")]
 OOZE = [rgb(c) for c in ("#2c0f45", "#571f86", "#8a35c0", "#bd62ea", "#eab0ff")]
 RED = [rgb(c) for c in ("#5c0a1c", "#a3142a", "#e0303a", "#ff6a55", "#ffc2a0")]
 WHITE = [rgb(c) for c in ("#8fb4d8", "#bcd8ee", "#e4f3fb", "#ffffff", "#ffffff")]
+AIR = [rgb(c) for c in ("#54789a", "#86abc6", "#bcd8e8", "#eaf6fb", "#ffffff")]
+BOLT = [rgb(c) for c in ("#143c86", "#2b7be0", "#5fc4ff", "#c4f0ff", "#ffffff")]
+NIGHT = [rgb(c) for c in ("#0a0514", "#250c40", "#55198a", "#b437e2", "#f0a0ff")]
 DARK = [rgb(c) for c in ("#0d0a12", "#17111a", "#221920", "#4a3226", "#96704a")]
 
 
@@ -111,15 +115,86 @@ def spikes(pal, n=64, seed=2):
     return paint(mask, lv, pal)
 
 
+def warn_line(pal, w=52, n=200):
+    """The danger of a straight cut: a lane with a bright edge and arrowheads running along it. Returns the edge and the fill."""
+    y, x = np.mgrid[0:n, 0:w]; e = np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, n - 1 - y)); s = np.abs(x + 0.5 - w / 2); a = (n - y) % 34 + s * 0.8; rim = e < 3; arrow = (e > 6) & (a > 20) & (a < 26) & (s < 15)
+    return paint(rim | arrow, np.where(rim, np.where(e < 1, 2, 3), 4), pal), paint(np.ones((n, w), bool), np.where(e < 3, 3, 2), pal, 84)
+
+
+def warn_half(pal, n=160):
+    """The danger of a blow to the front: the half of a disc that lies before the attacker."""
+    d, a = grid(n); y = np.mgrid[0:n, 0:n][0] + 0.5 - n / 2; px = 2 / n; inner = (d < 1) & (y < 0); rim = inner & ((d > 1 - 3.2 * px) | (y > -3.2)); s = np.abs((a / (math.pi / 5) + 0.5) % 1 - 0.5) * 2 * (math.pi / 10)
+    arrow = inner & (d > 0.66) & (d < 0.8) & (np.abs(d - 0.66 - (0.12 - s * d * 1.1)) < 0.035)
+    return paint(rim | arrow, np.where(rim, 3, 4), pal), paint(inner, np.where(rim, 3, 2), pal, 84)
+
+
+def crescent(pal, n=128, thick=0.3):
+    """The wind of a cut: a wide sickle flying forwards (up in the drawing), bright in front, torn behind."""
+    d, a = grid(n); t = (a + math.pi / 2) / 1.25; w = thick * np.cos(np.clip(t, -1, 1) * math.pi / 2) ** 0.7; k = (0.97 - d) / np.maximum(w, 1e-6)       # 0 at the front edge, 1 at the back
+    body = (np.abs(t) < 1) & (k > 0) & (k < 1); tail = (np.abs(t) < 0.8) & (k >= 1) & (k < 1.9) & (np.sin(a * 46) > 0.1 + (k - 1) * 0.9)
+    return paint(body | tail, np.where(tail, 1, np.where(k < 0.3, 4, np.where(k < 0.6, 3, 2))), pal)
+
+
+def scar(n=160, w=20, seed=8):
+    """The straight cut a blade leaves in the ground."""
+    r = np.random.default_rng(seed); y, x = np.mgrid[0:n, 0:w] + 0.5; bend = np.interp(y[:, 0], np.linspace(0, n, 12), r.uniform(-1.8, 1.8, 12)); half = 3.4 * np.sin(np.clip(y / n, 0, 1) * math.pi) ** 0.5; k = np.abs(x - w / 2 - bend[:, None]) - half
+    return paint(k < 1.6, np.where(k < -1.4, 0, np.where(k < 0, 1, 3)), DARK)
+
+
+def lightning(pal, n=192, w=64, seed=1):
+    """A bolt from the sky with a few branches; the ground is the lower edge."""
+    r = np.random.default_rng(seed); y, x = np.mgrid[0:n, 0:w] + 0.5; near = np.full((n, w), 9.0)
+    def run(x0, y0, y1, drift, wide):
+        nonlocal near
+        while y0 < y1:
+            step = r.uniform(9, 19); u, v = x0 + r.choice((-1, 1)) * r.uniform(3, 9) + drift, min(y1, y0 + step); u = min(max(u, 7), w - 7) if v < y1 or wide < 2 else w / 2
+            a, b = np.array([x0, y0]), np.array([u - x0, v - y0]); t = np.clip(((x - a[0]) * b[0] + (y - a[1]) * b[1]) / (b @ b), 0, 1); near = np.minimum(near, np.hypot(x - a[0] - t * b[0], y - a[1] - t * b[1]) / wide)
+            if wide > 2 and r.random() < 0.3: run(u, v, min(n, v + r.uniform(20, 46)), r.choice((-1, 1)) * 5, 1.3)
+            x0, y0 = u, v
+    run(w / 2, 0, n, 0, 2.9); return paint(near < 1.5, np.where(near < 0.5, 4, np.where(near < 0.85, 3, np.where(near < 1.15, 2, 1))), pal)
+
+
+def claw_marks(pal, n=96):
+    """Three slashes side by side, from the upper right to the lower left."""
+    y, x = (np.mgrid[0:n, 0:n] + 0.5) / (n / 2) - 1; out = np.zeros((n, n), bool); lv = np.zeros((n, n)); u, v = (x - y) * 0.7071, (x + y) * 0.7071
+    for at, long, wide in ((-0.42, 0.82, 0.1), (0, 1.0, 0.13), (0.42, 0.8, 0.1)):
+        t = u / long; k = np.abs(v - at - 0.16 * (t * t - 0.4)) / np.maximum(wide * (1 - t * t), 1e-6); m = (np.abs(t) < 1) & (k < 1); out |= m; lv = np.where(m, np.where(k < 0.42, 4, np.where(k < 0.75, 3, 2)), lv)
+    return paint(out, lv, pal)
+
+
+def cut_mark(pal, n=112):
+    """One long bent stroke of a sword, from the upper right to the lower left."""
+    y, x = (np.mgrid[0:n, 0:n] + 0.5) / (n / 2) - 1; u, v = (x - y) * 0.7071, (x + y) * 0.7071; t = u / 1.15; k = (v + 0.42 * (t * t) - 0.2) / np.maximum(0.2 * (1 - t * t), 1e-6); m = (np.abs(t) < 1) & (np.abs(k) < 1)
+    return paint(m, np.where(k > 0.45, 4, np.where(k > -0.1, 3, np.where(k > -0.6, 2, 1))), pal)
+
+
 FLAT = {"warn": warn_ring(RED), "warn_fill": warn_fill(RED), "ooze_warn": warn_ring(OOZE), "ooze_fill": warn_fill(OOZE), "shock_mud": shock(MUD), "shock_ooze": shock(OOZE),
-        "cracks": cracks(), "cracks_thin": cracks(thin=0.62), "puddle": puddle(OOZE), "puddle_2": puddle(OOZE, turn=1.6), "dashes": dashes(WHITE)}
-SPLASH = {"splash_mud": spikes(MUD), "splash_ooze": spikes(OOZE)}
+        "cracks": cracks(), "cracks_thin": cracks(thin=0.62), "puddle": puddle(OOZE), "puddle_2": puddle(OOZE, turn=1.6), "dashes": dashes(WHITE), "warn_half": warn_half(RED)[0], "warn_half_fill": warn_half(RED)[1], "warn_line": warn_line(RED)[0], "warn_line_fill": warn_line(RED)[1],
+        "shock_air": shock(AIR), "shock_bolt": shock(BOLT), "shock_night": shock(NIGHT), "scar": scar()}
+SPLASH = {"splash_mud": spikes(MUD), "splash_ooze": spikes(OOZE), "splash_night": spikes(NIGHT)}
+STAND = {"claws": claw_marks(NIGHT), "cut": cut_mark(AIR)}                       # upright, facing the way the command faces
+OTHER = {"wind": crescent(AIR), "bolt": lightning(BOLT), "bolt_2": lightning(BOLT, seed=6)}
+BAKED = ("nimbus_fist",)                                                        # a model from tools/ref_models
 
 
 def flat_model(name):
     """Lies on the ground, 2 blocks across: scale 1 = radius 1. Seen from below too."""
     return {"textures": {"0": f"slf:item/fx/{name}", "particle": f"slf:item/fx/{name}"}, "elements": [{"from": [-8, 8, -8], "to": [24, 8, 24], "shade": False,
             "faces": {"up": {"uv": [0, 0, 16, 16], "texture": "#0"}, "down": {"uv": [0, 16, 16, 0], "texture": "#0"}}}]}
+
+
+def stand_model(name):
+    return {"textures": {"0": f"slf:item/fx/{name}", "particle": f"slf:item/fx/{name}"}, "elements": [{"from": [-8, -8, 8], "to": [24, 24, 8], "shade": False,
+            "faces": {"south": {"uv": [16, 0, 0, 16], "texture": "#0"}, "north": {"uv": [0, 0, 16, 16], "texture": "#0"}}}]}
+
+
+def other_model(name):
+    """The flying wind: two sickles crossed like an X, so that it shows from every side. Lightning: four sheets back to back,
+    standing on the ground, 1 block high. The game shades a sheet by the side it faces, so they lean back until they count as facing up (full light)."""
+    tex = {"0": f"slf:item/fx/{name}", "particle": f"slf:item/fx/{name}"}
+    if name == "wind": return {"textures": tex, "elements": [{**flat_model(name)["elements"][0], "rotation": {"origin": [8, 8, 8], "axis": "z", "angle": a}} for a in (-32, 32)]}
+    return {"textures": tex, "elements": [{"from": a, "to": b, "shade": False, "rotation": {"origin": [8, 8, 8], "axis": axis, "angle": turn}, "faces": {face: {"uv": [0, 0, 16, 16], "texture": "#0"}}}
+                                          for face, axis, turn, a, b in (("south", "x", -46, [-4, 8, 8], [20, 32, 8]), ("north", "x", 46, [-4, 8, 8], [20, 32, 8]), ("east", "z", 46, [8, 8, -4], [8, 32, 20]), ("west", "z", -46, [8, 8, -4], [8, 32, 20]))]}
 
 
 def splash_model(name):
@@ -147,11 +222,37 @@ def warning(r, ticks, ring="warn", fill="warn_fill"):
     return [(ring, 0.07, [(0, 0, r * .35, 0), (1, 5, r, 25), (6, ticks - 6, r, 70)], ticks + 4, True), (fill, 0.05, [(0, 0, 0.05, 0), (1, ticks - 1, r, 0)], ticks + 4, True)]
 
 
+def bolt():
+    """Lightning strikes: two shapes flickering, a ring of sparks and a burnt crack."""
+    out = [(f"bolt{v}", 0, [(0, 0, (1.1, 9), a), (t, 0, (0.01, 9), a), (t + 2, 0, (w, 9), a + 60), (t + 4, 0, (0.01, 9), a)], t + 5, True) for v, a, t, w in (("", 10, 3, .8), ("_2", 55, 5, 1.0))]
+    return out + [("shock_bolt", 0.12, [(0, 0, .5, 0), (1, 5, 2.6, 40)], 7, True), ("shock_bolt", 0.09, [(0, 0, .2, 90), (3, 6, 2.0, 60)], 10, True), ("cracks", 0.03, [(0, 0, .3, 0), (1, 2, 1.5, 0)], 40, False), ("cracks_thin", 0.03, [(0, 0, 0.01, 0), (39, 0, 1.5, 0)], 55, False)]
+
+
 EFFECTS = {
     "digger_warn": warning(3, 20), "digger_burst": burst("mud", 3), "digger_slam": burst("mud", 2.2, deep=.7),
     "digger_quake": [("shock_mud", 0.12, [(0, 0, 1, 0), (1, 16, 18, 30)], 18, False), ("shock_mud", 0.10, [(0, 0, .5, 100), (5, 16, 15, 70)], 22, False), ("cracks", 0.04, [(0, 0, 1, 50), (1, 5, 7, 50)], 70, False)],
     "digger_grip": [("cracks", 0.04, [(0, 0, .2, 0), (1, 3, 1.3, 0)], 60, False), ("splash_mud", 0, [(0, 0, (.3, .05), 0), (1, 3, (.6, .9), 0), (50, 8, (.7, .02), 0)], 60, False)],
     "snap": [("dashes", 0, [(0, 0, .7, 0), (1, 4, 2.3, 75), (5, 3, 2.6, 95)], 8, True)],
+    # Wethermon: Wind Slash (a lane 2.6 wide and 11 long), Thunderclap (one bolt), Nimbus Fist (the half circle before him), Clear Sky Conquest
+    "wethermon_cut": [("cut", 0, [(0, 0, .5, 0, (0, 0, -.3)), (1, 3, 1.9, 0, (0, 0, .5)), (5, 3, (.05, 2.1), 0, (0, 0, .8))], 8, True)],
+    "wethermon_slash_warn": [("warn_line", 0.07, [(0, 0, (1.3, 1, .4), 0, (0, 0, .6)), (1, 6, (1.3, 1, 5.5), 0, (0, 0, 5.5))], 20, True), ("warn_line_fill", 0.05, [(0, 0, (1.3, 1, .05), 0, (0, 0, .1)), (1, 16, (1.3, 1, 5.5), 0, (0, 0, 5.5))], 20, True)],
+    "wethermon_slash": [("wind", 1.5, [(0, 0, 1, 0, (0, 0, .5)), (1, 7, (2.1, 2.1, 1.7), 0, (0, 0, 11)), (8, 4, (.05, .05, .4), 0, (0, 0, 14))], 12, True), ("wind", 1.3, [(0, 0, .7, 0, (0, 0, -.5)), (2, 8, (1.5, 1.6, 1.4), 0, (0, 0, 9.5)), (10, 3, (.05, .05, .4), 0, (0, 0, 11))], 13, True),
+                        ("shock_air", 0.10, [(0, 0, .5, 0, (0, 0, .8)), (1, 6, 2.8, 30)], 8, True), ("scar", 0.04, [(0, 0, (.45, 1, .3), 0, (0, 0, 1)), (1, 6, (.45, 1, 5.2), 0, (0, 0, 5.8)), (30, 10, (.01, 1, 5.2), 0)], 42, False)],
+    "wethermon_bolt_warn": warning(1.8, 16), "wethermon_bolt": bolt(),
+    "wethermon_fist_warn": [("warn_half", 0.07, [(0, 0, 2.4, 0), (1, 6, 6.5, 0)], 28, True), ("warn_half_fill", 0.05, [(0, 0, .05, 0), (1, 24, 6.5, 0)], 28, True)],
+    "wethermon_fist": [("nimbus_fist", 1.6, [(0, 0, .8, 180, (-.2, 0, .8)), (1, 5, 4.4, 180, (0, .3, 4.6)), (6, 7, 4.8, 180, (0, .4, 5.6)), (13, 5, .05, 180, (0, .8, 7))], 18, True), ("shock_air", 0.12, [(0, 0, .8, 0, (0, 0, 1)), (1, 8, 7.5, 40, (0, 0, 3))], 10, True),
+                       ("shock_air", 0.09, [(0, 0, .3, 90, (0, 0, 1)), (4, 8, 5.5, 60, (0, 0, 4))], 13, True), ("cracks", 0.04, [(0, 0, .5, 20, (0, 0, 3.4)), (1, 4, 3.6, 20)], 70, False)],
+    "wethermon_awaken_warn": warning(8, 34),
+    "wethermon_awaken": [("shock_bolt", 0.12, [(0, 0, 1, 0), (1, 10, 11, 30)], 12, True), ("shock_air", 0.10, [(0, 0, .5, 90), (4, 10, 9.5, 60)], 15, True), ("cracks", 0.04, [(0, 0, 1, 50), (1, 5, 5, 50)], 80, False)],
+    # Lycagon: its bite, the howl, melting into its shadow, bursting out of it, and the claws of its shadows
+    "lycagon_bite": [("claws", 0, [(0, 0, .5, 0, (0, .3, 0)), (1, 3, 1.5, 0, (0, 0, .3)), (5, 3, (.05, 1.7), 0, (0, -.2, .5))], 8, True)],
+    "lycagon_howl_warn": warning(7, 30),
+    "lycagon_howl": [("shock_night", 0.10 + 0.02 * i, [(0, 0, .1, 60 * i), (1 + 4 * i, 9, 9 - i, 60 * i + 30)], 11 + 4 * i, True) for i in range(3)],
+    "lycagon_sink": [("splash_night", 0, [(0, 0, (1.4, .05), 0), (2, 4, (2.2, 1.5), 6), (8, 6, (.6, .02), 30)], 15, True)],
+    "lycagon_pounce_warn": warning(3, 20), "lycagon_pounce": [(a, b, c, d, a != "cracks" and a != "cracks_thin") for a, b, c, d, _ in burst("night", 3)],
+    "lycagon_claws_warn": warning(2, 20),
+    "lycagon_claws": [("claws", 1.2, [(0, 0, .6, 0, (0, .8, 0)), (1, 3, 1.9, 0, (0, .2, 0)), (6, 3, (.05, 2.1), 0, (0, 0, 0))], 9, True), ("claws", 1.2, [(0, 0, .6, 90, (0, .8, 0)), (2, 3, 1.7, 90, (0, .2, 0)), (7, 3, (.05, 1.9), 90, (0, 0, 0))], 10, True),
+                      ("splash_night", 0, [(0, 0, (.8, .05), 0), (1, 3, (1.7, 1.5), 6), (5, 6, (2.0, .02), 12)], 12, True), ("shock_night", 0.1, [(0, 0, .3, 0), (1, 6, 2.8, 40)], 8, True)],
     "snake_warn": warning(3.5, 18, "ooze_warn", "ooze_fill"),
     "snake_burst": burst("ooze", 3, crack=False, deep=.8) + [("puddle", 0.04, [(0, 0, .3, 0), (1, 5, 3.6, 10), (10, 100, 3.6, 35), (112, 10, .05, 40)], 122, True)],
 }
@@ -161,7 +262,16 @@ def nums(v): return "[" + ",".join(f"{round(x, 4) + 0:g}f" for x in v) + "]"
 
 
 def look(size, deg):
-    w, h = size if isinstance(size, tuple) else (size, 1); a = math.radians(deg) / 2; return f"left_rotation:{nums((0, math.sin(a), 0, math.cos(a)))},scale:{nums((w, h, w))}"
+    w, h, d = size if isinstance(size, tuple) and len(size) == 3 else (*size, size[0]) if isinstance(size, tuple) else (size, 1, size); a = math.radians(deg) / 2
+    return f"left_rotation:{nums((0, math.sin(a), 0, math.cos(a)))},scale:{nums((w, h, d))}"
+
+
+def moved(keys):
+    """Every step as (tick, glide, transformation): what a step does not say about its place stays."""
+    out, at, solid = [], (0, 0, 0), any(len(k) > 4 for k in keys)
+    for k, g, size, deg, *m in keys:
+        at = m[0] if m else at; out.append((k, g, (f"translation:{nums(at)}," if solid else "") + look(size, deg)))
+    return out
 
 
 def functions():
@@ -169,10 +279,12 @@ def functions():
     for name, layers in EFFECTS.items():
         t = HEAD + "# Here, facing the way the command faces.\n"
         for i, (shape, up, keys, life, bright) in enumerate(layers):
-            tag = f"slf.fx_{name}_{i}"; assert shape in FLAT or shape in SPLASH, shape
+            tag = f"slf.fx_{name}_{i}"; assert shape in {**FLAT, **SPLASH, **STAND, **OTHER} or shape in BAKED, shape
+            if shape in STAND or shape in BAKED or shape == "wind": keys = [(k, g, (v, v, v) if not isinstance(v, tuple) else v, *m) for k, g, v, *m in keys]
+            first, *rest = moved(keys); start = first[2] if "translation" in first[2] else "translation:[0f,0f,0f]," + first[2]
             t += f'summon minecraft:item_display ~ ~{up} ~ {{Tags:["slf.fx","slf.fx_new","slf.fx_{name}","{tag}"],item_display:"none",item:{{id:"minecraft:paper",count:1,components:{{"minecraft:item_model":"slf:fx/{shape}"}}}},' + ("brightness:{sky:15,block:15}," if bright else "") \
-                + f"transformation:{{translation:[0f,0f,0f],right_rotation:[0f,0f,0f,1f],{look(*keys[0][2:])}}}}}\n"
-            body = "".join(f"execute if score @s slf.frame matches {k} run data merge entity @s {{start_interpolation:0,interpolation_duration:{g},transformation:{{{look(s, d)}}}}}\n" for k, g, s, d in keys[1:])
+                + f"transformation:{{right_rotation:[0f,0f,0f,1f],{start}}}}}\n"
+            body = "".join(f"execute if score @s slf.frame matches {k} run data merge entity @s {{start_interpolation:0,interpolation_duration:{g},transformation:{{{how}}}}}\n" for k, g, how in rest)
             if shape == "puddle": body += "".join(f'execute if score @s slf.frame matches {k} run data modify entity @s item.components."minecraft:item_model" set value "slf:fx/puddle{"_2" if j % 2 == 0 else ""}"\n' for j, k in enumerate(range(12, 110, 14)))
             out[f"{name}/{i}"] = HEAD + body + f"execute if score @s slf.frame matches {life}.. run kill @s\n"; step.append(f"execute if entity @s[tag={tag}] run return run function slf:fx/{name}/{i}\n")
         out[name] = t + "execute as @e[tag=slf.fx_new] run function slf:fx/new\n"
@@ -185,11 +297,14 @@ def functions():
 def main():
     for d in (RP / "models" / "item" / "fx", RP / "items" / "fx", FN): shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True)
     (RP / "textures" / "item" / "fx").mkdir(parents=True, exist_ok=True)
-    for name, im in {**FLAT, **SPLASH}.items():
+    for name in BAKED:
+        src = ROOT / "tools" / "ref_models" / "baked" / name; save_png(Image.open(src.with_suffix(".png")).convert("RGBA"), RP / "textures" / "item" / "fx" / f"{name}.png"); (RP / "models" / "item" / "fx" / f"{name}.json").write_bytes(src.with_suffix(".json").read_bytes())
+        (RP / "items" / "fx" / f"{name}.json").write_text(json.dumps({"model": {"type": "minecraft:model", "model": f"slf:item/fx/{name}"}}, indent=1) + "\n", encoding="utf-8", newline="\n")
+    for name, im in {**FLAT, **SPLASH, **STAND, **OTHER}.items():
         save_png(Image.fromarray(im, "RGBA"), RP / "textures" / "item" / "fx" / f"{name}.png")
-        for d, j in ((RP / "models" / "item", flat_model(name) if name in FLAT else splash_model(name)), (RP / "items", {"model": {"type": "minecraft:model", "model": f"slf:item/fx/{name}"}})): (d / "fx" / f"{name}.json").write_text(json.dumps(j, indent=1) + "\n", encoding="utf-8", newline="\n")
+        for d, j in ((RP / "models" / "item", (flat_model if name in FLAT else splash_model if name in SPLASH else stand_model if name in STAND else other_model)(name)), (RP / "items", {"model": {"type": "minecraft:model", "model": f"slf:item/fx/{name}"}})): (d / "fx" / f"{name}.json").write_text(json.dumps(j, indent=1) + "\n", encoding="utf-8", newline="\n")
     for name, text in functions().items(): f = FN / f"{name}.mcfunction"; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(text, encoding="utf-8", newline="\n")
-    print("wrote", len(FLAT) + len(SPLASH), "drawings,", len(EFFECTS), "effects")
+    print("wrote", len(FLAT) + len(SPLASH) + len(STAND) + len(OTHER) + len(BAKED), "drawings,", len(EFFECTS), "effects")
 
 
 if __name__ == "__main__":

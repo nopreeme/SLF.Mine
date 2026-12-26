@@ -261,7 +261,10 @@ POSES = {"goblin": BONES, "red_hat_goblin": BONES, "orc": BONES, "vorpal_bunny":
          # the bosses, in parts too (mob/boss/ravenous_snake, mud_digger)
          "ravenous_snake_head": ("_neck", "_head", "_jaw", "_tongue", "_fang", "_lfang"), "ravenous_snake_body": ("",),
          "ravenous_snake_tail": ("_tail", "_t1", "_t2", "_t2_m", "_t3", "_t3_m", "_fan", "_fan_m"),
-         "mud_digger": ("_body", "_head", "_jaw", "_fore", "_fore_m", "_hind", "_hind_m", "_tail")}
+         "mud_digger": ("_body", "_head", "_jaw", "_fore", "_fore_m", "_hind", "_hind_m", "_tail"),
+         # the Colossi (mob/boss/lycagon, wethermon)
+         "lycagon": ("_body", "_aura", "_head", "_eyes", "_jaw", "_fore", "_fore_m", "_wrist", "_wrist_m", "_hind", "_hind_m", "_foot", "_foot_m", "_tail", "_tip", "_pool"),
+         "wethermon": ("_body", "_hips", "_head", "_eyes", "_ribbon", "_arm", "_arm_m", "_fore", "_fore_m", "_leg", "_leg_m", "_shin", "_shin_m", "_blade")}
 HURT_MODELS = tuple(n + p for n, ps in POSES.items() for p in ps)
 MOB_TEXTURES = {n: (lambda n=n: baked_texture(n)) for n in POSES}
 

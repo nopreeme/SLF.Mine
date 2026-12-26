@@ -92,10 +92,12 @@ Add `--bake tools/ref_models/baked`. The generators read the baked files, so the
   parts under the arm's bone. A variant (`extends`) keeps the movements; its new parts say `"bone": "head"`.
 - **Boss:** it has its own folder in `mob/boss`. Give it a `"rig"` too and add it to `BOSSES` in `tools/gen_mob_anim.py`, which also
   starts an effect or a hit at a given tick (`run`). `body` summons the parts, `tick` keeps them on the hitbox, `act` picks the
-  movement, `gone` lets it fall. One boss may have eight parts and more: there is only one at a time.
+  movement, `gone` lets it fall. One boss may have eight parts and more: there is only one at a time. `bright` lists bones that glow, `light` keeps a black mob visible at night.
+  Take the hitbox's own items away with another item (`slf:nothing`), not by emptying the slot: players were already sent what it spawned with.
 - **Attack effects:** `tools/gen_effects.py` draws them and `slf:fx/<name>` starts one. First a warning ring as big as the attack, for
   as long as the wind-up, then the burst; whoever has left the ring is not hit. When a new body replaces an old one, raise `VERSION` there and in
-  `tick`: `rebuild` then swaps it on bosses that already exist. A model much longer than its hitbox must sit further back, or its head ends up inside the player.
+  `tick`: `rebuild` then swaps it on bosses that already exist. An attack that strikes later or in several places at once: `mob/boss/strike/place`
+  puts a ring and a marker there. The game shades an upright drawing by the side it faces (half as bright at worst); lightning leans back 46° to count as facing up. A model much longer than its hitbox must sit further back, or its head ends up inside the player.
 - **Armour:** `tools/gen_armor.py`, one block per set.
 - Change the spec and bake again; never edit generated files. A texture polished by hand can be saved over the baked PNG,
   but the next bake would overwrite it, so say so in the spec's `source`.
