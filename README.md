@@ -633,7 +633,7 @@ python -m unittest discover tests
 ```
 
 These read files only and take seconds. `tests/live/` starts a real 26.2 server, logs a real player in and plays
-through the pack (141 tests, about 8 minutes); see [tests/live/README.md](tests/live/README.md).
+through the pack (173 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
 
 ---
 
