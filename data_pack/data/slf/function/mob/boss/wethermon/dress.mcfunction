@@ -1,6 +1,6 @@
 # Runs as Wethermon: only its body (mob/boss/wethermon/body) is seen and heard. Its blade and plates are part of that body, so the
 # skeleton carries nothing; it is as strong and as hard to hurt as with a netherite sword and armour.
-data merge entity @s {Silent:1b}
+data merge entity @s {Silent:1b,NoAI:0b}
 data modify entity @s equipment set value {}
 # (Players were already sent the sword it spawned with; only another item takes that away again: a stick that can't be seen.)
 item replace entity @s weapon.mainhand with minecraft:stick[minecraft:item_model="slf:nothing"]
