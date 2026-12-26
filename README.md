@@ -609,6 +609,18 @@ for you to hit, all ten quest givers stand ready to talk, and signs hand out kit
 `/function slf:test/showcase/mobs` puts the monsters back after a fight; `/function slf:test/showcase/remove` takes
 the displays, mobs and NPCs away. New items, monsters and NPCs appear after `python tools/gen_showcase.py`.
 
+### The full test world
+
+`/function slf:test/world` puts everything in one place: the showcase in the middle, the palace on its giant tree to the
+north, and to the south a street with all the ready-made buildings, every armour set on a stand and a wall of the
+building blocks. Purple signs in the plaza take you around. It asks first (it needs about 120 x 250 blocks: use a flat
+world) and takes a few seconds; `/function slf:test/world/remove` takes it away again.
+
+There is also a ready-made world for `.minecraft/saves`, with the data packs and resource packs inside, so nothing else
+has to be installed: `python tools/make_test_world.py` makes the zip (it needs a server jar, see
+[tests/live/README.md](tests/live/README.md)). Minecraft warns about "experimental settings" when you open it, because
+the pack has its own biomes: choose "I Know What I'm Doing!".
+
 ### The test menu
 
 `/function slf:test/menu` opens a clickable menu with every tool:
@@ -620,7 +632,7 @@ the displays, mobs and NPCs away. New items, monsters and NPCs appear after `pyt
 | Level | Set your level, jump to 99 (99 Extend), +1,000 EXP, record a boss kill |
 | Stats | +10 points, every stat to 20 or 0, fill mana |
 | Skills | Learn every skill, finish the one you are focusing, +1 Knight Trial |
-| World | Karma 100 or 0, place or remove the altar, an Altar Compass, build the showcase |
+| World | Karma 100 or 0, place or remove the altar, an Altar Compass, build the showcase or the full test world |
 | Mobs | Spawn each monster; remove SLF mobs nearby |
 | Bosses | Spawn each area boss and Colossus; set midnight or morning |
 | NPCs / Secondil | Place each NPC; 5 Wild Herbs; the quest log |
@@ -670,6 +682,8 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_dialogs.py` | Quest-giver dialog windows from `tools/dialogs.json`, with NPC portraits (`slf:dialog/offer/*`) |
 | `tools/gen_menu.py` | The status window, the Status Crystal in slot 9 and the Quick Actions launcher (`slf:menu/window`, `slf:menu/crystal/*`) |
 | `tools/gen_showcase.py` | The showcase plaza (`slf:test/showcase/*`): every item, monster, boss and person |
+| `tools/gen_test_world.py` | The full test world (`slf:test/world/*`): run it again after adding buildings, blocks, armour or items |
+| `tools/make_test_world.py` | That world as a zip for singleplayer, with the packs inside |
 | `tools/gen_armor.py` | Worn armour: equipment assets, worn textures and icons, from the finished art in `tools/ref_models/baked`. New armour also needs `gen_showcase.py` re-run; `tools/render_armor_preview.py <set> out.png` draws a player wearing a set |
 | `weapons/tools/java_build.py` | Everything under `weapons/java_out/` |
 
@@ -680,7 +694,7 @@ python -m unittest discover tests
 ```
 
 These read files only and take seconds. `tests/live/` starts a real 26.2 server, logs a real player in and plays
-through the pack (182 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
+through the pack (183 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
 
 ---
 
