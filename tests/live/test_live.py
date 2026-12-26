@@ -1202,7 +1202,7 @@ class MudDigger(Base):
         S.cmd(f"execute as {self.DIG} at @s run function slf:mob/boss/mud_digger/warn"); S.as_player("tp @s ^ ^ ^-5"); S.cmd(f"effect clear {S.player}")
         S.cmd(f"execute as {self.DIG} at @s run function slf:mob/boss/mud_digger/emerge"); S.wait_ticks(3)
         self.assertNotIn("levitation", S.effects(), "hit outside the ring")
-        S.wait_ticks(90); self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.fx]"), "effects stay behind")
+        S.wait_ticks(90); self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.fx,tag=!slf.fx_snap]"), "effects stay behind")    # (a new bite is fine)
 
     def test_phase2_quake_paralyses_in_mud_and_launches(self):
         self.spawn_near(); S.as_player("fill ~-2 ~-1 ~-2 ~2 ~-1 ~2 minecraft:mud")
@@ -1298,7 +1298,7 @@ class Quests(Base):
 
     def test_townsfolk_have_something_to_say(self):
         for who, name in (("townsman", "Townsman"), ("townswoman", "Townswoman"), ("town_guard", "Town Guard"), ("merchant", "Merchant"), ("adventurer", "Adventurer"), ("child", "Child")):
-            self.assertIn(f"[{name}]", self.talk(who))
+            self.assertIn(f"[{name}]", " ".join(self.talk(who)))
 
     def test_a_pioneers_awakening(self):
         chat = self.talk("elder")
