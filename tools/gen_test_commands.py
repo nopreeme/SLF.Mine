@@ -212,6 +212,7 @@ def main():
     look = "In front of you, facing you. It replaces whatever stands there!"
     menu.append(row("Buildings", [run(f"[{n}]", c, f"/function slf:build/{b}", look) for b, n, c in (("rabbit_house", "House", "red"), ("rabbit_shop", "Shop", "red"), ("round_tower", "Tower", "red"), ("town_gate", "Gate", "red"), ("town_wall", "Wall", "red"), ("rabbit_statue", "Statue", "white"), ("town_house", "Human house", "gold"))]
                     + [run("[Remove]", "gray", "/function slf:build/remove", "Takes the nearest ready-made building within 16 blocks away")]))
+    menu.append(row("Palace", [run("[Palace on the giant tree]", "gold", "/function slf:build/palace", "Asks first: it needs 110 x 110 blocks of open ground in front of you"), run("[Remove]", "gray", "/function slf:build/palace/remove", "Takes the nearest palace within 130 blocks away")]))
     menu.append(row("Origin", [run("[Origin choice]", "gold", "/function slf:wanderer/origin_menu", "The Average Joe / Wanderer choice (only while you have no origin and are level 1)"),
                                run("[Become Wanderer]", "dark_red", "/function slf:wanderer/become_wanderer", "Skip the warning: Wanderer traits, Dream Penalty, drop into a forest"),
                                run("[Set Firstia inn here]", "yellow", "/function slf:wanderer/set_firstia_inn", "Where Wanderers wake from the dream"),

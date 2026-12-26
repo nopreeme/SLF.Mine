@@ -49,7 +49,7 @@ class Plan:
         for s in (-1, 1):
             edge = x0 if s < 0 else x1; piv = (edge, y0, (z0 + z1) / 2); ang = 44.9 if s < 0 else -44.9
             for i in range(n):
-                for j in range(m): self.quad((edge - s * (i + 0.5) * cell, y0 + 0.06, z0 + j + 0.5), 1, cell, tex, ("z", ang, piv), thick=0.0); self.els[-1][2]["up"]["rotation"] = 90 if s > 0 else 270; self.spin(self.els[-1], cell)
+                for j in range(m): self.quad((edge - s * (i + 0.5) * cell, y0 + 0.06, z0 + j + 0.5), 1, cell, tex, ("z", ang, piv), thick=0.0); self.els[-1][2]["up"]["rotation"] = 270 if s > 0 else 90; self.spin(self.els[-1], cell)
             for z in (z0, z1): self.beam((edge - s * run / 2, y0 - 0.02, z), run + 0.1, 0.24, 0.2, trim, ("z", ang, piv))
             self.beam((edge, y0 - 0.02, (z0 + z1) / 2), 0.16, 0.2, z1 - z0, trim, ("z", ang, piv))
         for z in (z0, z1): self.beam((mid, y0 + (x1 - x0) / 2 - 0.4, z), 0.7, 0.62, 0.16, trim)     # closes the tip of the gable
@@ -143,7 +143,7 @@ def rabbit_shop():
     p.top = 5.2; r = 3.15; n = 8                                # a barrel roof: flat strips along a half circle
     for i in range(n):
         a = math.radians(180 / n * (i + 0.5)); w = 2 * r * math.tan(math.pi / n / 2) + 0.03; c = (0 + r * math.cos(a), 2.35 + r * math.sin(a))
-        for j in range(6): p.quad((c[0], c[1], -0.5 + j), w, 1, "orange_roof_tiles", ("z", round(math.degrees(a) - 90, 2), (c[0], c[1], 2)), under="oak_ends"); p.els[-1][2]["up"].update(rotation=90 if i < n / 2 else 270, uv=[0, 0, 16, round(16 * w, 2) if w <= 1 else 16])
+        for j in range(6): p.quad((c[0], c[1], -0.5 + j), w, 1, "orange_roof_tiles", ("z", round(math.degrees(a) - 90, 2), (c[0], c[1], 2)), under="oak_ends"); p.els[-1][2]["up"].update(rotation=270 if i < n / 2 else 90, uv=[0, 0, 16, round(16 * w, 2) if w <= 1 else 16])
         for z in (-1.0, 5.0): p.beam((c[0], c[1] - 0.06, z), w + 0.05, 0.3, 0.24, "oak_ends", ("z", round(math.degrees(a) - 90, 2), (c[0], c[1], z)))
     for i in range(14):                                        # what the square blocks leave open under the arch
         y = 2.4 + 0.22 * i; out = math.sqrt(max(0, 3.08 ** 2 - (y + 0.11 - 2.35) ** 2)); inn = 2.5 if y < 3.99 else 1.5 if y < 4.99 else 0

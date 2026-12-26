@@ -11,7 +11,7 @@ N = 32
 def pal(*c): return np.array([[int(h[i:i + 2], 16) for i in (1, 3, 5)] for h in c], np.uint8)
 CREAM = pal("#bba88c", "#dccba9", "#efe3c6", "#fbf2db", "#fffaeb"); BEIGE = pal("#a5835f", "#c79f78", "#dfbb93", "#efd2ab", "#fae6c8")
 OAK = pal("#4a2f20", "#6a4730", "#8a6142", "#a57b56", "#bf966e"); DARK = pal("#22160f", "#34231a", "#4a3324", "#614533", "#785843")
-RED = pal("#5e1a1c", "#86282a", "#ad3a38", "#cc5248", "#e2725e"); ORANGE = pal("#6b2f1c", "#91452a", "#b5603a", "#cf7e50", "#e29d6c"); BLUE = pal("#33415a", "#4a5d7a", "#657c98", "#8499b2", "#a7b8ca")
+RED = pal("#5e1a1c", "#86282a", "#ad3a38", "#cc5248", "#e2725e"); ORANGE = pal("#6b2f1c", "#91452a", "#b5603a", "#cf7e50", "#e29d6c"); BLUE = pal("#627182", "#8899a8", "#adbcc8", "#ced9e0", "#ebf1f3")
 PALE = pal("#8f8f99", "#a9a8ae", "#c1bfc0", "#d5d2cf", "#e6e3dc"); STONE = pal("#4f4c52", "#67636a", "#7f7b7f", "#979292", "#aeaaa6"); PALACE = pal("#4f1218", "#741d22", "#96292c", "#b33d39", "#cb5a4e")
 PAPER = pal("#b9b3a6", "#d6d1c2", "#eae6da", "#f7f4ea", "#fffdf6"); WHITE = pal("#a9aab8", "#c6c7d1", "#dddee3", "#eeeeef", "#fbfbf8")
 
@@ -96,7 +96,7 @@ def ends(wood): return np.concatenate([beam(wood, 0, 8, "y", i) for i in range(4
 
 ART = {
     "red_roof_tiles": lambda s: tiles(RED, s), "cream_plaster": lambda s: plaster(CREAM, s), "rabbit_crest": lambda s: rabbit(WHITE, RED), "timbered_cream_plaster": lambda s: timber(CREAM, OAK, s),
-    "pale_paving": lambda s: slabs(PALE, PAVE, s, 0.6), "white_town_bricks": lambda s: slabs(WHITE, BRICK, s, 0.4), "palace_boards": lambda s: boards(PALACE, s), "palace_roof_tiles": lambda s: tiles(BLUE, s), "paper_window": lambda s: paper(PAPER, PALACE),
+    "pale_paving": lambda s: slabs(PALE, PAVE, s, 0.6), "white_town_bricks": lambda s: slabs(WHITE, BRICK, s, 0.4), "palace_boards": lambda s: boards(PALACE, s), "palace_wood": lambda s: ends(PALACE), "palace_roof_tiles": lambda s: tiles(BLUE, s), "paper_window": lambda s: paper(PAPER, PALACE),
     "orange_roof_tiles": lambda s: tiles(ORANGE, s), "warm_plaster": lambda s: plaster(BEIGE, s), "timbered_warm_plaster": lambda s: timber(BEIGE, DARK, s), "grey_setts": lambda s: slabs(STONE, SETTS, s, 0), "grey_town_stone": lambda s: slabs(STONE, BIG, s, 0.2),
     "oak_ends": lambda s: ends(OAK), "dark_ends": lambda s: ends(DARK), "palace_ends": lambda s: ends(PALACE),
 }

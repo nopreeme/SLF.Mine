@@ -105,7 +105,7 @@ Add `--bake tools/ref_models/baked`. The generators read the baked files, so the
   function of its own. Shade the head's sides with 3D pieces, keep the eyes free (rows 7 to 10 of the face), and start a skirt below the
   belt. A quest giver also goes in `BUSTS` in `tools/gen_portraits.py`; then run that and `gen_dialogs.py`. What they carry is a weapon
   spec with `"pose": "upright"`. At most 300 faces on a head: a town has many.
-- **Building block or house**: a texture in `tools/block_art.py` and a line in `BLOCKS` of `tools/gen_blocks.py` (one spare state is left: `CODES`); a house is a plan in `tools/gen_buildings.py`. Never tilt a face by exactly 45 degrees: the game shades some of them as walls. A roof's entity (`top`) must be in the open, or the whole roof takes the dark of the attic.
+- **Building block or house**: a texture in `tools/block_art.py` and a line in `BLOCKS` of `tools/gen_blocks.py` (one spare state is left: `CODES`); a house is a plan in `tools/gen_buildings.py`. Never tilt a face by exactly 45 degrees: the game shades some of them as walls. A roof's entity (`top`) must be in the open, or the whole roof takes the dark of the attic (or give it `brightness:{sky:15,block:0}`, as the palace has). Something huge is a structure file, see `tools/gen_palace.py`. `BLOCKS` is full (15); new blocks need another kind of spare state.
 - **Person who isn't human** (the rabbits of Rabituza): a mob spec with a `"rig"` of `body` and `head` (and `arm`), listed in `PEOPLE` and `SIZE` in
   `tools/rabbit_npcs.py`; `gen_npcs.py` builds it straight from the spec. Copy `rabbit_folk_1.json`, or `vysache.json` for someone seated.
 - **Armour:** `tools/gen_armor.py`, one block per set.
