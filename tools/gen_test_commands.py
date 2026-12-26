@@ -206,6 +206,8 @@ def main():
                                  run("[Bartender]", "yellow", "/function slf:npc/place/bartender", "Ends Bar Talk; sells ale and stew")]))
     menu.append(row("Townsfolk", [run(f"[{n}]", c, f"/function slf:npc/place/{k}", f"A {n.lower()} with something to say (one of several looks)") for k, n, c in
                                   (("townsman", "Townsman", "gray"), ("townswoman", "Townswoman", "gray"), ("town_guard", "Town Guard", "aqua"), ("merchant", "Merchant", "yellow"), ("adventurer", "Adventurer", "green"), ("child", "Child", "yellow"))]))
+    menu.append(row("Rabituza", [run("[Emul]", "aqua", "/function slf:npc/place/emul", "The magician; she waves when you come close"), run("[Vysache]", "gold", "/function slf:npc/place/vysache", "The boss of Rabituza, seated (give him 3 blocks of room)"),
+                                 run("[Rabbit]", "gray", "/function slf:npc/place/rabbit", "A resident of Rabituza (one of four looks)")]))
     menu.append(row("Origin", [run("[Origin choice]", "gold", "/function slf:wanderer/origin_menu", "The Average Joe / Wanderer choice (only while you have no origin and are level 1)"),
                                run("[Become Wanderer]", "dark_red", "/function slf:wanderer/become_wanderer", "Skip the warning: Wanderer traits, Dream Penalty, drop into a forest"),
                                run("[Set Firstia inn here]", "yellow", "/function slf:wanderer/set_firstia_inn", "Where Wanderers wake from the dream"),

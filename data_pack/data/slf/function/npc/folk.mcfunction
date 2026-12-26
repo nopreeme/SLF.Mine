@@ -5,3 +5,6 @@ execute if entity @e[tag=slf.talking,tag=slf.npc.town_guard] run function slf:np
 execute if entity @e[tag=slf.talking,tag=slf.npc.merchant] run function slf:npc/merchant
 execute if entity @e[tag=slf.talking,tag=slf.npc.adventurer] run function slf:npc/adventurer
 execute if entity @e[tag=slf.talking,tag=slf.npc.child] run function slf:npc/child
+execute if entity @e[tag=slf.talking,tag=slf.npc.emul] run function slf:npc/emul
+execute if entity @e[tag=slf.talking,tag=slf.npc.vysache] run function slf:npc/vysache
+execute if entity @e[tag=slf.talking,tag=slf.npc.rabbit] run function slf:npc/rabbit

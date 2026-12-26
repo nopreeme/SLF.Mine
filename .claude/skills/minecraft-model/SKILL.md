@@ -105,6 +105,8 @@ Add `--bake tools/ref_models/baked`. The generators read the baked files, so the
   function of its own. Shade the head's sides with 3D pieces, keep the eyes free (rows 7 to 10 of the face), and start a skirt below the
   belt. A quest giver also goes in `BUSTS` in `tools/gen_portraits.py`; then run that and `gen_dialogs.py`. What they carry is a weapon
   spec with `"pose": "upright"`. At most 300 faces on a head: a town has many.
+- **Person who isn't human** (the rabbits of Rabituza): a mob spec with a `"rig"` of `body` and `head` (and `arm`), listed in `PEOPLE` and `SIZE` in
+  `tools/rabbit_npcs.py`; `gen_npcs.py` builds it straight from the spec. Copy `rabbit_folk_1.json`, or `vysache.json` for someone seated.
 - **Armour:** `tools/gen_armor.py`, one block per set.
 - Change the spec and bake again; never edit generated files. A texture polished by hand can be saved over the baked PNG,
   but the next bake would overwrite it, so say so in the spec's `source`.

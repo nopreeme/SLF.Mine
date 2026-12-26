@@ -1301,6 +1301,21 @@ class Quests(Base):
         S.wait_ticks(45); self.assertEqual(self.count("type=minecraft:interaction,tag=slf.npc_touch"), 1)      # not one more every second
         S.cmd("kill @e[tag=slf.npc]"); S.wait_ticks(25); self.assertEqual(self.count("tag=slf.npc_touch"), 0)  # and it goes with them
 
+    def test_rabbits_of_rabituza(self):
+        S.as_player("execute positioned ~ ~ ~40 run function slf:npc/body/emul"); S.as_player("execute positioned ~ ~ ~44 run function slf:npc/body/rabbit"); S.as_player("execute positioned ~4 ~ ~40 rotated 0 0 run function slf:npc/body/vysache")
+        count = lambda: (self.count("tag=slf.npc_rabbit"), self.count("tag=slf.npc_part"), self.count("tag=slf.npc_touch"))
+        S.wait_ticks(25); self.assertEqual(count(), (3, 6, 3)); S.wait_ticks(45); self.assertEqual(count(), (3, 6, 3))       # head, arm and name; head; head and name - and not more every second
+        S.cmd("execute as @e[tag=slf.npc.emul] at @s run tp @s ~ ~ ~8"); S.wait_ticks(25); self.assertEqual(count(), (3, 6, 3))        # moved: the head comes along
+        self.assertIn("passed", S.cmd("execute at @e[tag=slf.npc.emul] if entity @e[tag=slf.head.emul,distance=..1]"))
+        S.cmd("kill @e[tag=slf.npc]"); S.wait_ticks(25); self.assertEqual(count(), (0, 0, 0))
+        for npc, name in (("emul", "[Emul] "), ("vysache", "[Vysache] "), ("rabbit", "[Rabituza Rabbit] ")): self.assertIn(name, " ".join(self.talk(npc)))
+
+    def test_vysache_only_turns_his_head(self):
+        S.as_player("execute positioned ~1.5 ~ ~-4 rotated 0 0 run function slf:npc/body/vysache"); S.as_player("execute positioned ~3 ~ ~ rotated 0 0 run function slf:npc/body/emul"); S.wait_ticks(8)
+        head = lambda: float(re.search(r"\[(-?[\d.]+)f", S.cmd("data get entity @e[tag=slf.head.vysache,limit=1] Rotation"))[1])
+        self.assertEqual(self.yaw("vysache"), 0); self.assertTrue(5 < abs((head() + 180) % 360 - 180) < 40, head()); self.assertAlmostEqual(self.yaw("emul"), 90, delta=3)
+        S.cmd(f"execute at {S.player} run tp @e[tag=slf.npc.vysache] ~ ~ ~4"); S.wait_ticks(25); self.assertEqual((self.yaw("vysache"), head()), (0, 0))      # behind him: he looks ahead
+
     def test_old_villager_npcs_become_people(self):
         for who in ("garren", "elder", "guard_captain"): S.as_player('execute positioned ^ ^ ^12 run summon minecraft:villager ~ ~ ~ {Tags:["slf.npc","slf.npc.%s"],NoAI:1b,Invulnerable:1b,Rotation:[90f,0f]}' % who)
         S.as_player('execute positioned ^ ^ ^14 run summon minecraft:villager ~ ~ ~ {Tags:["slf.npc","slf.npc.daughter"],NoAI:1b,Invulnerable:1b,Age:-24000}'); S.cmd("scoreboard players set @e[tag=slf.npc.daughter] slf.pid 77")

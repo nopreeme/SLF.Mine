@@ -531,7 +531,9 @@ facing you:
 | Secondil | `marrow`, `lysa`, `halvor`, `borric`, `bartender`, `garren` |
 | Any town (no quest, a few words when clicked, several looks each) | `townsman`, `townswoman`, `town_guard`, `merchant`, `adventurer`, `child` |
 
-Everyone has a human body of their own and turns to whoever comes close. Worlds where they were placed as villagers
+| Rabituza (no quest yet) | `emul`, `vysache` (seated, needs 3 blocks of room), `rabbit` (four looks) |
+
+Everyone has a body of their own and turns to whoever comes close. Worlds where they were placed as villagers
 get the new bodies by themselves.
 
 `/function slf:npc/remove` removes NPCs within 8 blocks.
@@ -619,7 +621,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_skill_passives.py` | Skill bonuses and `SKILL_EFFECTS.md` |
 | `tools/gen_item_textures.py` | The flat item textures (placeholders: hand-made pixel art is very welcome) |
 | `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status line (`slf:player/hud`), notices, the HP / MP / STM bars (`slf:ui/*`) area banners (`slf:area/*`), mob health panels (`slf:ui/panel/*`), the LEVEL UP / CLASS CHANGE / boss-defeated banners and boss intro cards (`slf:ui/fanfare/*`, `slf:ui/boss_intro/*`), status-effect cards (`slf:ui/status/*`), the quest tracker (`slf:ui/track/*`), damage numbers (`slf:ui/dmg/*`) |
-| `tools/gen_npcs.py` | The people: skins, clothes, hair and what they carry, `slf:npc/body/*` and `slf:npc/place/*`, and what the townsfolk say. Their looks are in `tools/npc_looks.py` |
+| `tools/gen_npcs.py` | The people: skins, clothes, hair and what they carry, `slf:npc/body/*` and `slf:npc/place/*`, and what the townsfolk say. Their looks are in `tools/npc_looks.py`; the rabbits of Rabituza are in `tools/rabbit_npcs.py` |
 | `tools/gen_dialogs.py` | Quest-giver dialog windows from `tools/dialogs.json`, with NPC portraits (`slf:dialog/offer/*`) |
 | `tools/gen_menu.py` | The status window, the Status Crystal in slot 9 and the Quick Actions launcher (`slf:menu/window`, `slf:menu/crystal/*`) |
 | `tools/gen_showcase.py` | The showcase plaza (`slf:test/showcase/*`): every item, monster, boss and person |
@@ -633,7 +635,7 @@ python -m unittest discover tests
 ```
 
 These read files only and take seconds. `tests/live/` starts a real 26.2 server, logs a real player in and plays
-through the pack (175 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
+through the pack (177 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
 
 ---
 

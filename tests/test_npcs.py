@@ -31,6 +31,13 @@ class TestPeople(unittest.TestCase):
         """upkeep makes new bodies out of old villagers: the other way round it would never end, and the server would freeze."""
         for who, text in BODIES.items(): self.assertNotIn("function slf:npc/upkeep", text, who)
 
+    def test_rabbits_have_all_their_parts(self):
+        folk = {w: re.findall(r"slf\.look\.(\w+)", t) for w, t in BODIES.items() if "slf.npc_rabbit" in t}; self.assertEqual(set(folk), {"emul", "vysache", "rabbit"})
+        parts = (FN / "npc" / "rabbit" / "parts.mcfunction").read_text()
+        for look in {l for v in folk.values() for l in v}:
+            self.assertIn(f"run function slf:npc/rabbit/parts/{look}\n", parts); self.assertIn(f'"slf:npc/{look}_head"', (FN / "npc" / "rabbit" / "parts" / f"{look}.mcfunction").read_text())
+            faces = sum(len(e["faces"]) for p in (A / "models" / "item" / "npc").glob(f"{look}_*.json") for e in json.loads(p.read_text())["elements"]); self.assertLessEqual(faces, {"vysache": 850, "emul": 550}.get(look, 350), look)
+
     def test_heads_are_light(self):
         for p in (A / "models" / "item" / "npc").glob("*_head.json"): self.assertLessEqual(sum(len(e["faces"]) for e in json.loads(p.read_text())["elements"]), 300, p.name)
 

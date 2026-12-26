@@ -49,18 +49,30 @@ execute positioned ~8 ~ ~17 run function slf:npc/place/child
 execute positioned ~8 ~ ~17 as @n[tag=slf.npc.child,distance=..1] run tp @s ~ ~ ~ 180 0
 summon minecraft:text_display ~8 ~2.55 ~17 {Tags:["slf.showcase"],billboard:"center",background:0,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"right-click to talk",color:"#8FE4FF"}}
 setblock ~12 ~-1 ~17 minecraft:sea_lantern
-execute positioned ~12 ~ ~17 run function slf:npc/place/merchant
-execute positioned ~12 ~ ~17 as @n[tag=slf.npc.merchant,distance=..1] run tp @s ~ ~ ~ 180 0
+execute positioned ~12 ~ ~17 run function slf:npc/place/emul
+execute positioned ~12 ~ ~17 as @n[tag=slf.npc.emul,distance=..1] run tp @s ~ ~ ~ 180 0
 summon minecraft:text_display ~12 ~2.55 ~17 {Tags:["slf.showcase"],billboard:"center",background:0,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"right-click to talk",color:"#8FE4FF"}}
 setblock ~16 ~-1 ~17 minecraft:sea_lantern
-execute positioned ~16 ~ ~17 run function slf:npc/place/town_guard
-execute positioned ~16 ~ ~17 as @n[tag=slf.npc.town_guard,distance=..1] run tp @s ~ ~ ~ 180 0
+execute positioned ~16 ~ ~17 run function slf:npc/place/merchant
+execute positioned ~16 ~ ~17 as @n[tag=slf.npc.merchant,distance=..1] run tp @s ~ ~ ~ 180 0
 summon minecraft:text_display ~16 ~2.55 ~17 {Tags:["slf.showcase"],billboard:"center",background:0,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"right-click to talk",color:"#8FE4FF"}}
 setblock ~20 ~-1 ~17 minecraft:sea_lantern
-execute positioned ~20 ~ ~17 run function slf:npc/place/townsman
-execute positioned ~20 ~ ~17 as @n[tag=slf.npc.townsman,distance=..1] run tp @s ~ ~ ~ 180 0
+execute positioned ~20 ~ ~17 run function slf:npc/place/rabbit
+execute positioned ~20 ~ ~17 as @n[tag=slf.npc.rabbit,distance=..1] run tp @s ~ ~ ~ 180 0
 summon minecraft:text_display ~20 ~2.55 ~17 {Tags:["slf.showcase"],billboard:"center",background:0,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"right-click to talk",color:"#8FE4FF"}}
 setblock ~4 ~-1 ~21 minecraft:sea_lantern
-execute positioned ~4 ~ ~21 run function slf:npc/place/townswoman
-execute positioned ~4 ~ ~21 as @n[tag=slf.npc.townswoman,distance=..1] run tp @s ~ ~ ~ 180 0
+execute positioned ~4 ~ ~21 run function slf:npc/place/town_guard
+execute positioned ~4 ~ ~21 as @n[tag=slf.npc.town_guard,distance=..1] run tp @s ~ ~ ~ 180 0
 summon minecraft:text_display ~4 ~2.55 ~21 {Tags:["slf.showcase"],billboard:"center",background:0,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"right-click to talk",color:"#8FE4FF"}}
+setblock ~8 ~-1 ~21 minecraft:sea_lantern
+execute positioned ~8 ~ ~21 run function slf:npc/place/townsman
+execute positioned ~8 ~ ~21 as @n[tag=slf.npc.townsman,distance=..1] run tp @s ~ ~ ~ 180 0
+summon minecraft:text_display ~8 ~2.55 ~21 {Tags:["slf.showcase"],billboard:"center",background:0,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"right-click to talk",color:"#8FE4FF"}}
+setblock ~12 ~-1 ~21 minecraft:sea_lantern
+execute positioned ~12 ~ ~21 run function slf:npc/place/townswoman
+execute positioned ~12 ~ ~21 as @n[tag=slf.npc.townswoman,distance=..1] run tp @s ~ ~ ~ 180 0
+summon minecraft:text_display ~12 ~2.55 ~21 {Tags:["slf.showcase"],billboard:"center",background:0,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"right-click to talk",color:"#8FE4FF"}}
+setblock ~16 ~-1 ~21 minecraft:sea_lantern
+execute positioned ~16 ~ ~21 run function slf:npc/place/vysache
+execute positioned ~16 ~ ~21 as @n[tag=slf.npc.vysache,distance=..1] run tp @s ~ ~ ~ 180 0
+summon minecraft:text_display ~16 ~2.55 ~21 {Tags:["slf.showcase"],billboard:"center",background:0,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"right-click to talk",color:"#8FE4FF"}}

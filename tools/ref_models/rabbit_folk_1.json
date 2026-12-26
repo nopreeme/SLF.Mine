@@ -1,0 +1,54 @@
+{
+ "name": "rabbit_folk_1",
+ "source": "the residents of Rabituza in Sunraku meets Vysache.png and Tour of Rabituza.png (Shangri-La Frontier wiki)",
+ "density": 1.8,
+ "sides": 0.16,
+ "palettes": {
+  "fur": ["#a59aa6", "#c6bcc4", "#e2d9db", "#f4eeec", "#fffdf8"],
+  "pink": ["#8a5058", "#b8747a", "#dca09e", "#f0c4bc"],
+  "ink": ["#1d1220", "#3a2430"],
+  "glint": ["#ffffff", "#ffffff"],
+  "iris": ["#2a1410", "#6a3420", "#a8602c", "#e0a050"],
+  "vest": ["#7e3410", "#b04d14", "#dc6c1c", "#f58f34", "#ffb768"],
+  "bag": ["#3a2218", "#5a3824", "#7e5234", "#a4744a"],
+  "buckle": ["#8a5a1c", "#bd8a28", "#e6bf42", "#f8e27a"],
+  "shirt": ["#a89a84", "#cbbfa6", "#e8dfc8", "#fbf5e4"]
+ },
+ "rig": {
+  "bones": {"body": {"pivot": [8, 8, 8]}, "head": {"pivot": [8, 11.2, 8], "parent": "body", "parts": ["head", "cheek", "cheek_m", "muzzle", "ear_l", "ear_r"]}},
+  "view": [24, 30, 13],
+  "anims": {"idle": {"len": 20, "every": 10, "loop": true, "keys": {"0": {"body": [0, 0, 0]}}}}
+ },
+ "parts": [
+  {"name": "belly", "pal": "fur", "blob": [8, 5.8, 8], "r": [3.5, 4.4, 3.2], "step": 1.5},
+  {"name": "tail", "pal": "fur", "blob": [8, 4.2, 4.2], "r": [1.4, 1.4, 1.2], "step": 1.1, "base": 0.7},
+  {"name": "foot", "pal": "fur", "blob": [9.9, 0.7, 9.2], "r": [1.3, 0.7, 2.1], "step": 0.7, "soft": 0, "mirror": true, "base": 0.62},
+  {"name": "shirt", "pal": "shirt", "rows": [[6.6, 3.7, 3.4, 8, 8], [10.6, 3.0, 2.8, 8, 8]], "step": 1.4, "base": 0.62, "light": 0.25},
+  {"name": "vest", "pal": "vest", "rows": [[5.4, 3.95, 3.0, 8, 7.5], [10.8, 3.3, 2.7, 8, 7.6]], "step": 1.4, "light": 0.28},
+  {"name": "flap", "pal": "vest", "plate": [[9.0, 10.6], [11.3, 10.6], [11.9, 5.2], [9.3, 5.2]], "axis": "z", "at": 11.4, "d": 0.6, "mirror": true, "cell": 0.56, "light": 0.2},
+  {"name": "bag", "pal": "bag", "box": [11.4, 3.2, 6.2, 13.2, 6.6, 10.0]},
+  {"name": "bag_top", "pal": "bag", "box": [11.3, 5.4, 6.0, 13.5, 6.8, 10.2], "base": 0.8},
+  {"name": "clasp", "pal": "buckle", "box": [13.3, 5.0, 7.6, 13.7, 6.0, 8.6]},
+  {"name": "sleeve", "pal": "shirt", "rows": [[10.2, 1.3, 1.35, 11.0, 8.2], [6.8, 1.5, 1.5, 12.0, 8.9]], "step": 1.2, "soft": 0, "light": 0.28, "mirror": true},
+  {"name": "paw", "pal": "fur", "blob": [12.1, 5.9, 9.1], "r": [1.2, 1.15, 1.25], "soft": 0, "step": 1.15, "base": 0.68, "mirror": true},
+  {"name": "head", "pal": "fur", "blob": [8, 14.9, 8.3], "r": [4.5, 3.9, 4.0], "step": 1.1, "power": 2.6, "base": 0.64, "light": 0.28},
+  {"name": "cheek", "pal": "fur", "blob": [11.3, 13.2, 9.6], "r": [1.3, 1.2, 1.5], "step": 1.2, "soft": 0, "mirror": true, "base": 0.62},
+  {"name": "muzzle", "pal": "fur", "blob": [8, 13.4, 12.1], "r": [1.7, 1.1, 0.7], "step": 0.75, "soft": 0, "base": 0.78},
+  {"name": "ear_l", "pal": "fur", "plate": [[8.8, 18.0], [8.9, 20.6], [10.2, 24.4], [11.5, 26.0], [12.2, 24.4], [12.2, 21.0], [11.2, 18.0]], "axis": "z", "at": 8, "d": 1.1, "cell": 0.56, "base": 0.62, "light": 0.22},
+  {"name": "ear_r", "pal": "fur", "plate": [[7.2, 18.0], [7.1, 20.6], [5.8, 24.4], [4.5, 26.0], [3.8, 24.4], [3.8, 21.0], [4.8, 18.0]], "axis": "z", "at": 8, "d": 1.1, "cell": 0.56, "base": 0.62, "light": 0.22}
+ ],
+ "decals": [
+  {"on": ["muzzle"], "from": "front", "pal": "pink", "poly": [[7.3, 14.6], [8.7, 14.6], [8.7, 13.9], [7.3, 13.9]], "at": 0.5},
+  {"on": ["muzzle"], "from": "front", "pal": "ink", "line": [[7.0, 13.0], [8, 12.8], [9.0, 13.0]], "w": 0.5, "at": 0.9},
+  {"on": ["cheek"], "from": "front", "pal": "pink", "oval": [11.4, 13.3, 0.9, 0.5], "at": 0.85, "mirror": true, "facing": 0.3},
+  {"on": ["ear_l"], "from": "front", "pal": "pink", "poly": [[9.8, 19.4], [10.0, 21.0], [11.2, 24.2], [11.4, 21.2], [10.8, 19.4]], "level": 0},
+  {"on": ["ear_r"], "from": "front", "pal": "pink", "poly": [[6.2, 19.4], [6.0, 21.0], [4.8, 24.2], [4.6, 21.2], [5.2, 19.4]], "level": 0},
+  {"on": ["head"], "from": "front", "pal": "ink", "oval": [9.95, 15.3, 1.2, 1.6], "at": 0.2, "mirror": true, "facing": 0.45},
+  {"on": ["head"], "from": "front", "pal": "iris", "oval": [9.95, 15.0, 0.75, 1.15], "at": 0.55, "mirror": true, "facing": 0.45},
+  {"on": ["head"], "from": "front", "pal": "iris", "oval": [9.95, 14.4, 0.6, 0.5], "at": 1, "mirror": true, "facing": 0.45},
+  {"on": ["head"], "from": "front", "pal": "glint", "poly": [[9.0, 15.6], [9.7, 15.6], [9.7, 16.5], [9.0, 16.5]], "at": 1, "facing": 0.2},
+  {"on": ["head"], "from": "front", "pal": "glint", "poly": [[5.2, 15.6], [5.9, 15.6], [5.9, 16.5], [5.2, 16.5]], "at": 1, "facing": 0.2},
+  {"on": ["vest"], "from": "back", "pal": "bag", "line": [[4.6, 10.6], [12.4, 5.6]], "w": 0.9, "at": 0.4},
+  {"on": ["shirt", "flap"], "from": "front", "pal": "bag", "line": [[4.6, 10.8], [12.2, 5.6]], "w": 0.9, "at": 0.5}
+ ]
+}
