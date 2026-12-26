@@ -1602,6 +1602,31 @@ class Palace(Base):
             self.assertIn("No force loaded", S.cmd("forceload query")); self.assertIn("passed", S.cmd(f"execute if block {ox} -61 {oz} minecraft:grass_block"))
 
 
+class TestWorld(Base):
+    """The full test world (tools/gen_test_world.py), at a view distance of 3 chunks: built, walked by its signs' places, and taken away."""
+    count = Building.count
+
+    def test_it_is_built_and_goes(self):
+        import gen_test_world as W
+        x, z = 1801, 1800; Y = 150                  # (in open air: underground, gravel falls from the ceiling onto the goblins)
+        S.cmd(f"tp {S.player} {x}.5 {Y} {z}.5 0 0"); S.wait_ticks(20); S.as_player("function slf:test/world/build")
+        done = lambda: S.score("slf.timer", "#palace_want") == 0             # (the palace is out of sight from here)
+        self.assertTrue(self.wait_for(done, 90), "never finished"); self.assertEqual(self.count("tag=slf.world,tag=!slf.world_new"), 1); self.assertIn("No force loaded", S.cmd("forceload query"))
+        want = dict(goblin=3, red_hat_goblin=1, orc=1, vorpal_bunny=2, mud_frog=1)                     # (the Orc brings two goblins)
+        self.assertEqual({k: self.count(f"tag=slf.showcase_mob,tag=slf.{k}") for k in want}, want); self.assertEqual({k: self.count(f"tag=slf.showcase_mob,type=minecraft:{k}") for _, k in W.show.TIER_MOBS} | {"zombie": 1}, {k: 1 for _, k in W.show.TIER_MOBS})
+        S.as_player("function slf:test/world/build"); self.assertEqual(self.count("tag=slf.world"), 1, "a second one on top of the first")
+        for a, b, (dx, dy, dz, yaw) in W.TOUR:                    # room to stand, and a floor within a block or two
+            S.cmd(f"tp {S.player} {x + dx}.5 {Y + dy} {z + dz}.5"); S.wait_ticks(30); free = lambda y: "passed" in S.cmd(f"execute if block {x + dx} {y} {z + dz} #minecraft:replaceable")
+            self.assertTrue(self.wait_for(lambda: "passed" in S.cmd(f"execute if loaded {x + dx} {Y + dy} {z + dz}"), 20)); self.assertEqual([free(Y + dy), free(Y + dy + 1), free(Y + dy - 1)], [True, True, False], (a, b))
+        S.cmd(f"tp {S.player} {x}.5 {Y + 20} {z + 62}.5"); self.assertTrue(self.wait_for(lambda: self.count("tag=slf.building") == len(W.STREET), 20)); self.assertTrue(self.wait_for(lambda: self.count("type=minecraft:armor_stand,tag=slf.world_part") == len(W.SETS), 20))
+        S.cmd(f"tp {S.player} {x}.5 {Y} {z}.5"); S.wait_ticks(20); S.as_player("function slf:test/world/remove"); self.assertGreater(S.score("slf.timer", "#palace_want"), 0); self.assertTrue(self.wait_for(done, 90)); self.assertEqual(self.count("tag=slf.world"), 0)
+        for dz, spots in ((0, (0, -20, 30)), (62, (30, 71, 98)), (-90, (-90, -49))):
+            S.cmd(f"tp {S.player} {x}.5 {Y} {z + dz}.5"); S.wait_ticks(60)
+            self.assertEqual([t for t in ("slf.building", "slf.build_part", "slf.world_part", "slf.showcase", "slf.npc", "slf.showcase_mob", "slf.palace", "slf.palace_part") if self.count(f"tag={t}")], [])
+            self.assertEqual([b for b in spots if "passed" not in S.cmd(f"execute if block {x} {Y - 1} {z + b} minecraft:grass_block")], [])
+        self.assertIn("No force loaded", S.cmd("forceload query"))
+
+
 class SerpentSpear(Base):
     """The Ravenous Serpent Spear: Garren makes it from the Ravenous Snake's materials, and it poisons what it hits."""
     SPEAR = 'minecraft:iron_spear[minecraft:item_model="slf:ravenous_serpent_spear"]'
