@@ -531,9 +531,8 @@ facing you:
 | Secondil | `marrow`, `lysa`, `halvor`, `borric`, `bartender`, `garren` |
 | Any town (no quest, a few words when clicked, several looks each) | `townsman`, `townswoman`, `town_guard`, `merchant`, `adventurer`, `child` |
 
-The Town Elder, the Guard Captain, Garren and the townsfolk have human bodies of their own, and everyone turns to
-whoever comes close. The other quest givers are still villagers. Worlds that already have the three as villagers get
-the new bodies by themselves.
+Everyone has a human body of their own and turns to whoever comes close. Worlds where they were placed as villagers
+get the new bodies by themselves.
 
 `/function slf:npc/remove` removes NPCs within 8 blocks.
 

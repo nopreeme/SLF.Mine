@@ -23,7 +23,8 @@ class TestPeople(unittest.TestCase):
     def test_everyone_can_be_placed_and_answers(self):
         talk = (FN / "npc" / "talk_nearest.mcfunction").read_text() + (FN / "npc" / "folk.mcfunction").read_text()
         for who in BODIES:
-            self.assertIn(f"slf:npc/body/{who}\n", (FN / "npc" / "place" / f"{who}.mcfunction").read_text())
+            if who == "daughter": self.assertIn("function slf:npc/body/daughter\n", (FN / "quest" / "herd" / "camp.mcfunction").read_text())
+            else: self.assertIn(f"slf:npc/body/{who}\n", (FN / "npc" / "place" / f"{who}.mcfunction").read_text())
             self.assertIn(f"run function slf:npc/{who}\n", talk); self.assertTrue((FN / "npc" / f"{who}.mcfunction").exists(), who)
 
     def test_a_body_never_calls_upkeep(self):

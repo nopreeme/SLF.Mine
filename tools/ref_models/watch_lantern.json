@@ -1,0 +1,219 @@
+{
+ "name": "watch_lantern",
+ "source": "Held by Guard Halvor on the night watch; the project's own design.",
+ "pose": "upright",
+ "size": 0.8,
+ "grip": [
+  0,
+  1.5
+ ],
+ "palettes": {
+  "iron": "@blacksteel",
+  "glow": [
+   "#a65f1f",
+   "#e09a2b",
+   "#f8cd4e",
+   "#fff2a6",
+   "#fffbe0"
+  ]
+ },
+ "parts": [
+  {
+   "name": "ring",
+   "pal": "iron",
+   "poly": [
+    [
+     -2.6,
+     3.4
+    ],
+    [
+     -2,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2.6,
+     3.4
+    ],
+    [
+     1.6,
+     3.4
+    ],
+    [
+     1.2,
+     1.8
+    ],
+    [
+     0,
+     1.2
+    ],
+    [
+     -1.2,
+     1.8
+    ],
+    [
+     -1.6,
+     3.4
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 0.9
+   },
+   "paint": "shade",
+   "base": 0.7
+  },
+  {
+   "name": "cap",
+   "pal": "iron",
+   "poly": [
+    [
+     -1.6,
+     3
+    ],
+    [
+     1.6,
+     3
+    ],
+    [
+     4.6,
+     6.4
+    ],
+    [
+     -4.6,
+     6.4
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 4.4
+   },
+   "paint": "shade",
+   "base": 0.6
+  },
+  {
+   "name": "glow",
+   "pal": "glow",
+   "poly": [
+    [
+     -5,
+     6.4
+    ],
+    [
+     5,
+     6.4
+    ],
+    [
+     5,
+     14.8
+    ],
+    [
+     -5,
+     14.8
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 3.4
+   },
+   "paint": "shade",
+   "base": 0.7
+  },
+  {
+   "name": "flame",
+   "pal": "glow",
+   "poly": [
+    [
+     0,
+     8
+    ],
+    [
+     1.6,
+     11
+    ],
+    [
+     1.2,
+     13.6
+    ],
+    [
+     -1.2,
+     13.6
+    ],
+    [
+     -1.6,
+     11
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 3.7
+   },
+   "paint": "shade",
+   "base": 1.0
+  },
+  {
+   "name": "bar",
+   "pal": "iron",
+   "poly": [
+    [
+     2.8,
+     6
+    ],
+    [
+     4.0,
+     6
+    ],
+    [
+     4.0,
+     15.4
+    ],
+    [
+     2.8,
+     15.4
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 4.2
+   },
+   "paint": "shade",
+   "base": 0.6,
+   "mirror": true
+  },
+  {
+   "name": "foot",
+   "pal": "iron",
+   "poly": [
+    [
+     -4.8,
+     14.6
+    ],
+    [
+     4.8,
+     14.6
+    ],
+    [
+     4.8,
+     17
+    ],
+    [
+     -4.8,
+     17
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 4.6
+   },
+   "paint": "shade",
+   "base": 0.5
+  }
+ ]
+}

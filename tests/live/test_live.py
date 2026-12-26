@@ -1286,8 +1286,10 @@ class Quests(Base):
 
     def test_old_villager_npcs_become_people(self):
         for who in ("garren", "elder", "guard_captain"): S.as_player('execute positioned ^ ^ ^12 run summon minecraft:villager ~ ~ ~ {Tags:["slf.npc","slf.npc.%s"],NoAI:1b,Invulnerable:1b,Rotation:[90f,0f]}' % who)
+        S.as_player('execute positioned ^ ^ ^14 run summon minecraft:villager ~ ~ ~ {Tags:["slf.npc","slf.npc.daughter"],NoAI:1b,Invulnerable:1b,Age:-24000}'); S.cmd("scoreboard players set @e[tag=slf.npc.daughter] slf.pid 77")
         S.wait_ticks(30)
         self.assertEqual(self.count("type=minecraft:villager,tag=slf.npc"), 0)
+        self.assertIn("has 77 ", S.cmd("scoreboard players get @e[type=minecraft:mannequin,tag=slf.npc.daughter,limit=1] slf.pid"))        # still part of that player's quest
         for who in ("garren", "elder", "guard_captain"): self.assertEqual((who, self.count(f"type=minecraft:mannequin,tag=slf.npc.{who}"), self.yaw(who)), (who, 1, 90))
 
     def test_they_look_at_you_and_back(self):

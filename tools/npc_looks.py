@@ -38,7 +38,7 @@ def face(eyes="open", brows="calm", mouth="calm", scar=False, blush=False, freck
     if lashes: put(2, 7, "l"); put(2, 8, "l")
     if brows == "calm": put(3, 5, "bbb")
     elif brows == "stern": put(2, 5, "b"); put(3, 6, "bbb"); put(5, 7, "bb") if eyes == "stern" else None
-    elif brows == "worried": put(3, 6, "b"); put(4, 5, "bb")
+    elif brows == "worried": put(2, 6, "bb"); put(4, 5, "bb"); put(5, 4, "b")
     elif brows == "bushy": put(2, 6, "bbbb"); put(3, 5, "bbb")
     put(7, 11, "n")
     if mouth == "calm": put(6, 13, "mm")
@@ -224,7 +224,99 @@ FOLK = {
     "child_1": lambda: person("fair", "ginger", "blue", "cream", "brown", GREEN, True, 0.62, parts=[*hair("short", "messy"), plate("cowlick", "hair", [[7, 12.6], [9, 12.6], [9.6, 14.4], [8.4, 13.8], [7.6, 15.0]], "z", 8, 1.2, 0.7)], clothes="tunic", eyes_="round", freckles=True, blush=True, mouth="open"),
     "child_2": lambda: person("brown", "black", "mustard", "cream", "slate", BROWN, True, 0.6, parts=[*hair("tail", "bowl")], clothes="dress", eyes_="round", blush=True, mouth="open"),
 }
-LOOKS = {**{f.__name__: f for f in (elder, guard_captain, garren)}, **FOLK}
+# ---------------------------------------------------------------------------- the other quest givers
+AUBURN, LILAC, WILD = ["#3a1518", "#66281f", "#96442b", "#bf683a", "#e39a5c"], ["#4a3270", "#7450a4", "#a47fd4", "#cbabee", "#ecdcff"], ["#4a4d5c", "#777b8c", "#a8acba", "#d2d5dd", "#f3f4f7"]
+
+
+def tail_(x, y0, y1, pal="hair", tie="ribbon"):                 # a braid hanging in front of the shoulder (and its mirror image)
+    n = 3; h = (y0 - y1) / n
+    return [{"name": f"braid{i}", "pal": pal, "blob": [x, y0 - h * (i + 0.5), 11.9], "r": [1.3 - 0.14 * i, h * 0.52, 1.25 - 0.1 * i], "step": 0.8, "power": 2.6, "base": 0.6} for i in range(n)] + [box("braidtie", tie, [x - 0.9, y1 - 0.5, 11.0, x + 0.9, y1 + 0.4, 12.8], 0.6)]
+
+
+def under(cut): return [[x, min(y, 10.9)] for x, y in FRINGE[cut]]      # a fringe that ends below a hat
+
+
+def both(parts): return [{**p, "mirror": True} for p in parts]
+
+
+def alchemist():
+    l = person("fair", "black", "purple", "cream", "slate", ("#e0a030", "#8a5320"), True, parts=[*hair("bob", "parted", top=False), plate("fringe", "hair", under("messy"), "z", 12.5, 1.0, 0.72),
+        box("brim", "main", [0.6, 10.9, 0.6, 15.4, 11.7, 15.4], 0.45), box("band", "gold", [3.0, 11.7, 3.0, 13.0, 12.7, 13.0], 0.55), box("cone1", "main", [3.3, 12.7, 3.3, 12.7, 14.4, 12.7], 0.56), box("cone2", "main", [4.4, 14.4, 3.7, 11.6, 16.2, 11.0], 0.6), box("cone3", "main", [5.5, 16.2, 3.2, 10.5, 17.9, 8.6], 0.62), box("tip", "main", [6.6, 17.4, 1.2, 9.4, 19.2, 5.4], 0.66), box("tip2", "main", [7.2, 16.6, -0.4, 8.8, 18.2, 2.0], 0.55),
+        box("gt", "gold", [8.7, 8.7, 12.5, 11.1, 9.1, 13.1], 0.7, True), box("gb", "gold", [8.7, 6.4, 12.5, 11.1, 6.8, 13.1], 0.5, True), box("gi", "gold", [8.7, 6.8, 12.5, 9.1, 8.7, 13.1], 0.6, True), box("go", "gold", [10.7, 6.8, 12.5, 11.1, 8.7, 13.1], 0.6, True), box("gm", "gold", [7.3, 7.8, 12.6, 8.7, 8.2, 13.0], 0.6)],
+        clothes="gown", eyes_="round", lashes=True, mouth="smile", hand="alchemist_flask")
+    l["palettes"].update(aqua=SHARED["aqua"], ruby=SHARED["ruby"], emerald=SHARED["emerald"]); B = l["outfit"]["body"]["shapes"]        # a belt of little bottles
+    B += [band("leather", 7.4, 8.8, 0.1, 0.25)] + [poly(c, [[x - 0.5, 8.4], [x + 0.5, 8.4], [x + 0.5, 10.9], [x - 0.5, 10.9]], 0.25, 0.3) for x, c in ((-3.0, "aqua"), (-1.0, "ruby"), (1.0, "emerald"), (3.0, "gold"))] + [line("cream", [[x - 0.4, 8.2], [x + 0.4, 8.2]], 0.6, 0.2) for x in (-3.0, -1.0, 1.0, 3.0)]
+    l["outfit"]["leg"]["shapes"].append(line("gold", [[-9, 9.4], [9, 9.4]], 0.6, 0.0, 0.2)); return l
+
+
+def farmer():
+    l = person("tan", "brown", "red", "red", "blue", ("#6a9a4a", "#3a5a2c"), parts=[*hair("short", None), plate("fringe", "hair", [[3.6, 11.4], [12.4, 11.4], [12.4, 9.6], [11.6, 10.6], [9.6, 10.2], [8, 10.8], [6.4, 10.2], [4.4, 10.6], [3.6, 9.6]], "z", 12.4, 0.8, 0.6), box("burns", "hair", [11.7, 4.8, 7.6, 12.6, 8.4, 9.8], 0.5, True),
+        {"name": "crown", "pal": "straw", "blob": [8, 12.6, 8], "r": [4.9, 2.8, 4.9], "step": 0.8, "power": 2.7, "base": 0.6, "fur": 0.12}, box("brim", "straw", [0.6, 10.9, 0.6, 15.4, 11.6, 15.4], 0.52, fur=0.12), box("band", "trim", [2.9, 11.6, 2.9, 13.1, 12.6, 13.1], 0.5)],
+        clothes="vest", brows="worried", mouth="open", hand="farmer_fork")
+    l["palettes"].update(hair=AUBURN, straw=["#6e4420", "#a87530", "#d8a848", "#f0cc70", "#fdeaa6"], denim=CLOTH["blue"]); l["colours"]["b"] = AUBURN[1]
+    grid = [line("red2", [[x, 0], [x, 12]], 0.5, 0.0) for x in (-5, -2.5, 0, 2.5, 5, 7.5, 10)] + [line("red2", [[-12, y], [12, y]], 0.5, 0.0) for y in (2, 4.5, 7)]; l["palettes"]["red2"] = ["#2c0c1a", "#50161f", "#7a2a2a", "#9a3f34", "#b85a46"]
+    l["skin"]["body"]["shapes"] = [full("main"), *grid, poly("skin", [[-1.6, 0], [1.6, 0], [0, 2]], 0.1)]; l["skin"]["arm"]["shapes"] = [full("main"), *grid, band("skin", 7.6, 12, 0.12), band("main", 6.6, 7.8, 0.25, 0.25)]
+    l["skin"]["leg"]["shapes"] = [full("denim"), line("denim", [[2, 0], [2, 9]], 0.5, 0.25), band("leather", 8.6, 12), band("leather", 8.6, 9.5, 0.22, 0.2)]
+    l["outfit"] = {"body": {"shapes": [poly("denim", [[-3.1, 2.8], [3.1, 2.8], [3.5, 7], [12, 7.4], [12, 12], [-12, 12], [-12, 7.4], [-3.5, 7]], 0.05), line("denim", [[2.7, 3.4], [3.5, -0.5]], 1.1, 0.12, 0.25, mirror=True), line("denim", [[8.6, -0.5], [12, 7.4]], 1.1, 0.05, 0.25, mirror=True), poly("gold", [[2.2, 3.1], [3.2, 3.1], [3.2, 4.1], [2.2, 4.1]], 0.3, 0.2, mirror=True),
+                                      poly("denim", [[-1.7, 4.2], [1.7, 4.2], [1.7, 6.8], [-1.7, 6.8]], 0.24, 0.3), line("denim", [[-3.4, 7.8], [3.4, 7.8]], 0.4, -0.25), poly("straw", [[-1.2, 3.2], [-0.4, 3.0], [-0.2, 4.4], [-1.0, 4.4]], 0.2, 0)]},
+                   "leg": {"shapes": [band("denim", 0, 8.4, 0.03), line("denim", [[-8, 7.9], [10, 7.9]], 0.6, 0.28), poly("mustard", [[-1.4, 4.0], [0.8, 4.0], [0.8, 6.2], [-1.4, 6.2]], 0.0, 0.3)], "light": [fold([[1, 1], [0.8, 7]])]}}
+    l["palettes"]["mustard"] = CLOTH["mustard"]; return l
+
+
+def daughter():
+    l = person("fair", "ginger", "red", "cream", "slate", ("#6a9a4a", "#3a5a2c"), True, 0.62, parts=[*hair("short", "bowl"), *both(tail_(13.0, 7.0, -0.4)), plate("bow", "ribbon", [[8.2, 13.4], [11.4, 15.6], [11.8, 12.6]], "z", 11.6, 1.2, 0.6, True), box("knot", "ribbon", [7.2, 12.7, 10.8, 8.8, 14.4, 12.6], 0.7)],
+               clothes="dress", eyes_="round", freckles=True, blush=True, mouth="smile", hand="cloth_cow")
+    l["palettes"].update(hair=AUBURN, ribbon=CLOTH["red"]); l["colours"]["b"] = AUBURN[1]; return l
+
+
+def marrow():
+    l = person("fair", "ginger", "purple", "cream", "slate", ("#5a9a3a", "#2f5a26"), True, parts=[*hair("bun", "swept"), box("curl", "hair", [11.9, 4.4, 9.4, 12.8, 9.6, 11.4], 0.6, True, fur=0.13)], clothes="dress", eyes_="round", freckles=True, blush=True, mouth="open", hand="inn_keys")
+    B = l["outfit"]["body"]["shapes"]; i = next(i for i, q in enumerate(B) if q.get("pal") == "leather"); del B[i:i + 4]                                                  # the apron goes up to the chest
+    B.insert(i, poly("trim", [[-2.6, 1.8], [2.6, 1.8], [3.0, 7.6], [-3.0, 7.6]], 0.2, 0.25)); B.insert(i + 1, line("trim", [[2.5, 2.2], [3.4, -0.5]], 1.0, 0.1, 0.2, mirror=True)); B.insert(i + 2, line("trim", [[8.4, -0.5], [12, 7.6]], 1.0, 0.0, 0.2, mirror=True))
+    B.append(poly("trim", [[0.6, 9.2], [2.4, 9.2], [2.4, 11.2], [0.6, 11.2]], -0.05, 0.25)); return l
+
+
+def lysa():
+    l = person("fair", "plum", "green", "cream", "slate", ("#8a5ac8", "#4c2f86"), True, parts=[*hair("tail", "parted")[:-2], box("backlow", "hair", [3.6, 4.0, 3.0, 12.4, 7.4, 4.6], 0.5, fur=0.13), *tail_(12.7, 6.4, -2.6, tie="main"), plate("leaf", "leaf", [[3.2, 11.0], [3.6, 13.0], [5.4, 14.2], [6.6, 13.6], [6.4, 11.8], [5.0, 10.8]], "z", 13.0, 0.8, 0.65), box("flower", "rose", [5.6, 10.8, 12.8, 7.2, 12.2, 13.7], 0.75)],
+               clothes="dress", eyes_="round", blush=True, lashes=True, mouth="smile", hand="flower_basket")
+    l["palettes"].update(hair=LILAC, leaf=SHARED["emerald"], rose=CLOTH["rose"], blouse=CLOTH["cream"]); l["colours"]["b"] = LILAC[1]
+    for k in ("arm",): l["outfit"][k]["shapes"][0]["pal"] = "blouse"; l["outfit"][k]["top"] = [full("blouse", 0.2)]
+    B, L = l["outfit"]["body"]["shapes"], l["outfit"]["leg"]["shapes"]; B[0]["pal"] = "blouse"; B[-1].update(pal="main", level=0.16); B[-2]["pal"] = "leather"                       # cream blouse and skirt, green apron
+    L[0]["pal"] = "blouse"; L[1]["pal"] = "main"; L[2].update(pal="main", level=0.1); L[3].update(pal="main"); l["skin"]["leg"]["shapes"][0]["pal"] = "blouse"; i = next(i for i, q in enumerate(B) if q.get("pal") == "leather"); B[i].update(pal="main", level=0.12); return l
+
+
+def halvor():
+    l = person("fair", "blond", "teal", "slate", "slate", ("#4a8ac0", "#27507e"), parts=[plate("fringe", "hair", [[4.2, 11.2], [11.8, 11.2], [11.8, 9.6], [10.6, 10.2], [9.4, 9.5], [8.2, 10.6], [6.8, 9.7], [5.6, 10.4], [4.2, 9.5]], "z", 12.4, 0.8, 0.72), {"name": "top", "pal": "mail", "blob": [8, 11.8, 7.9], "r": [4.9, 1.7, 5.1], "step": 0.7, "power": 3.4, "base": 0.6}, box("back", "mail", [3.2, 2.4, 2.8, 12.8, 12.4, 4.3], 0.46), box("side", "mail", [11.9, 2.4, 3.8, 12.9, 12.4, 12.7], 0.52, True), plate("edge", "mail", [[3.4, 12.6], [12.6, 12.6], [12.6, 10.4], [11.0, 11.4], [5.0, 11.4], [3.4, 10.4]], "z", 13.0, 0.8, 0.66), plate("neck", "mail", [[3.2, 4.4], [8, 4.0], [12.8, 4.4], [13.2, 2.2], [11.0, 1.0], [8, 0.4], [5.0, 1.0], [2.8, 2.2]], "z", 12.4, 1.2, 0.5)],
+               clothes="guard", eyes_="tired", mouth="calm", hand="watch_lantern")
+    dots = [line("mail", [[x, y], [x + 0.5, y]], 0.5, -0.3) for y in range(0, 12, 2) for x in range(-12, 12, 2)]; O = l["outfit"]                          # rings, and a cloak over the shoulders
+    l["skin"]["arm"]["shapes"][1:1] = dots; l["head"]["decals"] = [{"on": ["top", "back", "side", "neck"], "from": v, "line": [[x, y], [x + 0.3, y]], "w": 0.5, "pal": "mail", "level": -0.25} for v in ("front", "sides") for y in (3, 5, 7, 9, 11, 12.4) for x in range(3, 14, 2)]
+    O["body"]["shapes"] += [poly("teal", [[3.0, 0], [12, 0], [12, 12], [4.2, 12], [4.0, 4]], -0.08, 0.25, mirror=True), band("teal", 0, 1.6, 0.05, 0.25), poly("gold", [[-0.9, 0.4], [0.9, 0.4], [0.9, 2.2], [-0.9, 2.2]], 0.2, 0.25)]; O["body"]["light"] = [fold([[6.6, 2], [7.0, 12]], mirror=True), fold([[10, 2], [10.4, 12]], mirror=True)]
+    O["arm"] = {"shapes": [poly("teal", [[-9, 0], [1.6, 0], [0.4, 6.8], [-3, 7.8], [-9, 7.8]], 0.0), poly("teal", [[1.6, 0], [9, 0], [9, 7.8], [6, 7.8], [3, 4.2]], 0.0, 0), line("teal", [[0.4, 6.6], [-3, 7.6]], 0.6, 0.2)], "top": [full("teal", 0.15)], "light": [fold([[-0.4, 1], [-1.2, 7]]), fold([[-4.4, 1], [-4.2, 7]])]}
+    O["leg"]["shapes"].append(poly("teal", [[-10, 0], [-2.6, 0], [-3.0, 8.6], [-10, 9.2]], -0.1, 0.2)); O["leg"]["light"] = [fold([[-5, 1], [-5.2, 9]]), fold([[-8, 1], [-8.4, 9]])]; return l
+
+
+def borric():
+    l = person("ruddy", "grey", "slate", "cream", "brown", ("#6a6a8a", "#3c3c55"), parts=[*hair("short", None), {"name": "puff", "pal": "hair", "blob": [12.7, 8.4, 6.6], "r": [1.8, 3.4, 3.4], "step": 1.0, "power": 2.3, "mirror": True, "base": 0.6, "fur": 0.13}, {"name": "wild", "pal": "hair", "blob": [8, 12.6, 7.4], "r": [5.2, 1.9, 5.2], "step": 0.9, "power": 2.4, "base": 0.62, "fur": 0.13},
+        plate("tuft", "hair", [[4.4, 12.8], [3.4, 15.4], [5.8, 14.2], [7.0, 16.2], [8.4, 14.2], [10.8, 15.8], [10.8, 12.8]], "z", 8.4, 2.0, 0.66), plate("lock", "hair", [[3.8, 13.0], [12.2, 13.0], [11.6, 10.0], [10.2, 11.4], [8.6, 9.8], [7.0, 11.4], [5.2, 10.2]], "z", 12.5, 1.0, 0.7), plate("stache", "hair", [[8, 6.4], [10.4, 6.5], [13.2, 5.6], [13.8, 3.8], [12.2, 3.6], [10.4, 4.6], [8, 4.9]], "z", 13.0, 1.4, 0.75, True),
+        {"name": "nose", "pal": "nose", "blob": [8, 7.0, 12.8], "r": [1.3, 1.0, 1.2], "step": 0.6, "power": 2.4, "base": 0.65}, plate("brow", "hair", [[8.8, 9.0], [9.4, 10.2], [11.6, 10.4], [12.6, 9.2], [11, 9.2]], "z", 12.5, 1.0, 0.75, True)],
+        clothes="coat", eyes_="closed", brows="none", mouth="smile", blush=True, hand="ale_tankard")
+    l["palettes"].update(hair=WILD, nose=["#5c1a26", "#96303a", "#cf4c4c", "#ee7a68", "#ffb09a"], main=["#2a2830", "#45414a", "#69626a", "#8d8486", "#b5aba8"], gold=SHARED["leather"], patch=CLOTH["brown"], patch2=CLOTH["mustard"])
+    l["outfit"]["body"]["shapes"] += [poly("patch", [[-4.2, 8.8], [-2.2, 8.8], [-2.2, 11.0], [-4.2, 11.0]], 0.1, 0.3), line("cream", [[-4.0, 9.2], [-2.4, 10.6]], 0.4, 0.1), poly("patch2", [[7.0, 3.0], [9.6, 3.0], [9.6, 5.6], [7.0, 5.6]], -0.05, 0.3)]
+    l["outfit"]["arm"]["shapes"].append(poly("patch2", [[-5, 4.0], [-2.6, 4.0], [-2.6, 6.2], [-5, 6.2]], 0.0, 0.3)); return l
+
+
+def bartender():
+    slick = [box("crown", "hair", [3.6, 11.0, 3.4, 12.4, 12.9, 12.7], 0.6), box("quiff", "hair", [4.4, 11.6, 11.4, 12.6, 13.9, 13.4], 0.72), box("quiff2", "hair", [4.4, 12.6, 6.4, 12.4, 13.5, 11.6], 0.62), box("back", "hair", [3.4, 6.8, 3.0, 12.6, 12.2, 4.5], 0.5), box("side", "hair", [11.8, 7.8, 4.0, 12.6, 11.6, 9.4], 0.52, True)]
+    l = person("tan", "black", "slate", "cream", "slate", ("#7a4c30", "#432719"), parts=[*slick, plate("stache", "hair", [[8, 6.3], [9.6, 6.4], [11.4, 5.6], [12.2, 6.6], [12.0, 5.2], [10.6, 4.9], [8, 5.6]], "z", 12.5, 0.8, 0.6, True), {"name": "bow", "pal": "bow", "plate": [[8, 3.2], [8.6, 3.4], [11.0, 4.4], [11.0, 1.4], [8.6, 2.4], [8, 2.6]], "axis": "z", "at": 12.2, "d": 1.4, "cell": 0.5, "mirror": True, "base": 0.65}],
+               clothes="vest", mouth="smile", hand="tavern_bottle")
+    l["palettes"].update(trim=WHITE, main=SHARED["blacksteel"], bow=CLOTH["red"], cloth=CLOTH["brown"]); O = l["outfit"]; l["skin"]["body"]["shapes"] = [full("trim")]
+    l["head"]["decals"] = [{"on": ["quiff", "quiff2", "crown"], "from": "top", "line": [[x, 4], [x, 13]], "w": 0.5, "pal": "hair", "level": 0.35} for x in (6.2, 9.6)]
+    l["skin"]["arm"]["shapes"] = [full("trim"), band("skin", 7.4, 12, 0.12), band("trim", 6.4, 7.6, -0.18), band("main", 3.6, 4.4, 0.1)]
+    O["body"]["shapes"] = [poly("main", [[-12, 0], [-2.4, 0], [-0.5, 5.0], [-0.5, 10], [-1.5, 11.4], [-12, 9.8]], 0.12, mirror=True), line("main", [[-2.5, 0], [-0.6, 5.0]], 0.7, 0.38, mirror=True), line("gold", [[-0.9, 6], [-0.4, 6]], 0.6, 0.3), line("gold", [[-0.9, 8], [-0.4, 8]], 0.6, 0.3), line("gold", [[-3.6, 6.4], [-0.9, 7.6]], 0.4, 0.2), band("cloth", 9.6, 12, 0.1, 0.25), poly("trim", [[2.2, 9.8], [4.0, 9.8], [4.2, 12], [2.4, 12]], 0.0, 0.25)]
+    O["leg"] = {"shapes": [poly("cloth", [[-2.6, 0], [3, 0], [3, 8.4], [-2.6, 8.4]], 0.1), line("cloth", [[-2.6, 8.0], [3, 8.0]], 0.6, -0.2)], "light": [fold([[0.2, 1], [0.6, 8]])]}; return l
+
+
+LOOKS = {**{f.__name__: f for f in (elder, guard_captain, garren, alchemist, farmer, daughter, marrow, lysa, halvor, borric, bartender)}, **FOLK}
 
 
 def look(name):

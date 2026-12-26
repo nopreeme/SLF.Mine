@@ -1,0 +1,191 @@
+{
+ "name": "farmer_fork",
+ "source": "Held by the Distressed Farmer; the project's own design.",
+ "pose": "upright",
+ "size": 0.85,
+ "grip": [
+  0,
+  40
+ ],
+ "palettes": {
+  "iron": "@iron",
+  "wood": "@wood"
+ },
+ "parts": [
+  {
+   "name": "shaft",
+   "pal": "wood",
+   "poly": [
+    [
+     -1.1,
+     14
+    ],
+    [
+     1.1,
+     14
+    ],
+    [
+     1.1,
+     74
+    ],
+    [
+     -1.1,
+     74
+    ]
+   ],
+   "depth": {
+    "type": "round",
+    "d": 1.1,
+    "axis": [
+     [
+      0,
+      14
+     ],
+     [
+      0,
+      74
+     ]
+    ]
+   },
+   "paint": "shade",
+   "base": 0.5
+  },
+  {
+   "name": "bar",
+   "pal": "iron",
+   "poly": [
+    [
+     -5,
+     10
+    ],
+    [
+     -3.4,
+     12
+    ],
+    [
+     3.4,
+     12
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     5,
+     12.4
+    ],
+    [
+     3.6,
+     14.6
+    ],
+    [
+     -3.6,
+     14.6
+    ],
+    [
+     -5,
+     12.4
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 1.1
+   },
+   "paint": "shade",
+   "base": 0.55
+  },
+  {
+   "name": "mid",
+   "pal": "iron",
+   "poly": [
+    [
+     -0.7,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0.7,
+     1
+    ],
+    [
+     0.8,
+     13
+    ],
+    [
+     -0.8,
+     13
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 0.9
+   },
+   "paint": "shade",
+   "base": 0.7
+  },
+  {
+   "name": "tine",
+   "pal": "iron",
+   "poly": [
+    [
+     3.6,
+     1
+    ],
+    [
+     4.3,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5.1,
+     12
+    ],
+    [
+     3.6,
+     12
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 0.9
+   },
+   "paint": "shade",
+   "base": 0.7,
+   "mirror": true
+  },
+  {
+   "name": "collar",
+   "pal": "iron",
+   "poly": [
+    [
+     -1.6,
+     14
+    ],
+    [
+     1.6,
+     14
+    ],
+    [
+     1.6,
+     18
+    ],
+    [
+     -1.6,
+     18
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 1.6
+   },
+   "paint": "shade",
+   "base": 0.45
+  }
+ ]
+}
