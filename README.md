@@ -342,14 +342,14 @@ player's level fit. One of each exists at a time; each shows a boss bar within 6
 Killing one gives its level in EXP **+ 2,400** and counts as a Knight Trial. Meeting one gives 20 stat points and
 defeating one gives 200 (see [Stat points](#stat-points)).
 
-**Wethermon and Lycagon have 3D bodies** of their own, in moving parts, and fight with the techniques described below.
-Ctarnidd and Siegwurm still have **stand-ins**: a resized vanilla creature until they get a proper model.
+**All four have 3D bodies** of their own, in moving parts. Wethermon and Lycagon fight with the techniques described below;
+Ctarnidd (a beam) and Siegwurm (fireballs) still fight like the mob they are built on.
 
 | Colossus | Appears | Player level | Level | Body | Drops (from the series) |
 |---|---|---|---|---|---|
-| **Ctarnidd of the Abyss** | Swimming in a deep ocean | 40+ | 110 | Giant elder guardian | Tome of Truth: Abyss Edition and Abyssal Warning Bell (everyone who fought); one of Ctarnidd's eight grails each (planned) |
+| **Ctarnidd of the Abyss** | Swimming in a deep ocean | 40+ | 110 | 3D: a black, masked figure growing out of a pale octopus, with glowing glyphs | Tome of Truth: Abyss Edition and Abyssal Warning Bell (everyone who fought); one of Ctarnidd's eight grails each (planned) |
 | **Lycagon the Nightslayer** | Open sky at night | 50+ | 115 | 3D: a black wolf with a burning violet back, always hunting | Lycagon's Fang |
-| **Siegwurm the Sky Ruler** | Open sky above y=150 | 55+ | 120 | Giant ghast | — |
+| **Siegwurm the Sky Ruler** | Open sky above y=150 | 55+ | 120 | 3D: a golden dragon with four wings and six horns, one of them broken | — |
 | **Wethermon the Tombguard** | The Nether | 60+ | 125 | 3D: a horned, armoured swordsman | Tome of Truth: The Tombguard and the Inventoria Key (everyone who fought); the Seiten Skillbook, the Non-Standard Ether Reactor and the Brooch of Faraway Prayer |
 
 **How they fight.** Red on the ground shows where a hit will land: leave it before it fills up. Damage is before armour.
@@ -612,7 +612,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_test_commands.py` | Give commands, kits, class setups and the test menu |
 | `tools/gen_item_docs.py` | `ITEMS.md` |
 | `tools/gen_mob_models.py` | Mob bodies and heads, and the newer item icons |
-| `tools/gen_mob_anim.py` | Smooth mob movement (`mob/rig`), from the `"rig"` part of a mob's file in `tools/ref_models`. Goblins, Redcaps, orcs, the Mud Digger, the Ravenous Snake, Lycagon and Wethermon |
+| `tools/gen_mob_anim.py` | Smooth mob movement (`mob/rig`), from the `"rig"` part of a mob's file in `tools/ref_models`. Goblins, Redcaps, orcs, the Mud Digger, the Ravenous Snake, Lycagon, Wethermon, Ctarnidd and Siegwurm |
 | `tools/gen_effects.py` | Attack effects (`slf:fx/*`): warning rings, cracks, shock waves, splashes, poison pools, lightning, wind, claws |
 | `tools/gen_weapon_models.py` | The main pack's weapons: 3D in the hand, an icon in the inventory |
 | `tools/ref_models/*.json` | Every weapon, mob and armour set drawn for the packs, from reference art where there is any. Baked by the `minecraft-model` skill (`.claude/skills/minecraft-model/SKILL.md`) into `tools/ref_models/baked`, where the generators above and below pick them up |
@@ -633,7 +633,7 @@ python -m unittest discover tests
 ```
 
 These read files only and take seconds. `tests/live/` starts a real 26.2 server, logs a real player in and plays
-through the pack (173 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
+through the pack (175 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
 
 ---
 
@@ -656,7 +656,7 @@ Described in the design or the lore, but not built yet:
 - **Race conversion** in the Altar of Awakening's lower floor (elf, fishfolk, beastfolk, birdfolk, insectfolk,
   dwarf, giant), each with its own stat boost
 - **Goldhuneenay the Inexhaustible**, **the Orchestra of the Doom Echo** and **Vysache the Undying**
-- Ctarnidd's grails, and real models for Ctarnidd and Siegwurm in place of the stand-ins
+- Ctarnidd's grails, and techniques from the series for Ctarnidd and Siegwurm
 - **Shop armour from the series:** the Mercenary's Helm (傭兵の兜), the Snakeskin set (蛇革) and the Hard Chain set,
   and the Stone Shield
 - **Crescent Blade** (formerly Bilac's Crescent Blade) sold in a shop in another town

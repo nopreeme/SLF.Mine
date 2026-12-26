@@ -1,0 +1,7 @@
+{
+ "parent": "slf:item/ctarnidd_bands_m",
+ "textures": {
+  "0": "slf:item/ctarnidd_hurt",
+  "particle": "slf:item/ctarnidd_hurt"
+ }
+}

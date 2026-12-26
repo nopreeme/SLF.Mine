@@ -93,7 +93,8 @@ Add `--bake tools/ref_models/baked`. The generators read the baked files, so the
   parts under the arm's bone. A variant (`extends`) keeps the movements; its new parts say `"bone": "head"`.
 - **Boss:** it has its own folder in `mob/boss`. Give it a `"rig"` too and add it to `BOSSES` in `tools/gen_mob_anim.py`, which also
   starts an effect or a hit at a given tick (`run`). `body` summons the parts, `tick` keeps them on the hitbox, `act` picks the
-  movement, `gone` lets it fall. One boss may have eight parts and more: there is only one at a time. `bright` lists bones that glow, `light` keeps a black mob visible at night.
+  movement, `gone` lets it fall. One boss may have eight parts and more: there is only one at a time. A limb it has many of (tentacles) is one bone and copies of it (`"like"`). `bright` lists bones that glow, `light` keeps a black mob visible at night.
+  If the vanilla hitbox attacks by itself, time the movement to it: see `act` of `siegwurm` (fireballs) and `ctarnidd` (beam).
   Take the hitbox's own items away with another item (`slf:nothing`), not by emptying the slot: players were already sent what it spawned with.
 - **Attack effects:** `tools/gen_effects.py` draws them and `slf:fx/<name>` starts one. First a warning ring as big as the attack, for
   as long as the wind-up, then the burst; whoever has left the ring is not hit. When a new body replaces an old one, raise `VERSION` there and in

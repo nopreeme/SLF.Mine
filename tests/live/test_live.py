@@ -847,12 +847,12 @@ class Bosses(Base):
 
 
 class Colossi(Base):
-    """Lycagon and Wethermon: their bodies in moving parts, and each special attack: a ring first, a hit inside it, none outside."""
+    """Lycagon, Wethermon, Ctarnidd and Siegwurm: their bodies in moving parts, and each special attack: a ring first, a hit inside it, none outside."""
     LYC, WET = "@e[tag=slf.boss_lycagon,limit=1]", "@e[tag=slf.boss_wethermon,limit=1]"
 
     def tearDown(self):
         S.cmd("kill @e[tag=slf.mob]"); S.cmd("kill @e[tag=slf.strike]"); S.wait_ticks(2)
-        for part in ("lycagon", "wethermon"): S.cmd(f"kill @e[tag=slf.{part}_part]")
+        for part in ("lycagon", "wethermon", "ctarnidd", "siegwurm"): S.cmd(f"kill @e[tag=slf.{part}_part]")
         S.cmd(f"gamemode creative {S.player}"); S.cmd(f"effect clear {S.player}"); S.cmd("time set 1000")
 
     def spawn(self, bid, away):
@@ -880,7 +880,7 @@ class Colossi(Base):
 
     def test_bodies_and_one_at_a_time(self):
         S.platform()
-        for bid, parts in (("lycagon", 16), ("wethermon", 14)):
+        for bid, parts in (("lycagon", 16), ("wethermon", 14), ("ctarnidd", 27), ("siegwurm", 17)):
             with self.subTest(bid):
                 S.as_player(f"function slf:test/mob/boss_{bid}"); S.wait_ticks(4)
                 self.assertIn(f"Count: {parts}", S.cmd(f"execute if entity @e[tag=slf.{bid}_part]"))
@@ -891,11 +891,28 @@ class Colossi(Base):
                 self.assertIn(f"Count: {parts}", S.cmd(f"execute if entity @e[tag=slf.{bid}_part]"))
 
     def test_they_fall_and_are_gone(self):
-        for bid, wait in (("lycagon", 50), ("wethermon", 76)):
+        for bid, wait in (("lycagon", 50), ("wethermon", 76), ("ctarnidd", 60), ("siegwurm", 90)):
             with self.subTest(bid):
                 boss = self.spawn(bid, 5); S.cmd(f"damage {boss} 100000 minecraft:player_attack by {S.player}"); S.wait_ticks(8)
                 self.assertEqual(S.score("slf.pose", f"@e[tag=slf.main_{bid},limit=1]"), 7, "it does not fall over")
                 S.wait_ticks(wait); self.assertIn("failed", S.cmd(f"execute if entity @e[tag=slf.{bid}_part]"))
+
+    def test_siegwurm_falls_out_of_the_sky_in_one_piece(self):
+        boss = self.spawn("siegwurm", 8); S.cmd(f"execute as {boss} at @s run tp @s ~ ~14 ~"); S.wait_ticks(4)
+        def high(): return {round(float(re.search(r"data: ([-\d.]+)d", S.cmd(f"data get entity @e[tag=slf.siegwurm_part,tag=slf.bone_{b},limit=1] Pos[1]")).group(1)), 1) for b in ("body", "head", "wing", "tip")}
+        up = high(); self.assertEqual(len(up), 1); S.cmd(f"damage {boss} 100000 minecraft:player_attack by {S.player}"); S.wait_ticks(50); down = high()
+        self.assertEqual(len(down), 1, "its parts came apart"); self.assertLess(down.pop(), up.pop() - 10)
+
+    def test_siegwurm_and_ctarnidd_move_with_their_attacks(self):
+        main = "@e[tag=slf.main_{},limit=1]"
+        boss = self.spawn("siegwurm", 14); S.cmd(f"effect give {S.player} resistance 30 4 true"); S.cmd("tag @e[tag=slf.boss_siegwurm] add slf.test")
+        S.as_player('execute positioned ~ ~3 ~12 run summon minecraft:fireball ~ ~ ~ {Tags:["other"]}'); S.wait_ticks(4)
+        self.assertNotEqual(S.score("slf.pose", main.format("siegwurm")), 2, "somebody else's fireball")
+        S.cmd("kill @e[type=minecraft:fireball]"); S.cmd(f"data merge entity {boss} {{NoAI:0b}}")
+        self.assertTrue(self.wait_for(lambda: S.score("slf.pose", main.format("siegwurm")) == 2 and S.score("slf.frame", main.format("siegwurm")) >= 18, 12), "he never breathes fire")
+        S.cmd("kill @e[tag=slf.mob]"); S.cmd("kill @e[type=minecraft:fireball]"); S.cmd("kill @e[tag=slf.siegwurm_part]")
+        boss = self.spawn("ctarnidd", 9); S.cmd(f"effect give {S.player} resistance 30 4 true"); S.cmd(f"data merge entity {boss} {{NoAI:0b}}")
+        self.assertTrue(self.wait_for(lambda: S.score("slf.pose", main.format("ctarnidd")) == 2, 12), "it never casts its beam")
 
     def test_lycagons_howl(self):
         boss = self.spawn("lycagon", 5); self.dodge(lambda: self.do(boss, "lycagon/howl"), "lycagon_howl_warn", 31, "~ ~ ~-4", resist=0)

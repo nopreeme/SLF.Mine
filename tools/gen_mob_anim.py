@@ -34,7 +34,10 @@ BOSSES = {"mud_digger": {"scale": 2.1, "y": 1.05, "z": -1.3, "part": "slf.digger
                       "run": {("attack", 12): "slf:mob/boss/lycagon/snap", ("howl", 30): "slf:mob/boss/lycagon/howl_hit"}},
           "wethermon": {"scale": 1.5, "y": 0.75, "z": -0.2, "part": "slf.wethermon_part", "bright": ("eyes",),
                         "run": {("attack", 12): "slf:mob/boss/wethermon/cut", ("slash", 18): "slf:mob/boss/wethermon/slash_hit", ("fist", 26): "slf:mob/boss/wethermon/fist_hit",
-                                **{("thunder", k): "slf:mob/boss/wethermon/volley" for k in (14, 26, 38, 50)}, ("awaken", 34): "slf:mob/boss/wethermon/awaken_hit"}}}
+                                **{("thunder", k): "slf:mob/boss/wethermon/volley" for k in (14, 26, 38, 50)}, ("awaken", 34): "slf:mob/boss/wethermon/awaken_hit"}},
+          # the two largest: far: how much further off they are still drawn than other things
+          "ctarnidd": {"scale": 2.0, "y": 1.35, "part": "slf.ctarnidd_part", "light": 11, "far": 2, "bright": ("eyes",)},
+          "siegwurm": {"scale": 2.4, "y": 1.5, "z": -0.3, "part": "slf.siegwurm_part", "far": 3, "bright": ("eyes",)}}
 COILS = [1.575, 1.71, 1.8, 1.8, 1.68, 1.5, 1.32]           # how thick each of the snake's coils is (seg1-seg7), fullest in the middle
 VERSION = "slf.part3"                                      # bosses from before this look get a new body: raise it with the shapes
 STATES = ("idle", "walk", "attack", "death")               # slf.pose 0-3
@@ -104,8 +107,8 @@ def boss_files(mob, cfg):
     rest = R.pose(rig, "idle", 0); t = head + "# At the boss: its visible body, one item display per bone. The main bone keeps the state (slf.pose, slf.frame).\n"
     for b in bones:
         tags = ",".join(f'"{x}"' for x in [cfg["part"], VERSION, *cfg.get("tags", ()), f"slf.rig_{mob}", f"slf.bone_{b}"] + [f"slf.main_{mob}"] * (b == main))
-        lit = 15 if b in cfg.get("bright", ()) else cfg.get("light"); lit = f"brightness:{{sky:15,block:{lit}}}," if lit else ""
-        t += f'summon minecraft:item_display ~ ~ ~ {{Tags:[{tags}],item_display:"none",teleport_duration:2,{lit}item:{{id:"minecraft:paper",count:1,components:{{"minecraft:item_model":"slf:{mob}_{b}"}}}},transformation:{{{place(rest[b], cfg)},right_rotation:[0f,0f,0f,1f],scale:{nums([cfg["scale"]] * 3)}}}}}\n'
+        lit = 15 if b in cfg.get("bright", ()) else cfg.get("light"); lit = (f"brightness:{{sky:15,block:{lit}}}," if lit else "") + (f"view_range:{cfg['far']}f," if "far" in cfg else "")
+        t += f'summon minecraft:item_display ~ ~ ~ {{Tags:[{tags}],item_display:"none",teleport_duration:2,{lit}item:{{id:"minecraft:paper",count:1,components:{{"minecraft:item_model":"slf:{mob}_{rig['bones'][b].get('like', b)}"}}}},transformation:{{{place(rest[b], cfg)},right_rotation:[0f,0f,0f,1f],scale:{nums([cfg["scale"]] * 3)}}}}}\n'
     out["body"] = t + f"scoreboard players set @e[tag=slf.main_{mob}] slf.pose 0\nscoreboard players set @e[tag=slf.main_{mob}] slf.frame 0\n"
     for a, an in rig["anims"].items():
         assert all(k % 2 == 0 for s in R.steps(an) for k in s), a; run = {k: f for (n, k), f in cfg.get("run", {}).items() if n == a}

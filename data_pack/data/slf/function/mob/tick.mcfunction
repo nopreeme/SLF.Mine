@@ -25,6 +25,8 @@ tag @e[tag=slf.snake,tag=!slf.flash_mob] add slf.flash_mob
 tag @e[tag=slf.mud_digger,tag=!slf.flash_mob] add slf.flash_mob
 tag @e[tag=slf.boss_lycagon,tag=!slf.flash_mob] add slf.flash_mob
 tag @e[tag=slf.boss_wethermon,tag=!slf.flash_mob] add slf.flash_mob
+tag @e[tag=slf.boss_ctarnidd,tag=!slf.flash_mob] add slf.flash_mob
+tag @e[tag=slf.boss_siegwurm,tag=!slf.flash_mob] add slf.flash_mob
 # Serpent Venom on the undead (mob/venom)
 execute as @e[scores={slf.venom=1..}] at @s run function slf:mob/venom/second
 # Bosses: upkeep every second, encounter rolls once a minute (mob/boss/roll)
@@ -34,6 +36,8 @@ execute as @e[tag=slf.mud_digger] at @s run function slf:mob/boss/mud_digger/sec
 # (a Lycagon or Wethermon from before their 3D bodies gets one)
 execute if entity @e[tag=slf.boss_lycagon,tag=!slf.has_body,limit=1] run function slf:mob/boss/lycagon/rebuild
 execute if entity @e[tag=slf.boss_wethermon,tag=!slf.has_body,limit=1] run function slf:mob/boss/wethermon/rebuild
+execute if entity @e[tag=slf.boss_ctarnidd,tag=!slf.has_body,limit=1] run function slf:mob/boss/ctarnidd/rebuild
+execute if entity @e[tag=slf.boss_siegwurm,tag=!slf.has_body,limit=1] run function slf:mob/boss/siegwurm/rebuild
 execute as @e[tag=slf.boss_lycagon] at @s run function slf:mob/boss/lycagon/second
 execute as @e[tag=slf.boss_wethermon] at @s run function slf:mob/boss/wethermon/second
 scoreboard players add #boss_timer slf.timer 1
