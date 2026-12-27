@@ -5,7 +5,7 @@ respawns). Beyond that it can sprint, walk, jump and melee an entity, which is e
 pack reads (sprint distance, jumps, damage dealt). Tests drive everything else through RCON and read results back from
 RCON and from the chat lines this client records. Packet ids come from the server's own report (`--reports` -> packets.json).
 """
-import socket, struct, threading, time, uuid, zlib, select
+import re, socket, struct, threading, time, uuid, zlib, select
 
 
 def varint(n):
@@ -81,6 +81,12 @@ def component_clicks(c, out=None):
     return out
 
 
+def talk_runs(c):
+    """The parts of an action bar that are text in the talk box's fonts."""
+    parts = c.get("extra", []) if isinstance(c, dict) else c if isinstance(c, list) else []
+    return [x for x in parts if isinstance(x, dict) and re.match("slf:talk/(text|small|name)_", str(x.get("font")))]
+
+
 def dialog_parts(d, texts=None, clicks=None):
     """What a dialog window shows: (texts, [(label, command)]) from its title, body and buttons, in order."""
     texts = [] if texts is None else texts; clicks = [] if clicks is None else clicks
@@ -105,8 +111,8 @@ class Bot:
     CS_FINISH, CS_KEEPALIVE, CS_PONG, CS_KNOWN_PACKS = 3, 4, 5, 7
     P_CHUNK_BATCH, P_DISCONNECT, P_KEEPALIVE, P_PING, P_POSITION, P_HEALTH, P_START_CONFIG, P_CHAT = 11, 32, 44, 61, 72, 104, 118, 121
     PS_TELEPORT, PS_CHUNK_BATCH, PS_RESPAWN, PS_CONFIG_ACK, PS_KEEPALIVE, PS_LOADED, PS_PONG = 0, 11, 12, 16, 28, 44, 45
-    P_ADD_ENTITY, P_LOGIN, P_CLEAR_DIALOG, P_SHOW_DIALOG = 1, 49, 139, 140
-    PS_ATTACK, PS_MOVE_POS, PS_MOVE_STATUS, PS_PLAYER_COMMAND = 1, 30, 33, 42
+    P_ADD_ENTITY, P_LOGIN, P_ACTION_BAR, P_CLEAR_DIALOG, P_SHOW_DIALOG = 1, 49, 87, 139, 140
+    PS_ATTACK, PS_MOVE_POS, PS_MOVE_STATUS, PS_PLAYER_COMMAND, PS_PLAYER_INPUT = 1, 30, 33, 42, 43
     START_SPRINTING, STOP_SPRINTING = 1, 2
 
     def __init__(self, name="TestBot", host="127.0.0.1", port=25599):
@@ -114,6 +120,7 @@ class Bot:
         self.threshold = -1; self.state = "login"; self.chat = []; self.raw_chat = []; self.error = None
         self.in_game = threading.Event(); self.closed = False; self.lock = threading.Lock(); self.deaths = 0
         self.entity_id = None; self.pos = None; self.entities = {}   # entities: uuid bytes -> network id
+        self.bar = None                                # the last action bar
         self.dialogs = []; self.dialog_registry = []   # dialogs shown: (registry id or None, inline dialog NBT or None)
 
     # ---- framing
@@ -203,6 +210,7 @@ class Bot:
                                 (self.dialog_registry[h - 1] if h - 1 < len(self.dialog_registry) else f"#{h - 1}", None))
         elif pid == self.P_CHAT:
             c = read_nbt(r); self.raw_chat.append(c); self.chat.append(component_text(c))
+        elif pid == self.P_ACTION_BAR: self.bar = read_nbt(r)
         elif pid == self.P_HEALTH:
             if struct.unpack(">f", r.take(4))[0] <= 0: self.deaths += 1; self._send(self.PS_RESPAWN, varint(0))
         elif pid == self.P_START_CONFIG: self._send(self.PS_CONFIG_ACK); self.state = "config"
@@ -213,6 +221,16 @@ class Bot:
 
     def sprint(self, on=True):
         self._send(self.PS_PLAYER_COMMAND, varint(self.entity_id) + varint(self.START_SPRINTING if on else self.STOP_SPRINTING) + varint(0))
+
+    def press(self, jump=False, sneak=False):
+        """The keys a player holds down from now on (the talk box reads them)."""
+        self._send(self.PS_PLAYER_INPUT, bytes([16 * jump | 32 * sneak]))
+
+    def talk_page(self):
+        """The talk box on the action bar: (title, everything else it says), or None when something else is there."""
+        runs = [(c["font"], component_text(c)) for c in talk_runs(self.bar)]
+        title = "".join(t for f, t in runs if f.startswith("slf:talk/name"))
+        return (title, re.sub(r"\s+", " ", " ".join(t for f, t in runs if not f.startswith("slf:talk/name")))) if title else None
 
     def walk(self, blocks, step=0.2):
         """Walk along +x on the ground, one small step per game tick."""

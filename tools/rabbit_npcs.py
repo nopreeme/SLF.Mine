@@ -75,7 +75,7 @@ def functions():
         write(FN / "place" / f"{who}.mcfunction", GEN + f"# Places {name if named else 'a ' + name} here, facing the nearest player (admins: /function slf:npc/place/{who}).\n"
               f"execute if entity @p[distance=..16] facing entity @p[distance=..16] feet run function slf:npc/body/{who}\nexecute unless entity @p[distance=..16] run function slf:npc/body/{who}\nfunction slf:npc/upkeep\n")
         T = [f"# {name}: one of these lines at random.", f"execute store result score #line slf.timer run random value 1..{len(lines)}"]
-        T += [f"execute if score #line slf.timer matches {i} run tellraw @s {json.dumps(['', {'text': f'[{name}] ', 'color': colour}, {'text': t, 'color': 'white'}], ensure_ascii=False)}" for i, t in enumerate(lines, 1)]
+        T += [f"execute if score #line slf.timer matches {i} run function slf:dialog/say/{who}_{i}" for i in range(1, len(lines) + 1)]
         if who in ARMS: T.append("# The arm moves again.\nexecute as @e[tag=slf.talking] on passengers if entity @s[tag=slf.npc_arm] run scoreboard players set @s slf.timer 0")
         write(FN / f"{who}.mcfunction", GEN + "\n".join(T) + "\n")
     R = FN / "rabbit"; looks = [(w, l) for w, v in PEOPLE.items() for l in v[2]]

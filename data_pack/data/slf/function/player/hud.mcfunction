@@ -2,6 +2,8 @@
 # The action bar: status line, notices and the HP / STM bars. Runs as every player once per second (slf:ui/second)
 # and whenever their health or hunger changes (slf:ui/tick).
 # Every live score is printed twice (slf:hud, then slf:hud_back) so the pills never move.
+# The talk box (tools/gen_dialogs.py) is drawn in the same place: it has it while somebody talks.
+execute if score @s slf.talk matches 1.. run return 0
 function slf:ui/bars
 function slf:ui/track/build
 execute if score @s slf.notice_t matches 1.. if score @s slf.notice matches 1 run return run title @s actionbar {"text":"","shadow_color":0,"extra":[{"text":"\ue015\ue013\ue011","font":"slf:hud"},{"nbt":"bars","storage":"slf:hud","interpret":true},{"text":"\ue005\ue003\ue001","font":"slf:hud"},{"text":"\ue007\ue002\ue001\ue000","font":"slf:hud"},{"nbt":"track","storage":"slf:hud","interpret":true},{"text":"\ue017\ue012\ue011\ue010","font":"slf:hud"},{"text":"\ue107\ue016\ue014\ue013\ue012\ue011\ue010\ue144\ue001","font":"slf:hud"},{"text":"+","font":"slf:hud","color":"#FFAA00"},{"score":{"name":"@s","objective":"slf.notice_v"},"font":"slf:hud","color":"#FFAA00"},{"text":" Mahni","font":"slf:hud","color":"#FFAA00"},{"score":{"name":"@s","objective":"slf.notice_v"},"font":"slf:hud_back"},{"text":"\ue005\ue002","font":"slf:hud"}]}

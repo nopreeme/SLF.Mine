@@ -6,8 +6,10 @@ scoreboard players set @s slf.q.cows 0
 scoreboard players operation #me slf.pid = @s slf.pid
 execute store result storage slf:quest yaw int 1 run random value 0..359
 execute at @e[tag=slf.npc.farmer,limit=1,sort=nearest] run function slf:quest/herd/place with storage slf:quest
-tellraw @s ["",{"text":"[Distressed Farmer] ","color":"yellow"},{"text":"They went into the woods - that way. My girl, and three of my best cows. Please hurry!","color":"white"}]
+function slf:dialog/say/herd_start
 execute as @e[tag=slf.npc.daughter] if score @s slf.pid = #me slf.pid store result score #x slf.tmp run data get entity @s Pos[0]
 execute as @e[tag=slf.npc.daughter] if score @s slf.pid = #me slf.pid store result score #z slf.tmp run data get entity @s Pos[2]
-tellraw @s ["",{"text":" Quest: the raiders' camp is near ","color":"yellow"},{"text":"x ","color":"gray"},{"score":{"name":"#x","objective":"slf.tmp"},"color":"white"},{"text":"  z ","color":"gray"},{"score":{"name":"#z","objective":"slf.tmp"},"color":"white"},{"text":". Defeat the raiders, rescue the daughter, lead the cows home (wheat or a lead).","color":"yellow"}]
+scoreboard players operation @s slf.note1 = #x slf.tmp
+scoreboard players operation @s slf.note2 = #z slf.tmp
+function slf:dialog/note/herd_camp
 playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.4 1.6

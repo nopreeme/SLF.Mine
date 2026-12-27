@@ -1,42 +1,17 @@
 {
-  "_about": "Quest-giver dialogs (tools/gen_dialogs.py). Each offer opens as a window with the NPC's portrait, what they say, the quest card and buttons; a button runs /trigger slf.quest set <trigger>, the same as the old [Accept] links. Show one with: function slf:dialog/offer/<id>. Speech can be any language (the game's own font).",
+  "_about": "What the quest givers say and offer (tools/gen_dialogs.py), shown in the talk box at the bottom of the screen. offers: what they say, the quest card and the buttons (jump takes the first, sneak the second or 'Not now'); a button runs quest/accept with its trigger number. says: single lines; {n} is a number from 'count'. done: the 'Quest complete' page. notes: chat lines that wait until the talk is over. Text in (brackets) is drawn softer. Use them with: function slf:dialog/offer/<id>, say/<id>, done/<id>, note/<id>.",
   "npcs": {
-    "bartender": {
-      "name": "Bartender",
-      "color": "#FFFF55"
-    },
-    "borric": {
-      "name": "Old Borric",
-      "color": "#AAAAAA"
-    },
-    "elder": {
-      "name": "Town Elder",
-      "color": "#FFAA00"
-    },
-    "farmer": {
-      "name": "Distressed Farmer",
-      "color": "#FFFF55"
-    },
-    "garren": {
-      "name": "Garren",
-      "color": "#FFAA00"
-    },
-    "guard_captain": {
-      "name": "Guard Captain",
-      "color": "#55FFFF"
-    },
-    "halvor": {
-      "name": "Guard Halvor",
-      "color": "#55FFFF"
-    },
-    "lysa": {
-      "name": "Lysa",
-      "color": "#FF55FF"
-    },
-    "marrow": {
-      "name": "Innkeeper Marrow",
-      "color": "#FFAA00"
-    }
+    "bartender": {"name": "Bartender", "color": "#FFFF55"},
+    "borric": {"name": "Old Borric", "color": "#AAAAAA"},
+    "elder": {"name": "Town Elder", "color": "#FFAA00"},
+    "farmer": {"name": "Distressed Farmer", "color": "#FFFF55"},
+    "garren": {"name": "Garren", "color": "#FFAA00"},
+    "guard_captain": {"name": "Guard Captain", "color": "#55FFFF"},
+    "halvor": {"name": "Guard Halvor", "color": "#55FFFF"},
+    "lysa": {"name": "Lysa", "color": "#FF55FF"},
+    "marrow": {"name": "Innkeeper Marrow", "color": "#FFAA00"},
+    "alchemist": {"name": "Local Alchemist", "color": "#FF55FF"},
+    "daughter": {"name": "Farmer's Daughter", "color": "#FF55FF"}
   },
   "offers": {
     "bar_truth": {
@@ -269,7 +244,7 @@
       ],
       "kind": "Garren's quest",
       "quest": "The Iron Pickaxe",
-      "objective": "Take Garren's pickaxe to the Diremarsh (west, the swamps) and bring back 5 raw iron. Be back before dusk.",
+      "objective": "Take Garren's pickaxe west to the Diremarsh swamps and bring back 5 raw iron before dusk.",
       "reward": "200 EXP, Basic Iron Chestplate, 75 Mahni, the Diremarsh",
       "buttons": [
         {
@@ -288,7 +263,7 @@
       "kind": "Garren's quest",
       "quest": "Splitblade Set",
       "objective": "Hunt Mud Frogs in the Diremarsh and bring 4 Mud Frog Skins. Their mud turns swords - use something blunt.",
-      "reward": "250 EXP, Splitblade Leather Set (body, pants, mask), 50 Mahni",
+      "reward": "250 EXP, Splitblade Leather Set, 50 Mahni",
       "buttons": [
         {
           "label": "Accept",
@@ -385,5 +360,137 @@
         }
       ]
     }
+  },
+  "says": {
+    "alchemist_awaken_2": {"npc": "alchemist", "text": "Five Wild Herbs - they grow among the grass and ferns outside town. Take them to the Elder."},
+    "alchemist_idle": {"npc": "alchemist", "text": "Potions, salves, antidotes... if the Ravenous Snake ever gets you, come see me. Or better: don't let it."},
+    "bartender_idle": {"npc": "bartender", "text": "What'll it be?"},
+    "borric_after": {"npc": "borric", "text": "Humming, I tell you. Nobody listens to Old Borric."},
+    "borric_story_1": {"npc": "borric", "text": "Did I ever tell you about the time I out-drank a Vorpal Bunny? It hopped off with my boots. True story."},
+    "borric_story_2": {"npc": "borric", "text": "The castle up the hill? Full of gold. And dragons. And a dragon made of gold. Ask anyone. (Nobody agrees.)"},
+    "borric_story_3": {"npc": "borric", "text": "Now this one's true. At night, by the marsh's deep pools... a humming. Low, like a song with no singer. Heard it with my own ears."},
+    "daughter_stranger": {"npc": "daughter", "text": "Who are you? Papa will be looking for me..."},
+    "daughter_goblins": {"npc": "daughter", "text": "The goblins are still here! Please, get rid of them first!"},
+    "daughter_saved": {"npc": "daughter", "text": "You saved me! I'll run straight home to Papa - please bring the cows!"},
+    "elder_awaken_3": {"npc": "elder", "text": "Firstia is safer for your being here, pioneer. The forest still grows bolder by the day."},
+    "elder_awaken_1": {"npc": "elder", "text": "Have you found the Alchemist yet? She keeps her stall at the edge of the square."},
+    "farmer_serpent_1": {"npc": "farmer", "text": "Please - talk to the Guard Captain at the gates before you go anywhere near that bridge."},
+    "farmer_delivery_1": {"npc": "farmer", "text": "My brother Garren runs the armor shop in Secondil. Mind the package - it's his favourite cut."},
+    "farmer_herd_2": {"npc": "farmer", "text": "The cattle are settling and my girl is safe. I owe you more than I can pay."},
+    "garren_delivery_1": {"npc": "garren", "text": "My brother sent something? Then where is it, pioneer?"},
+    "garren_miner_1": {"npc": "garren", "text": "Any sign of Tomic? Search the eastern reach of the marsh. Please."},
+    "garren_reeds_1": {"npc": "garren", "text": "Show that journal to Halvor. Whatever's out there, the guard has to know."},
+    "garren_thirdrema_1": {"npc": "garren", "text": "The Mud Digger waits at the western edge of the marsh. Bring three friends, and stay on solid ground."},
+    "garren_thirdrema_3": {"npc": "garren", "text": "Thirdrema, then. Send word when you get there. And... thank you, pioneer."},
+    "garren_miner_3": {"npc": "garren", "text": "Take Tomic's journal to Halvor at the gate. He needs to read that last page."},
+    "garren_idle": {"npc": "garren", "text": "Armor shop's open, but my stock's thin. Come back when you've got a reason to."},
+    "guard_captain_guardian_1": {"npc": "guard_captain", "text": "The Ravenous Snake still holds the bridge. Be careful of the tail."},
+    "guard_captain_outskirts_1": {"npc": "guard_captain", "text": "Goblins down: {n}/5. Keep at it.", "count": {"score": "@s slf.q.goblins", "to": 4}},
+    "guard_captain_brute_1": {"npc": "guard_captain", "text": "Orcs down: {n}/2.", "count": {"score": "@s slf.q.orcs", "to": 1}},
+    "guard_captain_brute_2": {"npc": "guard_captain", "text": "The goblins are scattering, but something bigger has the bridge to Secondil. Get stronger before you go near it."},
+    "halvor_reeds_1": {"npc": "halvor", "text": "Garren says you found something. Bring it here."},
+    "halvor_reeds_3": {"npc": "halvor", "text": "Clear the camp and bring me whatever they were flying."},
+    "halvor_watch_1": {"npc": "halvor", "text": "Night only. Stand the watch near me at the western gate, and tell me what you see. Don't engage."},
+    "halvor_watch_3": {"npc": "halvor", "text": "Red hoods and forged iron... Garren at the armor shop needs to hear about this. Tell him I sent you."},
+    "lysa_antidote_1": {"npc": "lysa", "text": "The bundles go to Marrow at the inn. Quickly, please - someone's always waiting on them."},
+    "lysa_antidote_2": {"npc": "lysa", "text": "Antidotes, salves, potions. The Ravenous Snake's venom claims more pioneers than the snake ever did."},
+    "marrow_bed_1": {"npc": "marrow", "text": "Your room's upstairs. Lie down in the bed - that's what registers you here, love."},
+    "marrow_bed_2": {"npc": "marrow", "text": "Back again? Good. Every pioneer who stumbles through those doors poisoned makes me glad of the ones who register first."},
+    "bar_nonsense": {"npc": "bartender", "text": "Nonsense? Funny - a miner told me the same thing last week. Think again."},
+    "pickaxe_more": {"npc": "garren", "text": "Five raw iron, pioneer. You've got {n}.", "count": {"score": "#ore slf.tmp", "to": 4}},
+    "pickaxe_end": {"npc": "garren", "text": "Five! Half the marsh's miners can't manage that in a week. Here - you've earned a proper chestplate."},
+    "spear_offer": {"npc": "garren", "text": "Is that the Ravenous Snake's fang? Still wet with venom... I could make a spear of that. Bring me two of its scales, a lock of its white hair and 100 Mahni for the work."},
+    "spear_made": {"npc": "garren", "text": "There. The fang for the head, its scales on the shaft, its hair for the tassel. It's still hungry - whatever you stick with it, the venom does the rest."},
+    "splitblade_more": {"npc": "garren", "text": "Four Mud Frog Skins. You've got {n}.", "count": {"score": "#skins slf.tmp", "to": 3}},
+    "splitblade_end": {"npc": "garren", "text": "Splitblade leather - mask, vest, pants and boots. A blade slides right off it. Wear it in the marsh."},
+    "patrol_day": {"npc": "halvor", "text": "Not in daylight - they only come out at night. Come back after dusk."},
+    "patrol_start": {"npc": "halvor", "text": "These two go with you. Stay together. If they come in waves, hold the line."},
+    "reeds_journal": {"npc": "halvor", "text": "(goes pale) Red hoods watching from the reeds... I'll authorise one expedition. Two of my best, with you, after dark. Talk to me at nightfall."},
+    "antidote_start": {"npc": "lysa", "text": "Three bundles. Marrow will know what to do with them. Thank you!"},
+    "awaken_start": {"npc": "elder", "text": "Bless you, pioneer. Find our Alchemist at the edge of the square; she will tell you what she needs."},
+    "bar_start": {"npc": "borric", "text": "Right then. Talk to me again - one story at a time, I'm not as young as I was."},
+    "bed_start": {"npc": "marrow", "text": "First night's on the house. Up the stairs - and actually lie down, mind."},
+    "brute_start": {"npc": "guard_captain", "text": "Orcs lead those goblin parties - bigger, meaner, slower. Bring down two of them near the tree line."},
+    "delivery_start": {"npc": "farmer", "text": "His finest customer will be you, I'm sure. Secondil is a real city - brick, lamps, even a castle. Your journey's truly begun."},
+    "guardian_start": {"npc": "guard_captain", "text": "Prove your worth as a Pioneer and reopen the path. Bring friends. And bring antidotes."},
+    "herd_start": {"npc": "farmer", "text": "They went into the woods - that way. My girl, and three of my best cows. Please hurry!"},
+    "miner_start": {"npc": "garren", "text": "Find him. Or... find what's left. I'd rather know."},
+    "outskirts_start": {"npc": "guard_captain", "text": "Good. Five goblins, around the western walls and the forest edge. Come back when it's done."},
+    "pickaxe_start": {"npc": "garren", "text": "The marsh traps your legs - one foot's always stuck till the other finds solid ground. Fight carefully. And be back before dusk."},
+    "reeds_start": {"npc": "garren", "text": "Halvor's at the western gate. Show him the journal."},
+    "serpent_start": {"npc": "farmer", "text": "Thank you. The Captain will be at the gates."},
+    "splitblade_start": {"npc": "garren", "text": "Four skins. The frogs won't fight unless you start it - and they'll splash you when you do."},
+    "thirdrema_start": {"npc": "garren", "text": "Go. Come back alive."},
+    "watch_start": {"npc": "halvor", "text": "Come back after dark and stay near me. Watch the tree line to the west."},
+    "awaken_alchemist": {"npc": "alchemist", "text": "The Elder sent you? Good. I need five Wild Herbs - you'll find them by cutting the grass and ferns outside town."},
+    "antidote_more": {"npc": "marrow", "text": "Lysa always sends three. You've only got {n}.", "count": {"score": "#b slf.tmp", "to": 2}},
+    "antidote_end": {"npc": "marrow", "text": "Bless that girl. There are two upstairs who'll live because of these. Here - Lysa wanted you to have a couple."},
+    "awaken_more": {"npc": "elder", "text": "Five Wild Herbs, pioneer. You have {n}.", "count": {"score": "#herbs slf.tmp", "to": 4}},
+    "awaken_end": {"npc": "elder", "text": "These will see our people through the week. Thank you - take these potions, you'll need them out there."},
+    "bar_end": {"npc": "bartender", "text": "That's what I thought. A humming in the deep pools... something's out there. Here, on the house."},
+    "brute_end": {"npc": "guard_captain", "text": "Two orcs. That'll break their nerve. Wear this - you'll be going deeper soon."},
+    "delivery_end_1": {"npc": "garren", "text": "Beef from home... from my brother. How is he? And the little one?"},
+    "delivery_end_2": {"npc": "garren", "text": "...Thank you. I won't forget this. You'll always get a fair price on repairs here."},
+    "guardian_end": {"npc": "guard_captain", "text": "The snake is dead? Then the bridge is open, Pioneer - and you've earned the right to cross it."},
+    "herd_end": {"npc": "farmer", "text": "My girl - and my cattle! Pioneer, take this, it's the best we have."},
+    "miner_end": {"npc": "garren", "text": "(reads the last page, and goes quiet) ...Red hoods. Watching. Take this to Halvor - now. Keep the pickaxe; Tomic would want it used."},
+    "outskirts_end": {"npc": "guard_captain", "text": "Five of them? The farmers will sleep tonight. Here - a proper blade, and your pay."},
+    "reeds_end": {"npc": "halvor", "text": "Forged tools, a banner, waves that come on a horn... that's no goblin rabble. Keep the banner - nobody here knows that sigil. Garren thinks Thirdrema might."},
+    "serpent_end_1": {"npc": "guard_captain", "text": "So the farmer told you. He's right to be afraid: an Area Boss - the Ravenous Snake - has claimed the bridge to Secondil."},
+    "serpent_end_2": {"npc": "guard_captain", "text": "It doesn't kill with its fangs. Its tail spits poison brewed from every toxic plant it eats, and it stays in your blood."},
+    "thirdrema_end": {"npc": "garren", "text": "The Solo Killer, dead? (laughs, then doesn't) ...Take these. My best work. The road to Thirdrema is yours."},
+    "watch_end": {"npc": "halvor", "text": "Red hoods. Iron. Watching the city... That's no ordinary goblin. Take this cloak, and go see Garren - he'll want to know."},
+    "fellow_survivor_1": {"npc": "garren", "text": "(Garren sees you through the shop window - the mud, the half-healed poison - and opens the door without a word.)"},
+    "fellow_survivor_2": {"npc": "garren", "text": "Eat. Before you fall over. (He sets a bowl of stew down and doesn't ask anything.)"},
+    "fellow_survivor_3": {"npc": "garren", "text": "...I've a brother in Firstia I haven't seen in years. And I had a friend - a Wanderer, like you. He didn't make it past the bridge."},
+    "fellow_survivor_4": {"npc": "garren", "text": "There's work, if you want it. Ore from the marsh. I pay fair."},
+    "alchemist_greet": {"npc": "alchemist", "text": "You came in from the south? Then you survived the snake's poison without me. Impressive."},
+    "elder_greet": {"npc": "elder", "text": "Welcome, to those who found us the hard way. Firstia's doors are open to you."},
+    "farmer_greet": {"npc": "farmer", "text": "You've come from Secondil - from the south road? Then... you've met my brother, haven't you?"},
+    "guard_captain_greet": {"npc": "guard_captain", "text": "Where did you come from? ...Through the forest? Past the snake? Alone? (He stares, then stands aside.) Welcome to Firstia."},
+    "letter_end_1": {"npc": "garren", "text": "(Garren breaks the seal and reads it in front of you. He doesn't share a word of it.)"},
+    "letter_end_2": {"npc": "garren", "text": "...Thank you. (His voice is softer than you've heard it.) Thank you. (He turns back to the forge so you can't see his face.)"},
+    "alchemist_refuse": {"npc": "alchemist", "text": "(She glances at the guards and shakes her head.) I can't help you, wanderer. Not in here."},
+    "elder_refuse": {"npc": "elder", "text": "(A guard steps between you and the Elder.) Strangers from the wilds stay outside, I'm afraid."},
+    "farmer_refuse": {"npc": "farmer", "text": "(He backs away, looking for the guards.) Who are you? Where did you come from?"},
+    "guard_captain_refuse": {"npc": "guard_captain", "text": "Halt. Nobody walks into Firstia from the wilderness without an introduction. Turn back the way you came."},
+    "herd_wait": {"npc": "farmer", "text": "My girl is still with those raiders. And only {n} of my 3 cows have come home. Please!", "count": {"score": "@s slf.q.cows", "to": 3}},
+    "herd_wait_safe": {"npc": "farmer", "text": "My girl is safe at home, thank you! {n} of my 3 cows are back. Please find the others.", "count": {"score": "@s slf.q.cows", "to": 2}}
+  },
+  "done": {
+    "pickaxe": {"npc": "garren", "quest": "The Iron Pickaxe", "reward": "+200 EXP, +75 Mahni, Basic Iron Chestplate, the Diremarsh unlocked"},
+    "spear": {"npc": "garren", "quest": "Ravenous Serpent Spear", "reward": "-100 Mahni", "label": "Made"},
+    "splitblade": {"npc": "garren", "quest": "Splitblade Set", "reward": "+250 EXP, +50 Mahni, Splitblade Leather Set"},
+    "antidote": {"npc": "marrow", "quest": "Antidote Run", "reward": "+100 EXP, +30 Mahni, 2 Antidotes"},
+    "awaken": {"npc": "elder", "quest": "A Pioneer's Awakening", "reward": "+50 EXP, 3 Basic Health Potions"},
+    "bar": {"npc": "bartender", "quest": "Bar Talk", "reward": "+60 EXP, +20 Mahni, Strong Ale"},
+    "brute": {"npc": "guard_captain", "quest": "The Brute Threat", "reward": "+150 EXP, +40 Mahni, Beginner Leather Chestplate"},
+    "delivery": {"npc": "garren", "quest": "Secondil Supply Delivery", "reward": "+150 EXP, Basic Armor Piece, Garren's shop unlocked"},
+    "beef": {"npc": "garren", "quest": "Brother's Beef (Conclusion)", "reward": "+100 EXP, +50 Mahni, Garren as a recurring vendor"},
+    "guardian": {"npc": "guard_captain", "quest": "The Rampant Forest Guardian", "reward": "+300 EXP, +100 Mahni, Devourer's Scale, Python White Hair"},
+    "herd": {"npc": "farmer", "quest": "The Missing Herd", "reward": "+120 EXP, +30 Mahni, Fresh Milk Bundle"},
+    "miner": {"npc": "garren", "quest": "The Missing Miner", "reward": "+300 EXP, +100 Mahni, Iron Pickaxe (Reinforced), Tomic's Journal"},
+    "outskirts": {"npc": "guard_captain", "quest": "Clearing the Outskirts", "reward": "+100 EXP, +20 Mahni, Starter Iron Dagger"},
+    "reeds": {"npc": "halvor", "quest": "Red Hoods in the Reeds", "reward": "+400 EXP, +125 Mahni, Redcap Iron Axe; keep the Unknown Sigil Banner"},
+    "serpent": {"npc": "guard_captain", "quest": "The Serpent's Shadow", "reward": "+50 EXP"},
+    "thirdrema": {"npc": "garren", "quest": "Path to Thirdrema", "reward": "+500 EXP, +200 Mahni, Garren's Plated Vambraces, the road to Thirdrema"},
+    "watch": {"npc": "halvor", "quest": "The Night Watch", "reward": "+125 EXP, +40 Mahni, Guard Issue Cloak, Garren's first quest unlocked"},
+    "fellow_survivor": {"npc": "garren", "quest": "Fellow Survivor", "reward": "+150 EXP, +75 Mahni, Garren's Full Meal, Garren as your armorer"},
+    "letter": {"npc": "garren", "quest": "A Brother's Letter", "reward": "+250 EXP, +100 Mahni, Fresh-Baked Bread, Trusted of Garren"}
+  },
+  "notes": {
+    "wares_bartender": ["", {"text": " Bartender's wares: ", "color": "gray"}, {"text": "[Strong Ale - 10 M]", "color": "gold", "bold": true, "click_event": {"action": "run_command", "command": "/trigger slf.shop set 3"}, "hover_event": {"action": "show_text", "value": "Buy Strong Ale for 10 Mahni"}}, {"text": " "}, {"text": "[Secondil Stew - 5 M]", "color": "gold", "bold": true, "click_event": {"action": "run_command", "command": "/trigger slf.shop set 4"}, "hover_event": {"action": "show_text", "value": "Buy Secondil Stew for 5 Mahni"}}, {"text": " "}],
+    "bar_told": {"text": " Quest updated: tell the Bartender whether Borric's marsh story is true.", "color": "yellow"},
+    "herd_saved": {"text": " Quest updated: the daughter is safe. Now lead the 3 cows back to the farmer.", "color": "yellow"},
+    "wares_lysa": ["", {"text": " Lysa's wares: ", "color": "gray"}, {"text": "[Antidote - 15 M]", "color": "gold", "bold": true, "click_event": {"action": "run_command", "command": "/trigger slf.shop set 1"}, "hover_event": {"action": "show_text", "value": "Buy Antidote for 15 Mahni"}}, {"text": " "}, {"text": "[Basic Health Potion - 20 M]", "color": "gold", "bold": true, "click_event": {"action": "run_command", "command": "/trigger slf.shop set 2"}, "hover_event": {"action": "show_text", "value": "Buy Basic Health Potion for 20 Mahni"}}, {"text": " "}],
+    "spear": ["", {"text": "Ravenous Serpent Spear: ", "color": "dark_purple"}, {"text": "Ravenous Fang ✔, Devourer's Scale ", "color": "gray"}, {"score": {"name": "@s", "objective": "slf.note1"}, "color": "yellow"}, {"text": "/2, Python White Hair ", "color": "gray"}, {"score": {"name": "@s", "objective": "slf.note2"}, "color": "yellow"}, {"text": "/1, 100 Mahni", "color": "gray"}],
+    "reeds_camp": ["", {"text": " Quest: the Redcap camp is near ", "color": "yellow"}, {"text": "x ", "color": "gray"}, {"score": {"name": "@s", "objective": "slf.note1"}, "color": "white"}, {"text": "  z ", "color": "gray"}, {"score": {"name": "@s", "objective": "slf.note2"}, "color": "white"}],
+    "reeds_night": {"text": " Quest updated: talk to Halvor again at night to lead the patrol.", "color": "yellow"},
+    "guardian_place": ["", {"text": " Quest: the Ravenous Snake is near ", "color": "yellow"}, {"text": "x ", "color": "gray"}, {"score": {"name": "@s", "objective": "slf.note1"}, "color": "white"}, {"text": "  z ", "color": "gray"}, {"score": {"name": "@s", "objective": "slf.note2"}, "color": "white"}],
+    "herd_camp": ["", {"text": " Quest: the raiders' camp is near ", "color": "yellow"}, {"text": "x ", "color": "gray"}, {"score": {"name": "@s", "objective": "slf.note1"}, "color": "white"}, {"text": "  z ", "color": "gray"}, {"score": {"name": "@s", "objective": "slf.note2"}, "color": "white"}, {"text": ". Defeat the raiders, rescue the daughter, lead the cows home (wheat or a lead).", "color": "yellow"}],
+    "miner_site": ["", {"text": " Quest: Tomic's last dig site is near ", "color": "yellow"}, {"text": "x ", "color": "gray"}, {"score": {"name": "@s", "objective": "slf.note1"}, "color": "white"}, {"text": "  z ", "color": "gray"}, {"score": {"name": "@s", "objective": "slf.note2"}, "color": "white"}],
+    "thirdrema_place": ["", {"text": " Quest: the Mud Digger is near ", "color": "yellow"}, {"text": "x ", "color": "gray"}, {"score": {"name": "@s", "objective": "slf.note1"}, "color": "white"}, {"text": "  z ", "color": "gray"}, {"score": {"name": "@s", "objective": "slf.note2"}, "color": "white"}],
+    "awaken_herbs": {"text": " Quest updated: gather 5 Wild Herbs and bring them to the Town Elder.", "color": "yellow"},
+    "letter": ["", {"text": " Quest: ", "color": "gray"}, {"text": "A Brother's Letter", "color": "gold", "bold": true}, {"text": "  Carry it back across the Rampant Forest and give it to Garren yourself.", "color": "gray"}]
   }
 }

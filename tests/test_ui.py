@@ -171,9 +171,10 @@ FN = ROOT / "data_pack" / "data" / "slf" / "function"
 
 class TestNotices(unittest.TestCase):
     def test_nothing_else_writes_the_action_bar(self):
-        """The bars live in the action bar: any other title ... actionbar would wipe them. Use slf:ui/notice/*."""
+        """The bars live in the action bar: any other title ... actionbar would wipe them. Use slf:ui/notice/*. Only the talk box takes
+        their place, while someone is talking (player/hud waits for it: tests/test_dialogs.py)."""
         bad = [str(f.relative_to(ROOT)) for f in FN.rglob("*.mcfunction")
-               if "actionbar" in f.read_text(encoding="utf-8") and f != HUD_FN]
+               if "actionbar" in f.read_text(encoding="utf-8") and f != HUD_FN and f.parent.parent != FN / "talk" and f.parent != FN / "talk"]
         self.assertEqual(bad, [])
 
     def test_every_notice_used_exists(self):

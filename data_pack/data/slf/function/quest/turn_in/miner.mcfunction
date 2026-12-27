@@ -4,7 +4,7 @@ scoreboard players add @s slf.mahni 100
 give @s minecraft:iron_pickaxe[minecraft:item_name={text:"Iron Pickaxe (Reinforced)",color:"aqua",italic:false},minecraft:enchantments={"minecraft:efficiency":2,"minecraft:unbreaking":2}] 1
 scoreboard players operation #me slf.pid = @s slf.pid
 execute as @e[tag=slf.miner_site] if score @s slf.pid = #me slf.pid run kill @s
-tellraw @s ["",{"text":"[Garren] ","color":"gold"},{"text":"(reads the last page, and goes quiet) ...Red hoods. Watching. Take this to Halvor - now. Keep the pickaxe; Tomic would want it used.","color":"white"}]
-tellraw @s ["",{"text":"✔ Quest complete: ","color":"green"},{"text":"The Missing Miner","color":"gold","bold":true},{"text":"  +300 EXP, +100 Mahni, Iron Pickaxe (Reinforced), Tomic's Journal","color":"yellow"}]
+function slf:dialog/say/miner_end
+function slf:dialog/done/miner
 playsound minecraft:entity.player.levelup player @s ~ ~ ~ 0.6 1.4
 function slf:dialog/offer/reeds

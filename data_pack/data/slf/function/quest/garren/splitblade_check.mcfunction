@@ -1,5 +1,5 @@
 execute store result score #skins slf.tmp run clear @s minecraft:book[minecraft:custom_model_data={strings:["slf.mud_frog_skin"]}] 0
-execute if score #skins slf.tmp matches ..3 run return run tellraw @s ["",{"text":"[Garren] ","color":"gold"},{"text":"Four Mud Frog Skins. You've got ","color":"white"},{"score":{"name":"#skins","objective":"slf.tmp"},"color":"yellow"},{"text":".","color":"white"}]
+execute if score #skins slf.tmp matches ..3 run return run function slf:dialog/say/splitblade_more
 clear @s minecraft:book[minecraft:custom_model_data={strings:["slf.mud_frog_skin"]}] 4
 scoreboard players set @s slf.q.splitblade 2
 scoreboard players add @s slf.exp 250
@@ -8,6 +8,6 @@ function slf:give/mask_splitblade
 function slf:give/chest_splitblade
 function slf:give/pants_splitblade
 function slf:give/boots_splitblade
-tellraw @s ["",{"text":"[Garren] ","color":"gold"},{"text":"Splitblade leather - mask, vest, pants and boots. A blade slides right off it. Wear it in the marsh.","color":"white"}]
-tellraw @s ["",{"text":"✔ Quest complete: ","color":"green"},{"text":"Splitblade Set","color":"gold","bold":true},{"text":"  +250 EXP, +50 Mahni, Splitblade Leather Set","color":"yellow"}]
+function slf:dialog/say/splitblade_end
+function slf:dialog/done/splitblade
 playsound minecraft:entity.player.levelup player @s ~ ~ ~ 0.6 1.4

@@ -1,0 +1,274 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/39fff6557f68_0.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue100"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/39fff6557f68_1.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue101"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/f7cb2219a19c_0.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue102"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/f7cb2219a19c_1.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue103"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/fb27e4146966_0.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue104"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/fb27e4146966_1.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue105"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/680956d85426_0.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue106"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/680956d85426_1.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue107"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/1557835bdad1_0.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue108"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/1557835bdad1_1.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue109"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/9120ead632b5_0.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue10a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/9120ead632b5_1.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue10b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/a18c44723a4b_0.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue10c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/a18c44723a4b_1.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue10d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/7eea833f2024_0.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue10e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/7eea833f2024_1.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue10f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/229679a7f381_0.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue110"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/229679a7f381_1.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue111"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/2255ed39f890_0.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue112"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/2255ed39f890_1.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue113"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/82d3bdac01cb_0.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue114"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/82d3bdac01cb_1.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue115"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/e2668f7fe283_0.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue116"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/e2668f7fe283_1.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue117"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/85b1e0b605c1_0.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue118"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/85b1e0b605c1_1.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue119"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/e308c81306f7_0.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue11a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/e308c81306f7_1.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue11b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/b2655c879f1f_0.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue11c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/b2655c879f1f_1.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue11d"
+   ]
+  }
+ ]
+}

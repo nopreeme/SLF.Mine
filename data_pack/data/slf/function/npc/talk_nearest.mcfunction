@@ -1,6 +1,8 @@
 # Runs as a player: the NPC they clicked (npc/talk), or else the nearest one within 6 blocks, talks to them. (Tests call this directly.)
 function slf:player/init_scores
 execute unless entity @e[tag=slf.talking,distance=..8] run tag @e[tag=slf.npc,distance=..6,sort=nearest,limit=1] add slf.talking
+# Already talking with this one: the click goes on to the next page (slf:talk/person ends a talk with somebody else).
+execute if function slf:talk/person run return run function slf:talk/clicked
 execute if entity @e[tag=slf.talking,tag=slf.npc.elder] run function slf:npc/elder
 execute if entity @e[tag=slf.talking,tag=slf.npc.alchemist] run function slf:npc/alchemist
 execute if entity @e[tag=slf.talking,tag=slf.npc.guard_captain] run function slf:npc/guard_captain
