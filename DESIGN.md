@@ -110,6 +110,8 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 - **Shop windows** look like the weapon shop in the series: a dark panel with bright blue edges, a glowing tile for each item, its
   name over a green line. One design for every shop, made from `tools/shops.json`; a new shop is an entry there. The shop opens when
   the talk ends, and offers a line in chat instead if the player walked off.
+- **The status window** looks like Sunraku's: name and level on top, the job, Mahni over a line, stats in two columns, page names
+  down the left side, and gold arrows beside every number while there are points to spend. EXP and skill focus are ours.
 - **English only**: no kanji or kana in anything players see.
 - **Garren's shop** opens to his customers only (after the beef delivery, or as a Fellow Survivor). He sells plain iron
   armour, about 10 Mahni for each ingot in it, and repairs what you wear for 1 Mahni per 10 points of wear. "Trusted of
@@ -137,7 +139,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 | Work | Branch |
 |---|---|
-| Shop windows, Garren's shop, the Solo Killer's Trophy and the ore veins (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
+| Shop windows, Garren's shop, the Solo Killer's Trophy, the ore veins and the status window (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
 | World map: plan of the continent, then Firstia and the forest's edge | `claude/map-building` |
 
 ## Working together

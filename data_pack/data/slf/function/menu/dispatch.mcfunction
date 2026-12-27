@@ -1,6 +1,9 @@
 # Runs as a player who used /trigger slf.menu. Triggers work without OP, unlike /function.
 scoreboard players operation #id slf.tmp = @s slf.menu
 scoreboard players reset @s slf.menu
+# These answer in chat, so the window has to go
+execute if score #id slf.tmp matches 5..9 unless score #id slf.tmp matches 7 run dialog clear @s
+execute if score #id slf.tmp matches 2 run dialog clear @s
 execute if score #id slf.tmp matches 1 run return run function slf:menu/window
 execute if score #id slf.tmp matches 2 run return run function slf:class/select
 execute if score #id slf.tmp matches 3 run return run function slf:menu/skills/learn

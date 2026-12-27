@@ -10,7 +10,7 @@ import json, math, os, re, sys, time, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import LiveServer, REPO, PORT
-from mcbot import Bot, dialog_parts
+from mcbot import Bot, dialog_parts, plain
 sys.path.insert(0, os.path.join(REPO, "tools"))
 import gen_blocks as blocks, gen_buildings as buildings
 
@@ -126,7 +126,7 @@ class Menus(Base):
         self.grant("swordsman")
         _, clicks = self.window("trigger slf.menu")          # the menu is the status window, with a button per page
         cmds = [c for _, c in clicks]
-        for n in (4, 3, 5, 9, 10): self.assertIn(f"trigger slf.menu set {n}", cmds)
+        for n in (3, 5, 9, 10): self.assertIn(f"trigger slf.menu set {n}", cmds)
 
     def test_menu_trigger_is_reenabled_after_use(self):
         for _ in range(3):
@@ -135,14 +135,14 @@ class Menus(Base):
     def test_status_sheet_shows_class_and_numbers(self):
         self.grant("fighter"); self.set("slf.sp_points", 7); S.wait_cycle()
         text, _ = self.window("trigger slf.menu set 7")
-        self.assertIn("Fighter", text); self.assertIn("Lv. 1", text); self.assertIn("0 / 100", text); self.assertIn("Stat points 7", text)
+        text = plain(text); self.assertIn(S.player, text); self.assertIn("Fighter", text); self.assertIn("LV:01", text); self.assertIn("0 / 100", text); self.assertIn("Stat points left: 7", text)
 
     def test_fresh_player_sees_numbers_not_blanks(self):
         """Regression: a player whose scores were never set saw "EXP /100" and stat names without values."""
         S.cmd(f"scoreboard players reset {S.player}"); self.grant("swordsman")
         text, _ = self.window("trigger slf.menu set 7")
-        self.assertIn("0 / 100", text); self.assertIn("Stat points 0", text)
-        for label in ("HP 0", "MP 0", "STR 0", "DEX 0", "VIT 0", "AGI 0", "TEC 0", "LUC 0", "STM 0"): self.assertIn(label, text)
+        text = plain(text); self.assertIn("0 / 100", text); self.assertIn("Stat points left: 0", text)
+        for name in ("Health", "Mana", "Strength", "Dexterity", "Vitality", "Agility", "Technique", "Luck", "Stamina"): self.assertIn(f"0{name}", text)       # the number is on the line above the name
         S.cmd(f"scoreboard players reset {S.player}"); self.grant("fighter"); S.wait_cycle()   # the once-per-second pass covers players who never open a menu
         self.assertEqual((S.score("slf.exp"), S.score("slf.stat.hp"), S.score("slf.vorpal_soul")), (0, 0, 0))
 
@@ -282,15 +282,28 @@ class Skills(Base):
 class Stats(Base):
     def test_spend_each_stat_through_the_menu(self):
         self.grant("swordsman"); self.set("slf.sp_points", 9)
-        _, clicks = self.window("trigger slf.menu set 4")      # the Stats window: plan with +1 / +5, then Confirm
-        plus_one = [c for l, c in clicks if l == "+1"]
+        _, clicks = self.window("trigger slf.menu")            # the arrows in the status window plan, Confirm spends
+        plus_one = [c for l, c in clicks if l.startswith("+1 ")]
         self.assertEqual(len(plus_one), 9, clicks)
         for c in plus_one: S.as_player(c); S.wait_ticks(3)
         self.assertEqual(S.score("slf.sp_points"), 9, "planning spent points before Confirm")
-        confirm = [c for l, c in self.window("trigger slf.menu set 4")[1] if l == "Confirm"]
+        confirm = [c for l, c in self.window("trigger slf.menu set 4")[1] if l.startswith("Confirm")]
         self.assertTrue(confirm); S.as_player(confirm[0]); S.wait_ticks(3)
         self.assertEqual(S.score("slf.sp_points"), 0)
         for k in "hp mp str dex vit agi tec lck stm".split(): self.assertEqual(S.score(f"slf.stat.{k}"), 1, k)
+
+    def test_a_plan_can_be_changed(self):
+        self.grant("swordsman"); self.set("slf.sp_points", 6)
+        press = lambda label: [c for l, c in self.window("trigger slf.menu")[1] if l.startswith(label)]
+        self.assertFalse(press("Confirm") or press("Reset"))                                                      # nothing planned
+        S.as_player(press("+5 Strength")[0]); S.wait_ticks(3); S.as_player(press("+5 Luck")[0]); S.wait_ticks(3)     # only one is left for Luck
+        self.assertEqual((S.score("slf.plan.str"), S.score("slf.plan.lck"), S.score("slf.plan_total")), (5, 1, 6))
+        text = plain(self.window("trigger slf.menu")[0]); self.assertIn("5Strength", text); self.assertIn("Stat points left: 0", text)
+        for _ in range(2): S.as_player(press("-1 Luck")[0]); S.wait_ticks(3)
+        self.assertEqual((S.score("slf.plan.lck"), S.score("slf.plan_total")), (0, 5))
+        S.as_player(press("Confirm")[0]); S.wait_ticks(3); self.assertEqual((S.score("slf.stat.str"), S.score("slf.stat.lck"), S.score("slf.sp_points")), (5, 0, 1))
+        S.as_player(press("+1 Agility")[0]); S.wait_ticks(3); S.as_player(press("Reset")[0]); S.wait_ticks(3); self.assertEqual((S.score("slf.plan_total"), S.score("slf.sp_points")), (0, 1))
+        self.set("slf.sp_points", 0); self.assertFalse(press("+1"))                                                # no points: no arrows
 
     def test_cannot_spend_without_points(self):
         self.grant("swordsman"); mark = S.bot.mark(); S.as_player("trigger slf.stat_str"); S.wait_ticks(4)

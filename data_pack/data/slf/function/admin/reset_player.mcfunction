@@ -203,6 +203,7 @@ tag @s remove slf.secondil_spawn
 tag @s remove slf.garren_quest_unlocked
 tag @s remove slf.watch_sighted
 scoreboard players set @s slf.sp_points 0
+function slf:menu/stats/reset
 scoreboard players set @s slf.focus 0
 scoreboard players set @s slf.focus_stat 0
 scoreboard players set @s slf.sp 0

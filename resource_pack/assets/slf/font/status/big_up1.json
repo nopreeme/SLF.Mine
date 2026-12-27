@@ -1,0 +1,21 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    " ": 4
+   }
+  },
+  {
+   "type": "ttf",
+   "file": "slf:talk/text.ttf",
+   "size": 20,
+   "oversample": 8,
+   "shift": [
+    0,
+    -1
+   ],
+   "skip": " "
+  }
+ ]
+}

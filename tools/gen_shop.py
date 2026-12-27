@@ -74,8 +74,8 @@ def show_item(give: str) -> dict:
 
 class Fonts:
     """The pictures and letters the windows need."""
-    def __init__(self):
-        self.pictures: dict = {}; self.rows: set = set(); self.providers: list = []; self.files: dict = {}; self.next = 0xE200
+    def __init__(self, folder: str = "shop"):
+        self.folder = folder; self.pictures: dict = {}; self.rows: set = set(); self.providers: list = []; self.files: dict = {}; self.next = 0xE200
 
     def glyph(self, key, file: str, height: int, ascent: int, width: int) -> tuple[str, int]:
         """(character, how far it moves on) for a texture."""
@@ -91,15 +91,15 @@ class Fonts:
         out = []
         for i in range(0, img.width, 150):
             piece = img.crop((i, 0, min(img.width, i + 150), img.height)); file = f"{name}_{i // 150}.png"
-            self.files[RP / "textures" / "font" / "shop" / file] = talk.png_bytes(talk._full_width(piece))
-            out.append(self.glyph(file, f"slf:font/shop/{file}", img.height, ascent, piece.width))
+            self.files[RP / "textures" / "font" / self.folder / file] = talk.png_bytes(talk._full_width(piece))
+            out.append(self.glyph(file, f"slf:font/{self.folder}/{file}", img.height, ascent, piece.width))
         return out
 
     def letters(self, style: str, down: float) -> str:
-        self.rows.add((style, down)); return f"slf:shop/{style}_{str(down).replace('-', 'up').replace('.', '_')}"
+        self.rows.add((style, down)); return f"slf:{self.folder}/{style}_{str(down).replace('-', 'up').replace('.', '_')}"
 
     def write(self) -> dict:
-        folder = RP / "font" / "shop"; dump = lambda o: (json.dumps(o, indent=1) + "\n").encode()
+        folder = RP / "font" / self.folder; dump = lambda o: (json.dumps(o, indent=1) + "\n").encode()
         self.files[folder / "art.json"] = dump({"providers": self.providers})
         for style, down in sorted(self.rows):
             name, size = talk.STYLES[style]
@@ -111,7 +111,7 @@ class Fonts:
 
 class Line:
     """One line of the window: parts put at known places, and exactly the panel's width in all."""
-    def __init__(self, fonts: Fonts): self.f, self.at, self.out = fonts, 0.0, []
+    def __init__(self, fonts: Fonts, width: int = art.WIDTH): self.f, self.at, self.out, self.width = fonts, 0.0, [], width
 
     def to(self, x: float) -> "Line":
         step = round((x - self.at) * 8) / 8
@@ -121,7 +121,7 @@ class Line:
     def picture(self, name: str, img, x: float = 0, up: int = 0, **more) -> "Line":
         """up: how far above the top of this line it starts."""
         for i, (ch, step) in enumerate(self.f.drawn(name, img, talk.ASCENT + up)):
-            self.to(x + i * 150); self.out.append({"text": ch, "font": "slf:shop/art", "color": WHITE, **more}); self.at += step
+            self.to(x + i * 150); self.out.append({"text": ch, "font": f"slf:{self.f.folder}/art", "color": WHITE, **more}); self.at += step
         return self
 
     def say(self, text: str, x: float, color: str, style: str = "text", down: float = 0, **more) -> "Line":
@@ -135,7 +135,9 @@ class Line:
         return self
 
     def end(self) -> list:
-        self.to(art.WIDTH); return [*self.out, {"text": "\n"}]
+        # 2 more: a picture moves on 1 further than it is wide, and where a line reaches further than it ends, the game leaves room for
+        # one more line under the window
+        self.to(self.width + 2); return [*self.out, {"text": "\n"}]
 
 
 def wrap(text: str, room: float, style: str = "small") -> list[str]:

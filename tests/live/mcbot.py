@@ -87,6 +87,11 @@ def talk_runs(c):
     return [x for x in parts if isinstance(x, dict) and re.match("slf:talk/(text|small|name)_", str(x.get("font")))]
 
 
+def plain(text):
+    """Without the letters that are pictures or invisible steps."""
+    return re.sub("[\ue000-\uf8ff]", "", text)
+
+
 def drawn_buttons(c, out=None):
     """Buttons drawn in a window's text (the shops): (what they say when pointed at, command), each once."""
     out = [] if out is None else out

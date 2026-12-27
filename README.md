@@ -63,7 +63,7 @@ Join the world
             └─ Right-click the Status Crystal (always in hotbar slot 9): your status window
                  │  class, level, EXP, health, mana, stats, points and Mahni, with buttons:
                  ├─ [Skills]  focus a skill, then earn it by playing
-                 ├─ [Stats]   spend stat points
+                 ├─ gold arrows   spend stat points
                  ├─ [Class]   evolve your class once you meet the level
                  └─ [Quests]  your quests (also the Quest Journal in slot 8)
 ```
@@ -221,7 +221,8 @@ As in the series, stat points come from levels and from meeting Unique Monsters 
 
 ### The nine stats
 
-Spend points from **[Stats]** in the menu. Effects are applied every second.
+Spend points in the status window: the gold arrows next to each stat plan them (one, five, or one back), **Confirm** spends
+them and **Reset** forgets the plan. Point at a stat to see what it does. Effects are applied every second.
 
 | Stat | Effect |
 |---|---|

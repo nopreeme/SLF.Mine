@@ -44,9 +44,10 @@ class TestWindow(unittest.TestCase):
 
     def test_every_key_is_set(self):
         window = _text(FN / "window.mcfunction") + _text(FN / "window" / "bar.mcfunction") + \
-            _text(FN / "window" / "class.mcfunction") + _text(FN / "window" / "buttons.mcfunction")
-        set_keys = set(re.findall(r"storage slf:menu v\.([a-z_]+) ", window))
-        set_keys |= {"class", "class_color"}
+            _text(FN / "window" / "class.mcfunction") + _text(FN / "window" / "buttons.mcfunction") + _text(FN / "window" / "texts.mcfunction")
+        set_keys = set(re.findall(r"storage slf:menu v\.([a-z_]+) ", window)) | {"c", "name"}
+        set_keys |= {k for obj in re.findall(r"merge value \{([^}]*)\}", window) for k in re.findall(r"(?:^|,)([a-z_]+):", obj)}
+        set_keys |= {f"{side}_{key}" for key in re.findall(r'window/pad \{key:"([a-z_]+)"', window) for side in "hl"}      # the gap beside a text
         for name in ("body", "show", "bar"):
             used = set(re.findall(r"\$\(([a-z_]+)\)", _text(FN / "window" / f"{name}.mcfunction")))
             self.assertEqual(sorted(used - set_keys), [], f"{name}: keys never put in storage")
@@ -60,7 +61,7 @@ class TestWindow(unittest.TestCase):
     def test_buttons_are_handled(self):
         dispatch = _text(FN / "dispatch.mcfunction")
         handled = {int(n) for n in re.findall(r"slf.tmp matches (\d+) run", dispatch)}
-        cmds = re.findall(r"trigger slf\.menu set (\d+)", _text(FN / "window" / "buttons.mcfunction"))
+        cmds = re.findall(r"trigger slf\.menu set (\d+)", _text(FN / "window" / "buttons.mcfunction") + _text(FN / "window" / "body.mcfunction"))
         for d in (DATA / "slf" / "dialog" / "menu").glob("*.json"):
             cmds += re.findall(r"trigger slf\.menu set (\d+)", _text(d))
         self.assertTrue(cmds)
@@ -119,11 +120,18 @@ class TestCrystal(unittest.TestCase):
 class TestStatsWindow(unittest.TestCase):
     def test_every_button_code_is_handled(self):
         act = _text(FN / "stats" / "act.mcfunction")
-        buttons = _text(FN / "stats" / "buttons.mcfunction")
+        buttons = _text(FN / "window" / "body.mcfunction")
         codes = {int(c) for c in re.findall(r"trigger slf\.stat_plan set (\d+)", buttons)}
         handled = {int(c) for c in re.findall(r"slf\.tmp matches (\d+) run", act)}
         self.assertEqual(sorted(codes - handled), [])
-        self.assertEqual(len(codes), 2 * len(gen_menu.STAT_INFO) + 2)       # +1 and +5 per stat, Reset, Confirm
+        self.assertEqual(len(codes), 3 * len(gen_menu.STAT_INFO) + 2)       # +1, +5 and -1 per stat, Reset, Confirm
+
+    def test_letters_start_no_higher_than_they_are_tall(self):
+        """The game throws a whole font away otherwise."""
+        for g in json.loads(_text(ROOT / "resource_pack/assets/slf/font/status/art.json"))["providers"]: self.assertLessEqual(g["ascent"], g["height"], g["file"])
+
+    def test_a_plan_never_goes_below_nothing(self):
+        for key, *_ in gen_menu.STAT_INFO: self.assertIn(f"unless score @s slf.plan.{key} matches 1.. run return 0", _text(FN / "stats" / "sub" / f"{key}.mcfunction"))
 
     def test_every_stat_exists_and_is_confirmed(self):
         setup = _text(DATA / "slf" / "function" / "setup.mcfunction")
