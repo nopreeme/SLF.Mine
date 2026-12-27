@@ -5,5 +5,5 @@ scoreboard players operation #who slf.talk = @s slf.talk_who
 scoreboard players operation @s slf.talk_who = @e[tag=slf.talking,limit=1] slf.talk_who
 execute unless score @s slf.talk matches 1.. run return 0
 execute if score @s slf.talk_who = #who slf.talk run return 1
-function slf:talk/close
+function slf:talk/leave
 return 0

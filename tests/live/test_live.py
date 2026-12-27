@@ -1548,35 +1548,47 @@ class Secondil(Base):
         self.assertEqual((S.score("slf.q.antidote"), S.score("slf.exp"), S.score("slf.mahni")), (2, 100, 30))
         self.assertIn("Count: 2", S.cmd(f"execute if items entity {S.player} container.* minecraft:honey_bottle"))
 
+    def shop(self, name):
+        """Open a shop's window: (its text, what its lit buttons say)."""
+        text, buttons = self.window(f"function slf:shop/visit/{name}"); return text, [l for l, c in buttons if c != "trigger slf.shop set 100"]
+
+    def buy(self, n):
+        """Press Buy: the window's text afterwards."""
+        S.as_player("scoreboard players enable @s slf.shop"); return self.window(f"trigger slf.shop set {n}")[0]
+
     def test_shops_take_mahni(self):
-        self.place("lysa"); self.talk("lysa")
-        self.trig("slf.shop", 1); self.assertFalse(self.has("minecraft:honey_bottle"))       # can't afford it
-        self.set("slf.mahni", 40); self.trig("slf.shop", 1)
+        self.place("lysa"); self.place("bartender", 2)
+        text, buttons = self.shop("lysa"); self.assertIn("Mahni 0", text); self.assertIn("15 M", text); self.assertEqual(buttons, [])      # nothing they can afford
+        self.assertIn("Not enough Mahni", self.buy(1)); self.assertFalse(self.has("minecraft:honey_bottle"))
+        self.set("slf.mahni", 40); self.assertEqual(self.shop("lysa")[1], ["Buy: Antidote", "Buy: Basic Health Potion"])
+        text = self.buy(1); self.assertIn("You bought: Antidote.", text); self.assertIn("Mahni 25", text)
         self.assertEqual(S.score("slf.mahni"), 25); self.assertTrue(self.has("minecraft:honey_bottle"))
-        self.trig("slf.shop", 2); self.assertEqual(S.score("slf.mahni"), 5); self.assertTrue(self.has("minecraft:potion"))
-        self.trig("slf.shop", 4); self.assertEqual(S.score("slf.mahni"), 0); self.assertTrue(self.has("minecraft:mushroom_stew"))
+        self.assertNotIn("You bought", self.shop("lysa")[0])                                                    # said once
+        self.buy(2); self.assertEqual(S.score("slf.mahni"), 5); self.assertTrue(self.has("minecraft:potion"))
+        self.assertEqual(self.shop("bartender")[1], ["Buy: Secondil Stew"])
+        self.buy(4); self.assertEqual(S.score("slf.mahni"), 0); self.assertTrue(self.has("minecraft:mushroom_stew"))
+        S.cmd("kill @e[tag=slf.npc]"); self.set("slf.mahni", 100); self.assertIn("too far", self.buy(1)); self.assertEqual(S.score("slf.mahni"), 100)
 
     def test_garrens_shop_repairs_and_discount(self):
         wear = lambda slot: S.cmd(f'data get entity {S.player} equipment.{slot}.components."minecraft:damage"')
         self.place("garren"); self.set("slf.mahni", 500)
-        chat = self.talk("garren"); self.assertFalse(any("iron armour" in c for c in chat), chat[-3:])          # not a customer yet
-        self.trig("slf.shop", 6); self.assertEqual(S.score("slf.mahni"), 500); self.assertFalse(self.has("minecraft:iron_helmet"))
+        self.talk("garren"); self.assertEqual(self.shop("garren"), ("", []))                                     # not a customer yet
+        self.buy(6); self.assertEqual(S.score("slf.mahni"), 500); self.assertFalse(self.has("minecraft:iron_helmet"))
         S.as_player("tag @s add slf.garren_customer"); self.set("slf.q.delivery", 2)
-        chat = self.talk("garren"); self.assertTrue(any("[Helmet - 50 M]" in c for c in chat), chat[-3:])
-        self.assertFalse(any("Your armour is worn" in c for c in chat), chat[-3:])
-        self.trig("slf.shop", 6); self.assertEqual(S.score("slf.mahni"), 450); self.assertTrue(self.has("minecraft:iron_helmet"))
-        self.trig("slf.shop", 5); self.assertEqual(S.score("slf.mahni"), 450)                                    # nothing to mend
+        text, buttons = self.shop("garren"); self.assertIn("50 M", text); self.assertIn("Nothing to mend", text); self.assertFalse(any("Repair" in b for b in buttons), buttons)
+        self.buy(6); self.assertEqual(S.score("slf.mahni"), 450); self.assertTrue(self.has("minecraft:iron_helmet"))
+        self.buy(5); self.assertEqual(S.score("slf.mahni"), 450)                                                 # nothing to mend
         for slot, item in (("head", "iron_helmet[damage=100]"), ("chest", "iron_chestplate[damage=101]")): S.cmd(f"item replace entity {S.player} armor.{slot} with minecraft:{item}")
-        chat = self.talk("garren"); self.assertTrue(any("[Repair it - 21 M]" in c for c in chat), chat[-3:])     # 201 points of wear, 10 a Mahni, rounded up
-        self.trig("slf.shop", 5); self.assertEqual(S.score("slf.mahni"), 429)
+        text, buttons = self.shop("garren"); self.assertIn("21 M", text); self.assertIn("Repair: Armour Repair", buttons)      # 201 points of wear, 10 a Mahni, rounded up
+        self.assertIn("Good as new", self.buy(5)); self.assertEqual(S.score("slf.mahni"), 429)
         for slot in ("head", "chest"): self.assertNotRegex(wear(slot), r": [1-9]")
         # Trusted of Garren (A Brother's Letter): 10% off everything, rounded up
         S.as_player("tag @s add slf.trusted_of_garren"); S.cmd(f"item replace entity {S.player} armor.head with minecraft:iron_helmet[damage=101]")
-        chat = self.talk("garren"); self.assertTrue(any("72 M]" in c for c in chat), chat[-3:]); self.assertTrue(any("[Repair it - 10 M]" in c for c in chat), chat[-3:])
-        self.trig("slf.shop", 5); self.trig("slf.shop", 7); self.assertEqual(S.score("slf.mahni"), 429 - 10 - 72); self.assertTrue(self.has("minecraft:iron_chestplate"))
-        self.set("slf.mahni", 35); self.trig("slf.shop", 9); self.assertEqual(S.score("slf.mahni"), 35); self.assertFalse(self.has("minecraft:iron_boots"))
-        self.set("slf.mahni", 36); self.trig("slf.shop", 9); self.assertEqual(S.score("slf.mahni"), 0); self.assertTrue(self.has("minecraft:iron_boots"))
-        S.cmd("kill @e[tag=slf.npc]"); self.set("slf.mahni", 100); self.trig("slf.shop", 6); self.assertEqual(S.score("slf.mahni"), 100)    # not from afar
+        text, _ = self.shop("garren"); self.assertIn("72 M", text); self.assertIn("10 M", text)
+        self.buy(5); self.buy(7); self.assertEqual(S.score("slf.mahni"), 429 - 10 - 72); self.assertTrue(self.has("minecraft:iron_chestplate"))
+        self.set("slf.mahni", 35); self.buy(9); self.assertEqual(S.score("slf.mahni"), 35); self.assertFalse(self.has("minecraft:iron_boots"))
+        self.set("slf.mahni", 36); self.buy(9); self.assertEqual(S.score("slf.mahni"), 0); self.assertTrue(self.has("minecraft:iron_boots"))
+        S.cmd("kill @e[tag=slf.npc]"); self.set("slf.mahni", 100); self.buy(6); self.assertEqual(S.score("slf.mahni"), 100)    # not from afar
 
     def test_the_night_watch(self):
         self.place("halvor"); self.talk("halvor"); self.trig("slf.quest", 10); self.assertEqual(S.score("slf.q.watch"), 1)
@@ -2180,10 +2192,14 @@ class QuestDialogs(Base):
         mark = S.bot.mark(); self.set("slf.q.serpent", 1); S.wait_ticks(8); self.click(); self.press(sneak=True)                                           # left at once: everything is in chat
         chat = S.bot.chat_since(mark); self.assertTrue(any("Quest complete: The Serpent's Shadow" in c for c in chat), chat); self.assertTrue(any("The Rampant Forest Guardian [Accept]" in c for c in chat), chat)
 
-    def test_a_shops_wares_wait_for_the_reply(self):
+    def test_a_shop_opens_when_the_talk_is_over(self):
+        shown = lambda since: [dialog_parts(n)[0] for _, n in S.bot.dialogs_since(since) if n]
         S.cmd("kill @e[tag=slf.npc]"); S.as_player("execute positioned ^ ^ ^2 run function slf:npc/place/lysa"); S.wait_ticks(4)
-        mark = S.bot.mark(); self.click(); self.press(jump=True); self.press(jump=True); self.assertEqual(S.score("slf.q.antidote"), 1); self.assertIn("Three bundles", self.page()[1])
-        self.assertEqual(S.bot.chat_since(mark), []); self.press(jump=True); self.assertEqual(["Lysa's wares" in c for c in S.bot.chat_since(mark)], [True])
+        mark, dmark = S.bot.mark(), S.bot.dialog_mark(); self.click(); self.press(jump=True); self.press(jump=True)
+        self.assertEqual(S.score("slf.q.antidote"), 1); self.assertIn("Three bundles", self.page()[1]); self.assertEqual(shown(dmark), [])      # not before the reply
+        self.press(jump=True); self.assertIsNone(self.page()); self.assertEqual(["Flower Shop" in "".join(w) for w in shown(dmark)], [True]); self.assertEqual(S.bot.chat_since(mark), [])
+        S.wait_ticks(8); mark, dmark = S.bot.mark(), S.bot.dialog_mark(); self.click(); self.press(sneak=True)                                      # walked off: no window, a line in chat
+        self.assertEqual(shown(dmark), []); self.assertEqual(["[See the shop]" in c for c in S.bot.chat_since(mark)], [True])
 
     def test_two_answers(self):
         self.set("slf.q.bar", 4); S.as_player("function slf:dialog/offer/bar_truth"); S.wait_ticks(4); self.assertIn("It's nonsense", self.page()[1])

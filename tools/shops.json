@@ -1,0 +1,30 @@
+{
+  "_about": "What the shopkeepers sell (tools/gen_shop.py makes the shop windows and the buying from this). id: the shop's number (/trigger slf.shop set 100 + id opens it). needs / discount: who may buy, and who gets 10% off (parts of a target selector). items: id is the number of slf.shop that buys it, give a function of slf:give, icon the pictures drawn over each other (a texture, [texture, colour], or model:<name> for the drawing of a model in tools/ref_models). repair: an item that mends the worn armour instead (shop/repair_price). Names and texts stay short: python tools/gen_shop.py says when one is too long.",
+  "shops": {
+    "lysa": {
+      "id": 1, "npc": "Lysa", "color": "#FF55FF", "title": "Flower Shop", "greeting": "Fresh this morning. What do you need?",
+      "items": [
+        {"id": 1, "name": "Antidote", "text": "Cures poison. Lysa makes them daily.", "price": 15, "give": "antidote", "icon": ["minecraft:item/honey_bottle"]},
+        {"id": 2, "name": "Basic Health Potion", "text": "Heals you at once. Every pioneer carries a few.", "price": 20, "give": "health_potion", "icon": [["minecraft:item/potion_overlay", "#F82423"], "minecraft:item/potion"]}
+      ]
+    },
+    "bartender": {
+      "id": 2, "npc": "Bartender", "color": "#FFFF55", "title": "Bar", "greeting": "What'll it be?",
+      "items": [
+        {"id": 3, "name": "Strong Ale", "text": "A minute of Strength, and a spinning head.", "price": 10, "give": "strong_ale", "icon": [["minecraft:item/potion_overlay", "#C89500"], "minecraft:item/potion"]},
+        {"id": 4, "name": "Secondil Stew", "text": "Hot, filling and mostly mushroom.", "price": 5, "give": "stew", "icon": ["minecraft:item/mushroom_stew"]}
+      ]
+    },
+    "garren": {
+      "id": 3, "npc": "Garren", "color": "#FFAA00", "title": "Armour Shop", "greeting": "Plain iron, honest work. Take a look.",
+      "needs": "tag=slf.garren_customer", "discount": "tag=slf.trusted_of_garren",
+      "items": [
+        {"id": 5, "name": "Armour Repair", "text": "Garren mends everything you are wearing.", "repair": true, "icon": ["model:smith_hammer"]},
+        {"id": 6, "name": "Basic Iron Helmet", "text": "A helmet forged from iron. Simple and straightforward.", "price": 50, "give": "basic_iron_helmet", "icon": ["minecraft:item/iron_helmet"]},
+        {"id": 7, "name": "Basic Iron Chestplate", "text": "Body armour forged from iron. Simple and straightforward.", "price": 80, "give": "basic_iron_chestplate", "icon": ["minecraft:item/iron_chestplate"]},
+        {"id": 8, "name": "Basic Iron Leggings", "text": "Leg armour forged from iron. Simple and straightforward.", "price": 70, "give": "basic_iron_leggings", "icon": ["minecraft:item/iron_leggings"]},
+        {"id": 9, "name": "Basic Iron Boots", "text": "Boots forged from iron. Simple and straightforward.", "price": 40, "give": "basic_iron_boots", "icon": ["minecraft:item/iron_boots"]}
+      ]
+    }
+  }
+}

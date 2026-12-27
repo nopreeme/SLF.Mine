@@ -464,7 +464,9 @@ it up. Quests pay Mahni too.
 | The Bartender | Strong Ale 10 (a minute of Strength), Secondil Stew 5 |
 | Garren (armour shop) | Basic Iron Helmet 50, Chestplate 80, Leggings 70, Boots 40, and **repairs** |
 
-Talk to the shopkeeper and click an item. Garren's shop opens once you are his customer (*Secondil Supply Delivery*, or
+When the talk with a shopkeeper is over, the shop opens: a window in the look of the series, with a picture, the price and a
+**Buy** button for every item, and your Mahni. Prices you can't pay are red. If you sneak or walk away from the talk, a
+**[See the shop]** line in chat opens it later. Garren's shop opens once you are his customer (*Secondil Supply Delivery*, or
 *Fellow Survivor* for a Wanderer), and you have to stand at it.
 
 - **Repairs:** he mends everything you are wearing for 1 Mahni per 10 points of wear
@@ -697,6 +699,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_blocks.py` | The building blocks (`slf:block/*`): blockstates, models, items, drops and stonecutter recipes; their textures are drawn by `tools/block_art.py` |
 | `tools/gen_buildings.py` | The ready-made buildings (`slf:build/*`) and their roof models |
 | `tools/gen_palace.py` | The palace on the giant tree (`slf:build/palace`): its structure files, the roof model and Rabituza's biome; its textures are drawn by `tools/palace_art.py` |
+| `tools/gen_shop.py` | The shops: their windows, prices and buying, from `tools/shops.json` (`slf:shop/*`) |
 | `tools/gen_dialogs.py` | The talk box: everything NPCs say and offer, from `tools/dialogs.json`, with portraits (`slf:dialog/*`, `slf:talk/*`) |
 | `tools/gen_menu.py` | The status window, the Status Crystal in slot 9 and the Quick Actions launcher (`slf:menu/window`, `slf:menu/crystal/*`) |
 | `tools/gen_showcase.py` | The showcase plaza (`slf:test/showcase/*`): every item, monster, boss and person |

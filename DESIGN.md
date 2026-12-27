@@ -107,6 +107,10 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 - **Rabituza's quests** (Emul, Vysache, Bilac) follow who they are in the series: Emul's magic book and carrots, Vysache's
   Vorpal Soul (beat something 20 levels above you), Bilac's Battlehorn Helm "4A". Each can be taken on its own, in any
   order. The series' own scenarios ("Tour of Rabituza", "Invitation from Rabituza", "Rabituza Defensive") are not built.
+- **Shop windows** look like the weapon shop in the series: a dark panel with bright blue edges, a glowing tile for each item, its
+  name over a green line. One design for every shop, made from `tools/shops.json`; a new shop is an entry there. The shop opens when
+  the talk ends, and offers a line in chat instead if the player walked off.
+- **English only**: no kanji or kana in anything players see.
 - **Garren's shop** opens to his customers only (after the beef delivery, or as a Fellow Survivor). He sells plain iron
   armour, about 10 Mahni for each ingot in it, and repairs what you wear for 1 Mahni per 10 points of wear. "Trusted of
   Garren" takes 10% off both. Armour from the series can join his stock later.
@@ -129,7 +133,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 | Work | Branch |
 |---|---|
-| Garren's shop and the Solo Killer's Trophy (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
+| Shop windows, Garren's shop and the Solo Killer's Trophy (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
 | World map: plan of the continent, then Firstia and the forest's edge | `claude/map-building` |
 
 ## Working together

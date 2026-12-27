@@ -2,7 +2,7 @@
 # Opens the status window for this player (a dialog). Dialogs can't read scores, so the numbers are copied
 # into storage first and the window is shown by a macro.
 function slf:player/init_scores
-execute if score @s slf.talk matches 1.. run function slf:talk/close
+execute if score @s slf.talk matches 1.. run function slf:talk/leave
 execute unless entity @s[tag=slf.class_chosen] run return run dialog show @s slf:menu/no_class
 data remove storage slf:menu v
 execute store result score @s slf.ui.hp_max run attribute @s minecraft:max_health get

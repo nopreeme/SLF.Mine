@@ -162,7 +162,7 @@ def window_files() -> dict[Path, bytes]:
     lines = ["# Opens the status window for this player (a dialog). Dialogs can't read scores, so the numbers are copied",
              "# into storage first and the window is shown by a macro.",
              "function slf:player/init_scores",
-             "execute if score @s slf.talk matches 1.. run function slf:talk/close",
+             "execute if score @s slf.talk matches 1.. run function slf:talk/leave",
              "execute unless entity @s[tag=slf.class_chosen] run return run dialog show @s slf:menu/no_class",
              "data remove storage slf:menu v",
              "execute store result score @s slf.ui.hp_max run attribute @s minecraft:max_health get"]
@@ -420,7 +420,7 @@ def stats_files() -> dict[Path, bytes]:
     win = ["# Opens the Stats window for this player (from /trigger slf.menu set 4, or after any of its buttons).",
            "execute unless entity @s[tag=slf.class_chosen] run return run dialog show @s slf:menu/no_class",
            "function slf:player/init_scores",
-           "execute if score @s slf.talk matches 1.. run function slf:talk/close",
+           "execute if score @s slf.talk matches 1.. run function slf:talk/leave",
            "data remove storage slf:menu s"]
     for k, *_ in STAT_INFO:
         win += [f"scoreboard players add @s slf.plan.{k} 0",
@@ -597,7 +597,7 @@ def skills_files() -> dict[Path, bytes]:
     learn = ["# Opens the Skills window's Learn page (/trigger slf.menu set 3, or after any of its buttons).",
              "execute unless entity @s[tag=slf.class_chosen] run return run dialog show @s slf:menu/no_class",
              "function slf:player/init_scores",
-             "execute if score @s slf.talk matches 1.. run function slf:talk/close",
+             "execute if score @s slf.talk matches 1.. run function slf:talk/leave",
              "data remove storage slf:menu k",
              "data modify storage slf:menu k.actions set value []",
              'data modify storage slf:menu k.fline set value {text:"Not focusing a skill. Pick one below to start '
@@ -767,7 +767,7 @@ def quest_files() -> dict[Path, bytes]:
     # -- the window
     win = ["# Opens the quest window (the Quest Journal, the Quests button, /trigger slf.menu set 10).",
            "function slf:player/init_scores",
-           "execute if score @s slf.talk matches 1.. run function slf:talk/close",
+           "execute if score @s slf.talk matches 1.. run function slf:talk/leave",
            "function slf:menu/quests/update",
            "data remove storage slf:menu q",
            'data modify storage slf:menu q.lines set value [""]',

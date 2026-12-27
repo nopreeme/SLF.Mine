@@ -46,7 +46,7 @@ ART = TOOLS / "portraits"
 
 PALETTE, FRAME = "#5FD0F0", "key"             # the box: Holo blue, square corners (tools/ui/ornate.py has more frames)
 NOTE = 10001                                  # numbers from here on are chat lines, not pages
-OBJECTIVES = ("talk", "talk_who", "talk_at", "talk_more", "talk_held", "talk_click", "talk_draw", "talk_hp", "talk_x", "talk_z", "note1", "note2", "note3")
+OBJECTIVES = ("talk", "talk_who", "talk_at", "talk_more", "talk_held", "talk_click", "talk_draw", "talk_hp", "talk_x", "talk_z", "note1", "note2")
 COLORS = {"gold": "#FFAA00", "aqua": "#55FFFF", "light_purple": "#FF55FF", "yellow": "#FFFF55", "gray": "#AAAAAA", "green": "#55FF55"}
 
 
@@ -181,8 +181,9 @@ class Book:
         self.call("done", i, f"{label}: {d['quest']} ({d['reward']}).", [*self.show(e), "function slf:talk/add"])
 
     def note(self, i: str, component) -> None:
-        e = Entry(NOTE + self.notes, [], "tellraw @s " + _json(component), "note"); self.notes += 1; self.entries.append(e)
-        self.call("note", i, "A chat line, written when the talk is over.", [*self.show(e), "function slf:talk/add"])
+        run = component.get("run") if isinstance(component, dict) else None
+        e = Entry(NOTE + self.notes, [], f"function {run}" if run else "tellraw @s " + _json(component), "note"); self.notes += 1; self.entries.append(e)
+        self.call("note", i, f"{run}, when the talk is over." if run else "A chat line, written when the talk is over.", [*self.show(e), "function slf:talk/add"])
 
     # -- the driver
     def keys(self, s: Shown, more: bool) -> list[tuple[str, str, str]]:
@@ -214,7 +215,7 @@ class Book:
           "execute store result score @s slf.talk_x run data get entity @s Pos[0]", "execute store result score @s slf.talk_z run data get entity @s Pos[2]",
           "playsound minecraft:item.book.page_turn player @s ~ ~ ~ 0.7 1.2")
         t("tick", "# Every tick, as a player in a talk (slf:ui/tick). Being hurt ends it: the box covers the hotbar.",
-          "execute if score @s slf.ui.hp < @s slf.talk_hp run return run function slf:talk/close",
+          "execute if score @s slf.ui.hp < @s slf.talk_hp run return run function slf:talk/leave",
           "scoreboard players operation @s slf.talk_hp = @s slf.ui.hp",
           "scoreboard players remove @s[scores={slf.talk_click=1..}] slf.talk_click 1",
           "scoreboard players remove @s slf.talk_draw 1",
@@ -231,13 +232,14 @@ class Book:
           "scoreboard players set @s slf.talk_draw 10",
           "execute store result score #x slf.talk run data get entity @s Pos[0]", "execute store result score #z slf.talk run data get entity @s Pos[2]",
           "scoreboard players operation #x slf.talk -= @s slf.talk_x", "scoreboard players operation #z slf.talk -= @s slf.talk_z",
-          "execute unless score #x slf.talk matches -5..5 run return run function slf:talk/close", "execute unless score #z slf.talk matches -5..5 run return run function slf:talk/close",
+          "execute unless score #x slf.talk matches -5..5 run return run function slf:talk/leave", "execute unless score #z slf.talk matches -5..5 run return run function slf:talk/leave",
           "function slf:talk/show")
         t("show", *(f"execute if score @s slf.talk matches {n} run return run function slf:talk/page/{n}" for n in range(1, len(self.shown) + 1)))
         picks = lambda k: [f"execute if score @s slf.talk matches {n} run return run function slf:talk/pick/{s.picks[k]}" for n, s in enumerate(self.shown, 1) if s.picks[k]]
         inner = [f"execute if score @s slf.talk matches {e.first}..{e.last - 1} run return run function slf:talk/turn" for e in self.entries if len(e.pages) > 1]
         t("jump", "# The next page, the next thing they say, or the end; on an offer, yes.", *picks(0), *inner, "function slf:talk/next")
-        t("sneak", *picks(1), "function slf:talk/close")
+        t("sneak", "# No to an offer, or enough of the talk.", *picks(1), "execute if score @s slf.talk matches {}..{} run return run function slf:talk/close".format(*self.span("offer")), "function slf:talk/leave")
+        t("leave", "# They walked off: what would open when the talk is over (a shop) doesn't.", "scoreboard players set #leave slf.talk 1", "function slf:talk/close", "scoreboard players set #leave slf.talk 0")
         t("turn", "scoreboard players add @s slf.talk 1", "scoreboard players set @s slf.talk_draw 10", "playsound minecraft:item.book.page_turn player @s ~ ~ ~ 0.7 1.2", "function slf:talk/show")
         t("next", "execute unless score @s slf.talk_more matches 1.. run return run function slf:talk/close",
           "scoreboard players remove @s slf.talk_more 1", "function slf:talk/skip", "scoreboard players set @s slf.talk_draw 10",
@@ -247,7 +249,7 @@ class Book:
           "function slf:talk/fetch with storage slf:talk args", f"execute if score @s slf.talk matches {NOTE}.. run function slf:talk/skip")
         t("fetch", "$execute store result score @s slf.talk run data get storage slf:talk q.p$(pid)[$(at)]")
         for n in sorted({p for s in self.shown for p in s.picks if p}):
-            self.fn[TALK_FN / "pick" / f"{n}.mcfunction"] = [HEADER, "# An answer. Chat lines that are still waiting (a shop's wares) wait until after the reply.", "data modify storage slf:talk kept set value []",
+            self.fn[TALK_FN / "pick" / f"{n}.mcfunction"] = [HEADER, "# An answer. Chat lines that are still waiting (a shop that opens) wait until after the reply.", "data modify storage slf:talk kept set value []",
                                                                 "scoreboard players set #keep slf.talk 1", "function slf:talk/hush", "scoreboard players set #keep slf.talk 0", f"scoreboard players set @s slf.quest {n}", "function slf:quest/accept", "function slf:talk/kept"]
         t("hush", "# Ends a talk whose offer is being answered: no [Accept] in chat.", "scoreboard players set #picked slf.talk 1", "function slf:talk/close", "scoreboard players set #picked slf.talk 0")
         t("close", "scoreboard players set @s slf.talk 0", 'title @s actionbar ""', "function slf:talk/flush", "function slf:player/hud")
@@ -268,7 +270,7 @@ class Book:
         t("person", "# As a player: is slf.talking the one they were talking to? Otherwise it is now. Returns 1 if the talk goes on.",
           "execute as @e[tag=slf.talking] unless score @s slf.talk_who matches 1.. run function slf:talk/number",
           "scoreboard players operation #who slf.talk = @s slf.talk_who", "scoreboard players operation @s slf.talk_who = @e[tag=slf.talking,limit=1] slf.talk_who",
-          "execute unless score @s slf.talk matches 1.. run return 0", "execute if score @s slf.talk_who = #who slf.talk run return 1", "function slf:talk/close", "return 0")
+          "execute unless score @s slf.talk matches 1.. run return 0", "execute if score @s slf.talk_who = #who slf.talk run return 1", "function slf:talk/leave", "return 0")
         t("number", "scoreboard players add #people slf.talk 1", "scoreboard players operation @s slf.talk_who = #people slf.talk")
 
     def span(self, kind: str) -> tuple[int, int]:
