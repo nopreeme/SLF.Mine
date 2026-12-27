@@ -53,7 +53,12 @@ themselves are not in the repo.
 | Crystal Nest Cliff | between Eighthold and Fourfolkshire | Goldy Scorpion |
 | Weapons Development Lab | north-west of Eighthold | |
 | Tearlight Lake | east of the Iron Ruin of the Divinity | |
-| The Castle Ruins of Endless Fallen Radiance | far north-west, towards Fifticia | |
+
+The towns, the areas and the order of the roads match the table the series' author published; its Japanese names, and what
+the wiki says about the terrain, are in `world_map.json`. "Barren Darkruin" and "The Castle Ruins of Endless Fallen
+Radiance", both on the owner's map, are two translations of the same place. The Tearlight Lake is a cavern under the Iron
+Ruin, the Crystal Nest Cliff lies on top of the canyon, and Siegwurm sits on the continent's highest plateau, in the
+Magnanimous Sanctuary. West of Fifticia the **Severed Sea** leads to the **New Land**, another continent.
 
 The Mud Digger holds the Diremarsh. One version of the map also marks "Triathlon", in the colour used for bosses, south
 of Tenverdt.
@@ -69,6 +74,10 @@ and contents are still to come from the owner: don't make them up.
 - Models follow STYLE.md. Armour isn't made with Meshy. The owner will polish armour and icon textures by hand later.
 - Thirdrema and the Diremarsh lie west of Secondil.
 
+- **Rabituza's quests** (Emul, Vysache, Bilac) follow who they are in the series: Emul's magic book and carrots, Vysache's
+  Vorpal Soul (beat something 20 levels above you), Bilac's Battlehorn Helm "4A". Each can be taken on its own, in any
+  order. The series' own scenarios ("Tour of Rabituza", "Invitation from Rabituza", "Rabituza Defensive") are not built.
+
 ## Still open
 
 - **Map:** the scale in blocks; names and contents of the outer lands; how the terrain is made (WorldPainter or a
@@ -80,7 +89,7 @@ and contents are still to come from the owner: don't make them up.
 
 | Work | Branch |
 |---|---|
-| Quests for Emul, Vysache and Bilac | `claude/dreamy-babbage-3s5lpa` |
+| Quests for Emul, Vysache and Bilac (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
 | World map: plan of the continent, then Firstia and the forest's edge | `claude/map-building` |
 
 ## Working together

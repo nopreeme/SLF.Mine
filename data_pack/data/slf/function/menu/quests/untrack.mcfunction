@@ -2,6 +2,9 @@
 # Forget the tracked quest and pick the newest one still on (the last in the log's order).
 scoreboard players set @s slf.q_track 0
 tag @s remove slf.q_pinned
+execute if score @s slf.q_track matches 0 if entity @s[tag=slf.qa.horn] run scoreboard players set @s slf.q_track 21
+execute if score @s slf.q_track matches 0 if entity @s[tag=slf.qa.soul] run scoreboard players set @s slf.q_track 20
+execute if score @s slf.q_track matches 0 if entity @s[tag=slf.qa.book] run scoreboard players set @s slf.q_track 19
 execute if score @s slf.q_track matches 0 if entity @s[tag=slf.qa.brute] run scoreboard players set @s slf.q_track 18
 execute if score @s slf.q_track matches 0 if entity @s[tag=slf.qa.outskirts] run scoreboard players set @s slf.q_track 17
 execute if score @s slf.q_track matches 0 if entity @s[tag=slf.qa.awaken] run scoreboard players set @s slf.q_track 16

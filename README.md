@@ -423,6 +423,14 @@ coordinates.
 | The Night Watch | Guard Halvor | At night, stand watch near Halvor for 45 seconds. Redcaps appear at the tree line — **do not attack them**, or the watch starts over | 125 EXP, Guard Issue Cloak, 40 Mahni |
 | Bar Talk | Old Borric | Hear three stories, then tell the Bartender whether the marsh story is true | 60 EXP, Strong Ale, 20 Mahni |
 
+### Rabituza
+
+| Quest | From | What you do | Reward |
+|---|---|---|---|
+| Every Magician Needs a Book | Emul | Bring a book, 8 lapis lazuli and 16 carrots | 120 EXP, 2 Basic Health Potions, 40 Mahni, and Emul's spell: jump high and run fast for 3 minutes |
+| Someone Stronger | Vysache | Defeat a monster at least 20 levels above you: a Vorpal Soul win | 300 EXP, 10 stat points, Vorpal Choppers, 100 Mahni |
+| What It Wants to Be | Bilac | Bring a Mud Digger Tooth, a Digger Hide (one Mud Digger has both) and 8 iron ingots | 300 EXP, Battlehorn Helm "4A" |
+
 ### Garren's questline
 
 Opens after the beef delivery or The Night Watch.
@@ -506,7 +514,7 @@ The **Wanderer** is hard mode — the path Sunraku chose — and cannot be undon
 
 **[ITEMS.md](ITEMS.md)** lists every item with its icon, stats, description, where it comes from (drop
 chances, quest rewards, shop prices) and its give command. It is generated from the packs, so it is always current.
-It also marks the 24 items that nothing in survival gives yet.
+It also marks the 22 items that nothing in survival gives yet.
 
 The **3D weapons pack** has 28 weapons with 3D held models and flat inventory icons, including paired weapons and a
 shield that raises when blocking. See [weapons/README.md](weapons/README.md).
@@ -724,5 +732,5 @@ Described in the design or the lore, but not built yet:
 - **Shop armour from the series:** the Mercenary's Helm (傭兵の兜), the Snakeskin set (蛇革) and the Hard Chain set,
   and the Stone Shield
 - **Crescent Blade** (formerly Bilac's Crescent Blade) sold in a shop in another town
-- Survival sources for the 24 items marked in the catalogue
+- Survival sources for the 22 items marked in the catalogue
 - Balance: every number in the pack is a first pass

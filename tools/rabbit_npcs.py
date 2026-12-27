@@ -26,6 +26,7 @@ PEOPLE = {
     "rabbit": ("Rabituza Rabbit", "gray", ["rabbit_folk_1", "rabbit_folk_2", "rabbit_folk_3", "rabbit_folk_4"], ["A human! In Rabituza! Wait until I tell the burrow!", "Carrots are two for one today. I ate the third.", "The Boss is up at the palace, in the big tree. Wipe your feet first.",
                                              "Your ears are so short. Can you even hear me? HELLO?", "Snakes. I don't want to talk about snakes.", "We don't get many visitors who can't hop."]),
 }
+QUEST = {"emul": ("book", 1), "vysache": ("soul", 2), "bilac": ("horn", 1)}      # whose quest comes before small talk (quest/folk/<who>): its score slf.q.<key>, and the last step before it is done
 STILL = ("vysache",)                                           # stays seated: only the head turns
 # look: (size, the click area's width and height, how high the name is)
 SIZE = {"emul": (0.53, 0.9, 1.0, 1.12), "bilac": (0.62, 1.0, 1.15, 1.32), "vysache": (1.35, 2.5, 2.3, 3.0), **{f"rabbit_folk_{i}": (0.6, 0.8, 1.05, 1.25) for i in (1, 2, 3, 4)}}
@@ -74,9 +75,10 @@ def functions():
         write(FN / "body" / f"{who}.mcfunction", GEN + "\n".join(L) + "\n")
         write(FN / "place" / f"{who}.mcfunction", GEN + f"# Places {name if named else 'a ' + name} here, facing the nearest player (admins: /function slf:npc/place/{who}).\n"
               f"execute if entity @p[distance=..16] facing entity @p[distance=..16] feet run function slf:npc/body/{who}\nexecute unless entity @p[distance=..16] run function slf:npc/body/{who}\nfunction slf:npc/upkeep\n")
-        T = [f"# {name}: one of these lines at random.", f"execute store result score #line slf.timer run random value 1..{len(lines)}"]
+        T = [f"# {name}: one of these lines at random" + (", once their quest is done." if who in QUEST else "."), f"execute store result score #line slf.timer run random value 1..{len(lines)}"]
         T += [f"execute if score #line slf.timer matches {i} run function slf:dialog/say/{who}_{i}" for i in range(1, len(lines) + 1)]
-        if who in ARMS: T.append("# The arm moves again.\nexecute as @e[tag=slf.talking] on passengers if entity @s[tag=slf.npc_arm] run scoreboard players set @s slf.timer 0")
+        if who in QUEST: key, last = QUEST[who]; T.insert(1, f"execute unless score @s slf.q.{key} matches {last + 1}.. run return run function slf:quest/folk/{who}")
+        if who in ARMS: T[1:1] = ["# (the arm moves again)", "execute as @e[tag=slf.talking] on passengers if entity @s[tag=slf.npc_arm] run scoreboard players set @s slf.timer 0"]
         write(FN / f"{who}.mcfunction", GEN + "\n".join(T) + "\n")
     R = FN / "rabbit"; looks = [(w, l) for w, v in PEOPLE.items() for l in v[2]]
     write(R / "upkeep.mcfunction", GEN + "# Every second (npc/upkeep): every rabbit has all its parts, and parts whose rabbit is gone go too.\nscoreboard players add #breath slf.timer 1\nexecute if score #breath slf.timer matches 2.. run scoreboard players set #breath slf.timer 0\n"

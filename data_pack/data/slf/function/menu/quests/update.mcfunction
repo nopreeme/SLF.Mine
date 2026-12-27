@@ -56,4 +56,13 @@ execute if score #a slf.tmp matches 0 run tag @s remove slf.qa.outskirts
 execute store result score #a slf.tmp run function slf:menu/quests/active/brute
 execute if score #a slf.tmp matches 1 unless entity @s[tag=slf.qa.brute] run function slf:menu/quests/started/brute
 execute if score #a slf.tmp matches 0 run tag @s remove slf.qa.brute
+execute store result score #a slf.tmp run function slf:menu/quests/active/book
+execute if score #a slf.tmp matches 1 unless entity @s[tag=slf.qa.book] run function slf:menu/quests/started/book
+execute if score #a slf.tmp matches 0 run tag @s remove slf.qa.book
+execute store result score #a slf.tmp run function slf:menu/quests/active/soul
+execute if score #a slf.tmp matches 1 unless entity @s[tag=slf.qa.soul] run function slf:menu/quests/started/soul
+execute if score #a slf.tmp matches 0 run tag @s remove slf.qa.soul
+execute store result score #a slf.tmp run function slf:menu/quests/active/horn
+execute if score #a slf.tmp matches 1 unless entity @s[tag=slf.qa.horn] run function slf:menu/quests/started/horn
+execute if score #a slf.tmp matches 0 run tag @s remove slf.qa.horn
 function slf:menu/quests/still_tracked
