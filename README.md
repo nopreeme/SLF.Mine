@@ -4,7 +4,7 @@
 
 A data pack and resource pack that turn survival Minecraft into the world of **Shangri-La Frontier**: classes that
 evolve, skills you learn by fighting, stats, levels, quests, a currency, and the series' monsters and bosses. It is
-all vanilla — no mods — and built from the project's design document (V9).
+all vanilla — no mods — and built from the project's [design document](DESIGN.md).
 
 **What's in it**
 
