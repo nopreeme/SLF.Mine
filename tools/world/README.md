@@ -42,7 +42,8 @@ Inside the walls of Firstia, Secondil and Thirdrema no monsters appear: `build.p
   shops), `ROWS` (the other houses fill up by themselves), `STALLS`, `FOLK`. Its castle is closed for now.
 - **Thirdrema:** `thirdrema.py`. Everything is counted from the front wall inwards (`u`) and from the main street to the south (`v`): `EDGES` and `LEVELS` (terraces), `KNOWN` (inn, shops),
   `GATES` (the exits to the Iron Ruin, the Grotto and the Crater Lake: built, but shut until those lands exist), `PASS` (the level for the Upper Tier; the same number stands in
-  `slf:town/upper/watch`). The gate, the wall and the three tiers follow the anime; the street plan and where the exits lie are our own. The castle is closed for now.
+  `slf:town/upper/watch`). The gate, the wall and the three tiers follow the anime; the street plan is our own. Each exit is on the side its road leaves by on the owner's map (`../world_map.json`; a test
+  compares them): Grotto north, Crater Lake west, under the Upper Tier, Iron Ruin south. The castle (`castle.py`) follows the anime too and is closed for now.
 - **Between the towns:** `wilds.py`: the rope bridge, the snake's ground, signposts, camps, goblin huts, the spring.
 - **How a house looks:** `houses.py`, for Thirdrema's fronts `townhouse.py` (`STYLES`: wall, posts, beams, windows); doors, lamps, signs, awnings and flower crates: `../gen_town.py`; trees and rocks: `trees.py`; ground, water, heights: `land.py`.
 
