@@ -12,7 +12,7 @@ continent) and [`plan.json`](plan.json) (the land of the first region). It needs
 | `heightmap [folder]` | Heights (16 bit) and biomes as pictures, to import into WorldPainter |
 
 An area is `x0,z0,x1,z1` in blocks, on whole chunks (default: `-1552,-416,704,608`, from the
-coast by Firstia through the Rampant Forest to the marsh's edge behind Secondil). World files, pictures and reference art do not go into the repo.
+coast by Firstia through the Rampant Forest over Secondil to the western edge of the Diremarsh). World files, pictures and reference art do not go into the repo.
 
 **Towns, roads and coast follow the owner's map** (a test holds the towns to it). The shapes of forest, marsh, rivers and mountains are a proposal
 after the maps shown in the anime: change a number in `plan.json` and run it again.
@@ -35,6 +35,9 @@ Inside the walls of Firstia and Secondil no monsters appear: `build.py` (`safe`)
 - **Firstia:** `firstia.py` lists every house, stall, field, street and person by position. `python -m unittest tests/test_world.py` says when two of them
   stand in each other, or when the wall has a hole.
 - **Firstia's wall:** `WALLS` in `firstia.py`: `simple` (low field stone, timber gates) or `castle` (high, with towers and gatehouses; `walls.py`).
+- **The Diremarsh:** `marsh.py`, and in `land.py` the mud, pools and banks (`F["bank"]` above 0 is rock). `horns()` lists every horn of rock, `veins()` every ore vein
+  (its kind and block); the veins themselves are the pack's (`slf:ore/place/<kind>`), and a pack without them gets a map without. `ARENA`, `DIG`, `CAMP` and `POOLS` are
+  the places; the first three are marked for the quests with `slf:spot/set`.
 - **Secondil:** `secondil.py`. Everything is counted from the town's middle and turned for its four sides: `EDGES` (terraces), `RINGS` (streets), `KNOWN` (the inn, bar,
   shops), `ROWS` (the other houses fill up by themselves), `STALLS`, `FOLK`. Its castle is closed for now.
 - **Between the towns:** `wilds.py`: the rope bridge, the snake's ground, signposts, camps, goblin huts, the spring.

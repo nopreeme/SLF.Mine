@@ -88,6 +88,7 @@ class Land:
         x, z = np.asarray(x, float), np.asarray(z, float); F = {}; b = self.places["bridge"]
         wob = 34 * s * smooth((np.hypot(x - b[0], z - b[1]) - 20) / 200); wx, wz = x + wob * noise(x, z, 130 * s, 1, 4), z + wob * noise(x, z, 130 * s, 2, 4)        # no straight coasts; the bridge stays where it is
         F["forest"], F["marsh"], F["lake"] = (self.area(k, wx, wz) for k in ("forests", "marsh", "lakes"))
+        F["marsh"] = F["marsh"] + 16 * noise(x, z, 60, 18, 2)
         for k, p in self.plan["places"].items():
             if "clearing" in p: F["forest"] = np.minimum(F["forest"], np.hypot(x - self.places[k][0], z - self.places[k][1]) - p["clearing"] + 9 * noise(x, z, 40, 3, 2))
         r = [(self.at(self.lines("rivers", i, curve([(a * blocks, b * blocks) for a, b in q["at"]])), wx, wz) - q["width"] * (s / 1.5) ** 0.5) for i, q in enumerate(self.plan["rivers"])]; F["river"] = np.min(r, axis=0)      # (negative: in the water)
@@ -101,7 +102,8 @@ class Land:
         for i, q in enumerate(self.plan["mountains"]):
             d = self.at(self.inside("mountains", i, q["at"]), wx, wz); m = np.maximum(m, q["peak"] * np.clip(d / (105 * s), 0, 1) ** 0.75 * (0.38 + 0.95 * (1 - np.abs(noise(x, z, 95 * s, 7, 4))) ** 2.2) + 10 * smooth((d + 30 * s) / (45 * s)))
         m = m * smooth((F["coast"] - 15) / 90); F["mountain"] = m; h = h + m
-        wet = smooth((F["marsh"] + 12) / 40) * (1 - smooth(m / 14)); h = h * (1 - wet) + wet * (WATER + 0.4 + 2.2 * noise(x, z, 34, 8, 3)); F["wet"] = wet
+        wet = smooth((F["marsh"] + 12) / 40) * (1 - smooth(m / 14)); v = noise(x, z, 105, 8, 3) - 0.04; F["bank"] = v; way = smooth((13 - F["road"]) / 8); up = 9 * smooth(v / 0.5) + (5 * np.maximum(noise(x, z, 24, 15, 2), 0) + 1.7 * noise(x, z, 6, 19, 2)) * smooth(v / 0.2)       # the marsh: level mud, shallow pools in it, and banks of rock
+        flat = WATER - 1.0 * (np.minimum(-v - 0.13, noise(x, z, 38, 17, 2) - 0.12) > 0.05 * noise(x, z, 9, 16)) * (way < 0.05) + np.where(v > 0, 1 + up, 0) * (1 - way) + way * 2.4 * smooth(v / 0.25); h = h * (1 - wet) + wet * flat; F["wet"] = wet
         k = smooth((F["lake"] + 10) / 22); h = h * (1 - k) + k * (WATER - 3 - 6 * smooth(F["lake"] / 60))
         near = np.hypot(x - b[0], z - b[1]); t = smooth((190 - F["gorge"]) / 150) * (1 - smooth(m / 25)); h = h * (1 - t) + t * (rim + 5 * noise(x, z, 60, 12, 2) * smooth((near - 34) / 60))      # high ground along the gorge, level at the bridge
         bank = np.maximum(F["river"], 0); bank = np.where(F["gorge"] < F["river"] + 1, np.maximum(bank - 5 * np.clip(noise(x, z, 26, 13, 2), -0.2, 1), 0) * 5 - 2 * noise(x, z, 9, 14), bank * (2.6 + 0.9 * noise(x, z, 18, 9, 2))); h = np.minimum(h, np.where(F["river"] < 0, WATER - 4 + F["river"] * 0.15, WATER - 2 + bank))

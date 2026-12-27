@@ -6,7 +6,7 @@
     python tools/gen_world.py map [out.png] [area]         a piece as it is built, seen from above (no game needed)
     python tools/gen_world.py world [out.zip] [area]       a piece as a world for a server or singleplayer, with the packs inside; needs the server of tests/live
 
-An area is x0,z0,x1,z1 in blocks (default: from the coast by Firstia to the marsh behind Secondil). Nothing of what this makes belongs in the repo.
+An area is x0,z0,x1,z1 in blocks (default: from the coast by Firstia to the western edge of the Diremarsh). Nothing of what this makes belongs in the repo.
 How it works and how to change the land or the town: tools/world/README.md
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from world import land, picture  # noqa: E402
 
-AREA = (-1552, -416, 704, 608)
+AREA = (-2480, -512, 704, 1040)
 
 
 def strip(z):

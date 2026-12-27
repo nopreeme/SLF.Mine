@@ -85,10 +85,12 @@ What V9 asks for. Compass directions follow the map: V9's part 6.6 has Firstia n
   tall stone street lamps at night. An inn (the first stop, near the bridge side), Garren's armour shop, a weapon shop with
   a blacksmith, a bar, a florist, a western gate towards the marsh. On the hilltop in the middle a **castle**, seen from
   everywhere, closed for now.
-- **The Diremarsh Waste** (levels 14–22): pale green-grey water, twisted dead trees, low fog, patches of purple algae,
-  reeds taller than a player, always overcast. Mud slows you; rock outcrops and stumps free you, so place them on purpose,
-  above all in the Mud Digger's arena in the far west. Marked ore veins to mine. In the east Tomic's dig site, and deep
-  pools that hum at night. Redcaps at night, also at Secondil's western edge.
+- **The Diremarsh Waste** (levels 14–22), as in the series: a wasteland of rock and mud. Level brown mud and murky pools between
+  banks of pale rock, and horns of rock that curve up like the fins of sharks. Accents: reeds taller than a player round the
+  pools, twisted dead trees, purple algae. Low fog and an overcast sky are still to come. Mud slows you; rock, logs and planks
+  free you. A broken boardwalk leads through. Near Secondil the Redcaps' camp in the reeds and Tomic's dig site, three deep pools
+  (they are to hum at night), in the far west the Mud Digger's canyon with rocks to stand on. Ore veins on the banks: Gray Ore
+  everywhere, Silver away from the track, fossils by the deep pools and far out. Redcaps at night, also at Secondil's western edge.
 - **Thirdrema**: the capital, where Garren hopes for answers. Not designed yet.
 
 ## Open stories
@@ -134,7 +136,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 | Work | Branch |
 |---|---|
 | Quests for Emul, Vysache and Bilac (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
-| World map: plan of the continent, Firstia, the Rampant Forest, the bridge and Secondil (built); next Diremarsh Waste | `claude/map-building` |
+| World map: plan of the continent, Firstia, the Rampant Forest, the bridge, Secondil and the Diremarsh Waste (built); next Thirdrema | `claude/map-building` |
 
 ## Working together
 

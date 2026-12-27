@@ -5,7 +5,7 @@ import random
 import numpy as np
 from PIL import Image
 
-from . import anvil, firstia, land as L, secondil, trees as T, wilds
+from . import anvil, firstia, land as L, marsh, secondil, trees as T, wilds
 import gen_blocks
 from .canvas import Canvas
 
@@ -17,7 +17,7 @@ TOWNS = (firstia, secondil)
 
 class Piece:
     """`world`: the box of the whole world this is a tile of, when it is one: only the world's own edge is brought down to the flat land."""
-    def __init__(self, land, box, world=None): self.land, self.box, self.world = land, box, world or box; self.c = Canvas(box); x0, z0, x1, z1 = box; self.gx, self.gz = np.meshgrid(np.arange(x0, x1), np.arange(z0, z1)); self.people = []; self.marks = {}; self.displays = []
+    def __init__(self, land, box, world=None): self.land, self.box, self.world = land, box, world or box; self.c = Canvas(box); x0, z0, x1, z1 = box; self.gx, self.gz = np.meshgrid(np.arange(x0, x1), np.arange(z0, z1)); self.people = []; self.marks = {}; self.displays = []; self.veins = []
     def ix(self, x, z): return int(np.clip(x - self.box[0], 0, self.gx.shape[1] - 1)), int(np.clip(z - self.box[1], 0, self.gx.shape[0] - 1))
     def holds(self, x, z): return self.box[0] <= x < self.box[2] and self.box[1] <= z < self.box[3]
     def near(self, x, z, by): return self.box[0] - by <= x < self.box[2] + by and self.box[1] - by <= z < self.box[3] + by
@@ -31,13 +31,13 @@ class Piece:
     def make(self):
         F = self.F = self.land.fields(self.gx, self.gz); self.towns = towns = [t for t in TOWNS if self.holds(*t.BOX[:2]) and self.holds(t.BOX[2] - 1, t.BOX[3] - 1)]; self.land.edge(F, self.gx, self.gz, self.world)
         for t in towns: t.shape(self)
-        wilds.shape(self); self.h = F["h"] = np.clip(np.rint(F["height"]).astype(int), self.c.LOW + 1, self.c.LOW + self.c.TALL - 30); self.soil()
+        wilds.shape(self); marsh.shape(self); self.h = F["h"] = np.clip(np.rint(F["height"]).astype(int), self.c.LOW + 1, self.c.LOW + self.c.TALL - 30); self.soil()
         self.free = np.ones(self.h.shape, bool); self.plain = np.ones(self.h.shape, bool)                   # where trees and where grass may go
         self.paint(np.s_[:], (F["road"] + 0.8 * L.noise(self.gx, self.gz, 6, 21) < 2.4) & (self.h >= L.WATER) & (F["gorge"] > 3), (("coarse_dirt", 24), ("dirt_path", 62), ("rooted_dirt", 14)), 22); self.free &= (F["road"] > 5.5) & (F["shore"] > 22)
         for t in towns: t.ground(self); t.keep(self)
-        wilds.ground(self)
+        wilds.ground(self); marsh.ground(self)
         for t in towns: t.build(self); self.people += t.people(self)
-        wilds.build(self); self.woods(); self.grow()
+        wilds.build(self); marsh.build(self); self.woods(); self.grow()
         for t in towns: self.safe(t.safe(self))
 
     def safe(self, where):
@@ -48,7 +48,7 @@ class Piece:
         c, F, h = self.c, self.F, self.h; a = c.a; y = np.arange(c.TALL)[:, None, None] + c.LOW; steep = np.max(np.abs(np.gradient(F["height"])), axis=0); n = L.noise(self.gx, self.gz, 13, 11, 2); I = c.id
         a[np.broadcast_to(y <= h - 4, a.shape)] = I("stone"); a[(y > h - 4) & (y < h) & (steep < 1.5)] = I("dirt"); a[(y > h - 4) & (y < h) & (steep >= 1.5)] = I("stone"); top = np.full(h.shape, I("grass_block[snowy=false]"))
         wood = F["forest"] > 25; top[wood & (n > 0.42)] = I("podzol[snowy=false]"); top[wood & (n < -0.5)] = I("moss_block"); top[(F["biome"] == L.DEEP) & (n > 0.2)] = I("podzol[snowy=false]"); top[wood & (n > 0.36) & (n < 0.44)] = I("coarse_dirt")
-        wet = F["biome"] == L.MARSH; top[wet] = I("mud"); top[wet & (n > 0.3)] = I("packed_mud"); top[wet & (n < -0.45)] = I("grass_block[snowy=false]"); bare = (F["mountain"] > 25) & ((steep > 1.1) | (n > 0.35)) | (steep > 1.9)
+        wet = F["biome"] == L.MARSH; bare = (F["mountain"] > 25) & ((steep > 1.1) | (n > 0.35)) | (steep > 1.9)
         for i, r in enumerate(ROCK): top[bare & (np.clip((n + 1) * 2, 0, 3.99).astype(int) == i)] = I(r)
         low = h < L.WATER + (F["river"] < 6); top[low & ~wet] = np.where(n[low & ~wet] > 0, I("gravel"), I("sand")); cliff = np.nonzero((F["gorge"] < 40) & (steep > 1.5))
         if cliff[0].size:                                      # the gorge shows the layers of the rock
@@ -103,12 +103,12 @@ class Piece:
     def picture(self, box=None):
         """Seen from above, in rough colours: for a quick look while planning."""
         a = self.c.a; seen = (a > 0) & (a != self.c.id("light[level=2,waterlogged=false]")); top = a.shape[0] - 1 - np.argmax(seen[::-1], axis=0); k, i = np.indices(top.shape); ids = a[top, k, i]; C = np.zeros((len(self.c.names), 3))
-        table = (("water", (70, 120, 200)), ("dark_oak_leaves", (34, 74, 34)), ("birch_leaves", (110, 150, 80)), ("spruce_leaves", (50, 90, 60)), ("leaves", (56, 110, 44)), ("grass_block", (128, 170, 84)), ("grass", (120, 164, 78)), ("fern", (104, 150, 70)), ("path", (168, 136, 78)), ("coarse", (124, 92, 62)), ("podzol", (104, 76, 44)), ("moss", (96, 124, 54)), ("wheat", (214, 184, 84)), ("carrots", (110, 160, 50)), ("potatoes", (110, 160, 50)), ("beetroots", (130, 120, 60)), ("farmland", (100, 70, 44)), ("dark_oak", (70, 46, 26)), ("spruce", (126, 94, 56)), ("oak", (170, 138, 86)), ("red_wool", (180, 50, 44)), ("blue_wool", (60, 74, 170)), ("green_wool", (90, 124, 40)), ("yellow_wool", (240, 196, 50)), ("orange_wool", (236, 126, 40)), ("purple_wool", (126, 54, 176)), ("white", (232, 230, 224)), ("brick", (150, 110, 96)), ("stone", (136, 136, 136)), ("andesite", (140, 140, 140)), ("hay", (190, 160, 40)), ("mud", (110, 90, 74)))
-        for q, name in enumerate(self.c.names): C[q] = next((v for s, v in table if s in name and not (s == "brick" and "stone" in name)), (150, 140, 130))
+        table = (("dripstone", (146, 120, 100)), ("tuff", (120, 122, 114)), ("purple", (130, 70, 130)), ("sugar_cane", (140, 170, 90)), ("dry_grass", (170, 150, 90)), ("water", (70, 120, 200)), ("dark_oak_leaves", (34, 74, 34)), ("birch_leaves", (110, 150, 80)), ("spruce_leaves", (50, 90, 60)), ("leaves", (56, 110, 44)), ("grass_block", (128, 170, 84)), ("grass", (120, 164, 78)), ("fern", (104, 150, 70)), ("path", (168, 136, 78)), ("coarse", (124, 92, 62)), ("podzol", (104, 76, 44)), ("moss", (96, 124, 54)), ("wheat", (214, 184, 84)), ("carrots", (110, 160, 50)), ("potatoes", (110, 160, 50)), ("beetroots", (130, 120, 60)), ("farmland", (100, 70, 44)), ("dark_oak", (70, 46, 26)), ("spruce", (126, 94, 56)), ("oak", (170, 138, 86)), ("red_wool", (180, 50, 44)), ("blue_wool", (60, 74, 170)), ("green_wool", (90, 124, 40)), ("yellow_wool", (240, 196, 50)), ("orange_wool", (236, 126, 40)), ("purple_wool", (126, 54, 176)), ("white", (232, 230, 224)), ("brick", (150, 110, 96)), ("stone", (136, 136, 136)), ("andesite", (140, 140, 140)), ("hay", (190, 160, 40)), ("mud", (92, 76, 62)))
+        for q, name in enumerate(self.c.names): C[q] = next((v for s, v in table if s in name.partition("[")[0] and not (s == "brick" and "stone" in name)), (150, 140, 130))
         im = C[ids]; gz, gx = np.gradient(top.astype(float)); im *= np.clip(1 - 0.16 * np.clip(gx + gz, -2, 2), 0.6, 1.4)[..., None]; im = np.clip(im, 0, 255).astype(np.uint8); b = box or self.box; return im[b[1] - self.box[1]:b[3] - self.box[1], b[0] - self.box[0]:b[2] - self.box[0]]
 
 
-MARGIN = 48; CUTS = (-896, -432)                                # tiles overlap by this much, so that trees and houses at a seam are whole; no cut may run through a town
+MARGIN = 48; CUTS = (-1936, -1424, -896, -432)                                # tiles overlap by this much, so that trees and houses at a seam are whole; no cut may run through a town
 
 
 def tiles(area):
@@ -120,7 +120,7 @@ def tile(job):
     if want == "picture": return p.picture(box)
     x, z = FOREST
     if p.near(x, z, -MARGIN): p.marks["forest"] = (x, int(p.h[p.ix(x, z)[::-1]]) + 1, z, 0)
-    return p.chunks(box), p.people, p.marks, p.displays, [t.__name__.split(".")[-1] for t in p.towns]
+    return p.chunks(box), p.people, p.marks, p.displays, [v for v in p.veins if box[0] <= v[1] < box[2] and box[1] <= v[3] < box[3]], [t.__name__.split(".")[-1] for t in p.towns]
 
 
 FOREST = (-300, 60)                                            # the mark round which Wanderers start
@@ -133,8 +133,8 @@ class World:
         self.box = area; jobs = [(area, b, want) for b in tiles(area)]
         with cf.ProcessPoolExecutor(3) as ex: parts = list(ex.map(tile, jobs))
         if want == "picture": im = np.hstack(parts); self.image = Image.fromarray(im); return
-        self.chunks, self.people, self.marks, self.displays, self.towns = {}, [], {}, [], []
-        for c, people, marks, displays, towns in parts: self.chunks.update(c); self.people += people; self.marks.update(marks); self.displays += displays; self.towns += towns
+        self.chunks, self.people, self.marks, self.displays, self.veins, self.towns = {}, [], {}, [], [], []
+        for c, people, marks, displays, veins, towns in parts: self.chunks.update(c); self.people += people; self.marks.update(marks); self.displays += displays; self.veins += veins; self.towns += towns
     def regions(self):
         R = {}
         for (cx, cz), q in self.chunks.items(): R.setdefault((cx >> 5, cz >> 5), {})[cx, cz] = q

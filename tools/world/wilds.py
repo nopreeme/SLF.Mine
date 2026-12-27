@@ -47,7 +47,7 @@ def build(p):
     (sx, sz), _ = spots(land)
     if p.near(sx, sz, -44): p.marks["snake"] = (sx, 91, sz, 90)
     for x, z, way, words in SIGNS:
-        if p.near(x, z, -3): f = Frame(c, x, y0(x, z), z, "swne".index(way)); f.set(0, 0, 0, "cobblestone"); f.fill(0, 1, 0, 0, 3, 0, "spruce_fence"); f.set(0, 2, 0, "stripped_spruce_log[axis=x]"); f.set(0, 2, 1, "spruce_wall_sign[facing=south]", words); f.set(0, 4, 0, "lantern[hanging=false]")
+        if p.near(x, z, -3): sign(p, x, z, way, words)
     for i, (x, z) in enumerate(CAMPS):
         if p.near(x, z, -16): camp(Frame(c, x, y0(x, z), z, i), r)
     for i, (x, z) in enumerate(LAIRS):
@@ -60,6 +60,10 @@ def build(p):
                     for h in range(y0(x + a, z + e), p.spring + 1): c.set(x + a, h, z + e, "water[level=0]")
         for a, e in ((-7, -3), (5, 5), (-4, 6), (7, -2)): T.rock(c, x + a, p.spring, z + e, r)
         for a, e in ((1, 2), (-2, 1), (2, -2)): c.set(x + a, p.spring + 1, z + e, "lily_pad") if c.get(x + a, p.spring, z + e).startswith("water") else None
+
+
+def sign(p, x, z, way, words):
+    f = Frame(p.c, x, int(p.h[p.ix(x, z)[::-1]]) + 1, z, "swne".index(way)); f.set(0, 0, 0, "cobblestone"); f.fill(0, 1, 0, 0, 3, 0, "spruce_fence"); f.set(0, 2, 0, "stripped_spruce_log[axis=x]"); f.set(0, 2, 1, "spruce_wall_sign[facing=south]", words); f.set(0, 4, 0, "lantern[hanging=false]")
 
 
 ROPE = "stripped_oak_log"

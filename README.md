@@ -321,7 +321,9 @@ at anyone close, and while it is dug in little more than its dorsal fin shows ab
   ring. Alone, you are always the target
 - **Phase 2** (below 20% health): it roars, dives and sets off a quake that paralyses everyone standing in the
   mud, then bursts up right under a **random player**, ramming them and launching them high into the air
-- Appears in swamps near players of level 14–30 (2% a minute), or when you accept *Path to Thirdrema*
+- **In the world map** it lives in a canyon at the marsh's western edge and bursts out when somebody comes in: 15 seconds after
+  its last death for whoever is on *Path to Thirdrema*, 15 minutes for everyone else. With everyone gone it goes back into the mud
+- In a world without that canyon it appears in swamps near players of level 14–30 (2% a minute), or when you accept *Path to Thirdrema*
 - Reward: its level in EXP + 800. Drops **Mud Digger Tooth** (1–3), **Digger Hide** (1–2), 10–15 Mahni Purses
 
 ---
@@ -557,6 +559,7 @@ get the new bodies by themselves.
 | `/function slf:wanderer/set_firstia_inn` | Marks where Wanderers wake from the dream |
 | `/function slf:wanderer/set_forest` | Marks the Rampant Forest's centre; Wanderers start within 64 blocks |
 | `/function slf:mob/boss/ravenous_snake/lair/set` | The Ravenous Snake lives where you stand, and nowhere else (`lair/remove` undoes it) |
+| `/function slf:spot/set {id:"miner"}` | The place of a Diremarsh quest is where you stand: `miner` (Tomic's dig), `redcaps` (their camp), `digger` (the Mud Digger's canyon); `spot/remove` undoes all three |
 | `/function slf:mob/boss/ravenous_snake/lair/set_gate` | The bridge it guards begins where you stand; look across it |
 | `/function slf:area/set/<town>` | Marks the town's centre for its area banner (`firstia`, `secondil`); `slf:area/remove/<town>` undoes it |
 | `/function slf:area/banner/<area>` | Shows you an area's banner, to check how it looks |

@@ -1,5 +1,6 @@
 # The Mud Digger waits 60 blocks out (unless it is already about).
 scoreboard players set @s slf.q.thirdrema 1
+execute if data storage slf:world spot.digger run return run function slf:quest/thirdrema/at_spot
 execute unless entity @e[tag=slf.mud_digger] store result storage slf:quest yaw int 1 run random value 0..359
 execute unless entity @e[tag=slf.mud_digger] run function slf:quest/thirdrema/place with storage slf:quest
 tag @e[tag=slf.boss_new] remove slf.boss_new

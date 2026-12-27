@@ -1219,6 +1219,42 @@ class SnakesLair(Base):
     def test_who_beat_it_before_may_cross(self): self.set("slf.q.guardian", 2); self.stand(-32); S.wait_ticks(6); self.assertAlmostEqual(self.x(S.player), -32, delta=1)
 
 
+class DiremarshPlaces(Base):
+    """With places set (slf:spot/set) the marsh's quests happen there, and only once the player comes."""
+    AT = (6000, 250, 7000)
+
+    def setUp(self):
+        super().setUp(); x, y, z = self.AT; S.cmd(f"tp {S.player} {x} {y} {z} 90 0"); S.cmd(f"forceload add {x - 16} {z - 16} {x + 80} {z + 16}"); S.wait_ticks(60); self.assertIn("filled", S.cmd(f"fill {x - 16} {y - 1} {z - 16} {x + 80} {y - 1} {z + 16} stone"))
+        for q in ("miner", "reeds", "thirdrema", "wave"): self.set(f"slf.q.{q}", 0)
+        S.cmd("scoreboard players set #digger_rest slf.timer 0"); S.cmd(f"effect give {S.player} resistance 600 4 true")
+
+    def tearDown(self):
+        S.cmd(f"gamemode creative {S.player}"); self.stand(0); S.wait_ticks(3); S.as_player("function slf:spot/remove")
+        for tag in ("camp_redcap", "patrol", "reeds_camp", "miner_site", "mud_digger", "digger_part"): S.cmd(f"kill @e[tag=slf.{tag}]")
+        S.cmd("kill @e[type=minecraft:item]"); S.cmd("time set 1000"); S.cmd("forceload remove all"); S.cmd(f"effect clear {S.player}")
+
+    def stand(self, dx): x, y, z = self.AT; S.cmd(f"tp {S.player} {x + dx} {y} {z} 90 0")
+    def place(self, what): self.stand(0); S.as_player(f'function slf:spot/set {{id:"{what}"}}')
+    def there(self, tag): return "passed" in S.cmd(f"execute if entity @e[tag=slf.{tag}]")
+    def noted(self): self.assertEqual((S.score("slf.note1"), S.score("slf.note2")), (self.AT[0], self.AT[2]))
+
+    def test_tomics_dig(self):
+        self.place("miner"); self.stand(70); S.as_player("function slf:quest/start/miner"); self.assertEqual(S.score("slf.q.miner"), 1); self.noted(); S.wait_ticks(45); self.assertFalse(self.there("miner_site"), "the finds lie there before anyone comes")
+        self.stand(20); self.assertTrue(self.wait_for(lambda: self.there("miner_site"), 4)); S.wait_ticks(45); self.assertIn("Count: 1", S.cmd("execute if entity @e[tag=slf.miner_site]")); self.assertIn("passed", S.cmd('execute if items entity @e[type=minecraft:item] contents *[minecraft:item_model="slf:tomic_journal"]'))
+
+    def test_the_redcaps_camp(self):
+        self.place("redcaps"); self.stand(70); S.cmd("time set 18000"); self.set("slf.q.reeds", 2); S.as_player("function slf:quest/reeds/patrol"); self.assertEqual((S.score("slf.q.reeds"), S.score("slf.q.wave")), (3, 1)); self.noted(); S.wait_ticks(65)
+        self.assertEqual(S.score("slf.q.wave"), 1, "waves count as beaten before the camp is found"); self.assertFalse(self.there("camp_redcap")); self.stand(20); self.assertTrue(self.wait_for(lambda: self.there("camp_redcap"), 4)); self.assertIn("Count: 2", S.cmd("execute if entity @e[tag=slf.patrol]"))
+        S.cmd("kill @e[tag=slf.patrol]"); S.cmd("kill @e[tag=slf.camp_redcap]"); self.assertTrue(self.wait_for(lambda: S.score("slf.q.wave") == 2, 4)); self.assertIn("Count: 4", S.cmd("execute if entity @e[tag=slf.camp_redcap]"))
+        S.cmd("kill @e[tag=slf.camp_redcap]"); self.assertTrue(self.wait_for(lambda: S.score("slf.q.wave") == 3, 4)); self.assertIn("passed", S.cmd("execute if items entity @e[type=minecraft:item] contents minecraft:black_banner"))
+
+    def test_the_mud_diggers_canyon(self):
+        self.place("digger"); self.stand(75); S.cmd(f"gamemode survival {S.player}"); S.as_player("function slf:quest/start/thirdrema"); self.noted(); S.wait_ticks(45); self.assertFalse(self.there("mud_digger"), "it is out before anyone comes")
+        self.stand(20); self.assertTrue(self.wait_for(lambda: self.there("mud_digger"), 4)); self.stand(78); self.assertTrue(self.wait_for(lambda: not self.there("mud_digger"), 6), "it stays when everyone has left"); S.wait_ticks(5); self.assertFalse(self.there("digger_part"))
+        self.stand(20); self.assertTrue(self.wait_for(lambda: self.there("mud_digger"), 4), "it does not come back"); S.wait_ticks(25); S.as_player("damage @e[tag=slf.mud_digger,limit=1] 100000 minecraft:player_attack by @s"); S.wait_ticks(8); self.assertEqual(S.score("slf.q.thirdrema"), 2)
+        S.wait_ticks(120); self.assertFalse(self.there("mud_digger"), "it is back at once"); S.cmd("scoreboard players set #digger_rest slf.timer 500"); S.wait_ticks(45); self.assertFalse(self.there("mud_digger"), "it bothers those who beat it"); self.set("slf.q.thirdrema", 1); self.assertTrue(self.wait_for(lambda: self.there("mud_digger"), 4), "the quest cannot be done")
+
+
 class MudDigger(Base):
     """The Diremarsh area boss: dives and bursts out at its target, Phase 2 quake and launch, solo trophy."""
     DIG, MAIN = "@e[tag=slf.mud_digger,limit=1]", "@e[tag=slf.main_mud_digger,limit=1]"

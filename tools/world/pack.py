@@ -49,7 +49,7 @@ def wait(S, *corner):
     raise SystemExit(f"chunks not loaded: {corner}")
 
 
-MARKS = {"forest": "wanderer/set_forest", "snake": "mob/boss/ravenous_snake/lair/set", "gate": "mob/boss/ravenous_snake/lair/set_gate"}                       # what the pack asks an admin to mark
+MARKS = {"forest": "wanderer/set_forest", "snake": "mob/boss/ravenous_snake/lair/set", "gate": "mob/boss/ravenous_snake/lair/set_gate", **{k: f'spot/set {{id:"{k}"}}' for k in ("miner", "redcaps", "digger")}}                       # what the pack asks an admin to mark
 
 
 def people(S, piece):
@@ -65,4 +65,9 @@ def people(S, piece):
         x = [int(d[0]) for d in piece.displays]; z = [int(d[2]) for d in piece.displays]; q = (min(x) - 1, min(z) - 1, max(x) + 1, max(z) + 1); S.cmd("forceload add " + " ".join(map(str, q))); wait(S, *q)
         for x, y, z, tag in piece.displays: S.cmd(f"summon minecraft:block_display {x} {y} {z} {tag}")
         print("ropes:", len(piece.displays), S.cmd("execute if entity @e[tag=slf.world_part]"))
+    ore = [v for v in piece.veins if (M.ROOT / f"data_pack/data/slf/function/ore/place/{v[0]}.mcfunction").exists()]
+    for n in range(0, len(ore), 100):                          # the ore veins (the pack's own: slf:ore/place/*)
+        for _, x, y, z in ore[n:n + 100]: S.cmd(f"forceload add {x} {z}")
+        for kind, x, y, z in ore[n:n + 100]: wait(S, x, z, x, z) if (x, z) == (ore[n][1], ore[n][3]) else None; S.cmd(f"execute if loaded {x} {y} {z} positioned {x} {y} {z} run function slf:ore/place/{kind}")
+        S.wait_ticks(20); print("veins:", S.cmd("execute if entity @e[tag=slf.vein]"), "of", len(piece.veins)); S.cmd("forceload remove all")
     print("people:", len(piece.people), "marks:", S.cmd("data get storage slf:world")); S.cmd("forceload remove all")

@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 try: import numpy as np
 except ImportError: np = None
-if np is not None: from world import anvil, build, firstia as F, land as L, secondil as D, wilds  # noqa: E402
+if np is not None: from world import anvil, build, firstia as F, land as L, marsh as M, secondil as D, wilds  # noqa: E402
 
 OPEN = ("air", "light", "short_grass", "tall_grass", "poppy", "dandelion", "cornflower", "oxeye_daisy", "azure_bluet", "allium", "fern", "leaf_litter")
 
@@ -144,6 +144,56 @@ class TestSecondil(unittest.TestCase):
         """The world is built in tiles: where two overlap, both have to hold the same."""
         x = build.CUTS[-1]; land = L.Land(); world = (-1552, -416, 704, 608); a, b = (build.Piece(land, box, world) for box in ((x - 112, 96, x + 48, 256), (x - 48, 96, x + 112, 256))); a.make(); b.make(); n = np.array
         A = n(a.c.names, object)[a.c.a[:, 32:-32, 112 - 4:112 + 4]]; B = n(b.c.names, object)[b.c.a[:, 32:-32, 48 - 4:48 + 4]]; self.assertEqual(int((A != B).sum()), 0)
+
+
+@unittest.skipIf(np is None, "needs numpy")
+class Diremarsh(unittest.TestCase):
+    """The marsh behind Secondil: the track, the places its quests need, and rock to stand on."""
+    WORLD = (-2480, -512, 704, 1040); FREE = {n.split(":")[1] for n in json.loads((ROOT / "data_pack/data/slf/tags/block/solid_ground.json").read_text())["values"] if n[0] != "#"} | {"stone", "andesite", "tuff"}
+
+    @classmethod
+    def setUpClass(cls):
+        import concurrent.futures as cf
+        with cf.ProcessPoolExecutor(2) as ex: cls.west, cls.east = ex.map(marsh_piece, ((-2432, 96, -2112, 400), (-1760, 64, -1376, 464)))
+
+    def walk(self, p, start, shut=None):
+        """Everywhere someone on foot gets to: steps of one block up or down, not into `shut`."""
+        c = p.c; thin = np.array([n[10:].split("[")[0] in OPEN or n[10:].split("[")[0].endswith(("_slab", "grass", "rail", "bush", "mushroom")) for n in c.names])[c.a]; ok = ~thin[:-2] & thin[1:-1] & thin[2:]; ok = ok & ~shut if shut is not None else ok; _, h, w = ok.shape; x0, z0 = p.box[:2]; x, y, z = start; first = (y - 1 - c.LOW, z - z0, x - x0); self.assertTrue(ok[first], start); seen, todo = {first}, [first]
+        while todo:
+            y, z, x = todo.pop()
+            for a, b in ((z + 1, x), (z - 1, x), (z, x + 1), (z, x - 1)):
+                if 0 <= a < h and 0 <= b < w:
+                    for q in ((y, a, b), (y + 1, a, b), (y - 1, a, b)):
+                        if q not in seen and ok[q]: seen.add(q); todo.append(q)
+        return {(x + x0, z + z0) for _, z, x in seen}
+
+    def reaches(self, been, x, z): return any((x + a, z + b) in been for a in range(-2, 3) for b in range(-2, 3))
+
+    def test_the_track_leads_in_and_the_quests_places_can_be_reached(self):
+        p = self.east; road = [(round(x), round(z)) for x, z in p.land.roads["Marsh track"] if -1750 < x < -1390]; been = self.walk(p, p.marks["miner"][:3])
+        for x, z in road: self.assertTrue(self.reaches(been, x, z), f"the track breaks off at {x} {z}")
+        x, _, z, _ = p.marks["redcaps"]; self.assertTrue(self.reaches(been, x, z)); self.assertIn((M.DIG[0], M.DIG[1] - 20), been, "the adit is shut")
+
+    def test_the_canyon_is_open_only_where_the_track_runs(self):
+        p = self.west; x, y, z, _ = p.marks["digger"]; been = self.walk(p, (x, y, z)); road = [(round(a), round(b)) for a, b in p.land.roads["Marsh track"] if -2420 < a < -2125]
+        for a, b in road: self.assertTrue(self.reaches(been, a, b), f"the track breaks off at {a} {b}")
+        q = np.hypot(p.gx - x, p.gz - z); shut = self.walk(p, (x, y, z), (q > M.FLOOR + 3) & (p.F["road"] < 14)); self.assertLess(max(np.hypot(a - x, b - z) for a, b in shut), M.FLOOR + 16, "a way out over the cliffs")
+
+    def test_mud_to_wade_in_and_rock_to_stand_on(self):
+        p = self.west; x, _, z, _ = p.marks["digger"]; r = M.FLOOR - 6; names = [p.c.names[p.c.a[L.WATER - p.c.LOW, b - p.box[1], a - p.box[0]]][10:].split("[")[0] for a in range(x - r, x + r) for b in range(z - r, z + r) if np.hypot(a - x, b - z) < r]
+        mud = sum(n in ("mud", "soul_soil") for n in names) / len(names); self.assertGreater(mud, 0.75); self.assertGreater(sum(n in self.FREE for n in names), 60, "nothing in the canyon frees anyone from the mud")
+
+    def test_veins_lie_in_rock_with_air_over_them(self):
+        for p in (self.west, self.east):
+            self.assertGreater(len(p.veins), 8)
+            for kind, x, y, z in p.veins: self.assertIn(kind, ("gray", "silver", "fossil")); self.assertIn(p.c.get(x, y, z).split("[")[0], self.FREE); self.assertIn(p.c.get(x, y + 1, z).split("[")[0], OPEN); self.assertGreater(y, L.WATER)
+
+    def test_tiles_meet_without_a_seam(self):
+        x = build.CUTS[0]; n = np.array; a, b = (marsh_piece(box) for box in ((x - 112, 224, x + 48, 384), (x - 48, 224, x + 112, 384)))
+        A = n(a.c.names, object)[a.c.a[:, 32:-32, 112 - 4:112 + 4]]; B = n(b.c.names, object)[b.c.a[:, 32:-32, 48 - 4:48 + 4]]; self.assertEqual(int((A != B).sum()), 0)
+
+
+def marsh_piece(box): p = build.Piece(L.Land(), box, Diremarsh.WORLD); p.make(); return p
 
 
 if __name__ == "__main__": unittest.main()
