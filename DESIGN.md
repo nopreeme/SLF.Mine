@@ -63,9 +63,10 @@ Magnanimous Sanctuary. West of Fifticia the **Severed Sea** leads to the **New L
 The Mud Digger holds the Diremarsh. One version of the map also marks "Triathlon", in the colour used for bosses, south
 of Tenverdt.
 
-**The outer lands.** The outlined lands around the continent (north-west, north-east, south-west, south and south-east)
-are **important lands and points of interest**, not decoration. Keep room for them in every plan and scale. Their names
-and contents are still to come from the owner: don't make them up.
+**The continent is the corpse of an ancient giant turtle.** Seen from above, its outline is the turtle's: the outlined
+lands around it (north-west, north-east, south-west, south and south-east) are its limbs, part of the continent. They are
+**important lands with points of interest**, not decoration: keep room for them in every plan and scale. Their names and
+contents are still to come from the owner: don't make them up. The colour legend on the owner's map has no meaning.
 
 ## Decided
 
