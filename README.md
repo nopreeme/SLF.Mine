@@ -660,8 +660,9 @@ The vein's rock is reinforced deepslate, which this pack makes minable and gives
 
 ### Building blocks and houses
 
-Thirty-eight blocks of our own, which you place and break like any other. Ordinary blocks keep their look, but for two: the *waxed*
-oxidized copper door is the Green Town Door, the *waxed* exposed one the Arched Town Door (without wax they look as ever).
+Thirty-eight blocks of our own, which you place and break like any other. Ordinary blocks keep their look, but for some *waxed* copper
+(without wax it looks as ever): the oxidized door is the Green Town Door, the exposed one the Arched Town Door; exposed cut copper is Orange Tiles, weathered cut copper
+Blue Tiles, both with stairs and slab; exposed copper is Tan Cliff Rock, weathered copper Pale Cliff Rock.
 
 | For | `<block>` |
 |---|---|

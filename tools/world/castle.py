@@ -65,7 +65,8 @@ def gable(c, r, u0, v0, u1, v1, y, wall, roof, steep):
         for a in range(a0 - 1, a1 + 2):
             for s in range(-q, q + 1):
                 x, z = T.at(a, m + s) if long else T.at(m + s, a)
-                if abs(s) == q or i == n: c.set(x, y + 1 + i, z, roof)
+                if abs(s) == q or i == n:
+                    way = ("north" if s > 0 else "south") if long else ("east" if s > 0 else "west"); c.set(x, y + 1 + i, z, f"{roof}_slab[type=bottom]" if i == n else f"{roof}_stairs[facing={way}]" if i % steep == steep - 1 else roof)
                 elif a in (a0, a1): c.set(x, y + 1 + i, z, f"slf:white_window_{'low' if i % 5 == 2 else 'high'}" if i % 5 in (2, 3) and abs(s) < q - 1 and s % 2 == 0 and i < n - 4 else B.pick(r, wall))
 
 

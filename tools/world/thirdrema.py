@@ -9,7 +9,7 @@ import numpy as np
 
 from . import castle, houses as B, trees as T
 from .canvas import Frame
-from .land import line_distance, noise, smooth
+from .land import line_distance, noise, rnd, smooth
 
 GX, GZ = -2436, 267                                            # the great gate, where the marsh road arrives; the owner's spot for the city (plan.json) is in the middle of it
 MID = (GX - 165, GZ)
@@ -101,23 +101,26 @@ def people(p=None):
 def shape(p):
     x, z, h, F = p.gx, p.gz, p.F["height"], p.F; u, v = local(x, z); near = (x > BOX[0]) & (x < BOX[2]) & (z > BOX[1]) & (z < BOX[3]); d = depth(u, v); q = u - bow(v); inside = d > 0; n = noise(x, z, 64, 301, 3); f = noise(x, z, 17, 302, 2)
     os = np.where(u > END, np.hypot(np.maximum(np.abs(v) - 64, 0), u - END), np.abs(v) - half(np.maximum(u, 0)))                       # how far up the cliff, beside the city and behind it
+    slab = np.floor((u + 5 * noise(x, z, 30, 312)) / 10); bump = np.maximum(half(np.maximum(slab * 10 - 5, 0)), half(np.maximum(slab * 10 + 15, 0))) + 3.5 * rnd(slab.astype(int), (v > 0).astype(int), 313); bump = np.minimum(bump, half(np.maximum(u, 0)) + 7); true = os; os = np.where(u > END, os, np.where(u > 150, np.abs(v) - bump, os)); pocket = (true > 0) & (os <= 0)          # the rock stands in slabs ten blocks wide, not in a fine zigzag along the city
     foot = np.interp(q, (0, 60, 115, 170, 220, 265, 345, 420), (84, 94, 102, 112, 122, 138, 142, 154)); ridge = 204 + 26 * n + 14 * np.abs(f) - 44 * np.exp(-(v / 60) ** 2)
-    foot = np.maximum(foot, level(q)); ditch = (os < 7) & (u < 149)                                   # sheer at the foot; a gap between the wall and the cliff, so that nobody walks from one onto the other
-    rise = 0.24 + 0.14 * smooth((os + 2 * f) / 7) + 0.62 * np.clip((os - 5 + 7 * f) / 62, 0, 1) ** 0.8; cliff = foot + (np.maximum(ridge, foot + 26) - foot) * rise
+    foot = np.maximum(foot, level(q)); ditch = (true < 7) & (u < 149)                                   # sheer at the foot; a gap between the wall and the cliff, so that nobody walks from one onto the other
+    up = np.maximum(ridge, foot + 26) - foot; rise = 0.24 + 0.14 * smooth((os + 2 * f) / 7) + 0.62 * np.clip((os - 5 + 7 * f) / 62, 0, 1) ** 0.8; step = 25.0; warp = 0.55 * noise(x, z, 46, 311, 2) + 0.12 * f; t = up * rise / step + warp; k = np.floor(t); cliff = foot + np.maximum((k + smooth((t - k - 0.7) / 0.3) - warp) * step, 0.22 * up)          # sheer faces, with ledges between them
     ramp = np.where(v < 0, smooth((u - 6 + 26 * n) / 62), smooth((u - 128 + 12 * n + 22 * n * smooth((os - 20) / 30)) / 46)) * (1 - smooth((os - 105 + 18 * n) / 125)) * (1 - smooth((u - 395 + 20 * n) / 130)) * (os > 0) * ~ditch
     apron = smooth((34 + d) / 26); base = h * (1 - apron) + FRONT * apron; south = smooth((26 - np.hypot(u - GATES["iron"][0], v - 156)) / 12); base = np.where(v > 0, base * (1 - south) + LEVELS[1] * south, base); out = base + np.maximum(cliff - base, 0) * ramp
-    s = near & ~inside & (d > -230); edge = smooth(np.minimum.reduce([x - BOX[0], BOX[2] - x, z - BOX[1], BOX[3] - z]) / 14.0); h[s] = (h * (1 - edge) + out * edge)[s]; h[inside & near] = level(q)[inside & near]
-    F["mountain"][s | inside & near] = 0; F["forest"][inside & near] = -50; high = s & (ramp > 0.12); F["forest"][high] = np.maximum(F["forest"][high], (22 + 40 * n)[high]); F["cliff"] = np.where(near, ramp, 0)
+    out = np.where(pocket, level(q), out); s = near & ~inside & (d > -230); edge = smooth(np.minimum.reduce([x - BOX[0], BOX[2] - x, z - BOX[1], BOX[3] - z]) / 14.0); h[s] = (h * (1 - edge) + out * edge)[s]; h[inside & near] = level(q)[inside & near]
+    F["mountain"][s | inside & near] = 0; F["forest"][inside & near] = -50; high = s & (ramp > 0.12); F["forest"][high] = np.maximum(F["forest"][high], (70 + 50 * n)[high]); F["cliff"] = np.where(near, ramp, 0)
 
 
-CLIFF = ("tuff", "stone", "andesite", "stone", "stone", "andesite", "stone", "andesite", "stone", "dripstone_block", "smooth_sandstone", "stone")
+TAN, GREY = "waxed_exposed_copper", "waxed_weathered_copper"            # (their looks: tools/gen_town.py)
 
 
 def ground(p):
-    c, h = p.c, p.h; low = np.minimum.reduce([np.roll(h, s, a) for s in (-1, 1) for a in (0, 1)]); k, i = np.nonzero((p.F["cliff"] > 0) & (h - low > 1)); x, z = p.gx[k, i], p.gz[k, i]; ids = np.array([c.id(n) for n in CLIFF]); green = np.array([c.id("moss_block"), c.id("grass_block[snowy=false]")])        # the cliffs: slanting bands of grey and tan, moss on the ledges
+    c, h = p.c, p.h; low = np.minimum.reduce([np.roll(h, s, a) for s in (-1, 1) for a in (0, 1)]); k, i = np.nonzero((p.F["cliff"] > 0) & (h - low > 1)); x, z = p.gx[k, i], p.gz[k, i]; tan, grey, moss, grass = (c.id(n) for n in (TAN, GREY, "moss_block", "grass_block[snowy=false]"))        # the cliffs: large faces of bare rock, tan to the north and grey to the south, moss hanging over their edges
+    top, hang = h[k, i], 1 + np.rint(2.5 * (noise(x, z, 9, 308, 2) + 0.3)); side = -0.9 * np.tanh((z - GZ) / 120)
     for y in range(int(FRONT) - 4, int(h.max()) + 1):
-        s = (y <= h[k, i]) & (y >= low[k, i] - 1)
-        if s.any(): X, Z = x[s], z[s]; v = noise(X + 0.6 * y, Z * 0.8 + 2.2 * y, 17, 306, 3) + 0.5 * noise(X, Z, 60, 307); g = noise(X + 1.7 * y, Z - 1.3 * y, 7, 308, 3) + 0.35 * noise(X + 5 * y, Z + 3 * y, 2, 310) > 0.4; c.a[y - c.LOW, k[s], i[s]] = np.where(g, green[0], ids[np.clip((v + 1.2) / 2.4 * len(ids), 0, len(ids) - 1).astype(int)])
+        s = (y <= top) & (y >= low[k, i] - 1)
+        if s.any(): X, Z = x[s], z[s]; v = noise(X + 0.8 * y, Z + 0.8 * y, 44, 306, 2) * 1.6 + side[s] * 0.7; c.a[y - c.LOW, k[s], i[s]] = np.where((y > top[s] - hang[s]) & (h[k, i] - low[k, i] < 9)[s], np.where(y == top[s], grass, moss), np.where(v > 0, tan, grey))
+    p.free &= ~((p.F["cliff"] > 0) & (h - low > 3))
     s = np.s_[max(GZ - 150 - p.box[1], 0):GZ + 151 - p.box[1], max(GX - END - 4 - p.box[0], 0):GX + 14 - p.box[0]]; u, v = local(p.gx[s], p.gz[s]); q = u - bow(v); d = depth(u, v); lane = np.zeros(q.shape, bool); a = np.abs(v)
     for lo, hi in STREETS: lane |= (q > lo) & (q < hi + 0.4 * noise(u, v, 7, 303)) & (d > 4)
     for w in LANES: lane |= (np.abs(v - w) < 2.6) & (q > 3) & (q < EDGES[2]) & (d > 4)
@@ -309,7 +312,7 @@ def build(p):
     for i, (q, v, way, colour, goods, sign) in enumerate(STALLS): B.stall(Frame(c, *_xz(q + float(bow(v)), v, int(level(q)) + 1), TURN[way]), colour, goods, i + 80, sign)
     u, v, way, w, d, *_ = next(q for q in plots() if q[-1] == "serpent"); f = Frame(c, *_xz(u, v, int(level(u - float(bow(v)))) + 1), TURN[way])       # the Serpent's Apple: its sign glows green and pink
     for x, y, s in ((2, 5, "verdant_froglight[axis=y]"), (3, 6, "verdant_froglight[axis=y]"), (4, 5, "verdant_froglight[axis=y]"), (3, 5, "pearlescent_froglight[axis=y]"), (3, 4, "verdant_froglight[axis=y]")): f.set(x, y, 1, s)
-    green(p, r); p.displays += c.props
+    green(p, r); thicket(p, r); p.displays += c.props
 
 
 STALLS = [(14, -12, "s", "red", ("melon", "pumpkin", "hay_block[axis=y]"), ["PRODUCE"]), (14, 12, "n", "orange", ("cake", "dried_kelp_block", "cake"), ["BREAD"]), (21, -12, "s", "blue", ("decorated_pot[facing=south]", "candle[candles=3]", "lantern"), ["WARES"]), (21, 12, "n", "green", ("potted_fern", "brown_mushroom", "potted_red_mushroom"), ["HERBS"])]
@@ -324,3 +327,14 @@ def green(p, r):
         y = int(level(u - float(bow(v)))) + 1; w = 2
         if not c.get(x, y - 1, z).startswith("grass_block") or any(c.get(x + a, y + h, z + b) != "air" for a in range(-w, w + 1) for b in range(-w, w + 1) for h in (0, 3, 6)): continue
         done.append((x, z)); (T.pine if r.random() < 0.2 else lambda *q: T.broad(*q, 0, *(("birch_leaves", "birch_log") if r.random() < 0.3 else ())))(c, x, y, z, r)
+
+
+def thicket(p, r):
+    """Round, dense green on the ledges of the cliffs, spilling over their edges."""
+    c, h, F = p.c, p.h, p.F["cliff"]
+    for _ in range(9000):
+        u, v = r.uniform(20, END + 90), r.uniform(-250, 250); x, z = at(u, v); i, k = x - p.box[0], z - p.box[1]
+        if not (6 < k < h.shape[0] - 6 and 6 < i < h.shape[1] - 6) or F[k, i] < 0.3 or float(depth(u, v)) > -15: continue
+        a = h[k - 3:k + 4, i - 3:i + 4]
+        if a.max() - a.min() > 16 or abs(int(h[k, i]) - int(a.max())) > 3: continue
+        q = r.uniform(2.2, 4.2); T.blob(c, x, int(h[k, i]) + 1, z, q, q * 0.7, r.choice(("oak_leaves", "oak_leaves", "oak_leaves", "azalea_leaves", "jungle_leaves")), r.randrange(1 << 30))

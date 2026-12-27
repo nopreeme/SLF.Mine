@@ -2,7 +2,8 @@
 
     python tools/gen_town.py
 
-The two doors are the looks of the waxed oxidized and the waxed exposed copper door, which in the game look just like the ones without wax: they open by hand.
+The two doors are the looks of the waxed oxidized and the waxed exposed copper door, which in the game look just like the ones without wax: they open by hand. In the same way the waxed exposed and
+waxed weathered cut copper (with stairs and slab) are orange and blue roof tiles, and the plain waxed exposed and weathered copper the rock of the cliffs.
 The rest are models an item display shows (slf:town/<name>), 16 units to a block: the block in front of the wall, with the wall at z = 0.
 """
 from __future__ import annotations
@@ -19,6 +20,8 @@ from png_out import save_png  # noqa: E402
 
 RP = ROOT / "resource_pack" / "assets"; N = 32
 DOORS = {"waxed_oxidized_copper_door": ("green_door", "Green Town Door"), "waxed_exposed_copper_door": ("arched_door", "Arched Town Door")}
+ROOFS = {"waxed_exposed_cut_copper": ("orange_tiles", "Orange Tile", A.ORANGE), "waxed_weathered_cut_copper": ("blue_tiles", "Blue Tile", A.pal("#2c4a72", "#3d6394", "#5480b2", "#739ecb", "#9abfdf"))}
+ROCKS = {"waxed_exposed_copper": ("tan_cliff", "Tan Cliff Rock", A.pal("#7d6a58", "#9b8671", "#b5a189", "#c8b69d", "#d8c9b2")), "waxed_weathered_copper": ("pale_cliff", "Pale Cliff Rock", A.pal("#6b7378", "#879094", "#a0a9ab", "#b6bebd", "#cbd1ce"))}
 IRON = A.pal("#15161b", "#24262d", "#363a43", "#4d525d", "#6a707c"); LAMP = A.pal("#9ab4b8", "#bcd6d6", "#d9ecea", "#f0faf6", "#ffffff"); CRATE = A.pal("#33230f", "#4c3619", "#694c26", "#866336", "#a17c49"); LEAF = A.pal("#1d4a2a", "#2c6a3a", "#3d8a4a", "#58a85c", "#83c874")
 RIM = A.pal("#6f6a62", "#8b867c", "#a5a095", "#bdb8ac", "#d2cdc0"); CLOTH = {"red": A.pal("#7a2230", "#9c3040", "#bd4553", "#d46a70", "#e59290"), "green": A.pal("#1f4a38", "#2d6a4f", "#418a69", "#64a987", "#92c8aa")}
 INK = {".": None, "k": "#33343c", "r": "#a83238", "g": "#3a8a58", "b": "#3f6ea8", "y": "#d9a93c", "w": "#8a94a4", "n": "#7a5230", "p": "#8a5bb0"}
@@ -140,7 +143,21 @@ def main():
             for hinge in ("left", "right"):
                 for o in ("", "_open"): dump(RP / "slf" / "models" / "block" / "town" / f"{look}_{part}_{hinge}{o}.json", {"parent": f"minecraft:block/door_{part}_{hinge}{o}", "textures": {"bottom": f"slf:block/town/{look}_bottom", "top": f"slf:block/town/{look}_top"}})
         dump(RP / "slf" / "models" / "item" / f"{look}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"slf:item/{look}"}}); dump(RP / "minecraft" / "items" / f"{door}.json", {"model": {"type": "minecraft:model", "model": f"slf:item/{look}"}})
-    L = RP / "slf" / "lang" / "en_us.json"; words = json.loads(L.read_text(encoding="utf-8")); new = {**words, **{f"block.minecraft.{d}": n for d, (_, n) in DOORS.items()}}
+    B = RP / "slf" / "models" / "block" / "town"; states = lambda name, v: dump(RP / "minecraft" / "blockstates" / f"{name}.json", {"variants": v}); item = lambda name, m: dump(RP / "minecraft" / "items" / f"{name}.json", {"model": {"type": "minecraft:model", "model": f"slf:block/town/{m}"}}); names = {}
+    for block, (look, word, p) in ROCKS.items():               # three pictures, turned four ways, so that no pattern shows
+        for i in range(3): save_png(rgba(A.cliff(p, 21 + i)), T / f"{look}_{i}.png"); dump(B / f"{look}_{i}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"slf:block/town/{look}_{i}"}})
+        states(block, {"": [{"model": f"slf:block/town/{look}_{i}", **({"y": q} if q else {})} for i in range(3) for q in (0, 90, 180, 270)]}); item(block, f"{look}_0"); names[block] = word
+    for block, (look, word, p) in ROOFS.items():
+        save_png(rgba(A.tiles(p, 5)), T / f"{look}.png"); tex = f"slf:block/town/{look}"; dump(B / f"{look}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": tex}}); states(block, {"": {"model": tex}}); item(block, look)
+        for m, parent in (("_stairs", "stairs"), ("_stairs_inner", "inner_stairs"), ("_stairs_outer", "outer_stairs"), ("_slab", "slab"), ("_slab_top", "slab_top")): dump(B / f"{look}{m}.json", {"parent": f"minecraft:block/{parent}", "textures": {"bottom": tex, "top": tex, "side": tex}})
+        states(block + "_slab", {"type=bottom": {"model": f"{tex}_slab"}, "type=top": {"model": f"{tex}_slab_top"}, "type=double": {"model": tex}}); item(block + "_slab", look + "_slab"); V = {}
+        for i, facing in enumerate(("east", "south", "west", "north")):
+            for half in ("bottom", "top"):
+                for shape in ("straight", "inner_left", "inner_right", "outer_left", "outer_right"):
+                    turn = (90 * i + (90 if half == "top" and "right" in shape else 270 if half == "bottom" and "left" in shape else 0)) % 360
+                    V[f"facing={facing},half={half},shape={shape}"] = {"model": f"{tex}_stairs" + (f"_{shape.split('_')[0]}" if shape != "straight" else ""), **({"x": 180} if half == "top" else {}), **({"y": turn} if turn else {}), **({"uvlock": True} if turn or half == "top" else {})}
+        states(block + "_stairs", V); item(block + "_stairs", look + "_stairs"); names.update({block: word + "s", block + "_stairs": word + " Stairs", block + "_slab": word + " Slab"})
+    L = RP / "slf" / "lang" / "en_us.json"; words = json.loads(L.read_text(encoding="utf-8")); new = {**words, **{f"block.minecraft.{d}": n for d, (_, n) in DOORS.items()}, **{f"block.minecraft.{b}": n for b, n in names.items()}}
     if new != words: L.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"gen_town: {len(DOORS)} doors, {len(MODELS)} models")
 

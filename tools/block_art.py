@@ -34,6 +34,18 @@ def tiles(p, seed=1):
     t = r.choice([-0.45, 0, 0, 0, 0.45], (4, 5)); t[:, 4] = t[:, 0]; col = (x + 4 * (row % 2)) // 8; col = np.where(row % 2 == 1, col % 4, col); return paint(p, k + t[row, col] * 1.1)
 
 
+def cliff(p, seed=1):
+    """Bare rock as if painted with a broad brush: flat slanting strokes, a few cracks."""
+    r = np.random.default_rng(seed); k = np.full((N, N), 2.4)
+    for i in range(13):
+        x, y, a, b = r.integers(N), r.integers(N), r.integers(9, 22), r.integers(3, 8); d = (0.9, -0.8, 0.9, -1.4)[i % 4]
+        for j in range(a): w = b - (2 if j in (0, a - 1) else 0); k[(y + j) % N, (x - j // 2 + np.arange(max(w, 1))) % N] = 2.4 + d
+    for i in range(3):
+        x, y = r.integers(N), r.integers(N)
+        for j in range(r.integers(8, 17)): k[(y + j) % N, (x - (j + 1) // 2) % N] = 0
+    return paint(p, k)
+
+
 def plaster(p, seed=1): return paint(p, patches(seed, 4, (7, 13), (2, 4), 3, 0.9))
 def beam(p, x0, x1, along, seed=0):
     """Shades of a beam `x1 - x0` wide: a light edge, a dark one and long grain lines."""

@@ -11,9 +11,10 @@ WOODS = {                                                      # wall boards, po
     # Secondil: brick below, timbered above
     "brick": ("bricks", "stripped_spruce_log", "deepslate_tile", "stone_bricks"), "brick2": ("bricks", "dark_oak_log", "dark_oak", "bricks"), "bricktimber": ("slf:warm_plaster", "dark_oak_log", "brick", "bricks"), "timber": ("slf:cream_plaster", "dark_oak_log", "brick", "stone_bricks"),
     "greytimber": ("slf:cream_plaster", "stripped_dark_oak_log", "deepslate_tile", "slf:grey_town_stone"), "stonetimber": ("slf:warm_plaster", "spruce_log", "deepslate_tile", "stone_bricks")}
-for _look, _tiles in (("cream", "orange"), ("red", "orange"), ("rose", "orange"), ("maroon", "red"), ("sage", "orange"), ("ochre", "orange"), ("grey", "orange"), ("stone", "red"), ("blue", "blue"), ("white", "waxed_cut_copper"), ("whiteblue", "blue"), ("teal", "waxed_cut_copper"), ("gold", "orange"), ("silver", "waxed_cut_copper"), ("blush", "orange")):
+for _look, _tiles in (("cream", "t_orange"), ("red", "t_orange"), ("rose", "t_orange"), ("maroon", "t_red"), ("sage", "t_orange"), ("ochre", "t_orange"), ("grey", "t_orange"), ("stone", "t_red"), ("blue", "t_blue"), ("white", "waxed_cut_copper"), ("whiteblue", "t_blue"), ("teal", "waxed_cut_copper"), ("gold", "t_orange"), ("silver", "waxed_cut_copper"), ("blush", "t_orange")):
     _wall = townhouse.STYLES[f"t_{_look}"][0]; WOODS[f"t_{_look}"] = (_wall, "stripped_dark_oak_log", _tiles, _wall)                     # Thirdrema: the fronts are townhouse.py's
-TILES = {"orange": ("slf:orange_roof_tiles", "acacia"), "red": ("slf:red_roof_tiles", "mangrove"), "blue": ("lapis_block", "deepslate_tile")}            # roofs of whole blocks, and the slabs that go with them
+TILES = {"orange": ("slf:orange_roof_tiles", "acacia"), "red": ("slf:red_roof_tiles", "mangrove"), "blue": ("lapis_block", "deepslate_tile"),
+         "t_orange": ("waxed_exposed_cut_copper",) * 2, "t_blue": ("waxed_weathered_cut_copper",) * 2, "t_red": ("slf:red_roof_tiles", "mangrove")}            # roofs of whole blocks, and the slabs that go with them
 FLOWERS = ("potted_poppy", "potted_dandelion", "potted_cornflower", "potted_red_tulip", "potted_oxeye_daisy", "potted_allium")
 STONES = (("stone_bricks", 45), ("cobblestone", 20), ("andesite", 10), ("cracked_stone_bricks", 12), ("mossy_stone_bricks", 8), ("mossy_cobblestone", 5))
 
@@ -25,7 +26,7 @@ def log(name, axis): return f"{name}[axis={axis}]"
 def roof(f, half, v0, v1, y, wood, gable, along, window=True):
     """A steep roof over walls at u = -half..half whose tops are at y; the ridge runs along v0..v1 (local z, or x if `along` is "x")."""
     P = (lambda u, h, v, s: f.set(u, h, v, s)) if along == "z" else (lambda u, h, v, s: f.set(v, h, u, s)); hi, lo = ("west", "east") if along == "z" else ("north", "south")
-    whole, wood = TILES.get(wood, (None, wood))
+    city = wood.startswith("t_"); whole, wood = TILES.get(wood, (None, wood)); whole = None if city else whole          # (in Thirdrema stairs, so that the slope is even)
     for i in range(half + 1):
         for v in range(v0 - 1, v1 + 2): P(half + 1 - i, y + i, v, whole or f"{wood}_stairs[facing={hi}]"); P(-(half + 1 - i), y + i, v, whole or f"{wood}_stairs[facing={lo}]")
         if i:

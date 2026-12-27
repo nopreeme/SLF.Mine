@@ -60,5 +60,13 @@
   "enchantment.slf.marsh_dagger": "Marsh Dagger",
   "enchantment.slf.serpent_venom": "Serpent Venom",
   "block.minecraft.waxed_oxidized_copper_door": "Green Town Door",
-  "block.minecraft.waxed_exposed_copper_door": "Arched Town Door"
+  "block.minecraft.waxed_exposed_copper_door": "Arched Town Door",
+  "block.minecraft.waxed_exposed_copper": "Tan Cliff Rock",
+  "block.minecraft.waxed_weathered_copper": "Pale Cliff Rock",
+  "block.minecraft.waxed_exposed_cut_copper": "Orange Tiles",
+  "block.minecraft.waxed_exposed_cut_copper_stairs": "Orange Tile Stairs",
+  "block.minecraft.waxed_exposed_cut_copper_slab": "Orange Tile Slab",
+  "block.minecraft.waxed_weathered_cut_copper": "Blue Tiles",
+  "block.minecraft.waxed_weathered_cut_copper_stairs": "Blue Tile Stairs",
+  "block.minecraft.waxed_weathered_cut_copper_slab": "Blue Tile Slab"
 }
