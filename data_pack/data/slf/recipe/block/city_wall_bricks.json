@@ -1,0 +1,1 @@
+{"type": "minecraft:stonecutting", "ingredient": "minecraft:sandstone", "result": {"id": "minecraft:petrified_oak_slab", "count": 1, "components": {"minecraft:item_name": {"text": "City Wall Bricks", "color": "white"}, "minecraft:item_model": "slf:block/city_wall_bricks", "minecraft:block_state": {"type": "double"}, "minecraft:custom_data": {"slf_block": "city_wall_bricks"}}}}

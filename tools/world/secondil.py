@@ -12,7 +12,7 @@ from .canvas import Frame
 from .land import noise
 
 MID = (-1256, 136)                                             # the owner's spot for it (tools/world/plan.json)
-BASE, STEP = 88, 8                                             # height of the lowest ground; a terrace is this much higher than the one below
+BASE, STEP = 88, 8; HEART = (MID[0], BASE + 1, MID[1])                                             # height of the lowest ground; a terrace is this much higher than the one below
 EDGES = (62, 30)                                               # where the second and the third terrace begin
 WALL = 101; HIGH = 8; STAIR = 3                                # the town wall; its walk; half the width of the stairs
 BOX = (MID[0] - 112, MID[1] - 112, MID[0] + 111, MID[1] + 111)                                                             # (at most 256 chunks: what the game loads at once)

@@ -5,7 +5,7 @@ import json, os, re, shutil, sys, zipfile
 from pathlib import Path
 
 import make_test_world as M
-from . import firstia, land as L, secondil
+from . import firstia, land as L, secondil, thirdrema
 
 NAME = "SLF.Mine World"
 FLAT = {"layers": [{"block": "minecraft:bedrock", "height": 1}, {"block": "minecraft:deepslate", "height": 63}, {"block": "minecraft:stone", "height": L.TOWN - 4}, {"block": "minecraft:dirt", "height": 3}, {"block": "minecraft:grass_block", "height": 1}], "biome": "minecraft:plains", "features": False, "lakes": False, "structure_overrides": []}
@@ -49,16 +49,18 @@ def wait(S, *corner):
     raise SystemExit(f"chunks not loaded: {corner}")
 
 
-MARKS = {"forest": "wanderer/set_forest", "snake": "mob/boss/ravenous_snake/lair/set", "gate": "mob/boss/ravenous_snake/lair/set_gate", **{k: f'spot/set {{id:"{k}"}}' for k in ("miner", "redcaps", "digger")}}                       # what the pack asks an admin to mark
+MARKS = {"forest": "wanderer/set_forest", "snake": "mob/boss/ravenous_snake/lair/set", "gate": "mob/boss/ravenous_snake/lair/set_gate", "upper": "town/upper/set", **{k: f'spot/set {{id:"{k}"}}' for k in ("miner", "redcaps", "digger")}}                       # what the pack asks an admin to mark
 
 
 def people(S, piece):
     """The townsfolk, and the marks the pack asks an admin for: the towns, Firstia's inn, the Rampant Forest, the snake's lair and its bridge."""
     for t in piece.towns:
-        m = {"firstia": firstia, "secondil": secondil}[t]; q = " ".join(str(v) for v in m.BOX); S.cmd("forceload add " + q); wait(S, *m.BOX); S.cmd("kill @e[tag=slf.npc]") if t == piece.towns[0] else None
+        m = {"firstia": firstia, "secondil": secondil, "thirdrema": thirdrema}[t]; X0, Z0, X1, Z1 = getattr(m, "HOMES", m.BOX)
+        for q in ((x, z, min(x + 255, X1), min(z + 255, Z1)) for x in range(X0, X1 + 1, 256) for z in range(Z0, Z1 + 1, 256)): S.cmd("forceload add " + " ".join(map(str, q))); wait(S, *q)              # (at most 256 chunks at a time)
+        S.cmd("kill @e[tag=slf.npc]") if t == piece.towns[0] else None
         for who, x, y, z, way in piece.people:
-            if m.BOX[0] <= x <= m.BOX[2] and m.BOX[1] <= z <= m.BOX[3]: S.cmd(f"execute positioned {x + 0.5} {y} {z + 0.5} rotated {YAW[way]} 0 run function slf:npc/body/{who}")
-        S.cmd("function slf:npc/upkeep"); x, y, z = (0, L.TOWN + 1, 0) if t == "firstia" else (secondil.MID[0], secondil.BASE + 1, secondil.MID[1]); S.cmd(f"execute positioned {x} {y} {z} run function slf:area/set/{t}"); S.wait_ticks(10); S.cmd("forceload remove " + q)
+            if X0 <= x <= X1 and Z0 <= z <= Z1: S.cmd(f"execute positioned {x + 0.5} {y} {z + 0.5} rotated {YAW[way]} 0 run function slf:npc/body/{who}")
+        S.cmd("function slf:npc/upkeep"); x, y, z = (0, L.TOWN + 1, 0) if t == "firstia" else m.HEART; S.cmd(f"execute positioned {x} {y} {z} run function slf:area/set/{t}"); S.wait_ticks(10); S.cmd("forceload remove all")
     marks = [("wanderer/set_firstia_inn", (-14, L.TOWN + 1, -22, 0))] * ("firstia" in piece.towns) + [(MARKS[k], piece.marks[k]) for k in MARKS if k in piece.marks]
     for f, (x, y, z, yaw) in marks: S.cmd(f"forceload add {x} {z}"); wait(S, x, z, x, z); S.cmd(f'summon minecraft:marker {x + 0.5} {y} {z + 0.5} {{Tags:["slf.world_mark"],Rotation:[{yaw}f,0f]}}'); S.cmd(f"execute as @e[tag=slf.world_mark] at @s run function slf:{f}"); S.cmd("kill @e[tag=slf.world_mark]"); S.wait_ticks(10)
     if piece.displays:                                         # the bridge's ropes

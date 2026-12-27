@@ -111,7 +111,7 @@ class Land:
             if "clearing" in p: fade = p.get("fade", 90); t = smooth((p["clearing"] + (fade if "fade" in p else 60) - np.hypot(x - self.places[k][0], z - self.places[k][1])) / fade) * smooth((F["river"] - 6) / 25); h = h * (1 - t) + t * p.get("level", TOWN if k == "firstia" else 84)
         out = F["coast"] + 4 * noise(x, z, 22, 10, 2); t = smooth(out / 70); shore = WATER + 1 - np.where(out < 0, np.minimum(-out * 0.16, 14), 0) + np.clip(out, 0, 40) * 0.05; h = h * t + shore * (1 - t); F["shore"] = out
         F["height"] = h; hgt = np.rint(h).astype(int); F["h"] = hgt
-        b = np.full(h.shape, PLAINS); b[F["forest"] > 0] = FOREST; b[F["forest"] > 50 * s] = DEEP; b[wet > 0.5] = MARSH; b[(m > 40)] = PEAKS; b[(F["river"] < 3) | (F["lake"] > 0)] = RIVER; b[out < 14] = BEACH; b[out < -4] = OCEAN; F["biome"] = b
+        b = np.full(h.shape, PLAINS); b[F["forest"] > 0] = FOREST; b[F["forest"] > 50 * s] = DEEP; b[wet > 0.5] = MARSH; b[np.logical_or.reduce([np.hypot(x - self.places[k][0], z - self.places[k][1]) < p.get("clear sky", 0) for k, p in self.plan["places"].items()])] = PLAINS; b[(m > 40)] = PEAKS; b[(F["river"] < 3) | (F["lake"] > 0)] = RIVER; b[out < 14] = BEACH; b[out < -4] = OCEAN; F["biome"] = b
         return F
 
     def edge(self, F, x, z, box, flat=TOWN - 1, over=40):

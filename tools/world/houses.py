@@ -9,6 +9,11 @@ WOODS = {                                                      # wall boards, po
     # Secondil: brick below, timbered above
     "brick": ("bricks", "stripped_spruce_log", "deepslate_tile", "stone_bricks"), "brick2": ("bricks", "dark_oak_log", "dark_oak", "bricks"), "bricktimber": ("slf:warm_plaster", "dark_oak_log", "brick", "bricks"), "timber": ("slf:cream_plaster", "dark_oak_log", "brick", "stone_bricks"),
     "greytimber": ("slf:cream_plaster", "stripped_dark_oak_log", "deepslate_tile", "slf:grey_town_stone"), "stonetimber": ("slf:warm_plaster", "spruce_log", "deepslate_tile", "stone_bricks")}
+WOODS.update({                                                 # Thirdrema: plaster and red-brown timber under orange tiles; white stone in the Upper Tier
+    "t_cream": ("slf:cream_plaster", "stripped_spruce_log", "orange", "slf:cream_plaster"), "t_red": ("slf:cream_plaster", "spruce_log", "orange", "slf:warm_plaster"), "t_ochre": ("slf:warm_plaster", "stripped_dark_oak_log", "orange", "slf:pale_paving"), "t_maroon": ("slf:cream_plaster", "stripped_dark_oak_log", "red", "slf:warm_plaster"),
+    "t_grid": ("slf:timbered_cream_plaster", "stripped_spruce_log", "orange", "slf:cream_plaster"), "t_warmgrid": ("slf:timbered_warm_plaster", "stripped_dark_oak_log", "orange", "slf:warm_plaster"), "t_grey": ("slf:cream_plaster", "stripped_dark_oak_log", "orange", "slf:pale_paving"),
+    "t_stone": ("slf:warm_plaster", "dark_oak_log", "red", "cut_sandstone"), "t_blue": ("slf:cream_plaster", "stripped_spruce_log", "blue", "slf:cream_plaster"), "t_white": ("slf:white_town_bricks", "quartz_pillar", "waxed_cut_copper", "slf:white_town_bricks"), "t_whiteblue": ("slf:white_town_bricks", "quartz_pillar", "blue", "slf:pale_paving"), "t_teal": ("slf:cream_plaster", "stripped_mangrove_log", "waxed_oxidized_cut_copper", "slf:white_town_bricks")})
+TILES = {"orange": ("slf:orange_roof_tiles", "acacia"), "red": ("slf:red_roof_tiles", "mangrove"), "blue": ("lapis_block", "deepslate_tile")}            # roofs of whole blocks, and the slabs that go with them
 FLOWERS = ("potted_poppy", "potted_dandelion", "potted_cornflower", "potted_red_tulip", "potted_oxeye_daisy", "potted_allium")
 STONES = (("stone_bricks", 45), ("cobblestone", 20), ("andesite", 10), ("cracked_stone_bricks", 12), ("mossy_stone_bricks", 8), ("mossy_cobblestone", 5))
 
@@ -20,8 +25,9 @@ def log(name, axis): return f"{name}[axis={axis}]"
 def roof(f, half, v0, v1, y, wood, gable, along, window=True):
     """A steep roof over walls at u = -half..half whose tops are at y; the ridge runs along v0..v1 (local z, or x if `along` is "x")."""
     P = (lambda u, h, v, s: f.set(u, h, v, s)) if along == "z" else (lambda u, h, v, s: f.set(v, h, u, s)); hi, lo = ("west", "east") if along == "z" else ("north", "south")
+    whole, wood = TILES.get(wood, (None, wood))
     for i in range(half + 1):
-        for v in range(v0 - 1, v1 + 2): P(half + 1 - i, y + i, v, f"{wood}_stairs[facing={hi}]"); P(-(half + 1 - i), y + i, v, f"{wood}_stairs[facing={lo}]")
+        for v in range(v0 - 1, v1 + 2): P(half + 1 - i, y + i, v, whole or f"{wood}_stairs[facing={hi}]"); P(-(half + 1 - i), y + i, v, whole or f"{wood}_stairs[facing={lo}]")
         if i:
             for u in range(-(half - i), half - i + 1):
                 for v in (v0, v1): P(u, y + i, v, gable)
@@ -30,19 +36,19 @@ def roof(f, half, v0, v1, y, wood, gable, along, window=True):
         for v in (v0, v1): P(0, y + 2, v, "glass_pane")
 
 
-def window(f, x, y, z, side, r, shutters=True, box=True):
+def window(f, x, y, z, side, r, shutters=True, box=True, wood="spruce"):
     """Glass, two high, in a wall; `side`: which way the wall looks (as turns from south)."""
     f.fill(x, y, z, x, y + 1, z, "glass_pane"); g = f.sub(x, y, z, side)
     if shutters:
         for s in (-1, 1):
             for h in (0, 1):
-                if g.get(s, h, 1) == "air": g.set(s, h, 1, "spruce_trapdoor[facing=south,open=true,half=bottom]")
-    if box and r.random() < 0.6 and g.get(0, -1, 1) == "air": g.set(0, -1, 1, r.choice(("flowering_azalea_leaves[persistent=true]", "azalea_leaves[persistent=true]", "oak_leaves[persistent=true]", "barrel[facing=up]")))
+                if g.get(s, h, 1) == "air": g.set(s, h, 1, f"{wood}_trapdoor[facing=south,open=true,half=bottom]")
+    if box and r.random() < 0.6 and g.get(0, -1, 1) == "air": g.set(0, -1, 1, r.choice(("flowering_azalea_leaves[persistent=true]", "azalea_leaves[persistent=true]") if y > 2 else ("flowering_azalea_leaves[persistent=true]", "azalea_leaves[persistent=true]", "oak_leaves[persistent=true]", "barrel[facing=up]")))
 
 
 def cottage(f, w, d, floors=1, look="brown", gable_front=True, seed=0, sign=None, chimney=True, rooms="home", door=0):
     """A house w wide and d deep (both odd). `sign`: words on the board over the street."""
-    assert w % 2 and d % 2; r = random.Random(seed); wall, post, tiles, foot = WOODS[look]; h, b = w // 2, 1 - d; top = 3 + 4 * (floors - 1)
+    assert w % 2 and d % 2; r = random.Random(seed); wall, post, tiles, foot = WOODS[look]; h, b = w // 2, 1 - d; top = 3 + 4 * (floors - 1); city = look.startswith("t_"); q = random.Random(seed + 7); shut = not city or q.random() < 0.35; wood, leaf = (q.choice(("warped", "mangrove", "dark_oak")), q.choice(("spruce", "dark_oak", "warped"))) if city else ("spruce", "spruce"); W = dict(shutters=shut, wood=wood)       # Thirdrema: plain fronts, coloured doors and shutters
     f.fill(-h - 1, 0, 1, h + 1, top + 12, b - 1, "air"); f.fill(-h, -2, 0, h, -2, b, "cobblestone"); f.fill(-h, -1, 0, h, -1, b, "spruce_planks" if look != "light" else "oak_planks")
     for n in range(floors):
         y = 4 * n; m = foot if n == 0 else wall; ceiling = y + 3
@@ -54,7 +60,7 @@ def cottage(f, w, d, floors=1, look="brown", gable_front=True, seed=0, sign=None
                     for i in range(3): f.set(x, y + i, z, (pick(r, STONES) if m == "stone_bricks" or (n == 0 and i == 0) else m))
                     f.set(x, ceiling, z, log(post, "x" if z in (b, 0) else "z"))
                 else: f.set(x, ceiling, z, "spruce_planks")
-        if "plaster" in wall and (n or foot == wall):          # half-timbering
+        if "plaster" in wall and "timbered" not in wall and (n or foot == wall) and (not city or h > 4):          # half-timbering
             for x in range(-h, h + 1, max(2, h)):
                 for z in (0, b): f.fill(x, y + (n == 0), z, x, y + 2, z, log(post, "y"))
     if gable_front: roof(f, h, b, 0, top, tiles, wall, "z")
@@ -62,19 +68,20 @@ def cottage(f, w, d, floors=1, look="brown", gable_front=True, seed=0, sign=None
         g = f.sub(0, 0, b // 2); roof(g, d // 2, -h, h, top, tiles, wall, "x")
     # ---- the door, the windows
     f.fill(door, 0, 1, door, 1, 1, "air")
-    for y, p in ((0, "lower"), (1, "upper")): f.set(door, y, 0, f"spruce_door[facing=north,half={p},hinge=left]")
+    for y, p in ((0, "lower"), (1, "upper")): f.set(door, y, 0, f"{leaf}_door[facing=north,half={p},hinge=left]")
     for x in (door - 1, door + 1): f.fill(x, 0, 0, x, 2, 0, log(post, "y"))
     f.set(door, 2, 0, log(post, "x")); f.set(door, -1, 1, "cobblestone")
-    if gable_front or floors > 1:
-        for x in (-1, 0, 1): f.set(door + x, 3, 1, f"{tiles}_slab[type=bottom]")
+    if city: f.set(door + 1, 3, 1, f"{leaf}_trapdoor[facing=south,half=bottom,open=false]")
+    elif gable_front or floors > 1:
+        for x in (-1, 0, 1): f.set(door + x, 3, 1, f"{TILES.get(tiles, (0, tiles))[1]}_slab[type=bottom]")
     f.set(door + 1, 2, 1, "lantern[hanging=true]")
     front = [x for x in range(-h + 2, h - 1, 3 if w > 9 else 2) if abs(x - door) > 2] or [x for x in (door - 3, door + 3) if -h < x < h]
     for n in range(floors):
         y = 4 * n + 1
-        for x in (front if n == 0 else [x for x in range(-h + 2, h - 1, 3)]): window(f, x, y, 0, 0, r, box=n == 0)
+        for x in (front if n == 0 else [x for x in range(-h + 2, h - 1, 3)]): window(f, x, y, 0, 0, r, box=n == 0 or city and q.random() < 0.3, **W)
         for z in range(-2, b + 1, -3 if d > 8 else -4):
-            if z >= b + 2: window(f, h, y, z, 3, r, box=n == 0); window(f, -h, y, z, 1, r, box=n == 0)
-        window(f, 0, y, b, 2, r, box=False)
+            if z >= b + 2: window(f, h, y, z, 3, r, box=n == 0, **W); window(f, -h, y, z, 1, r, box=n == 0, **W)
+        window(f, 0, y, b, 2, r, box=False, **W)
     # ---- inside
     if chimney:
         cx, cz = h - 1, b + 1; peak = top + (h if gable_front else d // 2) + 2; f.set(cx, 0, cz, "furnace[facing=south,lit=true]"); f.fill(cx, 1, cz, cx, peak, cz, "bricks"); f.set(cx, peak + 1, cz, "brick_wall")

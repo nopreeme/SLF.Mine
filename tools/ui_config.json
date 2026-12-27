@@ -104,6 +104,7 @@
     "list": {
       "firstia": {"kind": "town", "name": "Firstia", "caption": "Town of Beginnings", "radius": 80},
       "secondil": {"kind": "town", "name": "Secondil", "caption": "Gateway to the Diremarsh", "radius": 104},
+      "thirdrema": {"kind": "town", "name": "Thirdrema", "caption": "The Big City", "radius": 185},
       "rampant_forest": {
         "kind": "biome",
         "name": "Rampant Forest",

@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube_column", "textures": {"side": "slf:block/carved_frieze", "end": "slf:block/smooth_marble"}}

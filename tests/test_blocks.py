@@ -19,8 +19,8 @@ def shown(kind, state):
 class TestBlocks(unittest.TestCase):
     def test_every_block_has_a_state_of_its_own(self):
         self.assertEqual(len({tuple(s.values()) for s in G.STATE.values()}), len(G.BLOCKS))
-        for b, s in G.STATE.items():                    # huge mushrooms never show pores at the top, so these can't grow anywhere
-            self.assertEqual((s["up"], s["down"]), ("false", "true"), b)
+        for b, s in G.STATE.items():                    # a huge mushroom has pores below, and never the cap on two sides across from each other, so these can't grow anywhere
+            self.assertEqual(s["up"], "false", b); self.assertTrue(s["down"] == "true" or s["west"] == s["east"] == "true" or s["north"] == s["south"] == "true", b)
 
     def test_ordinary_mushroom_blocks_look_as_in_the_game(self):
         for kind in G.TYPES:

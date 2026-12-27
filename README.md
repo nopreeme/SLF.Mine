@@ -565,7 +565,7 @@ Everything below needs OP.
 
 ### Setting up a world
 
-The world map is made by script and is still growing (Firstia, the Rampant Forest and Secondil so far): see [tools/world](tools/world/README.md). In a world
+The world map is made by script and is still growing (Firstia, the Rampant Forest, Secondil, the Diremarsh and Thirdrema so far): see [tools/world](tools/world/README.md). In a world
 of your own the pack does not build the towns, but it has [blocks and houses](#building-blocks-and-houses) for them. Place the people yourself. Each command places the NPC where you stand,
 facing you:
 
@@ -592,7 +592,8 @@ get the new bodies by themselves.
 | `/function slf:mob/boss/ravenous_snake/lair/set` | The Ravenous Snake lives where you stand, and nowhere else (`lair/remove` undoes it) |
 | `/function slf:spot/set {id:"miner"}` | The place of a Diremarsh quest is where you stand: `miner` (Tomic's dig), `redcaps` (their camp), `digger` (the Mud Digger's canyon); `spot/remove` undoes all three |
 | `/function slf:mob/boss/ravenous_snake/lair/set_gate` | The bridge it guards begins where you stand; look across it |
-| `/function slf:area/set/<town>` | Marks the town's centre for its area banner (`firstia`, `secondil`); `slf:area/remove/<town>` undoes it |
+| `/function slf:town/upper/set` | The gate of Thirdrema's Upper Tier is where you stand, the tier to the west of it: players below level 30 are sent back; `town/upper/remove` ends it |
+| `/function slf:area/set/<town>` | Marks the town's centre for its area banner (`firstia`, `secondil`, `thirdrema`); `slf:area/remove/<town>` undoes it |
 | `/function slf:area/banner/<area>` | Shows you an area's banner, to check how it looks |
 | `/function slf:altar/place` | Builds the Altar of Awakening four blocks south of you (otherwise it rises on its own) |
 | `/function slf:altar/remove` | Retires the altar; a new one rises when someone needs it |
@@ -623,13 +624,14 @@ The vein's rock is reinforced deepslate, which this pack makes minable and gives
 
 ### Building blocks and houses
 
-Fifteen blocks of our own, which you place and break like any other. Ordinary blocks keep their look.
+Nineteen blocks of our own, which you place and break like any other. Ordinary blocks keep their look.
 
 | For | `<block>` |
 |---|---|
 | Rabituza | `red_roof_tiles`, `cream_plaster`, `timbered_cream_plaster`, `rabbit_crest`, `pale_paving`, `white_town_bricks` |
 | Vysache's palace | `palace_boards`, `palace_wood`, `palace_roof_tiles`, `paper_window` |
 | Human towns | `orange_roof_tiles`, `warm_plaster`, `timbered_warm_plaster`, `grey_setts`, `grey_town_stone` |
+| City walls and gates | `city_wall_bricks`, `carved_capital` (head of a column), `dentil_moulding`, `carved_frieze` |
 
 ```
 /function slf:block/give/<block>       a stack of it (slf:block/give_all: a stack of each)
@@ -765,7 +767,7 @@ through the pack (183 tests, about 15 minutes); see [tests/live/README.md](tests
 
 Described in the design or the lore, but not built yet:
 
-- **Thirdrema** and everything beyond it
+- **Thirdrema's** quests and castle, and everything beyond the city
 - **More jobs:** the craft lines (Blacksmith → Master Craftsman, the hidden Ancient Craftsman → Divine Craftsman),
   the hidden Revenger, the Magic Archer, and the hidden **Mastermind** (全能たる叡智, "Omnipotent Wisdom"), which
   follows Sage; open slots in the class tree are kept for hidden and craft jobs

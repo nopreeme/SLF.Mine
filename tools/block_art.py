@@ -94,7 +94,47 @@ def rabbit(p, wood):
 def ends(wood): return np.concatenate([beam(wood, 0, 8, "y", i) for i in range(4)], 1)
 
 
+SAND = pal("#8d8263", "#b3a884", "#cbc09a", "#ddd4ae", "#ece4c4"); MARBLE = pal("#8d8a94", "#bdb9be", "#dfdcdb", "#eeebe8", "#fbf9f5")
+
+
+def small_bricks(p, seed=1):
+    """Six low courses of small bricks to a block, each a little different in shade."""
+    r = np.random.default_rng(seed + 40); k = np.zeros((N, N)); y = 0
+    for row, h in enumerate((5, 5, 6, 5, 5, 6)):
+        x = 5 * (row % 2)
+        for w in (11, 11, 10):
+            at = (x + np.arange(w - 1)) % N; b = 2 + r.choice([-0.8, 0, 0, 0.6, 0.9]); k[y:y + h - 1, at] = b; k[y, at] = b + 0.8; k[y + h - 2, at[-3:]] = b - 0.7; x += w
+        y += h
+    return paint(p, k)
+
+
+def capital(p):
+    """The head of a column: a slab on top, two scrolls, and leaves that curl outwards below."""
+    x, y = grid(); k = np.full((N, N), 1.0); k[:4] = 4; k[4] = 0; k[5:7] = 3; k[7] = 0.5
+    for cx in (6, 25):
+        d = np.hypot(x - cx, y - 12); k = np.where(d < 5.2, np.where((d > 3.6) | (d < 1.4), 4, 0.6), k)
+    for cx, top, h, w in ((16, 9, 12, 4), (4, 18, 9, 4), (12, 18, 9, 4), (20, 18, 9, 4), (28, 18, 9, 4)):
+        t = (y - top) / h; m = (t >= 0) & (t <= 1) & (np.abs(x - cx) <= w * np.sin(np.pi * np.clip(0.25 + t * 0.7, 0, 1))); k = np.where(m, np.where(x == cx, 1.2, np.where(x < cx, 4, 2.4)), k)
+    k[28] = 0.5; k[29:31] = 4; k[31] = 2; return paint(p, k)
+
+
+def dentils(p):
+    """A moulding in steps with a row of small teeth under it."""
+    x, y = grid(); k = np.full((N, N), 3.0)
+    for a, b, v in ((0, 5, 4), (5, 6, 0.5), (6, 10, 3.4), (10, 11, 1), (11, 13, 4), (13, 14, 0.5), (22, 23, 0.8), (23, 26, 4), (26, 27, 1), (27, 31, 3), (31, 32, 1.4)): k[a:b] = v
+    u = x % 8; k[14:22] = np.where(u < 5, np.where(u == 0, 4, np.where(u == 4, 2, 3.4)), 0)[14:22]; return paint(p, k)
+
+
+def garland(p):
+    """A sunk panel with a garland hung between two rosettes."""
+    x, y = grid(); k = np.full((N, N), 2.0); k[:3] = 4; k[3] = 0.8; k[29:] = 3.4; k[28] = 4; k[:, 0] = np.maximum(k[:, 0], 3)
+    c = 9 + 13 * (1 - ((x - 15.5) / 12.5) ** 2); d = y - c; m = (np.abs(d) < 3.2) & (np.abs(x - 15.5) < 12.5); k = np.where(m, np.where(d < -1.4, 4, np.where(d > 1.4, 0.4, np.where((x + y) % 4 < 2, 3.2, 1.6))), k)
+    for cx in (4, 27): d = np.hypot(x - cx, y - 9); k = np.where(d < 3.8, np.where(d < 1.2, 1, np.where(d < 2.9, 4, 0.6)), k)
+    return paint(p, k)
+
+
 ART = {
+    "city_wall_bricks": lambda s: small_bricks(SAND, s), "smooth_marble": lambda s: paint(MARBLE, patches(5, 4, (9, 15), (1, 3), 3, 0.6)), "carved_capital": lambda s: capital(MARBLE), "dentil_moulding": lambda s: dentils(MARBLE), "carved_frieze": lambda s: garland(MARBLE),
     "red_roof_tiles": lambda s: tiles(RED, s), "cream_plaster": lambda s: plaster(CREAM, s), "rabbit_crest": lambda s: rabbit(WHITE, RED), "timbered_cream_plaster": lambda s: timber(CREAM, OAK, s),
     "pale_paving": lambda s: slabs(PALE, PAVE, s, 0.6), "white_town_bricks": lambda s: slabs(WHITE, BRICK, s, 0.4), "palace_boards": lambda s: boards(PALACE, s), "palace_wood": lambda s: ends(PALACE), "palace_roof_tiles": lambda s: tiles(BLUE, s), "paper_window": lambda s: paper(PAPER, PALACE),
     "orange_roof_tiles": lambda s: tiles(ORANGE, s), "warm_plaster": lambda s: plaster(BEIGE, s), "timbered_warm_plaster": lambda s: timber(BEIGE, DARK, s), "grey_setts": lambda s: slabs(STONE, SETTS, s, 0), "grey_town_stone": lambda s: slabs(STONE, BIG, s, 0.2),

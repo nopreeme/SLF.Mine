@@ -11,8 +11,8 @@ continent) and [`plan.json`](plan.json) (the land of the first region). It needs
 | `world [out.zip] [area]` | A piece as a world for a server or singleplayer, with both packs inside. Needs the server of [tests/live](../../tests/live/README.md) (`SLF_JAVA`, `SLF_MC_SERVER_DIR`) |
 | `heightmap [folder]` | Heights (16 bit) and biomes as pictures, to import into WorldPainter |
 
-An area is `x0,z0,x1,z1` in blocks, on whole chunks (default: `-1552,-416,704,608`, from the
-coast by Firstia through the Rampant Forest over Secondil to the western edge of the Diremarsh). World files, pictures and reference art do not go into the repo.
+An area is `x0,z0,x1,z1` in blocks, on whole chunks (default: `-3024,-512,704,1040`, from the
+coast by Firstia through the Rampant Forest over Secondil and the Diremarsh to Thirdrema). World files, pictures and reference art do not go into the repo.
 
 **Towns, roads and coast follow the owner's map** (a test holds the towns to it). The shapes of forest, marsh, rivers and mountains are a proposal
 after the maps shown in the anime: change a number in `plan.json` and run it again.
@@ -26,7 +26,7 @@ after the maps shown in the anime: change a number in `plan.json` and run it aga
 4. Newcomers start at the inn's side of Firstia's square, in the server's `gamemode` (keep `survival`).
 
 Set in the world: natural mobs, day and weather on (the pack's monsters come from natural mobs), items kept on death, creepers break nothing. Change them with `/gamerule`.
-Inside the walls of Firstia and Secondil no monsters appear: `build.py` (`safe`) puts a faint, invisible light wherever one could stand. They can still walk in through an open gate.
+Inside the walls of Firstia, Secondil and Thirdrema no monsters appear: `build.py` (`safe`) puts a faint, invisible light wherever one could stand. They can still walk in through an open gate.
 
 ## Changing it
 
@@ -40,6 +40,9 @@ Inside the walls of Firstia and Secondil no monsters appear: `build.py` (`safe`)
   the places; the first three are marked for the quests with `slf:spot/set`.
 - **Secondil:** `secondil.py`. Everything is counted from the town's middle and turned for its four sides: `EDGES` (terraces), `RINGS` (streets), `KNOWN` (the inn, bar,
   shops), `ROWS` (the other houses fill up by themselves), `STALLS`, `FOLK`. Its castle is closed for now.
+- **Thirdrema:** `thirdrema.py`. Everything is counted from the front wall inwards (`u`) and from the main street to the south (`v`): `EDGES` and `LEVELS` (terraces), `KNOWN` (inn, shops),
+  `GATES` (the exits to the Iron Ruin, the Grotto and the Crater Lake: built, but shut until those lands exist), `PASS` (the level for the Upper Tier; the same number stands in
+  `slf:town/upper/watch`). The gate, the wall and the three tiers follow the anime; the street plan and where the exits lie are our own. The castle is closed for now.
 - **Between the towns:** `wilds.py`: the rope bridge, the snake's ground, signposts, camps, goblin huts, the spring.
 - **How a house looks:** `houses.py`; trees and rocks: `trees.py`; ground, water, heights: `land.py`.
 
@@ -47,15 +50,15 @@ Inside the walls of Firstia and Secondil no monsters appear: `build.py` (`safe`)
 
 `land.py` turns the plan into heights and biomes, for any piece, always the same. `build.py` lays the ground, then the town, then woods and grass, in
 memory. `anvil.py` writes that as region files. `pack.py` lets the real server load every chunk once (light, fences joining up), places the townsfolk
-and the marks (`slf:area/set/firstia`, `slf:area/set/secondil`, `slf:wanderer/set_firstia_inn`, `slf:wanderer/set_forest`), and zips the world.
+and the marks (`slf:area/set/firstia`, `slf:area/set/secondil`, `slf:area/set/thirdrema`, `slf:town/upper/set`, `slf:wanderer/set_firstia_inn`, `slf:wanderer/set_forest`), and zips the world.
 
 - Heights: water at y 62, Firstia's ground at 71. Around a piece built alone lies flat grass at y 70.
 - Biomes are vanilla ones (`forest`, `dark_forest`...), because the pack's monsters and bosses look for those; the marsh has the pack's own `slf:diremarsh`.
 - To look at it in the real client: `SLF_KEEP_WORLD=<folder>` with `world` keeps the world as a folder; then `SLF_WORLD=<folder> python tests/live/client/game.py start`.
 - A big piece is built in tiles, several at once (`World` in `build.py`). Tiles overlap by 48 blocks and are cut to size, so there is no seam. A town has to lie
   wholly in one tile (`CUTS`), and in at most 256 chunks (`BOX`), which is what the game loads at once.
-- A piece holds y 48 to 239 (`Canvas` in `canvas.py`).
+- A piece holds y 48 to 271 (`Canvas` in `canvas.py`).
 - The gorge under the bridge runs from the mountains to the sea, so the bridge is the only way to walk to Secondil. A ladder south of the bridge leads whoever falls back up on
   the forest's side. The Ravenous Snake waits on a round of bare dirt before the bridge, as in the series
   (`SNAKE` in `wilds.py` is how wide it is) and lets nobody across who has not beaten it: `slf:mob/boss/ravenous_snake/lair/set` and `set_gate` mark both.
-- Not done yet: Diremarsh Waste beyond its first edge, and Thirdrema.
+- Not done yet: everything beyond Thirdrema.

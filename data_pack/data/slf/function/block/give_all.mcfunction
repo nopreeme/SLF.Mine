@@ -15,3 +15,7 @@ function slf:block/give/timbered_warm_plaster
 function slf:block/give/grey_setts
 function slf:block/give/grey_town_stone
 function slf:block/give/palace_wood
+function slf:block/give/city_wall_bricks
+function slf:block/give/carved_capital
+function slf:block/give/dentil_moulding
+function slf:block/give/carved_frieze

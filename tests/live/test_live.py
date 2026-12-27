@@ -1232,6 +1232,25 @@ class SnakesLair(Base):
     def test_who_beat_it_before_may_cross(self): self.set("slf.q.guardian", 2); self.stand(-32); S.wait_ticks(6); self.assertAlmostEqual(self.x(S.player), -32, delta=1)
 
 
+class UpperTierGate(Base):
+    """The gate of Thirdrema's Upper Tier (slf:town/upper/set) sends back whoever is below level 30."""
+    AT = (6000, 250, 8000); floor = False
+
+    def setUp(self):
+        super().setUp(); x, y, z = self.AT; S.cmd(f"tp {S.player} {x} {y} {z} 90 0"); S.cmd(f"forceload add {x - 32} {z - 16} {x + 16} {z + 16}"); S.wait_ticks(60); self.assertIn("filled", S.cmd(f"fill {x - 32} {y - 1} {z - 8} {x + 16} {y - 1} {z + 8} stone"))
+        S.as_player("function slf:town/upper/set"); S.cmd(f"gamemode survival {S.player}")
+
+    def tearDown(self):
+        x, y, z = self.AT; S.cmd(f"gamemode creative {S.player}"); S.cmd(f"tp {S.player} {x} {y} {z}"); S.wait_ticks(5); S.as_player("function slf:town/upper/remove"); S.cmd(f"fill {x - 32} {y - 1} {z - 8} {x + 16} {y - 1} {z + 8} air"); S.cmd("forceload remove all"); super().tearDown()
+
+    def past(self, dx): x, y, z = self.AT; S.cmd(f"tp {S.player} {x + dx} {y} {z} 90 0"); S.wait_ticks(45); return float(re.search(r"\[(-?[\d.]+)d", S.cmd(f"data get entity {S.player} Pos")).group(1)) - x
+
+    def test_only_from_level_30(self):
+        self.set("slf.level", 29); self.assertGreater(self.past(-20), 2, "level 29 gets in"); self.assertAlmostEqual(self.past(8), 8, delta=1, msg="sent back from before the gate")
+        self.set("slf.level", 30); self.assertAlmostEqual(self.past(-20), -20, delta=1, msg="level 30 does not get in")
+        self.set("slf.level", 5); S.as_player("function slf:town/upper/remove"); self.assertAlmostEqual(self.past(-20), -20, delta=1, msg="remove does not open it")
+
+
 class DiremarshPlaces(Base):
     """With places set (slf:spot/set) the marsh's quests happen there, and only once the player comes."""
     AT = (6000, 250, 7000)
@@ -2141,10 +2160,10 @@ class AreaBanners(Base):
 
     def test_region_banner_from_biome(self):
         S.platform(); S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 slf:diremarsh")
-        self.assertEqual(self.area(), 4)                      # the Diremarsh
-        self.assertEqual(S.score("slf.area_last"), 4)
+        self.assertEqual(self.area(), 5)                      # the Diremarsh
+        self.assertEqual(S.score("slf.area_last"), 5)
         S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 minecraft:birch_forest")
-        self.assertEqual(self.area(), 3)                      # the Rampant Forest (any forest)
+        self.assertEqual(self.area(), 4)                      # the Rampant Forest (any forest)
 
     def test_town_wins_over_region(self):
         S.platform(); S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 minecraft:swamp")
@@ -2152,7 +2171,7 @@ class AreaBanners(Base):
         self.assertEqual(self.area(), 2)
 
     def test_banners_and_admin_functions_run(self):
-        for fn in ("area/banner/firstia", "area/banner/secondil", "area/banner/rampant_forest", "area/banner/diremarsh",
+        for fn in ("area/banner/firstia", "area/banner/secondil", "area/banner/thirdrema", "area/banner/rampant_forest", "area/banner/diremarsh",
                    "area/set/firstia", "area/remove/firstia"):
             out = S.as_player(f"function slf:{fn}")
             self.assertNotIn("Unknown", out, fn)

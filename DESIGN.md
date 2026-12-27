@@ -90,7 +90,8 @@ What V9 asks for. Compass directions follow the map: V9's part 6.6 has Firstia n
   free you. A broken boardwalk leads through. Near Secondil the Redcaps' camp in the reeds and Tomic's dig site, three deep pools
   (they are to hum at night), in the far west the Mud Digger's canyon with rocks to stand on. Ore veins on the banks: Gray Ore
   everywhere, Silver away from the track, fossils by the deep pools and far out. Redcaps at night, also at Secondil's western edge.
-- **Thirdrema**: the capital, where Garren hopes for answers. Not designed yet, but see below.
+- **Thirdrema**: the capital, where Garren hopes for answers. Built on the world map after the anime: a valley between cliffs, one great gate, three tiers. The Upper Tier
+  opens at level 30, the castle and the three exits (Iron Ruin, Grotto, Crater Lake) are shut for now.
 
 What the manga's own "Strategy Forum" pages (volumes 7 and 14, sent by the owner) say about the towns and beyond:
 
@@ -168,7 +169,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 | Work | Branch |
 |---|---|
 | Shop windows, Garren's shop, the Solo Killer's Trophy, the ore veins, the pickaxes, the status window and the marsh's sky (built, in `Dev`) | `claude/dreamy-babbage-3s5lpa` |
-| World map: plan of the continent, Firstia, the Rampant Forest, the bridge, Secondil and the Diremarsh Waste (built); next Thirdrema | `claude/map-building` |
+| World map: plan of the continent, Firstia, the Rampant Forest, the bridge, Secondil, the Diremarsh Waste and Thirdrema (built) | `claude/map-building` |
 
 ## Working together
 

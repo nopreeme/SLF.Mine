@@ -5,7 +5,8 @@ mushroom blocks that the game itself doesn't show:
 
 A mushroom block has a cap or a pore side for each of its six sides, and a side turns to pores when a block OF THE SAME TYPE is put there. The
 states in CODES only come up at the lowest layer of a solid lump of mushroom blocks (the last few: at the foot of a wall of them), never in a
-huge mushroom. That makes 15 at most. So that our own blocks never change each other, they alternate like a chessboard: brown on even spots (x + y + z), red on odd.
+huge mushroom. That makes 15; four more have pores above, below and on one side, and in a huge mushroom two sides across from each other never
+both show the cap (someone's own wall of mushroom blocks has them at its ends). 19 at most. So that our own blocks never change each other, they alternate like a chessboard: brown on even spots (x + y + z), red on odd.
 
 The item is a petrified oak slab (which can't be got in the game) that places a double slab; slf:block/placed/<id> then finds that and
 puts the right mushroom block there. Broken, the block drops its item again (loot tables of the two blocks). Textures: tools/block_art.py.
@@ -30,10 +31,12 @@ BLOCKS = {
     "orange_roof_tiles": ("Orange Roof Tiles", None, 2, "minecraft:bricks"), "warm_plaster": ("Warm Plaster", None, 2, "minecraft:terracotta"), "timbered_warm_plaster": ("Timbered Warm Plaster", "dark_ends", 1, "minecraft:terracotta"),
     "grey_setts": ("Grey Setts", None, 2, "minecraft:stone_bricks"), "grey_town_stone": ("Grey Town Stone", None, 2, "minecraft:stone_bricks"),
     "palace_wood": ("Red Palace Wood", None, 1, "minecraft:mangrove_planks"),
+    "city_wall_bricks": ("City Wall Bricks", None, 2, "minecraft:sandstone"), "carved_capital": ("Carved Capital", "smooth_marble", 1, "minecraft:quartz_block"),
+    "dentil_moulding": ("Dentil Moulding", "smooth_marble", 1, "minecraft:quartz_block"), "carved_frieze": ("Carved Frieze", "smooth_marble", 1, "minecraft:quartz_block"),
 }
 SIDES = ("north", "east", "south", "west", "up", "down"); TURN = {"north": {}, "east": {"y": 90}, "south": {"y": 180}, "west": {"y": 270}, "up": {"x": 270}, "down": {"x": 90}}
 X, Z = (("west",), ("east",), ("west", "east")), (("north",), ("south",), ("north", "south"))
-CODES = [("up", *x, *z) for x, z in product(X, Z)] + [("up", *q) for q in X + Z]          # the sides that show pores
+CODES = [("up", *x, *z) for x, z in product(X, Z)] + [("up", *q) for q in X + Z] + [("up", "down", s) for s in ("west", "east", "north", "south")]          # the sides that show pores
 TYPES = ("brown_mushroom_block", "red_mushroom_block")         # on even spots, on odd ones
 
 

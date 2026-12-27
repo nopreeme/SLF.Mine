@@ -5,14 +5,14 @@ import random
 import numpy as np
 from PIL import Image
 
-from . import anvil, firstia, land as L, marsh, secondil, trees as T, wilds
+from . import anvil, firstia, land as L, marsh, secondil, thirdrema, trees as T, wilds
 import gen_blocks
 from .canvas import Canvas
 
 ROCK = ("stone", "andesite", "tuff", "calcite")
 
 
-TOWNS = (firstia, secondil)
+TOWNS = (firstia, secondil, thirdrema)
 
 
 class Piece:
@@ -108,7 +108,7 @@ class Piece:
         im = C[ids]; gz, gx = np.gradient(top.astype(float)); im *= np.clip(1 - 0.16 * np.clip(gx + gz, -2, 2), 0.6, 1.4)[..., None]; im = np.clip(im, 0, 255).astype(np.uint8); b = box or self.box; return im[b[1] - self.box[1]:b[3] - self.box[1], b[0] - self.box[0]:b[2] - self.box[0]]
 
 
-MARGIN = 48; CUTS = (-1936, -1424, -896, -432)                                # tiles overlap by this much, so that trees and houses at a seam are whole; no cut may run through a town
+MARGIN = 48; CUTS = (-2384, -1936, -1424, -896, -432)                                # tiles overlap by this much, so that trees and houses at a seam are whole; no cut may run through a town
 
 
 def tiles(area):

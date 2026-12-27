@@ -196,4 +196,40 @@ class Diremarsh(unittest.TestCase):
 def marsh_piece(box): p = build.Piece(L.Land(), box, Diremarsh.WORLD); p.make(); return p
 
 
+
+class Thirdrema(unittest.TestCase):
+    """The big city: every door can be reached, and what is to be shut is shut."""
+    walk, reaches = Diremarsh.walk, Diremarsh.reaches
+
+    @classmethod
+    def setUpClass(cls):
+        from world import thirdrema as T
+        cls.T, cls.p = T, build.Piece(L.Land(), (-2976, -144, -2384, 688), (-3024, -512, 704, 1040)); cls.p.make(); g = np.array(cls.p.gx), np.array(cls.p.gz); cls.X, cls.Z = np.broadcast_arrays(*g); cls.u, cls.v = T.local(cls.X, cls.Z); cls.deep = T.depth(cls.u, cls.v)
+        cls.gate = (np.abs(cls.X - T.GX) < 4) & (np.abs(cls.Z - T.GZ) < 6); cls.out, cls.inside = (T.GX + 25, T.FRONT + 1, T.GZ), (T.GX - 15, T.LEVELS[0] + 1, T.GZ)
+
+    def at(self, been): q = np.array(sorted(been)); return self.T.local(q[:, 0], q[:, 1])
+
+    def test_the_marsh_road_leads_to_every_door_and_exit_but_not_into_the_castle(self):
+        T = self.T; been = self.walk(self.p, self.out); P = T.plots(); self.assertGreater(len(P), 200)
+        for q in P: k = {"e": (-2, 0), "w": (2, 0), "s": (0, 2)}[q[2]]; self.assertTrue(self.reaches(been, *map(round, T.at(q[0] + k[0], q[1] + k[1]))), q)
+        for name, (u, v, way, _) in T.GATES.items(): x, z = T.at(u, v); self.assertTrue(self.reaches(been, x, z + (6 if way == "s" else -6)), name)
+        u, v = self.at(been); self.assertFalse(((u > 290) & (T.depth(u, v) > 3)).any(), "the castle is open")
+
+    def test_the_great_gate_is_the_only_way_in(self):
+        self.assertFalse((self.T.depth(*self.at(self.walk(self.p, self.out, self.gate))) > 3).any(), "a way in beside the gate")
+        parapet = np.array([n.split("[")[0].endswith("_wall") for n in self.p.c.names])[self.p.c.a][:-2]           # a block and a half high: nobody jumps onto it from the walk behind it
+        self.assertFalse((self.T.depth(*self.at(self.walk(self.p, self.inside, self.gate | parapet))) < -8).any(), "a way out over the wall")
+
+    def test_the_upper_tier_has_one_gate(self):
+        T = self.T; e = T.EDGES[2]; x, z = T.at(e + 3, 0); shut = self.gate | (np.abs(self.X - x) < 5) & (np.abs(self.Z - z) < 6); u, _ = self.at(self.walk(self.p, self.inside, shut)); self.assertLess(u.max(), e + 32, "a way round the gate")
+
+    def test_people_stand_on_the_ground(self):
+        for who, x, y, z, _ in self.T.people():
+            c = [self.p.c.get(x, y + i, z).split("[")[0].replace("minecraft:", "") for i in (-1, 0, 1)]; self.assertNotIn(c[0], OPEN, who); self.assertIn(c[1], OPEN, who); self.assertIn(c[2], OPEN, who)
+
+    def test_it_lies_in_one_tile_and_on_whole_chunks(self):
+        B = self.T.BOX; self.assertTrue(all(v % 16 == 0 for v in (self.T.HOMES[0], self.T.HOMES[1], self.T.HOMES[2] + 1, self.T.HOMES[3] + 1)), self.T.HOMES)
+        self.assertFalse([c for c in build.CUTS if B[0] < c < B[2]]); a = self.p.c.a; self.assertTrue((np.array([n.endswith("air") for n in self.p.c.names])[a[-1]]).all(), "something is cut off at the top")
+
+
 if __name__ == "__main__": unittest.main()

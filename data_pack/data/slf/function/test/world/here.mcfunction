@@ -277,6 +277,46 @@ execute positioned ~-11 ~1 ~98 run function slf:block/set/palace_wood
 execute positioned ~-11 ~2 ~98 run function slf:block/set/palace_wood
 execute positioned ~-11 ~3 ~98 run function slf:block/set/palace_wood
 summon minecraft:text_display ~-12 ~0.19999999999999996 ~97.2 {Tags:["slf.world_part"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.8f,0.8f,0.8f]},text:{text:"Red Palace Wood",color:"#E6F4FF"}}
+execute positioned ~-17 ~1 ~98 run function slf:block/set/city_wall_bricks
+execute positioned ~-17 ~2 ~98 run function slf:block/set/city_wall_bricks
+execute positioned ~-17 ~3 ~98 run function slf:block/set/city_wall_bricks
+execute positioned ~-16 ~1 ~98 run function slf:block/set/city_wall_bricks
+execute positioned ~-16 ~2 ~98 run function slf:block/set/city_wall_bricks
+execute positioned ~-16 ~3 ~98 run function slf:block/set/city_wall_bricks
+execute positioned ~-15 ~1 ~98 run function slf:block/set/city_wall_bricks
+execute positioned ~-15 ~2 ~98 run function slf:block/set/city_wall_bricks
+execute positioned ~-15 ~3 ~98 run function slf:block/set/city_wall_bricks
+summon minecraft:text_display ~-16 ~0.19999999999999996 ~97.2 {Tags:["slf.world_part"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.8f,0.8f,0.8f]},text:{text:"City Wall Bricks",color:"#E6F4FF"}}
+execute positioned ~11 ~1 ~98 run function slf:block/set/carved_capital
+execute positioned ~11 ~2 ~98 run function slf:block/set/carved_capital
+execute positioned ~11 ~3 ~98 run function slf:block/set/carved_capital
+execute positioned ~12 ~1 ~98 run function slf:block/set/carved_capital
+execute positioned ~12 ~2 ~98 run function slf:block/set/carved_capital
+execute positioned ~12 ~3 ~98 run function slf:block/set/carved_capital
+execute positioned ~13 ~1 ~98 run function slf:block/set/carved_capital
+execute positioned ~13 ~2 ~98 run function slf:block/set/carved_capital
+execute positioned ~13 ~3 ~98 run function slf:block/set/carved_capital
+summon minecraft:text_display ~12 ~0.19999999999999996 ~97.2 {Tags:["slf.world_part"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.8f,0.8f,0.8f]},text:{text:"Carved Capital",color:"#E6F4FF"}}
+execute positioned ~7 ~1 ~98 run function slf:block/set/dentil_moulding
+execute positioned ~7 ~2 ~98 run function slf:block/set/dentil_moulding
+execute positioned ~7 ~3 ~98 run function slf:block/set/dentil_moulding
+execute positioned ~8 ~1 ~98 run function slf:block/set/dentil_moulding
+execute positioned ~8 ~2 ~98 run function slf:block/set/dentil_moulding
+execute positioned ~8 ~3 ~98 run function slf:block/set/dentil_moulding
+execute positioned ~9 ~1 ~98 run function slf:block/set/dentil_moulding
+execute positioned ~9 ~2 ~98 run function slf:block/set/dentil_moulding
+execute positioned ~9 ~3 ~98 run function slf:block/set/dentil_moulding
+summon minecraft:text_display ~8 ~0.19999999999999996 ~97.2 {Tags:["slf.world_part"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.8f,0.8f,0.8f]},text:{text:"Dentil Moulding",color:"#E6F4FF"}}
+execute positioned ~3 ~1 ~98 run function slf:block/set/carved_frieze
+execute positioned ~3 ~2 ~98 run function slf:block/set/carved_frieze
+execute positioned ~3 ~3 ~98 run function slf:block/set/carved_frieze
+execute positioned ~4 ~1 ~98 run function slf:block/set/carved_frieze
+execute positioned ~4 ~2 ~98 run function slf:block/set/carved_frieze
+execute positioned ~4 ~3 ~98 run function slf:block/set/carved_frieze
+execute positioned ~5 ~1 ~98 run function slf:block/set/carved_frieze
+execute positioned ~5 ~2 ~98 run function slf:block/set/carved_frieze
+execute positioned ~5 ~3 ~98 run function slf:block/set/carved_frieze
+summon minecraft:text_display ~4 ~0.19999999999999996 ~97.2 {Tags:["slf.world_part"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.8f,0.8f,0.8f]},text:{text:"Carved Frieze",color:"#E6F4FF"}}
 # Signs in the plaza that take you there
 setblock ~2 ~-1 ~-3 minecraft:sea_lantern
 setblock ~2 ~ ~-3 minecraft:dark_oak_sign[rotation=0]{front_text:{messages:[{text:"Go to",color:"light_purple",bold:true,click_event:{action:"run_command",command:"execute at @n[type=minecraft:marker,tag=slf.world] run tp @s ~0 ~0 ~-40 180 0"}},{text:"The palace",color:"light_purple",bold:false},{text:"its door",color:"light_purple",bold:false},{text:""}],has_glowing_text:true},is_waxed:true}

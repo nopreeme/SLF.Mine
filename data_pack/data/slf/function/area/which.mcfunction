@@ -5,6 +5,8 @@ execute if score @s slf.area matches 1 if entity @e[type=minecraft:marker,tag=sl
 execute if entity @e[type=minecraft:marker,tag=slf.area.firstia,distance=..80] run return 1
 execute if score @s slf.area matches 2 if entity @e[type=minecraft:marker,tag=slf.area.secondil,distance=..112] run return 2
 execute if entity @e[type=minecraft:marker,tag=slf.area.secondil,distance=..104] run return 2
-execute if biome ~ ~ ~ #slf:area/rampant_forest run return 3
-execute if biome ~ ~ ~ #slf:area/diremarsh run return 4
+execute if score @s slf.area matches 3 if entity @e[type=minecraft:marker,tag=slf.area.thirdrema,distance=..193] run return 3
+execute if entity @e[type=minecraft:marker,tag=slf.area.thirdrema,distance=..185] run return 3
+execute if biome ~ ~ ~ #slf:area/rampant_forest run return 4
+execute if biome ~ ~ ~ #slf:area/diremarsh run return 5
 return 0

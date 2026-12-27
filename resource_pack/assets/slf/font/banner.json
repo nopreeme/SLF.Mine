@@ -20,7 +20,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/banner/rampant_forest.png",
+      "file": "slf:font/banner/thirdrema.png",
       "height": 56,
       "ascent": 56,
       "chars": [
@@ -29,11 +29,20 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/banner/diremarsh.png",
+      "file": "slf:font/banner/rampant_forest.png",
       "height": 56,
       "ascent": 56,
       "chars": [
         "\ue303"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/banner/diremarsh.png",
+      "height": 56,
+      "ascent": 56,
+      "chars": [
+        "\ue304"
       ]
     },
     {
