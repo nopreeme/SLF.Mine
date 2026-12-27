@@ -87,7 +87,21 @@ What V9 asks for. Compass directions follow the map: V9's part 6.6 has Firstia n
   reeds taller than a player, always overcast. Mud slows you; rock outcrops and stumps free you, so place them on purpose,
   above all in the Mud Digger's arena in the far west. Marked ore veins to mine. In the east Tomic's dig site, and deep
   pools that hum at night. Redcaps at night, also at Secondil's western edge.
-- **Thirdrema**: the capital, where Garren hopes for answers. Not designed yet.
+- **Thirdrema**: the capital, where Garren hopes for answers. Not designed yet, but see below.
+
+What the manga's own "Strategy Forum" pages (volumes 7 and 14, sent by the owner) say about the towns and beyond:
+
+- **Firstia** is a bit rustic and full of stalls for the waves of new players, so high-level players draw attention there.
+- **Secondil** is the outpost for crossing the marsh: inns, weapons and items for sale. You dig for ore in the Diremarsh and the
+  **forgemaster**, an old man with a beard behind a counter, makes and "raises" weapons from it.
+- **Thirdrema** is the big city, on a mountain like a wedding cake with three tiers: the castle tier for the nobility, the upper
+  tier for high-level players, the lower tier for commoners. Alert guards at the gates stop whoever looks odd.
+- **The Iron Ruin of the Divinity** joins Thirdrema to Sixenveldt: a ruin of the Age of Divinity, dark walls with lines like
+  circuits, floating blocks of metal, more ruined the deeper you go.
+- **Tearlight Lake** is hidden there: a deep blue underground lake with light drifting over it like snow. The Livestide Lake Serpent
+  can be fished from it for a lot of EXP.
+- **Monk**, a starter job, can't equip weapons or learn weapon skills. It has **Spirit Fist**, a buff started by saying the name of a
+  colour; red raises Strength and Vitality.
 
 ## Open stories
 
@@ -123,7 +137,10 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   its marker entity (`slf:ore/place/<kind>`), which puts its own rock there.
 - **Pickaxes**: the series only describes one (brown handle, silver pick, very heavy), which is Garren's. The Reinforced, Silver and
   Marshcoffin ones are our own designs. They are real iron, diamond and netherite pickaxes underneath, so they mine every vein.
-  How players get the last two is open; the blacksmith to come is the likely place.
+  Secondil's blacksmith will make the last two, from Silver Ore and from Marshcoffin Fossils.
+- **The Diremarsh's look**: mud, pools and curved horns of rock as in the anime; mist, dead trees, reeds and purple algae from V9.
+  Its sky is pale grey by day, in a biome of its own (`slf:diremarsh`). Sunset stays orange: the game has no setting for that in a biome.
+  Whatever asks "is this the marsh?" asks for the tag `#slf:area/diremarsh`, never for a biome by name.
 - **The Solo Killer's Trophy** is won once per player. "Alone" means nobody else hit the Mud Digger and it hit nobody else;
   bystanders don't count. The title stands before the player's name.
 
@@ -136,13 +153,13 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 ## In V9, but not built yet
 
 - Secondil's weapon shop and its blacksmith, who makes and upgrades weapons from materials; the blacksmith's apprentice.
-- The marsh's look (fog, purple algae, overcast sky) and the towns themselves: only single buildings exist so far.
+- The towns: they are being built on the map branch.
 
 ## Being worked on
 
 | Work | Branch |
 |---|---|
-| Shop windows, Garren's shop, the Solo Killer's Trophy, the ore veins, the pickaxes and the status window (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
+| Shop windows, Garren's shop, the Solo Killer's Trophy, the ore veins, the pickaxes, the status window and the marsh's sky (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
 | World map: plan of the continent, then Firstia and the forest's edge | `claude/map-building` |
 
 ## Working together

@@ -1042,7 +1042,7 @@ class Goblins(Base):
         for i in range(n): S.as_player(f'summon minecraft:zombie ~{i % 5 - 2} ~ ~{i // 5 + 2} {{Tags:["slf.test"],IsBaby:0b}}')
 
     def test_redcaps_only_in_swamps_at_night(self):
-        S.platform(); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:swamp")
+        S.platform(); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 slf:diremarsh")
         S.cmd("time set 6000"); self.summon_zombies(15); S.wait_cycle(); S.wait_ticks(5)
         self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.test,tag=slf.mob]"), "swamp zombies converted by day")
         S.cmd("kill @e[tag=slf.test]"); S.cmd("time set 18000"); self.summon_zombies(15); S.wait_cycle(); S.wait_ticks(5)
@@ -2003,7 +2003,7 @@ class Diremarsh(Base):
     def health(self): return float(re.search(r"([\d.]+)f", S.cmd(f"data get entity {S.player} Health")).group(1))
 
     def test_walking_state_in_the_marsh_and_solid_ground(self):
-        S.platform(); S.cmd(f"gamemode survival {S.player}"); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:swamp")
+        S.platform(); S.cmd(f"gamemode survival {S.player}"); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 slf:diremarsh")
         S.as_player("fill ~-2 ~-1 ~-2 ~2 ~-1 ~2 minecraft:mud"); S.wait_ticks(10)
         self.assertIn("slf.in_marsh", S.tags())
         self.assertIn("-0.4", S.cmd(f"attribute {S.player} minecraft:movement_speed modifier value get slf:marsh_walk"))
@@ -2069,7 +2069,7 @@ class AreaBanners(Base):
         at(0)
 
     def test_region_banner_from_biome(self):
-        S.platform(); S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 minecraft:swamp")
+        S.platform(); S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 slf:diremarsh")
         self.assertEqual(self.area(), 4)                      # the Diremarsh
         self.assertEqual(S.score("slf.area_last"), 4)
         S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 minecraft:birch_forest")

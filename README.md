@@ -477,7 +477,9 @@ When the talk with a shopkeeper is over, the shop opens: a window in the look of
 
 ## The Diremarsh
 
-Swamps and mangrove swamps are the Diremarsh.
+Swamps and mangrove swamps are the Diremarsh, and so is `slf:diremarsh`, the biome made for it: a pale grey sky, mist that hides what is
+more than about 150 blocks away, murky water and dull grass. New land doesn't have it by itself: the map does, or
+`/fillbiome <from> <to> slf:diremarsh`. As with any new biome, **restart** the server or world after installing the pack.
 
 - **The walking state:** standing on marsh ground roots one leg in the mud: −40% movement and −40% jump. Rock, logs
   and planks free you, so fight from high ground. This applies in the Mud Digger fight
