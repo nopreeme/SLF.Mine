@@ -112,6 +112,9 @@ HANDWRITTEN = {
     "rechette_step": "Speed I and Jump Boost I", "big_tantrum": "Toggled from the menu: you glow and monsters within 48 blocks come for you",
     "inexhaustible_beasts": "Strength I", "terraton_corapsa": "Strength I",
     "bradion": "Haste I–II while sprinting",
+    "spirit_fist": "Call Red or Black onto your fists, or both for Flame Crimson (status window, or sneak twice quickly with empty hands)",
+    "dark_overstrike": "Spirit Fist of three colours: one enormous blow, then you are worn out",
+    "daybreak": "Spirit Fist of three colours: throws arrows and other shots back at whoever sent them",
 }
 NAMES = {"armor": "armour", "armor_toughness": "armour toughness", "attack_damage": "attack damage", "attack_knockback": "attack knockback",
          "attack_speed": "attack speed", "block_break_speed": "block breaking speed", "block_interaction_range": "block reach",

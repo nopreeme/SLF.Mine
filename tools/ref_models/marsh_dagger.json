@@ -3,6 +3,7 @@
  "source": "Traced from the anime, 'Marsh Daggers.png' (Shangri-La Frontier wiki), the lower of the two.",
  "texels": 44,
  "up": [-1, 0.47],
+ "edge": "up",
  "mirror": true,
  "grip": [1700, 365],
  "palettes": {"blade": ["#0c3f3c", "#157048", "#2fa75a", "#6fd277", "#d6fbb4"], "edge": ["#4d6a66", "#8fae9d", "#d3dfc3", "#f4f8e2", "#ffffff"], "guard": ["#161f1e", "#2c3a26", "#4b5f33", "#78884a", "#b3b876"], "wrap": ["#10191b", "#1f2d2c", "#33463f", "#4d6457", "#788c78"]},

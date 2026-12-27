@@ -489,6 +489,65 @@ class RealMotion(Base):
         fx = S.effects(); self.assertIn("strength", fx); self.assertIn("speed", fx)
 
 
+class SpiritFist(Base):
+    """The Monk's colours (tools/gen_spirit_fist.py): calling, mixing, landing them, and no weapons."""
+    def monk(self, *jobs):
+        self.grant("monk", *jobs); S.cmd(f"clear {S.player}"); S.cmd(f"gamemode survival {S.player}"); self.mana(60); S.wait_cycle(); self.mana(60); S.wait_ticks(2)
+
+    def mana(self, n): self.set("slf.stat.mp", 20); self.set("slf.mana_max", 60); self.set("slf.mana", n)
+
+    def husk(self, x=2): S.as_player(f'summon minecraft:husk ~{x} ~ ~ {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:["slf.test","slf.husk{x}"]}}'); S.wait_ticks(3)
+
+    def test_red_then_black_makes_flame_crimson(self):
+        self.monk(); bare, armour = S.attribute("attack_damage"), S.attribute("armor")
+        self.assertIn("slf.skill.spirit_fist", S.tags())
+        S.as_player("function slf:fist/again"); S.wait_ticks(2)
+        self.assertEqual((S.score("slf.fist"), S.attribute("attack_damage"), S.attribute("armor")), (1, bare + 2, armour + 4)); self.assertLessEqual(S.score("slf.mana"), 53)
+        self.assertIn("Count: 2", S.cmd("execute if entity @e[tag=slf.fist_fx]"))                                    # a flame for each fist
+        S.as_player("function slf:fist/again"); S.wait_ticks(2)
+        self.assertEqual((S.score("slf.fist"), S.attribute("attack_damage"), S.attribute("armor")), (3, bare + 7, armour + 4))
+        self.set("slf.fist_t", 1); S.wait_ticks(4)
+        self.assertEqual((S.score("slf.fist"), S.attribute("attack_damage"), S.attribute("armor")), (0, bare, armour)); self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.fist_fx]"))
+
+    def test_sneaking_twice_with_an_empty_hand_calls_it(self):
+        self.monk()
+        def twice(pause):
+            for _ in range(2): S.bot.press(sneak=True); S.wait_ticks(2); S.bot.press(); S.wait_ticks(pause)
+        twice(14); self.assertFalse(S.score("slf.fist"))                                                           # too slowly
+        S.wait_ticks(10); twice(1); S.wait_ticks(2); self.assertEqual(S.score("slf.fist"), 1)
+        S.as_player("function slf:fist/end"); S.cmd(f"item replace entity {S.player} weapon.mainhand with minecraft:bread"); S.wait_ticks(10); twice(1); S.wait_ticks(2); self.assertEqual(S.score("slf.fist"), 0)
+
+    def test_black_hits_hardest_right_after_the_call(self):
+        self.monk(); bare = S.attribute("attack_damage"); S.as_player("function slf:fist/call/black"); S.wait_ticks(1)
+        self.assertEqual(S.attribute("attack_damage"), bare + 10); self.husk(); S.as_player("damage @e[tag=slf.husk2,limit=1] 1 minecraft:player_attack by @s"); S.wait_ticks(3)
+        self.assertEqual((S.score("slf.fist"), S.attribute("attack_damage")), (2, bare + 5))
+
+    def test_no_mana_no_colour(self):
+        self.monk(); self.set("slf.mana", 3); S.as_player("function slf:fist/call/red"); self.assertFalse(S.score("slf.fist"))
+        mark = S.bot.mark(); self.mana(60); S.as_player("trigger slf.menu set 14"); S.wait_ticks(4)                   # Dark Overstrike: a Monk Soldier's
+        self.assertFalse(S.score("slf.fist")); self.assertTrue(any("have not learned" in c for c in S.bot.chat_since(mark)))
+
+    def test_dark_overstrike_strikes_everything_near_and_wears_you_out(self):
+        self.monk("monk_soldier"); self.husk(2); self.husk(4); S.as_player("trigger slf.menu set 14"); S.wait_ticks(4); self.assertEqual(S.score("slf.fist"), 4)
+        S.as_player("damage @e[tag=slf.husk2,limit=1] 1 minecraft:player_attack by @s"); S.wait_ticks(4)
+        near = float(re.search(r"([\d.]+)f", S.cmd("data get entity @e[tag=slf.husk4,limit=1] Health")).group(1)); self.assertLess(near, 16)
+        self.assertEqual(S.score("slf.fist"), 0); self.assertIn("minecraft:slowness", S.cmd(f"data get entity {S.player} active_effects"))
+
+    def test_daybreak_throws_arrows_back(self):
+        self.monk("monk_soldier", "warrior_monk"); S.as_player("trigger slf.menu set 15"); S.wait_ticks(4); self.assertEqual(S.score("slf.fist"), 5)
+        S.as_player('summon minecraft:arrow ~3.5 ~1 ~ {Motion:[-0.4,0.0,0.0],NoGravity:1b,Tags:["slf.test","slf.arrow"]}'); S.wait_ticks(4)
+        self.assertGreater(float(re.search(r"(-?[\d.]+)d", S.cmd("data get entity @e[tag=slf.arrow,limit=1] Motion[0]")).group(1)), 0.2)
+
+    def test_weapons_do_nothing_in_a_monks_hands(self):
+        self.monk(); bare = S.attribute("attack_damage")
+        for weapon in ("minecraft:diamond_sword", "minecraft:mace"):
+            S.cmd(f"item replace entity {S.player} weapon.mainhand with {weapon}"); S.wait_ticks(3); self.assertEqual(S.attribute("attack_damage"), 0, weapon)
+        S.cmd(f"clear {S.player}"); S.wait_ticks(3); self.assertEqual(S.attribute("attack_damage"), bare)
+        self.set("slf.level", 24); S.wait_cycle(); self.assertEqual(S.attribute("attack_damage"), bare + 2)           # fists harden with the level
+        S.as_player("function slf:admin/reset_player"); S.wait_cycle(); self.assertEqual(S.attribute("attack_damage"), 1)
+        self.grant("swordsman"); S.cmd(f"item replace entity {S.player} weapon.mainhand with minecraft:diamond_sword"); S.wait_ticks(3); self.assertGreaterEqual(S.attribute("attack_damage"), 7)
+
+
 class SkillBonuses(Base):
     """Every skill in the generated table really changes the player, and stops when the skill is lost."""
     def modifiers(self):

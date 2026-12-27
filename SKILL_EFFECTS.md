@@ -21,6 +21,8 @@ Bonuses are permanent while you hold the skill and stack with each other, with s
 | Retaliate | +1 luck, +20 max mana |
 | Chant Memorization | +20 max mana |
 | Crash Upper | +0.5 attack knockback |
+| Dark Overstrike | Spirit Fist of three colours: one enormous blow, then you are worn out |
+| Daybreak | Spirit Fist of three colours: throws arrows and other shots back at whoever sent them |
 | Fatal Sting | +2 attack damage |
 | Dirty Sword | +1 attack damage |
 | Dual Impact | +0.3 attack speed |
@@ -80,6 +82,7 @@ Bonuses are permanent while you hold the skill and stack with each other, with s
 | Slide Step | Speed I |
 | Spectrum Slash | +50% sweep damage |
 | Spin Slash | +0.2 attack speed |
+| Spirit Fist | Call Red or Black onto your fists, or both for Flame Crimson (status window, or sneak twice quickly with empty hands) |
 | Stealth Assault | +0.3 sneaking speed |
 | Strong Puncher | +2 attack damage |
 | Sword Dance | +10% movement speed |

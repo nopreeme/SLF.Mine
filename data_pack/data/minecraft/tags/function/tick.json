@@ -3,6 +3,7 @@
     "slf:skills/tick",
     "slf:ui/tick",
     "slf:menu/tick",
-    "slf:ore/tick"
+    "slf:ore/tick",
+    "slf:fist/tick"
   ]
 }

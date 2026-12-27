@@ -93,7 +93,7 @@ Choose one of **8 starting classes**. Your class decides which skills you learn 
 | Brawler | 闘士 (Tōshi) | Fists and heavy weapons, all offence | DMG |
 | Mercenary | 傭兵 (Yōhei) | All-weapon freelancer | DMG / DEF |
 | Thief | 盗賊 (Tōzoku) | Speed and evasion | EVADE / MOVE |
-| Monk | 修行僧 (Monku) | Body as weapon, iron defence | DMG / DEF |
+| Monk | 修行僧 (Monku) | Bare fists and [Spirit Fist](#spirit-fist), iron defence; can't use weapons | DMG / DEF |
 | Priest | 聖職者 (Purīsuto) | Healing and support | DEF |
 | Magician | 魔法使い (Majishan) | Magic arts | DEF / DMG |
 
@@ -182,6 +182,23 @@ Skills are **earned through play**. Each has a **focus stat** and a **threshold*
 - **Big Tantrum** (大癇癪) draws nearby monsters to you — use it with care in a party
 - Skills come from the series. Names follow the anime: the katakana reading when there is one (Retaliate,
   Moment Sight), otherwise the Japanese romanized (Tsujigiri, Hikkyō Un'yō)
+
+### Spirit Fist
+
+A Monk fights with bare hands. Weapons and tools do no damage in a Monk's hands, and arrows fly without force; in return the fists
+gain 1 attack damage every 12 levels. The Monk's art is to call colours onto them:
+
+| Colour | From | Mana | What it does |
+|---|---|---|---|
+| **Red Impact** | Monk | 10 | Fire round both fists: +2 attack damage and +4 armour for 20 s |
+| **Black** | Monk | 10 | +5 attack damage for 6 s. A punch within a second of calling it gets +5 more |
+| **Flame Crimson** | Monk | – | Red and Black together: +7 attack damage, +4 armour for 10 s, and it sets the enemy alight |
+| **Dark Overstrike** | Monk Soldier | 30 | +16 attack damage for one punch within 8 s, and 6 damage to everything close by. It costs a lot of STM and leaves you slow and weak for 4 s |
+| **Daybreak** | Warrior Monk | 20 | +3 attack damage for 6 s; arrows and other shots fly back at whoever sent them |
+
+- **Sneak twice quickly with an empty hand** to call the chosen colour (Red at first). Do it again while Red or Black burns to add
+  the other one
+- Choose the colour under **Spirit Fist** in the status window
 
 ---
 
@@ -751,6 +768,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_buildings.py` | The ready-made buildings (`slf:build/*`) and their roof models |
 | `tools/gen_palace.py` | The palace on the giant tree (`slf:build/palace`): its structure files, the roof model and Rabituza's biome; its textures are drawn by `tools/palace_art.py` |
 | `tools/gen_ore.py` | The ore veins: how they look, what they drop and how they grow back (`slf:ore/*`); drawings in `tools/ore_art.py` |
+| `tools/gen_spirit_fist.py` | Spirit Fist: the colours, their numbers, flames and window, and Monks without weapons (`slf:fist/*`) |
 | `tools/gen_shop.py` | The shops: their windows, prices and buying, from `tools/shops.json` (`slf:shop/*`) |
 | `tools/gen_dialogs.py` | The talk box: everything NPCs say and offer, from `tools/dialogs.json`, with portraits (`slf:dialog/*`, `slf:talk/*`) |
 | `tools/gen_menu.py` | The status window, the Status Crystal in slot 9 and the Quick Actions launcher (`slf:menu/window`, `slf:menu/crystal/*`) |

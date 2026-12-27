@@ -14,6 +14,8 @@ tag @s add slf.skill.burnout
 tag @s add slf.skill.causal_accumulation
 tag @s add slf.skill.chanting_and_memorizing
 tag @s add slf.skill.crash_upper
+tag @s add slf.skill.dark_overstrike
+tag @s add slf.skill.daybreak
 tag @s add slf.skill.desperate_sting
 tag @s add slf.skill.dirty_sword
 tag @s add slf.skill.dual_impact
@@ -73,6 +75,7 @@ tag @s add slf.skill.slash_ignition
 tag @s add slf.skill.slide_step
 tag @s add slf.skill.spectrum_slash
 tag @s add slf.skill.spin_slash
+tag @s add slf.skill.spirit_fist
 tag @s add slf.skill.stealth_assault
 tag @s add slf.skill.strong_puncher
 tag @s add slf.skill.sword_dance
@@ -87,4 +90,4 @@ tag @s add slf.skill.tsujizanri
 tag @s add slf.skill.unbreakable
 tag @s add slf.skill.wisdoms_divine_eye
 tag @s add slf.skill.zanzui_flying_blade_leg
-tellraw @s ["",{"text":"[SLF Test] ","color":"gold"},{"text":"Learned all 88 skills.","color":"yellow"}]
+tellraw @s ["",{"text":"[SLF Test] ","color":"gold"},{"text":"Learned all 91 skills.","color":"yellow"}]

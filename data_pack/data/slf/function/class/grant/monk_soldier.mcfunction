@@ -6,4 +6,5 @@ scoreboard players set @s slf.class 60
 tag @s add slf.skill.infight
 tag @s add slf.skill.grapple_train
 tag @s add slf.skill.meditation
+tag @s add slf.skill.dark_overstrike
 tellraw @s {"text":"You have become a Monk Soldier.","color":"dark_purple","bold":true}

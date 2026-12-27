@@ -138,6 +138,11 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 - **Pickaxes**: the series only describes one (brown handle, silver pick, very heavy), which is Garren's. The Reinforced, Silver and
   Marshcoffin ones are our own designs. They are real iron, diamond and netherite pickaxes underneath, so they mine every vein.
   The forgemaster makes the last two, from Silver Ore and from Marshcoffin Fossils.
+- **Spirit Fist** (`tools/gen_spirit_fist.py`) is the Monk's art, as Oikatzo uses it: naming colours sets the fists on fire. Red, Black, Flame
+  Crimson (both), Dark Overstrike (red, blue, yellow) and Daybreak (yellow, red, light purple) are the series' own, with its effects;
+  mana, times and numbers are ours. The game can't hear a player call out, so sneaking twice stands for it. As in the series,
+  Monks can't use weapons. The series also bars them from equipment; ours may still wear armour, because so many quests give it.
+  Left for later: Baby Blue Smash (blue, white, green; its effect was never explained), and the tandem and alchemic fists.
 - **The forgemaster** (`slf:npc/place/forgemaster`) is Secondil's blacksmith, after the anime's episode 2: grey hair combed back, a
   beard along the jaw, cream shirt, blue-grey apron, a big stone-grey hammer. He has no name in the series, so he has none here. He
   serves everyone from the start. One window, two tabs: ready-made weapons for Mahni (the stock from the anime that we have models
