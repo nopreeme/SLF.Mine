@@ -64,10 +64,12 @@ Magnanimous Sanctuary. West of Fifticia the **Severed Sea** leads to the **New L
 The Mud Digger holds the Diremarsh. One version of the map also marks "Triathlon", in the colour used for bosses, south
 of Tenverdt.
 
-**The continent is the corpse of an ancient giant turtle.** Seen from above, its outline is the turtle's: the outlined
+**The continent is the corpse of an ancient giant turtle**, with its head at Fifticia in the west. Seen from above, its
+outline is the turtle's: the outlined
 lands around it (north-west, north-east, south-west, south and south-east) are its limbs, part of the continent. They are
-**important lands with points of interest**, not decoration: keep room for them in every plan and scale. Their names and
-contents are still to come from the owner: don't make them up. The colour legend on the owner's map has no meaning.
+**important lands with points of interest**, but what they are is not decided. Until it is, they are there, **covered in
+fog and closed to players**. Keep room for them in every plan and scale, and don't make up names or contents.
+The colour legend on the owner's map has no meaning.
 
 ## The places of the first region
 
@@ -109,7 +111,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 ## Still open
 
-- **Map:** the scale in blocks; names and contents of the outer lands; which end is the turtle's head.
+- **Map:** the scale in blocks; names and contents of the outer lands (fog until then).
 - How clenching behaves; the five generic skill books; automatic skills for the newer jobs; whether the Splitblade mask
   can be worn.
 
