@@ -58,9 +58,12 @@ def chunk(cx, cz, blocks, y0, names, biomes, biome_names, entities, settle):
     return root({"DataVersion": DATA_VERSION, "xPos": cx, "yPos": LOW, "zPos": cz, "Status": "minecraft:full", "LastUpdate": Num(4, 0), "InhabitedTime": Num(4, 0), "sections": S, "block_entities": entities, "PostProcessing": post, "block_ticks": [], "fluid_ticks": [], "structures": {"References": {}, "starts": {}}})
 
 
+def packed(*a): c = zlib.compress(chunk(*a), 6); return struct.pack(">IB", len(c) + 1, 2) + c
+
+
 def region(chunks):
-    """{(cx, cz): bytes} of one region as a .mca file."""
+    """{(cx, cz): what `packed` made} of one region as a .mca file."""
     head = bytearray(8192); body = []; at = 2
-    for (cx, cz), raw in sorted(chunks.items()):
-        c = zlib.compress(raw, 6); c = struct.pack(">IB", len(c) + 1, 2) + c; n = -(-len(c) // 4096); struct.pack_into(">I", head, 4 * ((cz & 31) * 32 + (cx & 31)), at << 8 | n); body.append(c.ljust(n * 4096, b"\0")); at += n
+    for (cx, cz), c in sorted(chunks.items()):
+        n = -(-len(c) // 4096); struct.pack_into(">I", head, 4 * ((cz & 31) * 32 + (cx & 31)), at << 8 | n); body.append(c.ljust(n * 4096, b"\0")); at += n
     return bytes(head) + b"".join(body)

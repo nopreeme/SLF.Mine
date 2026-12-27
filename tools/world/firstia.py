@@ -53,6 +53,15 @@ def within(x, z):
     return np.where(odd, d, -d)
 
 
+BOX = (-112, -112, 143, 111)                                   # with the farm; at most 256 chunks: what the game loads at once
+def people(p): return [(who, x, int(p.h[p.ix(x, z)[::-1]]) + 1, z, way) for who, x, z, way in PEOPLE]
+def safe(p): return within(p.gx, p.gz) > -3
+def keep(p):
+    """Where nothing may grow by itself."""
+    inner = within(p.gx, p.gz); p.free &= (inner < -7) | (inner > 6); a, b = p.ix(*MILL); p.free[b - 14:b + 15, a - 14:a + 15] = False
+    for x0, z0, x1, z1 in lots(3): (a, b), (d, e) = p.ix(x0, z0), p.ix(x1, z1); p.free[b:e + 1, a:d + 1] = False
+
+
 def shape(p):
     """Before anything is built: level fields."""
     for x0, z0, x1, z1, _ in FIELDS:

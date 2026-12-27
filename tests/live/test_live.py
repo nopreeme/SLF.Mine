@@ -1924,16 +1924,17 @@ class AreaBanners(Base):
         x, _, z = [int(float(v)) for v in re.findall(r"(-?[\d.]+)d", S.cmd(f"data get entity {S.player} Pos"))]
         at = lambda dx: S.cmd(f"tp {S.player} {x + dx}.5 200 {z}.5")   # noqa: E731  (same height as the marker)
         self.assertEqual(self.area(), 0)
+        S.as_player("forceload add ~ ~"); self.addCleanup(S.cmd, "forceload remove all")                    # the town is wider than this server's 3 chunks of view
         S.as_player("function slf:area/set/firstia")
         self.assertEqual(self.area(), 1)
         self.assertEqual(S.score("slf.area_last"), 1, "entering Firstia showed no banner")
         shown = S.score("slf.area_time")
-        at(64)                                                # past the radius (48) and the hold (8)
+        at(96)                                                # past the radius (80) and the hold (8)
         self.assertEqual(self.area(), 0)
         at(0)                                                 # back within the cooldown: no second banner
         self.assertEqual(self.area(), 1)
         self.assertEqual(S.score("slf.area_time"), shown, "the banner showed again within the cooldown")
-        at(52)                                                # inside radius + hold: still in town
+        at(84)                                                # inside radius + hold: still in town
         self.assertEqual(self.area(), 1)
         at(0)
 

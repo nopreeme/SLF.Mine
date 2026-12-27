@@ -6,7 +6,7 @@
     python tools/gen_world.py map [out.png] [area]         a piece as it is built, seen from above (no game needed)
     python tools/gen_world.py world [out.zip] [area]       a piece as a world for a server or singleplayer, with the packs inside; needs the server of tests/live
 
-An area is x0,z0,x1,z1 in blocks (default: Firstia and the edge of the Rampant Forest). Nothing of what this makes belongs in the repo.
+An area is x0,z0,x1,z1 in blocks (default: from the coast by Firstia to the marsh behind Secondil). Nothing of what this makes belongs in the repo.
 How it works and how to change the land or the town: tools/world/README.md
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from world import land, picture  # noqa: E402
 
-AREA = (-432, -288, 704, 288)
+AREA = (-1552, -416, 704, 608)
 
 
 def strip(z):
@@ -43,8 +43,8 @@ def main(argv):
     elif what == "heightmap": heightmap(out or Path("slf_heightmap"))
     elif what in ("map", "world"):
         from world import build
-        area = tuple(int(v) for v in argv[2].split(",")) if len(argv) > 2 else AREA; piece = build.Piece(land.Land(), area); piece.make()
-        if what == "map": piece.picture(out or Path("slf_map.png"))
+        area = tuple(int(v) for v in argv[2].split(",")) if len(argv) > 2 else AREA; piece = build.World(area, "picture" if what == "map" else "chunks")
+        if what == "map": piece.image.save(out or Path("slf_map.png"))
         else:
             from world import pack
             pack.world(piece, out or Path("SLF.Mine_World.zip"))

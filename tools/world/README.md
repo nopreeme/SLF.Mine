@@ -11,8 +11,8 @@ continent) and [`plan.json`](plan.json) (the land of the first region). It needs
 | `world [out.zip] [area]` | A piece as a world for a server or singleplayer, with both packs inside. Needs the server of [tests/live](../../tests/live/README.md) (`SLF_JAVA`, `SLF_MC_SERVER_DIR`) |
 | `heightmap [folder]` | Heights (16 bit) and biomes as pictures, to import into WorldPainter |
 
-An area is `x0,z0,x1,z1` in blocks, on whole chunks (default: `-432,-288,704,288`, Firstia, the
-forest's edge and the coast). World files, pictures and reference art do not go into the repo.
+An area is `x0,z0,x1,z1` in blocks, on whole chunks (default: `-1552,-416,704,608`, from the
+coast by Firstia through the Rampant Forest to the marsh's edge behind Secondil). World files, pictures and reference art do not go into the repo.
 
 **Towns, roads and coast follow the owner's map** (a test holds the towns to it). The shapes of forest, marsh, rivers and mountains are a proposal
 after the maps shown in the anime: change a number in `plan.json` and run it again.
@@ -22,10 +22,11 @@ after the maps shown in the anime: change a number in `plan.json` and run it aga
 1. Unzip the world and put the folder `SLF.Mine World` where the server's world is (or name it in `level-name` in `server.properties`). Both data packs are inside.
 2. Players get the look from the resource packs: the world's `resourcepacks/resources.zip` holds both in one. A server does not send that file by itself: put it
    somewhere players can download it and name the address in `resource-pack=` in `server.properties`.
-3. Newcomers start at the inn's side of Firstia's square, in the server's `gamemode` (keep `survival`).
+3. Keep `view-distance` and `simulation-distance` at 8 or more (10 is the default): the pack knows a town by a mark in its middle, which has to be loaded at the edge too.
+4. Newcomers start at the inn's side of Firstia's square, in the server's `gamemode` (keep `survival`).
 
 Set in the world: natural mobs, day and weather on (the pack's monsters come from natural mobs), items kept on death, creepers break nothing. Change them with `/gamerule`.
-Inside Firstia's wall no monsters appear: `build.py` (`safe`) puts a faint, invisible light wherever one could stand. They can still walk in through an open gate.
+Inside the walls of Firstia and Secondil no monsters appear: `build.py` (`safe`) puts a faint, invisible light wherever one could stand. They can still walk in through an open gate.
 
 ## Changing it
 
@@ -33,17 +34,24 @@ Inside Firstia's wall no monsters appear: `build.py` (`safe`) puts a faint, invi
 - **Moving things:** `places`, `roads`, `forests`, `mountains`, `marsh`, `lakes`, `rivers` are lists of corners in map units: x east, z south, Firstia at 0,0.
 - **Firstia:** `firstia.py` lists every house, stall, field, street and person by position. `python -m unittest tests/test_world.py` says when two of them
   stand in each other, or when the wall has a hole.
-- **Its wall:** `WALLS` in `firstia.py`: `simple` (low field stone, timber gates) or `castle` (high, with towers and gatehouses; `walls.py`).
+- **Firstia's wall:** `WALLS` in `firstia.py`: `simple` (low field stone, timber gates) or `castle` (high, with towers and gatehouses; `walls.py`).
+- **Secondil:** `secondil.py`. Everything is counted from the town's middle and turned for its four sides: `EDGES` (terraces), `RINGS` (streets), `KNOWN` (the inn, bar,
+  shops), `ROWS` (the other houses fill up by themselves), `STALLS`, `FOLK`. Its castle is closed for now.
+- **Between the towns:** `wilds.py`: the rope bridge, the snake's ground, signposts, camps, goblin huts, the spring.
 - **How a house looks:** `houses.py`; trees and rocks: `trees.py`; ground, water, heights: `land.py`.
 
 ## How it works
 
 `land.py` turns the plan into heights and biomes, for any piece, always the same. `build.py` lays the ground, then the town, then woods and grass, in
 memory. `anvil.py` writes that as region files. `pack.py` lets the real server load every chunk once (light, fences joining up), places the townsfolk
-and the marks (`slf:area/set/firstia`, `slf:wanderer/set_firstia_inn`, `slf:wanderer/set_forest`), and zips the world.
+and the marks (`slf:area/set/firstia`, `slf:area/set/secondil`, `slf:wanderer/set_firstia_inn`, `slf:wanderer/set_forest`), and zips the world.
 
 - Heights: water at y 62, Firstia's ground at 71. Around a piece built alone lies flat grass at y 70.
 - Biomes are vanilla ones (`forest`, `dark_forest`, `swamp`...), because the pack's monsters, bosses and mud look for those.
 - To look at it in the real client: `SLF_KEEP_WORLD=<folder>` with `world` keeps the world as a folder; then `SLF_WORLD=<folder> python tests/live/client/game.py start`.
-- Not done yet: a piece holds y 48 to 175 (`Canvas` in `canvas.py`), so make that taller before building a piece with mountains in it. The rope bridge and
-  Secondil are only on the plan.
+- A big piece is built in tiles, several at once (`World` in `build.py`). Tiles overlap by 48 blocks and are cut to size, so there is no seam. A town has to lie
+  wholly in one tile (`CUTS`), and in at most 256 chunks (`BOX`), which is what the game loads at once.
+- A piece holds y 48 to 239 (`Canvas` in `canvas.py`).
+- The gorge under the bridge runs from the mountains to the sea, so the bridge is the only way to walk to Secondil. A ladder south of the bridge leads whoever falls back up on
+  the forest's side. The Ravenous Snake itself still appears at random in the forest (`mob/boss/roll`), not at the bridge.
+- Not done yet: Diremarsh Waste beyond its first edge, and Thirdrema.

@@ -5,7 +5,10 @@ import random
 
 WOODS = {                                                      # wall boards, posts and beams, roof, ground floor
     "brown": ("spruce_planks", "dark_oak_log", "dark_oak", "spruce_planks"), "shingle": ("spruce_planks", "stripped_dark_oak_log", "spruce", "spruce_planks"), "light": ("oak_planks", "spruce_log", "dark_oak", "oak_planks"),
-    "plaster": ("slf:cream_plaster", "dark_oak_log", "spruce", "slf:cream_plaster"), "stonefoot": ("spruce_planks", "dark_oak_log", "dark_oak", "stone_bricks"), "plasterfoot": ("slf:cream_plaster", "spruce_log", "dark_oak", "stone_bricks"), "stone": ("stone_bricks", "dark_oak_log", "dark_oak", "stone_bricks")}
+    "plaster": ("slf:cream_plaster", "dark_oak_log", "spruce", "slf:cream_plaster"), "stonefoot": ("spruce_planks", "dark_oak_log", "dark_oak", "stone_bricks"), "plasterfoot": ("slf:cream_plaster", "spruce_log", "dark_oak", "stone_bricks"), "stone": ("stone_bricks", "dark_oak_log", "dark_oak", "stone_bricks"),
+    # Secondil: brick below, timbered above
+    "brick": ("bricks", "stripped_spruce_log", "deepslate_tile", "stone_bricks"), "brick2": ("bricks", "dark_oak_log", "dark_oak", "bricks"), "bricktimber": ("slf:warm_plaster", "dark_oak_log", "brick", "bricks"), "timber": ("slf:cream_plaster", "dark_oak_log", "brick", "stone_bricks"),
+    "greytimber": ("slf:cream_plaster", "stripped_dark_oak_log", "deepslate_tile", "slf:grey_town_stone"), "stonetimber": ("slf:warm_plaster", "spruce_log", "deepslate_tile", "stone_bricks")}
 FLOWERS = ("potted_poppy", "potted_dandelion", "potted_cornflower", "potted_red_tulip", "potted_oxeye_daisy", "potted_allium")
 STONES = (("stone_bricks", 45), ("cobblestone", 20), ("andesite", 10), ("cracked_stone_bricks", 12), ("mossy_stone_bricks", 8), ("mossy_cobblestone", 5))
 
@@ -51,7 +54,7 @@ def cottage(f, w, d, floors=1, look="brown", gable_front=True, seed=0, sign=None
                     for i in range(3): f.set(x, y + i, z, (pick(r, STONES) if m == "stone_bricks" or (n == 0 and i == 0) else m))
                     f.set(x, ceiling, z, log(post, "x" if z in (b, 0) else "z"))
                 else: f.set(x, ceiling, z, "spruce_planks")
-        if wall == "slf:cream_plaster" and (n or foot != "stone_bricks"):          # half-timbering
+        if "plaster" in wall and (n or foot == wall):          # half-timbering
             for x in range(-h, h + 1, max(2, h)):
                 for z in (0, b): f.fill(x, y + (n == 0), z, x, y + 2, z, log(post, "y"))
     if gable_front: roof(f, h, b, 0, top, tiles, wall, "z")
@@ -98,6 +101,21 @@ def furnish(f, h, b, floors, rooms, r):
         f.fill(-h + 2, 0, mid, h - 1, 0, mid, "spruce_planks"); f.set(-h + 1, 0, mid, "spruce_fence_gate[facing=south]"); f.set(-1, 1, mid, "lantern[hanging=false]"); f.set(2, 1, mid, r.choice(FLOWERS))
         for x in range(-h + 2, h - 1): f.set(x, 0, b + 1, "barrel[facing=south]"); f.set(x, 1, b + 1, "bookshelf" if x % 2 else "barrel[facing=south]")
         f.set(h - 1, 0, -1, "decorated_pot[facing=west]")
+    elif rooms in ("armour", "weapons"):
+        f.fill(-h + 2, 0, mid, h - 1, 0, mid, "polished_andesite"); f.set(-1, 1, mid, "lantern[hanging=false]"); f.set(2, 0, mid, "smithing_table" if rooms == "armour" else "anvil[facing=east]")
+        for x in range(-h + 2, h - 1): f.set(x, 0, b + 1, "barrel[facing=south]"); f.set(x, 1, b + 1, ("iron_block" if x % 2 else "chiseled_bookshelf[facing=south]") if rooms == "armour" else ("target" if x % 2 else "bookshelf"))
+        f.set(-h + 1, 0, -1, "grindstone[face=floor,facing=south]"); f.set(h - 1, 0, -1, "decorated_pot[facing=west]")
+    elif rooms == "florist":
+        f.fill(-h + 2, 0, mid, h - 1, 0, mid, "spruce_planks")
+        for i, x in enumerate(range(-h + 2, h)): f.set(x, 1, mid, FLOWERS[i % 6])
+        for i, x in enumerate(range(-h + 2, h - 1)): f.set(x, 0, b + 1, "moss_block"); f.set(x, 1, b + 1, ("azalea", "flowering_azalea")[i % 2])
+        f.set(h - 1, 0, -1, "potted_azure_bluet"); f.set(-h + 1, 0, -1, "water_cauldron[level=3]"); f.set(h, 0, 1, "potted_flowering_azalea_bush"); f.set(-h, 0, 1, "potted_flowering_azalea_bush")
+    elif rooms == "bar":
+        f.fill(-h + 2, 0, b + 3, h - 2, 0, b + 3, "dark_oak_planks"); f.set(-1, 1, b + 3, "candle[candles=3,lit=true]"); f.set(3, 1, b + 3, "cake")
+        for x in range(-h + 2, h - 1): f.set(x, 0, b + 1, "barrel[facing=south]"); f.set(x, 1, b + 1, "barrel[facing=south]" if x % 3 else "bookshelf")
+        for x in range(-h + 3, h - 2, 2): f.set(x, 0, b + 4, "spruce_stairs[facing=south]")
+        for x, z in ((-h + 3, -2), (h - 3, -2)): table(f, x, 0, z, r)
+        for x in range(-h + 3, h - 1, 3): bed(f, x, up, b + 1, colour)
     elif rooms == "alchemist":
         f.fill(-h + 2, 0, mid, h - 1, 0, mid, "polished_andesite")
         for x, s in ((-1, "brewing_stand"), (0, "potted_red_mushroom"), (1, "brewing_stand"), (2, "candle[candles=3,lit=true]")): f.set(x, 1, mid, s)

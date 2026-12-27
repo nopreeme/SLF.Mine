@@ -5,7 +5,7 @@ import json, os, re, shutil, sys, zipfile
 from pathlib import Path
 
 import make_test_world as M
-from . import firstia, land as L
+from . import build, firstia, land as L, secondil
 
 NAME = "SLF.Mine World"
 FLAT = {"layers": [{"block": "minecraft:bedrock", "height": 1}, {"block": "minecraft:deepslate", "height": 63}, {"block": "minecraft:stone", "height": L.TOWN - 4}, {"block": "minecraft:dirt", "height": 3}, {"block": "minecraft:grass_block", "height": 1}], "biome": "minecraft:plains", "features": False, "lakes": False, "structure_overrides": []}
@@ -27,7 +27,7 @@ def world(piece, out, keep=None):
             for q in ("time set noon", "weather clear", "defaultgamemode creative", f"gamemode creative {S.player}", f"tp {S.player} 0.5 {y + 40} 0.5"): S.cmd(q)
             for x in range(x0, x1, 256):                       # every chunk once, 256 at a time
                 for z in range(z0, z1, 256): q = f"{x} {z} {min(x + 255, x1 - 1)} {min(z + 255, z1 - 1)}"; S.cmd("forceload add " + q); wait(S, x, z, min(x + 255, x1 - 1), min(z + 255, z1 - 1)); S.cmd("forceload remove " + q)
-            if piece.people: people(S, piece, y)
+            if piece.people: people(S, piece)
             print(S.cmd(f"setworldspawn {sx} {y} {sz} 180 0")); S.wait_ticks(20); print(S.cmd("save-all flush")); bad = [l for l in S.read_log().splitlines() if re.search(r"^\[.*(ERROR|WARN)\]", l) and not re.search(r"offline|OFFLINE|SERVER IS|username|hackers|online-mode|moved too|keep up|Ambiguity|yggdrasil", l)]; print("server log:", *(bad[:12] or ["clean"]), sep="\n  ")
         skip = re.compile(r"session\.lock|(^|/)(playerdata|players|stats|advancements)/|_old$")
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
@@ -41,18 +41,21 @@ def world(piece, out, keep=None):
 
 
 def wait(S, *corner):
-    x0, z0, x1, z1 = corner
+    x0, z0, x1, z1 = corner; at = [f"if loaded {x} 70 {z}" for x in sorted({*range(x0, x1 + 1, 16), x1}) for z in sorted({*range(z0, z1 + 1, 16), z1})]; ask = ["execute " + " ".join(at[i:i + 40]) for i in range(0, len(at), 40)]
     for _ in range(200):
         S.wait_ticks(5)
-        if all("passed" in S.cmd(f"execute if loaded {x} 70 {z}") for x in range(x0, x1 + 1, 16) for z in range(z0, z1 + 1, 16)): S.wait_ticks(10); return
+        while ask and "passed" in S.cmd(ask[0]): ask.pop(0)
+        if not ask: S.wait_ticks(10); return
     raise SystemExit(f"chunks not loaded: {corner}")
 
 
-def people(S, piece, y):
-    """The townsfolk, and the marks the pack asks an admin for: Firstia, its inn, the Rampant Forest."""
-    S.cmd("forceload add -128 -96 160 96"); wait(S, -128, -96, 160, 96); at = lambda x, z: int(piece.h[piece.ix(x, z)[::-1]]) + 1; S.cmd("kill @e[tag=slf.npc]")
-    for who, x, z, way in piece.people: S.cmd(f"execute positioned {x}.5 {at(x, z)} {z}.5 rotated {YAW[way]} 0 run function slf:npc/body/{who}")
-    S.cmd("function slf:npc/upkeep"); S.cmd(f"execute positioned 0.5 {y} 0.5 run function slf:area/set/firstia")
-    fx, fz = -300, 60; S.cmd(f"forceload add {fx} {fz}"); wait(S, fx, fz, fx, fz)
-    for name, x, yy, z in (("firstia_inn", -14, y, -22), ("forest", fx, at(fx, fz), fz)): S.cmd(f'summon minecraft:marker {x} {yy} {z} {{Tags:["slf.world_mark"]}}'); S.cmd(f"execute as @e[tag=slf.world_mark] at @s run function slf:wanderer/set_{name}"); S.cmd("kill @e[tag=slf.world_mark]")
-    S.wait_ticks(20); print("people:", S.cmd("execute if entity @e[tag=slf.npc]"), "marks:", S.cmd("data get storage slf:world")); S.cmd("forceload remove all")
+def people(S, piece):
+    """The townsfolk, and the marks the pack asks an admin for: the towns, Firstia's inn, the Rampant Forest."""
+    for t in piece.towns:
+        m = {"firstia": firstia, "secondil": secondil}[t]; q = " ".join(str(v) for v in m.BOX); S.cmd("forceload add " + q); wait(S, *m.BOX); S.cmd("kill @e[tag=slf.npc]") if t == piece.towns[0] else None
+        for who, x, y, z, way in piece.people:
+            if m.BOX[0] <= x <= m.BOX[2] and m.BOX[1] <= z <= m.BOX[3]: S.cmd(f"execute positioned {x}.5 {y} {z}.5 rotated {YAW[way]} 0 run function slf:npc/body/{who}")
+        S.cmd("function slf:npc/upkeep"); x, y, z = (0, L.TOWN + 1, 0) if t == "firstia" else (secondil.MID[0], secondil.BASE + 1, secondil.MID[1]); S.cmd(f"execute positioned {x} {y} {z} run function slf:area/set/{t}"); S.wait_ticks(10); S.cmd("forceload remove " + q)
+    fx, fz = build.FOREST; marks = ([("firstia_inn", -14, L.TOWN + 1, -22)] if "firstia" in piece.towns else []) + ([("forest", fx, piece.forest, fz)] if piece.forest else [])
+    for name, x, y, z in marks: S.cmd(f"forceload add {x} {z}"); wait(S, x, z, x, z); S.cmd(f'summon minecraft:marker {x} {y} {z} {{Tags:["slf.world_mark"]}}'); S.cmd(f"execute as @e[tag=slf.world_mark] at @s run function slf:wanderer/set_{name}"); S.cmd("kill @e[tag=slf.world_mark]"); S.wait_ticks(10)
+    print("people:", len(piece.people), "marks:", S.cmd("data get storage slf:world")); S.cmd("forceload remove all")

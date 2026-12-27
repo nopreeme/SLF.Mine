@@ -94,6 +94,7 @@ class Land:
         F["coast"] = self.at(self.inside("coast", 0, self.coast), wx, wz)                                      # (negative: in the sea)
         F["road"] = np.min([self.at(self.lines("roads", i, p), x, z) for i, p in enumerate(self.roads.values())], axis=0)
 
+        F["gorge"] = np.min([v for v, q in zip(r, self.plan["rivers"]) if "gorge" in q] or [np.full(x.shape, 1e4)], axis=0); rim = max([q.get("gorge", 0) for q in self.plan["rivers"]])
         h = TOWN + 2.5 * noise(x, z, 170, 4, 2) + noise(x, z, 45, 5); rough = smooth(F["forest"] / 160)
         h = h + rough * (4 + 8 * noise(x, z, 120, 6, 3)) + 13 * smooth(F["forest"] / 420) * smooth((-x - 60 * blocks) / (60 * blocks))                 # the forest climbs towards the gorge
         m = np.zeros_like(h)
@@ -102,9 +103,10 @@ class Land:
         m = m * smooth((F["coast"] - 15) / 90); F["mountain"] = m; h = h + m
         wet = smooth((F["marsh"] + 12) / 40) * (1 - smooth(m / 14)); h = h * (1 - wet) + wet * (WATER + 0.4 + 2.2 * noise(x, z, 34, 8, 3)); F["wet"] = wet
         k = smooth((F["lake"] + 10) / 22); h = h * (1 - k) + k * (WATER - 3 - 6 * smooth(F["lake"] / 60))
-        bank = np.maximum(F["river"], 0) * (2.6 + 0.9 * noise(x, z, 18, 9, 2)); h = np.minimum(h, np.where(F["river"] < 0, WATER - 4 + F["river"] * 0.15, WATER - 2 + bank))
+        near = np.hypot(x - b[0], z - b[1]); t = smooth((190 - F["gorge"]) / 150) * (1 - smooth(m / 25)); h = h * (1 - t) + t * (rim + 5 * noise(x, z, 60, 12, 2) * smooth((near - 34) / 60))      # high ground along the gorge, level at the bridge
+        bank = np.maximum(F["river"], 0); bank = np.where(F["gorge"] < F["river"] + 1, np.maximum(bank - 5 * np.clip(noise(x, z, 26, 13, 2), -0.2, 1), 0) * 5 - 2 * noise(x, z, 9, 14), bank * (2.6 + 0.9 * noise(x, z, 18, 9, 2))); h = np.minimum(h, np.where(F["river"] < 0, WATER - 4 + F["river"] * 0.15, WATER - 2 + bank))
         for k, p in self.plan["places"].items():
-            if "clearing" in p: t = smooth((p["clearing"] + 60 - np.hypot(x - self.places[k][0], z - self.places[k][1])) / 90) * smooth((F["river"] - 6) / 25); h = h * (1 - t) + t * (TOWN if k == "firstia" else 84)
+            if "clearing" in p: fade = p.get("fade", 90); t = smooth((p["clearing"] + (fade if "fade" in p else 60) - np.hypot(x - self.places[k][0], z - self.places[k][1])) / fade) * smooth((F["river"] - 6) / 25); h = h * (1 - t) + t * p.get("level", TOWN if k == "firstia" else 84)
         out = F["coast"] + 4 * noise(x, z, 22, 10, 2); t = smooth(out / 70); shore = WATER + 1 - np.where(out < 0, np.minimum(-out * 0.16, 14), 0) + np.clip(out, 0, 40) * 0.05; h = h * t + shore * (1 - t); F["shore"] = out
         F["height"] = h; hgt = np.rint(h).astype(int); F["h"] = hgt
         b = np.full(h.shape, PLAINS); b[F["forest"] > 0] = FOREST; b[F["forest"] > 50 * s] = DEEP; b[wet > 0.5] = MARSH; b[(m > 40)] = PEAKS; b[(F["river"] < 3) | (F["lake"] > 0)] = RIVER; b[out < 14] = BEACH; b[out < -4] = OCEAN; F["biome"] = b

@@ -100,8 +100,8 @@
     "name_color": "#BEF5FF",
     "caption_color": "#DCF6FF",
     "list": {
-      "firstia": {"kind": "town", "name": "Firstia", "caption": "Town of Beginnings", "radius": 48},
-      "secondil": {"kind": "town", "name": "Secondil", "caption": "Gateway to the Diremarsh", "radius": 48},
+      "firstia": {"kind": "town", "name": "Firstia", "caption": "Town of Beginnings", "radius": 80},
+      "secondil": {"kind": "town", "name": "Secondil", "caption": "Gateway to the Diremarsh", "radius": 104},
       "rampant_forest": {
         "kind": "biome",
         "name": "Rampant Forest",

@@ -134,7 +134,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 | Work | Branch |
 |---|---|
 | Quests for Emul, Vysache and Bilac (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
-| World map: plan of the continent, Firstia with the forest's edge and the coast (built); next the way to Secondil | `claude/map-building` |
+| World map: plan of the continent, Firstia, the Rampant Forest, the bridge and Secondil (built); next Diremarsh Waste | `claude/map-building` |
 
 ## Working together
 
