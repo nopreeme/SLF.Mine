@@ -5,8 +5,8 @@ same change that makes or alters a decision**, so that nobody works from old inf
 is in [README.md](README.md), how to add things in [CONTRIBUTING.md](CONTRIBUTING.md), how things should look in
 [STYLE.md](STYLE.md).
 
-This continues the design documents V2–V6 (May 2026). Comments in the pack also mention a V9; where that differs from
-this page, ask.
+This continues the owner's design document **V9**, which comments in the pack refer to. Nearly all of V9 is built; what it
+says about places and story, and what is still missing from it, is below.
 
 ## The idea
 
@@ -25,6 +25,8 @@ themselves are not in the repo.
 - **Travel goes west:** Firstia, Secondil, Thirdrema. From Thirdrema the road splits three ways, and four roads arrive
   in Fifticia.
 - **Towns first:** build the towns as anchor points, then the land between them. First region: Firstia to Thirdrema.
+- **Terrain:** on a grand scale, with WorldPainter (V9). So far it is made by our own generator, [`tools/world`](tools/world/README.md),
+  because WorldPainter can't run where the work is done; the generator can hand its heights to WorldPainter (see "Still open").
 - Terrain details of the Rampant Forest, the Diremarsh and the west coast can follow the maps shown in the anime.
 
 | Road | Area |
@@ -63,10 +65,40 @@ Magnanimous Sanctuary. West of Fifticia the **Severed Sea** leads to the **New L
 The Mud Digger holds the Diremarsh. One version of the map also marks "Triathlon", in the colour used for bosses, south
 of Tenverdt.
 
-**The continent is the corpse of an ancient giant turtle.** Seen from above, its outline is the turtle's: the outlined
+**The continent is the corpse of an ancient giant turtle**, with its head at Fifticia in the west. Seen from above, its
+outline is the turtle's: the outlined
 lands around it (north-west, north-east, south-west, south and south-east) are its limbs, part of the continent. They are
-**important lands with points of interest**, not decoration: keep room for them in every plan and scale. Their names and
-contents are still to come from the owner: don't make them up. The colour legend on the owner's map has no meaning.
+**important lands with points of interest**, but what they are is not decided. Until it is, they are there, **covered in
+fog and closed to players**. Keep room for them in every plan and scale, and don't make up names or contents.
+The colour legend on the owner's map has no meaning.
+
+## The places of the first region
+
+What V9 asks for. Compass directions follow the map: V9's part 6.6 has Firstia north of the forest, but it is to the east.
+
+- **Firstia**, the Town of Origins: a busy frontier town in a rustic, medieval style. Wooden cottages, farmland, many
+  stalls that teach beginners the game, a town guard and walls. Its gates face the forest.
+- **The Rampant Forest** (levels 1–12): a classic beginner forest, peaceful at the edge, with thicker canopy and more
+  dangerous animals further in. Wanderers start somewhere inside. No quest givers. The only way out is the **bridge** to
+  Secondil, held by the Ravenous Snake.
+- **Secondil**, the Crafted City: far more developed, wood and brick on a rising slope, cobbled main streets with stalls,
+  tall stone street lamps at night. An inn (the first stop, near the bridge side), Garren's armour shop, a weapon shop with
+  a blacksmith, a bar, a florist, a western gate towards the marsh. On the hilltop in the middle a **castle**, seen from
+  everywhere, closed for now.
+- **The Diremarsh Waste** (levels 14–22): pale green-grey water, twisted dead trees, low fog, patches of purple algae,
+  reeds taller than a player, always overcast. Mud slows you; rock outcrops and stumps free you, so place them on purpose,
+  above all in the Mud Digger's arena in the far west. Marked ore veins to mine. In the east Tomic's dig site, and deep
+  pools that hum at night. Redcaps at night, also at Secondil's western edge.
+- **Thirdrema**: the capital, where Garren hopes for answers. Not designed yet.
+
+## Open stories
+
+Planted on purpose and not answered in Secondil. Later areas should pay them off:
+
+- **The sigil** on the Redcaps' banner: nobody in Secondil knows it. Garren thinks somebody in Thirdrema might.
+- **The humming** in the marsh's deep pools (Tomic's journal, Old Borric): it leads to the Humming Lich in the Canyon of
+  Ancient Souls.
+- **Who teaches the Redcaps** to forge iron, plan and call for help: the trail leads west.
 
 ## Decided
 
@@ -77,19 +109,26 @@ contents are still to come from the owner: don't make them up. The colour legend
 - **Map scale: 8 blocks to a unit** of `world_map.json`. The continent is about 18,000 x 11,000 blocks; Firstia to Secondil
   is about 5 minutes on foot at base speed, to Thirdrema 10, to Fifticia a bit over an hour. Stats, armour and items make
   it quicker. The world is for a **server**.
-- The land is made by our own generator, [`tools/world`](tools/world/README.md), from the map data.
-- Firstia, the town of beginnings, has a simple low stone wall with timber gates.
-
+- Firstia has much simpler walls than a castle: low field stone with timber gates.
 - **Rabituza's quests** (Emul, Vysache, Bilac) follow who they are in the series: Emul's magic book and carrots, Vysache's
   Vorpal Soul (beat something 20 levels above you), Bilac's Battlehorn Helm "4A". Each can be taken on its own, in any
   order. The series' own scenarios ("Tour of Rabituza", "Invitation from Rabituza", "Rabituza Defensive") are not built.
 
 ## Still open
 
-- **Map:** names and contents of the outer lands; the exact shape of forest, marsh, rivers and mountains in the first
-  region (now a proposal after the anime's maps).
+- **Map:** names and contents of the outer lands (fog until then); whether the terrain stays with our own generator or goes
+  through WorldPainter; the exact shape of forest, marsh, rivers and mountains in the first region (now a proposal after the
+  anime's maps). In that proposal one can still walk round the forest's bridge in the north: to be closed before it is built.
 - How clenching behaves; the five generic skill books; automatic skills for the newer jobs; whether the Splitblade mask
   can be worn.
+
+## In V9, but not built yet
+
+- Garren as a shopkeeper with discounts. "Trusted of Garren" (A Brother's Letter) is remembered, but gives nothing yet.
+- Secondil's weapon shop and its blacksmith, who makes and upgrades weapons from materials; the blacksmith's apprentice.
+- The Solo Killer's Trophy: a title and a rare item for beating the Mud Digger alone.
+- Marked ore veins in the Diremarsh, slow to mine and with low yields.
+- The marsh's look (fog, purple algae, overcast sky) and the towns themselves: only single buildings exist so far.
 
 ## Being worked on
 
