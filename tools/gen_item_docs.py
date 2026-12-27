@@ -34,7 +34,7 @@ QUESTS = {"awaken": "A Pioneer's Awakening", "outskirts": "Clearing the Outskirt
           "tick": "Red Hoods in the Reeds", "journal_item": "The Missing Miner", "camp": "The Missing Herd",
           "book": "Every Magician Needs a Book (Emul)", "soul": "Someone Stronger (Vysache)", "horn": "What It Wants to Be (Bilac)"}
 # Items that are the project's own rather than from Shangri-La Frontier (give command name). Marked * in the tables.
-ORIGINAL = {"rust_saber", "crescent_blade", "goblin_hand_axe", "redcap_axe", "garrens_pickaxe", "reinforced_pickaxe", "basic_iron_helmet", "basic_iron_chestplate", "basic_iron_leggings", "basic_iron_boots", "solo_killers_trophy",
+ORIGINAL = {"rust_saber", "crescent_blade", "goblin_hand_axe", "redcap_axe", "garrens_pickaxe", "reinforced_pickaxe", "silver_pickaxe", "marshcoffin_pickaxe", "basic_iron_helmet", "basic_iron_chestplate", "basic_iron_leggings", "basic_iron_boots", "solo_killers_trophy",
             "plated_vambraces", "guard_cloak", "mud_digger_tooth", "digger_hide", "seiten_memory", "antidote", "health_potion",
             "fresh_baked_bread", "garrens_full_meal", "stew", "strong_ale", "sealed_letter", "antidote_bundle", "tomic_journal",
             "sigil_banner", "wild_herb"}

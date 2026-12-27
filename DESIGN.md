@@ -121,6 +121,9 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   gives little and grows back: 10 minutes for Gray Ore, 20 for silver, 30 for a fossil. The blacksmith to come should ask for
   five or six Gray Ore for a good weapon, as Sunraku is told. Veins stand on rock with free air above; on the map a vein is only
   its marker entity (`slf:ore/place/<kind>`), which puts its own rock there.
+- **Pickaxes**: the series only describes one (brown handle, silver pick, very heavy), which is Garren's. The Reinforced, Silver and
+  Marshcoffin ones are our own designs. They are real iron, diamond and netherite pickaxes underneath, so they mine every vein.
+  How players get the last two is open; the blacksmith to come is the likely place.
 - **The Solo Killer's Trophy** is won once per player. "Alone" means nobody else hit the Mud Digger and it hit nobody else;
   bystanders don't count. The title stands before the player's name.
 
@@ -139,7 +142,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 | Work | Branch |
 |---|---|
-| Shop windows, Garren's shop, the Solo Killer's Trophy, the ore veins and the status window (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
+| Shop windows, Garren's shop, the Solo Killer's Trophy, the ore veins, the pickaxes and the status window (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
 | World map: plan of the continent, then Firstia and the forest's edge | `claude/map-building` |
 
 ## Working together

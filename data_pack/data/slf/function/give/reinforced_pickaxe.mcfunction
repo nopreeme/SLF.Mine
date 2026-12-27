@@ -1,1 +1,1 @@
-give @s minecraft:iron_pickaxe[minecraft:item_name={text:"Iron Pickaxe (Reinforced)",color:"aqua",italic:false},minecraft:enchantments={"minecraft:efficiency":2,"minecraft:unbreaking":2}] 1
+give @s minecraft:iron_pickaxe[minecraft:item_model="slf:reinforced_pickaxe",minecraft:item_name={text:"Iron Pickaxe (Reinforced)",color:"aqua",italic:false},minecraft:enchantments={"minecraft:efficiency":2,"minecraft:unbreaking":2},minecraft:enchantment_glint_override=false] 1

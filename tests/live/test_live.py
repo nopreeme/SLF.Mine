@@ -1898,6 +1898,14 @@ class OreVeins(Base):
                 self.dig(bad); self.assertTrue(self.rock() and self.full()); self.assertFalse(self.dropped("*"))
                 self.dig(good); self.assertFalse(self.rock() or self.full()); self.assertTrue(self.got(f'*[minecraft:item_model="slf:{ore}"]'))
 
+    def test_our_own_pickaxes(self):
+        for name in ("garrens", "reinforced", "silver", "marshcoffin"):
+            for kind in ("gray", "silver", "fossil"):
+                with self.subTest(f"{name} on {kind}"):
+                    S.cmd(f"clear {S.player}"); S.cmd("kill @e[type=minecraft:item]"); self.place(kind); S.as_player(f"function slf:give/{name}_pickaxe")
+                    S.cmd(f"item replace entity {S.player} weapon.mainhand from entity {S.player} hotbar.0"); S.as_player("setblock ~2 ~ ~ air"); self.set("slf.vein_use", 1); S.wait_ticks(3)
+                    self.assertFalse(self.rock() or self.full())
+
     def test_only_mining_empties_it(self):
         """Blown up, taken in creative or never there (a map may hold just the entity): the rock comes back."""
         self.place("silver"); S.as_player("setblock ~2 ~ ~ air"); S.wait_cycle(); S.wait_ticks(3); self.assertTrue(self.rock() and self.full()); self.assertFalse(self.dropped("*"))

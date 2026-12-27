@@ -1,0 +1,1 @@
+give @s minecraft:netherite_pickaxe[minecraft:item_model="slf:marshcoffin_pickaxe",minecraft:item_name={text:"Marshcoffin Pickaxe",color:"aqua"},minecraft:lore=[{text:"A fossil from the marsh, sharp enough to dig up the next one.",color:"gray",italic:true}]] 1

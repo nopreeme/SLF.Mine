@@ -493,6 +493,15 @@ Swamps and mangrove swamps are the Diremarsh.
 
 Silver Ore and Marshcoffin Fossils have no use yet: Secondil's blacksmith will make weapons from them.
 
+Four pickaxes have a look of their own, and all of them work on every vein:
+
+| Pickaxe | As strong as | Where from |
+|---|---|---|
+| Garren's Iron Pickaxe | iron | Given with The Iron Pickaxe |
+| Iron Pickaxe (Reinforced) | iron, Efficiency 2, Unbreaking 2 | Reward for The Missing Miner |
+| Silver Pickaxe | diamond | `/function slf:give/silver_pickaxe` for now |
+| Marshcoffin Pickaxe | netherite, about 6 seconds a vein | `/function slf:give/marshcoffin_pickaxe` for now |
+
 ---
 
 ## Origins

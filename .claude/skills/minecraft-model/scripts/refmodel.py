@@ -247,7 +247,7 @@ def load(path):
     "repaint": [names] forgets the decals on those parts and "add_decals": [...] adds new ones.
     A palette may be "@name", a shared material from palettes.json. A weapon without "unit" and "size" gets the pack's own pixel
     size (STYLE.md): its thickness is then given in texels as well. Without "texels" it is drawn on the grid itself, in texels: x from
-    the middle, y down from the tip. "mirror": true on a part or stroke adds its copy on the other side (x to -x)."""
+    the middle, y down from the tip. "first" (default 0.8) is its size in first person, less for a wide head. "mirror": true on a part or stroke adds its copy on the other side (x to -x)."""
     s = json.loads(Path(path).read_text(encoding="utf-8"))
     if "extends" in s:
         o = load(Path(path).parent / s.pop("extends")); s["palettes"] = {**o["palettes"], **s.get("palettes", {})}; s = {**o, **s}
@@ -267,7 +267,7 @@ def load(path):
         s["grid"] = "texels" not in s; s.setdefault("up", [0, -1]); s["pixel"] = PIXEL; fr = Frame(s)
         if s["grid"]: s["texels"] = fr.H
         s["unit"] = u = round(min(1, 47 / max(fr.W, fr.H)), 4); hand = 1 if s.get("pose") in ("spear", "shield") else 0.85     # 0.85: vanilla's handheld scale
-        s["size"] = [round(16 / PIXEL / 0.9375 / hand / u, 4), round(16 / PIXEL / 0.9375 / hand / u * 0.8, 4)]                     # 0.9375: a player's own scale
+        s["size"] = [round(16 / PIXEL / 0.9375 / hand / u, 4), round(16 / PIXEL / 0.9375 / hand / u * s.get("first", 0.8), 4)]                     # 0.9375: a player's own scale
     return s
 
 
