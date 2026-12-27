@@ -13,7 +13,7 @@ execute if score #lit slf.tmp matches 0 if score @s slf.fist matches 2 run funct
 execute if score #lit slf.tmp matches 0 if score @s slf.fist matches 3 run function slf:fist/show/crimson
 execute if score #lit slf.tmp matches 0 if score @s slf.fist matches 4 run function slf:fist/show/overstrike
 execute if score #lit slf.tmp matches 0 if score @s slf.fist matches 5 run function slf:fist/show/daybreak
-execute if score @s slf.fist matches 5 as @e[type=#slf:fist_shots,distance=..4,tag=!slf.fist_back] at @s run function slf:fist/deflect
+execute if score @s slf.fist matches 5 run function slf:fist/guard
 execute if score @s slf.fist matches 1 anchored eyes positioned ^-0.54 ^-0.27 ^0.8 run particle minecraft:dust_color_transition{from_color:16738848,to_color:16757575,scale:0.45} ~ ~ ~ 0.05 0.05 0.05 0 2 normal @s
 execute if score @s slf.fist matches 1 anchored eyes positioned ^0.54 ^-0.27 ^0.8 run particle minecraft:dust_color_transition{from_color:16738848,to_color:16757575,scale:0.45} ~ ~ ~ 0.05 0.05 0.05 0 1 normal @s
 execute if score @s slf.fist matches 1 rotated ~ 0 positioned ^-0.36 ^1.05 ^0.05 run particle minecraft:dust_color_transition{from_color:16738848,to_color:16757575,scale:0.8} ~ ~ ~ 0.1 0.12 0.1 0 1 normal @a[distance=1..]

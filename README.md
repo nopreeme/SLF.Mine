@@ -194,7 +194,7 @@ gain 1 attack damage every 12 levels. The Monk's art is to call colours onto the
 | **Black** | Monk | 10 | +5 attack damage for 6 s. A punch within a second of calling it gets +5 more |
 | **Flame Crimson** | Monk | – | Red and Black together: +7 attack damage, +4 armour for 10 s, and it sets the enemy alight |
 | **Dark Overstrike** | Monk Soldier | 30 | +16 attack damage for one punch within 8 s, and 6 damage to everything close by. It costs a lot of STM and leaves you slow and weak for 4 s |
-| **Daybreak** | Warrior Monk | 20 | +3 attack damage for 6 s; arrows and other shots fly back at whoever sent them |
+| **Daybreak** | Warrior Monk | 20 | +3 attack damage for 10 s. Punch an arrow or another shot just as it reaches you, and it flies back at whoever sent it |
 
 - **Sneak twice quickly with an empty hand** to call the chosen colour (Red at first). Do it again while Red or Black burns to add
   the other one

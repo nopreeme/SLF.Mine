@@ -8,3 +8,4 @@ scoreboard objectives add slf.fist_pick dummy
 scoreboard objectives add slf.fist_lv dummy
 scoreboard objectives add slf.fist_own dummy
 scoreboard objectives add slf.fist_seen dummy
+scoreboard objectives add slf.fist_parry dummy

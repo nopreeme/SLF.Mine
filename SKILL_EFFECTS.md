@@ -22,7 +22,7 @@ Bonuses are permanent while you hold the skill and stack with each other, with s
 | Chant Memorization | +20 max mana |
 | Crash Upper | +0.5 attack knockback |
 | Dark Overstrike | Spirit Fist of three colours: one enormous blow, then you are worn out |
-| Daybreak | Spirit Fist of three colours: throws arrows and other shots back at whoever sent them |
+| Daybreak | Spirit Fist of three colours: punch an arrow or another shot as it reaches you and it flies back at whoever sent it |
 | Fatal Sting | +2 attack damage |
 | Dirty Sword | +1 attack damage |
 | Dual Impact | +0.3 attack speed |

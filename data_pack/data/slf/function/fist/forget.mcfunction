@@ -9,3 +9,4 @@ scoreboard players reset @s slf.fist_p
 scoreboard players reset @s slf.fist_gap
 scoreboard players reset @s slf.fist_pick
 scoreboard players reset @s slf.fist_lv
+scoreboard players reset @s slf.fist_parry

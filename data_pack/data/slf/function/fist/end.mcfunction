@@ -6,5 +6,6 @@ scoreboard players set @s slf.fist_p 0
 attribute @s minecraft:attack_damage modifier remove slf:fist/attack
 attribute @s minecraft:armor modifier remove slf:fist/armor
 attribute @s minecraft:attack_damage modifier remove slf:fist/perfect
+scoreboard players set @s slf.fist_parry 0
 function slf:fist/dark
 playsound minecraft:block.fire.extinguish player @s ~ ~ ~ 0.3 0.8

@@ -533,12 +533,17 @@ class SpiritFist(Base):
         near = float(re.search(r"([\d.]+)f", S.cmd("data get entity @e[tag=slf.husk4,limit=1] Health")).group(1)); self.assertLess(near, 16)
         self.assertEqual(S.score("slf.fist"), 0); self.assertIn("minecraft:slowness", S.cmd(f"data get entity {S.player} active_effects"))
 
-    def test_daybreak_throws_arrows_back(self):
+    def test_daybreak_a_punched_arrow_flies_back(self):
         self.monk("monk_soldier", "warrior_monk"); S.platform(); S.as_player("trigger slf.menu set 15"); S.wait_ticks(4); self.assertEqual(S.score("slf.fist"), 5)
-        S.as_player('summon minecraft:arrow ~3.5 ~1 ~ {Motion:[-0.4,0.0,0.0],NoGravity:1b,Tags:["slf.test","slf.arrow"]}'); S.wait_ticks(4)
-        self.assertGreater(float(re.search(r"(-?[\d.]+)d", S.cmd("data get entity @e[tag=slf.arrow,limit=1] Motion[0]")).group(1)), 0.2)
-        S.as_player('summon minecraft:arrow ~2 ~0.1 ~2 {Motion:[0.0,-1.0,0.0],Tags:["slf.test","slf.stuck"]}'); S.cmd("tag @e[tag=slf.stuck] add slf.fist_back"); S.wait_ticks(6)
-        S.cmd("tag @e[tag=slf.stuck] remove slf.fist_back"); S.wait_ticks(4); self.assertNotIn("slf.fist_back", S.cmd("data get entity @e[tag=slf.stuck,limit=1] Tags"))      # one stuck in the ground is left alone
+        arrow = lambda speed: S.as_player(f'summon minecraft:arrow ~ ~1.5 ~6 {{Motion:[0.0,0.0,{-speed}],NoGravity:1b,Tags:["slf.test","slf.arrow"]}}')
+        flight = lambda: float(re.findall(r"(-?[\d.]+(?:E-?\d+)?)d", S.cmd("data get entity @e[tag=slf.arrow,limit=1] Motion"))[2])
+        self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.fist_guard]"))                                  # nothing in the way of ordinary punches
+        arrow(0.1); S.wait_ticks(12); self.assertLess(flight(), 0)                                                   # in reach, but not punched: it keeps coming
+        S.bot.attack(S.entity_uuid("@e[tag=slf.fist_guard,limit=1]")); S.wait_ticks(4); self.assertGreater(flight(), 0.05)
+        S.cmd("kill @e[tag=slf.arrow]"); S.wait_ticks(5)
+        self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.fist_guard]"))
+        S.wait_ticks(10); S.cmd(f"effect clear {S.player}"); S.cmd(f"effect give {S.player} minecraft:instant_health 1 4 true"); S.wait_ticks(3)
+        arrow(1.0); S.wait_ticks(12); self.assertLess(float(re.search(r"([\d.]+)f", S.cmd(f"data get entity {S.player} Health")).group(1)), 20)      # what isn't punched hits
 
     def test_weapons_do_nothing_in_a_monks_hands(self):
         self.monk(); bare = S.attribute("attack_damage")
