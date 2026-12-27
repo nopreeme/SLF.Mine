@@ -19,8 +19,7 @@ ITEM_DEFS = RP / "minecraft" / "items"
 SLF_ITEM_DEFS = RP / "slf" / "items"          # item_model definitions (mob gear: goblin head, goblin axe)
 MODELS = RP / "slf" / "models" / "item"
 TEXTURES = RP / "slf" / "textures" / "item"
-WEAPONS_MODELS = ROOT / "weapons" / "java_out" / "SLF_Weapons_ResourcePack" / "assets" / "slf" / "models" / "item"
-MODEL_DIRS = [MODELS, WEAPONS_MODELS]   # both resource packs in this repo
+MODEL_DIRS = [MODELS]
 
 
 def load(path): return json.loads(path.read_text(encoding="utf-8"))
@@ -80,12 +79,11 @@ class TestItemDefinitions(unittest.TestCase):
                 self.assertTrue(ref.startswith("slf:item/") and (MODELS / (ref[9:] + ".json")).exists(), f"{f.name}: model {ref} does not exist")
 
     def test_every_item_model_the_datapack_uses_exists(self):
-        """item_model "slf:x" needs assets/slf/items/x.json in one of the resource packs, or the item shows as missing."""
-        weapons_defs = ROOT / "weapons" / "java_out" / "SLF_Weapons_ResourcePack" / "assets" / "slf" / "items"
+        """item_model "slf:x" needs assets/slf/items/x.json or the item shows as missing."""
         missing = []
         for f in DP.rglob("*.mcfunction"):
             for name in re.findall(r'item_model"?\s*[:=]\s*"slf:([a-z0-9_/]+)"', f.read_text(encoding="utf-8")):
-                if not (SLF_ITEM_DEFS / f"{name}.json").exists() and not (weapons_defs / f"{name}.json").exists():
+                if not (SLF_ITEM_DEFS / f"{name}.json").exists():
                     missing.append(f"slf:{name} ({f.relative_to(DP).as_posix()})")
         self.assertEqual(sorted(set(missing)), [])
 

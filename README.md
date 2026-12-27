@@ -44,10 +44,8 @@ The packs are for **Minecraft Java 26.2** only (they do not load on 1.21.x). Bot
 |---|---|---|
 | Resource pack | `resource_pack/` | `.minecraft/resourcepacks/`, then enable it in **Options → Resource Packs** |
 | Data pack | `data_pack/` | `<world>/datapacks/`, then run `/reload` |
-| 3D weapons (optional) | `weapons/java_out/SLF_Weapons_ResourcePack/` and `SLF_Weapons_Datapack/` | the same two places |
 
-The 3D weapons are a separate pair of packs that load alongside the main ones; see [weapons/README.md](weapons/README.md).
-Install them if you want the Vorpal Choppers and the Starter Iron Dagger to show their models.
+The 3D weapons used to be a separate pair of packs (`SLF_Weapons`). They are part of the main packs now: remove the old ones.
 
 Worlds using the packs open normally: nothing here uses world generation, so Minecraft does not show its
 "experimental settings" warning.
@@ -195,6 +193,7 @@ gain 1 attack damage every 12 levels. The Monk's art is to call colours onto the
 | **Flame Crimson** | Monk | – | Red and Black together: +7 attack damage, +4 armour for 10 s, and it sets the enemy alight |
 | **Dark Overstrike** | Monk Soldier | 30 | +16 attack damage for one punch within 8 s, and 6 damage to everything close by. It costs a lot of STM and leaves you slow and weak for 4 s |
 | **Daybreak** | Warrior Monk | 20 | +3 attack damage for 10 s. Punch an arrow or another shot just as it reaches you, and it flies back at whoever sent it |
+| **Baby Blue Smash** | Warrior Monk | 25 | A leaping finisher: you jump higher, and one punch within 8 s gets +6 attack damage, or +16 if you land it from the air |
 
 - **Sneak twice quickly with an empty hand** to call the chosen colour (Red at first). Do it again while Red or Black burns to add
   the other one
@@ -422,7 +421,7 @@ coordinates.
 | Quest | From | What you do | Reward |
 |---|---|---|---|
 | A Pioneer's Awakening | Town Elder | Talk to the Local Alchemist, then gather 5 **Wild Herbs** (from cutting grass and ferns) | 50 EXP, 3 Basic Health Potions |
-| Clearing the Outskirts | Guard Captain | Defeat 5 Goblins | 100 EXP, Starter Iron Dagger, 20 Mahni |
+| Clearing the Outskirts | Guard Captain | Defeat 5 Goblins | 100 EXP, Iron Dagger, 20 Mahni |
 | The Brute Threat | Guard Captain | Defeat 2 Orcs | 150 EXP, Beginner Leather Chestplate, 40 Mahni |
 
 ### Firstia — main quests
@@ -581,10 +580,21 @@ The **Wanderer** is hard mode — the path Sunraku chose — and cannot be undon
 
 **[ITEMS.md](ITEMS.md)** lists every item with its icon, stats, description, where it comes from (drop
 chances, quest rewards, shop prices) and its give command. It is generated from the packs, so it is always current.
-It also marks the 22 items that nothing in survival gives yet.
+It also marks the 34 items that nothing in survival gives yet.
 
-The **3D weapons pack** has 28 weapons with 3D held models and flat inventory icons, including paired weapons and a
-shield that raises when blocking. See [weapons/README.md](weapons/README.md).
+Every weapon has a 3D model in the hand and a drawn icon in the inventory, and one of six **rarities**, which gives its tooltip a
+frame, a badge and a name colour. Paired weapons are two items, one for each hand.
+
+| Rarity | Weapons |
+|---|---|
+| **Common** | Iron Sword, Iron Dagger, Iron Hammer, Wood Staff, Fossil Rod, Wood Shield, Rust Saber, Goblin Hand Axe |
+| **Uncommon** | Marsh Daggers, Mercenary Twinblades, Redcap Iron Axe, Crescent Blade; the Reinforced and Silver Pickaxes |
+| **Rare** | Vorpal Choppers, Ravenous Serpent Spear, Super Cat-Teaser, Vorpal Sledge, Giant-Killing Skewer; the Marshcoffin Pickaxe |
+| **Epic** | Togetsu, Ducusram, Empire Bee Twin, General Dullahan's Decapitator, Blue Predator, Slaughter Bringer, Zanbaralia |
+| **Legendary** | Whalelore, Gilta Brille, Dis Pater, Flame General's Decapitator |
+| **Unique** | Wethermon's Blade, Antinomy, Holy Spear Caledfwlch. Only for gear tied to the Colossi and for what the series itself calls a unique weapon |
+
+All numbers are in one list, `tools/weapons.json`; run `tools/gen_weapons.py` after changing it.
 
 **[STYLE.md](STYLE.md)** is the style guide: pixel size, colours, movement and effects for anything new.
 
@@ -633,7 +643,6 @@ get the new bodies by themselves.
 /function slf:mob/boss/<boss>/spawn    ravenous_snake, mud_digger, lycagon, ctarnidd,
                                        siegwurm, wethermon
 /function slf:give/<item>              any item (tab completion lists them)
-/function slf:weapons/give/<weapon>    a 3D weapon (weapons pack)
 ```
 
 Set a monster's level first with `/scoreboard players set #spawn_lv slf.mob_level <level>`.
@@ -715,7 +724,7 @@ the pack has its own biomes: choose "I Know What I'm Doing!".
 
 | Row | What it does |
 |---|---|
-| Items | Kits of weapons, armour, skill books and materials; the 3D weapons; clear inventory |
+| Items | Kits of weapons (Common to Rare, Epic to Unique), armour, skill books and materials; clear inventory |
 | Class | One button per class: resets you, then grants the whole lineage at the level it needs |
 | Level | Set your level, jump to 99 (99 Extend), +1,000 EXP, record a boss kill |
 | Stats | +10 points, every stat to 20 or 0, fill mana |
@@ -742,7 +751,6 @@ scoreboard reference.
 |---|---|
 | `data_pack/` | The game logic, all in `data/slf/` (`function/`, `advancement/`, `loot_table/`, `tags/`) |
 | `resource_pack/` | Models, textures and names |
-| `weapons/` | The 3D weapons packs and the scripts that build them |
 | `tools/` | Generators (below) |
 | `tests/` | File checks, and `tests/live/` for tests on a real server |
 
@@ -758,7 +766,8 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_mob_models.py` | Mob bodies and heads, and the newer item icons |
 | `tools/gen_mob_anim.py` | Smooth mob movement (`mob/rig`), from the `"rig"` part of a mob's file in `tools/ref_models`. Goblins, Redcaps, orcs, the Mud Digger, the Ravenous Snake, Lycagon, Wethermon, Ctarnidd and Siegwurm |
 | `tools/gen_effects.py` | Attack effects (`slf:fx/*`): warning rings, cracks, shock waves, splashes, poison pools, lightning, wind, claws |
-| `tools/gen_weapon_models.py` | The main pack's weapons: 3D in the hand, an icon in the inventory |
+| `tools/gen_weapons.py` | The weapons from `tools/weapons.json`: rarity, damage, speed, wear and text (`slf:give/*`, drops), and the rarity frames |
+| `tools/gen_weapon_models.py` | How those weapons look: 3D in the hand, an icon in the inventory |
 | `tools/ref_models/*.json` | Every weapon, mob and armour set drawn for the packs, from reference art where there is any. Baked by the `minecraft-model` skill (`.claude/skills/minecraft-model/SKILL.md`) into `tools/ref_models/baked`, where the generators above and below pick them up |
 | `tools/gen_skill_passives.py` | Skill bonuses and `SKILL_EFFECTS.md` |
 | `tools/gen_item_textures.py` | The flat item textures (placeholders: hand-made pixel art is very welcome) |
@@ -776,7 +785,6 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_test_world.py` | The full test world (`slf:test/world/*`): run it again after adding buildings, blocks, armour or items |
 | `tools/make_test_world.py` | That world as a zip for singleplayer, with the packs inside |
 | `tools/gen_armor.py` | Worn armour: equipment assets, worn textures and icons, from the finished art in `tools/ref_models/baked`. New armour also needs `gen_showcase.py` re-run; `tools/render_armor_preview.py <set> out.png` draws a player wearing a set |
-| `weapons/tools/java_build.py` | Everything under `weapons/java_out/` |
 
 ### Tests
 

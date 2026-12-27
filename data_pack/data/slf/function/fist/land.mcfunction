@@ -12,5 +12,8 @@ execute if score @p[tag=slf.fist_me] slf.fist matches 2 if score @p[tag=slf.fist
 execute if score @p[tag=slf.fist_me] slf.fist matches 2 if score @p[tag=slf.fist_me] slf.fist_p matches 1.. run playsound minecraft:item.mace.smash_ground player @a ~ ~ ~ 0.7 1.5
 execute if score @p[tag=slf.fist_me] slf.fist matches 2 unless score @p[tag=slf.fist_me] slf.fist_p matches 1.. rotated as @p[tag=slf.fist_me] rotated ~ 0 anchored eyes positioned ^ ^-0.35 ^-0.5 run function slf:fx/fist_black
 execute if score @p[tag=slf.fist_me] slf.fist matches 2 run playsound minecraft:entity.player.attack.crit player @a ~ ~ ~ 0.8 0.6
+execute if score @p[tag=slf.fist_me] slf.fist matches 6 if score #air slf.tmp matches 1 rotated as @p[tag=slf.fist_me] rotated ~ 0 anchored eyes positioned ^ ^-0.35 ^-0.5 run function slf:fx/fist_smash_air
+execute if score @p[tag=slf.fist_me] slf.fist matches 6 unless score #air slf.tmp matches 1 rotated as @p[tag=slf.fist_me] rotated ~ 0 anchored eyes positioned ^ ^-0.35 ^-0.5 run function slf:fx/fist_smash
+execute if score @p[tag=slf.fist_me] slf.fist matches 6 run playsound minecraft:item.mace.smash_air player @a ~ ~ ~ 0.8 1.3
 execute if score @p[tag=slf.fist_me] slf.fist matches 3 run data modify entity @s Fire set value 60s
 execute if score @p[tag=slf.fist_me] slf.fist matches 4 run tag @s add slf.fist_struck

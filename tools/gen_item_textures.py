@@ -427,7 +427,6 @@ def accent(h, s, v): return {"a": rgb(h - 12, s * 1.05, v * 0.45), "b": rgb(h, s
 STEEL, GOLD, BONE = (215, 0.22, 0.86), (44, 0.78, 0.98), (42, 0.20, 0.93)
 ITEMS = {
     # ---- weapons
-    "mercenary_twin_blades_icon": ("sword",  (214, 0.10, 0.90), (28, 0.55, 0.42), (0, 0.0, 1.0)),
     # ---- armour
     "helm_battlehorn":          ("horned_helm", STEEL, BONE, (0, 0, 1)),
     "helm_lacedaemon":          ("helmet",     (30, 0.62, 0.78), (355, 0.74, 0.70), (0, 0, 1)),

@@ -138,14 +138,21 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 - **Pickaxes**: the series only describes one (brown handle, silver pick, very heavy), which is Garren's. The Reinforced, Silver and
   Marshcoffin ones are our own designs. They are real iron, diamond and netherite pickaxes underneath, so they mine every vein.
   The forgemaster makes the last two, from Silver Ore and from Marshcoffin Fossils.
-- **Spirit Fist** (`tools/gen_spirit_fist.py`) is the Monk's art, as Oikatzo uses it: naming colours sets the fists on fire. Red, Black, Flame
-  Crimson (both), Dark Overstrike (red, blue, yellow) and Daybreak (yellow, red, light purple) come from the
-  series as the fan wiki (page "Kei Uomi") describes it: what each boosts, the colours, the stamina Dark Overstrike costs, and Daybreak's
-  punch that sends a shot back. Ours are the numbers and times, which job teaches which, the second after Black in which a punch counts
-  as perfect, Flame Crimson's fire, and Dark Overstrike's shock and the weakness after it. The game can't hear a player call out, so
-  sneaking twice stands for it. As in the series,
-  Monks can't use weapons. The series also bars them from equipment; ours may still wear armour, because so many quests give it.
-  Left for later: Baby Blue Smash (blue, white, green; its effect was never explained), and the tandem and alchemic fists.
+- **Weapons** are one pack and one list, `tools/weapons.json` (the separate 3D weapons pack is gone; its old cube models are in the git
+  history). Six rarities: Common, Uncommon, Rare, Epic, Legendary, and Unique for gear tied to the Colossi and for
+  what the series itself calls a unique weapon (Antinomy, and Hero Weapons like Caledfwlch). The tooltip frames and
+  badges come from MCGUI Maker's art. Rarities and numbers are ours: the series has neither, though it calls Gilta Brille and
+  Dis Pater "Re-Legacy" gear (both Legendary here). A target can only be hurt twice a second,
+  so what counts is damage x speed, with speed above 2 counted as 2: about 6 to 10 for Common, 10 to 12 Uncommon, 11 to 14 Rare,
+  15 to 16 Epic, 17 to 20 Legendary, 17 to 22 Unique; heavy weapons sit lower, because they hit hard at once. Paired weapons are two items.
+- **Spirit Fist** (`tools/gen_spirit_fist.py`) is the Monk's art, as Oikatzo uses it: naming colours sets the fists on fire. Red,
+  Black, Flame Crimson (both), Dark Overstrike (red, blue, yellow), Daybreak (yellow, red, light purple) and Baby Blue Smash (blue,
+  white, green) come from the series as the fan wiki (page "Kei Uomi") describes it: what each boosts, the colours, the stamina Dark
+  Overstrike costs, Daybreak's punch that sends a shot back, and Baby Blue Smash as the leap that finishes Slash Shadow (page
+  "Wolfgang vs. Schwarz Vulf"). Ours are the numbers and times, which job teaches which, the second after Black in which a punch
+  counts as perfect, Flame Crimson's fire, and Dark Overstrike's shock and the weakness after it. The game can't hear a player call
+  out, so sneaking twice stands for it. As in the series, Monks can't use weapons. The series also bars them from equipment; ours
+  may still wear armour, because so many quests give it. Left for later: the tandem and alchemic fists.
 - **The forgemaster** (`slf:npc/place/forgemaster`) is Secondil's blacksmith, after the anime's episode 2: grey hair combed back, a
   beard along the jaw, cream shirt, blue-grey apron, a big stone-grey hammer. He has no name in the series, so he has none here. He
   serves everyone from the start. One window, two tabs: ready-made weapons for Mahni (the stock from the anime that we have models

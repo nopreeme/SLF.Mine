@@ -57,6 +57,7 @@
       "fist_crimson": {"_about": "Red and Black together", "icon": "none", "color": "#FF4A5C", "parts": ["Flame Crimson"], "reserve": "Flame Crimson"},
       "fist_overstrike": {"_about": "Red, Blue and Yellow", "icon": "none", "color": "#9FA4FF", "parts": ["Dark Overstrike"], "reserve": "Dark Overstrike"},
       "fist_daybreak": {"_about": "Yellow, Red and Light Purple", "icon": "none", "color": "#FFC86A", "parts": ["Daybreak"], "reserve": "Daybreak"},
+      "fist_smash": {"_about": "Blue, White and Green", "icon": "none", "color": "#A2E4F2", "parts": ["Baby Blue Smash"], "reserve": "Baby Blue Smash"},
       "fist_mana": {"_about": "A colour called without the mana for it", "icon": "none", "color": "#6FA8FF", "parts": ["Not enough mana"], "reserve": "Not enough mana"},
       "fist_bare": {"_about": "A Monk takes up a weapon", "icon": "none", "color": "#C9C1B6", "parts": ["Monks fight bare-handed"], "reserve": "Monks fight bare-handed"},
       "vein_pick": {"_about": "Ore vein broken without a pickaxe", "icon": "none", "color": "#C9C1B6", "parts": ["You need a pickaxe"], "reserve": "You need a pickaxe"},

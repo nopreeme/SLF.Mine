@@ -23,16 +23,46 @@
                 "minecraft:item_model": "slf:goblin_axe",
                 "minecraft:item_name": {
                   "text": "Goblin Hand Axe",
-                  "color": "white",
+                  "color": "#E4E8F0",
                   "italic": false
                 },
                 "minecraft:lore": [
+                  {
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
                   {
                     "text": "A crude stone axe lashed to a stick. Every goblin carries one.",
                     "color": "gray",
                     "italic": true
                   }
-                ]
+                ],
+                "minecraft:tooltip_style": "slf:common",
+                "minecraft:attribute_modifiers": [
+                  {
+                    "type": "minecraft:attack_damage",
+                    "id": "minecraft:base_attack_damage",
+                    "amount": 6,
+                    "operation": "add_value",
+                    "slot": "mainhand"
+                  },
+                  {
+                    "type": "minecraft:attack_speed",
+                    "id": "minecraft:base_attack_speed",
+                    "amount": -3.1,
+                    "operation": "add_value",
+                    "slot": "mainhand"
+                  }
+                ],
+                "minecraft:max_damage": 131,
+                "minecraft:custom_data": {
+                  "slf": {
+                    "weapon": "goblin_hand_axe",
+                    "rarity": "common"
+                  }
+                }
               }
             }
           ]

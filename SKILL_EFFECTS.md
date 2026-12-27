@@ -12,6 +12,7 @@ Bonuses are permanent while you hold the skill and stack with each other, with s
 | Analyze Legacy | +2 luck |
 | Assassin Pierce | +0.5 attack damage, +0.2 sneaking speed |
 | Asura Kagura | +2 armour, +1 attack damage |
+| Baby Blue Smash | Spirit Fist of three colours: a leaping finisher, one punch that lands far harder from the air |
 | Big Tantrum | Toggled from the menu: you glow and monsters within 48 blocks come for you |
 | Bloodburn Burst | +0.5 attack damage, −50% time spent on fire |
 | Accel | Haste I–II while sprinting |

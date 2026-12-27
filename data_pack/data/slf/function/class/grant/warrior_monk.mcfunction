@@ -7,4 +7,5 @@ tag @s add slf.skill.hand_of_fortune
 tag @s add slf.skill.kings_silver_arm
 tag @s add slf.skill.hundred_sounding
 tag @s add slf.skill.daybreak
+tag @s add slf.skill.baby_blue_smash
 tellraw @s {"text":"You have become a Warrior Monk.","color":"dark_purple","bold":true}

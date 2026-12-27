@@ -1,0 +1,15 @@
+{
+ "condition": "minecraft:entity_properties",
+ "entity": "this",
+ "predicate": {
+  "minecraft:flags": {
+   "is_on_ground": false,
+   "is_flying": false
+  },
+  "minecraft:movement": {
+   "y": {
+    "max": -1.0
+   }
+  }
+ }
+}

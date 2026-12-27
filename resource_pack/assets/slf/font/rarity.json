@@ -1,0 +1,58 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "slf:font/rarity/common.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue000"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/rarity/uncommon.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue001"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/rarity/rare.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue002"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/rarity/epic.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue003"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/rarity/legendary.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue004"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/rarity/unique.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue005"
+   ]
+  }
+ ]
+}

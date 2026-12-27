@@ -47,7 +47,7 @@ class RefModels(unittest.TestCase):
         import refmodel
         for n in WEAPONS:
             spec = refmodel.load(SPECS / f"{n}.json")
-            if spec.get("pose") == "shield": continue                                   # java_build.py gives it the vanilla shield's size
+            if spec.get("pose") == "shield": continue                                   # gen_weapon_models.py gives it the vanilla shield's size
             scale = json.loads((BAKED / f"{n}.json").read_text())["display"]["thirdperson_righthand"]["scale"][0]
             self.assertAlmostEqual(16 / (spec["unit"] * scale * 0.9375), 32, delta=7 if n == "ravenous_serpent_spear" else 0.2, msg=n)
 
@@ -86,12 +86,11 @@ class InThePack(unittest.TestCase):
             self.assertLessEqual(faces() + 7 * faces("ctarnidd_ten", "ctarnidd_end"), {"ctarnidd": 1250, "siegwurm": 1100}.get(mob, 850), mob)
 
     def test_the_pack_has_the_baked_textures(self):
-        rp, wp = ROOT / "resource_pack/assets/slf/textures", ROOT / "weapons/java_out/SLF_Weapons_ResourcePack/assets/slf/textures/item"
+        import sys; sys.path.insert(0, str(ROOT / "tools")); import gen_weapon_models as W; rp = ROOT / "resource_pack/assets/slf/textures"; made = {art: n for n, art in {**W.CMD, **W.ITEMS}.items()}
         for baked, used in (*((n, rp / f"item/{n}.png") for n in MOBS), ("nimbus_fist", rp / "item/fx/nimbus_fist.png"), ("goblin_axe", rp / "item/goblin_axe_in_hand.png"),
                             ("ravenous_serpent_spear", rp / "item/ravenous_serpent_spear_in_hand.png"),
                             ("splitblade_humanoid", rp / "entity/equipment/humanoid/splitblade.png"),
-                            *((n, rp / "item" / f"{n}.png") for n in WEAPONS if n.endswith("_pickaxe")),
-                            *((n, wp / f"{n}.png") for n in WEAPONS if not n.endswith("_pickaxe") and n not in ("goblin_axe", "redcap_axe", "ravenous_serpent_spear"))):
+                            *((n, rp / "item" / f"{made[n]}.png") for n in WEAPONS if n not in ("goblin_axe", "ravenous_serpent_spear"))):
             self.assertTrue(same(Image.open(BAKED / f"{baked}.png"), Image.open(used)), f"{baked}: run its generator")
 
 

@@ -52,7 +52,7 @@ class TestTestWorld(unittest.TestCase):
     def test_the_worlds_resource_pack(self):
         z = zipfile.ZipFile(io.BytesIO(M.resources())); names = z.namelist(); self.assertEqual(len(names), len(set(names)))
         self.assertEqual(json.loads(z.read("pack.mcmeta")), json.loads((ROOT / "resource_pack" / "pack.mcmeta").read_text(encoding="utf-8")))
-        for d in (ROOT / "resource_pack", M.WEAPONS / "SLF_Weapons_ResourcePack"):
+        for d in (ROOT / "resource_pack",):
             self.assertEqual([p for p in d.rglob("assets/**/*") if p.is_file() and p.relative_to(d).as_posix() not in names], [])
 
 

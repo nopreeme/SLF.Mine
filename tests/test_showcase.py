@@ -14,12 +14,11 @@ sys.path.insert(0, str(ROOT / "tools"))
 import gen_showcase as gs  # noqa: E402
 
 FN = ROOT / "data_pack" / "data" / "slf" / "function"
-WEAPONS = ROOT / "weapons" / "java_out" / "SLF_Weapons_Datapack" / "data" / "slf" / "function"
 
 
 def _function_exists(ref: str) -> bool:
     path = ref.split(":", 1)[1] + ".mcfunction"
-    return (FN / path).exists() or (WEAPONS / path).exists()
+    return (FN / path).exists()
 
 
 class TestGenerated(unittest.TestCase):
@@ -38,7 +37,7 @@ class TestContents(unittest.TestCase):
         cls.text = "\n".join(data.decode("utf-8") for data in cls.files.values())
 
     def test_every_give_command_is_shown(self):
-        gives = sorted((FN / "give").glob("*.mcfunction")) + sorted((WEAPONS / "weapons" / "give").glob("*.mcfunction"))
+        gives = sorted((FN / "give").glob("*.mcfunction"))
         specs = [gs.give_spec(line) for p in gives for line in p.read_text(encoding="utf-8").splitlines()
                  if line.startswith("give ")]
         self.assertTrue(specs and all(specs), "a give command could not be read")

@@ -10,12 +10,12 @@ tests/test_test_suite.py fails while ITEMS.md is out of date.
 import json, re
 from pathlib import Path
 
+import gen_weapons
+
 ROOT = Path(__file__).resolve().parent.parent
 DP = ROOT / "data_pack" / "data" / "slf"
 GIVE = DP / "function" / "give"
 RP = ROOT / "resource_pack" / "assets"
-WEAPONS_DP = ROOT / "weapons" / "java_out" / "SLF_Weapons_Datapack" / "data" / "slf" / "function" / "weapons" / "give"
-WEAPONS_RP = ROOT / "weapons" / "java_out" / "SLF_Weapons_ResourcePack" / "assets"
 LANG = json.loads((RP / "slf" / "lang" / "en_us.json").read_text(encoding="utf-8"))
 OUT = ROOT / "ITEMS.md"
 
@@ -39,14 +39,9 @@ ORIGINAL = {"rust_saber", "crescent_blade", "goblin_hand_axe", "redcap_axe", "ga
             "fresh_baked_bread", "garrens_full_meal", "stew", "strong_ale", "sealed_letter", "antidote_bundle", "tomic_journal",
             "sigil_banner", "wild_herb"}
 # Weapons that evolve or were reforged in the series (give command name -> note)
-EVOLVES = {"togetsu_waxing": "Evolves into Whalelore", "togetsu_waning": "Evolves into Whalelore", "togetsu_waning_v2": "Evolves into Whalelore",
-           "togetsu": "Evolves into Whalelore", "whalelore_goldsheen": "Togetsu, evolved", "whalelore_netherlight": "Togetsu, evolved",
-           "whalelore": "Togetsu, evolved", "marsh_dagger": "Evolves into Ducusram", "ducusram": "Marsh Daggers, evolved",
-           "flame_decapitator": "General Dullahan's Decapitator, reforged"}
-# A 3D-pack weapon that is the same weapon as a main-pack item: listed once, with both give commands
-SAME_WEAPON = {"crescent_blade": "crescent_blade", "gilta_brille": "gilta_brille", "rust_saber": "rust_saber", "wethermon_katana": "wethermon_katana",
-               **{n: n for n in ("iron_sword", "iron_dagger", "iron_hammer", "wood_staff", "wood_shield", "fossil_rod", "marsh_dagger")},
-               "mercenary_blade": "mercenary_twin_blades_v1", "togetsu": "togetsu_waxing", "whalelore": "whalelore_goldsheen"}
+EVOLVES = {"togetsu_waxing": "Evolves into Whalelore", "togetsu_waning": "Evolves into Whalelore",
+           "whalelore_goldsheen": "Togetsu, evolved", "whalelore_netherlight": "Togetsu, evolved",
+           "marsh_dagger": "Evolves into Ducusram"}
 SECTIONS = ["Weapons", "Armour and accessories", "Skill books", "Consumables", "Materials and trophies", "Quest items", "Currency"]
 
 
@@ -69,7 +64,7 @@ def parse_give(line):
     n = re.search(r'item_name=(\{[^}]*\}|"[^"]*")', comps)
     if n: it["name"] = text_of(n.group(1)) if n.group(1).startswith("{") else n.group(1).strip('"')
     lore = re.search(r"lore=\[(.*?)\](?:,minecraft:|,[a-z_]+=|$)", comps)
-    if lore: it["lore"] = [t.replace("\\'", "'") for t in re.findall(r'text:"((?:[^"\\]|\\.)*)"', lore.group(1))]
+    if lore: it["lore"] = [t.replace("\\'", "'") for t in re.findall(r'text:"((?:[^"\\]|\\.)*)"', lore.group(1)) if t not in gen_weapons.BADGE.values()]
     for e, lv in re.findall(r'"minecraft:([a-z_]+)":(\d+)', (re.search(r"enchantments=\{([^}]*)\}", comps) or [None, ""])[1] if re.search(r"enchantments=\{", comps) else ""):
         it["enchantments"][e] = int(lv)
     for typ, amt, slot in re.findall(r'type:"minecraft:([a-z_]+)",id:"[^"]+",amount:(-?[\d.]+),operation:"[a-z_]+",slot:"([a-z]+)"', comps):
@@ -211,7 +206,8 @@ def sources(item, give=None):
 
 
 # ------------------------------------------------------------------ categories and stats
-def section(item, srcs):
+def section(item, srcs, stem=None):
+    if stem in gen_weapons.WEAPONS: return "Weapons"
     b, k = item["base"], item["key"] or ""
     if k == "slf:mahni_purse": return "Currency"
     if b == "enchanted_book" or "skill" in k: return "Skill books"
@@ -238,9 +234,10 @@ def row(item, srcs, command, rp_root=RP, stem=None):
     img = f'<img src="{icon.relative_to(ROOT).as_posix()}" width="32" alt="">' if icon else ""
     name = item["name"] or item["key"] or item["base"]
     mark = " \\*" if stem in ORIGINAL else ""
+    rarity = f"**{gen_weapons.RARITIES[gen_weapons.WEAPONS[stem]['rarity']]['name']}**" if stem in gen_weapons.WEAPONS else ""
     desc = " / ".join(item["lore"] + ([f"*{EVOLVES[stem]}*"] if stem in EVOLVES else []))
     where = "<br>".join(srcs) if srcs else "*Not obtainable in survival yet* (give command only)"
-    return f"| {img} | **{name}**{mark} | {item['base'].replace('_', ' ')} | {stats(item) or '-'} | {desc or '-'} | {where} | `{command}` |"
+    return f"| {img} | **{name}**{mark} | {item['base'].replace('_', ' ')} | {', '.join(x for x in (rarity, stats(item)) if x) or '-'} | {desc or '-'} | {where} | `{command}` |"
 
 
 def main():
@@ -256,38 +253,25 @@ def main():
             item = parse_give(line)
         if not item: continue
         srcs = sources(item, f.stem)
-        groups[section(item, srcs)].append((item["name"] or f.stem, row(item, srcs, f"/function slf:give/{f.stem}", stem=f.stem), f.stem))
+        groups[section(item, srcs, f.stem)].append((item["name"] or f.stem, row(item, srcs, f"/function slf:give/{f.stem}", stem=f.stem), f.stem))
         count += 1
-    weapons = []
-    rows = {stem: (sec, i) for sec in SECTIONS for i, (_, _, stem) in enumerate(groups[sec])}
-    for f in sorted(WEAPONS_DP.glob("*.mcfunction")):
-        item = parse_give(f.read_text(encoding="utf-8").strip().splitlines()[-1])
-        if not item: continue
-        main = SAME_WEAPON.get(f.stem)
-        if main in rows:                                                    # one entry per weapon: add the 3D give to the main row
-            sec, i = rows[main]; n, r, st = groups[sec][i]
-            groups[sec][i] = (n, r[:-2] + f"<br>`/function slf:weapons/give/{f.stem}` (3D) |", st)
-            continue
-        srcs = sources(item) + ["The 3D weapons pack (`weapons/`)"]
-        weapons.append((item["name"] or f.stem, row(item, srcs, f"/function slf:weapons/give/{f.stem}", WEAPONS_RP, f.stem)))
-    unobtainable = sum(r.count("Not obtainable in survival yet") for s in SECTIONS for _, r, _ in groups[s]) + sum(r.count("Not obtainable in survival yet") for _, r in weapons)
+    unobtainable = sum(r.count("Not obtainable in survival yet") for s in SECTIONS for _, r, _ in groups[s])
     header = "| | Item | Base | Stats | Description | Where it comes from | Give command |\n|---|---|---|---|---|---|---|"
     out = ["# SLF items", "",
-           f"Every item in the SLF packs: {count} in the main packs and {len(weapons)} in the 3D weapons pack. Generated by",
-           "`tools/gen_item_docs.py` from the packs themselves - don't edit this file by hand; re-run the tool after changing an item.", "",
+           f"Every item in the pack: {count}. Generated by `tools/gen_item_docs.py` from the pack itself - don't edit this",
+           "file by hand; re-run the tool after changing an item. Weapons are listed by rarity; their numbers are in `tools/weapons.json`.", "",
            "*Give commands* need OP. `/function slf:test/menu` has kits with most of them. *Stats* show weapon damage and attack speed",
            "the way the game's tooltip does, plus enchantments and other modifiers. Items without a custom icon use the vanilla",
            "item's look.", "",
            f"**{unobtainable} items are not obtainable in survival yet**: they exist in the packs but no monster, quest or shop gives",
            "them. They're marked in the tables below.", "",
-           "\\* the project's own: not from Shangri-La Frontier (quest rewards, shop goods and gear made for this pack).", "",
-           "Weapons that also have a 3D model in the weapons pack are listed once, with both give commands.", ""]
+           "\\* the project's own: not from Shangri-La Frontier (quest rewards, shop goods and gear made for this pack).", ""]
+    order = {n: list(gen_weapons.RARITIES).index(w["rarity"]) for n, w in gen_weapons.WEAPONS.items()}
     for s in SECTIONS:
         if not groups[s]: continue
-        out += [f"## {s} ({len(groups[s])})", "", header] + [r for _, r, _ in sorted(groups[s], key=lambda x: x[0].lower())] + [""]
-    out += [f"## 3D weapons pack ({len(weapons)})", "", "Weapons that only the separate weapons data and resource packs have.", "", header] + [r for _, r in weapons] + [""]
+        out += [f"## {s} ({len(groups[s])})", "", header] + [r for _, r, _ in sorted(groups[s], key=lambda x: (order.get(x[2], 0), x[0].lower()))] + [""]
     OUT.write_text("\n".join(out), encoding="utf-8", newline="\n")
-    print(f"ITEMS.md: {count} items + {len(weapons)} weapons")
+    print(f"ITEMS.md: {count} items")
 
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@
 attribute @s minecraft:attack_damage modifier remove slf:fist/attack
 attribute @s minecraft:armor modifier remove slf:fist/armor
 attribute @s minecraft:attack_damage modifier remove slf:fist/perfect
+attribute @s minecraft:attack_damage modifier remove slf:fist/leap
 attribute @s minecraft:attack_damage modifier add slf:fist/attack 5 add_value
 scoreboard players set @s slf.fist 2
 scoreboard players set @s slf.fist_t 120

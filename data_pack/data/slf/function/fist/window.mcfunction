@@ -9,6 +9,7 @@ execute if score @s slf.fist_pick matches 2 run data modify storage slf:menu k.n
 execute if score @s slf.fist_pick matches 3 run data modify storage slf:menu k.now set value "Flame Crimson"
 execute if score @s slf.fist_pick matches 4 run data modify storage slf:menu k.now set value "Dark Overstrike"
 execute if score @s slf.fist_pick matches 5 run data modify storage slf:menu k.now set value "Daybreak"
+execute if score @s slf.fist_pick matches 6 run data modify storage slf:menu k.now set value "Baby Blue Smash"
 execute unless data storage slf:menu k.now run data modify storage slf:menu k.now set value "Red"
 execute store result storage slf:menu k.mana int 1 run scoreboard players get @s slf.mana
 execute if entity @s[tag=slf.skill.spirit_fist] run data modify storage slf:menu k.lines append value {text:"Red Impact",color:"#FF7A3C",bold:true}
@@ -24,11 +25,15 @@ execute if entity @s[tag=slf.skill.spirit_fist] run data modify storage slf:menu
 execute if entity @s[tag=slf.skill.spirit_fist] run data modify storage slf:menu k.lines append value {text:"+7 attack damage, +4 armour for 10 s, sets alight",color:"#C8D4E0"}
 execute if entity @s[tag=slf.skill.dark_overstrike] run data modify storage slf:menu k.lines append value {text:"\nDark Overstrike",color:"#9FA4FF",bold:true}
 execute if entity @s[tag=slf.skill.dark_overstrike] run data modify storage slf:menu k.lines append value {text:"   30 mana\n",color:"#7F93A8"}
-execute if entity @s[tag=slf.skill.dark_overstrike] run data modify storage slf:menu k.lines append value {text:"+16 attack damage for one punch within 8 s",color:"#C8D4E0"}
+execute if entity @s[tag=slf.skill.dark_overstrike] run data modify storage slf:menu k.lines append value {text:"+16 attack damage for one punch in 8 s",color:"#C8D4E0"}
 execute if entity @s[tag=slf.skill.dark_overstrike] run data modify storage slf:menu k.actions append value {label:{text:"Dark Overstrike",color:"#9FA4FF"},tooltip:{text:"Red, Blue and Yellow. One blow like thunder, felt by everything near it. It costs a lot of stamina."},width:98,action:{type:"minecraft:run_command",command:"trigger slf.menu set 14"}}
 execute if entity @s[tag=slf.skill.daybreak] run data modify storage slf:menu k.lines append value {text:"\nDaybreak",color:"#FFC86A",bold:true}
 execute if entity @s[tag=slf.skill.daybreak] run data modify storage slf:menu k.lines append value {text:"   20 mana\n",color:"#7F93A8"}
 execute if entity @s[tag=slf.skill.daybreak] run data modify storage slf:menu k.lines append value {text:"+3 attack damage for 10 s, punch shots back",color:"#C8D4E0"}
 execute if entity @s[tag=slf.skill.daybreak] run data modify storage slf:menu k.actions append value {label:{text:"Daybreak",color:"#FFC86A"},tooltip:{text:"Yellow, Red and Light Purple. Punch an arrow or another shot as it reaches you, and it flies back at whoever sent it."},width:98,action:{type:"minecraft:run_command",command:"trigger slf.menu set 15"}}
+execute if entity @s[tag=slf.skill.baby_blue_smash] run data modify storage slf:menu k.lines append value {text:"\nBaby Blue Smash",color:"#A2E4F2",bold:true}
+execute if entity @s[tag=slf.skill.baby_blue_smash] run data modify storage slf:menu k.lines append value {text:"   25 mana\n",color:"#7F93A8"}
+execute if entity @s[tag=slf.skill.baby_blue_smash] run data modify storage slf:menu k.lines append value {text:"+6 attack damage for one punch in 8 s, +10 in the air",color:"#C8D4E0"}
+execute if entity @s[tag=slf.skill.baby_blue_smash] run data modify storage slf:menu k.actions append value {label:{text:"Baby Blue Smash",color:"#A2E4F2"},tooltip:{text:"Blue, White and Green. A leaping finisher: you jump higher, and the punch lands far harder from the air."},width:98,action:{type:"minecraft:run_command",command:"trigger slf.menu set 16"}}
 data modify storage slf:menu k.actions append value {label:{text:"Back",color:"gray"},tooltip:{text:"The status window"},width:98,action:{type:"minecraft:run_command",command:"trigger slf.menu set 1"}}
 function slf:fist/window_show with storage slf:menu k

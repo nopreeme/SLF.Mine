@@ -3,4 +3,5 @@
 tag @a[tag=slf.was_monk,tag=!slf.skill.spirit_fist] add slf.skill.spirit_fist
 tag @a[tag=slf.was_monk_soldier,tag=!slf.skill.dark_overstrike] add slf.skill.dark_overstrike
 tag @a[tag=slf.was_warrior_monk,tag=!slf.skill.daybreak] add slf.skill.daybreak
+tag @a[tag=slf.was_warrior_monk,tag=!slf.skill.baby_blue_smash] add slf.skill.baby_blue_smash
 execute as @a[tag=slf.was_monk] run function slf:fist/harden

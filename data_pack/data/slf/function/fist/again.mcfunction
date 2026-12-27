@@ -2,6 +2,7 @@
 # Calls the chosen colour. With Red or Black still burning, the other one joins it.
 execute if score @s slf.fist_pick matches 4 run return run function slf:fist/call/overstrike
 execute if score @s slf.fist_pick matches 5 run return run function slf:fist/call/daybreak
+execute if score @s slf.fist_pick matches 6 run return run function slf:fist/call/smash
 execute if score @s slf.fist_pick matches 2 unless score @s slf.fist matches 2 run return run function slf:fist/call/black
 execute unless score @s slf.fist_pick matches 2 if score @s slf.fist matches 1 run return run function slf:fist/call/black
 function slf:fist/call/red
