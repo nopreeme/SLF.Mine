@@ -534,9 +534,11 @@ class SpiritFist(Base):
         self.assertEqual(S.score("slf.fist"), 0); self.assertIn("minecraft:slowness", S.cmd(f"data get entity {S.player} active_effects"))
 
     def test_daybreak_throws_arrows_back(self):
-        self.monk("monk_soldier", "warrior_monk"); S.as_player("trigger slf.menu set 15"); S.wait_ticks(4); self.assertEqual(S.score("slf.fist"), 5)
+        self.monk("monk_soldier", "warrior_monk"); S.platform(); S.as_player("trigger slf.menu set 15"); S.wait_ticks(4); self.assertEqual(S.score("slf.fist"), 5)
         S.as_player('summon minecraft:arrow ~3.5 ~1 ~ {Motion:[-0.4,0.0,0.0],NoGravity:1b,Tags:["slf.test","slf.arrow"]}'); S.wait_ticks(4)
         self.assertGreater(float(re.search(r"(-?[\d.]+)d", S.cmd("data get entity @e[tag=slf.arrow,limit=1] Motion[0]")).group(1)), 0.2)
+        S.as_player('summon minecraft:arrow ~2 ~0.1 ~2 {Motion:[0.0,-1.0,0.0],Tags:["slf.test","slf.stuck"]}'); S.cmd("tag @e[tag=slf.stuck] add slf.fist_back"); S.wait_ticks(6)
+        S.cmd("tag @e[tag=slf.stuck] remove slf.fist_back"); S.wait_ticks(4); self.assertNotIn("slf.fist_back", S.cmd("data get entity @e[tag=slf.stuck,limit=1] Tags"))      # one stuck in the ground is left alone
 
     def test_weapons_do_nothing_in_a_monks_hands(self):
         self.monk(); bare = S.attribute("attack_damage")

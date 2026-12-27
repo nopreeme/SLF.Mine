@@ -182,7 +182,7 @@ def functions():
        "tag @s remove slf.fist_me", "tag @e[tag=slf.fist_struck] remove slf.fist_struck")
     dump(DP / "tags" / "entity_type" / "not_struck.json", {"values": ["minecraft:item", "minecraft:experience_orb", "minecraft:item_display", "minecraft:text_display", "minecraft:block_display", "minecraft:interaction", "minecraft:marker", "minecraft:armor_stand",
                                                                     "minecraft:mannequin", "minecraft:villager", "minecraft:item_frame", "minecraft:glow_item_frame", "minecraft:painting", "minecraft:wolf", "minecraft:cat", "minecraft:horse"]})
-    fn("deflect", "# As and at a shot near someone with Daybreak: back to whoever sent it, once.", "tag @s add slf.fist_back",
+    fn("deflect", "# As and at a shot near someone with Daybreak: back to whoever sent it, once. One that already sticks in something stays there.", "execute if entity @s[nbt={inGround:1b}] run return 0", "tag @s add slf.fist_back",
        "scoreboard players set #mine slf.tmp 0", "execute on origin if entity @s[distance=..1.5,scores={slf.fist=5}] run scoreboard players set #mine slf.tmp 1", "execute if score #mine slf.tmp matches 1 run return 0",
        *(f"execute store result entity @s Motion[{i}] double -0.0013 run data get entity @s Motion[{i}] 1000" for i in range(3)),
        f"data modify entity @s Owner set from entity @p[scores={{slf.fist={n['daybreak']}}}] UUID", "execute rotated as @p[scores={slf.fist=5}] rotated ~ 0 run function slf:fx/fist_daybreak", sound(("item.shield.block", 1.6)))
