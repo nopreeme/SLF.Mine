@@ -439,7 +439,7 @@ Opens after the beef delivery or The Night Watch.
 
 | Quest | What you do | Reward |
 |---|---|---|
-| The Iron Pickaxe | Bring back 5 raw iron | 200 EXP, Basic Iron Chestplate, 75 Mahni |
+| The Iron Pickaxe | Bring back 5 Gray Ore (plain raw iron counts too) | 200 EXP, Basic Iron Chestplate, 75 Mahni |
 | Splitblade Set | Bring 4 Mud Frog Skins | 250 EXP, Splitblade leather set, 50 Mahni |
 | The Missing Miner | Find **Tomic's Journal** at his dig site and bring it to Garren | 300 EXP, Iron Pickaxe (Reinforced), 100 Mahni |
 | Red Hoods in the Reeds | Show the journal to Halvor; at night, lead two Secondil Guards against a Redcap camp (two waves) and bring back its banner | 400 EXP, Redcap Iron Axe, 125 Mahni |
@@ -481,6 +481,16 @@ Swamps and mangrove swamps are the Diremarsh.
 - **The walking state:** standing on marsh ground roots one leg in the mud: −40% movement and −40% jump. Rock, logs
   and planks free you, so fight from high ground. This applies in the Mud Digger fight
 - **Splitblade leather resists slashes:** it reduces the damage you take from slash attacks
+- **Ore veins:** crystals in a block of rock. Mining one takes about 10 seconds with an iron pickaxe; then it is empty, for
+  everyone, and grows back by itself. Halfway there, small crystals show in the rubble
+
+| Vein | Pickaxe | Drops | Back after |
+|---|---|---|---|
+| Gray Ore | any | 1–3 Gray Ore (smelts into iron), 1–3 Stone | 10 minutes |
+| Silver Ore | iron or better | 1–2 Silver Ore, 1–2 Stone | 20 minutes |
+| Marshcoffin Fossil | iron or better | 1 Marshcoffin Fossil, 1–2 Stone | 30 minutes |
+
+Silver Ore and Marshcoffin Fossils have no use yet: Secondil's blacksmith will make weapons from them.
 
 ---
 
@@ -579,6 +589,16 @@ get the new bodies by themselves.
 ```
 
 Set a monster's level first with `/scoreboard players set #spawn_lv slf.mob_level <level>`.
+
+### Ore veins
+
+```
+/execute positioned <x y z> run function slf:ore/place/<gray|silver|fossil>    a vein in that block; keep the block above it free
+/function slf:ore/remove                                                       takes the nearest one away (within 6 blocks)
+/function slf:ore/regrow_all                                                   every loaded vein is back at once
+```
+
+The vein's rock is reinforced deepslate, which this pack makes minable and gives the look of marsh rock, also in ancient cities.
 
 ### Building blocks and houses
 
@@ -699,6 +719,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_blocks.py` | The building blocks (`slf:block/*`): blockstates, models, items, drops and stonecutter recipes; their textures are drawn by `tools/block_art.py` |
 | `tools/gen_buildings.py` | The ready-made buildings (`slf:build/*`) and their roof models |
 | `tools/gen_palace.py` | The palace on the giant tree (`slf:build/palace`): its structure files, the roof model and Rabituza's biome; its textures are drawn by `tools/palace_art.py` |
+| `tools/gen_ore.py` | The ore veins: how they look, what they drop and how they grow back (`slf:ore/*`); drawings in `tools/ore_art.py` |
 | `tools/gen_shop.py` | The shops: their windows, prices and buying, from `tools/shops.json` (`slf:shop/*`) |
 | `tools/gen_dialogs.py` | The talk box: everything NPCs say and offer, from `tools/dialogs.json`, with portraits (`slf:dialog/*`, `slf:talk/*`) |
 | `tools/gen_menu.py` | The status window, the Status Crystal in slot 9 and the Quick Actions launcher (`slf:menu/window`, `slf:menu/crystal/*`) |

@@ -114,6 +114,11 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 - **Garren's shop** opens to his customers only (after the beef delivery, or as a Fellow Survivor). He sells plain iron
   armour, about 10 Mahni for each ingot in it, and repairs what you wear for 1 Mahni per 10 points of wear. "Trusted of
   Garren" takes 10% off both. Armour from the series can join his stock later.
+- **Ore of the Diremarsh**, as in the series: Stone, Gray Ore (plain iron), Silver Ore (gear from it will resist magic) and the rare
+  Marshcoffin Fossil (Marsh Daggers are made from it). A vein is shared by everyone, takes about 10 seconds with an iron pickaxe,
+  gives little and grows back: 10 minutes for Gray Ore, 20 for silver, 30 for a fossil. The blacksmith to come should ask for
+  five or six Gray Ore for a good weapon, as Sunraku is told. Veins stand on rock with free air above; on the map a vein is only
+  its marker entity (`slf:ore/place/<kind>`), which puts its own rock there.
 - **The Solo Killer's Trophy** is won once per player. "Alone" means nobody else hit the Mud Digger and it hit nobody else;
   bystanders don't count. The title stands before the player's name.
 
@@ -126,14 +131,13 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 ## In V9, but not built yet
 
 - Secondil's weapon shop and its blacksmith, who makes and upgrades weapons from materials; the blacksmith's apprentice.
-- Marked ore veins in the Diremarsh, slow to mine and with low yields.
 - The marsh's look (fog, purple algae, overcast sky) and the towns themselves: only single buildings exist so far.
 
 ## Being worked on
 
 | Work | Branch |
 |---|---|
-| Shop windows, Garren's shop and the Solo Killer's Trophy (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
+| Shop windows, Garren's shop, the Solo Killer's Trophy and the ore veins (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
 | World map: plan of the continent, then Firstia and the forest's edge | `claude/map-building` |
 
 ## Working together

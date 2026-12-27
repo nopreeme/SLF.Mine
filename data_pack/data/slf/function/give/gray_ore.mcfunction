@@ -1,0 +1,1 @@
+give @s minecraft:raw_iron[minecraft:item_name={"text": "Gray Ore", "color": "aqua"},minecraft:item_model="slf:gray_ore",minecraft:lore=[{"text": "Has no special characteristics, but can be put to various uses.", "color": "gray", "italic": true}]] 1

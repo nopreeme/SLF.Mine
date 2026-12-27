@@ -21,7 +21,7 @@ execute if score @s slf.q.watch matches 3 run tellraw @s ["",{"text":" The Night
 execute if score @s slf.q.bar matches 1..3 run tellraw @s ["",{"text":" Bar Talk: ","color":"gold"},{"text":"Old Borric's stories heard: ","color":"yellow"},{"score":{"name":"@s","objective":"slf.q.bar"},"color":"white"},{"text":" (talk to him; 3 needed)","color":"yellow"}]
 execute if score @s slf.q.bar matches 4 run tellraw @s ["",{"text":" Bar Talk: ","color":"gold"},{"text":"tell the Bartender if the marsh story is true","color":"yellow"}]
 execute if score @s slf.q.bar matches 5 run tellraw @s ["",{"text":" Bar Talk: ","color":"gold"},{"text":"complete","color":"green"}]
-execute if score @s slf.q.pickaxe matches 1 run tellraw @s ["",{"text":" The Iron Pickaxe: ","color":"gold"},{"text":"bring Garren 5 raw iron from the Diremarsh","color":"yellow"}]
+execute if score @s slf.q.pickaxe matches 1 run tellraw @s ["",{"text":" The Iron Pickaxe: ","color":"gold"},{"text":"mine 5 Gray Ore in the Diremarsh for Garren","color":"yellow"}]
 execute if score @s slf.q.pickaxe matches 2 run tellraw @s ["",{"text":" The Iron Pickaxe: ","color":"gold"},{"text":"complete","color":"green"}]
 execute if score @s slf.q.splitblade matches 1 run tellraw @s ["",{"text":" Splitblade Set: ","color":"gold"},{"text":"bring Garren 4 Mud Frog Skins","color":"yellow"}]
 execute if score @s slf.q.splitblade matches 2 run tellraw @s ["",{"text":" Splitblade Set: ","color":"gold"},{"text":"complete","color":"green"}]

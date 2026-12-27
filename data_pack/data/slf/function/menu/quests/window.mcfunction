@@ -87,7 +87,7 @@ execute if entity @s[tag=slf.qa.bar] if score @s slf.q_track matches 8 run data 
 execute if entity @s[tag=slf.qa.bar] unless score @s slf.q_track matches 8 run data modify storage slf:menu q.actions append value {label:{text:"Bar Talk",color:"white"},tooltip:{text:"Show this quest on the tracker"},width:148,action:{type:"minecraft:run_command",command:"trigger slf.quest_ui set 108"}}
 execute if score @s slf.q.pickaxe matches 1 run data modify storage slf:menu q.lines append value {text:"\nThe Iron Pickaxe",color:"#FFD24A"}
 execute if score @s slf.q.pickaxe matches 1 run data modify storage slf:menu q.lines append value {text:"\n  ",color:"white"}
-execute if score @s slf.q.pickaxe matches 1 run data modify storage slf:menu q.lines append value {text:"bring Garren 5 raw iron from the Diremarsh",color:"#D6E2EE"}
+execute if score @s slf.q.pickaxe matches 1 run data modify storage slf:menu q.lines append value {text:"mine 5 Gray Ore in the Diremarsh for Garren",color:"#D6E2EE"}
 execute if score @s slf.q.pickaxe matches 1 run scoreboard players add #n slf.tmp 1
 execute if score @s slf.q.pickaxe matches 2 run data modify storage slf:menu q.done append value {text:"\n✔ The Iron Pickaxe",color:"#6A7480"}
 execute if score @s slf.q.pickaxe matches 2 run scoreboard players add #d slf.tmp 1

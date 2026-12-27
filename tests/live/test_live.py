@@ -1798,7 +1798,7 @@ class GarrensQuests(Base):
         chat = self.talk("garren"); self.assertTrue(any("The Iron Pickaxe" in c for c in chat), chat[-3:])
         self.accept(14); self.assertEqual(S.score("slf.q.pickaxe"), 1); self.assertTrue(self.has("minecraft:iron_pickaxe"))
         S.cmd(f"give {S.player} minecraft:raw_iron 3"); self.talk("garren"); self.assertEqual(S.score("slf.q.pickaxe"), 1)
-        S.cmd(f"give {S.player} minecraft:raw_iron 2"); self.money(); self.talk("garren")
+        S.cmd(f"give {S.player} minecraft:raw_iron 1"); S.as_player("function slf:give/gray_ore"); self.money(); self.talk("garren")
         self.assertEqual((S.score("slf.q.pickaxe"), S.score("slf.exp"), S.score("slf.mahni")), (2, 200, 75))
         self.assertTrue(self.has("minecraft:iron_chestplate")); self.assertFalse(self.has("minecraft:raw_iron"))
         self.talk("garren"); self.accept(15); self.assertEqual(S.score("slf.q.splitblade"), 1)
@@ -1847,6 +1847,57 @@ class GarrensQuests(Base):
         self.money(); self.talk("garren")
         self.assertEqual((S.score("slf.q.thirdrema"), S.score("slf.exp"), S.score("slf.mahni")), (3, 500, 200))
         self.assertTrue(self.has('*[minecraft:item_model="slf:plated_vambraces"]')); self.assertIn("slf.thirdrema_unlocked", S.tags())
+
+class OreVeins(Base):
+    """The ore veins (tools/gen_ore.py): dug out, empty, back again. The digging itself takes a real client, so here the block goes and the game's count of it goes up."""
+    VEIN = "@e[type=minecraft:item_display,tag=slf.vein,limit=1]"
+
+    def setUp(self):
+        super().setUp(); S.platform(); S.cmd(f"clear {S.player}"); S.cmd("kill @e[tag=slf.vein]"); S.cmd("kill @e[type=minecraft:item]"); S.cmd(f"gamemode survival {S.player}")
+
+    def tearDown(self):
+        S.as_player("function slf:ore/remove"); S.cmd("kill @e[tag=slf.vein]"); S.cmd("kill @e[type=minecraft:item]"); S.cmd(f"clear {S.player}"); S.cmd(f"gamemode creative {S.player}")
+
+    def place(self, kind): S.as_player(f"execute positioned ~2 ~ ~ run function slf:ore/place/{kind}"); S.wait_ticks(2)
+    def rock(self): return "passed" in S.as_player("execute if block ~2 ~ ~ minecraft:reinforced_deepslate")
+    def full(self): return "passed" in S.cmd("execute if entity @e[tag=slf.vein,tag=slf.vein_full]")
+    def dropped(self, item): return "passed" in S.cmd(f"execute if items entity @e[type=minecraft:item] contents {item}")
+    def got(self, item): return self.dropped(item) or "passed" in S.cmd(f"execute if items entity {S.player} container.* {item}")
+
+    def dig(self, tool):
+        S.cmd(f"item replace entity {S.player} weapon.mainhand with minecraft:{tool}"); S.as_player("setblock ~2 ~ ~ air"); self.set("slf.vein_use", 1); S.wait_ticks(3)
+
+    def test_gray_ore_runs_dry_and_grows_back(self):
+        self.place("gray"); self.assertTrue(self.rock() and self.full())
+        self.dig("stone_pickaxe"); self.assertFalse(self.rock() or self.full())
+        self.assertTrue(self.got('minecraft:raw_iron[minecraft:item_model="slf:gray_ore"]')); self.assertTrue(self.got('minecraft:cobblestone[minecraft:item_model="slf:stone_lump"]'))
+        S.wait_cycle(); S.wait_cycle(); self.assertFalse(self.rock())                                                  # not yet
+        left = S.score("slf.vein_at", self.VEIN) - int(re.search(r"(\d+)\D*$", S.cmd("time query gametime")).group(1)); self.assertTrue(11800 < left <= 12000, left)
+        S.cmd(f"scoreboard players remove {self.VEIN} slf.vein_at 6100"); S.wait_cycle(); S.wait_ticks(3)
+        self.assertIn("gray_growing", S.cmd(f"data get entity {self.VEIN} item")); self.assertFalse(self.rock())        # half way
+        S.cmd(f"scoreboard players remove {self.VEIN} slf.vein_at 6100"); S.wait_cycle(); S.wait_ticks(3)
+        self.assertTrue(self.rock() and self.full()); self.assertIn("gray_full", S.cmd(f"data get entity {self.VEIN} item"))
+
+    def test_the_right_pickaxe(self):
+        for kind, bad, good, ore in (("gray", "stick", "wooden_pickaxe", "gray_ore"), ("silver", "stone_pickaxe", "iron_pickaxe", "silver_ore"), ("fossil", "stone_pickaxe", "diamond_pickaxe", "marshcoffin_fossil")):
+            with self.subTest(kind):
+                S.cmd(f"clear {S.player}"); S.cmd("kill @e[type=minecraft:item]"); self.place(kind)
+                self.dig(bad); self.assertTrue(self.rock() and self.full()); self.assertFalse(self.dropped("*"))
+                self.dig(good); self.assertFalse(self.rock() or self.full()); self.assertTrue(self.got(f'*[minecraft:item_model="slf:{ore}"]'))
+
+    def test_only_mining_empties_it(self):
+        """Blown up, taken in creative or never there (a map may hold just the entity): the rock comes back."""
+        self.place("silver"); S.as_player("setblock ~2 ~ ~ air"); S.wait_cycle(); S.wait_ticks(3); self.assertTrue(self.rock() and self.full()); self.assertFalse(self.dropped("*"))
+
+    def test_waits_for_whoever_stands_there(self):
+        self.place("gray"); self.dig("iron_pickaxe"); S.as_player("tp @s ~2 ~ ~"); S.cmd(f"scoreboard players set {self.VEIN} slf.vein_at 0"); S.wait_cycle(); S.wait_ticks(3); self.assertFalse(self.full())
+        S.as_player("tp @s ~-2 ~ ~"); S.wait_cycle(); S.wait_ticks(3); self.assertTrue(self.full())
+
+    def test_quicker_next_to_one_and_removed(self):
+        speed = lambda: "slf:vein" in S.cmd(f"data get entity {S.player} attributes")
+        self.place("gray"); S.wait_cycle(); S.wait_ticks(3); self.assertTrue(speed())
+        S.as_player("function slf:ore/remove"); S.wait_cycle(); S.wait_ticks(3); self.assertFalse(speed() or self.rock()); self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.vein]"))
+
 
 class Wanderer(Base):
     """The Wanderer's Path: origin choice, traits, the Dream Penalty, Firstia's closed gates, First Survivor, Fellow Survivor

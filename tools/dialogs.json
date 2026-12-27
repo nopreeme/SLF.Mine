@@ -301,7 +301,7 @@
       ],
       "kind": "Garren's quest",
       "quest": "The Iron Pickaxe",
-      "objective": "Take Garren's pickaxe west to the Diremarsh swamps and bring back 5 raw iron before dusk.",
+      "objective": "Take Garren's pickaxe west to the Diremarsh swamps and bring back 5 Gray Ore before dusk.",
       "reward": "200 EXP, Basic Iron Chestplate, 75 Mahni, the Diremarsh",
       "buttons": [
         {
@@ -463,7 +463,7 @@
     "marrow_bed_1": {"npc": "marrow", "text": "Your room's upstairs. Lie down in the bed - that's what registers you here, love."},
     "marrow_bed_2": {"npc": "marrow", "text": "Back again? Good. Every pioneer who stumbles through those doors poisoned makes me glad of the ones who register first."},
     "bar_nonsense": {"npc": "bartender", "text": "Nonsense? Funny - a miner told me the same thing last week. Think again."},
-    "pickaxe_more": {"npc": "garren", "text": "Five raw iron, pioneer. You've got {n}.", "count": {"score": "#ore slf.tmp", "to": 4}},
+    "pickaxe_more": {"npc": "garren", "text": "Five Gray Ore, pioneer. You've got {n}.", "count": {"score": "#ore slf.tmp", "to": 4}},
     "pickaxe_end": {"npc": "garren", "text": "Five! Half the marsh's miners can't manage that in a week. Here - you've earned a proper chestplate."},
     "spear_offer": {"npc": "garren", "text": "Is that the Ravenous Snake's fang? Still wet with venom... I could make a spear of that. Bring me two of its scales, a lock of its white hair and 100 Mahni for the work."},
     "spear_made": {"npc": "garren", "text": "There. The fang for the head, its scales on the shaft, its hair for the tassel. It's still hungry - whatever you stick with it, the venom does the rest."},

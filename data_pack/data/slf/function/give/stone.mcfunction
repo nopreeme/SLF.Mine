@@ -1,0 +1,1 @@
+give @s minecraft:cobblestone[minecraft:item_name={"text": "Stone", "color": "aqua"},minecraft:item_model="slf:stone_lump",minecraft:lore=[{"text": "A completely unremarkable piece of rock.", "color": "gray", "italic": true}]] 1
