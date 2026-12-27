@@ -35,7 +35,7 @@ ITEMS = {
     "gray_ore": ("minecraft:raw_iron", "Gray Ore", "aqua", "gray_ore", "Has no special characteristics, but can be put to various uses."),
     "stone": ("minecraft:cobblestone", "Stone", "aqua", "stone_lump", "A completely unremarkable piece of rock."),
     "silver_ore": ("minecraft:paper", "Silver Ore", "aqua", "silver_ore", "A silvery iron ore. Gear made with it resists magic."),
-    "marshcoffin_fossil": ("minecraft:paper", "Marshcoffin Fossil", "aqua", "marshcoffin_fossil", "Once part of some monster, long ago. Marsh Daggers are made from it."),
+    "marshcoffin_fossil": ("minecraft:paper", "Marshcoffin Fossil", "aqua", "marshcoffin_fossil", "Once part of some monster, long ago. Marsh Daggers and fossil weapons are made from it."),
 }
 FASTER = 0.375                                            # reinforced deepslate takes 13.75 s with an iron pickaxe; next to a vein, 10
 

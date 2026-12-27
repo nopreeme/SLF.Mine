@@ -164,7 +164,7 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/tabs_2_0_0.png",
+   "file": "slf:font/shop/tabs_3_0_0.png",
    "height": 18,
    "ascent": 11,
    "chars": [
@@ -173,7 +173,7 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/tabs_2_0_1.png",
+   "file": "slf:font/shop/tabs_3_0_1.png",
    "height": 18,
    "ascent": 11,
    "chars": [
@@ -182,7 +182,7 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/tab_press_0.png",
+   "file": "slf:font/shop/tab_press_84_0.png",
    "height": 9,
    "ascent": 7,
    "chars": [
@@ -245,7 +245,7 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/tabs_2_1_0.png",
+   "file": "slf:font/shop/tabs_3_1_0.png",
    "height": 18,
    "ascent": 11,
    "chars": [
@@ -254,7 +254,7 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/tabs_2_1_1.png",
+   "file": "slf:font/shop/tabs_3_1_1.png",
    "height": 18,
    "ascent": 11,
    "chars": [
@@ -322,6 +322,51 @@
    "ascent": 9,
    "chars": [
     "\ue223"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/shop/tabs_3_2_0.png",
+   "height": 18,
+   "ascent": 11,
+   "chars": [
+    "\ue224"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/shop/tabs_3_2_1.png",
+   "height": 18,
+   "ascent": 11,
+   "chars": [
+    "\ue225"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/shop/fossil_nail_dagger.png",
+   "height": 32,
+   "ascent": 9,
+   "chars": [
+    "\ue226"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/shop/fossil_tail_sword.png",
+   "height": 32,
+   "ascent": 9,
+   "chars": [
+    "\ue227"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/shop/fossil_spine_spear.png",
+   "height": 32,
+   "ascent": 9,
+   "chars": [
+    "\ue228"
    ]
   }
  ]

@@ -30,3 +30,7 @@ execute if score #item slf.tmp matches 17 run return run function slf:shop/item/
 execute if score #item slf.tmp matches 18 run return run function slf:shop/item/18
 execute if score #item slf.tmp matches 19 run return run function slf:shop/item/19
 execute if score #item slf.tmp matches 20 run return run function slf:shop/item/20
+execute if score #item slf.tmp matches 106 run return run function slf:shop/visit/fossils
+execute if score #item slf.tmp matches 21 run return run function slf:shop/item/21
+execute if score #item slf.tmp matches 22 run return run function slf:shop/item/22
+execute if score #item slf.tmp matches 23 run return run function slf:shop/item/23

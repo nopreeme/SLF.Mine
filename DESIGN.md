@@ -155,10 +155,12 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   may still wear armour, because so many quests give it. Left for later: the tandem and alchemic fists.
 - **The forgemaster** (`slf:npc/place/forgemaster`) is Secondil's blacksmith, after the anime's episode 2: grey hair combed back, a
   beard along the jaw, cream shirt, blue-grey apron, a big stone-grey hammer. He has no name in the series, so he has none here. He
-  serves everyone from the start. One window, two tabs: ready-made weapons for Mahni (the stock from the anime that we have models
-  for), and the forge, where things cost marsh ore as well. He makes Marsh Daggers two at a time, as for Sunraku. "Raising" goes to
-  Version 3, as with Sunraku's daggers. Still missing from the anime's stock: Fossil Nail Dagger, Fossil Tail Sword, Fossil Spine
-  Spear, the mud weapons, Stone Staff and Stone Shield. Ascending Marsh Daggers into Ducusram is Bilac's work, later.
+  serves everyone from the start. One window, three tabs: ready-made weapons for Mahni (the stock from the anime that we have models
+  for), the forge, where things cost marsh ore as well, and fossil weapons. He makes Marsh Daggers two at a time, as for Sunraku. "Raising" goes to
+  Version 3, as with Sunraku's daggers. The Fossil Nail Dagger, Tail Sword and Spine Spear are
+  in the anime's stock too, but only by name: their look (cream bone, Marshcoffin crystal in the seams) is ours, and so is making them
+  from ore. What they share is the Fossil Rod's one known trait: hard hits, short life. Still missing from that stock: the mud weapons,
+  Stone Staff and Stone Shield. Ascending Marsh Daggers into Ducusram is Bilac's work, later.
 - **The Diremarsh's look**: mud, pools and curved horns of rock as in the anime; mist, dead trees, reeds and purple algae from V9.
   Its sky is pale grey by day, in a biome of its own (`slf:diremarsh`). Sunset stays orange: the game has no setting for that in a biome.
   Whatever asks "is this the marsh?" asks for the tag `#slf:area/diremarsh`, never for a biome by name.

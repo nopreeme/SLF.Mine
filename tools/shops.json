@@ -43,10 +43,18 @@
         {"id": 16, "name": "Weapon Repair", "text": "He mends whatever you are holding.", "repair": "hand", "idle": "Nothing in your hand needs mending.", "icon": ["model:forge_hammer"]},
         {"id": 17, "name": "Raise a Weapon", "idle": "Hold a weapon from this shop, and he can make it better.", "done": "This one is as good as he can make it.", "icon": ["model:iron_sword"],
          "raise": [{"price": 80, "needs": {"gray_ore": 5}, "text": "To Version 2: stronger and tougher."}, {"price": 200, "needs": {"gray_ore": 6, "silver_ore": 2}, "text": "To Version 3: the best it can be."}],
-         "weapons": ["iron_sword", "iron_dagger", "iron_hammer", "wood_staff", "fossil_rod", "marsh_dagger"]},
+         "weapons": ["iron_sword", "iron_dagger", "iron_hammer", "wood_staff", "fossil_rod", "marsh_dagger", "fossil_nail_dagger", "fossil_tail_sword", "fossil_spine_spear"]},
         {"id": 18, "name": "Two Marsh Daggers", "text": "Best for critical hits. One per hand.", "price": 150, "needs": {"gray_ore": 5, "marshcoffin_fossil": 1}, "give": "marsh_dagger", "icon": ["model:marsh_dagger"]},
         {"id": 19, "name": "Silver Pickaxe", "text": "Digs a good deal faster than iron.", "price": 120, "needs": {"gray_ore": 2, "silver_ore": 3}, "give": "silver_pickaxe", "icon": ["model:silver_pickaxe"]},
         {"id": 20, "name": "Marshcoffin Pickaxe", "text": "The fastest pickaxe he knows.", "price": 300, "needs": {"silver_ore": 3, "marshcoffin_fossil": 2}, "give": "marshcoffin_pickaxe", "icon": ["model:marshcoffin_pickaxe"]}
+      ]
+    },
+    "fossils": {
+      "id": 6, "at": "forgemaster", "npc": "Forgemaster", "color": "#55FFFF", "title": "Fossil Weapons", "tab": "Fossils", "greeting": "Old bone bites deep, but it won't last.",
+      "items": [
+        {"id": 21, "name": "Fossil Nail Dagger", "text": "A claw. Quick and sharp, breaks easily.", "price": 100, "needs": {"gray_ore": 3, "marshcoffin_fossil": 1}, "give": "fossil_nail_dagger", "icon": ["model:fossil_nail_dagger"]},
+        {"id": 22, "name": "Fossil Tail Sword", "text": "Hits very hard, breaks easily.", "price": 130, "needs": {"gray_ore": 4, "marshcoffin_fossil": 1}, "give": "fossil_tail_sword", "icon": ["model:fossil_tail_sword"]},
+        {"id": 23, "name": "Fossil Spine Spear", "text": "Long reach. Hold it out and charge.", "price": 160, "needs": {"gray_ore": 5, "marshcoffin_fossil": 1}, "give": "fossil_spine_spear", "icon": ["model:fossil_spine_spear"]}
       ]
     }
   }

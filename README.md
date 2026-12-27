@@ -494,18 +494,23 @@ When the talk with a shopkeeper is over, the shop opens: a window in the look of
 
 ### The forgemaster
 
-Secondil's blacksmith has a second tab in his window, the **Forge**. It shows what each thing takes and how much of it you carry:
+Secondil's blacksmith has two more tabs in his window, the **Forge** and the **Fossils**. They show what each thing takes and how much of it you carry:
 
 | At the forge | Gray Ore | Silver Ore | Marshcoffin Fossil | Mahni |
 |---|---|---|---|---|
 | Two **Marsh Daggers**, one for each hand | 5 | – | 1 | 150 |
+| **Fossil Nail Dagger** | 3 | – | 1 | 100 |
+| **Fossil Tail Sword** | 4 | – | 1 | 130 |
+| **Fossil Spine Spear** | 5 | – | 1 | 160 |
 | Silver Pickaxe | 2 | 3 | – | 120 |
 | Marshcoffin Pickaxe | – | 3 | 2 | 300 |
 | Raise the weapon in your hand to **Version 2** | 5 | – | – | 80 |
 | Raise it to **Version 3** | 6 | 2 | – | 200 |
 | Repair what you hold | – | – | – | 1 for every 10 points of wear |
 
-- **Raising** works on the weapons he sells and on Marsh Daggers. Each version adds 1 attack damage and half of the first durability,
+- **Fossil weapons** hit harder than iron ones but last only about half as long. The Spine Spear is a real spear: jab, or hold the use
+  button and charge
+- **Raising** works on the weapons he sells, on Marsh Daggers and on fossil weapons. Each version adds 1 attack damage and half of the first durability,
   mends the weapon, and keeps its enchantments
 - **Marsh Dagger:** for ten seconds after a critical hit it wears half as fast
 - Only ore from the veins counts, not raw iron from elsewhere
@@ -588,7 +593,7 @@ frame, a badge and a name colour. Paired weapons are two items, one for each han
 | Rarity | Weapons |
 |---|---|
 | **Common** | Iron Sword, Iron Dagger, Iron Hammer, Wood Staff, Fossil Rod, Wood Shield, Rust Saber, Goblin Hand Axe |
-| **Uncommon** | Marsh Daggers, Mercenary Twinblades, Redcap Iron Axe, Crescent Blade; the Reinforced and Silver Pickaxes |
+| **Uncommon** | Marsh Daggers, Fossil Nail Dagger, Fossil Tail Sword, Fossil Spine Spear, Mercenary Twinblades, Redcap Iron Axe, Crescent Blade; the Reinforced and Silver Pickaxes |
 | **Rare** | Vorpal Choppers, Ravenous Serpent Spear, Super Cat-Teaser, Vorpal Sledge, Giant-Killing Skewer; the Marshcoffin Pickaxe |
 | **Epic** | Togetsu, Ducusram, Empire Bee Twin, General Dullahan's Decapitator, Blue Predator, Slaughter Bringer, Zanbaralia |
 | **Legendary** | Whalelore, Gilta Brille, Dis Pater, Flame General's Decapitator |

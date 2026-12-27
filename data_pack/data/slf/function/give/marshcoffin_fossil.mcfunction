@@ -1,1 +1,1 @@
-give @s minecraft:paper[minecraft:item_name={"text": "Marshcoffin Fossil", "color": "aqua"},minecraft:item_model="slf:marshcoffin_fossil",minecraft:lore=[{"text": "Once part of some monster, long ago. Marsh Daggers are made from it.", "color": "gray", "italic": true}]] 1
+give @s minecraft:paper[minecraft:item_name={"text": "Marshcoffin Fossil", "color": "aqua"},minecraft:item_model="slf:marshcoffin_fossil",minecraft:lore=[{"text": "Once part of some monster, long ago. Marsh Daggers and fossil weapons are made from it.", "color": "gray", "italic": true}]] 1

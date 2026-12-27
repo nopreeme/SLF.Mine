@@ -1704,6 +1704,18 @@ class Secondil(Base):
         self.assertIn("Good as new", self.buy(16)); self.assertEqual(S.score("slf.mahni"), 79); self.assertNotRegex(held('"minecraft:damage"'), r": [1-9]")
         S.cmd("kill @e[tag=slf.npc]"); self.assertIn("too far", self.buy(16))
 
+    def test_the_forgemaster_makes_fossil_weapons(self):
+        """A tab of its own; each takes one fossil. They can be raised like his others, and the spear stays a real spear."""
+        self.place("forgemaster"); self.set("slf.mahni", 1000); ore = lambda n, c: [S.as_player(f"function slf:give/{n}") for _ in range(c)]
+        text, buttons = self.shop("fossils"); self.assertIn("0/1", text); self.assertIn("Forge", buttons); self.assertIn("Weapon Shop", buttons); self.assertEqual([b for b in buttons if "Make" in b], [])
+        self.assertIn("don't have everything", self.buy(21)); ore("gray_ore", 12); ore("marshcoffin_fossil", 3)
+        for item, name in ((21, "Fossil Nail Dagger"), (22, "Fossil Tail Sword"), (23, "Fossil Spine Spear")):
+            self.assertIn(f"Make: {name}", self.shop("fossils")[1]); self.assertIn(f"Done: {name}.", self.buy(item))
+        self.assertEqual(S.score("slf.mahni"), 610); self.assertFalse(self.has('*[minecraft:item_model="slf:gray_ore"]')); self.assertFalse(self.has('*[minecraft:item_model="slf:marshcoffin_fossil"]'))
+        self.assertTrue(self.has('minecraft:iron_spear[minecraft:item_model="slf:fossil_spine_spear",minecraft:kinetic_weapon]'))
+        S.cmd(f"clear {S.player}"); S.as_player("function slf:give/fossil_spine_spear"); ore("gray_ore", 5); self.assertIn("Version 2", self.buy(17))
+        self.assertIn(": 210", S.cmd(f'data get entity {S.player} SelectedItem.components."minecraft:max_damage"')); S.cmd("kill @e[tag=slf.npc]")
+
     def test_marsh_dagger_spares_itself_after_a_critical_hit(self):
         wear = lambda: int((re.search(r": (\d+)$", S.cmd(f'data get entity {S.player} SelectedItem.components."minecraft:damage"').strip()) or [0, 0])[1])
         S.as_player("function slf:give/marsh_dagger"); S.cmd(f'item modify entity {S.player} weapon.mainhand {{function:"minecraft:set_components",components:{{"minecraft:damage":50}}}}')

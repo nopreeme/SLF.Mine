@@ -166,10 +166,10 @@ def tab_band(f: Fonts, key: str, tabs: list[tuple[str, dict]]) -> list:
     """The shopkeeper's windows, side by side: a click opens the other one."""
     lit = [k for k, _ in tabs].index(key); lines = [Line(f).picture(f"tabs_{len(tabs)}_{lit}", art.tabs(len(tabs), lit), up=UP), Line(f)]
     for i, (k, s) in enumerate(tabs):
-        x = art.tab_x(len(tabs), i); wx = x + (art.TAB[0] - talk.width(s["tab"])) / 2
+        w = art.tab_w(len(tabs)); x = art.tab_x(len(tabs), i); wx = x + (w - talk.width(s["tab"])) / 2
         press = {} if i == lit else {"click_event": {"action": "run_command", "command": f"trigger slf.shop set {OPEN + s['id']}"}, "hover_event": {"action": "show_text", "value": s["title"]}}
         if press:                                                          # a letter can be clicked in its own line only: one blank for each
-            for l in lines: l.picture("tab_press", Image.new("RGBA", (art.TAB[0], 9)), x, 0, **press)
+            for l in lines: l.picture(f"tab_press_{w}", Image.new("RGBA", (w, 9)), x, 0, **press)
         lines[0].say(s["tab"], wx, WHITE if i == lit else DIM, down=1, **press)
     return [c for l in lines for c in l.end()]
 
