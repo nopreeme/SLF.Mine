@@ -127,6 +127,29 @@ def garren():
             "hand": "smith_hammer", "scale": 1.06}
 
 
+def forgemaster():
+    """Secondil's blacksmith, after the anime (episode 2): grey hair combed back, a beard along the jaw, a cream shirt open at the neck."""
+    grey = ["#363842", "#565861", "#777a81", "#96999e", "#bcbfc2"]; mauve = ["#2f2430", "#4c3d4b", "#6d5a69", "#8d7787", "#ad98a6"]; apron = ["#232f3b", "#384753", "#52636f", "#71828c", "#96a5ac"]
+    shirt = ["#77776f", "#a3a399", "#c6c6ba", "#dfdfd4", "#f3f3ea"]
+    return {"palettes": {"skin": SKIN["tan"], "hair": grey, "shirt": shirt, "strap": mauve, "apron": apron, "trousers": CLOTH["slate"], "leather": LEATHER, "black": BLACK, "iron": SHARED["iron"]},
+            "skin": {"head": {**HEAD, "shapes": [*HEAD["shapes"], line("skin", [[-2.4, 3.6], [2.4, 3.6]], 0.5, -0.14), poly("hair", [[4, 0], [16, 0], [16, 6.6], [12, 6.6], [9, 4.6], [5.4, 3.8], [4, 2.4]], -0.05, 0.1, mirror=True)], "top": [full("hair")]},
+                     "body": {"shapes": [full("shirt"), poly("skin", [[-3.0, 0], [3.0, 0], [1.4, 2.4], [0, 5.2], [-1.4, 2.4]], 0.06), line("shirt", [[-3.2, 0], [-1.7, 2.5], [0, 5.6], [1.7, 2.5], [3.2, 0]], 0.5, 0.22), line("shirt", [[0, 5], [0, 8]], 0.4, -0.22), line("strap", [[2.9, 6.0], [3.3, -0.5]], 1.4, 0.06, 0.2, mirror=True)], "top": [line("strap", [[3.2, -4], [3.2, 4]], 1.4, 0.06, 0.2, mirror=True)]},
+                     "arm": {"shapes": [full("skin", 0.1), band("shirt", 0, 5.8, 0.05)], "light": [fold([[1, 6.4], [1, 9.4]], -0.12), fold([[0.8, 1], [0.2, 5]]), {"at": [-1, 7.6], "r": [1, 1.6], "k": 0.12}]}, "sleeve": {"shapes": [band("shirt", 4.6, 6.4, 0.16)]},
+                     "leg": {"shapes": [full("trousers"), band("black", 8.2, 12)], "light": [fold([[-1, 1], [0, 8]])]}, "pants": {"shapes": [band("black", 8.2, 9.4, 0.18)]}},
+            "face": face("stern", "stern", "none"), "colours": {**tints("tan", "#2f7a6a", "#123f3a", grey[1])},
+            "outfit": {"body": {"shapes": [poly("apron", [[-3.2, 5.4], [3.2, 5.4], [5.4, 7.2], [5.4, 12], [-5.4, 12], [-5.4, 7.2]], 0.06), line("apron", [[-3.2, 5.7], [3.2, 5.7]], 0.6, 0.28), line("strap", [[2.9, 6.0], [3.2, 2.6]], 1.4, 0.06, 0.25, mirror=True), line("strap", [[8.8, -0.5], [11.4, 7.2]], 1.4, 0.0, 0.25, mirror=True),
+                                             band("strap", 7.6, 8.8, 0.02, 0.25), poly("iron", [[2.3, 5.4], [3.5, 5.4], [3.5, 6.6], [2.3, 6.6]], 0.2, 0.25, mirror=True), poly("apron", [[-2.2, 9.2], [2.2, 9.2], [2.2, 11.6], [-2.2, 11.6]], -0.14, 0.25)]},
+                       "leg": {"shapes": [poly("apron", [[-1.8, 0], [2.4, 0], [2.4, 7.2], [-1.4, 6.8]], 0.02), poly("apron", [[-3.4, 0], [-1.6, 0], [-1.4, 6.6], [-2.6, 6.0]], -0.12, 0), line("apron", [[-1.6, 6.6], [2.4, 7.0]], 0.5, 0.2)], "light": [fold([[0.4, 1], [0.8, 6]])]}},
+            "head": {"parts": [
+                box("crown", "hair", [3.5, 11.4, 3.4, 12.5, 12.7, 11.8], 0.66, fur=0.12), box("back", "hair", [3.4, 6.2, 3.0, 12.6, 12.3, 4.6], 0.5, fur=0.12), box("side", "hair", [11.8, 8.6, 4.0, 12.7, 12.2, 11.2], 0.58, True, fur=0.12),
+                plate("quiff", "hair", [[8, 11.2], [9.4, 12.0], [11.4, 11.4], [12.4, 10.0], [12.5, 12.8], [11.4, 13.4], [8, 13.4]], "z", 12.4, 1.4, 0.74, True), plate("lock", "hair", [[8.3, 12.2], [9.4, 11.9], [9.6, 10.4], [9.0, 9.9]], "z", 13.0, 0.6, 0.6),
+                box("burn", "hair", [11.8, 4.0, 8.6, 12.7, 8.8, 11.4], 0.54, True, fur=0.12), {"name": "jaw", "pal": "hair", "blob": [11.5, 4.4, 10.6], "r": [1.3, 2.4, 2.4], "step": 1.1, "power": 3, "mirror": True, "base": 0.52},
+                {"name": "beard", "pal": "hair", "rows": [[2.0, 3.4, 1.0, 8, 12.4], [3.2, 4.3, 1.2, 8, 12.2], [4.6, 3.0, 0.9, 8, 12.3]], "step": 1.2, "base": 0.55}, plate("stache", "hair", [[8, 7.0], [10.0, 7.0], [11.2, 5.9], [11.0, 5.3], [9.6, 5.7], [8, 6.0]], "z", 13.1, 1.0, 0.76, True),
+                box("ear", "skin", [12.0, 6.9, 7.0, 12.9, 9.1, 8.6], 0.6, True)],
+                "decals": [{"on": ["beard"], "from": "front", "line": [[x, 4.6], [x + 0.4, 2.0]], "w": 0.5, "pal": "hair", "level": -0.24} for x in (6.0, 9.4)]},
+            "hand": "forge_hammer", "scale": 1.05}
+
+
 # ---------------------------------------------------------------------------- townsfolk: hair, hats and clothes to mix
 HAIR = {"brown": ["#2a171d", "#4a2a26", "#74442f", "#9f663c", "#c98e52"], "black": ["#120f19", "#1c1a27", "#2a2938", "#3d3e51", "#5c6076"], "blond": ["#5c3a26", "#96672f", "#cf9a43", "#f0c768", "#fdeaa4"], "ginger": ["#46181a", "#7c2f20", "#b85428", "#e2813c", "#f8b36a"],
         "grey": ["#3d4256", "#666d82", "#969db0", "#c3c9d5", "#eaedf2"], "plum": ["#2a1434", "#4c2656", "#784078", "#a9639c", "#d695c0"]}
@@ -316,7 +339,7 @@ def bartender():
     O["leg"] = {"shapes": [poly("cloth", [[-2.6, 0], [3, 0], [3, 8.4], [-2.6, 8.4]], 0.1), line("cloth", [[-2.6, 8.0], [3, 8.0]], 0.6, -0.2)], "light": [fold([[0.2, 1], [0.6, 8]])]}; return l
 
 
-LOOKS = {**{f.__name__: f for f in (elder, guard_captain, garren, alchemist, farmer, daughter, marrow, lysa, halvor, borric, bartender)}, **FOLK}
+LOOKS = {**{f.__name__: f for f in (elder, guard_captain, garren, forgemaster, alchemist, farmer, daughter, marrow, lysa, halvor, borric, bartender)}, **FOLK}
 
 
 def look(name):

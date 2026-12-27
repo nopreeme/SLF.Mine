@@ -1,0 +1,20 @@
+{
+ "name": "forge_hammer",
+ "source": "Held by Secondil's forgemaster, after his hammer in the anime: a big chipped block of stone-grey iron tied to a black haft, with grey bands round the grip.",
+ "grip": [0, 25],
+ "palettes": {"stone": ["#39424f", "#55616f", "#788591", "#9ba7b0", "#c4ced4"], "haft": "@blacksteel", "cord": ["#4a4650", "#6a6570", "#8b8690", "#aca7ae", "#cdc9cd"], "band": "@iron"},
+ "parts": [
+  {"name": "shaft", "pal": "haft", "poly": [[-1.4, 6], [1.4, 6], [1.5, 37], [-1.5, 37]], "depth": {"type": "round", "d": 1.4, "axis": [[0, 6], [0, 37]]}, "paint": "shade"},
+  {"name": "head", "pal": "stone", "poly": [[-6.6, 0], [5.6, 0], [8.4, 2.4], [8.8, 7.6], [6.4, 10.4], [-6.6, 10.8]], "depth": {"type": "flat", "d": 4.6}, "paint": "shade", "base": 0.5},
+  {"name": "face", "pal": "stone", "poly": [[-9.6, 1.6], [-8.4, -0.4], [-6.4, -0.4], [-6.4, 11.2], [-8.4, 11.2], [-9.6, 9.4]], "depth": {"type": "flat", "d": 5.0}, "paint": "shade", "base": 0.76},
+  {"name": "tie", "pal": "cord", "poly": [[-2.2, 10.6], [2.2, 10.6], [2.2, 14.6], [-2.2, 14.6]], "depth": {"type": "round", "d": 2.2, "axis": [[0, 10.6], [0, 14.6]]}, "paint": "shade"},
+  {"name": "band1", "pal": "band", "poly": [[-1.9, 19], [1.9, 19], [1.9, 21.4], [-1.9, 21.4]], "depth": {"type": "round", "d": 1.8, "axis": [[0, 19], [0, 21.4]]}, "paint": "shade"},
+  {"name": "band2", "pal": "band", "poly": [[-1.9, 29], [1.9, 29], [1.9, 31.4], [-1.9, 31.4]], "depth": {"type": "round", "d": 1.8, "axis": [[0, 29], [0, 31.4]]}, "paint": "shade"}
+ ],
+ "patterns": [{"type": "wrap", "on": ["tie"], "pal": "cord", "every": 2, "slant": 0.4}],
+ "strokes": [
+  {"pts": [[-5.4, 3], [-1, 4.4], [1.6, 2.6]], "pal": "stone", "shade": 0, "w": 0.5, "on": ["head"]},
+  {"pts": [[2.4, 9.4], [4.2, 6.4], [7.2, 5.6]], "pal": "stone", "shade": 4, "w": 0.5, "on": ["head"]}
+ ],
+ "pose": "upright", "turn": [15, -90, 0], "size": 0.75
+}

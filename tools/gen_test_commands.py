@@ -202,6 +202,7 @@ def main():
                              run("[Remove NPCs]", "dark_gray", "/function slf:npc/remove", "Removes SLF NPCs within 8 blocks")]))
     menu.append(row("Secondil", [run("[Innkeeper Marrow]", "gold", "/function slf:npc/place/marrow", "A Soft Bed at Last; takes Lysa's antidote bundles"),
                                  run("[Lysa]", "light_purple", "/function slf:npc/place/lysa", "The florist: Antidote Run, sells antidotes and potions"),
+                                 run("[Forgemaster]", "aqua", "/function slf:npc/place/forgemaster", "Secondil's blacksmith: sells weapons, makes and raises them from Diremarsh ore"),
                                  run("[Guard Halvor]", "aqua", "/function slf:npc/place/halvor", "The Night Watch (stand watch near him at night)"),
                                  run("[Old Borric]", "gray", "/function slf:npc/place/borric", "Bar Talk: three stories"),
                                  run("[Bartender]", "yellow", "/function slf:npc/place/bartender", "Ends Bar Talk; sells ale and stew")]))

@@ -5,6 +5,8 @@ execute as @e[type=minecraft:villager,tag=slf.npc.guard_captain] at @s run funct
 kill @e[type=minecraft:villager,tag=slf.npc.guard_captain]
 execute as @e[type=minecraft:villager,tag=slf.npc.garren] at @s run function slf:npc/body/garren
 kill @e[type=minecraft:villager,tag=slf.npc.garren]
+execute as @e[type=minecraft:villager,tag=slf.npc.forgemaster] at @s run function slf:npc/body/forgemaster
+kill @e[type=minecraft:villager,tag=slf.npc.forgemaster]
 execute as @e[type=minecraft:villager,tag=slf.npc.alchemist] at @s run function slf:npc/body/alchemist
 kill @e[type=minecraft:villager,tag=slf.npc.alchemist]
 execute as @e[type=minecraft:villager,tag=slf.npc.farmer] at @s run function slf:npc/body/farmer

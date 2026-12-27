@@ -489,6 +489,72 @@ class RealMotion(Base):
         fx = S.effects(); self.assertIn("strength", fx); self.assertIn("speed", fx)
 
 
+class SpiritFist(Base):
+    """The Monk's colours (tools/gen_spirit_fist.py): calling, mixing, landing them, and no weapons."""
+    def monk(self, *jobs):
+        self.grant("monk", *jobs); S.cmd(f"clear {S.player}"); S.cmd(f"gamemode survival {S.player}"); self.mana(60); S.wait_cycle(); self.mana(60); S.wait_ticks(2)
+
+    def mana(self, n): self.set("slf.stat.mp", 20); self.set("slf.mana_max", 60); self.set("slf.mana", n)
+
+    def husk(self, x=2): S.as_player(f'summon minecraft:husk ~{x} ~ ~ {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:["slf.test","slf.husk{x}"]}}'); S.wait_ticks(3)
+
+    def test_red_then_black_makes_flame_crimson(self):
+        self.monk(); bare, armour = S.attribute("attack_damage"), S.attribute("armor")
+        self.assertIn("slf.skill.spirit_fist", S.tags())
+        S.as_player("function slf:fist/again"); S.wait_ticks(2)
+        self.assertEqual((S.score("slf.fist"), S.attribute("attack_damage"), S.attribute("armor")), (1, bare + 2, armour + 4)); self.assertLess(S.score("slf.mana"), 60)
+        self.assertIn("Count: 2", S.cmd("execute if entity @e[tag=slf.fist_fx]"))                                    # a flame for each fist
+        S.as_player("function slf:fist/again"); S.wait_ticks(2)
+        self.assertEqual((S.score("slf.fist"), S.attribute("attack_damage"), S.attribute("armor")), (3, bare + 7, armour + 4))
+        self.set("slf.fist_t", 1); S.wait_ticks(4)
+        self.assertEqual((S.score("slf.fist"), S.attribute("attack_damage"), S.attribute("armor")), (0, bare, armour)); self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.fist_fx]"))
+
+    def test_sneaking_twice_with_an_empty_hand_calls_it(self):
+        self.monk()
+        def twice(pause):
+            for _ in range(2): S.bot.press(sneak=True); time.sleep(0.1); S.bot.press(); time.sleep(pause)      # real time: asking the server for ticks takes longer than a tap
+        twice(0.7); self.assertFalse(S.score("slf.fist"))                                                           # too slowly
+        S.wait_ticks(10); twice(0.1); S.wait_ticks(2); self.assertEqual(S.score("slf.fist"), 1)
+        S.as_player("function slf:fist/end"); S.cmd(f"item replace entity {S.player} weapon.mainhand with minecraft:bread"); S.wait_ticks(10); twice(0.1); S.wait_ticks(2); self.assertEqual(S.score("slf.fist"), 0)
+
+    def test_black_hits_hardest_right_after_the_call(self):
+        self.monk(); bare = S.attribute("attack_damage"); S.as_player("function slf:fist/call/black"); S.wait_ticks(1)
+        self.assertEqual(S.attribute("attack_damage"), bare + 10); self.husk(); S.as_player("damage @e[tag=slf.husk2,limit=1] 1 minecraft:player_attack by @s"); S.wait_ticks(3)
+        self.assertEqual((S.score("slf.fist"), S.attribute("attack_damage")), (2, bare + 5))
+
+    def test_no_mana_no_colour(self):
+        self.monk(); self.set("slf.mana", 3); S.as_player("function slf:fist/call/red"); self.assertFalse(S.score("slf.fist"))
+        mark = S.bot.mark(); self.mana(60); S.as_player("trigger slf.menu set 14"); S.wait_ticks(4)                   # Dark Overstrike: a Monk Soldier's
+        self.assertFalse(S.score("slf.fist")); self.assertTrue(any("have not learned" in c for c in S.bot.chat_since(mark)))
+
+    def test_dark_overstrike_strikes_everything_near_and_wears_you_out(self):
+        self.monk("monk_soldier"); self.husk(2); self.husk(4); S.as_player("trigger slf.menu set 14"); S.wait_ticks(4); self.assertEqual(S.score("slf.fist"), 4)
+        S.as_player("damage @e[tag=slf.husk2,limit=1] 1 minecraft:player_attack by @s"); S.wait_ticks(4)
+        near = float(re.search(r"([\d.]+)f", S.cmd("data get entity @e[tag=slf.husk4,limit=1] Health")).group(1)); self.assertLess(near, 16)
+        self.assertEqual(S.score("slf.fist"), 0); self.assertIn("minecraft:slowness", S.cmd(f"data get entity {S.player} active_effects"))
+
+    def test_daybreak_a_punched_arrow_flies_back(self):
+        self.monk("monk_soldier", "warrior_monk"); S.platform(); S.as_player("trigger slf.menu set 15"); S.wait_ticks(4); self.assertEqual(S.score("slf.fist"), 5)
+        arrow = lambda speed: S.as_player(f'summon minecraft:arrow ~ ~1.5 ~6 {{Motion:[0.0,0.0,{-speed}],NoGravity:1b,Tags:["slf.test","slf.arrow"]}}')
+        flight = lambda: float(re.findall(r"(-?[\d.]+(?:E-?\d+)?)d", S.cmd("data get entity @e[tag=slf.arrow,limit=1] Motion"))[2])
+        self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.fist_guard]"))                                  # nothing in the way of ordinary punches
+        arrow(0.1); S.wait_ticks(12); self.assertLess(flight(), 0)                                                   # in reach, but not punched: it keeps coming
+        S.bot.attack(S.entity_uuid("@e[tag=slf.fist_guard,limit=1]")); S.wait_ticks(4); self.assertGreater(flight(), 0.05)
+        S.cmd("kill @e[tag=slf.arrow]"); S.wait_ticks(5)
+        self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.fist_guard]"))
+        S.wait_ticks(10); S.cmd(f"effect clear {S.player}"); S.cmd(f"effect give {S.player} minecraft:instant_health 1 4 true"); S.wait_ticks(3)
+        arrow(1.0); S.wait_ticks(12); self.assertLess(float(re.search(r"([\d.]+)f", S.cmd(f"data get entity {S.player} Health")).group(1)), 20)      # what isn't punched hits
+
+    def test_weapons_do_nothing_in_a_monks_hands(self):
+        self.monk(); bare = S.attribute("attack_damage")
+        for weapon in ("minecraft:diamond_sword", "minecraft:mace"):
+            S.cmd(f"item replace entity {S.player} weapon.mainhand with {weapon}"); S.wait_ticks(3); self.assertEqual(S.attribute("attack_damage"), 0, weapon)
+        S.cmd(f"clear {S.player}"); S.wait_ticks(3); self.assertEqual(S.attribute("attack_damage"), bare)
+        self.set("slf.level", 24); S.wait_cycle(); self.assertEqual(S.attribute("attack_damage"), bare + 2)           # fists harden with the level
+        S.as_player("function slf:admin/reset_player"); S.wait_cycle(); self.assertEqual(S.attribute("attack_damage"), 1)
+        self.grant("swordsman"); S.cmd(f"item replace entity {S.player} weapon.mainhand with minecraft:diamond_sword"); S.wait_ticks(3); self.assertGreaterEqual(S.attribute("attack_damage"), 7)
+
+
 class SkillBonuses(Base):
     """Every skill in the generated table really changes the player, and stops when the skill is lost."""
     def modifiers(self):
@@ -1602,6 +1668,46 @@ class Secondil(Base):
         self.set("slf.mahni", 35); self.buy(9); self.assertEqual(S.score("slf.mahni"), 35); self.assertFalse(self.has("minecraft:iron_boots"))
         self.set("slf.mahni", 36); self.buy(9); self.assertEqual(S.score("slf.mahni"), 0); self.assertTrue(self.has("minecraft:iron_boots"))
         S.cmd("kill @e[tag=slf.npc]"); self.set("slf.mahni", 100); self.buy(6); self.assertEqual(S.score("slf.mahni"), 100)    # not from afar
+
+    def test_the_forgemaster_sells_makes_and_raises(self):
+        self.place("forgemaster"); self.set("slf.mahni", 1000); S.cmd(f"tag {S.player} remove slf.greeted_forgemaster")
+        held = lambda path: S.cmd(f"data get entity {S.player} SelectedItem.components.{path}")
+        ore = lambda **k: [S.as_player(f"function slf:give/{n}") for n, c in k.items() for _ in range(c)]
+        left = lambda n: int((re.search(r"Count: (\d+)", S.cmd(f'execute if items entity {S.player} container.* *[minecraft:item_model="slf:{n}"]')) or [0, 0])[1])
+        said = self.talk("forgemaster"); self.assertTrue(any("Diremarsh Waste" in c for c in said), said); self.assertTrue(any("finished" in c for c in self.talk("forgemaster")))
+        # for Mahni
+        text, buttons = self.shop("forgemaster"); self.assertIn("60 M", text); self.assertIn("Buy: Fossil Rod", buttons); self.assertEqual(len([b for b in buttons if "Buy" in b]), 6); self.assertIn("Forge", buttons)
+        self.assertIn("You bought: Iron Sword.", self.buy(10)); self.assertEqual(S.score("slf.mahni"), 940); self.assertTrue(self.has('minecraft:iron_sword[minecraft:item_model="slf:iron_sword"]'))
+        # from ore: nothing is taken while something is missing
+        text, buttons = self.shop("forge"); self.assertIn("0/5", text); self.assertEqual([b for b in buttons if "Make" in b or "Raise" in b], [])
+        ore(gray_ore=4, marshcoffin_fossil=1); S.cmd(f"give {S.player} minecraft:raw_iron 5"); text = self.shop("forge")[0]; self.assertIn("4/5", text); self.assertIn("1/1", text)
+        self.assertIn("don't have everything", self.buy(18)); self.assertEqual((left("gray_ore"), left("marshcoffin_fossil"), S.score("slf.mahni")), (4, 1, 940))
+        ore(gray_ore=2); self.assertIn("Make: Two Marsh Daggers", self.shop("forge")[1]); self.assertIn("Done: Two Marsh Daggers.", self.buy(18))
+        self.assertEqual((left("gray_ore"), left("marshcoffin_fossil"), left("marsh_dagger"), S.score("slf.mahni")), (1, 0, 2, 790))
+        ore(gray_ore=1, silver_ore=6, marshcoffin_fossil=2); self.buy(19); self.buy(20)
+        self.assertTrue(self.has("minecraft:diamond_pickaxe")); self.assertTrue(self.has("minecraft:netherite_pickaxe")); self.assertEqual((left("gray_ore"), left("silver_ore"), left("marshcoffin_fossil"), S.score("slf.mahni")), (0, 0, 0, 370))
+        # raising what is in the hand, twice and no further
+        S.cmd(f"clear {S.player}"); S.as_player("function slf:give/iron_hammer"); S.cmd(f'item modify entity {S.player} weapon.mainhand {{function:"minecraft:set_damage",damage:0.5}}')
+        self.assertIn("15 M", self.shop("forge")[0]); ore(gray_ore=11, silver_ore=2)
+        self.assertIn("Version 2", self.buy(17)); self.assertIn("Iron Hammer (Version 2)", held('"minecraft:item_name"')); self.assertIn(": 450", held('"minecraft:max_damage"')); self.assertNotRegex(held('"minecraft:damage"'), r": [1-9]")
+        self.assertEqual((left("gray_ore"), left("silver_ore"), S.score("slf.mahni")), (6, 2, 290)); self.buy(17)
+        self.assertIn("Version 3", held('"minecraft:item_name"')); self.assertIn(": 600", held('"minecraft:max_damage"')); self.assertEqual(held('"minecraft:attribute_modifiers"').count("slf:raised"), 1)
+        self.assertIn(" 11.0", S.cmd(f"attribute {S.player} minecraft:attack_damage get"))                         # 1 of their own, 1 from Power Slash, 7 of the hammer, 2 for its versions
+        self.assertEqual((left("gray_ore"), S.score("slf.mahni")), (0, 90)); self.assertIn("as good as he can make it", self.shop("forge")[0]); self.buy(17); self.assertEqual(S.score("slf.mahni"), 90)
+        # mending
+        S.cmd(f'item modify entity {S.player} weapon.mainhand {{function:"minecraft:set_components",components:{{"minecraft:damage":101}}}}'); self.assertIn("11 M", self.shop("forge")[0])
+        self.assertIn("Good as new", self.buy(16)); self.assertEqual(S.score("slf.mahni"), 79); self.assertNotRegex(held('"minecraft:damage"'), r": [1-9]")
+        S.cmd("kill @e[tag=slf.npc]"); self.assertIn("too far", self.buy(16))
+
+    def test_marsh_dagger_spares_itself_after_a_critical_hit(self):
+        wear = lambda: int((re.search(r": (\d+)$", S.cmd(f'data get entity {S.player} SelectedItem.components."minecraft:damage"').strip()) or [0, 0])[1])
+        S.as_player("function slf:give/marsh_dagger"); S.cmd(f'item modify entity {S.player} weapon.mainhand {{function:"minecraft:set_components",components:{{"minecraft:damage":50}}}}')
+        S.cmd(f"scoreboard players reset {S.player} slf.marsh_t"); S.cmd(f"scoreboard players set {S.player} slf.marsh_n 0")
+        for _ in range(4): S.as_player("function slf:mob/marsh_dagger/hit")
+        self.assertEqual(wear(), 50)                                                                             # standing: an ordinary hit
+        S.as_player("execute store result score #now slf.tmp run time query gametime"); S.as_player("function slf:mob/marsh_dagger/critical")
+        for _ in range(4): S.as_player("function slf:mob/marsh_dagger/hit")
+        self.assertEqual(wear(), 48)                                                                             # every second point comes back
 
     def test_the_night_watch(self):
         self.place("halvor"); self.talk("halvor"); self.trig("slf.quest", 10); self.assertEqual(S.score("slf.q.watch"), 1)

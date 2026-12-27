@@ -1,5 +1,5 @@
 {
- "name": "iron_hammer",
+ "name": "iron_hammer", "first": 0.62,
  "source": "No art of it exists; the project's own design. A mason's war hammer: iron-bound block head, flat face one side, wedge the other.",
  "grip": [0, 40],
  "palettes": {"iron": "@iron", "wrap": "@leather", "dark": "@blacksteel", "wood": "@wood"},

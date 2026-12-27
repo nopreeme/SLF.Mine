@@ -17,3 +17,16 @@ execute if score #item slf.tmp matches 6 run return run function slf:shop/item/6
 execute if score #item slf.tmp matches 7 run return run function slf:shop/item/7
 execute if score #item slf.tmp matches 8 run return run function slf:shop/item/8
 execute if score #item slf.tmp matches 9 run return run function slf:shop/item/9
+execute if score #item slf.tmp matches 104 run return run function slf:shop/visit/forgemaster
+execute if score #item slf.tmp matches 10 run return run function slf:shop/item/10
+execute if score #item slf.tmp matches 11 run return run function slf:shop/item/11
+execute if score #item slf.tmp matches 12 run return run function slf:shop/item/12
+execute if score #item slf.tmp matches 13 run return run function slf:shop/item/13
+execute if score #item slf.tmp matches 14 run return run function slf:shop/item/14
+execute if score #item slf.tmp matches 15 run return run function slf:shop/item/15
+execute if score #item slf.tmp matches 105 run return run function slf:shop/visit/forge
+execute if score #item slf.tmp matches 16 run return run function slf:shop/item/16
+execute if score #item slf.tmp matches 17 run return run function slf:shop/item/17
+execute if score #item slf.tmp matches 18 run return run function slf:shop/item/18
+execute if score #item slf.tmp matches 19 run return run function slf:shop/item/19
+execute if score #item slf.tmp matches 20 run return run function slf:shop/item/20

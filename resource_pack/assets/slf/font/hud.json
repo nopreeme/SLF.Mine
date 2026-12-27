@@ -133,7 +133,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_vein_pick.png",
+      "file": "slf:font/hud/pill_notice_fist_red.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -142,7 +142,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_vein_iron.png",
+      "file": "slf:font/hud/pill_notice_fist_black.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -151,7 +151,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_marsh_quake.png",
+      "file": "slf:font/hud/pill_notice_fist_crimson.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -160,11 +160,74 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_marsh_stuck.png",
+      "file": "slf:font/hud/pill_notice_fist_overstrike.png",
       "height": 13,
       "ascent": 10,
       "chars": [
         "\ue110"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_fist_daybreak.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue111"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_fist_mana.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue112"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_fist_bare.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue113"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_vein_pick.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue114"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_vein_iron.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue115"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_marsh_quake.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue116"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_marsh_stuck.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue117"
       ]
     },
     {

@@ -1,0 +1,21 @@
+{
+ "condition": "minecraft:entity_properties",
+ "entity": "this",
+ "predicate": {
+  "minecraft:equipment": {
+   "mainhand": {
+    "predicates": {
+     "minecraft:attribute_modifiers": {
+      "modifiers": {
+       "contains": [
+        {
+         "attribute": "minecraft:attack_damage"
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

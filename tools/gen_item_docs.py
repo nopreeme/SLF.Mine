@@ -45,6 +45,7 @@ EVOLVES = {"togetsu_waxing": "Evolves into Whalelore", "togetsu_waning": "Evolve
            "flame_decapitator": "General Dullahan's Decapitator, reforged"}
 # A 3D-pack weapon that is the same weapon as a main-pack item: listed once, with both give commands
 SAME_WEAPON = {"crescent_blade": "crescent_blade", "gilta_brille": "gilta_brille", "rust_saber": "rust_saber", "wethermon_katana": "wethermon_katana",
+               **{n: n for n in ("iron_sword", "iron_dagger", "iron_hammer", "wood_staff", "wood_shield", "fossil_rod", "marsh_dagger")},
                "mercenary_blade": "mercenary_twin_blades_v1", "togetsu": "togetsu_waxing", "whalelore": "whalelore_goldsheen"}
 SECTIONS = ["Weapons", "Armour and accessories", "Skill books", "Consumables", "Materials and trophies", "Quest items", "Currency"]
 
@@ -81,7 +82,7 @@ def parse_give(line):
         it["extras"].append("when eaten: " + ", ".join(f"{e.replace('_', ' ')} {int(a) + 1}" for e, a in re.findall(r'id:"minecraft:([a-z_]+)",amplifier:(\d+)', comps)))
     if "dyed_color" in comps: it["extras"].append("dyed")
     if "banner_patterns" in comps: it["extras"].append("banner with an unknown sigil")
-    if "damage" in re.findall(r"minecraft:([a-z_]+)=", comps) or ",minecraft:damage=" in comps: it["extras"].append("worn out")
+    if re.search(r"minecraft:damage=[1-9]", comps): it["extras"].append("worn out")
     return it
 
 
@@ -149,6 +150,15 @@ def chance_in(loot, key):
 FOUND = {"tomic_journal": "Found at Tomic's dig site (The Missing Miner)", "sigil_banner": "Left at the Redcap camp (Red Hoods in the Reeds)"}
 
 
+SHOP = {"lysa": "Lysa (florist)", "bartender": "the Bartender", "garren": "Garren (armour shop)", "forgemaster": "Secondil's forgemaster"}
+SHOP_ITEMS = {str(i["id"]): (SHOP[s.get("at", k)], i) for k, s in json.loads((ROOT / "tools" / "shops.json").read_text(encoding="utf-8"))["shops"].items() for i in s["items"]}
+
+
+def in_words(needs):
+    names = {"gray_ore": ("Gray Ore", "Gray Ore"), "silver_ore": ("Silver Ore", "Silver Ore"), "marshcoffin_fossil": ("Marshcoffin Fossil", "Marshcoffin Fossils")}
+    return ", ".join(f"{n} {names[g][n > 1]}" for g, n in needs.items())
+
+
 def sources(item, give=None):
     """give: the item's give function, so quest rewards that call it (function slf:give/<name>) count too."""
     key, out = item["key"], []
@@ -169,9 +179,12 @@ def sources(item, give=None):
             mob = MOBS.get(stem.replace("_drops", "").replace("boss/", ""), stem.replace("_drops", "").replace("_", " "))
             out.append(f"Drop: {mob} ({chance_in(json.loads(text), key or names[1])})")
         elif rel.startswith("function/shop/item/"):
-            price = re.search(r"(?:remove @s slf.mahni|set #price slf.tmp) (\d+)", text)
-            npc = "Lysa (florist)" if stem in ("1", "2") else "the Bartender" if stem in ("3", "4") else "Garren (armour shop)"
-            out.append(f"Shop: {npc}, {price.group(1) if price else '?'} Mahni")
+            who, it = SHOP_ITEMS[stem]; cost = f"{it['price']} Mahni"
+            if "needs" not in it: out.append(f"Shop: {who}, {cost}")
+            elif it["give"] == give: out.append(f"Made by {who} from {in_words(it['needs'])} and {cost}")
+            else: out.append(f"{who} makes {it['name']} from it")
+        elif rel.startswith("function/shop/raise/"): out.append(f"{SHOP['forgemaster']} raises weapons with it")
+        elif rel.startswith(("function/shop/", "function/mob/marsh_dagger/")): continue
         elif rel.startswith("function/quest/garren/spear"):                     # Garren makes the Ravenous Serpent Spear
             out.append("Made by Garren (Secondil) from a Ravenous Fang, 2 Devourer's Scales, a Python White Hair and 100 Mahni"
                        if give == "ravenous_serpent_spear" else "Used for the Ravenous Serpent Spear (Garren)")

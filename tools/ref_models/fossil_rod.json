@@ -1,5 +1,5 @@
 {
- "name": "fossil_rod",
+ "name": "fossil_rod", "first": 0.62,
  "source": "No art of it exists; the project's own design. A long bone topped with a coiled fossil shell.",
  "grip": [0, 40],
  "palettes": {"bone": "@bone", "shell": ["#4a3030", "#7c5240", "#b08058", "#d8b47c", "#f6e2b0"], "wrap": "@leather"},

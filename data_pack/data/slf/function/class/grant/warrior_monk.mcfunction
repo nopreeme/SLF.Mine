@@ -6,4 +6,5 @@ scoreboard players set @s slf.class 61
 tag @s add slf.skill.hand_of_fortune
 tag @s add slf.skill.kings_silver_arm
 tag @s add slf.skill.hundred_sounding
+tag @s add slf.skill.daybreak
 tellraw @s {"text":"You have become a Warrior Monk.","color":"dark_purple","bold":true}

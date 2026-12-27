@@ -303,7 +303,7 @@ if __name__ == "__main__":
             assert all(-16 <= v <= 32 for v in e["from"] + e["to"]), (f, e["from"], e["to"])
             if "rotation" in e: assert -45 <= e["rotation"]["angle"] <= 45, (f, e["rotation"])
             for fc in e["faces"].values(): assert all(0 <= v <= 16 for v in fc["uv"]), (f, fc)
-    m = json.load(open(RP + "/assets/slf/models/item/iron_sword.json"))
+    m = json.load(open(RP + "/assets/slf/models/item/" + model_id("iron_sword") + ".json"))
     print(len(m["elements"]), json.dumps(m["display"]["thirdperson_righthand"]), json.dumps(m["display"]["firstperson_righthand"]))
     print(open(DP + "/data/slf/function/weapons/give/marsh_dagger.mcfunction").read())
     print(open(DP + "/data/slf/function/weapons/pairs/check.mcfunction").read()[:900])

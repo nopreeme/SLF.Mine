@@ -29,6 +29,11 @@ WHITE = [rgb(c) for c in ("#8fb4d8", "#bcd8ee", "#e4f3fb", "#ffffff", "#ffffff")
 AIR = [rgb(c) for c in ("#54789a", "#86abc6", "#bcd8e8", "#eaf6fb", "#ffffff")]
 BOLT = [rgb(c) for c in ("#143c86", "#2b7be0", "#5fc4ff", "#c4f0ff", "#ffffff")]
 NIGHT = [rgb(c) for c in ("#0a0514", "#250c40", "#55198a", "#b437e2", "#f0a0ff")]
+FLAME = [rgb(c) for c in ("#6e0f0a", "#b8200f", "#f04a18", "#ff9a3c", "#ffe9a8")]                     # Spirit Fist: Red, Black, Flame Crimson, Dark Overstrike, Daybreak
+BLACK = [rgb(c) for c in ("#050407", "#120e18", "#241c31", "#4b3d63", "#a08cc4")]
+CRIMSON = [rgb(c) for c in ("#2a0410", "#6d0620", "#c40d34", "#ff3d4f", "#ffc0a8")]
+VOLT = [rgb(c) for c in ("#0c0818", "#22123f", "#4a2a9a", "#7a7cff", "#e2ecff")]
+DAWN = [rgb(c) for c in ("#a8431f", "#f07a35", "#ffc04a", "#e5b0ff", "#fff6d8")]
 DARK = [rgb(c) for c in ("#0d0a12", "#17111a", "#221920", "#4a3226", "#96704a")]
 
 
@@ -168,11 +173,19 @@ def cut_mark(pal, n=112):
     return paint(m, np.where(k > 0.45, 4, np.where(k > -0.1, 3, np.where(k > -0.6, 2, 1))), pal)
 
 
+def impact(pal, n=80, seed=4):
+    """A punch landing: a torn star with a bright middle and splinters flying off."""
+    d, a = grid(n); s = np.abs((a / (2 * math.pi) * 9 + 0.2 * wobble(a, seed)) % 1 - 0.5) * 2; reach = 0.3 + 0.62 * s ** 2.2 * (0.8 + 0.25 * wobble(a, seed + 1, ((3, 1), (4, .7))))
+    star = d < reach; t = d / reach; bit = (d > reach + 0.07) & (d < reach + 0.2) & (s > 0.86)
+    return paint(star | bit, np.where(bit, 2, 4 - np.digitize(t, (0.42, 0.62, 0.8, 0.93))), pal)
+
+
 FLAT = {"warn": warn_ring(RED), "warn_fill": warn_fill(RED), "ooze_warn": warn_ring(OOZE), "ooze_fill": warn_fill(OOZE), "shock_mud": shock(MUD), "shock_ooze": shock(OOZE),
         "cracks": cracks(), "cracks_thin": cracks(thin=0.62), "puddle": puddle(OOZE), "puddle_2": puddle(OOZE, turn=1.6), "dashes": dashes(WHITE), "warn_half": warn_half(RED)[0], "warn_half_fill": warn_half(RED)[1], "warn_line": warn_line(RED)[0], "warn_line_fill": warn_line(RED)[1],
-        "shock_air": shock(AIR), "shock_bolt": shock(BOLT), "shock_night": shock(NIGHT), "scar": scar()}
+        "shock_air": shock(AIR), "shock_bolt": shock(BOLT), "shock_night": shock(NIGHT), "shock_volt": shock(VOLT), "shock_dawn": shock(DAWN), "scar": scar()}
 SPLASH = {"splash_mud": spikes(MUD), "splash_ooze": spikes(OOZE), "splash_night": spikes(NIGHT)}
-STAND = {"claws": claw_marks(NIGHT), "cut": cut_mark(AIR)}                       # upright, facing the way the command faces
+STAND = {"claws": claw_marks(NIGHT), "cut": cut_mark(AIR),                       # upright, facing the way the command faces
+         "fist_red": impact(FLAME), "fist_black": impact(BLACK, seed=9), "fist_crimson": impact(CRIMSON, 96, 6), "fist_volt": impact(VOLT, 128, 12), "fist_dawn": impact(DAWN, seed=7)}
 OTHER = {"wind": crescent(AIR), "bolt": lightning(BOLT), "bolt_2": lightning(BOLT, seed=6)}
 BAKED = ("nimbus_fist",)                                                        # a model from tools/ref_models
 
@@ -210,6 +223,11 @@ def splash_model(name):
 
 
 # ---------------------------------------------------------------- what happens when
+def hit(shape, r, late=0.0):
+    """A star that opens and is sucked in again."""
+    return [(shape, 0, [(0, 0, r * .4, 0, (0, 0, -late)), (1, 2, r, 0), (3, 3, r * .1, 0)], 6, True)]
+
+
 def burst(kind, r, crack=True, deep=1.0):
     """The hit itself: cracks that stay, a shock wave and a second one behind it, a splash standing up and falling back."""
     out = [(f"shock_{kind}", 0.10, [(0, 0, r * .3, 0), (1, 7, r * 1.7, 20)], 9, False), (f"shock_{kind}", 0.08, [(0, 0, r * .1, 90), (4, 7, r * 1.25, 60)], 12, False),
@@ -255,6 +273,10 @@ EFFECTS = {
                       ("splash_night", 0, [(0, 0, (.8, .05), 0), (1, 3, (1.7, 1.5), 6), (5, 6, (2.0, .02), 12)], 12, True), ("shock_night", 0.1, [(0, 0, .3, 0), (1, 6, 2.8, 40)], 8, True)],
     "snake_warn": warning(3.5, 18, "ooze_warn", "ooze_fill"),
     "snake_burst": burst("ooze", 3, crack=False, deep=.8) + [("puddle", 0.04, [(0, 0, .3, 0), (1, 5, 3.6, 10), (10, 100, 3.6, 35), (112, 10, .05, 40)], 122, True)],
+    # Spirit Fist (tools/gen_spirit_fist.py): where a punch lands
+    "fist_red": hit("fist_red", .5), "fist_black": hit("fist_black", .55), "fist_perfect": hit("fist_black", .85) + hit("fist_volt", .5, .1), "fist_crimson": hit("fist_crimson", .65),
+    "fist_overstrike": hit("fist_volt", 1.3) + [("shock_volt", -.8, [(0, 0, .3, 0), (1, 7, 3.4, 40)], 9, True), ("shock_volt", -.7, [(0, 0, .2, 90), (3, 7, 2.6, 60)], 11, True), ("cracks", -.95, [(0, 0, .2, 0), (1, 3, 2, 0)], 40, False)],
+    "fist_daybreak": hit("fist_dawn", .8),
 }
 
 
