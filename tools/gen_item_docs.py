@@ -39,7 +39,7 @@ ORIGINAL = {"rust_saber", "crescent_blade", "goblin_hand_axe", "redcap_axe", "ga
             "fresh_baked_bread", "garrens_full_meal", "stew", "strong_ale", "sealed_letter", "antidote_bundle", "tomic_journal",
             "sigil_banner", "wild_herb"}
 # Weapons that evolve or were reforged in the series (give command name -> note)
-EVOLVES = {"togetsu_waxing": "Evolves into Whalelore", "togetsu_waning": "Evolves into Whalelore", "togetsu_waning_v2": "Evolves into Whalelore",
+EVOLVES = {"togetsu_waxing": "Evolves into Whalelore", "togetsu_waning": "Evolves into Whalelore",
            "whalelore_goldsheen": "Togetsu, evolved", "whalelore_netherlight": "Togetsu, evolved",
            "marsh_dagger": "Evolves into Ducusram"}
 SECTIONS = ["Weapons", "Armour and accessories", "Skill books", "Consumables", "Materials and trophies", "Quest items", "Currency"]

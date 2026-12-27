@@ -16,8 +16,7 @@ from png_out import save_png
 
 ROOT = Path(__file__).resolve().parent.parent
 RP, BAKED = ROOT / "resource_pack" / "assets", ROOT / "tools" / "ref_models" / "baked"
-# item definition: the finished model it uses. No art: Mercenary Twin Blade II and Togetsu: Waning II keep their own hand-made models;
-# the goblins' axe and the Ravenous Serpent Spear are made in tools/gen_mob_models.py.
+# item definition: the finished model it uses. The goblins' axe and the Ravenous Serpent Spear (no art) are made in tools/gen_mob_models.py.
 ART = {n: w.get("art", item_id(n)) for n, w in WEAPONS.items() if n != "goblin_hand_axe"}
 CMD = {n: a for n, a in ART.items() if a and WEAPONS[n].get("cmd")}
 ITEMS = {item_id(n): a for n, a in ART.items() if a and not WEAPONS[n].get("cmd")}

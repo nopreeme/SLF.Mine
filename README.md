@@ -580,7 +580,7 @@ The **Wanderer** is hard mode — the path Sunraku chose — and cannot be undon
 
 **[ITEMS.md](ITEMS.md)** lists every item with its icon, stats, description, where it comes from (drop
 chances, quest rewards, shop prices) and its give command. It is generated from the packs, so it is always current.
-It also marks the 36 items that nothing in survival gives yet.
+It also marks the 34 items that nothing in survival gives yet.
 
 Every weapon has a 3D model in the hand and a drawn icon in the inventory, and one of six **rarities**, which gives its tooltip a
 frame, a badge and a name colour. Paired weapons are two items, one for each hand.
@@ -591,8 +591,8 @@ frame, a badge and a name colour. Paired weapons are two items, one for each han
 | **Uncommon** | Marsh Daggers, Mercenary Twinblades, Redcap Iron Axe, Crescent Blade; the Reinforced and Silver Pickaxes |
 | **Rare** | Vorpal Choppers, Ravenous Serpent Spear, Super Cat-Teaser, Vorpal Sledge, Giant-Killing Skewer; the Marshcoffin Pickaxe |
 | **Epic** | Togetsu, Ducusram, Empire Bee Twin, General Dullahan's Decapitator, Blue Predator, Slaughter Bringer, Zanbaralia |
-| **Legendary** | Whalelore, Gilta Brille, Dis Pater, Flame General's Decapitator, Antinomy, Holy Spear Caledfwlch |
-| **Unique** | Wethermon's Blade. Only for gear tied to the Colossi |
+| **Legendary** | Whalelore, Gilta Brille, Dis Pater, Flame General's Decapitator |
+| **Unique** | Wethermon's Blade, Antinomy, Holy Spear Caledfwlch. Only for gear tied to the Colossi and for what the series itself calls a unique weapon |
 
 All numbers are in one list, `tools/weapons.json`; run `tools/gen_weapons.py` after changing it.
 
