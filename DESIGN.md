@@ -5,8 +5,8 @@ same change that makes or alters a decision**, so that nobody works from old inf
 is in [README.md](README.md), how to add things in [CONTRIBUTING.md](CONTRIBUTING.md), how things should look in
 [STYLE.md](STYLE.md).
 
-This continues the design documents V2–V6 (May 2026). Comments in the pack also mention a V9; where that differs from
-this page, ask.
+This continues the owner's design document **V9**, which comments in the pack refer to. Nearly all of V9 is built; what it
+says about places and story, and what is still missing from it, is below.
 
 ## The idea
 
@@ -25,6 +25,7 @@ themselves are not in the repo.
 - **Travel goes west:** Firstia, Secondil, Thirdrema. From Thirdrema the road splits three ways, and four roads arrive
   in Fifticia.
 - **Towns first:** build the towns as anchor points, then the land between them. First region: Firstia to Thirdrema.
+- **Terrain:** on a grand scale, with WorldPainter (V9).
 - Terrain details of the Rampant Forest, the Diremarsh and the west coast can follow the maps shown in the anime.
 
 | Road | Area |
@@ -68,23 +69,57 @@ lands around it (north-west, north-east, south-west, south and south-east) are i
 **important lands with points of interest**, not decoration: keep room for them in every plan and scale. Their names and
 contents are still to come from the owner: don't make them up. The colour legend on the owner's map has no meaning.
 
+## The places of the first region
+
+What V9 asks for. Compass directions follow the map: V9's part 6.6 has Firstia north of the forest, but it is to the east.
+
+- **Firstia**, the Town of Origins: a busy frontier town in a rustic, medieval style. Wooden cottages, farmland, many
+  stalls that teach beginners the game, a town guard and walls. Its gates face the forest.
+- **The Rampant Forest** (levels 1–12): a classic beginner forest, peaceful at the edge, with thicker canopy and more
+  dangerous animals further in. Wanderers start somewhere inside. No quest givers. The only way out is the **bridge** to
+  Secondil, held by the Ravenous Snake.
+- **Secondil**, the Crafted City: far more developed, wood and brick on a rising slope, cobbled main streets with stalls,
+  tall stone street lamps at night. An inn (the first stop, near the bridge side), Garren's armour shop, a weapon shop with
+  a blacksmith, a bar, a florist, a western gate towards the marsh. On the hilltop in the middle a **castle**, seen from
+  everywhere, closed for now.
+- **The Diremarsh Waste** (levels 14–22): pale green-grey water, twisted dead trees, low fog, patches of purple algae,
+  reeds taller than a player, always overcast. Mud slows you; rock outcrops and stumps free you, so place them on purpose,
+  above all in the Mud Digger's arena in the far west. Marked ore veins to mine. In the east Tomic's dig site, and deep
+  pools that hum at night. Redcaps at night, also at Secondil's western edge.
+- **Thirdrema**: the capital, where Garren hopes for answers. Not designed yet.
+
+## Open stories
+
+Planted on purpose and not answered in Secondil. Later areas should pay them off:
+
+- **The sigil** on the Redcaps' banner: nobody in Secondil knows it. Garren thinks somebody in Thirdrema might.
+- **The humming** in the marsh's deep pools (Tomic's journal, Old Borric): it leads to the Humming Lich in the Canyon of
+  Ancient Souls.
+- **Who teaches the Redcaps** to forge iron, plan and call for help: the trail leads west.
+
 ## Decided
 
 - Names follow the official English ones: Emul, Vysache, Rabituza, Bilac. "Wethermon" stays.
 - NPCs talk in the box at the bottom of the screen; money is Mahni.
 - Models follow STYLE.md. Armour isn't made with Meshy. The owner will polish armour and icon textures by hand later.
 - Thirdrema and the Diremarsh lie west of Secondil.
-
 - **Rabituza's quests** (Emul, Vysache, Bilac) follow who they are in the series: Emul's magic book and carrots, Vysache's
   Vorpal Soul (beat something 20 levels above you), Bilac's Battlehorn Helm "4A". Each can be taken on its own, in any
   order. The series' own scenarios ("Tour of Rabituza", "Invitation from Rabituza", "Rabituza Defensive") are not built.
 
 ## Still open
 
-- **Map:** the scale in blocks; names and contents of the outer lands; how the terrain is made (WorldPainter or a
-  generator of our own).
+- **Map:** the scale in blocks; names and contents of the outer lands; which end is the turtle's head.
 - How clenching behaves; the five generic skill books; automatic skills for the newer jobs; whether the Splitblade mask
   can be worn.
+
+## In V9, but not built yet
+
+- Garren as a shopkeeper with discounts. "Trusted of Garren" (A Brother's Letter) is remembered, but gives nothing yet.
+- Secondil's weapon shop and its blacksmith, who makes and upgrades weapons from materials; the blacksmith's apprentice.
+- The Solo Killer's Trophy: a title and a rare item for beating the Mud Digger alone.
+- Marked ore veins in the Diremarsh, slow to mine and with low yields.
+- The marsh's look (fog, purple algae, overcast sky) and the towns themselves: only single buildings exist so far.
 
 ## Being worked on
 
