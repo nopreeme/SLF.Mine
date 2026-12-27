@@ -2,7 +2,7 @@
 
 Run: python -m unittest tests/test_world.py
 """
-import sys, unittest
+import json, sys, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -11,7 +11,7 @@ try: import numpy as np
 except ImportError: np = None
 if np is not None: from world import anvil, build, firstia as F, land as L  # noqa: E402
 
-OPEN = ("air", "short_grass", "tall_grass", "poppy", "dandelion", "cornflower", "oxeye_daisy", "azure_bluet", "allium", "fern", "leaf_litter")
+OPEN = ("air", "light", "short_grass", "tall_grass", "poppy", "dandelion", "cornflower", "oxeye_daisy", "azure_bluet", "allium", "fern", "leaf_litter")
 
 
 def apart(a, b): return a[0] > b[2] or b[0] > a[2] or a[1] > b[3] or b[1] > a[3]
@@ -23,11 +23,19 @@ class TestWorld(unittest.TestCase):
     def setUpClass(cls): cls.land = L.Land(); cls.p = build.Piece(cls.land, (-144, -128, 224, 128)); cls.p.make()
 
     def test_the_plan_hangs_together(self):
-        for scale in (0.75, 1.5):
+        for scale in (4, 8):
             land = L.Land(scale); at = lambda k, f: float(land.fields(np.array([land.places[k][0]]), np.array([land.places[k][1]]))[f][0])
-            self.assertLess(at("bridge", "river"), 3, "the bridge is not over the river"); self.assertGreater(at("to_thirdrema", "wet"), 0.5)
-            for k in ("firstia", "secondil"): self.assertLess(at(k, "forest"), 0); self.assertGreater(at(k, "h"), L.WATER + 5)
+            self.assertLess(at("bridge", "river"), 3, "the bridge is not over the river"); self.assertGreater(at("firstia", "coast"), 100)
+            for k in ("firstia", "secondil", "thirdrema"): self.assertLess(at(k, "forest"), 0); self.assertGreater(at(k, "h"), L.WATER + 5)
             for r in land.roads.values(): self.assertTrue(all(land.box[0] <= x <= land.box[2] and land.box[1] <= z <= land.box[3] for x, z in r))
+
+    def test_the_towns_stand_where_the_owner_put_them(self):
+        """world_map.json is the owner's map: the first region has to keep to it."""
+        towns = json.loads(L.MAP.read_text(encoding="utf-8"))["towns"]; f = towns["Firstia"]["at"]
+        for k in ("firstia", "secondil", "thirdrema"): self.assertEqual(self.land.plan["places"][k]["at"], [a - b for a, b in zip(towns[k.capitalize()]["at"], f)], k)
+
+    def test_the_roads_leave_through_the_gates(self):
+        for name, g in zip(("Forest road", "East road"), F.GATES): r = self.land.roads[name]; self.assertLess(abs(np.interp(abs(g), [abs(x) for x, _ in r], [z for _, z in r])), 2.5, name)
 
     def test_pieces_fit_together(self):
         x, z = np.meshgrid(np.arange(-420, -380), np.arange(0, 30)); a = self.land.fields(x, z)["h"]; b = self.land.fields(x[:, 20:], z[:, 20:])["h"]; self.assertTrue((a[:, 20:] == b).all())
@@ -57,6 +65,11 @@ class TestWorld(unittest.TestCase):
             return False
         west, east = F.GATES; self.assertFalse(leaves((west, east)), "a hole in the wall")
         for g in (west, east): self.assertTrue(leaves((g,)), "a gate is blocked")
+
+    def test_no_monsters_appear_in_town(self):
+        """Wherever there is something to stand on inside the wall, the air above it is lit."""
+        a = self.p.c.a; names = np.array([n[10:].split("[")[0] for n in self.p.c.names]); inside = F.within(self.p.gx, self.p.gz) > 0; dark = (a[:-1] != 0) & (names[a[:-1]] != "light") & (a[1:] == 0) & inside
+        self.assertEqual(int(dark.sum()), 0)
 
     def test_people_stand_on_the_ground(self):
         for who, x, z, _ in F.PEOPLE:

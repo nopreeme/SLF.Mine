@@ -1,9 +1,10 @@
-"""The world map of SLF.Mine, made by script from tools/world/plan.json (needs numpy and Pillow):
+"""The world map of SLF.Mine, made by script (needs numpy and Pillow):
 
-    python tools/gen_world.py plan [out.png] [scale]       the plan as a picture, with walking times
+    python tools/gen_world.py continent [out.png]          the whole continent (tools/world_map.json), with walking times
+    python tools/gen_world.py plan [out.png] [scale]       the first region (tools/world/plan.json), drawn from the land itself
     python tools/gen_world.py heightmap [folder]           the land as pictures WorldPainter (and others) can import: heights (16 bit), biomes
     python tools/gen_world.py map [out.png] [area]         a piece as it is built, seen from above (no game needed)
-    python tools/gen_world.py world [out.zip] [area]       a piece as a singleplayer world with the packs inside; needs the server of tests/live
+    python tools/gen_world.py world [out.zip] [area]       a piece as a world for a server or singleplayer, with the packs inside; needs the server of tests/live
 
 An area is x0,z0,x1,z1 in blocks (default: Firstia and the edge of the Rampant Forest). Nothing of what this makes belongs in the repo.
 How it works and how to change the land or the town: tools/world/README.md
@@ -15,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from world import land, picture  # noqa: E402
 
-AREA = (-432, -288, 336, 288)
+AREA = (-432, -288, 704, 288)
 
 
 def strip(z):
@@ -37,7 +38,8 @@ def heightmap(folder):
 
 def main(argv):
     what = argv[0] if argv else ""; out = Path(argv[1]) if len(argv) > 1 else None
-    if what == "plan": print(picture.draw(land.Land(float(argv[2]) if len(argv) > 2 else None), out or Path("slf_plan.png")))
+    if what == "continent": print(picture.continent(out or Path("slf_continent.png")))
+    elif what == "plan": print(picture.region(land.Land(float(argv[2]) if len(argv) > 2 else None), out or Path("slf_plan.png")))
     elif what == "heightmap": heightmap(out or Path("slf_heightmap"))
     elif what in ("map", "world"):
         from world import build

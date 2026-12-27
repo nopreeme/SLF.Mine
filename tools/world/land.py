@@ -10,11 +10,11 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-PLAN = Path(__file__).resolve().parent / "plan.json"
+PLAN = Path(__file__).resolve().parent / "plan.json"; MAP = PLAN.parent.parent / "world_map.json"             # the first region; the owner's map of the whole continent
 WATER, TOWN = 62, 71
 CELL = 4                                                       # the distance fields are kept at one value per 4 x 4 blocks
-PLAINS, FOREST, DEEP, MARSH, PEAKS, RIVER = range(6)           # vanilla biomes, so that everything the pack does in forests and swamps works
-BIOMES = ("minecraft:plains", "minecraft:forest", "minecraft:dark_forest", "minecraft:swamp", "minecraft:stony_peaks", "minecraft:river")
+PLAINS, FOREST, DEEP, MARSH, PEAKS, RIVER, BEACH, OCEAN = range(8)           # vanilla biomes, so that everything the pack does in forests and swamps works
+BIOMES = ("minecraft:plains", "minecraft:forest", "minecraft:dark_forest", "minecraft:swamp", "minecraft:stony_peaks", "minecraft:river", "minecraft:beach", "minecraft:ocean")
 WALK, SPRINT = 4.317, 5.612                                    # blocks a second
 
 
@@ -60,7 +60,7 @@ def length(pts): return float(sum(np.hypot(b[0] - a[0], b[1] - a[1]) for a, b in
 
 class Land:
     def __init__(self, scale=None, plan=None):
-        self.plan = plan or json.loads(PLAN.read_text(encoding="utf-8")); self.scale = s = scale or self.plan["scale"]; self.cache = {}
+        self.plan = plan or json.loads(PLAN.read_text(encoding="utf-8")); self.scale = s = scale or self.plan["scale"]; self.cache = {}; m = json.loads(MAP.read_text(encoding="utf-8")); x, z = m["towns"]["Firstia"]["at"]; self.coast = [(a - x, b - z) for a, b in m["coast"]]
         self.box = [round(v * s) for v in self.plan["bounds"]]
         self.places = {k: tuple(round(v * s) for v in p["at"]) for k, p in self.plan["places"].items()}
         self.roads = {r["name"]: curve([(x * s, z * s) for x, z in r["at"]]) for r in self.plan["roads"]}
@@ -84,27 +84,30 @@ class Land:
 
     def fields(self, x, z):
         """x, z: arrays of blocks. Everything the builders need to know about the land there."""
-        s = self.scale; x, z = np.asarray(x, float), np.asarray(z, float); F = {}; b = self.places["bridge"]
+        blocks = self.scale; s = blocks * 3 / 16                                   # s: how large the small shapes are (1.5 at 8 blocks to a unit)
+        x, z = np.asarray(x, float), np.asarray(z, float); F = {}; b = self.places["bridge"]
         wob = 34 * s * smooth((np.hypot(x - b[0], z - b[1]) - 20) / 200); wx, wz = x + wob * noise(x, z, 130 * s, 1, 4), z + wob * noise(x, z, 130 * s, 2, 4)        # no straight coasts; the bridge stays where it is
         F["forest"], F["marsh"], F["lake"] = (self.area(k, wx, wz) for k in ("forests", "marsh", "lakes"))
         for k, p in self.plan["places"].items():
             if "clearing" in p: F["forest"] = np.minimum(F["forest"], np.hypot(x - self.places[k][0], z - self.places[k][1]) - p["clearing"] + 9 * noise(x, z, 40, 3, 2))
-        r = [(self.at(self.lines("rivers", i, curve([(a * s, b * s) for a, b in q["at"]])), wx, wz) - q["width"] * (s / 1.5) ** 0.5) for i, q in enumerate(self.plan["rivers"])]; F["river"] = np.min(r, axis=0)      # (negative: in the water)
+        r = [(self.at(self.lines("rivers", i, curve([(a * blocks, b * blocks) for a, b in q["at"]])), wx, wz) - q["width"] * (s / 1.5) ** 0.5) for i, q in enumerate(self.plan["rivers"])]; F["river"] = np.min(r, axis=0)      # (negative: in the water)
+        F["coast"] = self.at(self.inside("coast", 0, self.coast), wx, wz)                                      # (negative: in the sea)
         F["road"] = np.min([self.at(self.lines("roads", i, p), x, z) for i, p in enumerate(self.roads.values())], axis=0)
 
         h = TOWN + 2.5 * noise(x, z, 170, 4, 2) + noise(x, z, 45, 5); rough = smooth(F["forest"] / 160)
-        h = h + rough * (4 + 8 * noise(x, z, 120, 6, 3)) + 13 * smooth(F["forest"] / 420) * smooth((-x - 500 * s) / (500 * s))                 # the forest climbs towards the gorge
+        h = h + rough * (4 + 8 * noise(x, z, 120, 6, 3)) + 13 * smooth(F["forest"] / 420) * smooth((-x - 60 * blocks) / (60 * blocks))                 # the forest climbs towards the gorge
         m = np.zeros_like(h)
         for i, q in enumerate(self.plan["mountains"]):
-            d = self.at(self.inside("mountains", i, q["at"]), wx, wz); m = np.maximum(m, q["peak"] * np.clip(d / (190 * s), 0, 1) ** 0.75 * (0.38 + 0.95 * (1 - np.abs(noise(x, z, 95 * s, 7, 4))) ** 2.2) + 10 * smooth((d + 30 * s) / (45 * s)))
-        F["mountain"] = m; h = h + m
+            d = self.at(self.inside("mountains", i, q["at"]), wx, wz); m = np.maximum(m, q["peak"] * np.clip(d / (105 * s), 0, 1) ** 0.75 * (0.38 + 0.95 * (1 - np.abs(noise(x, z, 95 * s, 7, 4))) ** 2.2) + 10 * smooth((d + 30 * s) / (45 * s)))
+        m = m * smooth((F["coast"] - 15) / 90); F["mountain"] = m; h = h + m
         wet = smooth((F["marsh"] + 12) / 40) * (1 - smooth(m / 14)); h = h * (1 - wet) + wet * (WATER + 0.4 + 2.2 * noise(x, z, 34, 8, 3)); F["wet"] = wet
         k = smooth((F["lake"] + 10) / 22); h = h * (1 - k) + k * (WATER - 3 - 6 * smooth(F["lake"] / 60))
         bank = np.maximum(F["river"], 0) * (2.6 + 0.9 * noise(x, z, 18, 9, 2)); h = np.minimum(h, np.where(F["river"] < 0, WATER - 4 + F["river"] * 0.15, WATER - 2 + bank))
         for k, p in self.plan["places"].items():
             if "clearing" in p: t = smooth((p["clearing"] + 60 - np.hypot(x - self.places[k][0], z - self.places[k][1])) / 90) * smooth((F["river"] - 6) / 25); h = h * (1 - t) + t * (TOWN if k == "firstia" else 84)
+        out = F["coast"] + 4 * noise(x, z, 22, 10, 2); t = smooth(out / 70); shore = WATER + 1 - np.where(out < 0, np.minimum(-out * 0.16, 14), 0) + np.clip(out, 0, 40) * 0.05; h = h * t + shore * (1 - t); F["shore"] = out
         F["height"] = h; hgt = np.rint(h).astype(int); F["h"] = hgt
-        b = np.full(h.shape, PLAINS); b[F["forest"] > 0] = FOREST; b[F["forest"] > 75 * s] = DEEP; b[wet > 0.5] = MARSH; b[(m > 40)] = PEAKS; b[(F["river"] < 3) | (F["lake"] > 0)] = RIVER; F["biome"] = b
+        b = np.full(h.shape, PLAINS); b[F["forest"] > 0] = FOREST; b[F["forest"] > 50 * s] = DEEP; b[wet > 0.5] = MARSH; b[(m > 40)] = PEAKS; b[(F["river"] < 3) | (F["lake"] > 0)] = RIVER; b[out < 14] = BEACH; b[out < -4] = OCEAN; F["biome"] = b
         return F
 
     def edge(self, F, x, z, box, flat=TOWN - 1, over=40):
@@ -114,4 +117,4 @@ class Land:
     def distances(self):
         """Blocks along the roads between the places (for the walking times)."""
         near = lambda pts, p: int(np.argmin([np.hypot(a - p[0], b - p[1]) for a, b in pts])); f, m = self.roads["Forest road"], self.roads["Marsh track"]; i = near(f, self.places["bridge"])
-        return {"Firstia to the snake's bridge": length(f[: i + 1]), "Firstia to Secondil": length(f), "Secondil to the end of the marsh": length(m)}
+        return {"Firstia to the snake's bridge": length(f[: i + 1]), "Firstia to Secondil": length(f), "Secondil to Thirdrema": length(m)}

@@ -1,4 +1,4 @@
-"""Turns a built piece into a singleplayer world: the region files go into a server's world folder, the real server loads every chunk once
+"""Turns a built piece into a world (for a server or singleplayer): the region files go into a server's world folder, the real server loads every chunk once
 (light, fences joining up), puts the people and the area marks in, and what it saved is zipped with both packs inside (as tools/make_test_world.py does)."""
 from __future__ import annotations
 import json, os, re, shutil, sys, zipfile
@@ -9,6 +9,8 @@ from . import firstia, land as L
 
 NAME = "SLF.Mine World"
 FLAT = {"layers": [{"block": "minecraft:bedrock", "height": 1}, {"block": "minecraft:deepslate", "height": 63}, {"block": "minecraft:stone", "height": L.TOWN - 4}, {"block": "minecraft:dirt", "height": 3}, {"block": "minecraft:grass_block", "height": 1}], "biome": "minecraft:plains", "features": False, "lakes": False, "structure_overrides": []}
+# A world to play in: the pack's monsters come from natural mobs, so those stay on. Creepers must not take the town apart.
+RULES = ("spawn_mobs true", "advance_time true", "advance_weather true", "keep_inventory true", "mob_griefing false", "spawn_wandering_traders false", "spawn_phantoms false", "raids false", "respawn_radius 0")
 YAW = {"s": 0, "w": 90, "n": 180, "e": 270}
 
 
@@ -19,7 +21,7 @@ def world(piece, out, keep=None):
     old = H.PROPERTIES; H.PROPERTIES = old + "level-type=minecraft:flat\ngenerate-structures=false\ngenerator-settings=" + json.dumps(FLAT) + "\n"; x0, z0, x1, z1 = piece.box
     try:
         with H.LiveServer({"SLF": M.ROOT / "data_pack", "SLF_Weapons": M.WEAPONS / "SLF_Weapons_Datapack"}, keep_world=True) as S:
-            for g in M.RULES:
+            for g in RULES:
                 a = S.cmd("gamerule minecraft:" + g); assert "now set to" in a or "already" in a.lower() or g.split()[1] in a, a
             y = L.TOWN + 1; sx, sz = (-8, 14) if piece.people else ((x0 + x1) // 2, (z0 + z1) // 2)
             for q in ("time set noon", "weather clear", "defaultgamemode creative", f"gamemode creative {S.player}", f"tp {S.player} 0.5 {y + 40} 0.5"): S.cmd(q)

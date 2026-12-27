@@ -26,12 +26,17 @@ class Piece:
         if town: firstia.shape(self)
         self.h = F["h"] = np.clip(np.rint(F["height"]).astype(int), self.c.LOW + 1, self.c.LOW + self.c.TALL - 30); self.soil()
         self.free = np.ones(self.h.shape, bool); self.plain = np.ones(self.h.shape, bool)                   # where trees and where grass may go
-        self.paint(np.s_[:], (F["road"] + 0.8 * L.noise(self.gx, self.gz, 6, 21) < 2.4) & (self.h >= L.WATER), (("coarse_dirt", 24), ("dirt_path", 62), ("rooted_dirt", 14)), 22); self.free &= F["road"] > 5.5
+        self.paint(np.s_[:], (F["road"] + 0.8 * L.noise(self.gx, self.gz, 6, 21) < 2.4) & (self.h >= L.WATER), (("coarse_dirt", 24), ("dirt_path", 62), ("rooted_dirt", 14)), 22); self.free &= (F["road"] > 5.5) & (F["shore"] > 22)
         if town:
             inner = firstia.within(self.gx, self.gz); self.free &= (inner < -7) | (inner > 6); firstia.ground(self)
             for x0, z0, x1, z1 in firstia.lots(3): (a, b), (d, e) = self.ix(x0, z0), self.ix(x1, z1); self.free[b:e + 1, a:d + 1] = False
             a, b = self.ix(*firstia.MILL); self.free[b - 14:b + 15, a - 14:a + 15] = False; firstia.build(self); self.people = firstia.PEOPLE
         self.woods(); self.grow()
+        if town: self.safe(firstia.within(self.gx, self.gz) > -3)
+
+    def safe(self, where):
+        """No monsters appear here: a faint, invisible light wherever something could stand, on the ground, indoors and on the roofs."""
+        a = self.c.a; full = (a != 0) & where; spot = full[:-1] & (a[1:] == 0); a[1:][spot] = self.c.id("light[level=2,waterlogged=false]")
 
     def soil(self):
         c, F, h = self.c, self.F, self.h; a = c.a; y = np.arange(c.TALL)[:, None, None] + c.LOW; steep = np.max(np.abs(np.gradient(F["height"])), axis=0); n = L.noise(self.gx, self.gz, 13, 11, 2); I = c.id
@@ -39,7 +44,7 @@ class Piece:
         wood = F["forest"] > 25; top[wood & (n > 0.42)] = I("podzol[snowy=false]"); top[wood & (n < -0.5)] = I("moss_block"); top[(F["biome"] == L.DEEP) & (n > 0.2)] = I("podzol[snowy=false]"); top[wood & (n > 0.36) & (n < 0.44)] = I("coarse_dirt")
         wet = F["biome"] == L.MARSH; top[wet] = I("mud"); top[wet & (n > 0.3)] = I("packed_mud"); top[wet & (n < -0.45)] = I("grass_block[snowy=false]"); bare = (F["mountain"] > 25) & ((steep > 1.1) | (n > 0.35)) | (steep > 1.9)
         for i, r in enumerate(ROCK): top[bare & (np.clip((n + 1) * 2, 0, 3.99).astype(int) == i)] = I(r)
-        low = h < L.WATER + (F["river"] < 6); top[low & ~wet] = np.where(n[low & ~wet] > 0, I("gravel"), I("sand")); k, i = np.indices(h.shape); a[h - c.LOW, k, i] = top; a[(y > h) & (y <= L.WATER) & (a == 0)] = I("water[level=0]")
+        low = h < L.WATER + (F["river"] < 6); top[low & ~wet] = np.where(n[low & ~wet] > 0, I("gravel"), I("sand")); sand = F["shore"] < 16 + 5 * n; top[sand] = I("sand"); k, i = np.indices(h.shape); a[h - c.LOW, k, i] = top; a[(y > h) & (y <= L.WATER) & (a == 0)] = I("water[level=0]")
 
     def woods(self):
         """One try for a tree in every square of 6 x 6: more and taller the deeper in the forest."""
@@ -85,7 +90,7 @@ class Piece:
 
     def picture(self, out):
         """Seen from above, in rough colours: for a quick look while planning."""
-        a = self.c.a; top = a.shape[0] - 1 - np.argmax(a[::-1] > 0, axis=0); k, i = np.indices(top.shape); ids = a[top, k, i]; C = np.zeros((len(self.c.names), 3))
+        a = self.c.a; seen = (a > 0) & (a != self.c.id("light[level=2,waterlogged=false]")); top = a.shape[0] - 1 - np.argmax(seen[::-1], axis=0); k, i = np.indices(top.shape); ids = a[top, k, i]; C = np.zeros((len(self.c.names), 3))
         table = (("water", (70, 120, 200)), ("dark_oak_leaves", (34, 74, 34)), ("birch_leaves", (110, 150, 80)), ("spruce_leaves", (50, 90, 60)), ("leaves", (56, 110, 44)), ("grass_block", (128, 170, 84)), ("grass", (120, 164, 78)), ("fern", (104, 150, 70)), ("path", (168, 136, 78)), ("coarse", (124, 92, 62)), ("podzol", (104, 76, 44)), ("moss", (96, 124, 54)), ("wheat", (214, 184, 84)), ("carrots", (110, 160, 50)), ("potatoes", (110, 160, 50)), ("beetroots", (130, 120, 60)), ("farmland", (100, 70, 44)), ("dark_oak", (70, 46, 26)), ("spruce", (126, 94, 56)), ("oak", (170, 138, 86)), ("red_wool", (180, 50, 44)), ("blue_wool", (60, 74, 170)), ("green_wool", (90, 124, 40)), ("yellow_wool", (240, 196, 50)), ("orange_wool", (236, 126, 40)), ("purple_wool", (126, 54, 176)), ("white", (232, 230, 224)), ("brick", (150, 110, 96)), ("stone", (136, 136, 136)), ("andesite", (140, 140, 140)), ("hay", (190, 160, 40)), ("mud", (110, 90, 74)))
         for q, name in enumerate(self.c.names): C[q] = next((v for s, v in table if s in name and not (s == "brick" and "stone" in name)), (150, 140, 130))
         im = C[ids]; gz, gx = np.gradient(top.astype(float)); im *= np.clip(1 - 0.16 * np.clip(gx + gz, -2, 2), 0.6, 1.4)[..., None]; Image.fromarray(np.clip(im, 0, 255).astype(np.uint8)).resize((im.shape[1] * 2, im.shape[0] * 2), 0).save(out)
