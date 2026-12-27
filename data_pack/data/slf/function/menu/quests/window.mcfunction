@@ -181,6 +181,34 @@ execute if score @s slf.q.brute matches 2 run data modify storage slf:menu q.don
 execute if score @s slf.q.brute matches 2 run scoreboard players add #d slf.tmp 1
 execute if entity @s[tag=slf.qa.brute] if score @s slf.q_track matches 18 run data modify storage slf:menu q.actions append value {label:{text:"▶ The Brute Threat",color:"#FFD24A",bold:true},tooltip:{text:"On the tracker now"},width:148,action:{type:"minecraft:run_command",command:"trigger slf.quest_ui set 118"}}
 execute if entity @s[tag=slf.qa.brute] unless score @s slf.q_track matches 18 run data modify storage slf:menu q.actions append value {label:{text:"The Brute Threat",color:"white"},tooltip:{text:"Show this quest on the tracker"},width:148,action:{type:"minecraft:run_command",command:"trigger slf.quest_ui set 118"}}
+execute if score @s slf.q.book matches 1 run data modify storage slf:menu q.lines append value {text:"\nEvery Magician Needs a Book",color:"#FFD24A"}
+execute if score @s slf.q.book matches 1 run data modify storage slf:menu q.lines append value {text:"\n  ",color:"white"}
+execute if score @s slf.q.book matches 1 run data modify storage slf:menu q.lines append value {text:"bring Emul a book, 8 lapis lazuli and 16 carrots",color:"#D6E2EE"}
+execute if score @s slf.q.book matches 1 run scoreboard players add #n slf.tmp 1
+execute if score @s slf.q.book matches 2 run data modify storage slf:menu q.done append value {text:"\n✔ Every Magician Needs a Book",color:"#6A7480"}
+execute if score @s slf.q.book matches 2 run scoreboard players add #d slf.tmp 1
+execute if entity @s[tag=slf.qa.book] if score @s slf.q_track matches 19 run data modify storage slf:menu q.actions append value {label:{text:"▶ Every Magician Needs a Book",color:"#FFD24A",bold:true},tooltip:{text:"On the tracker now"},width:148,action:{type:"minecraft:run_command",command:"trigger slf.quest_ui set 119"}}
+execute if entity @s[tag=slf.qa.book] unless score @s slf.q_track matches 19 run data modify storage slf:menu q.actions append value {label:{text:"Every Magician Needs a Book",color:"white"},tooltip:{text:"Show this quest on the tracker"},width:148,action:{type:"minecraft:run_command",command:"trigger slf.quest_ui set 119"}}
+execute if score @s slf.q.soul matches 1 run data modify storage slf:menu q.lines append value {text:"\nSomeone Stronger",color:"#FFD24A"}
+execute if score @s slf.q.soul matches 1 run data modify storage slf:menu q.lines append value {text:"\n  ",color:"white"}
+execute if score @s slf.q.soul matches 1 run data modify storage slf:menu q.lines append value {text:"defeat a monster at least 20 levels above you",color:"#D6E2EE"}
+execute if score @s slf.q.soul matches 1 run scoreboard players add #n slf.tmp 1
+execute if score @s slf.q.soul matches 2 run data modify storage slf:menu q.lines append value {text:"\nSomeone Stronger",color:"#FFD24A"}
+execute if score @s slf.q.soul matches 2 run data modify storage slf:menu q.lines append value {text:"\n  ",color:"white"}
+execute if score @s slf.q.soul matches 2 run data modify storage slf:menu q.lines append value {text:"return to Vysache",color:"#D6E2EE"}
+execute if score @s slf.q.soul matches 2 run scoreboard players add #n slf.tmp 1
+execute if score @s slf.q.soul matches 3 run data modify storage slf:menu q.done append value {text:"\n✔ Someone Stronger",color:"#6A7480"}
+execute if score @s slf.q.soul matches 3 run scoreboard players add #d slf.tmp 1
+execute if entity @s[tag=slf.qa.soul] if score @s slf.q_track matches 20 run data modify storage slf:menu q.actions append value {label:{text:"▶ Someone Stronger",color:"#FFD24A",bold:true},tooltip:{text:"On the tracker now"},width:148,action:{type:"minecraft:run_command",command:"trigger slf.quest_ui set 120"}}
+execute if entity @s[tag=slf.qa.soul] unless score @s slf.q_track matches 20 run data modify storage slf:menu q.actions append value {label:{text:"Someone Stronger",color:"white"},tooltip:{text:"Show this quest on the tracker"},width:148,action:{type:"minecraft:run_command",command:"trigger slf.quest_ui set 120"}}
+execute if score @s slf.q.horn matches 1 run data modify storage slf:menu q.lines append value {text:"\nWhat It Wants to Be",color:"#FFD24A"}
+execute if score @s slf.q.horn matches 1 run data modify storage slf:menu q.lines append value {text:"\n  ",color:"white"}
+execute if score @s slf.q.horn matches 1 run data modify storage slf:menu q.lines append value {text:"bring Bilac a Mud Digger Tooth, a Digger Hide and 8 iron ingots",color:"#D6E2EE"}
+execute if score @s slf.q.horn matches 1 run scoreboard players add #n slf.tmp 1
+execute if score @s slf.q.horn matches 2 run data modify storage slf:menu q.done append value {text:"\n✔ What It Wants to Be",color:"#6A7480"}
+execute if score @s slf.q.horn matches 2 run scoreboard players add #d slf.tmp 1
+execute if entity @s[tag=slf.qa.horn] if score @s slf.q_track matches 21 run data modify storage slf:menu q.actions append value {label:{text:"▶ What It Wants to Be",color:"#FFD24A",bold:true},tooltip:{text:"On the tracker now"},width:148,action:{type:"minecraft:run_command",command:"trigger slf.quest_ui set 121"}}
+execute if entity @s[tag=slf.qa.horn] unless score @s slf.q_track matches 21 run data modify storage slf:menu q.actions append value {label:{text:"What It Wants to Be",color:"white"},tooltip:{text:"Show this quest on the tracker"},width:148,action:{type:"minecraft:run_command",command:"trigger slf.quest_ui set 121"}}
 execute if score #n slf.tmp matches 0 run data modify storage slf:menu q.lines append value {text:"\nNo quests on. Talk to the people of Firstia: the Town Elder, the Guard Captain and the farmer.",color:"gray"}
 execute if score #d slf.tmp matches 1.. run data modify storage slf:menu q.done insert 1 value {text:"\nCompleted",color:"#8A9AAA",bold:true}
 execute unless entity @s[tag=slf.track_off] run data modify storage slf:menu q.actions append value {label:{text:"Hide tracker",color:"gray"},tooltip:{text:"Hide the quest on the right"},width:148,action:{type:"minecraft:run_command",command:"trigger slf.quest_ui set 2"}}

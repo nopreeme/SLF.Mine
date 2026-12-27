@@ -178,6 +178,9 @@ scoreboard players set @s slf.q.reeds 0
 scoreboard players set @s slf.q.wave 0
 scoreboard players set @s slf.q.thirdrema 0
 scoreboard players set @s slf.q.letter 0
+scoreboard players set @s slf.q.book 0
+scoreboard players set @s slf.q.soul 0
+scoreboard players set @s slf.q.horn 0
 tag @s remove slf.wanderer
 tag @s remove slf.wandering
 tag @s remove slf.dreamt

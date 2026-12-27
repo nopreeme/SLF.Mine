@@ -18,3 +18,6 @@ execute if score @s slf.q_track matches 15 unless entity @s[tag=slf.qa.letter] r
 execute if score @s slf.q_track matches 16 unless entity @s[tag=slf.qa.awaken] run function slf:menu/quests/untrack
 execute if score @s slf.q_track matches 17 unless entity @s[tag=slf.qa.outskirts] run function slf:menu/quests/untrack
 execute if score @s slf.q_track matches 18 unless entity @s[tag=slf.qa.brute] run function slf:menu/quests/untrack
+execute if score @s slf.q_track matches 19 unless entity @s[tag=slf.qa.book] run function slf:menu/quests/untrack
+execute if score @s slf.q_track matches 20 unless entity @s[tag=slf.qa.soul] run function slf:menu/quests/untrack
+execute if score @s slf.q_track matches 21 unless entity @s[tag=slf.qa.horn] run function slf:menu/quests/untrack

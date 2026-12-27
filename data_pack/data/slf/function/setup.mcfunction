@@ -105,6 +105,9 @@ scoreboard objectives add slf.q.thirdrema dummy
 # Origin choice at character creation (wanderer/*): 1 Average Joe, 2 Wanderer (shows the warning), 3 confirm Wanderer, 4 show the choice
 scoreboard objectives add slf.origin trigger
 scoreboard objectives add slf.q.letter dummy
+scoreboard objectives add slf.q.book dummy
+scoreboard objectives add slf.q.soul dummy
+scoreboard objectives add slf.q.horn dummy
 scoreboard objectives add slf.wtry dummy
 # Shop buy buttons (shop/buy)
 scoreboard objectives add slf.shop trigger

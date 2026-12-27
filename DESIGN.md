@@ -25,8 +25,8 @@ themselves are not in the repo.
 - **Travel goes west:** Firstia, Secondil, Thirdrema. From Thirdrema the road splits three ways, and four roads arrive
   in Fifticia.
 - **Towns first:** build the towns as anchor points, then the land between them. First region: Firstia to Thirdrema.
-- **Terrain:** on a grand scale, with WorldPainter (V9). So far it is made by our own generator, [`tools/world`](tools/world/README.md),
-  because WorldPainter can't run where the work is done; the generator can hand its heights to WorldPainter (see "Still open").
+- **Terrain:** on a grand scale (V9). It is made by our own generator, [`tools/world`](tools/world/README.md), not with
+  WorldPainter as V9 planned.
 - Terrain details of the Rampant Forest, the Diremarsh and the west coast can follow the maps shown in the anime.
 
 | Road | Area |
@@ -116,9 +116,8 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 ## Still open
 
-- **Map:** names and contents of the outer lands (fog until then); whether the terrain stays with our own generator or goes
-  through WorldPainter; the exact shape of forest, marsh, rivers and mountains in the first region (now a proposal after the
-  anime's maps). In that proposal one can still walk round the forest's bridge in the north: to be closed before it is built.
+- **Map:** names and contents of the outer lands (fog until then); the exact shape of forest, marsh,
+  rivers and mountains in the first region (now a proposal after the anime's maps).
 - How clenching behaves; the five generic skill books; automatic skills for the newer jobs; whether the Splitblade mask
   can be worn.
 
