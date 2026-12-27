@@ -521,7 +521,8 @@ Everything below needs OP.
 
 ### Setting up a world
 
-The pack does not build the towns, but it has [blocks and houses](#building-blocks-and-houses) for them. Place the people yourself. Each command places the NPC where you stand,
+The world map is made by script and is still growing (Firstia and the forest's edge so far): see [tools/world](tools/world/README.md). In a world
+of your own the pack does not build the towns, but it has [blocks and houses](#building-blocks-and-houses) for them. Place the people yourself. Each command places the NPC where you stand,
 facing you:
 
 ```
