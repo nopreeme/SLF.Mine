@@ -212,8 +212,15 @@ class Thirdrema(unittest.TestCase):
     def test_the_marsh_road_leads_to_every_door_and_exit_but_not_into_the_castle(self):
         T = self.T; been = self.walk(self.p, self.out); P = T.plots(); self.assertGreater(len(P), 200)
         for q in P: k = {"e": (-2, 0), "w": (2, 0), "s": (0, 2)}[q[2]]; self.assertTrue(self.reaches(been, *map(round, T.at(q[0] + k[0], q[1] + k[1]))), q)
-        for name, (u, v, way, _) in T.GATES.items(): x, z = T.at(u, v); self.assertTrue(self.reaches(been, x, z + (6 if way == "s" else -6)), name)
+        for name, (u, v, way, _) in T.GATES.items(): x, z = T.at(u, v); a, b = {"s": (0, 6), "n": (0, -6), "e": (6, 0)}[way]; self.assertTrue(self.reaches(been, x + a, z + b), name)
         u, v = self.at(been); self.assertFalse(((u > 290) & (T.depth(u, v) > 3)).any(), "the castle is open")
+
+    def test_every_exit_is_on_the_side_its_road_leaves_by(self):
+        """After the owner's map: whoever comes to a gate walks on the way the road to the next town goes."""
+        m = json.loads((ROOT / "tools/world_map.json").read_text(encoding="utf-8")); x, y = m["towns"]["Thirdrema"]["at"]
+        for gate, town in (("grotto", "Fourfolkshire"), ("lake", "Fivelle"), ("iron", "Sixenveldt")):
+            a, b = next(r for r in m["roads"] if (r["from"], r["to"]) == ("Thirdrema", town))["via"][0]; dx, dy = a - x, b - y
+            way = ("w" if dx < 0 else "e") if abs(dx) > abs(dy) else ("n" if dy < 0 else "s"); self.assertEqual(self.T.GATES[gate][2], {"n": "s", "s": "n", "w": "e", "e": "w"}[way], gate)
 
     def test_the_great_gate_is_the_only_way_in(self):
         self.assertFalse((self.T.depth(*self.at(self.walk(self.p, self.out, self.gate))) > 3).any(), "a way in beside the gate")

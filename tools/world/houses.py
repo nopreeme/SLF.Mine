@@ -11,7 +11,7 @@ WOODS = {                                                      # wall boards, po
     # Secondil: brick below, timbered above
     "brick": ("bricks", "stripped_spruce_log", "deepslate_tile", "stone_bricks"), "brick2": ("bricks", "dark_oak_log", "dark_oak", "bricks"), "bricktimber": ("slf:warm_plaster", "dark_oak_log", "brick", "bricks"), "timber": ("slf:cream_plaster", "dark_oak_log", "brick", "stone_bricks"),
     "greytimber": ("slf:cream_plaster", "stripped_dark_oak_log", "deepslate_tile", "slf:grey_town_stone"), "stonetimber": ("slf:warm_plaster", "spruce_log", "deepslate_tile", "stone_bricks")}
-for _look, _tiles in (("cream", "orange"), ("red", "orange"), ("rose", "orange"), ("maroon", "red"), ("sage", "orange"), ("ochre", "orange"), ("grey", "orange"), ("stone", "red"), ("blue", "blue"), ("white", "waxed_cut_copper"), ("whiteblue", "blue"), ("teal", "waxed_oxidized_cut_copper")):
+for _look, _tiles in (("cream", "orange"), ("red", "orange"), ("rose", "orange"), ("maroon", "red"), ("sage", "orange"), ("ochre", "orange"), ("grey", "orange"), ("stone", "red"), ("blue", "blue"), ("white", "waxed_cut_copper"), ("whiteblue", "blue"), ("teal", "waxed_cut_copper"), ("gold", "orange"), ("silver", "waxed_cut_copper"), ("blush", "orange")):
     _wall = townhouse.STYLES[f"t_{_look}"][0]; WOODS[f"t_{_look}"] = (_wall, "stripped_dark_oak_log", _tiles, _wall)                     # Thirdrema: the fronts are townhouse.py's
 TILES = {"orange": ("slf:orange_roof_tiles", "acacia"), "red": ("slf:red_roof_tiles", "mangrove"), "blue": ("lapis_block", "deepslate_tile")}            # roofs of whole blocks, and the slabs that go with them
 FLOWERS = ("potted_poppy", "potted_dandelion", "potted_cornflower", "potted_red_tulip", "potted_oxeye_daisy", "potted_allium")

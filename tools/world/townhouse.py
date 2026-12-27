@@ -8,7 +8,8 @@ STYLES = {                                                     # wall, post betw
     "t_cream": ("slf:cream_plaster", "slf:cream_post", "slf:cream_beam", "oak", None, None), "t_red": ("slf:cream_plaster", "slf:cream_post", "slf:cream_braces", "oak", None, None), "t_rose": ("slf:rose_plaster", "slf:rose_post", "slf:rose_beam", "oak", None, None),
     "t_maroon": ("slf:rose_plaster", "slf:rose_post", "slf:rose_beam", "white", None, "slf:pale_paving"), "t_sage": ("slf:sage_plaster", None, "slf:sage_beam", "white", DARK, None), "t_ochre": ("slf:ochre_plaster", None, "slf:ochre_beam", "oak", DARK, "slf:white_town_bricks"),
     "t_grey": ("slf:grey_plaster", None, "slf:grey_beam", "white", DARK, None), "t_stone": ("slf:city_wall_bricks", None, "smooth_quartz", "white", "slf:city_wall_bricks", None), "t_blue": ("slf:sage_plaster", None, "slf:sage_beam", "oak", DARK, "slf:white_town_bricks"),
-    "t_white": ("slf:white_town_bricks", None, "smooth_quartz", "white", QUARTZ, None), "t_whiteblue": ("slf:white_town_bricks", None, "slf:dentil_moulding", "white", QUARTZ, "slf:pale_paving"), "t_teal": ("slf:cream_plaster", None, "smooth_quartz", "white", QUARTZ, "slf:white_town_bricks")}
+    "t_white": ("smooth_quartz", None, "slf:dentil_moulding", "white", QUARTZ, "slf:white_town_bricks"), "t_whiteblue": ("slf:white_town_bricks", None, "slf:dentil_moulding", "white", QUARTZ, "slf:pale_paving"), "t_teal": ("slf:cream_plaster", None, "smooth_quartz", "white", QUARTZ, "slf:white_town_bricks"),
+    "t_gold": ("slf:ochre_plaster", None, "smooth_quartz", "white", QUARTZ, "slf:white_town_bricks"), "t_silver": ("slf:grey_plaster", None, "smooth_quartz", "white", QUARTZ, "slf:white_town_bricks"), "t_blush": ("slf:rose_plaster", None, "slf:dentil_moulding", "white", QUARTZ, "slf:white_town_bricks")}
 ICON = {"INN": "bed", "GRAND INN": "bed", "MAPS": "map", "PHARMACISTS'": "potion", "GUARD": "shield", "The Serpent's": "apple", "WEAPONS": "sword", "ARMOUR": "helmet", "FLORIST": "flower", "CAFE": "cup", "JEWELLER": "gem", "ADVENTURERS'": "notice"}
 APART = {3: (0,), 4: (-2, 2), 5: (-3, 0, 3), 6: (-4, 0, 4), 7: (-5, 0, 5)}          # windows with a shutter on each side, by half the width
 
@@ -20,10 +21,11 @@ def prop(f, x, y, z, name, scale=1.0, glow=False):
 
 
 def dress(f, w, d, floors, look, gable_front, door, rooms, sign, seed, top, tiles):
-    r = random.Random(seed + 77); wall, post, beam, win, corner, low = STYLES[look]; h, b, q = w // 2, 1 - d, d // 2; win = f"slf:{win}_window"; plain = look[2:] in ("white", "whiteblue", "teal")
+    r = random.Random(seed + 77); wall, post, beam, win, corner, low = STYLES[look]; h, b, q = w // 2, 1 - d, d // 2; win = f"slf:{win}_window"; plain = look[2:] in ("white", "whiteblue", "teal", "gold", "silver", "blush")
     shut = ("green" if look == "t_ochre" else r.choice(("green", "plum", "plum"))) if not post and not plain and r.random() < 0.45 else None; cols = APART[h] if shut and h in APART else tuple(range(-h + 1, h, 2))
     walls = ((h, cols, lambda t, y: (t, y, 0)), (h, tuple(t for t in range(-h + 2, h - 1, 4)), lambda t, y: (t, y, b)), (q, (-2, 2) if q > 3 else (0,), lambda t, y: (h, y, t - q)), (q, (-2, 2) if q > 3 else (0,), lambda t, y: (-h, y, t - q)))
     for i, (n, windows, at) in enumerate(walls):
+        if plain and i: windows = tuple(range(-n + 1 + n % 2, n, 2))          # the grand houses have windows all round
         for y in range(4 * floors):
             row, ground = y % 4, y < 4
             for t in range(-n, n + 1):

@@ -7,7 +7,7 @@ import math, random
 
 import numpy as np
 
-from . import houses as B, trees as T
+from . import castle, houses as B, trees as T
 from .canvas import Frame
 from .land import line_distance, noise, smooth
 
@@ -23,12 +23,12 @@ HOMES = (-2816, 96, -2401, 447); HEART = (MID[0], 107, MID[1])                  
 LANES = (-64, 64)                                              # the side stairs of the Lower Tier
 STREETS = [(e + 2, e + 9.8) for e in (0, *EDGES[:4])] + [(e + 30.8, e + 39.6) for e in (0, *EDGES[:4])]          # streets along the terraces (q)
 TURN = {"s": 0, "w": 1, "n": 2, "e": 3}
-GATES = {"iron": (89, 142, "n", ("To the", "Iron Ruin of", "the Divinity")), "grotto": (171, -129, "s", ("To the", "Prismatic", "Forest Grotto")), "lake": (171, 129, "n", ("To the", "Deathcrater Lake", "of Fortunes"))}       # the three ways on, shut for now
+GATES = {"iron": (89, 142, "n", ("To the", "Iron Ruin of", "the Divinity")), "grotto": (171, -129, "s", ("To the", "Prismatic", "Forest Grotto")), "lake": (169, -64, "e", ("To the", "Deathcrater Lake", "of Fortunes"))}       # the three ways on, shut for now: each on the side its road leaves by on the owner's map (tools/world_map.json): north, west, south
 PASS = 30                                                      # the level from which the guards let someone into the Upper Tier
 
 SANDY = (("slf:city_wall_bricks", 1),); PALE = (("slf:pale_paving", 80), ("calcite", 8), ("polished_diorite", 12)); WHITE = (("slf:white_town_bricks", 86), ("quartz_bricks", 14))
 MAIN = (("slf:pale_paving", 1),); SETTS = (("slf:street_bricks", 1),); KERB = (("smooth_stone", 1),)
-LOWER = ("t_cream", "t_red", "t_grey", "t_red", "t_sage", "t_rose", "t_ochre", "t_ochre", "t_sage", "t_maroon", "t_blue"); UPPER = ("t_white", "t_white", "t_white", "t_white", "t_white", "t_whiteblue", "t_cream", "t_cream", "t_teal")
+LOWER = ("t_cream", "t_red", "t_grey", "t_red", "t_sage", "t_rose", "t_ochre", "t_ochre", "t_sage", "t_maroon", "t_blue"); UPPER = ("t_white", "t_white", "t_teal", "t_teal", "t_gold", "t_whiteblue", "t_cream", "t_silver", "t_blush")
 
 
 def bow(v): return 14 * (np.asarray(v, float) / 130) ** 2
@@ -122,8 +122,8 @@ def ground(p):
     for lo, hi in STREETS: lane |= (q > lo) & (q < hi + 0.4 * noise(u, v, 7, 303)) & (d > 4)
     for w in LANES: lane |= (np.abs(v - w) < 2.6) & (q > 3) & (q < EDGES[2]) & (d > 4)
     for U, V, way, *_ in [q for q in plots() if q[2] in "ew"]: k = 1 if way == "e" else -1; lane |= ((U - u) * k > 0) & ((U - u) * k < 4) & (np.abs(v - V) < 1.6)
-    for U, V, way, _ in GATES.values(): lane |= (np.abs(u - U) < 5) & (np.abs(v - V) < 13) & (d > 0)
-    kerb = np.logical_or.reduce([((q > lo + 1) & (q < lo + 2) | (q > hi - 2) & (q < hi - 1)) for lo, hi in STREETS]) & (d > 4) & ~(np.abs(np.abs(v) - 64) < 2.6); p.paint(s, lane & (d > 0), SETTS, 304, 3); p.paint(s, kerb, KERB, 309, 3); p.paint(s, (d > 0) & ((a < 6.6) & (q < EDGES[4]) | (a < 17) & (q < 25) & (q > 2) | (a < 20) & (q > 262) & (q < 272)) | (a < 5) & (u > -20) & (u <= 0), MAIN, 305, 3); p.free &= ~((p.F["cliff"] > 0) & (depth(*local(p.gx, p.gz)) > -7))
+    for U, V, way, _ in GATES.values(): lane |= (way != "e") & (np.abs(u - U) < 5) & (np.abs(v - V) < 13) & (d > 0)
+    kerb = np.logical_or.reduce([((q > lo + 1) & (q < lo + 2) | (q > hi - 2) & (q < hi - 1)) for lo, hi in STREETS]) & (d > 4) & ~(np.abs(np.abs(v) - 64) < 2.6); p.paint(s, lane & (d > 0), SETTS, 304, 3); p.paint(s, kerb, KERB, 309, 3); p.paint(s, (d > 0) & ((a < 6.6) & (q < EDGES[4]) | (a < 17) & (q < 25) & (q > 2) | (q > 262)) | (a < 5) & (u > -20) & (u <= 0), MAIN, 305, 3); p.free &= ~((p.F["cliff"] > 0) & (depth(*local(p.gx, p.gz)) > -7))
 
 
 def keep(p): p.free &= depth(*local(p.gx, p.gz)) < -5; u, v = local(p.gx, p.gz); p.free &= ~((np.abs(v) < 22) & (u > -34) & (u < 1))
@@ -255,7 +255,10 @@ def terraces(c, r):
                 if -1.6 < q - e < 1:
                     put(c, x, low - 2, high - 1, z, r, table); c.set(x, high, z, "smooth_quartz" if k > 1 else "polished_diorite")
                     if q - e < -0.5: c.set(x, high + 1, z, "diorite_wall") if v % 9 else (c.set(x, high + 1, z, "smooth_quartz"), c.set(x, high + 2, z, "lantern[hanging=false]"))
-                    if q - e < -0.5 and k > 1 and v % 9 == 4: [c.set(x, y, z, "light_blue_stained_glass_pane") for y in range(high - 4, high - 2)]
+                    if q - e < -0.5 and k > 1:             # the white walls: pillars, a row of teeth, a blind arch between two pillars
+                        m = v % 9; c.set(x, high - 1, z, "slf:dentil_moulding"); c.set(x, high - 2, z, "smooth_quartz")
+                        if m == 0: c.fill(x, low + 1, z, x, high - 2, z, "quartz_pillar[axis=y]")
+                        elif q - e < -0.8 and arch(m - 4.5, 0, 3, 7): [c.set(x, low + 1 + y, z, "air") for y in range(high - low - 3) if arch(m - 4.5, y, 3, 7)]
         flight(c, r, k, 0, 4, table)
         if k < 2: [flight(c, r, k, v, 2, table) for v in LANES]
 
@@ -283,70 +286,12 @@ def small_gate(f, w, high, r, wide, deep, tall, table, shut=False, words=None):
     for x in range(-wide - 1, wide + 2):
         for z in (deep + 1, -deep - 1): f.set(x, tall, z, "quartz_slab[type=top]")
     for s in (-1, 1): f.fill(s * (wide - 1), 0, deep + 1, s * (wide - 1), tall - 1, deep + 1, "quartz_pillar[axis=y]"); f.set(s * (wide - 1), 0, deep + 1, "smooth_quartz"); f.set(s * (wide - 1), tall - 3, deep + 1, "smooth_quartz"); f.set(s * (w + 2), 3, deep + 1, "wall_torch[facing=south]")
+    if table is castle.CLEAN:                                  # the white gates: teeth under the edge, a balustrade on top
+        for x in range(-wide, wide + 1):
+            for z in range(-deep, deep + 1):
+                if abs(x) == wide or abs(z) == deep: f.set(x, tall - 1, z, "slf:dentil_moulding"); f.set(x, tall + 1, z, "diorite_wall" if x % 5 or abs(z) < deep else "smooth_quartz")
     if words: f.set(0, high + 2, deep + 1, "dark_oak_wall_sign[facing=south]", ["", *words] if len(words) < 4 else [*words])
     if shut: f.set(w + 2, 1, deep + 1, "dark_oak_wall_sign[facing=south]", ["", "The gate is", "shut for now.", ""])
-
-
-# ---- the castle
-def round_tower(c, x, y, z, r0, high, r, cone, flare=0, flag=False):
-    for h in range(-1, high + 1):
-        q = r0 + (flare if h > high - 7 else 0) + (0.8 if h in (high, high - 7) else 0)
-        for a in range(-r0 - 3, r0 + 4):
-            for b in range(-r0 - 3, r0 + 4):
-                e = math.hypot(a, b)
-                if e <= q + 0.35: c.set(x + a, y + h, z + b, "smooth_quartz" if h in (high, high - 7) else B.pick(r, WHITE) if e > q - 0.9 or h == -1 or h % 12 == 0 else "air")
-    for h in range(6, high - 2, 8):
-        for a, b in ((r0, 0), (-r0, 0), (0, r0), (0, -r0)): c.fill(x + a, y + h, z + b, x + a, y + h + 1, z + b, "light_blue_stained_glass_pane")
-    n = r0 + flare + 1.2
-    for i in range(cone):
-        q = n * (1 - i / cone)
-        for a in range(-int(n) - 1, int(n) + 2):
-            for b in range(-int(n) - 1, int(n) + 2):
-                if math.hypot(a, b) <= q + 0.2: c.set(x + a, y + high + 1 + i, z + b, "waxed_cut_copper")
-    t = y + high + 1 + cone; c.fill(x, t, z, x, t + 2, z, "iron_bars"); c.set(x, t + 3, z, "gold_block") if flag else None
-
-
-def block(c, r, u0, v0, u1, v1, y, tall, table=WHITE, windows=((4, 3),), step=4, roof=None, steep=1):
-    """A building of the castle: walls, rows of windows (how high up, how tall), a roof along its longer side."""
-    for u in range(u0, u1 + 1):
-        for v in range(v0, v1 + 1):
-            x, z = at(u, v); edge = u in (u0, u1) or v in (v0, v1); t = (v - v0) if u in (u0, u1) else (u - u0)
-            for h in range(tall + 1):
-                if not edge and h < tall: c.set(x, y + h, z, "air" if h % 7 else "smooth_quartz")
-                elif h in (0, tall): c.set(x, y + h, z, "smooth_quartz")
-                elif any(a <= h < a + b for a, b in windows) and t % step == step // 2 and not (u in (u0, u1) and v in (v0, v1)): c.set(x, y + h, z, "light_blue_stained_glass_pane")
-                else: c.set(x, y + h, z, "quartz_pillar[axis=y]" if u in (u0, u1) and v in (v0, v1) else B.pick(r, table))
-    if not roof: return
-    long = u1 - u0 >= v1 - v0; w = (v1 - v0) // 2 + 1 if long else (u1 - u0) // 2 + 1; m = (v0 + v1) // 2 if long else (u0 + u1) // 2; a0, a1 = (u0, u1) if long else (v0, v1)
-    for i in range(w * steep + 1):
-        q = w - i // steep
-        for a in range(a0 - 1, a1 + 2):
-            for s in range(-q, q + 1):
-                x, z = at(a, m + s) if long else at(m + s, a); face = a in (a0, a1)
-                if abs(s) == q or i == w * steep: c.set(x, y + tall + 1 + i, z, roof)
-                elif face: c.set(x, y + tall + 1 + i, z, "light_blue_stained_glass_pane" if s == 0 and 3 < i < w * steep - 5 else B.pick(r, table))
-
-
-def castle(c, r):
-    """Closed for now. A rampart along the front of its terrace, a white palace before it, the castle itself on a high base with a steep hall and needle towers."""
-    y = LEVELS[5] + 1; e = EDGES[4]
-    for v in range(-86, 87):                                   # the rampart
-        for d in range(5, 8):
-            u = round(e + d + float(bow(v))); x, z = at(u, v)
-            if depth(u, v) < -4: continue
-            put(c, x, y - 4, y + 9, z, r, WHITE); c.set(x, y + 10, z, "smooth_quartz"); c.set(x, y + 11, z, "diorite_wall") if d == 5 else None
-            if abs(v) > 71: put(c, x, y + 10, y + 24, z, r, WHITE); c.set(x, y + 25, z, "smooth_quartz"); c.set(x, y + 26, z, "quartz_slab[type=bottom]"); c.set(x, y + 11, z, "smooth_quartz"); continue       # high ends, so that nobody steps over from the cliffs
-            if d == 5 and v % 6 == 3: c.fill(x, y + 6, z, x, y + 7, z, "light_blue_stained_glass_pane")
-    small_gate(Frame(c, *_xz(e + 6, 0, y), 3), 3, 8, r, 8, 3, 15, WHITE, True, ("The castle of", "the Archduke"))
-    for v in (-46, 46): x, z = at(e + 7 + float(bow(v)), v); round_tower(c, x, y, z, 5, 17, r, 12)
-    block(c, r, 278, -50, 288, -12, y, 13, windows=((3, 3), (9, 2)), step=3, roof="waxed_oxidized_cut_copper"); block(c, r, 278, 14, 288, 44, y, 9, windows=((3, 3),), step=4, roof="waxed_cut_copper")
-    block(c, r, 291, -46, 338, 46, y, 18, windows=((13, 2),), step=5)                                     # the base
-    for u in range(291, 339):
-        for v in range(-46, 47):
-            if u in (291, 338) or abs(v) == 46: x, z = at(u, v); c.set(x, y + 19, z, "diorite_wall")
-    t = y + 19; block(c, r, 299, -13, 331, 13, t, 29, windows=((4, 5), (13, 5), (22, 4)), step=4, roof="waxed_cut_copper", steep=2)
-    block(c, r, 304, -34, 326, -14, t, 20, windows=((4, 4), (12, 4)), step=4, roof="waxed_cut_copper"); block(c, r, 304, 14, 326, 32, t, 15, windows=((4, 4),), step=4, roof="waxed_cut_copper")
-    for u, v, q, high, cone, flare, flag in ((300, 18, 3, 58, 19, 0, True), (318, 1, 3, 72, 20, 0, True), (298, -37, 6, 43, 13, 1, False), (297, 39, 4, 24, 14, 0, False), (331, 38, 4, 38, 16, 0, False), (296, -16, 3, 33, 13, 0, False), (333, -40, 4, 32, 14, 0, False), (296, 8, 2, 12, 9, 0, False)): x, z = at(u, v); round_tower(c, x, t, z, q, high, r, cone, flare, flag)
 
 
 def _xz(u, v, y): x, z = at(u, v); return x, y, z
@@ -355,10 +300,12 @@ def _xz(u, v, y): x, z = at(u, v); return x, y, z
 def build(p):
     c = p.c; r = random.Random(33); terraces(c, r); town_wall(c, r)
     for i, (u, v, way, w, d, n, look, more, name) in enumerate(plots()): B.cottage(Frame(c, *_xz(u, v, int(level(u - float(bow(v)))) + 1), TURN[way]), w, d, n, look, seed=i + 900, **more)
-    great_gate(c, r); castle(c, r)
-    small_gate(Frame(c, *_xz(EDGES[2] + 3, 0, LEVELS[3] + 1), 3), 4, 9, r, 10, 3, 14, WHITE, words=("UPPER TIER", f"level {PASS}", "and above"))
+    great_gate(c, r); castle.castle(c, r)
+    small_gate(Frame(c, *_xz(EDGES[2] + 3, 0, LEVELS[3] + 1), 3), 4, 9, r, 10, 3, 14, castle.CLEAN, words=("UPPER TIER", f"level {PASS}", "and above"))
     p.marks["upper"] = (*_xz(EDGES[2] + 3, 0, LEVELS[3] + 1), 90)
-    for u, v, way, words in GATES.values(): small_gate(Frame(c, *_xz(u, v, int(level(u - float(bow(v)))) + 1), TURN[way]), 4, 9, r, 8, 3, 14, SANDY if abs(v) == 142 else PALE, True, words)
+    for u, v, way, words in GATES.values():
+        if way == "e": small_gate(Frame(c, *_xz(u, v, LEVELS[2] + 1), TURN[way]), 3, 7, r, 6, 3, 11, WHITE, True, words); continue          # the western one goes under the Upper Tier
+        small_gate(Frame(c, *_xz(u, v, int(level(u - float(bow(v)))) + 1), TURN[way]), 4, 9, r, 8, 3, 14, SANDY if abs(v) == 142 else PALE, True, words)
     for i, (q, v, way, colour, goods, sign) in enumerate(STALLS): B.stall(Frame(c, *_xz(q + float(bow(v)), v, int(level(q)) + 1), TURN[way]), colour, goods, i + 80, sign)
     u, v, way, w, d, *_ = next(q for q in plots() if q[-1] == "serpent"); f = Frame(c, *_xz(u, v, int(level(u - float(bow(v)))) + 1), TURN[way])       # the Serpent's Apple: its sign glows green and pink
     for x, y, s in ((2, 5, "verdant_froglight[axis=y]"), (3, 6, "verdant_froglight[axis=y]"), (4, 5, "verdant_froglight[axis=y]"), (3, 5, "pearlescent_froglight[axis=y]"), (3, 4, "verdant_froglight[axis=y]")): f.set(x, y, 1, s)
@@ -373,7 +320,7 @@ def green(p, r):
     c = p.c; done = []
     for _ in range(2600):
         u, v = r.uniform(4, 262), r.uniform(-138, 138); x, z = at(u, v)
-        if depth(u, v) < 6 or any(math.hypot(x - a, z - b) < 8 for a, b in done): continue
+        if depth(u, v) < 6 or any(math.hypot(u - a, v - b) < 13 for a, b, *_ in GATES.values()) or any(math.hypot(x - a, z - b) < 8 for a, b in done): continue
         y = int(level(u - float(bow(v)))) + 1; w = 2
         if not c.get(x, y - 1, z).startswith("grass_block") or any(c.get(x + a, y + h, z + b) != "air" for a in range(-w, w + 1) for b in range(-w, w + 1) for h in (0, 3, 6)): continue
         done.append((x, z)); (T.pine if r.random() < 0.2 else lambda *q: T.broad(*q, 0, *(("birch_leaves", "birch_log") if r.random() < 0.3 else ())))(c, x, y, z, r)
