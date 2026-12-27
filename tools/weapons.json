@@ -1,0 +1,63 @@
+{
+"_about": "Every weapon and tool of the pack: the one place for its rarity, numbers and text. tools/gen_weapons.py makes the give commands, the drops and the rarity frames from it, tools/gen_weapon_models.py the models. damage and speed as the game shows them (an iron sword: 6 and 1.6); left out, the base item's own count. wear: how many hits it lasts (left out: the rarity's). art: the finished model in tools/ref_models/baked (left out: the same name). model: its item definition (left out: the same name); cmd: true for the older ones, told apart by custom_model_data. count: how many you get at once (2: one for each hand). off: the blade for the left hand. more: further item components.",
+"rarities": {
+ "common":    {"name": "Common",    "color": "#E4E8F0", "wear": 250,  "frame": {"thickness": 2, "ornament": "holo-nubs",     "outer": "#1E1E22", "inner": "#8A8A92", "highlight": "#D8D8E0", "fill": "#121216", "crest": "chevron"}},
+ "uncommon":  {"name": "Uncommon",  "color": "#6BE585", "wear": 400,  "frame": {"thickness": 2, "ornament": "cross-stars",   "outer": "#0A2A18", "inner": "#35B45C", "highlight": "#A8FFC0", "fill": "#07170F", "crest": "diamond"}},
+ "rare":      {"name": "Rare",      "color": "#55AAFF", "wear": 700,  "frame": {"thickness": 2, "ornament": "cross-stars",   "outer": "#0C1E3C", "inner": "#3C82E6", "highlight": "#A0D2FF", "fill": "#08142A", "crest": "gem"}},
+ "epic":      {"name": "Epic",      "color": "#C86EFF", "wear": 1200, "frame": {"thickness": 3, "ornament": "bevel-gems",    "outer": "#1E0A32", "inner": "#9B46DC", "highlight": "#E6B4FF", "fill": "#12061E", "crest": "star"}},
+ "legendary": {"name": "Legendary", "color": "#FFB928", "wear": 2000, "frame": {"thickness": 3, "ornament": "ornate-scroll", "outer": "#321E05", "inner": "#E6A01E", "highlight": "#FFEB96", "fill": "#1C1204", "crest": "crown"}},
+ "unique":    {"name": "Unique",    "color": "#FF5078", "wear": 3000, "frame": {"thickness": 3, "ornament": "ornate-scroll", "outer": "#3C0514", "inner": "#F03C64", "highlight": "#FFB4C8", "fill": "#1E040C", "crest": "flame"}}
+},
+"weapons": {
+ "iron_sword":      {"name": "Iron Sword", "rarity": "common", "base": "iron_sword", "damage": 6, "speed": 1.6, "version": 1, "lore": ["A sword made of iron."]},
+ "iron_dagger":     {"name": "Iron Dagger", "rarity": "common", "base": "iron_sword", "damage": 4, "speed": 2.4, "version": 1, "lore": ["A short dagger made of iron."]},
+ "iron_hammer":     {"name": "Iron Hammer", "rarity": "common", "base": "stick", "damage": 8, "speed": 0.8, "wear": 300, "version": 1, "lore": ["A large mallet hammer made of iron."]},
+ "wood_staff":      {"name": "Wood Staff", "rarity": "common", "base": "stick", "damage": 4, "speed": 1.4, "wear": 120, "version": 1, "lore": ["A staff made from wood. A simple, straightforward weapon."]},
+ "fossil_rod":      {"name": "Fossil Rod", "rarity": "common", "base": "stick", "damage": 5, "speed": 1.6, "wear": 40, "version": 1, "lore": ["A rod made from some kind of fossil. Extremely fragile."]},
+ "wood_shield":     {"name": "Wood Shield", "rarity": "common", "base": "shield", "wear": 336, "lore": ["A round wooden shield."]},
+ "rust_saber":      {"name": "Rust Saber", "rarity": "common", "base": "iron_sword", "cmd": true, "damage": 5, "speed": 1.8, "wear": 180, "lore": ["A worn blade from the early days of Sunraku's journey."]},
+ "goblin_hand_axe": {"name": "Goblin Hand Axe", "rarity": "common", "base": "stone_axe", "model": "goblin_axe", "damage": 7, "speed": 0.9, "wear": 131, "lore": ["A crude stone axe lashed to a stick. Every goblin carries one."]},
+ "garrens_pickaxe": {"name": "Garren's Iron Pickaxe", "rarity": "common", "base": "iron_pickaxe", "model": "miner_pickaxe", "lore": ["On loan. Bring back ore."]},
+
+ "marsh_dagger":    {"name": "Marsh Dagger", "rarity": "uncommon", "base": "iron_sword", "damage": 5, "speed": 2.6, "wear": 250, "count": 2, "version": 1,
+                     "about": "The forgemaster makes them two at a time: one for each hand. What a critical hit does: enchantment slf:marsh_dagger.",
+                     "lore": ["Made from a Marshcoffin Fossil by Secondil's forgemaster.", "For ten seconds after a critical hit it wears half as fast."],
+                     "more": {"minecraft:enchantments": {"slf:marsh_dagger": 1}, "minecraft:enchantment_glint_override": false, "minecraft:tooltip_display": {"hidden_components": ["minecraft:enchantments"]}}},
+ "mercenary_twin_blades_v1": {"name": "Mercenary Twinblade", "rarity": "uncommon", "base": "iron_sword", "cmd": true, "art": "mercenary_blade", "damage": 6, "speed": 2.2, "count": 2, "lore": ["Straight and double-edged. One for each hand."]},
+ "mercenary_twin_blades_v2": {"name": "Mercenary Twinblade II", "rarity": "uncommon", "base": "iron_sword", "cmd": true, "art": null, "damage": 6, "speed": 2.2, "count": 2, "lore": ["Mercenary Twinblades, second style."]},
+ "redcap_axe":      {"name": "Redcap Iron Axe", "rarity": "uncommon", "base": "iron_axe", "damage": 9, "speed": 0.9, "wear": 300, "lore": ["Forged iron. Someone is teaching them."]},
+ "crescent_blade":  {"name": "Crescent Blade", "rarity": "uncommon", "base": "netherite_sword", "cmd": true, "damage": 8, "speed": 1.4, "lore": ["A broad blade curved like the new moon."]},
+ "reinforced_pickaxe": {"name": "Iron Pickaxe (Reinforced)", "rarity": "uncommon", "base": "iron_pickaxe", "more": {"minecraft:enchantments": {"minecraft:efficiency": 2, "minecraft:unbreaking": 2}, "minecraft:enchantment_glint_override": false}},
+ "silver_pickaxe":  {"name": "Silver Pickaxe", "rarity": "uncommon", "base": "diamond_pickaxe", "wear": 1561, "lore": ["Silver Ore on a dark haft. Bites through rock a good deal faster than iron."]},
+
+ "vorpal_chopper":  {"name": "Vorpal Chopper", "rarity": "rare", "base": "iron_sword", "damage": 7, "speed": 2.4, "count": 2, "lore": ["What the Vorpal Bunnies carry. One for each hand."]},
+ "ravenous_serpent_spear": {"name": "Ravenous Serpent Spear", "rarity": "rare", "base": "iron_spear", "art": null, "lore": ["Its head is the Ravenous Snake's fang: what it pierces is poisoned."],
+                     "about": "A spear made from the Ravenous Snake's fang, scales and white hair. An iron spear underneath (jab and charge); its slf:serpent_venom enchantment poisons what it hits. Garren makes it (quest/garren/spear).",
+                     "more": {"minecraft:enchantments": {"slf:serpent_venom": 1}, "minecraft:enchantment_glint_override": false}},
+ "super_cat_teaser": {"name": "Super Cat-Teaser Lv.100", "rarity": "rare", "base": "iron_sword", "damage": 7, "speed": 2.0, "lore": ["No cat has ever looked away from it."]},
+ "vorpal_sledge":   {"name": "Vorpal Sledge", "rarity": "rare", "base": "stick", "damage": 14, "speed": 0.8, "lore": ["A hammer as heavy as the rabbit that swings it."]},
+ "giant_killing_skewer": {"name": "Giant-Killing Skewer", "rarity": "rare", "base": "stick", "damage": 11, "speed": 1.2, "lore": ["A long spear for things much bigger than you."]},
+ "marshcoffin_pickaxe": {"name": "Marshcoffin Pickaxe", "rarity": "rare", "base": "netherite_pickaxe", "wear": 2031, "lore": ["A fossil from the marsh, sharp enough to dig up the next one."]},
+
+ "togetsu_waxing":  {"name": "Togetsu: Waxing", "rarity": "epic", "base": "iron_sword", "cmd": true, "art": "togetsu", "damage": 8, "speed": 2.4, "lore": ["Rabbit Moon - Waxing. The white right blade, forged by Vysache."]},
+ "togetsu_waning":  {"name": "Togetsu: Waning", "rarity": "epic", "base": "iron_sword", "cmd": true, "art": "togetsu_twin", "off": true, "damage": 8, "speed": 2.4, "lore": ["Rabbit Moon - Waning. The black left blade, forged by Vysache."]},
+ "togetsu_waning_v2": {"name": "Togetsu: Waning II", "rarity": "epic", "base": "iron_sword", "cmd": true, "art": null, "off": true, "damage": 8, "speed": 2.4, "lore": ["The black left blade, second style."]},
+ "ducusram":        {"name": "Ducusram", "rarity": "epic", "base": "diamond_sword", "damage": 8, "speed": 2.6, "count": 2, "lore": ["What Marsh Daggers become. One for each hand."]},
+ "empire_bee_estoc": {"name": "Empire Bee Twin: Estoc", "rarity": "epic", "base": "diamond_sword", "art": "empire_bee_twinblade", "damage": 8, "speed": 2.6, "lore": ["The long right blade, thin as a sting."]},
+ "empire_bee_maingauche": {"name": "Empire Bee Twin: Main-Gauche", "rarity": "epic", "base": "diamond_sword", "art": "empire_bee_twinblade_twin", "off": true, "damage": 8, "speed": 2.6, "lore": ["The short left blade, made to parry."]},
+ "dullahan_decapitator": {"name": "General Dullahan's Decapitator", "rarity": "epic", "base": "iron_sword", "damage": 15, "speed": 1.0, "lore": ["What General Dullahan leaves behind: worn, but still heavy."]},
+ "blue_predator":   {"name": "Blue Predator", "rarity": "epic", "base": "diamond_sword", "damage": 10, "speed": 1.6, "lore": ["Made by Bilac to hunt what lives in the water."]},
+ "slaughter_bringer": {"name": "Slaughter Bringer", "rarity": "epic", "base": "stick", "damage": 13, "speed": 1.2, "lore": ["A polearm for a crowd of enemies."]},
+ "zanbaralia":      {"name": "Darkhelm Spear Zanbaralia", "rarity": "epic", "base": "stick", "damage": 11, "speed": 1.4, "lore": ["The black spear of a Darkhelm."]},
+
+ "whalelore_goldsheen": {"name": "Whalelore: Goldsheen", "rarity": "legendary", "base": "diamond_sword", "cmd": true, "art": "whalelore", "damage": 10, "speed": 2.4, "lore": ["Togetsu ascended. The longer Goldsheen blade of the Whalelore pair."]},
+ "whalelore_netherlight": {"name": "Whalelore: Nether Light", "rarity": "legendary", "base": "diamond_sword", "cmd": true, "art": "whalelore_twin", "off": true, "damage": 10, "speed": 2.4, "lore": ["Togetsu ascended. The dark Nether Light blade of the Whalelore pair."]},
+ "gilta_brille":    {"name": "Gilta Brille", "rarity": "legendary", "base": "golden_sword", "cmd": true, "damage": 9, "speed": 2.0, "lore": ["Crystal gauntlets crafted by Bilac. Right: Golden Stinger. Left: Twin crystal blasts."]},
+ "dis_pater":       {"name": "Dis Pater", "rarity": "legendary", "base": "shield", "lore": ["A mirror shield Bilac cut from the skull of a sea monster."]},
+ "flame_decapitator": {"name": "Flame General's Decapitator", "rarity": "legendary", "base": "diamond_sword", "damage": 15, "speed": 1.2, "lore": ["General Dullahan's Decapitator, reforged in flame."]},
+ "antinomy":        {"name": "Antinomy", "rarity": "legendary", "base": "netherite_sword", "damage": 19, "speed": 0.9, "lore": ["A greatsword with two forms. This is the dark one."]},
+ "caledfwlch":      {"name": "Holy Spear Caledfwlch", "rarity": "legendary", "base": "stick", "damage": 14, "speed": 1.3, "lore": ["A holy spear with an old king's name."]},
+
+ "wethermon_katana": {"name": "Wethermon's Blade", "rarity": "unique", "base": "netherite_sword", "cmd": true, "damage": 14, "speed": 1.6, "lore": ["The blade of Wethermon the Tombguard. Forged in samurai steel."]}
+}
+}

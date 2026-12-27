@@ -26,6 +26,7 @@ from PIL import Image
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
+import gen_weapons  # noqa: E402
 from ui import shop_art as art, talk  # noqa: E402
 
 SPEC = TOOLS / "shops.json"
@@ -302,11 +303,11 @@ def files(cfg: dict) -> dict[Path, bytes]:
                     window += made_rows(f"{n}_{v}", {**item, "text": stage["text"], "word": "Raise"}, stage["price"], stage["needs"], f"if score #version slf.tmp matches {v - 1} ")
                     fn(f"raise/{v}", f"# {s['npc']} raises the weapon in the player's hand to Version {v}: it is mended, lasts longer and hits harder.", *lines,
                        *(f'execute if items entity @s weapon.mainhand *[minecraft:custom_data~{{slf:{{weapon:"{w}"}}}}] run item modify entity @s weapon.mainhand ' + snbt([
-                           {"function": "minecraft:set_name", "target": "item_name", "name": {"text": f"{o['name']} (Version {v})", "color": o.get("color", "white"), "italic": False}},
-                           {"function": "minecraft:set_components", "components": {"minecraft:max_damage": o["wear"] * (v + 1) // 2, "minecraft:damage": 0}},
+                           {"function": "minecraft:set_name", "target": "item_name", "name": {"text": f"{o['name']} (Version {v})", "color": gen_weapons.RARITIES[o["rarity"]]["color"], "italic": False}},
+                           {"function": "minecraft:set_components", "components": {"minecraft:max_damage": o.get("wear", gen_weapons.RARITIES[o["rarity"]]["wear"]) * (v + 1) // 2, "minecraft:damage": 0}},
                            {"function": "minecraft:set_custom_data", "tag": {"slf": {"version": v}}},
                            {"function": "minecraft:set_attributes", "replace": False, "modifiers": [{"attribute": "minecraft:attack_damage", "id": "slf:raised", "amount": v - 1, "operation": "add_value", "slot": "mainhand"}]}])
-                         for w, o in item["weapons"].items()), message(f"There. Version {v}.", GREEN), f"function slf:shop/open/{key}")
+                         for w in item["weapons"] for o in (gen_weapons.WEAPONS[w],)), message(f"There. Version {v}.", GREEN), f"function slf:shop/open/{key}")
                 for when, idle in (("matches 0", item["idle"]), (f"matches {last}..", item["done"])): window.append(f"execute if score #version slf.tmp {when} run " + add(row(f, {**item, "idle": idle}, widths, None, None, False)))
                 fn(f"item/{n}", f"# {s['npc']} raises the weapon in the player's hand, if it is one of theirs and can still get better.", "function slf:shop/version",
                    *(f"execute if score #version slf.tmp matches {v - 1} run return run function slf:shop/raise/{v}" for v in range(2, last + 1)), f"function slf:shop/visit/{key}")

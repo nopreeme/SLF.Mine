@@ -24,10 +24,8 @@ def items():
 
 
 def function_exists(ref):
-    """In the main data pack or the separate weapons data pack (both use the slf namespace)."""
     ns, _, path = ref.partition(":")
-    return any((ROOT / pack / "data" / ns / "function" / (path + ".mcfunction")).exists()
-               for pack in ("data_pack", "weapons/java_out/SLF_Weapons_Datapack"))
+    return (ROOT / "data_pack" / "data" / ns / "function" / (path + ".mcfunction")).exists()
 
 
 class TestGiveCommands(unittest.TestCase):

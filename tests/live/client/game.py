@@ -27,10 +27,7 @@ JAVA = os.environ.get("SLF_JAVA", shutil.which("java") or "java")
 DISPLAY = os.environ.get("SLF_DISPLAY", ":99")
 SRV, CLI = HOME / "run" / "server", HOME / "run" / "client"
 PORT, RCON_PORT, RCON_PW, PLAYER = 25601, 25576, "slfshot", "Holo"
-PACKS = {"data": [("SLF", REPO / "data_pack"),
-                  ("SLF_Weapons", REPO / "weapons" / "java_out" / "SLF_Weapons_Datapack")],
-         "resource": [("SLF", REPO / "resource_pack"),
-                      ("SLF_Weapons", REPO / "weapons" / "java_out" / "SLF_Weapons_ResourcePack")]}
+PACKS = {"data": [("SLF", REPO / "data_pack")], "resource": [("SLF", REPO / "resource_pack")]}
 PROPS = f"""server-ip=127.0.0.1
 server-port={PORT}
 online-mode=false
@@ -58,7 +55,7 @@ joinedFirstServer:true
 tutorialStep:none
 narrator:0
 soundCategory_master:0.0
-resourcePacks:["vanilla","file/SLF_Weapons","file/SLF"]
+resourcePacks:["vanilla","file/SLF"]
 incompatibleResourcePacks:[]
 fullscreen:false
 """

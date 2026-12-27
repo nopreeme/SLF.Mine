@@ -22,8 +22,7 @@ def setUpModule():
     global S
     if not os.environ.get("SLF_MC_SERVER_DIR"):
         raise unittest.SkipTest("SLF_MC_SERVER_DIR is not set; live tests need a 26.2 server.jar (see tests/live/README.md)")
-    S = LiveServer(datapacks={"SLF": os.path.join(REPO, "data_pack"),
-                              "SLF_Weapons": os.path.join(REPO, "weapons", "java_out", "SLF_Weapons_Datapack")}).__enter__()
+    S = LiveServer(datapacks={"SLF": os.path.join(REPO, "data_pack")}).__enter__()
     S.wait_cycle()
     global HOME
     HOME = " ".join(str(v) for v in S.bot.pos)
@@ -35,7 +34,7 @@ def tearDownModule():
 
 T1 = {"Swordsman": 1, "Fighter": 2, "Thief": 3, "Priest": 4, "Monk": 5, "Magician": 6, "Brawler": 20, "Mercenary": 30}
 # evolution id -> (grant chain to become eligible, required level), from the class table (tools/gen_classes.py)
-sys.path.insert(0, os.path.join(REPO, "tools")); import gen_classes
+sys.path.insert(0, os.path.join(REPO, "tools")); import gen_classes, gen_weapons
 _JOB = {j[0]: j for j in gen_classes.JOBS}
 def _chain(key): return (_chain(_JOB[key][6][0]) if _JOB[key][6] else []) + [key]
 EVOLUTIONS = {j[1]: (_chain(j[6][0]), j[5]) for j in gen_classes.JOBS if j[5] is not None}
@@ -2485,32 +2484,28 @@ class MobFlash(Base):
         self.assertEqual(self.flags("@e[tag=slf.snake_part]", "item.components"), ["1"] * 21)
 
 
-class WeaponsPack(Base):
-    """The separate weapons data pack, loaded next to the main one (both add a tick function tag)."""
-    TWIN = "*[minecraft:custom_data~{slf:{is_twin:1b}}]"
+class Weapons(Base):
+    """tools/weapons.json: every weapon can be had, with its own model, rarity and numbers."""
+    def held(self, name):
+        S.cmd(f"clear {S.player}"); S.wait_ticks(2); S.as_player(f"function slf:give/{name}"); S.wait_ticks(3)      # empty inventory: lands in the selected slot
 
-    def has(self, slot, item): return "passed" in S.cmd(f"execute if items entity {S.player} {slot} {item}")
-
-    def test_give_all_and_models(self):
-        S.cmd(f"clear {S.player}"); S.as_player("function slf:weapons/give_all"); S.wait_ticks(4)
-        for name in ("wood_staff", "iron_hammer", "iron_sword", "iron_dagger", "marsh_dagger", "mercenary_blade", "vorpal_chopper", "fossil_rod", "wood_shield"):
-            self.assertTrue(self.has("container.*", f'*[minecraft:item_model="slf:{name}"]'), name)
+    def test_every_weapon_has_its_numbers(self):
+        S.as_player("function slf:admin/reset_player"); S.cmd(f"clear {S.player}"); S.wait_cycle(); bare = S.attribute("attack_damage")
+        for name, w in gen_weapons.WEAPONS.items():
+            self.held(name)
+            look = f'minecraft:custom_model_data={{strings:["slf.{name}"]}}' if w.get("cmd") else f'minecraft:item_model="slf:{w.get("model", name)}"'
+            self.assertIn("passed", S.cmd(f'execute if items entity {S.player} weapon.mainhand minecraft:{w["base"]}[{look},minecraft:tooltip_style="slf:{w["rarity"]}"]'), name)
+            self.assertIn(f"Count: {w.get('count', 1)}", S.cmd(f'execute if items entity {S.player} container.* *[minecraft:custom_data~{{slf:{{weapon:"{name}"}}}}]'), name)
+            if "damage" in w: self.assertAlmostEqual(S.attribute("attack_damage"), bare + w["damage"] - 1, places=3, msg=name)
         S.cmd(f"clear {S.player}")
 
-    def test_paired_weapon_twin_follows_main_hand(self):
-        S.cmd(f"clear {S.player}"); S.wait_ticks(3)
-        S.as_player("function slf:weapons/give/marsh_dagger"); S.wait_ticks(4)   # empty inventory: lands in the selected slot
-        self.assertTrue(self.has("weapon.mainhand", '*[minecraft:custom_data~{slf:{pair:"marsh_dagger"}}]'))
-        self.assertTrue(self.has("weapon.offhand", self.TWIN), "no twin appeared in the off hand")
-        S.cmd(f"item replace entity {S.player} weapon.mainhand with minecraft:air"); S.wait_ticks(4)
-        self.assertFalse(self.has("weapon.offhand", self.TWIN), "twin stayed after the weapon left the main hand")
-
-    def test_single_weapon_has_no_twin(self):
-        S.cmd(f"clear {S.player}"); S.wait_ticks(3); S.as_player("function slf:weapons/give/iron_dagger"); S.wait_ticks(4)
-        self.assertFalse(self.has("weapon.offhand", "*")); S.cmd(f"clear {S.player}")
-
-    def test_main_pack_still_ticks_alongside(self):
-        self.grant("swordsman"); self.set("slf.exp", 100); S.wait_cycle(); self.assertEqual(S.score("slf.level"), 2)
+    def test_drops_are_the_same_weapons(self):
+        """A Vorpal Bunny leaves a pair, with the numbers and the rarity of the list."""
+        table = json.load(open(os.path.join(REPO, "data_pack/data/slf/loot_table/vorpal_bunny_drops.json"), encoding="utf-8"))
+        entry = next(e for p in table["pools"] for e in p["entries"] if "vorpal_chopper" in json.dumps(e)); inline = json.dumps({"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": [entry]}]}, ensure_ascii=False)
+        S.cmd(f"clear {S.player}"); S.wait_ticks(2); S.cmd(f"loot give {S.player} loot {inline}"); S.wait_ticks(3)
+        self.assertIn("Count: 2", S.cmd(f'execute if items entity {S.player} container.* minecraft:iron_sword[minecraft:item_model="slf:vorpal_chopper",minecraft:tooltip_style="slf:rare",minecraft:custom_data~{{slf:{{weapon:"vorpal_chopper"}}}}]'))
+        S.cmd(f"clear {S.player}")
 
 
 if __name__ == "__main__":

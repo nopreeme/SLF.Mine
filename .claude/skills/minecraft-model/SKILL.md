@@ -75,9 +75,8 @@ Scripts are in `.claude/skills/minecraft-model/scripts/` (Python with numpy and 
 
 Add `--bake tools/ref_models/baked`. The generators read the baked files, so the pack builds without the art:
 
-- **Weapon in the main pack:** add it to `CMD` or `ITEMS` in `tools/gen_weapon_models.py` and run that.
-- **Weapon in the weapons pack:** name the spec like the weapon in `weapons/tools/java_build.py`. A baked file replaces the old
-  cube version by itself. Rebuild: `cd weapons/tools && python java_build.py`. An off-hand twin is a small spec with `extends`.
+- **Weapon:** add it to `tools/weapons.json` (rarity, damage, speed, text; `art` if the finished model has another name) and run `tools/gen_weapons.py`
+  and `tools/gen_weapon_models.py`. The blade for the other hand is a weapon of its own; its spec can be a small one with `extends`.
 - **Mob:** add its name and poses to `POSES` in `tools/gen_mob_models.py`, then run that. The red hurt copy is
   made there. A `leap` pose becomes `<name>_leap`.
   In the data pack the vanilla mob turns invisible and the model rides it: copy `mob/body/goblin.mcfunction`. Height above the

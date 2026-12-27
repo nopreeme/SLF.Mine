@@ -8,7 +8,7 @@ import shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GENERATORS = ["gen_item_textures.py", "gen_mob_models.py", "gen_weapon_models.py", "gen_effects.py", "gen_spirit_fist.py", "gen_mob_anim.py", "gen_armor.py", "gen_npcs.py", "gen_blocks.py", "gen_ore.py", "gen_buildings.py", "gen_palace.py"]
+GENERATORS = ["gen_item_textures.py", "gen_mob_models.py", "gen_weapons.py", "gen_weapon_models.py", "gen_effects.py", "gen_spirit_fist.py", "gen_mob_anim.py", "gen_armor.py", "gen_npcs.py", "gen_blocks.py", "gen_ore.py", "gen_buildings.py", "gen_palace.py"]
 
 
 def snapshot(root: Path) -> dict:
@@ -21,7 +21,7 @@ class TestGeneratorsLeaveFilesAlone(unittest.TestCase):
     def test_rerunning_changes_nothing(self):
         tmp = Path(tempfile.mkdtemp())
         try:
-            for rel in ("resource_pack", "tools", "data_pack", "weapons/tools", ".claude/skills/minecraft-model"): shutil.copytree(ROOT / rel, tmp / rel)
+            for rel in ("resource_pack", "tools", "data_pack", ".claude/skills/minecraft-model"): shutil.copytree(ROOT / rel, tmp / rel)
             before = snapshot(tmp)
             for g in GENERATORS:
                 r = subprocess.run([sys.executable, str(tmp / "tools" / g)], cwd=tmp, capture_output=True, text=True)

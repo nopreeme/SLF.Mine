@@ -3,11 +3,13 @@
 setblock ~-10 ~-1 ~-3 minecraft:sea_lantern
 setblock ~-10 ~ ~-3 minecraft:dark_oak_sign[rotation=0]{front_text:{messages:[{text:"Take kit",color:"gold",bold:true,click_event:{action:"run_command",command:"function slf:test/kit/armor"}},{text:"Armor",color:"gold",bold:false},{text:""},{text:""}],has_glowing_text:true},is_waxed:true}
 setblock ~-8 ~-1 ~-3 minecraft:sea_lantern
-setblock ~-8 ~ ~-3 minecraft:dark_oak_sign[rotation=0]{front_text:{messages:[{text:"Take kit",color:"gold",bold:true,click_event:{action:"run_command",command:"function slf:test/kit/materials"}},{text:"Materials",color:"gold",bold:false},{text:""},{text:""}],has_glowing_text:true},is_waxed:true}
+setblock ~-8 ~ ~-3 minecraft:dark_oak_sign[rotation=0]{front_text:{messages:[{text:"Take kit",color:"gold",bold:true,click_event:{action:"run_command",command:"function slf:test/kit/great_weapons"}},{text:"Great Weapons",color:"gold",bold:false},{text:""},{text:""}],has_glowing_text:true},is_waxed:true}
 setblock ~-6 ~-1 ~-3 minecraft:sea_lantern
-setblock ~-6 ~ ~-3 minecraft:dark_oak_sign[rotation=0]{front_text:{messages:[{text:"Take kit",color:"gold",bold:true,click_event:{action:"run_command",command:"function slf:test/kit/skill_books"}},{text:"Skill Books",color:"gold",bold:false},{text:""},{text:""}],has_glowing_text:true},is_waxed:true}
+setblock ~-6 ~ ~-3 minecraft:dark_oak_sign[rotation=0]{front_text:{messages:[{text:"Take kit",color:"gold",bold:true,click_event:{action:"run_command",command:"function slf:test/kit/materials"}},{text:"Materials",color:"gold",bold:false},{text:""},{text:""}],has_glowing_text:true},is_waxed:true}
 setblock ~-4 ~-1 ~-3 minecraft:sea_lantern
-setblock ~-4 ~ ~-3 minecraft:dark_oak_sign[rotation=0]{front_text:{messages:[{text:"Take kit",color:"gold",bold:true,click_event:{action:"run_command",command:"function slf:test/kit/weapons"}},{text:"Weapons",color:"gold",bold:false},{text:""},{text:""}],has_glowing_text:true},is_waxed:true}
+setblock ~-4 ~ ~-3 minecraft:dark_oak_sign[rotation=0]{front_text:{messages:[{text:"Take kit",color:"gold",bold:true,click_event:{action:"run_command",command:"function slf:test/kit/skill_books"}},{text:"Skill Books",color:"gold",bold:false},{text:""},{text:""}],has_glowing_text:true},is_waxed:true}
+setblock ~-2 ~-1 ~-3 minecraft:sea_lantern
+setblock ~-2 ~ ~-3 minecraft:dark_oak_sign[rotation=0]{front_text:{messages:[{text:"Take kit",color:"gold",bold:true,click_event:{action:"run_command",command:"function slf:test/kit/weapons"}},{text:"Weapons",color:"gold",bold:false},{text:""},{text:""}],has_glowing_text:true},is_waxed:true}
 setblock ~-5 ~-1 ~2 minecraft:sea_lantern
 setblock ~-5 ~ ~2 minecraft:dark_oak_sign[rotation=8]{front_text:{messages:[{text:"Summon",color:"red",bold:true,click_event:{action:"run_command",command:"function slf:test/mob/boss_ravenous_snake"}},{text:"Ravenous Snake",color:"red",bold:false},{text:"(area boss)",color:"red",bold:false},{text:""}],has_glowing_text:true},is_waxed:true}
 setblock ~-3 ~-1 ~2 minecraft:sea_lantern
