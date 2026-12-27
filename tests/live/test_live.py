@@ -55,7 +55,18 @@ class Base(unittest.TestCase):
         # no altar carried over from an earlier test (an altar still being raised gives up at its next try)
         for k in ("pending", "placed"): S.cmd(f"scoreboard players set #altar_{k} slf.timer 0")
         S.cmd("scoreboard players set #karma_timer slf.karma_timer 0")   # karma decays once a minute: keep that out of the tests
-        S.as_player("function slf:admin/reset_player"); S.wait_ticks(3)
+        S.as_player("function slf:admin/reset_player"); S.as_player("function slf:talk/close"); S.wait_ticks(3)
+
+    def hear(self, command):
+        """Run command as the player and listen to the end of the talk it starts (jump by jump; an offer is left open for
+        slf.quest). Returns what the talk box showed, page by page, as "[Title] text", then what is in chat."""
+        S.as_player("function slf:talk/close"); mark = S.bot.mark(); S.as_player(command); S.wait_ticks(4); said = []
+        while S.score("slf.talk"):
+            page = S.bot.talk_page(); self.assertIsNotNone(page, "a talk without a talk box"); said.append(f"[{page[0]}] {page[1]}"); self.assertLess(len(said), 20)
+            if "Sneak" in page[1] and "Sneak Leave" not in page[1]: S.as_player("function slf:talk/close")          # an offer
+            else: S.as_player("function slf:talk/jump")
+            S.wait_ticks(3)
+        return said + S.bot.chat_since(mark)
 
     def set(self, objective, value): S.cmd(f"scoreboard players set {S.player} {objective} {value}")
 
@@ -1285,8 +1296,7 @@ class Quests(Base):
 
     def talk(self, npc):
         S.cmd(f"kill @e[tag=slf.npc]"); S.as_player(f"execute positioned ^ ^ ^2 run function slf:npc/place/{npc}"); S.wait_ticks(2)
-        mark = S.bot.mark(); S.as_player("function slf:npc/talk_nearest"); S.wait_ticks(4)
-        return S.bot.chat_since(mark)
+        return self.hear("function slf:npc/talk_nearest")
 
     def accept(self, n):
         S.as_player(f"trigger slf.quest set {n}"); S.wait_ticks(3)
@@ -1417,8 +1427,7 @@ class MainQuests(Base):
         S.as_player(f"execute positioned ~{offset} ~ ~2 run function slf:npc/place/{npc}"); S.wait_ticks(2)
 
     def talk(self, selector):
-        mark = S.bot.mark(); S.as_player(f"execute positioned as {selector} run function slf:npc/talk_nearest"); S.wait_ticks(4)
-        return S.bot.chat_since(mark)
+        return self.hear(f"execute positioned as {selector} run function slf:npc/talk_nearest")
 
     def accept(self, n): S.as_player(f"trigger slf.quest set {n}"); S.wait_ticks(3)
 
@@ -1492,8 +1501,7 @@ class Secondil(Base):
         S.as_player(f"execute positioned ~{dx} ~ ~2 run function slf:npc/place/{npc}"); S.wait_ticks(2)
 
     def talk(self, npc):
-        mark = S.bot.mark(); S.as_player(f"execute positioned as @e[tag=slf.npc.{npc},limit=1] run function slf:npc/talk_nearest"); S.wait_ticks(4)
-        return S.bot.chat_since(mark)
+        return self.hear(f"execute positioned as @e[tag=slf.npc.{npc},limit=1] run function slf:npc/talk_nearest")
 
     def trig(self, obj, n): S.as_player(f"trigger {obj} set {n}"); S.wait_ticks(3)
     def has(self, item): return "passed" in S.cmd(f"execute if items entity {S.player} container.* {item}")
@@ -1666,8 +1674,7 @@ class SerpentSpear(Base):
 
     def test_garren_makes_it(self):
         S.as_player("execute positioned ~-2 ~ ~2 run function slf:npc/place/garren"); S.wait_ticks(2)
-        talk = lambda: (lambda m: (S.as_player("execute positioned as @e[tag=slf.npc.garren,limit=1] run function slf:npc/talk_nearest"),
-                                   S.wait_ticks(4), S.bot.chat_since(m))[2])(S.bot.mark())
+        talk = lambda: self.hear("execute positioned as @e[tag=slf.npc.garren,limit=1] run function slf:npc/talk_nearest")
         S.as_player("function slf:give/ravenous_fang"); self.set("slf.mahni", 0)
         chat = talk(); self.assertTrue(any("Ravenous Snake's fang" in c for c in chat), chat[-3:])   # says what it takes, once
         chat = talk(); self.assertFalse(any("Ravenous Snake's fang" in c for c in chat), chat[-3:])
@@ -1690,8 +1697,7 @@ class GarrensQuests(Base):
         S.cmd("kill @e[type=minecraft:item]"); S.cmd("time set 1000"); S.cmd(f"clear {S.player}"); S.cmd(f"gamemode creative {S.player}")
 
     def talk(self, npc):
-        mark = S.bot.mark(); S.as_player(f"execute positioned as @e[tag=slf.npc.{npc},limit=1] run function slf:npc/talk_nearest"); S.wait_ticks(4)
-        return S.bot.chat_since(mark)
+        return self.hear(f"execute positioned as @e[tag=slf.npc.{npc},limit=1] run function slf:npc/talk_nearest")
 
     def accept(self, n): S.as_player(f"trigger slf.quest set {n}"); S.wait_ticks(3)
     def has(self, item): return "passed" in S.cmd(f"execute if items entity {S.player} container.* {item}")
@@ -1764,8 +1770,7 @@ class Wanderer(Base):
         S.cmd("kill @e[tag=slf.npc]"); S.cmd(f"clear {S.player}"); S.cmd(f"gamemode creative {S.player}")
 
     def talk(self, npc):
-        mark = S.bot.mark(); S.as_player(f"execute positioned as @e[tag=slf.npc.{npc},limit=1] run function slf:npc/talk_nearest"); S.wait_ticks(4)
-        return S.bot.chat_since(mark)
+        return self.hear(f"execute positioned as @e[tag=slf.npc.{npc},limit=1] run function slf:npc/talk_nearest")
 
     def place(self, npc, dx=0): S.as_player(f"execute positioned ~{dx} ~ ~2 run function slf:npc/place/{npc}"); S.wait_ticks(2)
     def origin(self, n): S.as_player(f"trigger slf.origin set {n}"); S.wait_ticks(3)
@@ -2045,23 +2050,73 @@ class MobPanels(Base):
 
 
 class QuestDialogs(Base):
-    """slf:dialog/offer/*: quest offers open as dialog windows (tools/gen_dialogs.py)."""
+    """The talk box (tools/gen_dialogs.py): what the quest givers say, at the bottom of the screen, with the jump and sneak keys."""
 
-    def test_every_quest_dialog_opens_for_a_player(self):
-        offers = json.load(open(os.path.join(REPO, "tools", "dialogs.json"), encoding="utf-8"))["offers"]
-        for oid in offers:
-            with self.subTest(oid):
-                self.assertIn("Displayed dialog", S.cmd(f"dialog show {S.player} slf:quest/{oid}"))
-        S.cmd(f"dialog clear {S.player}")
+    def setUp(self):
+        super().setUp(); S.platform(); self.grant("swordsman"); S.as_player("execute positioned ^ ^ ^2 run function slf:npc/place/guard_captain"); S.wait_ticks(4)
 
-    def test_offer_opens_the_window_and_leaves_a_record_with_open_and_accept(self):
-        mark = S.bot.mark(); S.as_player("function slf:dialog/offer/outskirts"); S.wait_ticks(4)
-        chat = S.bot.chat_since(mark); clicks = S.bot.clicks_since(mark)
-        self.assertTrue(any("Clearing the Outskirts" in c for c in chat), chat)
-        self.assertTrue(any(cmd == "/trigger slf.quest set 2" for _, cmd in clicks), clicks)
-        self.assertIn("Cleared dialog", S.cmd(f"dialog clear {S.player}"))
-        S.as_player("trigger slf.quest set 2"); S.wait_ticks(3)
-        self.assertEqual(S.score("slf.q.outskirts"), 1)
+    def tearDown(self): S.bot.press(); S.cmd("kill @e[tag=slf.npc]"); S.cmd(f"gamemode creative {S.player}")
+    def click(self): S.as_player("function slf:npc/talk_nearest"); S.wait_ticks(3)
+    def press(self, **keys): S.bot.press(**keys); S.wait_ticks(4); S.bot.press(); S.wait_ticks(4)
+    def page(self): return S.bot.talk_page() if S.score("slf.talk") else None
+
+    def test_everything_can_be_said(self):
+        import gen_dialogs
+        cfg = gen_dialogs.load(); S.as_player("function slf:player/init_scores")
+        for kind, name in (("say", "says"), ("offer", "offers"), ("done", "done")):
+            for i, x in cfg[name].items():
+                S.as_player(f"function slf:dialog/{kind}/{i}"); S.wait_ticks(1); page = S.bot.talk_page()
+                self.assertIsNotNone(page, i); title = x.get("quest") if kind == "done" or not x.get("speech", True) else cfg["npcs"][x["npc"]]["name"]
+                self.assertEqual(page[0], title, i); S.as_player("function slf:talk/hush")
+
+    def test_jump_goes_on_and_accepts(self):
+        self.click(); self.assertEqual(self.page()[0], "Guard Captain"); self.assertIn("western walls", self.page()[1])
+        self.press(jump=True); self.assertEqual(self.page()[0], "Clearing the Outskirts"); self.assertIn("20 Mahni", self.page()[1])
+        self.assertEqual(S.score("slf.q.outskirts"), 0); mark = S.bot.mark()
+        self.press(jump=True); self.assertEqual(S.score("slf.q.outskirts"), 1); self.assertIn("Five goblins", self.page()[1])
+        self.press(jump=True); self.assertIsNone(self.page()); self.assertFalse(any("Clearing the Outskirts" in c for c in S.bot.chat_since(mark)))
+        S.wait_ticks(20); self.assertIsNone(S.bot.talk_page())                       # the status line is back
+
+    def test_holding_a_key_is_one_press(self):
+        S.bot.press(jump=True); S.wait_ticks(3); self.click(); S.wait_ticks(8); self.assertEqual(self.page()[0], "Guard Captain")     # already down when they started talking
+        S.bot.press(); S.wait_ticks(3); S.bot.press(jump=True); S.wait_ticks(12); self.assertEqual(self.page()[0], "Clearing the Outskirts")
+
+    def test_sneak_declines_and_leaves_a_way_back_in_chat(self):
+        self.click(); self.press(jump=True); mark = S.bot.mark(); self.press(sneak=True)
+        self.assertIsNone(self.page()); self.assertEqual(S.score("slf.q.outskirts"), 0)
+        self.assertTrue(any("Clearing the Outskirts" in c for c in S.bot.chat_since(mark))); self.assertIn(("[Accept]", "/trigger slf.quest set 2"), S.bot.clicks_since(mark))
+        S.as_player("trigger slf.quest set 2"); S.wait_ticks(3); self.assertEqual(S.score("slf.q.outskirts"), 1)
+
+    def test_clicking_again_goes_on_but_does_not_accept(self):
+        for _ in range(3): S.as_player("function slf:npc/talk_nearest")                                      # a held button is one click
+        S.wait_ticks(10); self.assertEqual(self.page()[0], "Guard Captain")
+        self.click(); self.assertEqual(self.page()[0], "Clearing the Outskirts"); S.wait_ticks(8)
+        self.click(); self.assertEqual((self.page()[0], S.score("slf.q.outskirts")), ("Clearing the Outskirts", 0))
+
+    def test_things_said_in_a_row_are_one_talk_and_chat_waits(self):
+        mark = S.bot.mark(); self.set("slf.q.serpent", 1); self.click(); titles = []
+        self.assertEqual(S.score("slf.q.serpent"), 2); self.assertEqual(S.bot.chat_since(mark), [])
+        while "Sneak Not now" not in self.page()[1]: titles.append(self.page()[0]); self.press(jump=True)
+        self.assertEqual(titles, ["Guard Captain", "Guard Captain", "The Serpent's Shadow"]); self.assertEqual(self.page()[0], "The Rampant Forest Guardian")
+        self.press(sneak=True); chat = S.bot.chat_since(mark); self.assertEqual(len(chat), 1, chat); self.assertIn("The Rampant Forest Guardian [Accept]", chat[0])      # the rewards were on the third page
+        mark = S.bot.mark(); self.set("slf.q.serpent", 1); S.wait_ticks(8); self.click(); self.press(sneak=True)                                           # left at once: everything is in chat
+        chat = S.bot.chat_since(mark); self.assertTrue(any("Quest complete: The Serpent's Shadow" in c for c in chat), chat); self.assertTrue(any("The Rampant Forest Guardian [Accept]" in c for c in chat), chat)
+
+    def test_a_shops_wares_wait_for_the_reply(self):
+        S.cmd("kill @e[tag=slf.npc]"); S.as_player("execute positioned ^ ^ ^2 run function slf:npc/place/lysa"); S.wait_ticks(4)
+        mark = S.bot.mark(); self.click(); self.press(jump=True); self.press(jump=True); self.assertEqual(S.score("slf.q.antidote"), 1); self.assertIn("Three bundles", self.page()[1])
+        self.assertEqual(S.bot.chat_since(mark), []); self.press(jump=True); self.assertEqual(["Lysa's wares" in c for c in S.bot.chat_since(mark)], [True])
+
+    def test_two_answers(self):
+        self.set("slf.q.bar", 4); S.as_player("function slf:dialog/offer/bar_truth"); S.wait_ticks(4); self.assertIn("It's nonsense", self.page()[1])
+        self.press(sneak=True); self.assertIn("Think again", self.page()[1]); self.assertEqual(S.score("slf.q.bar"), 4); self.press(jump=True)
+        S.as_player("function slf:dialog/offer/bar_truth"); S.wait_ticks(4); self.press(jump=True); self.assertEqual(S.score("slf.q.bar"), 5)
+
+    def test_walking_away_being_hurt_or_the_menu_end_it(self):
+        self.click(); S.cmd(f"execute as {S.player} at @s run tp @s ~7 ~ ~"); S.wait_ticks(14); self.assertIsNone(self.page())
+        S.cmd(f"execute as {S.player} at @s run tp @s ~-7 ~ ~"); S.wait_ticks(4); S.cmd(f"gamemode survival {S.player}"); self.click(); self.assertIsNotNone(self.page())
+        S.cmd(f"damage {S.player} 2 minecraft:generic"); S.wait_ticks(4); self.assertIsNone(self.page())
+        S.wait_ticks(8); self.click(); self.assertIsNotNone(self.page()); S.as_player("function slf:menu/window"); S.wait_ticks(3); self.assertIsNone(self.page())
 
 
 class MobFlash(Base):

@@ -2,6 +2,8 @@
 # Every tick.
 # Redraw the action bar of anyone whose health, hunger, mana or armor just changed.
 execute as @a[scores={slf.ui.hp=0..}] run function slf:ui/check
+# The talk box: keys and redrawing, for whoever is in a talk.
+execute as @a[scores={slf.talk=1..}] at @s run function slf:talk/tick
 # Area banners: check where everyone is every 10 ticks.
 scoreboard players add #area slf.timer 1
 execute if score #area slf.timer matches 10.. run function slf:area/tick

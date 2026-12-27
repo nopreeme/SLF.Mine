@@ -304,7 +304,9 @@ def hud_function(cfg: dict) -> str:
              "# The action bar: status line, notices and the HP / STM bars. Runs as every player once per second "
              "(slf:ui/second)",
              "# and whenever their health or hunger changes (slf:ui/tick).",
-             "# Every live score is printed twice (slf:hud, then slf:hud_back) so the pills never move."]
+             "# Every live score is printed twice (slf:hud, then slf:hud_back) so the pills never move.",
+             "# The talk box (tools/gen_dialogs.py) is drawn in the same place: it has it while somebody talks.",
+             "execute if score @s slf.talk matches 1.. run return 0"]
     if cfg["bars"]["enabled"]:
         lines.append("function slf:ui/bars")
     if cfg["quest_tracker"]["enabled"]:
@@ -610,7 +612,9 @@ def tick_function(cfg: dict) -> bytes:
     lines = []
     if cfg["bars"]["enabled"]:
         lines += ["# Redraw the action bar of anyone whose health, hunger, mana or armor just changed.",
-                  "execute as @a[scores={slf.ui.hp=0..}] run function slf:ui/check"]
+                  "execute as @a[scores={slf.ui.hp=0..}] run function slf:ui/check",
+        "# The talk box: keys and redrawing, for whoever is in a talk.",
+        "execute as @a[scores={slf.talk=1..}] at @s run function slf:talk/tick"]
     if cfg["areas"]["enabled"]:
         every = cfg["areas"]["check_every"]
         lines += [f"# Area banners: check where everyone is every {every} ticks.",

@@ -2,6 +2,7 @@
 # Opens the Stats window for this player (from /trigger slf.menu set 4, or after any of its buttons).
 execute unless entity @s[tag=slf.class_chosen] run return run dialog show @s slf:menu/no_class
 function slf:player/init_scores
+execute if score @s slf.talk matches 1.. run function slf:talk/close
 data remove storage slf:menu s
 scoreboard players add @s slf.plan.hp 0
 data modify storage slf:menu s.v_hp set value 0

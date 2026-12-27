@@ -390,7 +390,10 @@ Each player gets a Colossus's drops once: winning again gives the EXP and stat p
 The series skips Firstia, so its quests, people and town lore are this project's own. Secondil's quests and
 Garren's questline are original too.
 
-Talk to an NPC by right-clicking it. A quest offer comes with an **[Accept]** button, and **[Quests]** in the menu
+Talk to an NPC by right-clicking it. What they say appears in the **talk box** at the bottom of the screen, with their
+portrait: **jump** goes on (or accepts a quest), **sneak** says no or leaves, and right-clicking them again also goes on.
+Walking away, being hurt or opening the menu ends the talk. A quest you didn't take leaves a line in chat with an
+**[Accept]** button, and **[Quests]** in the menu
 shows your progress. Each player gets their own camp or search site for quests that need one; chat gives its
 coordinates.
 
@@ -679,7 +682,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_blocks.py` | The building blocks (`slf:block/*`): blockstates, models, items, drops and stonecutter recipes; their textures are drawn by `tools/block_art.py` |
 | `tools/gen_buildings.py` | The ready-made buildings (`slf:build/*`) and their roof models |
 | `tools/gen_palace.py` | The palace on the giant tree (`slf:build/palace`): its structure files, the roof model and Rabituza's biome; its textures are drawn by `tools/palace_art.py` |
-| `tools/gen_dialogs.py` | Quest-giver dialog windows from `tools/dialogs.json`, with NPC portraits (`slf:dialog/offer/*`) |
+| `tools/gen_dialogs.py` | The talk box: everything NPCs say and offer, from `tools/dialogs.json`, with portraits (`slf:dialog/*`, `slf:talk/*`) |
 | `tools/gen_menu.py` | The status window, the Status Crystal in slot 9 and the Quick Actions launcher (`slf:menu/window`, `slf:menu/crystal/*`) |
 | `tools/gen_showcase.py` | The showcase plaza (`slf:test/showcase/*`): every item, monster, boss and person |
 | `tools/gen_test_world.py` | The full test world (`slf:test/world/*`): run it again after adding buildings, blocks, armour or items |
