@@ -46,7 +46,7 @@ ART = TOOLS / "portraits"
 
 PALETTE, FRAME = "#5FD0F0", "key"             # the box: Holo blue, square corners (tools/ui/ornate.py has more frames)
 NOTE = 10001                                  # numbers from here on are chat lines, not pages
-OBJECTIVES = ("talk", "talk_who", "talk_at", "talk_more", "talk_held", "talk_click", "talk_draw", "talk_hp", "talk_x", "talk_z", "note1", "note2")
+OBJECTIVES = ("talk", "talk_who", "talk_at", "talk_more", "talk_held", "talk_click", "talk_draw", "talk_hp", "talk_x", "talk_z", "note1", "note2", "note3")
 COLORS = {"gold": "#FFAA00", "aqua": "#55FFFF", "light_purple": "#FF55FF", "yellow": "#FFFF55", "gray": "#AAAAAA", "green": "#55FF55"}
 
 

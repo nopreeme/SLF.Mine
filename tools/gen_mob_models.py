@@ -15,7 +15,7 @@ data_pack/.../mob/flash turns that flag on while the mob is hurt.
 
 Run: python tools/gen_mob_models.py
 """
-import json
+import json, sys
 from pathlib import Path
 from PIL import Image
 from png_out import save_png
@@ -254,6 +254,69 @@ def spear_in_hand():
     return baked_model("ravenous_serpent_spear")
 
 
+# ---------------------------------------------------------------- the Solo Killer's Trophy
+# The Mud Digger's head on a wooden shield, for whoever beat it alone: hung in an item frame it looks out from the wall. Its
+# head and jaw are the boss's own (tools/ref_models/mud_digger.json); the shield is drawn here. The icon is a picture of the same shape.
+PLAQUE = [(1, 19), (-1, 17), (-2, 3), (-1, 1), (1, -1), (4, -3), (6, -4)]          # each step: left edge, and how far down it goes (from y 21)
+WOOD, GOLD = ("#38262b", "#5a3a30", "#83573a", "#ad7c4c", "#d3a86c"), ("#5e2f1c", "#a65f1f", "#e09a2b", "#f8cd4e", "#fff2a6")
+
+
+def plaque():
+    """(elements, texture) of the shield: wood with a gold rim, two pixels a unit."""
+    rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+    im = Image.new("RGBA", (64, 64)); px = im.load(); top, els = 21, []
+    left = {}                                                                     # row (half units, from the top) -> left edge
+    y = top
+    for x, low in PLAQUE:
+        for r in range((top - y) * 2, (top - low) * 2): left[r] = x
+        y = low
+    inside = lambda c, r: r in left and (left[r] + 2) * 2 <= c < (18 - left[r]) * 2         # c: half units from x -2
+    for r in left:
+        for c in range(40):
+            if not inside(c, r): continue
+            d = next(k for k in range(1, 5) if k == 4 or not all(inside(c + i, r + j) for i in range(-k, k + 1) for j in range(-k, k + 1)))
+            up = not inside(c, r - 1) or not inside(c - 1, r)
+            px[c, r] = rgb(GOLD[3 if up else 2] if d == 1 else GOLD[1] if d == 2 else WOOD[1] if d == 3 or c % 10 == 0 else WOOD[3] if c % 10 == 1 else WOOD[2])
+    for i, h in enumerate(GOLD[:4]): px[60, i] = rgb(h)                            # the edges: plain gold
+    edge = [15, 0.5, 15.25, 0.75]; y = top
+    for x, low in PLAQUE:
+        a, b = (x + 2) * 2 / 4, (18 - x) * 2 / 4; v0, v1 = (top - y) * 2 / 4, (top - low) * 2 / 4
+        f = {"south": {"uv": [a, v0, b, v1], "texture": "#1"}, "north": {"uv": [b, v0, a, v1], "texture": "#1"}}
+        els.append({"from": [x, low, 5.7], "to": [16 - x, y, 7.7], "faces": {**f, **{s: {"uv": edge, "texture": "#1"} for s in ("east", "west", "up", "down")}}}); y = low
+    return els, im
+
+
+def trophy():
+    head, jaw = baked_model("mud_digger_head")["elements"], baked_model("mud_digger_jaw")["elements"]
+    bones = json.loads((BAKED.parent / "mud_digger.json").read_text(encoding="utf-8"))["rig"]["bones"]
+    at = [j - h for j, h in zip(bones["jaw"]["pivot"], bones["head"]["pivot"])]    # each part is drawn around its own joint
+    def moved(e, d):
+        m = lambda p: [round(a + b, 3) for a, b in zip(p, d)]
+        return {**e, "from": m(e["from"]), "to": m(e["to"]), **({"rotation": {**e["rotation"], "origin": m(e["rotation"]["origin"])}} if "rotation" in e else {})}
+    wood, im = plaque(); save_png(im, RP / "textures" / "item" / "solo_killers_trophy_shield.png")
+    els = wood + head + [moved(e, at) for e in jaw]
+    save_png(trophy_icon(els, im), RP / "textures" / "item" / "solo_killers_trophy.png")
+    hand = {"thirdperson": {"rotation": [90, 180, 0], "translation": [0, 3, 1], "scale": [0.4] * 3}, "firstperson": {"rotation": [0, -20, 0], "translation": [0, 4, 0], "scale": [0.25] * 3}}
+    return {"credit": "SLF.Mine", "textures": {"0": "slf:item/mud_digger", "1": "slf:item/solo_killers_trophy_shield", "particle": "slf:item/mud_digger"},
+            "display": {"fixed": {"rotation": [0, 180, 0], "translation": [0, -4, -6], "scale": [1.5] * 3},
+                        "ground": {"translation": [0, 3, 0], "scale": [0.5] * 3}, "head": {"translation": [0, 14, 0]},
+                        **{f"{p}_{s}hand": look for p, look in hand.items() for s in ("left", "right")}}, "elements": els}
+
+
+def trophy_icon(els, shield):
+    """32 x 32: the model seen a little from the side, drawn four times as big, each pixel taking its commonest colour."""
+    sys.path.insert(0, str(ROOT / ".claude" / "skills" / "minecraft-model" / "scripts")); import sheet
+    skin = baked_texture("mud_digger"); both = Image.new("RGBA", (skin.width * 2, skin.height)); both.paste(skin, (0, 0)); both.paste(shield.resize((skin.width, skin.height), Image.NEAREST), (skin.width, 0))
+    def side(f): u0, v0, u1, v1 = f["uv"]; k = 8 if f["texture"] == "#1" else 0; return {**f, "uv": [u0 / 2 + k, v0, u1 / 2 + k, v1]}
+    key = (1, 254, 1); big = sheet.render([{**e, "faces": {n: side(f) for n, f in e["faces"].items()}} for e in els], both, -30, 10, scale=4.2, size=(128, 128), bg=key)
+    out = Image.new("RGBA", (32, 32)); px = out.load()
+    for y in range(32):
+        for x in range(32):
+            c = [p for p in (big.getpixel((x * 4 + i, y * 4 + j)) for j in range(4) for i in range(4)) if p != key]
+            if len(c) >= 8: px[x, y] = max(sorted(set(c)), key=c.count) + (255,)
+    return out
+
+
 # ---------------------------------------------------------------- hurt flash
 # The models a mob wears or is drawn with; each gets a "<name>_hurt" twin drawn with red copies of its textures.
 BONES = ("_body", "_head", "_arm", "_arm_m", "_leg", "_leg_m")                    # split into moving parts (tools/gen_mob_anim.py)
@@ -298,6 +361,7 @@ def main():
               "tome_of_truth_tombguard": item_icon("tome_of_truth_tombguard", draw_tome_tombguard), "tome_of_truth_abyss": item_icon("tome_of_truth_abyss", draw_tome_abyss),
               "inventoria_key": item_icon("inventoria_key", draw_inventoria_key), "ether_reactor": item_icon("ether_reactor", draw_ether_reactor),
               "brooch_of_faraway_prayer": item_icon("brooch_of_faraway_prayer", draw_brooch), "abyssal_warning_bell": item_icon("abyssal_warning_bell", draw_warning_bell),
+              "solo_killers_trophy": trophy(), "solo_killers_trophy_icon": {"parent": "minecraft:item/generated", "textures": {"layer0": "slf:item/solo_killers_trophy"}},
               "ravenous_serpent_spear": spear_icon(),
               "ravenous_serpent_spear_in_hand": spear_in_hand(),
               "goblin_axe": {"parent": "minecraft:item/generated", "textures": {"layer0": "slf:item/goblin_axe"}}, "goblin_axe_in_hand": goblin_axe_in_hand(),
@@ -317,6 +381,11 @@ def main():
             "type": "minecraft:select", "property": "minecraft:display_context",
             "cases": [{"when": ["gui", "ground", "fixed", "on_shelf"], "model": {"type": "minecraft:model", "model": f"slf:item/{name}"}}],
             "fallback": {"type": "minecraft:model", "model": f"slf:item/{name}_in_hand"}}, **extra}, indent=1) + "\n", encoding="utf-8", newline="\n")
+    (RP / "items" / "solo_killers_trophy_icon.json").unlink(missing_ok=True)           # a picture in the inventory, the head itself everywhere else
+    (RP / "items" / "solo_killers_trophy.json").write_text(json.dumps({"model": {
+        "type": "minecraft:select", "property": "minecraft:display_context",
+        "cases": [{"when": "gui", "model": {"type": "minecraft:model", "model": "slf:item/solo_killers_trophy_icon"}}],
+        "fallback": {"type": "minecraft:model", "model": "slf:item/solo_killers_trophy"}}}, indent=1) + "\n", encoding="utf-8", newline="\n")
     # what the invisible mobs wear and hold: something on the head keeps a zombie from burning by day, but nobody should see it
     (RP / "items" / "nothing.json").write_text(json.dumps({"model": {"type": "minecraft:empty"}}, indent=1) + "\n", encoding="utf-8", newline="\n")
     print("wrote", ", ".join(models))

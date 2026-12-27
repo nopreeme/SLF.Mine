@@ -64,12 +64,11 @@ Magnanimous Sanctuary. West of Fifticia the **Severed Sea** leads to the **New L
 The Mud Digger holds the Diremarsh. One version of the map also marks "Triathlon", in the colour used for bosses, south
 of Tenverdt.
 
-**The continent is the corpse of an ancient giant turtle**, with its head at Fifticia in the west. Seen from above, its
-outline is the turtle's: the outlined
-lands around it (north-west, north-east, south-west, south and south-east) are its limbs, part of the continent. They are
-**important lands with points of interest**, but what they are is not decided. Until it is, they are there, **covered in
-fog and closed to players**. Keep room for them in every plan and scale, and don't make up names or contents.
-The colour legend on the owner's map has no meaning.
+**The continent is the corpse of an ancient giant turtle**, with its head at Fifticia in the west. Seen from above,
+its outline is the turtle's: the outlined lands around it (north-west, north-east, south-west, south and south-east)
+are its limbs, part of the continent. They are **important lands with points of interest**, but what they are is not
+decided. Until it is, they are there, **covered in fog and closed to players**. Keep room for them in every plan and
+scale, and don't make up names or contents. The colour legend on the owner's map has no meaning.
 
 ## The places of the first region
 
@@ -108,6 +107,11 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 - **Rabituza's quests** (Emul, Vysache, Bilac) follow who they are in the series: Emul's magic book and carrots, Vysache's
   Vorpal Soul (beat something 20 levels above you), Bilac's Battlehorn Helm "4A". Each can be taken on its own, in any
   order. The series' own scenarios ("Tour of Rabituza", "Invitation from Rabituza", "Rabituza Defensive") are not built.
+- **Garren's shop** opens to his customers only (after the beef delivery, or as a Fellow Survivor). He sells plain iron
+  armour, about 10 Mahni for each ingot in it, and repairs what you wear for 1 Mahni per 10 points of wear. "Trusted of
+  Garren" takes 10% off both. Armour from the series can join his stock later.
+- **The Solo Killer's Trophy** is won once per player. "Alone" means nobody else hit the Mud Digger and it hit nobody else;
+  bystanders don't count. The title stands before the player's name.
 
 ## Still open
 
@@ -117,9 +121,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 ## In V9, but not built yet
 
-- Garren as a shopkeeper with discounts. "Trusted of Garren" (A Brother's Letter) is remembered, but gives nothing yet.
 - Secondil's weapon shop and its blacksmith, who makes and upgrades weapons from materials; the blacksmith's apprentice.
-- The Solo Killer's Trophy: a title and a rare item for beating the Mud Digger alone.
 - Marked ore veins in the Diremarsh, slow to mine and with low yields.
 - The marsh's look (fog, purple algae, overcast sky) and the towns themselves: only single buildings exist so far.
 
@@ -127,7 +129,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 | Work | Branch |
 |---|---|
-| Quests for Emul, Vysache and Bilac (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
+| Garren's shop and the Solo Killer's Trophy (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
 | World map: plan of the continent, then Firstia and the forest's edge | `claude/map-building` |
 
 ## Working together

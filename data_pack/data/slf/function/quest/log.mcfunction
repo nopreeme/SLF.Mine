@@ -37,6 +37,7 @@ execute if score @s slf.q.thirdrema matches 2 run tellraw @s ["",{"text":" Path 
 execute if score @s slf.q.thirdrema matches 3 run tellraw @s ["",{"text":" Path to Thirdrema: ","color":"gold"},{"text":"complete","color":"green"}]
 execute if entity @s[tag=slf.wandering] run tellraw @s ["",{"text":" The Wanderer's Path: ","color":"dark_red"},{"text":"survive the forest, kill the Ravenous Snake, sleep at Secondil's inn. Don't die.","color":"red"}]
 execute if entity @s[tag=slf.first_survivor] run tellraw @s ["",{"text":" First Survivor","color":"gold","bold":true}]
+execute if entity @s[tag=slf.solo_killer] run tellraw @s ["",{"text":" Solo Killer","color":"gold","bold":true}]
 execute if score @s slf.q.letter matches 1 run tellraw @s ["",{"text":" A Brother's Letter: ","color":"gold"},{"text":"give the letter to Garren in Secondil","color":"yellow"}]
 execute if score @s slf.q.letter matches 2 run tellraw @s ["",{"text":" A Brother's Letter: ","color":"gold"},{"text":"complete","color":"green"}]
 execute if score @s slf.q.awaken matches 1 run tellraw @s ["",{"text":" A Pioneer's Awakening: ","color":"gold"},{"text":"speak with the Local Alchemist","color":"yellow"}]

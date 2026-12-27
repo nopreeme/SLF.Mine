@@ -1258,6 +1258,31 @@ class MudDigger(Base):
         S.wait_ticks(40); self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.digger_part]"))
         S.cmd(f"clear {S.player}")
 
+    TROPHY = 'execute if items entity {} container.* *[minecraft:item_model="slf:solo_killers_trophy"]'
+
+    def kill_it(self):
+        self.assertIn("Applied", S.as_player(f"damage {self.DIG} 100000 minecraft:player_attack by @s")); S.wait_ticks(45); S.cmd("kill @e[type=minecraft:item]")
+
+    def test_beating_it_alone_wins_the_trophy_once(self):
+        self.grant("swordsman"); self.set("slf.level", 30); S.cmd(f"clear {S.player}")
+        # someone else was in the fight: no trophy
+        self.spawn_near(); S.as_player(f"damage {self.DIG} 10 minecraft:player_attack by @s"); S.wait_ticks(2)
+        self.assertEqual(S.score("slf.pid", "#digger"), S.score("slf.pid"))
+        S.cmd("scoreboard players set #digger slf.pid 99999"); self.kill_it()
+        self.assertEqual(S.score("slf.pid", "#digger"), -1); self.assertIn("failed", S.cmd(self.TROPHY.format(S.player))); self.assertNotIn("slf.solo_killer", S.tags())
+        # alone
+        self.spawn_near(); self.assertEqual(S.score("slf.pid", "#digger"), 0); self.kill_it()
+        self.assertIn("Count: 1", S.cmd(self.TROPHY.format(S.player))); self.assertIn("slf.solo_killer", S.tags())
+        self.assertIn("passed", S.cmd(f"execute if entity @a[name={S.player},team=slf.solo_killer]"))
+        self.spawn_near(); self.kill_it(); self.assertIn("Count: 1", S.cmd(self.TROPHY.format(S.player)))              # once
+        S.as_player("function slf:admin/reset_player"); self.assertIn("failed", S.cmd(f"execute if entity @a[name={S.player},team=slf.solo_killer]"))
+        S.cmd(f"clear {S.player}")
+
+    def test_being_hit_by_it_counts_as_fighting(self):
+        self.spawn_near(); S.cmd("scoreboard players set #digger slf.pid 0")
+        S.cmd(f"damage {S.player} 1 minecraft:mob_attack by {self.DIG}"); S.wait_ticks(2)
+        self.assertEqual(S.score("slf.pid", "#digger"), S.score("slf.pid"))
+
 class Mahni(Base):
     """Mahni currency: purses turn into Mahni on pickup; the balance shows on the status sheet."""
 
@@ -1530,6 +1555,28 @@ class Secondil(Base):
         self.assertEqual(S.score("slf.mahni"), 25); self.assertTrue(self.has("minecraft:honey_bottle"))
         self.trig("slf.shop", 2); self.assertEqual(S.score("slf.mahni"), 5); self.assertTrue(self.has("minecraft:potion"))
         self.trig("slf.shop", 4); self.assertEqual(S.score("slf.mahni"), 0); self.assertTrue(self.has("minecraft:mushroom_stew"))
+
+    def test_garrens_shop_repairs_and_discount(self):
+        wear = lambda slot: S.cmd(f'data get entity {S.player} equipment.{slot}.components."minecraft:damage"')
+        self.place("garren"); self.set("slf.mahni", 500)
+        chat = self.talk("garren"); self.assertFalse(any("iron armour" in c for c in chat), chat[-3:])          # not a customer yet
+        self.trig("slf.shop", 6); self.assertEqual(S.score("slf.mahni"), 500); self.assertFalse(self.has("minecraft:iron_helmet"))
+        S.as_player("tag @s add slf.garren_customer"); self.set("slf.q.delivery", 2)
+        chat = self.talk("garren"); self.assertTrue(any("[Helmet - 50 M]" in c for c in chat), chat[-3:])
+        self.assertFalse(any("Your armour is worn" in c for c in chat), chat[-3:])
+        self.trig("slf.shop", 6); self.assertEqual(S.score("slf.mahni"), 450); self.assertTrue(self.has("minecraft:iron_helmet"))
+        self.trig("slf.shop", 5); self.assertEqual(S.score("slf.mahni"), 450)                                    # nothing to mend
+        for slot, item in (("head", "iron_helmet[damage=100]"), ("chest", "iron_chestplate[damage=101]")): S.cmd(f"item replace entity {S.player} armor.{slot} with minecraft:{item}")
+        chat = self.talk("garren"); self.assertTrue(any("[Repair it - 21 M]" in c for c in chat), chat[-3:])     # 201 points of wear, 10 a Mahni, rounded up
+        self.trig("slf.shop", 5); self.assertEqual(S.score("slf.mahni"), 429)
+        for slot in ("head", "chest"): self.assertNotRegex(wear(slot), r": [1-9]")
+        # Trusted of Garren (A Brother's Letter): 10% off everything, rounded up
+        S.as_player("tag @s add slf.trusted_of_garren"); S.cmd(f"item replace entity {S.player} armor.head with minecraft:iron_helmet[damage=101]")
+        chat = self.talk("garren"); self.assertTrue(any("72 M]" in c for c in chat), chat[-3:]); self.assertTrue(any("[Repair it - 10 M]" in c for c in chat), chat[-3:])
+        self.trig("slf.shop", 5); self.trig("slf.shop", 7); self.assertEqual(S.score("slf.mahni"), 429 - 10 - 72); self.assertTrue(self.has("minecraft:iron_chestplate"))
+        self.set("slf.mahni", 35); self.trig("slf.shop", 9); self.assertEqual(S.score("slf.mahni"), 35); self.assertFalse(self.has("minecraft:iron_boots"))
+        self.set("slf.mahni", 36); self.trig("slf.shop", 9); self.assertEqual(S.score("slf.mahni"), 0); self.assertTrue(self.has("minecraft:iron_boots"))
+        S.cmd("kill @e[tag=slf.npc]"); self.set("slf.mahni", 100); self.trig("slf.shop", 6); self.assertEqual(S.score("slf.mahni"), 100)    # not from afar
 
     def test_the_night_watch(self):
         self.place("halvor"); self.talk("halvor"); self.trig("slf.quest", 10); self.assertEqual(S.score("slf.q.watch"), 1)

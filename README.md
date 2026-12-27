@@ -320,6 +320,8 @@ at anyone close, and while it is dug in little more than its dorsal fin shows ab
   mud, then bursts up right under a **random player**, ramming them and launching them high into the air
 - Appears in swamps near players of level 14–30 (2% a minute), or when you accept *Path to Thirdrema*
 - Reward: its level in EXP + 800. Drops **Mud Digger Tooth** (1–3), **Digger Hide** (1–2), 10–15 Mahni Purses
+- **Beat it alone** and you win the **Solo Killer's Trophy**, once: its head on a shield, to hang in an item frame, and
+  the title **[Solo Killer]** before your name. Alone means that nobody else hit it and it hit nobody else
 
 ---
 
@@ -460,8 +462,13 @@ it up. Quests pay Mahni too.
 |---|---|
 | Lysa (florist) | Antidote 15 (cures poison), Basic Health Potion 20 |
 | The Bartender | Strong Ale 10 (a minute of Strength), Secondil Stew 5 |
+| Garren (armour shop) | Basic Iron Helmet 50, Chestplate 80, Leggings 70, Boots 40, and **repairs** |
 
-Talk to the shopkeeper and click an item.
+Talk to the shopkeeper and click an item. Garren's shop opens once you are his customer (*Secondil Supply Delivery*, or
+*Fellow Survivor* for a Wanderer), and you have to stand at it.
+
+- **Repairs:** he mends everything you are wearing for 1 Mahni per 10 points of wear
+- **Trusted of Garren** (*A Brother's Letter*): 10% off everything he sells or mends
 
 ---
 

@@ -11,3 +11,4 @@ scoreboard objectives add slf.talk_x dummy
 scoreboard objectives add slf.talk_z dummy
 scoreboard objectives add slf.note1 dummy
 scoreboard objectives add slf.note2 dummy
+scoreboard objectives add slf.note3 dummy
