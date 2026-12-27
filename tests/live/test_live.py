@@ -709,7 +709,7 @@ class Altar(Base):
 class TestSuite(Base):
     """The operator test tools (/function slf:test/menu) work in game."""
     def count_slf_items(self):
-        out = S.cmd(f"execute if items entity {S.player} container.* *[minecraft:custom_model_data]")
+        out = S.cmd(f"execute if items entity {S.player} container.* *[minecraft:custom_model_data|minecraft:custom_data~{{slf:{{}}}}]")   # weapons: gen_weapons.py
         m = re.search(r"Count: (\d+)", out); return int(m.group(1)) if m else 0
 
     def item_names(self):
@@ -717,10 +717,10 @@ class TestSuite(Base):
         return [S.cmd(f'data get entity {S.player} Inventory[{{Slot:{n}b}}].components."minecraft:item_name"') for n in range(36)]
 
     def test_every_kit_gives_every_item_with_a_real_name(self):
-        for kit in ("weapons", "armor", "skill_books", "materials"):
+        for kit in ("weapons", "great_weapons", "armor", "skill_books", "materials"):
             with self.subTest(kit):
                 text = open(os.path.join(REPO, "data_pack", "data", "slf", "function", "test", "kit", f"{kit}.mcfunction"), encoding="utf-8").read()
-                expected = len(re.findall(r"function slf:give/", text))
+                expected = sum(gen_weapons.WEAPONS.get(n, {}).get("count", 1) for n in re.findall(r"function slf:give/([a-z0-9_]+)", text))
                 learn = os.path.join(REPO, "data_pack", "data", "slf", "function", "skills", "learn")
                 consumed = {f[:-11]: n for n in re.findall(r"function slf:give/([a-z0-9_]+)", text) for f in os.listdir(learn)
                             if f'"slf.{n}"' in open(os.path.join(learn, f), encoding="utf-8").read()}   # books that teach on first pickup
