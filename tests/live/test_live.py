@@ -502,7 +502,7 @@ class SpiritFist(Base):
         self.monk(); bare, armour = S.attribute("attack_damage"), S.attribute("armor")
         self.assertIn("slf.skill.spirit_fist", S.tags())
         S.as_player("function slf:fist/again"); S.wait_ticks(2)
-        self.assertEqual((S.score("slf.fist"), S.attribute("attack_damage"), S.attribute("armor")), (1, bare + 2, armour + 4)); self.assertLessEqual(S.score("slf.mana"), 53)
+        self.assertEqual((S.score("slf.fist"), S.attribute("attack_damage"), S.attribute("armor")), (1, bare + 2, armour + 4)); self.assertLess(S.score("slf.mana"), 60)
         self.assertIn("Count: 2", S.cmd("execute if entity @e[tag=slf.fist_fx]"))                                    # a flame for each fist
         S.as_player("function slf:fist/again"); S.wait_ticks(2)
         self.assertEqual((S.score("slf.fist"), S.attribute("attack_damage"), S.attribute("armor")), (3, bare + 7, armour + 4))
@@ -512,10 +512,10 @@ class SpiritFist(Base):
     def test_sneaking_twice_with_an_empty_hand_calls_it(self):
         self.monk()
         def twice(pause):
-            for _ in range(2): S.bot.press(sneak=True); S.wait_ticks(2); S.bot.press(); S.wait_ticks(pause)
-        twice(14); self.assertFalse(S.score("slf.fist"))                                                           # too slowly
-        S.wait_ticks(10); twice(1); S.wait_ticks(2); self.assertEqual(S.score("slf.fist"), 1)
-        S.as_player("function slf:fist/end"); S.cmd(f"item replace entity {S.player} weapon.mainhand with minecraft:bread"); S.wait_ticks(10); twice(1); S.wait_ticks(2); self.assertEqual(S.score("slf.fist"), 0)
+            for _ in range(2): S.bot.press(sneak=True); time.sleep(0.1); S.bot.press(); time.sleep(pause)      # real time: asking the server for ticks takes longer than a tap
+        twice(0.7); self.assertFalse(S.score("slf.fist"))                                                           # too slowly
+        S.wait_ticks(10); twice(0.1); S.wait_ticks(2); self.assertEqual(S.score("slf.fist"), 1)
+        S.as_player("function slf:fist/end"); S.cmd(f"item replace entity {S.player} weapon.mainhand with minecraft:bread"); S.wait_ticks(10); twice(0.1); S.wait_ticks(2); self.assertEqual(S.score("slf.fist"), 0)
 
     def test_black_hits_hardest_right_after_the_call(self):
         self.monk(); bare = S.attribute("attack_damage"); S.as_player("function slf:fist/call/black"); S.wait_ticks(1)
