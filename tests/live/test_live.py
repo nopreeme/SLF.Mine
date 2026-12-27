@@ -924,7 +924,7 @@ class Bosses(Base):
         self.assertTrue(any("has appeared" in c for c in S.bot.chat_since(mark)), S.bot.chat_since(mark))
         S.wait_cycle(); S.cmd("kill @e[type=minecraft:item]"); S.cmd("time set 1000"); S.wait_cycle(); S.wait_ticks(5)
         self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.boss_lycagon]"), "Lycagon stayed after dawn")
-        self.assertIn("failed", S.cmd('execute if entity @e[type=minecraft:item,distance=..64]'), "Lycagon dropped loot when it left")
+        self.assertIn("failed", S.cmd('execute if entity @e[type=minecraft:item,distance=..64]'), "Lycagon dropped loot when it left: " + S.cmd("execute as @e[type=minecraft:item,distance=..64] run data get entity @s"))
         self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.lycagon_part]"), "its body stayed behind")
         self.assertTrue(self.wait_for(lambda: any("vanishes with the dawn" in c for c in S.bot.chat_since(mark)), 3), S.bot.chat_since(mark))
 

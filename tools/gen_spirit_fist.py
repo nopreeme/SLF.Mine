@@ -99,6 +99,7 @@ def data():
     shooters = {"items": ["minecraft:bow", "minecraft:crossbow", "minecraft:trident"]}
     dump(DP / "predicate" / "fist" / "shooter.json", {"condition": "minecraft:any_of", "terms": [hand("mainhand", shooters), hand("offhand", shooters)]})
     dump(DP / "predicate" / "fist" / "leaping.json", {"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:flags": {"is_on_ground": False, "is_flying": False}}})
+    dump(DP / "predicate" / "fist" / "falling.json", {"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:flags": {"is_on_ground": False, "is_flying": False}, "minecraft:movement": {"y": {"max": -1.0}}}})
     dump(DP / "advancement" / "fist_hit.json", {"criteria": {"hit": {"trigger": "minecraft:player_hurt_entity", "conditions": {
         "player": [{"condition": "minecraft:entity_scores", "entity": "this", "scores": {"slf.fist": {"min": 1}}}],
         "damage": {"type": {"direct_entity": {"minecraft:entity_type": "minecraft:player"}}}}}}, "rewards": {"function": "slf:fist/hit"}})
@@ -142,7 +143,7 @@ def functions():
                  "function slf:fist/dark", f"function slf:fist/show/{key}", f"function slf:ui/notice/fist_{key}", sound(SOUNDS[key], 0.8)]
         perfect = [mod("attack_damage", "perfect", dmg), f"scoreboard players set @s slf.fist_p {PERFECT}"] if key == "black" else [f"effect give @s minecraft:jump_boost {secs} 0 true"] if key == "smash" else []
         fn(f"start/{key}", f"# {name} takes hold of the fists for {secs} seconds.", *start, *perfect)
-        look = lambda x: (f'summon minecraft:item_display ~ ~ ~ {{Tags:["slf.fist_fx","slf.fist_new"],item_display:"none",teleport_duration:2,brightness:{{sky:15,block:15}},item:{{id:"minecraft:paper",count:1,components:'
+        look = lambda x: (f'summon minecraft:item_display ~ ~ ~ {{Tags:["slf.fist_fx","slf.fist_new"],item_display:"none",teleport_duration:1,brightness:{{sky:15,block:15}},item:{{id:"minecraft:paper",count:1,components:'
                           f'{{"minecraft:item_model":"slf:fist/{key}"}}}},transformation:{{translation:[{x}f,{0.78 if key == "overstrike" else 0.88}f,{0.12 if key == "overstrike" else 0.05}f],scale:{"[0.95f,0.95f,0.95f]" if key == "overstrike" else "[0.56f,0.56f,0.56f]"},left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}}}}')
         fn(f"show/{key}", "# The flames, one for each fist (the ball: only the right one).", *([look(-0.36)] if key == "overstrike" else [look(-0.36), look(0.36)]),
            "scoreboard players operation @e[tag=slf.fist_new] slf.fist_own = @s slf.pid", "scoreboard players set @e[tag=slf.fist_new] slf.fist_seen 3", "tag @e[tag=slf.fist_new] remove slf.fist_new")
@@ -165,6 +166,7 @@ def functions():
        "execute if score @s slf.fist_t matches ..0 run return run function slf:fist/end",
        "execute if score @s slf.fist_p matches 1.. run scoreboard players remove @s slf.fist_p 1", "execute if score @s slf.fist_p matches 0 run " + mod("attack_damage", "perfect"),
        "scoreboard players operation #own slf.tmp = @s slf.pid", "scoreboard players set #lit slf.tmp 0",
+       "scoreboard players set #fall slf.tmp 0", "execute if predicate slf:fist/falling run scoreboard players set #fall slf.tmp 1",
        "execute rotated ~ 0 as @e[type=minecraft:item_display,tag=slf.fist_fx] if score @s slf.fist_own = #own slf.tmp run function slf:fist/follow",
        *(f"execute if score #lit slf.tmp matches 0 if score @s slf.fist matches {c[0]} run function slf:fist/show/{k}" for k, c in COLOURS.items()),
        f"execute if score @s slf.fist matches {n['daybreak']} run function slf:fist/guard",
@@ -185,7 +187,8 @@ def functions():
     fn("punched", "# As what there is to hit, just hit: by its own player?", f"execute on attacker if score @s slf.pid = #own slf.tmp run scoreboard players set @s slf.fist_parry {PARRY}", "data remove entity @s attack")
     fn("guard_new", 'execute positioned ~ ~1.62 ~ positioned ^ ^ ^1.6 run summon minecraft:interaction ~ ~-0.7 ~ {Tags:["slf.fist_guard","slf.fist_new"],width:1.4f,height:1.4f}',
        "scoreboard players operation @e[tag=slf.fist_new] slf.fist_own = @s slf.pid", "scoreboard players set @e[tag=slf.fist_new] slf.fist_seen 3", "tag @e[tag=slf.fist_new] remove slf.fist_new")
-    fn("follow", "# As a flame: stay with the fist.", "tp @s ~ ~ ~ ~ 0", "scoreboard players set @s slf.fist_seen 3", "scoreboard players set #lit slf.tmp 1")
+    fn("follow", "# As a flame: stay with the fist. It is always a moment behind, so on the way down it aims lower, or it would hang before its player's own eyes.",
+       "execute if score #fall slf.tmp matches 0 run tp @s ~ ~ ~ ~ 0", "execute if score #fall slf.tmp matches 1 run tp @s ~ ~-0.35 ~ ~ 0", "scoreboard players set @s slf.fist_seen 3", "scoreboard players set #lit slf.tmp 1")
     fn("dark", "# Puts out this player's flames.", "scoreboard players operation #own slf.tmp = @s slf.pid", "execute as @e[type=minecraft:item_display,tag=slf.fist_fx] if score @s slf.fist_own = #own slf.tmp run kill @s")
     fn("end", "# The colour fades.", "scoreboard players set @s slf.fist 0", "scoreboard players set @s slf.fist_t 0", "scoreboard players set @s slf.fist_p 0", mod("attack_damage", "attack"), mod("armor", "armor"), mod("attack_damage", "perfect"), mod("attack_damage", "leap"), "scoreboard players set @s slf.fist_parry 0",
        "function slf:fist/dark", "playsound minecraft:block.fire.extinguish player @s ~ ~ ~ 0.3 0.8")

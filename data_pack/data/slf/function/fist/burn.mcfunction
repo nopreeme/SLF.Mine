@@ -7,6 +7,8 @@ execute if score @s slf.fist_p matches 1.. run scoreboard players remove @s slf.
 execute if score @s slf.fist_p matches 0 run attribute @s minecraft:attack_damage modifier remove slf:fist/perfect
 scoreboard players operation #own slf.tmp = @s slf.pid
 scoreboard players set #lit slf.tmp 0
+scoreboard players set #fall slf.tmp 0
+execute if predicate slf:fist/falling run scoreboard players set #fall slf.tmp 1
 execute rotated ~ 0 as @e[type=minecraft:item_display,tag=slf.fist_fx] if score @s slf.fist_own = #own slf.tmp run function slf:fist/follow
 execute if score #lit slf.tmp matches 0 if score @s slf.fist matches 1 run function slf:fist/show/red
 execute if score #lit slf.tmp matches 0 if score @s slf.fist matches 2 run function slf:fist/show/black
