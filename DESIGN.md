@@ -64,12 +64,11 @@ Magnanimous Sanctuary. West of Fifticia the **Severed Sea** leads to the **New L
 The Mud Digger holds the Diremarsh. One version of the map also marks "Triathlon", in the colour used for bosses, south
 of Tenverdt.
 
-**The continent is the corpse of an ancient giant turtle**, with its head at Fifticia in the west. Seen from above, its
-outline is the turtle's: the outlined
-lands around it (north-west, north-east, south-west, south and south-east) are its limbs, part of the continent. They are
-**important lands with points of interest**, but what they are is not decided. Until it is, they are there, **covered in
-fog and closed to players**. Keep room for them in every plan and scale, and don't make up names or contents.
-The colour legend on the owner's map has no meaning.
+**The continent is the corpse of an ancient giant turtle**, with its head at Fifticia in the west. Seen from above,
+its outline is the turtle's: the outlined lands around it (north-west, north-east, south-west, south and south-east)
+are its limbs, part of the continent. They are **important lands with points of interest**, but what they are is not
+decided. Until it is, they are there, **covered in fog and closed to players**. Keep room for them in every plan and
+scale, and don't make up names or contents. The colour legend on the owner's map has no meaning.
 
 ## The places of the first region
 
@@ -88,7 +87,21 @@ What V9 asks for. Compass directions follow the map: V9's part 6.6 has Firstia n
   reeds taller than a player, always overcast. Mud slows you; rock outcrops and stumps free you, so place them on purpose,
   above all in the Mud Digger's arena in the far west. Marked ore veins to mine. In the east Tomic's dig site, and deep
   pools that hum at night. Redcaps at night, also at Secondil's western edge.
-- **Thirdrema**: the capital, where Garren hopes for answers. Not designed yet.
+- **Thirdrema**: the capital, where Garren hopes for answers. Not designed yet, but see below.
+
+What the manga's own "Strategy Forum" pages (volumes 7 and 14, sent by the owner) say about the towns and beyond:
+
+- **Firstia** is a bit rustic and full of stalls for the waves of new players, so high-level players draw attention there.
+- **Secondil** is the outpost for crossing the marsh: inns, weapons and items for sale. You dig for ore in the Diremarsh and the
+  **forgemaster**, an old man with a beard behind a counter, makes and "raises" weapons from it.
+- **Thirdrema** is the big city, on a mountain like a wedding cake with three tiers: the castle tier for the nobility, the upper
+  tier for high-level players, the lower tier for commoners. Alert guards at the gates stop whoever looks odd.
+- **The Iron Ruin of the Divinity** joins Thirdrema to Sixenveldt: a ruin of the Age of Divinity, dark walls with lines like
+  circuits, floating blocks of metal, more ruined the deeper you go.
+- **Tearlight Lake** is hidden there: a deep blue underground lake with light drifting over it like snow. The Livestide Lake Serpent
+  can be fished from it for a lot of EXP.
+- **Monk**, a starter job, can't equip weapons or learn weapon skills. It has **Spirit Fist**, a buff started by saying the name of a
+  colour; red raises Strength and Vitality.
 
 ## Open stories
 
@@ -108,6 +121,28 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 - **Rabituza's quests** (Emul, Vysache, Bilac) follow who they are in the series: Emul's magic book and carrots, Vysache's
   Vorpal Soul (beat something 20 levels above you), Bilac's Battlehorn Helm "4A". Each can be taken on its own, in any
   order. The series' own scenarios ("Tour of Rabituza", "Invitation from Rabituza", "Rabituza Defensive") are not built.
+- **Shop windows** look like the weapon shop in the series: a dark panel with bright blue edges, a glowing tile for each item, its
+  name over a green line. One design for every shop, made from `tools/shops.json`; a new shop is an entry there. The shop opens when
+  the talk ends, and offers a line in chat instead if the player walked off.
+- **The status window** looks like Sunraku's: name and level on top, the job, Mahni over a line, stats in two columns, page names
+  down the left side, and gold arrows beside every number while there are points to spend. EXP and skill focus are ours.
+- **English only**: no kanji or kana in anything players see.
+- **Garren's shop** opens to his customers only (after the beef delivery, or as a Fellow Survivor). He sells plain iron
+  armour, about 10 Mahni for each ingot in it, and repairs what you wear for 1 Mahni per 10 points of wear. "Trusted of
+  Garren" takes 10% off both. Armour from the series can join his stock later.
+- **Ore of the Diremarsh**, as in the series: Stone, Gray Ore (plain iron), Silver Ore (gear from it will resist magic) and the rare
+  Marshcoffin Fossil (Marsh Daggers are made from it). A vein is shared by everyone, takes about 10 seconds with an iron pickaxe,
+  gives little and grows back: 10 minutes for Gray Ore, 20 for silver, 30 for a fossil. The blacksmith to come should ask for
+  five or six Gray Ore for a good weapon, as Sunraku is told. Veins stand on rock with free air above; on the map a vein is only
+  its marker entity (`slf:ore/place/<kind>`), which puts its own rock there.
+- **Pickaxes**: the series only describes one (brown handle, silver pick, very heavy), which is Garren's. The Reinforced, Silver and
+  Marshcoffin ones are our own designs. They are real iron, diamond and netherite pickaxes underneath, so they mine every vein.
+  Secondil's blacksmith will make the last two, from Silver Ore and from Marshcoffin Fossils.
+- **The Diremarsh's look**: mud, pools and curved horns of rock as in the anime; mist, dead trees, reeds and purple algae from V9.
+  Its sky is pale grey by day, in a biome of its own (`slf:diremarsh`). Sunset stays orange: the game has no setting for that in a biome.
+  Whatever asks "is this the marsh?" asks for the tag `#slf:area/diremarsh`, never for a biome by name.
+- **The Solo Killer's Trophy** is won once per player. "Alone" means nobody else hit the Mud Digger and it hit nobody else;
+  bystanders don't count. The title stands before the player's name.
 
 ## Still open
 
@@ -117,17 +152,14 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 ## In V9, but not built yet
 
-- Garren as a shopkeeper with discounts. "Trusted of Garren" (A Brother's Letter) is remembered, but gives nothing yet.
 - Secondil's weapon shop and its blacksmith, who makes and upgrades weapons from materials; the blacksmith's apprentice.
-- The Solo Killer's Trophy: a title and a rare item for beating the Mud Digger alone.
-- Marked ore veins in the Diremarsh, slow to mine and with low yields.
-- The marsh's look (fog, purple algae, overcast sky) and the towns themselves: only single buildings exist so far.
+- The towns: they are being built on the map branch.
 
 ## Being worked on
 
 | Work | Branch |
 |---|---|
-| Quests for Emul, Vysache and Bilac (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
+| Shop windows, Garren's shop, the Solo Killer's Trophy, the ore veins, the pickaxes, the status window and the marsh's sky (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
 | World map: plan of the continent, then Firstia and the forest's edge | `claude/map-building` |
 
 ## Working together

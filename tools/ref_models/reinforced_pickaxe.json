@@ -1,0 +1,425 @@
+{
+ "name": "reinforced_pickaxe",
+ "source": "The project's own design: Garren's pickaxe, bound in black steel and brass for the one who brought his brother's news.",
+ "grip": [
+  0,
+  38
+ ],
+ "first": 0.6,
+ "palettes": {
+  "iron": "@steel",
+  "dark": "@blacksteel",
+  "brass": "@brass",
+  "wood": "@darkwood",
+  "wrap": "@redwrap"
+ },
+ "parts": [
+  {
+   "name": "haft",
+   "pal": "wood",
+   "poly": [
+    [
+     -1.4,
+     1
+    ],
+    [
+     1.4,
+     1
+    ],
+    [
+     1.5999999999999999,
+     40
+    ],
+    [
+     1.4,
+     50
+    ],
+    [
+     -1.4,
+     50
+    ],
+    [
+     -1.5999999999999999,
+     40
+    ]
+   ],
+   "depth": {
+    "type": "round",
+    "d": 1.5,
+    "axis": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      50
+     ]
+    ]
+   },
+   "paint": "shade"
+  },
+  {
+   "name": "arm",
+   "pal": "iron",
+   "poly": [
+    [
+     2,
+     3.6
+    ],
+    [
+     7,
+     3.8
+    ],
+    [
+     11.6,
+     5.4
+    ],
+    [
+     15.4,
+     8.6
+    ],
+    [
+     18,
+     13.4
+    ],
+    [
+     18.2,
+     14.6
+    ],
+    [
+     14.6,
+     11.4
+    ],
+    [
+     11,
+     9.4
+    ],
+    [
+     7,
+     8.6
+    ],
+    [
+     2,
+     8.8
+    ]
+   ],
+   "depth": {
+    "type": "bevel",
+    "lo": 0.5,
+    "hi": 2,
+    "width": 3
+   },
+   "paint": "shade",
+   "base": 0.6,
+   "light": 0.6,
+   "thin": 0.35,
+   "mirror": true
+  },
+  {
+   "name": "plate",
+   "pal": "dark",
+   "poly": [
+    [
+     2,
+     3
+    ],
+    [
+     7,
+     3.2
+    ],
+    [
+     9.6,
+     4.2
+    ],
+    [
+     8.6,
+     9.6
+    ],
+    [
+     7,
+     9.2
+    ],
+    [
+     2,
+     9.4
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 2.4
+   },
+   "paint": "shade",
+   "base": 0.5,
+   "mirror": true
+  },
+  {
+   "name": "band",
+   "pal": "brass",
+   "poly": [
+    [
+     7.4,
+     2.9
+    ],
+    [
+     9.6,
+     3.7
+    ],
+    [
+     8.6,
+     9.9
+    ],
+    [
+     6.6,
+     9.5
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 2.65
+   },
+   "paint": "shade",
+   "base": 0.6,
+   "mirror": true
+  },
+  {
+   "name": "eye",
+   "pal": "brass",
+   "poly": [
+    [
+     -3,
+     1.4
+    ],
+    [
+     3,
+     1.4
+    ],
+    [
+     3.4,
+     6
+    ],
+    [
+     3,
+     11.4
+    ],
+    [
+     -3,
+     11.4
+    ],
+    [
+     -3.4,
+     6
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 2.9
+   },
+   "paint": "shade",
+   "base": 0.55
+  },
+  {
+   "name": "core",
+   "pal": "dark",
+   "poly": [
+    [
+     -1.4,
+     3.6
+    ],
+    [
+     1.4,
+     3.6
+    ],
+    [
+     1.4,
+     9.2
+    ],
+    [
+     -1.4,
+     9.2
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 3.1
+   },
+   "paint": "shade",
+   "base": 0.5
+  },
+  {
+   "name": "collar",
+   "pal": "brass",
+   "poly": [
+    [
+     -2.1,
+     14
+    ],
+    [
+     2.1,
+     14
+    ],
+    [
+     2.1,
+     16.4
+    ],
+    [
+     -2.1,
+     16.4
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 2
+   },
+   "paint": "shade",
+   "base": 0.6
+  },
+  {
+   "name": "grip",
+   "pal": "wrap",
+   "poly": [
+    [
+     -1.7,
+     32
+    ],
+    [
+     1.7,
+     32
+    ],
+    [
+     1.7,
+     46
+    ],
+    [
+     -1.7,
+     46
+    ]
+   ],
+   "depth": {
+    "type": "round",
+    "d": 1.75,
+    "axis": [
+     [
+      0,
+      32
+     ],
+     [
+      0,
+      46
+     ]
+    ]
+   },
+   "paint": "shade"
+  },
+  {
+   "name": "butt",
+   "pal": "brass",
+   "poly": [
+    [
+     -2,
+     48.6
+    ],
+    [
+     2,
+     48.6
+    ],
+    [
+     2.3,
+     51.0
+    ],
+    [
+     1,
+     52.4
+    ],
+    [
+     -1,
+     52.4
+    ],
+    [
+     -2.3,
+     51.0
+    ]
+   ],
+   "depth": {
+    "type": "flat",
+    "d": 1.75
+   },
+   "paint": "shade",
+   "base": 0.5
+  }
+ ],
+ "patterns": [
+  {
+   "type": "wrap",
+   "on": [
+    "grip"
+   ],
+   "pal": "wrap",
+   "every": 3,
+   "slant": 0.5
+  }
+ ],
+ "strokes": [
+  {
+   "pts": [
+    [
+     11,
+     6.4
+    ],
+    [
+     14,
+     8.8
+    ],
+    [
+     16.6,
+     12.2
+    ]
+   ],
+   "pal": "iron",
+   "shade": 4,
+   "w": 0.45,
+   "on": [
+    "arm"
+   ],
+   "mirror": true
+  },
+  {
+   "pts": [
+    [
+     5,
+     5
+    ],
+    [
+     5.1,
+     5
+    ]
+   ],
+   "pal": "brass",
+   "shade": 4,
+   "w": 0.5,
+   "on": [
+    "plate"
+   ],
+   "mirror": true
+  },
+  {
+   "pts": [
+    [
+     4.8,
+     8
+    ],
+    [
+     4.9,
+     8
+    ]
+   ],
+   "pal": "brass",
+   "shade": 4,
+   "w": 0.5,
+   "on": [
+    "plate"
+   ],
+   "mirror": true
+  }
+ ]
+}

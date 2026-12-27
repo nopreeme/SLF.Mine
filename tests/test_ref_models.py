@@ -90,7 +90,8 @@ class InThePack(unittest.TestCase):
         for baked, used in (*((n, rp / f"item/{n}.png") for n in MOBS), ("nimbus_fist", rp / "item/fx/nimbus_fist.png"), ("goblin_axe", rp / "item/goblin_axe_in_hand.png"),
                             ("ravenous_serpent_spear", rp / "item/ravenous_serpent_spear_in_hand.png"),
                             ("splitblade_humanoid", rp / "entity/equipment/humanoid/splitblade.png"),
-                            *((n, wp / f"{n}.png") for n in WEAPONS if n not in ("goblin_axe", "redcap_axe", "ravenous_serpent_spear"))):
+                            *((n, rp / "item" / f"{n}.png") for n in WEAPONS if n.endswith("_pickaxe")),
+                            *((n, wp / f"{n}.png") for n in WEAPONS if not n.endswith("_pickaxe") and n not in ("goblin_axe", "redcap_axe", "ravenous_serpent_spear"))):
             self.assertTrue(same(Image.open(BAKED / f"{baked}.png"), Image.open(used)), f"{baked}: run its generator")
 
 

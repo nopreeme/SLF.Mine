@@ -352,10 +352,13 @@ class (the window names the class from `tools/gen_classes.py`'s table).
   copies the player's scores into storage `slf:menu v`, builds the lines and buttons there, and shows them with a
   macro, because dialogs can't read scores. A new number in the window: add it to `SCORES` and use `$(key)` in a line.
 - Buttons run `/trigger slf.menu set <n>` (see `slf:menu/dispatch`), so they work without OP.
-- The **Stats window** (`/trigger slf.menu set 4`, `slf:menu/stats/*`): +1 / +5 buttons add to a plan
+- How the status window looks is in `tools/status_window.py` (what stands where) and `tools/ui/status_panel.py` (the pictures). It
+  is one long text in which every line is exactly as wide as the panel; names and numbers are measured in the game, letter by
+  letter (`menu/window/pad`). A line may not reach further than it ends, or the game leaves empty lines under the window.
+- **Stat points** are spent in it (`slf:menu/stats/*`): the gold arrows (+1, +5, -1) change a plan
   (`slf.plan.<stat>`, never more than the unspent points), Reset forgets it, Confirm spends it exactly as the old
   one-point triggers do. Its buttons use `/trigger slf.stat_plan`. The stats, their colors and tooltips are
-  `STAT_INFO` in `tools/gen_menu.py`; keep the tooltips in step with the stat table in the README.
+  `STATS` in `tools/status_window.py`; keep the tooltips in step with the stat table in the README.
 - The **Skills window** (`/trigger slf.menu set 3`, `slf:menu/skills/*`) reads every focusable skill from
   `skills/focus/*` (id, focus type, required skill; tiers follow the requirements) and names and effects from
   `tools/gen_skill_passives.py` / `SKILL_EFFECTS.md`. Add a skill there and re-run the generators: it appears in the

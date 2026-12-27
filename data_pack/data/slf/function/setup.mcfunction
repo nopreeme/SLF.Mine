@@ -91,6 +91,10 @@ scoreboard objectives add slf.q.snake dummy
 scoreboard objectives add slf.q.delivery dummy
 # A number per player (player/assign_pid). Quest scenes carry their player's number, so each player has their own camp.
 scoreboard objectives add slf.pid dummy
+# The title of whoever beat the Mud Digger alone, shown before their name (mob/boss/mud_digger/solo)
+team add slf.solo_killer
+team modify slf.solo_killer prefix {text:"[Solo Killer] ",color:"gold"}
+team modify slf.solo_killer seeFriendlyInvisibles false
 scoreboard objectives add slf.q.bed dummy
 scoreboard objectives add slf.q.antidote dummy
 scoreboard objectives add slf.q.watch dummy

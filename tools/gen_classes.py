@@ -134,7 +134,7 @@ def main():
         menu += [f"execute if entity @s[tag=slf.was_{key}] run scoreboard players set #ok slf.tmp 0",
                  "execute if score #ok slf.tmp matches 1 run tellraw @s " + J([" ", {"text": f"[{name}]", "color": color,
                      "click_event": {"action": "run_command", "command": f"trigger slf.evolve set {cid}"},
-                     "hover_event": {"action": "show_text", "value": f"{name}{f' ({jp})' if jp else ''}{' - a hidden job' if hidden else ''}. From {frm_names}, requires level {level}"}},
+                     "hover_event": {"action": "show_text", "value": f"{name}{' - a hidden job' if hidden else ''}. From {frm_names}, requires level {level}"}},
                      {"text": f"  level {level}+", "color": "gray"}]),
                  "execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1"]
         need = " ".join(f"unless entity @s[tag=slf.was_{p}]" for p in frm)

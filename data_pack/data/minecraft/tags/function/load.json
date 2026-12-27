@@ -3,6 +3,7 @@
     "slf:setup",
     "slf:talk/load",
     "slf:ui/load",
-    "slf:menu/load"
+    "slf:menu/load",
+    "slf:ore/load"
   ]
 }

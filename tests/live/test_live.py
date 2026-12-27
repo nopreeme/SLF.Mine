@@ -10,7 +10,7 @@ import json, math, os, re, sys, time, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import LiveServer, REPO, PORT
-from mcbot import Bot, dialog_parts
+from mcbot import Bot, dialog_parts, plain
 sys.path.insert(0, os.path.join(REPO, "tools"))
 import gen_blocks as blocks, gen_buildings as buildings
 
@@ -126,7 +126,7 @@ class Menus(Base):
         self.grant("swordsman")
         _, clicks = self.window("trigger slf.menu")          # the menu is the status window, with a button per page
         cmds = [c for _, c in clicks]
-        for n in (4, 3, 5, 9, 10): self.assertIn(f"trigger slf.menu set {n}", cmds)
+        for n in (3, 5, 9, 10): self.assertIn(f"trigger slf.menu set {n}", cmds)
 
     def test_menu_trigger_is_reenabled_after_use(self):
         for _ in range(3):
@@ -135,14 +135,14 @@ class Menus(Base):
     def test_status_sheet_shows_class_and_numbers(self):
         self.grant("fighter"); self.set("slf.sp_points", 7); S.wait_cycle()
         text, _ = self.window("trigger slf.menu set 7")
-        self.assertIn("Fighter", text); self.assertIn("Lv. 1", text); self.assertIn("0 / 100", text); self.assertIn("Stat points 7", text)
+        text = plain(text); self.assertIn(S.player, text); self.assertIn("Fighter", text); self.assertIn("LV:01", text); self.assertIn("0 / 100", text); self.assertIn("Stat points left: 7", text)
 
     def test_fresh_player_sees_numbers_not_blanks(self):
         """Regression: a player whose scores were never set saw "EXP /100" and stat names without values."""
         S.cmd(f"scoreboard players reset {S.player}"); self.grant("swordsman")
         text, _ = self.window("trigger slf.menu set 7")
-        self.assertIn("0 / 100", text); self.assertIn("Stat points 0", text)
-        for label in ("HP 0", "MP 0", "STR 0", "DEX 0", "VIT 0", "AGI 0", "TEC 0", "LUC 0", "STM 0"): self.assertIn(label, text)
+        text = plain(text); self.assertIn("0 / 100", text); self.assertIn("Stat points left: 0", text)
+        for name in ("Health", "Mana", "Strength", "Dexterity", "Vitality", "Agility", "Technique", "Luck", "Stamina"): self.assertIn(f"0{name}", text)       # the number is on the line above the name
         S.cmd(f"scoreboard players reset {S.player}"); self.grant("fighter"); S.wait_cycle()   # the once-per-second pass covers players who never open a menu
         self.assertEqual((S.score("slf.exp"), S.score("slf.stat.hp"), S.score("slf.vorpal_soul")), (0, 0, 0))
 
@@ -282,15 +282,28 @@ class Skills(Base):
 class Stats(Base):
     def test_spend_each_stat_through_the_menu(self):
         self.grant("swordsman"); self.set("slf.sp_points", 9)
-        _, clicks = self.window("trigger slf.menu set 4")      # the Stats window: plan with +1 / +5, then Confirm
-        plus_one = [c for l, c in clicks if l == "+1"]
+        _, clicks = self.window("trigger slf.menu")            # the arrows in the status window plan, Confirm spends
+        plus_one = [c for l, c in clicks if l.startswith("+1 ")]
         self.assertEqual(len(plus_one), 9, clicks)
         for c in plus_one: S.as_player(c); S.wait_ticks(3)
         self.assertEqual(S.score("slf.sp_points"), 9, "planning spent points before Confirm")
-        confirm = [c for l, c in self.window("trigger slf.menu set 4")[1] if l == "Confirm"]
+        confirm = [c for l, c in self.window("trigger slf.menu set 4")[1] if l.startswith("Confirm")]
         self.assertTrue(confirm); S.as_player(confirm[0]); S.wait_ticks(3)
         self.assertEqual(S.score("slf.sp_points"), 0)
         for k in "hp mp str dex vit agi tec lck stm".split(): self.assertEqual(S.score(f"slf.stat.{k}"), 1, k)
+
+    def test_a_plan_can_be_changed(self):
+        self.grant("swordsman"); self.set("slf.sp_points", 6)
+        press = lambda label: [c for l, c in self.window("trigger slf.menu")[1] if l.startswith(label)]
+        self.assertFalse(press("Confirm") or press("Reset"))                                                      # nothing planned
+        S.as_player(press("+5 Strength")[0]); S.wait_ticks(3); S.as_player(press("+5 Luck")[0]); S.wait_ticks(3)     # only one is left for Luck
+        self.assertEqual((S.score("slf.plan.str"), S.score("slf.plan.lck"), S.score("slf.plan_total")), (5, 1, 6))
+        text = plain(self.window("trigger slf.menu")[0]); self.assertIn("5Strength", text); self.assertIn("Stat points left: 0", text)
+        for _ in range(2): S.as_player(press("-1 Luck")[0]); S.wait_ticks(3)
+        self.assertEqual((S.score("slf.plan.lck"), S.score("slf.plan_total")), (0, 5))
+        S.as_player(press("Confirm")[0]); S.wait_ticks(3); self.assertEqual((S.score("slf.stat.str"), S.score("slf.stat.lck"), S.score("slf.sp_points")), (5, 0, 1))
+        S.as_player(press("+1 Agility")[0]); S.wait_ticks(3); S.as_player(press("Reset")[0]); S.wait_ticks(3); self.assertEqual((S.score("slf.plan_total"), S.score("slf.sp_points")), (0, 1))
+        self.set("slf.sp_points", 0); self.assertFalse(press("+1"))                                                # no points: no arrows
 
     def test_cannot_spend_without_points(self):
         self.grant("swordsman"); mark = S.bot.mark(); S.as_player("trigger slf.stat_str"); S.wait_ticks(4)
@@ -565,7 +578,7 @@ class Altar(Base):
             for bad in ("minecraft:air", "minecraft:water", "minecraft:lava", "#minecraft:leaves"):
                 self.assertNotIn("passed", S.cmd(f"execute if block {ax + dx} {ay - 2} {az + dz} {bad}"), f"the altar stands on {bad} at offset {dx},{dz}")
         self.assertIn("passed", S.cmd(f"execute positioned {ax} {ay} {az} if entity @e[type=minecraft:text_display,tag=slf.altar_label,distance=..6]"))
-        mark = S.bot.mark(); self.click("Altar of Awakening", "trigger slf.menu"); S.wait_ticks(4)
+        mark = S.bot.mark(); self.click("Altar", "trigger slf.menu"); S.wait_ticks(4)
         self.assertTrue(any("compass points the way" in c for c in S.bot.chat_since(mark)), S.bot.chat_since(mark))
         self.assertEqual(self.compasses(), 1, "asking again handed out a second compass")
         S.cmd(f"tp {S.player} {ax + 1}.5 {ay + 1} {az + 2}.5"); S.wait_cycle(); S.wait_cycle()
@@ -617,7 +630,7 @@ class Altar(Base):
     def test_menu_points_to_the_altar_once_placed(self):
         self.grant("swordsman"); self.set("slf.level", 99); S.wait_cycle(); self.place()   # no level 100+ kill yet: the altar stays dormant
         S.as_player("tp @s ~ ~ ~-12"); S.wait_cycle(); self.set("slf.standby", 1)
-        chat = self.click("Altar of Awakening", "trigger slf.menu")
+        chat = self.click("Altar", "trigger slf.menu")
         self.assertTrue(any("Altar of Awakening stands at" in c for c in chat), chat)
         self.assertEqual(S.score("slf.awakened"), 0)   # the menu only gives directions: no shortcut past the altar
 
@@ -1029,7 +1042,7 @@ class Goblins(Base):
         for i in range(n): S.as_player(f'summon minecraft:zombie ~{i % 5 - 2} ~ ~{i // 5 + 2} {{Tags:["slf.test"],IsBaby:0b}}')
 
     def test_redcaps_only_in_swamps_at_night(self):
-        S.platform(); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:swamp")
+        S.platform(); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 slf:diremarsh")
         S.cmd("time set 6000"); self.summon_zombies(15); S.wait_cycle(); S.wait_ticks(5)
         self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.test,tag=slf.mob]"), "swamp zombies converted by day")
         S.cmd("kill @e[tag=slf.test]"); S.cmd("time set 18000"); self.summon_zombies(15); S.wait_cycle(); S.wait_ticks(5)
@@ -1258,6 +1271,31 @@ class MudDigger(Base):
         S.wait_ticks(40); self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.digger_part]"))
         S.cmd(f"clear {S.player}")
 
+    TROPHY = 'execute if items entity {} container.* *[minecraft:item_model="slf:solo_killers_trophy"]'
+
+    def kill_it(self):
+        self.assertIn("Applied", S.as_player(f"damage {self.DIG} 100000 minecraft:player_attack by @s")); S.wait_ticks(45); S.cmd("kill @e[type=minecraft:item]")
+
+    def test_beating_it_alone_wins_the_trophy_once(self):
+        self.grant("swordsman"); self.set("slf.level", 30); S.cmd(f"clear {S.player}")
+        # someone else was in the fight: no trophy
+        self.spawn_near(); S.as_player(f"damage {self.DIG} 10 minecraft:player_attack by @s"); S.wait_ticks(2)
+        self.assertEqual(S.score("slf.pid", "#digger"), S.score("slf.pid"))
+        S.cmd("scoreboard players set #digger slf.pid 99999"); self.kill_it()
+        self.assertEqual(S.score("slf.pid", "#digger"), -1); self.assertIn("failed", S.cmd(self.TROPHY.format(S.player))); self.assertNotIn("slf.solo_killer", S.tags())
+        # alone
+        self.spawn_near(); self.assertEqual(S.score("slf.pid", "#digger"), 0); self.kill_it()
+        self.assertIn("Count: 1", S.cmd(self.TROPHY.format(S.player))); self.assertIn("slf.solo_killer", S.tags())
+        self.assertIn("passed", S.cmd(f"execute if entity @a[name={S.player},team=slf.solo_killer]"))
+        self.spawn_near(); self.kill_it(); self.assertIn("Count: 1", S.cmd(self.TROPHY.format(S.player)))              # once
+        S.as_player("function slf:admin/reset_player"); self.assertIn("failed", S.cmd(f"execute if entity @a[name={S.player},team=slf.solo_killer]"))
+        S.cmd(f"clear {S.player}")
+
+    def test_being_hit_by_it_counts_as_fighting(self):
+        self.spawn_near(); S.cmd("scoreboard players set #digger slf.pid 0")
+        S.cmd(f"damage {S.player} 1 minecraft:mob_attack by {self.DIG}"); S.wait_ticks(2)
+        self.assertEqual(S.score("slf.pid", "#digger"), S.score("slf.pid"))
+
 class Mahni(Base):
     """Mahni currency: purses turn into Mahni on pickup; the balance shows on the status sheet."""
 
@@ -1273,7 +1311,7 @@ class Mahni(Base):
     def test_status_sheet_and_reset(self):
         self.grant("swordsman"); self.set("slf.mahni", 123)
         text, _ = self.window("trigger slf.menu set 7")
-        self.assertIn("Mahni 123", text)
+        self.assertIn("Mahni123", plain(text))
         S.as_player("function slf:admin/reset_player"); self.assertEqual(S.score("slf.mahni"), 0)
 
     def test_monsters_drop_purses(self):
@@ -1523,13 +1561,47 @@ class Secondil(Base):
         self.assertEqual((S.score("slf.q.antidote"), S.score("slf.exp"), S.score("slf.mahni")), (2, 100, 30))
         self.assertIn("Count: 2", S.cmd(f"execute if items entity {S.player} container.* minecraft:honey_bottle"))
 
+    def shop(self, name):
+        """Open a shop's window: (its text, what its lit buttons say)."""
+        text, buttons = self.window(f"function slf:shop/visit/{name}"); return text, [l for l, c in buttons if c != "trigger slf.shop set 100"]
+
+    def buy(self, n):
+        """Press Buy: the window's text afterwards."""
+        S.as_player("scoreboard players enable @s slf.shop"); return self.window(f"trigger slf.shop set {n}")[0]
+
     def test_shops_take_mahni(self):
-        self.place("lysa"); self.talk("lysa")
-        self.trig("slf.shop", 1); self.assertFalse(self.has("minecraft:honey_bottle"))       # can't afford it
-        self.set("slf.mahni", 40); self.trig("slf.shop", 1)
+        self.place("lysa"); self.place("bartender", 2)
+        text, buttons = self.shop("lysa"); self.assertIn("Mahni 0", text); self.assertIn("15 M", text); self.assertEqual(buttons, [])      # nothing they can afford
+        self.assertIn("Not enough Mahni", self.buy(1)); self.assertFalse(self.has("minecraft:honey_bottle"))
+        self.set("slf.mahni", 40); self.assertEqual(self.shop("lysa")[1], ["Buy: Antidote", "Buy: Basic Health Potion"])
+        text = self.buy(1); self.assertIn("You bought: Antidote.", text); self.assertIn("Mahni 25", text)
         self.assertEqual(S.score("slf.mahni"), 25); self.assertTrue(self.has("minecraft:honey_bottle"))
-        self.trig("slf.shop", 2); self.assertEqual(S.score("slf.mahni"), 5); self.assertTrue(self.has("minecraft:potion"))
-        self.trig("slf.shop", 4); self.assertEqual(S.score("slf.mahni"), 0); self.assertTrue(self.has("minecraft:mushroom_stew"))
+        self.assertNotIn("You bought", self.shop("lysa")[0])                                                    # said once
+        self.buy(2); self.assertEqual(S.score("slf.mahni"), 5); self.assertTrue(self.has("minecraft:potion"))
+        self.assertEqual(self.shop("bartender")[1], ["Buy: Secondil Stew"])
+        self.buy(4); self.assertEqual(S.score("slf.mahni"), 0); self.assertTrue(self.has("minecraft:mushroom_stew"))
+        S.cmd("kill @e[tag=slf.npc]"); self.set("slf.mahni", 100); self.assertIn("too far", self.buy(1)); self.assertEqual(S.score("slf.mahni"), 100)
+
+    def test_garrens_shop_repairs_and_discount(self):
+        wear = lambda slot: S.cmd(f'data get entity {S.player} equipment.{slot}.components."minecraft:damage"')
+        self.place("garren"); self.set("slf.mahni", 500)
+        self.talk("garren"); self.assertEqual(self.shop("garren"), ("", []))                                     # not a customer yet
+        self.buy(6); self.assertEqual(S.score("slf.mahni"), 500); self.assertFalse(self.has("minecraft:iron_helmet"))
+        S.as_player("tag @s add slf.garren_customer"); self.set("slf.q.delivery", 2)
+        text, buttons = self.shop("garren"); self.assertIn("50 M", text); self.assertIn("Nothing to mend", text); self.assertFalse(any("Repair" in b for b in buttons), buttons)
+        self.buy(6); self.assertEqual(S.score("slf.mahni"), 450); self.assertTrue(self.has("minecraft:iron_helmet"))
+        self.buy(5); self.assertEqual(S.score("slf.mahni"), 450)                                                 # nothing to mend
+        for slot, item in (("head", "iron_helmet[damage=100]"), ("chest", "iron_chestplate[damage=101]")): S.cmd(f"item replace entity {S.player} armor.{slot} with minecraft:{item}")
+        text, buttons = self.shop("garren"); self.assertIn("21 M", text); self.assertIn("Repair: Armour Repair", buttons)      # 201 points of wear, 10 a Mahni, rounded up
+        self.assertIn("Good as new", self.buy(5)); self.assertEqual(S.score("slf.mahni"), 429)
+        for slot in ("head", "chest"): self.assertNotRegex(wear(slot), r": [1-9]")
+        # Trusted of Garren (A Brother's Letter): 10% off everything, rounded up
+        S.as_player("tag @s add slf.trusted_of_garren"); S.cmd(f"item replace entity {S.player} armor.head with minecraft:iron_helmet[damage=101]")
+        text, _ = self.shop("garren"); self.assertIn("72 M", text); self.assertIn("10 M", text)
+        self.buy(5); self.buy(7); self.assertEqual(S.score("slf.mahni"), 429 - 10 - 72); self.assertTrue(self.has("minecraft:iron_chestplate"))
+        self.set("slf.mahni", 35); self.buy(9); self.assertEqual(S.score("slf.mahni"), 35); self.assertFalse(self.has("minecraft:iron_boots"))
+        self.set("slf.mahni", 36); self.buy(9); self.assertEqual(S.score("slf.mahni"), 0); self.assertTrue(self.has("minecraft:iron_boots"))
+        S.cmd("kill @e[tag=slf.npc]"); self.set("slf.mahni", 100); self.buy(6); self.assertEqual(S.score("slf.mahni"), 100)    # not from afar
 
     def test_the_night_watch(self):
         self.place("halvor"); self.talk("halvor"); self.trig("slf.quest", 10); self.assertEqual(S.score("slf.q.watch"), 1)
@@ -1739,7 +1811,7 @@ class GarrensQuests(Base):
         chat = self.talk("garren"); self.assertTrue(any("The Iron Pickaxe" in c for c in chat), chat[-3:])
         self.accept(14); self.assertEqual(S.score("slf.q.pickaxe"), 1); self.assertTrue(self.has("minecraft:iron_pickaxe"))
         S.cmd(f"give {S.player} minecraft:raw_iron 3"); self.talk("garren"); self.assertEqual(S.score("slf.q.pickaxe"), 1)
-        S.cmd(f"give {S.player} minecraft:raw_iron 2"); self.money(); self.talk("garren")
+        S.cmd(f"give {S.player} minecraft:raw_iron 1"); S.as_player("function slf:give/gray_ore"); self.money(); self.talk("garren")
         self.assertEqual((S.score("slf.q.pickaxe"), S.score("slf.exp"), S.score("slf.mahni")), (2, 200, 75))
         self.assertTrue(self.has("minecraft:iron_chestplate")); self.assertFalse(self.has("minecraft:raw_iron"))
         self.talk("garren"); self.accept(15); self.assertEqual(S.score("slf.q.splitblade"), 1)
@@ -1788,6 +1860,65 @@ class GarrensQuests(Base):
         self.money(); self.talk("garren")
         self.assertEqual((S.score("slf.q.thirdrema"), S.score("slf.exp"), S.score("slf.mahni")), (3, 500, 200))
         self.assertTrue(self.has('*[minecraft:item_model="slf:plated_vambraces"]')); self.assertIn("slf.thirdrema_unlocked", S.tags())
+
+class OreVeins(Base):
+    """The ore veins (tools/gen_ore.py): dug out, empty, back again. The digging itself takes a real client, so here the block goes and the game's count of it goes up."""
+    VEIN = "@e[type=minecraft:item_display,tag=slf.vein,limit=1]"
+
+    def setUp(self):
+        super().setUp(); S.platform(); S.cmd(f"clear {S.player}"); S.cmd("kill @e[tag=slf.vein]"); S.cmd("kill @e[type=minecraft:item]"); S.cmd(f"gamemode survival {S.player}")
+
+    def tearDown(self):
+        S.as_player("function slf:ore/remove"); S.cmd("kill @e[tag=slf.vein]"); S.cmd("kill @e[type=minecraft:item]"); S.cmd(f"clear {S.player}"); S.cmd(f"gamemode creative {S.player}")
+
+    def place(self, kind): S.as_player(f"execute positioned ~2 ~ ~ run function slf:ore/place/{kind}"); S.wait_ticks(2)
+    def rock(self): return "passed" in S.as_player("execute if block ~2 ~ ~ minecraft:reinforced_deepslate")
+    def full(self): return "passed" in S.cmd("execute if entity @e[tag=slf.vein,tag=slf.vein_full]")
+    def dropped(self, item): return "passed" in S.cmd(f"execute if items entity @e[type=minecraft:item] contents {item}")
+    def got(self, item): return self.dropped(item) or "passed" in S.cmd(f"execute if items entity {S.player} container.* {item}")
+
+    def dig(self, tool):
+        S.cmd(f"item replace entity {S.player} weapon.mainhand with minecraft:{tool}"); S.as_player("setblock ~2 ~ ~ air"); self.set("slf.vein_use", 1); S.wait_ticks(3)
+
+    def test_gray_ore_runs_dry_and_grows_back(self):
+        self.place("gray"); self.assertTrue(self.rock() and self.full())
+        self.dig("stone_pickaxe"); self.assertFalse(self.rock() or self.full())
+        self.assertTrue(self.got('minecraft:raw_iron[minecraft:item_model="slf:gray_ore"]')); self.assertTrue(self.got('minecraft:cobblestone[minecraft:item_model="slf:stone_lump"]'))
+        S.wait_cycle(); S.wait_cycle(); self.assertFalse(self.rock())                                                  # not yet
+        left = S.score("slf.vein_at", self.VEIN) - int(re.search(r"(\d+)\D*$", S.cmd("time query gametime")).group(1)); self.assertTrue(11800 < left <= 12000, left)
+        S.cmd(f"scoreboard players remove {self.VEIN} slf.vein_at 6100"); S.wait_cycle(); S.wait_ticks(3)
+        self.assertIn("gray_growing", S.cmd(f"data get entity {self.VEIN} item")); self.assertFalse(self.rock())        # half way
+        S.cmd(f"scoreboard players remove {self.VEIN} slf.vein_at 6100"); S.wait_cycle(); S.wait_ticks(3)
+        self.assertTrue(self.rock() and self.full()); self.assertIn("gray_full", S.cmd(f"data get entity {self.VEIN} item"))
+
+    def test_the_right_pickaxe(self):
+        for kind, bad, good, ore in (("gray", "stick", "wooden_pickaxe", "gray_ore"), ("silver", "stone_pickaxe", "iron_pickaxe", "silver_ore"), ("fossil", "stone_pickaxe", "diamond_pickaxe", "marshcoffin_fossil")):
+            with self.subTest(kind):
+                S.cmd(f"clear {S.player}"); S.cmd("kill @e[type=minecraft:item]"); self.place(kind)
+                self.dig(bad); self.assertTrue(self.rock() and self.full()); self.assertFalse(self.dropped("*"))
+                self.dig(good); self.assertFalse(self.rock() or self.full()); self.assertTrue(self.got(f'*[minecraft:item_model="slf:{ore}"]'))
+
+    def test_our_own_pickaxes(self):
+        for name in ("garrens", "reinforced", "silver", "marshcoffin"):
+            for kind in ("gray", "silver", "fossil"):
+                with self.subTest(f"{name} on {kind}"):
+                    S.cmd(f"clear {S.player}"); S.cmd("kill @e[type=minecraft:item]"); self.place(kind); S.as_player(f"function slf:give/{name}_pickaxe")
+                    S.cmd(f"item replace entity {S.player} weapon.mainhand from entity {S.player} hotbar.0"); S.as_player("setblock ~2 ~ ~ air"); self.set("slf.vein_use", 1); S.wait_ticks(3)
+                    self.assertFalse(self.rock() or self.full())
+
+    def test_only_mining_empties_it(self):
+        """Blown up, taken in creative or never there (a map may hold just the entity): the rock comes back."""
+        self.place("silver"); S.as_player("setblock ~2 ~ ~ air"); S.wait_cycle(); S.wait_ticks(3); self.assertTrue(self.rock() and self.full()); self.assertFalse(self.dropped("*"))
+
+    def test_waits_for_whoever_stands_there(self):
+        self.place("gray"); self.dig("iron_pickaxe"); S.as_player("tp @s ~2 ~ ~"); S.cmd(f"scoreboard players set {self.VEIN} slf.vein_at 0"); S.wait_cycle(); S.wait_ticks(3); self.assertFalse(self.full())
+        S.as_player("tp @s ~-2 ~ ~"); S.wait_cycle(); S.wait_ticks(3); self.assertTrue(self.full())
+
+    def test_quicker_next_to_one_and_removed(self):
+        speed = lambda: "slf:vein" in S.cmd(f"data get entity {S.player} attributes")
+        self.place("gray"); S.wait_cycle(); S.wait_ticks(3); self.assertTrue(speed())
+        S.as_player("function slf:ore/remove"); S.wait_cycle(); S.wait_ticks(3); self.assertFalse(speed() or self.rock()); self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.vein]"))
+
 
 class Wanderer(Base):
     """The Wanderer's Path: origin choice, traits, the Dream Penalty, Firstia's closed gates, First Survivor, Fellow Survivor
@@ -1872,7 +2003,7 @@ class Diremarsh(Base):
     def health(self): return float(re.search(r"([\d.]+)f", S.cmd(f"data get entity {S.player} Health")).group(1))
 
     def test_walking_state_in_the_marsh_and_solid_ground(self):
-        S.platform(); S.cmd(f"gamemode survival {S.player}"); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:swamp")
+        S.platform(); S.cmd(f"gamemode survival {S.player}"); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 slf:diremarsh")
         S.as_player("fill ~-2 ~-1 ~-2 ~2 ~-1 ~2 minecraft:mud"); S.wait_ticks(10)
         self.assertIn("slf.in_marsh", S.tags())
         self.assertIn("-0.4", S.cmd(f"attribute {S.player} minecraft:movement_speed modifier value get slf:marsh_walk"))
@@ -1938,7 +2069,7 @@ class AreaBanners(Base):
         at(0)
 
     def test_region_banner_from_biome(self):
-        S.platform(); S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 minecraft:swamp")
+        S.platform(); S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 slf:diremarsh")
         self.assertEqual(self.area(), 4)                      # the Diremarsh
         self.assertEqual(S.score("slf.area_last"), 4)
         S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 minecraft:birch_forest")
@@ -2133,10 +2264,14 @@ class QuestDialogs(Base):
         mark = S.bot.mark(); self.set("slf.q.serpent", 1); S.wait_ticks(8); self.click(); self.press(sneak=True)                                           # left at once: everything is in chat
         chat = S.bot.chat_since(mark); self.assertTrue(any("Quest complete: The Serpent's Shadow" in c for c in chat), chat); self.assertTrue(any("The Rampant Forest Guardian [Accept]" in c for c in chat), chat)
 
-    def test_a_shops_wares_wait_for_the_reply(self):
+    def test_a_shop_opens_when_the_talk_is_over(self):
+        shown = lambda since: [dialog_parts(n)[0] for _, n in S.bot.dialogs_since(since) if n]
         S.cmd("kill @e[tag=slf.npc]"); S.as_player("execute positioned ^ ^ ^2 run function slf:npc/place/lysa"); S.wait_ticks(4)
-        mark = S.bot.mark(); self.click(); self.press(jump=True); self.press(jump=True); self.assertEqual(S.score("slf.q.antidote"), 1); self.assertIn("Three bundles", self.page()[1])
-        self.assertEqual(S.bot.chat_since(mark), []); self.press(jump=True); self.assertEqual(["Lysa's wares" in c for c in S.bot.chat_since(mark)], [True])
+        mark, dmark = S.bot.mark(), S.bot.dialog_mark(); self.click(); self.press(jump=True); self.press(jump=True)
+        self.assertEqual(S.score("slf.q.antidote"), 1); self.assertIn("Three bundles", self.page()[1]); self.assertEqual(shown(dmark), [])      # not before the reply
+        self.press(jump=True); self.assertIsNone(self.page()); self.assertEqual(["Flower Shop" in "".join(w) for w in shown(dmark)], [True]); self.assertEqual(S.bot.chat_since(mark), [])
+        S.wait_ticks(8); mark, dmark = S.bot.mark(), S.bot.dialog_mark(); self.click(); self.press(sneak=True)                                      # walked off: no window, a line in chat
+        self.assertEqual(shown(dmark), []); self.assertEqual(["[See the shop]" in c for c in S.bot.chat_since(mark)], [True])
 
     def test_two_answers(self):
         self.set("slf.q.bar", 4); S.as_player("function slf:dialog/offer/bar_truth"); S.wait_ticks(4); self.assertIn("It's nonsense", self.page()[1])
