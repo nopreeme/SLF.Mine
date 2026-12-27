@@ -222,6 +222,19 @@ class Thirdrema(unittest.TestCase):
             a, b = next(r for r in m["roads"] if (r["from"], r["to"]) == ("Thirdrema", town))["via"][0]; dx, dy = a - x, b - y
             way = ("w" if dx < 0 else "e") if abs(dx) > abs(dy) else ("n" if dy < 0 else "s"); self.assertEqual(self.T.GATES[gate][2], {"n": "s", "s": "n", "w": "e", "e": "w"}[way], gate)
 
+    def test_the_grotto_lies_behind_the_north_gate(self):
+        from world import grotto as G
+        c, box = self.p.c, self.p.box; x, y, z = G.GATE[0] - box[0], 107 - c.LOW, G.GATE[1] - 6 - box[1]; north = z
+        solid = np.array([n.split("[")[0].endswith(("_block", "wood", "bricks", "_stairs", "copper", "stone", "roots", "leaves", "froglight", "grate", "calcite")) for n in c.names])[c.a]; seen = {(x, y, z)}; todo = [(x, y, z)]
+        self.assertFalse(solid[y, z, x], "the tunnel is blocked")
+        while todo:                                            # one step up or down at a time, north of the gate
+            x, y, z = todo.pop()
+            for i, k in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                for h in (0, -1, 1):
+                    a, b, d = x + i, y + h, z + k
+                    if (a, b, d) not in seen and d <= north and solid[b - 1, d, a] and not solid[b, d, a] and not solid[b + 1, d, a]: seen.add((a, b, d)); todo.append((a, b, d))
+        self.assertGreater(len(seen), 4000, "the first hall cannot be reached"); self.assertLess(max(q[1] for q in seen) + c.LOW, 122, "a way out through the roof")
+
     def test_the_great_gate_is_the_only_way_in(self):
         self.assertFalse((self.T.depth(*self.at(self.walk(self.p, self.out, self.gate))) > 3).any(), "a way in beside the gate")
         parapet = np.array([n.split("[")[0].endswith("_wall") for n in self.p.c.names])[self.p.c.a][:-2]           # a block and a half high: nobody jumps onto it from the walk behind it

@@ -97,7 +97,7 @@ class Piece:
         b = box or self.box
         for cx in range(b[0] >> 4, b[2] >> 4):
             for cz in range(b[1] >> 4, b[3] >> 4):
-                X, Z = cx * 16 - x0, cz * 16 - z0; out[cx, cz] = anvil.packed(cx, cz, c.a[:, Z:Z + 16, X:X + 16], c.LOW, c.names, self.F["biome"][Z + 2:Z + 16:4, X + 2:X + 16:4], L.BIOMES, ents.get((cx, cz), []), settle.get((cx, cz), []))
+                X, Z = cx * 16 - x0, cz * 16 - z0; out[cx, cz] = anvil.packed(cx, cz, c.a[:, Z:Z + 16, X:X + 16], c.LOW, c.names, self.F["biome"][Z + 2:Z + 16:4, X + 2:X + 16:4], L.BIOMES, ents.get((cx, cz), []), settle.get((cx, cz), []), (self.F["under"][Z + 2:Z + 16:4, X + 2:X + 16:4], self.F["lid"]) if "under" in self.F else None)
         return out
 
     def picture(self, box=None):

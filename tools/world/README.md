@@ -44,6 +44,8 @@ Inside the walls of Firstia, Secondil and Thirdrema no monsters appear: `build.p
   `GATES` (the exits to the Iron Ruin, the Grotto and the Crater Lake: built, but shut until those lands exist), `PASS` (the level for the Upper Tier; the same number stands in
   `slf:town/upper/watch`). The gate, the wall and the three tiers follow the anime; the street plan is our own. Each exit is on the side its road leaves by on the owner's map (`../world_map.json`; a test
   compares them): Grotto north, Crater Lake west, under the Upper Tier, Iron Ruin south. The castle (`castle.py`) follows the anime too and is closed for now.
+- **Prismatic Forest Grotto:** `grotto.py`. So far the brick tunnel behind Thirdrema's north gate and the first hall, under the hill north of the city: `TRUNKS`, `TOADSTOOLS`, then the skins
+  (moss, blossom bark, light in the clefts) and the flowers. It has its own biome under the ground only (`slf:grotto`, `under` in `build.py`). The gate stays shut until the way to Fourfolkshire is there.
 - **Between the towns:** `wilds.py`: the rope bridge, the snake's ground, signposts, camps, goblin huts, the spring.
 - **How a house looks:** `houses.py`, for Thirdrema's fronts `townhouse.py` (`STYLES`: wall, posts, beams, windows); doors, lamps, signs, awnings and flower crates: `../gen_town.py`; trees and rocks: `trees.py`; ground, water, heights: `land.py`.
 

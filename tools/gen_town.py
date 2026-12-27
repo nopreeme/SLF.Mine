@@ -22,6 +22,9 @@ RP = ROOT / "resource_pack" / "assets"; N = 32
 DOORS = {"waxed_oxidized_copper_door": ("green_door", "Green Town Door"), "waxed_exposed_copper_door": ("arched_door", "Arched Town Door")}
 ROOFS = {"waxed_exposed_cut_copper": ("orange_tiles", "Orange Tile", A.ORANGE), "waxed_weathered_cut_copper": ("blue_tiles", "Blue Tile", A.pal("#2c4a72", "#3d6394", "#5480b2", "#739ecb", "#9abfdf"))}
 ROCKS = {"waxed_exposed_copper": ("tan_cliff", "Tan Cliff Rock", A.pal("#7d6a58", "#9b8671", "#b5a189", "#c8b69d", "#d8c9b2")), "waxed_weathered_copper": ("pale_cliff", "Pale Cliff Rock", A.pal("#6b7378", "#879094", "#a0a9ab", "#b6bebd", "#cbd1ce"))}
+BLOOMS = {"waxed_oxidized_copper": ("violet_bark", "Violet Blossom Bark", ("#7a4be0", "#5a32c0", "#9a6cf0", "#4a58d8")), "waxed_chiseled_copper": ("teal_bark", "Teal Blossom Bark", ("#2fd0c0", "#1fa8a8", "#58e8c8", "#3a9ae0")),
+          "waxed_exposed_chiseled_copper": ("pink_bark", "Pink Blossom Bark", ("#f0508c", "#e83a5a", "#ff86b4", "#d0409c")), "waxed_weathered_chiseled_copper": ("gold_bark", "Golden Blossom Bark", ("#f4d23c", "#f0a030", "#c8e040", "#ffe880"))}          # the Prismatic Forest Grotto
+CAP = A.pal("#a8648e", "#cf86ae", "#eaa8c8", "#f8c8dc", "#ffe6f0")
 IRON = A.pal("#15161b", "#24262d", "#363a43", "#4d525d", "#6a707c"); LAMP = A.pal("#9ab4b8", "#bcd6d6", "#d9ecea", "#f0faf6", "#ffffff"); CRATE = A.pal("#33230f", "#4c3619", "#694c26", "#866336", "#a17c49"); LEAF = A.pal("#1d4a2a", "#2c6a3a", "#3d8a4a", "#58a85c", "#83c874")
 RIM = A.pal("#6f6a62", "#8b867c", "#a5a095", "#bdb8ac", "#d2cdc0"); CLOTH = {"red": A.pal("#7a2230", "#9c3040", "#bd4553", "#d46a70", "#e59290"), "green": A.pal("#1f4a38", "#2d6a4f", "#418a69", "#64a987", "#92c8aa")}
 INK = {".": None, "k": "#33343c", "r": "#a83238", "g": "#3a8a58", "b": "#3f6ea8", "y": "#d9a93c", "w": "#8a94a4", "n": "#7a5230", "p": "#8a5bb0"}
@@ -110,7 +113,21 @@ def crate(x0, x1, y0, y1, z1, tex): return [box((x0, y0, 0.5), (x1, y1, z1), "cr
 def slope(): return {"origin": [8, 15, 0], "axis": "x", "angle": 22.5}
 
 
+def giant(c):
+    """A flower as wide as a door is high, when it is shown four times as large: five petals round a cup."""
+    P = [box((5, 1, 0), (11, 1.6, 7), "petal", FULL, {"origin": [8, 1, 8], "axis": "x", "angle": -22.5}), box((5, 1, 9), (11, 1.6, 16), "petal", FULL, {"origin": [8, 1, 8], "axis": "x", "angle": 22.5}), box((0, 1, 5), (7, 1.6, 11), "petal", FULL, {"origin": [8, 1, 8], "axis": "z", "angle": 22.5}), box((9, 1, 5), (16, 1.6, 11), "petal", FULL, {"origin": [8, 1, 8], "axis": "z", "angle": -22.5}),
+         box((3, 0.6, 3), (13, 1, 13), "petal", FULL, {"origin": [8, 1, 8], "axis": "y", "angle": 45}), box((7, 1, 7), (9, 3.4, 9), "heart", FULL)]
+    return ({"petal": f"petal_{c}", "heart": "heart"}, [{**e, "light_emission": 12} for e in P])
+
+
+def shelf(c):
+    """A round mushroom that grows out of a trunk, lying flat; shown up to five times as large."""
+    return ({"cap": f"shelf_{c}", "rim": "shelf_rim"}, [{**e, "light_emission": 9} for e in (box((4, 7, 0), (12, 8.6, 16), "cap", FULL), box((0, 7, 4), (16, 8.6, 12), "cap", FULL), box((1.8, 7.02, 1.8), (14.2, 8.62, 14.2), "cap", FULL), box((4, 8.6, 3), (12, 9.4, 13), "cap", FULL), box((3, 8.58, 4), (13, 9.38, 12), "cap", FULL), box((4.5, 6.2, 4.5), (11.5, 7, 11.5), "rim", FULL))])
+
+
+PETALS = {"pink": A.pal("#c05088", "#e0709f", "#f49abc", "#fbc0d4", "#ffe4ec"), "magenta": A.pal("#8a1c78", "#b02c98", "#d048b4", "#e878cc", "#f8b0e4"), "orange": A.pal("#c05a18", "#e07c24", "#f49c3c", "#fcc068", "#ffe2a0")}
 MODELS = {
+    **{f"giant_flower_{c}": giant(c) for c in PETALS}, "shelf_mushroom": shelf("pink"), "shelf_mushroom_pale": shelf("pale"),
     "wall_lamp": ({"iron": "lamp_iron", "glass": "lamp_glass"}, [box((7, 5, 0), (9, 14, 0.8), "iron"), box((7.5, 12.4, 0.8), (8.5, 13.4, 6), "iron"), box((5.4, 10, 3.4), (10.6, 11.2, 8.6), "iron"), box((6.4, 11.2, 4.4), (9.6, 12.4, 7.6), "iron"), box((7.4, 12.4, 5.4), (8.6, 14.6, 6.6), "iron"), box((6, 4, 4), (10, 10, 8), "glass", FULL), box((5.6, 3, 3.6), (10.4, 4, 8.4), "iron"), box((7.2, 1.8, 5.2), (8.8, 3, 6.8), "iron")]),
     "planter": ({"crate": "crate", "leaf": "greens_violet"}, crate(0.5, 15.5, 0, 7, 12, "leaf")), "planter_white": ({"crate": "crate", "leaf": "greens_white"}, crate(0.5, 15.5, 0, 7, 12, "leaf")), "window_box": ({"crate": "crate", "leaf": "greens_red"}, crate(-1, 17, 9, 13, 5.5, "leaf")),
     **{f"awning_{c}": ({"cloth": f"awning_{c}", "edge": f"scallop_{c}"}, [box((0, 14.4, 0), (16, 15, 16), "cloth", FULL, slope()), box((0, 10, 15.9), (16, 14.5, 16), "edge", {"south": [0, 0, 16, 6], "north": [0, 0, 16, 6]}, slope(), "north south")]) for c in CLOTH},
@@ -124,7 +141,7 @@ def main():
     T = RP / "slf" / "textures" / "block" / "town"; y, x = np.mgrid[0:N, 0:N]
     lamp = A.paint(LAMP, np.where((x < 3) | (x > 28), 0, 3.4 - np.abs(y - 18) / 9)); lamp[(x < 2) | (x > 29) | (y < 2) | (y > 29)] = IRON[1]
     art = {"lamp_iron": rgba(A.paint(IRON, 2 + 0.8 * np.sin(x * 1.7 + y))), "lamp_glass": rgba(lamp), "crate": rgba(np.transpose(planks(CRATE, 7), (1, 0, 2))), "greens_violet": greens(("#7a5ad0", "#9a7ae8", "#5a48b0"), 1), "greens_white": greens(("#f4f4ee", "#f0d860", "#ffffff"), 2), "greens_red": greens(("#e05038", "#f0c040", "#e88030", "#f4e070"), 3),
-           **{f"awning_{c}": awning(p) for c, p in CLOTH.items()}, **{f"scallop_{c}": scallop(p) for c, p in CLOTH.items()}, **{f"sign_{i}": board(i) for i in ICONS}}
+           **{f"awning_{c}": awning(p) for c, p in CLOTH.items()}, **{f"scallop_{c}": scallop(p) for c, p in CLOTH.items()}, **{f"sign_{i}": board(i) for i in ICONS}, "heart": rgba(A.paint(A.pal("#c08a18", "#e0b030", "#f4d058", "#fce890", "#fffbd0"), 1.5 + (x * 7 + y * 5) % 3)), **{f"shelf_{c}": rgba(A.paint(A.pal(*q), 4 - 3 * np.hypot(x - 15.5, y - 15.5) / 21 - 0.5 * ((x * 5 + y * 3) % 11 < 2))) for c, q in (("pink", ("#b0609c", "#d484b8", "#eca6cc", "#f8c6dc", "#fde4ee")), ("pale", ("#b89488", "#d8b8a8", "#ecd4c4", "#f8e8dc", "#fffaf2")))}, "shelf_rim": rgba(A.paint(A.pal("#c8a0b4", "#dcbccc", "#ecd6e0", "#f6e8ee", "#ffffff"), 2.0 + (np.arctan2(y - 15.5, x - 15.5) * 9 % 2 < 1))), **{f"petal_{c}": rgba(A.paint(p, 4 - 3.4 * np.hypot(x - 15.5, y - 15.5) / 21 - 0.7 * (np.abs((x - 15.5) * 0.7) % 5 < 1))) for c, p in PETALS.items()}}
     for name, im in art.items(): save_png(im, T / f"{name}.png")
     for name, (tex, els) in MODELS.items():
         dump(RP / "slf" / "models" / "town" / f"{name}.json", {"textures": {**{k: f"slf:block/town/{v}" for k, v in tex.items()}, "particle": f"slf:block/town/{next(iter(tex.values()))}"}, "elements": els}); dump(RP / "slf" / "items" / "town" / f"{name}.json", {"model": {"type": "minecraft:model", "model": f"slf:town/{name}"}})
@@ -147,6 +164,13 @@ def main():
     for block, (look, word, p) in ROCKS.items():               # three pictures, turned four ways, so that no pattern shows
         for i in range(3): save_png(rgba(A.cliff(p, 21 + i)), T / f"{look}_{i}.png"); dump(B / f"{look}_{i}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"slf:block/town/{look}_{i}"}})
         states(block, {"": [{"model": f"slf:block/town/{look}_{i}", **({"y": q} if q else {})} for i in range(3) for q in (0, 90, 180, 270)]}); item(block, f"{look}_0"); names[block] = word
+    glow = lambda look, texs, n: [dump(B / f"{look}_{i}.json", {"textures": {"all": f"slf:block/town/{t}", "particle": f"slf:block/town/{t}"}, "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "light_emission": n, "faces": {s: {"texture": "#all", "cullface": s} for s in ("north", "south", "east", "west", "up", "down")}}]}) for i, t in enumerate(texs)]
+    for block, (look, word, hues) in BLOOMS.items():           # they shine a little by themselves
+        for i in range(3): save_png(rgba(A.blossoms(hues, 31 + i)), T / f"{look}_{i}.png")
+        glow(look, [f"{look}_{i}" for i in range(3)], 11); states(block, {"": [{"model": f"slf:block/town/{look}_{i}"} for i in range(3)]}); item(block, f"{look}_0"); names[block] = word
+    save_png(rgba(A.cap(CAP, 3)), T / "pink_cap.png"); glow("pink_cap", ["pink_cap"], 9); states("waxed_oxidized_chiseled_copper", {"": {"model": "slf:block/town/pink_cap_0"}}); item("waxed_oxidized_chiseled_copper", "pink_cap_0"); names["waxed_oxidized_chiseled_copper"] = "Pink Mushroom Cap"
+    for block, look, word, p in (("waxed_exposed_copper_grate", "red_glow", "Red Cleft Light", A.pal("#a82a30", "#d0443e", "#ea6a58", "#f8937a", "#ffc0a4")), ("waxed_weathered_copper_grate", "pale_glow", "Pale Cleft Light", A.pal("#5f9c84", "#86bea0", "#a8d8ba", "#c8ecd2", "#e8fbe6"))):
+        save_png(rgba(A.paint(p, 2 + 0.7 * np.sin(np.arange(32) * 2 * np.pi / 16)[None, :] + 0.5 * np.sin(np.arange(32) * 2 * np.pi / 32)[:, None])), T / f"{look}.png"); glow(look, [look], 15); states(block, {"": {"model": f"slf:block/town/{look}_0"}}); item(block, f"{look}_0"); names[block] = word
     for block, (look, word, p) in ROOFS.items():
         save_png(rgba(A.tiles(p, 5)), T / f"{look}.png"); tex = f"slf:block/town/{look}"; dump(B / f"{look}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": tex}}); states(block, {"": {"model": tex}}); item(block, look)
         for m, parent in (("_stairs", "stairs"), ("_stairs_inner", "inner_stairs"), ("_stairs_outer", "outer_stairs"), ("_slab", "slab"), ("_slab_top", "slab_top")): dump(B / f"{look}{m}.json", {"parent": f"minecraft:block/{parent}", "textures": {"bottom": tex, "top": tex, "side": tex}})

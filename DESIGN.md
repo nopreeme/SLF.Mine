@@ -93,6 +93,8 @@ What V9 asks for. Compass directions follow the map: V9's part 6.6 has Firstia n
 - **Thirdrema**: the capital, where Garren hopes for answers. Built on the world map after the anime: a valley between cliffs, one great gate, three tiers. The Upper Tier
   opens at level 30, the castle and the three exits are shut for now. They follow the map: north to the Grotto and
   Fourfolkshire, west to the Crater Lake and Fivelle, south to the Iron Ruin and Sixenveldt.
+- **Prismatic Forest Grotto**: begun. A brick tunnel leads down from Thirdrema's north gate to the first hall of a cavern forest: giant trunks full of flowers, mushrooms taller than a
+  house, red and pale light in the clefts. The gate stays shut until the way to Fourfolkshire is built.
 
 What the manga's own "Strategy Forum" pages (volumes 7 and 14, sent by the owner) say about the towns and beyond:
 

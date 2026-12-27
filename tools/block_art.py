@@ -46,6 +46,23 @@ def cliff(p, seed=1):
     return paint(p, k)
 
 
+BARK = pal("#101c18", "#1a2d22", "#26412c", "#345638", "#477046")
+
+
+def blossoms(hues, seed=1):
+    """Dark, mossy bark thick with small flowers."""
+    r = np.random.default_rng(seed); k = 1.4 + 0.9 * np.sin(np.arange(N) * 2 * np.pi / 8)[None, :] * np.ones((N, 1))
+    for _ in range(90): y, x = r.integers(N, size=2); k[y, x] += r.choice((-1, 1.3)); k[y, (x + 1) % N] += 0.8
+    out = paint(BARK, k)
+    for i in range(62):
+        c = np.array(pal(hues[i % len(hues)])[0], float); y, x = r.integers(N, size=2); big = i % 3 == 0
+        for a, b, q in (((0, 0, 1.25), (0, 1, 1), (1, 0, 1), (1, 1, 0.75)) if not big else ((0, 1, 1), (1, 0, 1), (1, 2, 1), (2, 1, 0.8), (1, 1, 1.5), (0, 2, 0.7), (2, 0, 0.7))): out[(y + a) % N, (x + b) % N] = np.clip(c * q, 0, 255)
+    return out
+
+
+def cap(p, seed=1): return paint(p, patches(seed, 7, (5, 12), (3, 7), 2.8, 0.9))
+
+
 def plaster(p, seed=1): return paint(p, patches(seed, 4, (7, 13), (2, 4), 3, 0.9))
 def beam(p, x0, x1, along, seed=0):
     """Shades of a beam `x1 - x0` wide: a light edge, a dark one and long grain lines."""

@@ -40,11 +40,14 @@ def state(s):
     return d
 
 
-def chunk(cx, cz, blocks, y0, names, biomes, biome_names, entities, settle):
+def chunk(cx, cz, blocks, y0, names, biomes, biome_names, entities, settle, under=None):
     """blocks: [y, z, x] numbers into `names`, 16 x 16, from height y0 (a multiple of 16) up; below it is solid rock. biomes: 4 x 4 [z, x].
     entities: what chests, signs and the like hold. settle: positions the game should join to their neighbours when it loads them (fences...)."""
-    u, inv = np.unique(biomes, return_inverse=True); b = {"palette": [biome_names[i] for i in u]}
-    if len(u) > 1: b["data"] = pack(np.tile(inv.reshape(-1), 4), len(u), 1)
+    def air(q):
+        u, inv = np.unique(q, return_inverse=True); b = {"palette": [biome_names[i] for i in u]}
+        if len(u) > 1: b["data"] = pack(np.tile(inv.reshape(-1), 4), len(u), 1)
+        return b
+    b = air(biomes); cave = b if under is None else air(np.where(under[0] >= 0, under[0], biomes)); lid = 0 if under is None else under[1]          # `under`: (biomes, -1 for none; up to which height), for what lies under the ground
     S = []; bed = np.zeros((16, 16, 16), int); bed[0] = 1
     for y in range(LOW, HIGH):
         if y * 16 < y0: pal, idx = (["minecraft:deepslate[axis=y]", "minecraft:bedrock"], bed) if y == LOW else ([("minecraft:stone" if y >= 0 else "minecraft:deepslate[axis=y]")], None)
@@ -52,7 +55,7 @@ def chunk(cx, cz, blocks, y0, names, biomes, biome_names, entities, settle):
         else: pal, idx = ["minecraft:air"], None
         s = {"palette": [state(p) for p in pal]}
         if len(pal) > 1: s["data"] = pack(idx.reshape(-1), len(pal), 4)
-        S.append({"Y": byte(y), "block_states": s, "biomes": b})
+        S.append({"Y": byte(y), "block_states": s, "biomes": cave if y * 16 < lid else b})
     post = [[] for _ in range(HIGH - LOW)]
     for x, y, z in settle: post[(y >> 4) - LOW].append(Num(2, (x & 15) | (y & 15) << 4 | (z & 15) << 8))
     return root({"DataVersion": DATA_VERSION, "xPos": cx, "yPos": LOW, "zPos": cz, "Status": "minecraft:full", "LastUpdate": Num(4, 0), "InhabitedTime": Num(4, 0), "sections": S, "block_entities": entities, "PostProcessing": post, "block_ticks": [], "fluid_ticks": [], "structures": {"References": {}, "starts": {}}})
