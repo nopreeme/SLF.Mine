@@ -36,6 +36,9 @@ effect give @a[tag=slf.skill.iron_skin] minecraft:resistance 3 1 true
 effect give @a[tag=slf.skill.rechette_step] minecraft:speed 3 0 true
 effect give @a[tag=slf.skill.rechette_step] minecraft:jump_boost 3 0 true
 
+# Spirit Fist — monks from before it existed, and fists that harden with the level
+function slf:fist/second
+
 # Big Tantrum — while active: glowing, and monsters within 48 blocks come for you
 execute as @a[tag=slf.skill.big_tantrum,tag=slf.tantrum_active] run effect give @s minecraft:glowing 3 0 true
 execute as @a[tag=slf.skill.big_tantrum,tag=slf.tantrum_active] at @s run function slf:skills/tantrum_pull

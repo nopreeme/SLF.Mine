@@ -140,12 +140,26 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   Garren" takes 10% off both. Armour from the series can join his stock later.
 - **Ore of the Diremarsh**, as in the series: Stone, Gray Ore (plain iron), Silver Ore (gear from it will resist magic) and the rare
   Marshcoffin Fossil (Marsh Daggers are made from it). A vein is shared by everyone, takes about 10 seconds with an iron pickaxe,
-  gives little and grows back: 10 minutes for Gray Ore, 20 for silver, 30 for a fossil. The blacksmith to come should ask for
+  gives little and grows back: 10 minutes for Gray Ore, 20 for silver, 30 for a fossil. The forgemaster asks for
   five or six Gray Ore for a good weapon, as Sunraku is told. Veins stand on rock with free air above; on the map a vein is only
   its marker entity (`slf:ore/place/<kind>`), which puts its own rock there.
 - **Pickaxes**: the series only describes one (brown handle, silver pick, very heavy), which is Garren's. The Reinforced, Silver and
   Marshcoffin ones are our own designs. They are real iron, diamond and netherite pickaxes underneath, so they mine every vein.
-  Secondil's blacksmith will make the last two, from Silver Ore and from Marshcoffin Fossils.
+  The forgemaster makes the last two, from Silver Ore and from Marshcoffin Fossils.
+- **Spirit Fist** (`tools/gen_spirit_fist.py`) is the Monk's art, as Oikatzo uses it: naming colours sets the fists on fire. Red, Black, Flame
+  Crimson (both), Dark Overstrike (red, blue, yellow) and Daybreak (yellow, red, light purple) come from the
+  series as the fan wiki (page "Kei Uomi") describes it: what each boosts, the colours, the stamina Dark Overstrike costs, and Daybreak's
+  punch that sends a shot back. Ours are the numbers and times, which job teaches which, the second after Black in which a punch counts
+  as perfect, Flame Crimson's fire, and Dark Overstrike's shock and the weakness after it. The game can't hear a player call out, so
+  sneaking twice stands for it. As in the series,
+  Monks can't use weapons. The series also bars them from equipment; ours may still wear armour, because so many quests give it.
+  Left for later: Baby Blue Smash (blue, white, green; its effect was never explained), and the tandem and alchemic fists.
+- **The forgemaster** (`slf:npc/place/forgemaster`) is Secondil's blacksmith, after the anime's episode 2: grey hair combed back, a
+  beard along the jaw, cream shirt, blue-grey apron, a big stone-grey hammer. He has no name in the series, so he has none here. He
+  serves everyone from the start. One window, two tabs: ready-made weapons for Mahni (the stock from the anime that we have models
+  for), and the forge, where things cost marsh ore as well. He makes Marsh Daggers two at a time, as for Sunraku. "Raising" goes to
+  Version 3, as with Sunraku's daggers. Still missing from the anime's stock: Fossil Nail Dagger, Fossil Tail Sword, Fossil Spine
+  Spear, the mud weapons, Stone Staff and Stone Shield. Ascending Marsh Daggers into Ducusram is Bilac's work, later.
 - **The Diremarsh's look**: mud, pools and curved horns of rock as in the anime; mist, dead trees, reeds and purple algae from V9.
   Its sky is pale grey by day, in a biome of its own (`slf:diremarsh`). Sunset stays orange: the game has no setting for that in a biome.
   Whatever asks "is this the marsh?" asks for the tag `#slf:area/diremarsh`, never for a biome by name.
@@ -161,7 +175,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 ## In V9, but not built yet
 
-- Secondil's weapon shop and its blacksmith, who makes and upgrades weapons from materials; the blacksmith's apprentice.
+- The blacksmith's apprentice, sometimes at the outdoor stalls. Magic resistance on gear from Silver Ore.
 - The towns: they are being built on the map branch.
 
 ## Being worked on

@@ -78,6 +78,7 @@ BUTTONS = [
     ("Quests", "yellow", 10, "Your quest log", None),
     ("HUD on/off", "gray", 9, "Show or hide the status line", None),
     ("Big Tantrum", "red", 8, "Turn Big Tantrum on or off", "entity @s[tag=slf.skill.big_tantrum]"),
+    ("Spirit Fist", "dark_purple", 11, "Call a colour onto your fists", "entity @s[tag=slf.skill.spirit_fist]"),
     ("Altar", "light_purple", 6, "Where to awaken past level 99", "score @s slf.standby matches 1"),
 ]
 # Shortcuts in the Quick Actions launcher (static: it can't show numbers)

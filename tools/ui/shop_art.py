@@ -12,6 +12,7 @@ HEADER, ROW, FOOT = 36, 36, 12                     # heights; a line of text is 
 TILE = (12, 1, 46, 35)                             # the blue tile in a row (left, top, right, bottom)
 TEXT_X, RIGHT = 54, 286                            # where a row's words start, and where they end
 BUTTON = (46, 15)
+TAB, TABS = (96, 16), 18                          # a shop with more than one window: the tabs under its title, and their band
 EDGE, BRIGHT, DEEP = (84, 178, 240, 255), (200, 244, 255, 255), (24, 74, 160, 255)
 GREEN, NAVY = (92, 214, 128, 255), (36, 58, 130, 255)
 CUT = 7
@@ -62,6 +63,22 @@ def row() -> Image.Image:
     for y, c in ((12, GREEN), (34, NAVY)):
         d.line([(TEXT_X - 2, y), (RIGHT, y)], fill=c)
     return im
+
+
+def tabs(n: int, lit: int) -> Image.Image:
+    """The band with n tabs in it; the one that is open is lit."""
+    im = _body(TABS); d = ImageDraw.Draw(im)
+    for i in range(n):
+        x = tab_x(n, i); on = i == lit; top, low, rim = ((34, 96, 160), (20, 52, 112), EDGE) if on else ((18, 28, 58), (12, 20, 44), (46, 74, 128, 255))
+        for y in range(TAB[1]): d.line([(x, y), (x + TAB[0] - 1, y)], fill=(*_mix(top, low, y / TAB[1]), 255))
+        d.line([(x, 0), (x + TAB[0] - 1, 0)], fill=BRIGHT if on else rim); d.line([(x, 0), (x, TAB[1] - 1)], fill=rim); d.line([(x + TAB[0] - 1, 0), (x + TAB[0] - 1, TAB[1] - 1)], fill=rim)
+        if on: d.rectangle([x + 8, TAB[1] - 2, x + TAB[0] - 9, TAB[1] - 1], fill=GREEN)
+    if n: d.line([(TILE[0], TAB[1]), (WIDTH - 1 - TILE[0], TAB[1])], fill=NAVY)
+    return im
+
+
+def tab_x(n: int, i: int) -> int:
+    return (WIDTH - n * TAB[0] - (n - 1) * 6) // 2 + i * (TAB[0] + 6)
 
 
 def foot() -> Image.Image:

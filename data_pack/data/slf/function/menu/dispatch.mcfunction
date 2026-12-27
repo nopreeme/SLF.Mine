@@ -14,4 +14,6 @@ execute if score #id slf.tmp matches 7 run return run function slf:menu/window
 execute if score #id slf.tmp matches 8 run return run function slf:skills/tantrum_toggle
 execute if score #id slf.tmp matches 9 run return run function slf:menu/toggle_hud
 execute if score #id slf.tmp matches 10 run return run function slf:menu/quests/window
+execute if score #id slf.tmp matches 11 run return run function slf:fist/window
+execute if score #id slf.tmp matches 12..19 run return run function slf:fist/choose
 function slf:menu/window

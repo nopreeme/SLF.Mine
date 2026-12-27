@@ -30,7 +30,7 @@ STALLS = [(87, -8, "s", "red", ("melon", "pumpkin", "hay_block[axis=y]"), ["PROD
 FOLK = [("town_guard", 106, -6, "e"), ("town_guard", 106, 6, "e"), ("town_guard", -106, -6, "w"), ("halvor", -96, 6, "w"), ("town_guard", 34, -5, "e"), ("town_guard", 34, 5, "e"), ("lysa", 82, -20, "w"), ("townswoman", 82, 20, "w"),
         ("merchant", 87, -9, "s"), ("merchant", 87, 9, "n"), ("merchant", 93, -9, "s"), ("merchant", 93, 9, "n"), ("merchant", 54, -9, "s"), ("merchant", 54, 9, "n"), ("merchant", -87, -8, "s"), ("merchant", -87, 8, "n"),
         ("townsman", 78, 5, "n"), ("townswoman", 78, 2, "s"), ("adventurer", 82, -2, "w"), ("adventurer", 48, -6, "s"), ("child", 50, 5, "w"), ("child", 48, 6, "e"), ("townswoman", 2, 78, "e"), ("townsman", 4, -79, "w"), ("adventurer", -79, -3, "n"), ("town_guard", -47, 2, "w"), ("townsman", -46, -12, "s"), ("townswoman", 3, 47, "w"), ("merchant", -4, -47, "e")]
-INDOORS = {("e", "low in", 17): [("marrow", 4, -6, "s")], ("e", "low in", -17): [("bartender", 1, -8, "s"), ("borric", -1, -2, "w")], ("e", "high in", -18): [("garren", 1, -6, "s")]}       # inside a house: from its door, x and z as in houses.py
+INDOORS = {("e", "low in", 17): [("marrow", 4, -6, "s")], ("e", "low in", -17): [("bartender", 1, -8, "s"), ("borric", -1, -2, "w")], ("e", "high in", -18): [("garren", 1, -6, "s")], ("e", "high in", 18): [("forgemaster", 1, -6, "s")]}       # inside a house: from its door, x and z as in houses.py
 
 
 def out(u, v): u, v = np.asarray(u, float), np.asarray(v, float); return (u ** 4 + v ** 4) ** 0.25

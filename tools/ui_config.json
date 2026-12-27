@@ -52,6 +52,13 @@
       "cows": {"_about": "Cows brought home (The Missing Herd)", "icon": "points", "color": "#FFD648", "parts": ["Cows home ", {"score": "slf.notice_v"}, "/3"], "reserve": "Cows home 9/3"},
       "watch": {"_about": "The Night Watch timer", "icon": "clock", "color": "#7FE8FF", "parts": ["On watch ", {"score": "slf.q.watch_t"}, "/45 s"], "reserve": "On watch 45/45 s"},
       "watch_away": {"_about": "Too far from Guard Halvor", "icon": "clock", "color": "#7FE8FF", "parts": ["Stay near Guard Halvor"], "reserve": "Stay near Guard Halvor"},
+      "fist_red": {"_about": "Spirit Fist called: Red", "icon": "none", "color": "#FF7A3C", "parts": ["Red Impact"], "reserve": "Red Impact"},
+      "fist_black": {"_about": "Spirit Fist called: Black", "icon": "none", "color": "#B9A6DE", "parts": ["Black"], "reserve": "Black"},
+      "fist_crimson": {"_about": "Red and Black together", "icon": "none", "color": "#FF4A5C", "parts": ["Flame Crimson"], "reserve": "Flame Crimson"},
+      "fist_overstrike": {"_about": "Red, Blue and Yellow", "icon": "none", "color": "#9FA4FF", "parts": ["Dark Overstrike"], "reserve": "Dark Overstrike"},
+      "fist_daybreak": {"_about": "Yellow, Red and Light Purple", "icon": "none", "color": "#FFC86A", "parts": ["Daybreak"], "reserve": "Daybreak"},
+      "fist_mana": {"_about": "A colour called without the mana for it", "icon": "none", "color": "#6FA8FF", "parts": ["Not enough mana"], "reserve": "Not enough mana"},
+      "fist_bare": {"_about": "A Monk takes up a weapon", "icon": "none", "color": "#C9C1B6", "parts": ["Monks fight bare-handed"], "reserve": "Monks fight bare-handed"},
       "vein_pick": {"_about": "Ore vein broken without a pickaxe", "icon": "none", "color": "#C9C1B6", "parts": ["You need a pickaxe"], "reserve": "You need a pickaxe"},
       "vein_iron": {"_about": "Ore vein broken with too soft a pickaxe", "icon": "none", "color": "#C9C1B6", "parts": ["You need an iron pickaxe"], "reserve": "You need an iron pickaxe"},
       "marsh_quake": {

@@ -1,5 +1,5 @@
 {
- "name": "wood_staff",
+ "name": "wood_staff", "first": 0.62,
  "source": "No art of it exists; the project's own design. A crooked branch curling round a green sap stone, bound with leather.",
  "grip": [0, 42],
  "palettes": {"wood": "@wood", "wrap": "@leather", "gem": "@emerald", "leaf": "@emerald"},

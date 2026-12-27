@@ -1,0 +1,20 @@
+{
+ "values": [
+  "minecraft:item",
+  "minecraft:experience_orb",
+  "minecraft:item_display",
+  "minecraft:text_display",
+  "minecraft:block_display",
+  "minecraft:interaction",
+  "minecraft:marker",
+  "minecraft:armor_stand",
+  "minecraft:mannequin",
+  "minecraft:villager",
+  "minecraft:item_frame",
+  "minecraft:glow_item_frame",
+  "minecraft:painting",
+  "minecraft:wolf",
+  "minecraft:cat",
+  "minecraft:horse"
+ ]
+}

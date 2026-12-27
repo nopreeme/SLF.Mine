@@ -182,7 +182,7 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/talk/7eea833f2024_0.png",
+   "file": "slf:font/talk/8f34af3c553c_0.png",
    "height": 94,
    "ascent": 33,
    "chars": [
@@ -191,7 +191,7 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/talk/7eea833f2024_1.png",
+   "file": "slf:font/talk/8f34af3c553c_1.png",
    "height": 94,
    "ascent": 33,
    "chars": [
@@ -200,7 +200,7 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/talk/229679a7f381_0.png",
+   "file": "slf:font/talk/7eea833f2024_0.png",
    "height": 94,
    "ascent": 33,
    "chars": [
@@ -209,7 +209,7 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/talk/229679a7f381_1.png",
+   "file": "slf:font/talk/7eea833f2024_1.png",
    "height": 94,
    "ascent": 33,
    "chars": [
@@ -218,7 +218,7 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/talk/2255ed39f890_0.png",
+   "file": "slf:font/talk/229679a7f381_0.png",
    "height": 94,
    "ascent": 33,
    "chars": [
@@ -227,7 +227,7 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/talk/2255ed39f890_1.png",
+   "file": "slf:font/talk/229679a7f381_1.png",
    "height": 94,
    "ascent": 33,
    "chars": [
@@ -236,7 +236,7 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/talk/82d3bdac01cb_0.png",
+   "file": "slf:font/talk/2255ed39f890_0.png",
    "height": 94,
    "ascent": 33,
    "chars": [
@@ -245,7 +245,7 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/talk/82d3bdac01cb_1.png",
+   "file": "slf:font/talk/2255ed39f890_1.png",
    "height": 94,
    "ascent": 33,
    "chars": [
@@ -254,7 +254,7 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/talk/e2668f7fe283_0.png",
+   "file": "slf:font/talk/82d3bdac01cb_0.png",
    "height": 94,
    "ascent": 33,
    "chars": [
@@ -263,11 +263,29 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/talk/e2668f7fe283_1.png",
+   "file": "slf:font/talk/82d3bdac01cb_1.png",
    "height": 94,
    "ascent": 33,
    "chars": [
     "\ue11d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/e2668f7fe283_0.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue11e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/talk/e2668f7fe283_1.png",
+   "height": 94,
+   "ascent": 33,
+   "chars": [
+    "\ue11f"
    ]
   }
  ]

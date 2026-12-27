@@ -4,6 +4,7 @@
     "slf:talk/load",
     "slf:ui/load",
     "slf:menu/load",
-    "slf:ore/load"
+    "slf:ore/load",
+    "slf:fist/load"
   ]
 }

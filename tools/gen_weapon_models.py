@@ -7,7 +7,7 @@ have an item definition of their own ("slf:<name>"). The 3D weapons pack (weapon
 
 Run: python tools/gen_weapon_models.py
 """
-import json
+import json, sys
 from pathlib import Path
 from PIL import Image
 from png_out import save_png
@@ -18,8 +18,10 @@ RP, BAKED = ROOT / "resource_pack" / "assets", ROOT / "tools" / "ref_models" / "
 CMD = {"wethermon_katana": "wethermon_katana", "crescent_blade": "crescent_blade", "gilta_brille": "gilta_brille", "rust_saber": "rust_saber",
        "whalelore_goldsheen": "whalelore", "whalelore_netherlight": "whalelore_twin", "mercenary_twin_blades_v1": "mercenary_blade",
        "togetsu_waxing": "togetsu", "togetsu_waning": "togetsu_twin"}
-ITEMS = {"redcap_axe": "redcap_axe", "iron_dagger": "iron_dagger", "vorpal_chopper": "vorpal_chopper",
+ITEMS = {"redcap_axe": "redcap_axe", "vorpal_chopper": "vorpal_chopper",
+         **{n: n for n in ("iron_dagger", "iron_sword", "iron_hammer", "wood_staff", "wood_shield", "fossil_rod", "marsh_dagger")},       # what Secondil's forgemaster sells and makes
          **{f"{n}_pickaxe": f"{n}_pickaxe" for n in ("miner", "reinforced", "silver", "marshcoffin")}}
+SHIELDS = ("wood_shield",)                    # held differently while blocking
 FLAT = ["gui", "ground", "fixed", "on_shelf"]
 
 
@@ -29,7 +31,8 @@ def write(path, obj):
 
 def look(name):
     model = lambda n: {"type": "minecraft:model", "model": f"slf:item/{n}"}
-    return {"type": "minecraft:select", "property": "minecraft:display_context", "cases": [{"when": FLAT, "model": model(f"{name}_icon")}], "fallback": model(name)}
+    held = {"type": "minecraft:condition", "property": "minecraft:using_item", "on_true": model(f"{name}_blocking"), "on_false": model(name)} if name in SHIELDS else model(name)
+    return {"type": "minecraft:select", "property": "minecraft:display_context", "cases": [{"when": FLAT, "model": model(f"{name}_icon")}], "fallback": held}
 
 
 def main():
@@ -40,6 +43,11 @@ def main():
         write(mod / f"{name}_icon.json", {"parent": "minecraft:item/handheld", "textures": {"layer0": f"slf:item/{name}_icon"}})
         save_png(Image.open(BAKED / f"{art}.png").convert("RGBA"), tex / f"{name}.png")
         save_png(Image.open(BAKED / f"{art}_icon.png").convert("RGBA"), tex / f"{name}_icon.png")
+    for name in SHIELDS:                                                   # put where the vanilla shield is, by the weapons pack's own code
+        sys.path.insert(0, str(ROOT / "weapons" / "tools")); import java_build
+        m, blocking = java_build.baked_shield(json.loads((mod / f"{name}.json").read_text(encoding="utf-8")), BAKED / f"{name}.png")
+        (mod / f"{name}.json").write_text(json.dumps(m, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+        write(mod / f"{name}_blocking.json", {"parent": f"slf:item/{name}", "display": blocking})
     for name in ITEMS: write(RP / "slf" / "items" / f"{name}.json", {"model": look(name)})
     for f in sorted((RP / "minecraft" / "items").glob("*_sword.json")):
         d = json.loads(f.read_text(encoding="utf-8")); before = json.dumps(d)

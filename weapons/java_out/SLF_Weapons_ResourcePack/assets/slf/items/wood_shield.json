@@ -16,11 +16,11 @@
    "property": "minecraft:using_item",
    "on_true": {
     "type": "minecraft:model",
-    "model": "slf:item/wood_shield_blocking"
+    "model": "slf:item/weapon_wood_shield_blocking"
    },
    "on_false": {
     "type": "minecraft:model",
-    "model": "slf:item/wood_shield"
+    "model": "slf:item/weapon_wood_shield"
    }
   }
  }
