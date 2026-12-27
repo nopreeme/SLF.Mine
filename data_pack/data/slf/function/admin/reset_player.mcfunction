@@ -52,6 +52,7 @@ function slf:fist/forget
 tag @s remove slf.skill.spirit_fist
 tag @s remove slf.skill.dark_overstrike
 tag @s remove slf.skill.daybreak
+tag @s remove slf.skill.baby_blue_smash
 tag @s remove slf.skill.power_slash
 tag @s remove slf.skill.sword_of_rough_waves
 tag @s remove slf.skill.spin_slash

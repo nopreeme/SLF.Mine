@@ -80,3 +80,6 @@ execute if entity @s[tag=slf.fx_fist_overstrike_1] run return run function slf:f
 execute if entity @s[tag=slf.fx_fist_overstrike_2] run return run function slf:fx/fist_overstrike/2
 execute if entity @s[tag=slf.fx_fist_overstrike_3] run return run function slf:fx/fist_overstrike/3
 execute if entity @s[tag=slf.fx_fist_daybreak_0] run return run function slf:fx/fist_daybreak/0
+execute if entity @s[tag=slf.fx_fist_smash_0] run return run function slf:fx/fist_smash/0
+execute if entity @s[tag=slf.fx_fist_smash_air_0] run return run function slf:fx/fist_smash_air/0
+execute if entity @s[tag=slf.fx_fist_smash_air_1] run return run function slf:fx/fist_smash_air/1

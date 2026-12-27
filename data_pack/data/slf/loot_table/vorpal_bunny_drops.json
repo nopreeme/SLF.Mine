@@ -42,7 +42,25 @@
               "function": "minecraft:set_components",
               "components": {
                 "minecraft:item_model": "slf:vorpal_chopper",
-                "minecraft:item_name": "Vorpal Choppers",
+                "minecraft:item_name": {
+                  "text": "Vorpal Chopper",
+                  "color": "#55AAFF",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": "What the Vorpal Bunnies carry. One for each hand.",
+                    "color": "gray",
+                    "italic": true
+                  }
+                ],
+                "minecraft:tooltip_style": "slf:rare",
                 "minecraft:attribute_modifiers": [
                   {
                     "type": "minecraft:attack_damage",
@@ -59,13 +77,18 @@
                     "slot": "mainhand"
                   }
                 ],
+                "minecraft:max_damage": 700,
                 "minecraft:custom_data": {
                   "slf": {
                     "weapon": "vorpal_chopper",
-                    "pair": "vorpal_chopper"
+                    "rarity": "rare"
                   }
                 }
               }
+            },
+            {
+              "function": "minecraft:set_count",
+              "count": 2
             }
           ]
         }

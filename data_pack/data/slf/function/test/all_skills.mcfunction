@@ -5,6 +5,7 @@ tag @s add slf.skill.after_all_unyo
 tag @s add slf.skill.analyze_legacy
 tag @s add slf.skill.assassin_pierce
 tag @s add slf.skill.asura_kagura
+tag @s add slf.skill.baby_blue_smash
 tag @s add slf.skill.big_tantrum
 tag @s add slf.skill.blaze_shot
 tag @s add slf.skill.bradion
@@ -90,4 +91,4 @@ tag @s add slf.skill.tsujizanri
 tag @s add slf.skill.unbreakable
 tag @s add slf.skill.wisdoms_divine_eye
 tag @s add slf.skill.zanzui_flying_blade_leg
-tellraw @s ["",{"text":"[SLF Test] ","color":"gold"},{"text":"Learned all 91 skills.","color":"yellow"}]
+tellraw @s ["",{"text":"[SLF Test] ","color":"gold"},{"text":"Learned all 92 skills.","color":"yellow"}]

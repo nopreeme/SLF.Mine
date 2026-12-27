@@ -20,7 +20,7 @@ def world(piece, out, keep=None):
     for (x, z), raw in piece.regions().items(): (r / f"r.{x}.{z}.mca").write_bytes(raw)
     old = H.PROPERTIES; H.PROPERTIES = old + "level-type=minecraft:flat\ngenerate-structures=false\ngenerator-settings=" + json.dumps(FLAT) + "\n"; x0, z0, x1, z1 = piece.box
     try:
-        with H.LiveServer({"SLF": M.ROOT / "data_pack", "SLF_Weapons": M.WEAPONS / "SLF_Weapons_Datapack"}, keep_world=True) as S:
+        with H.LiveServer({"SLF": M.ROOT / "data_pack"}, keep_world=True) as S:
             for g in RULES:
                 a = S.cmd("gamerule minecraft:" + g); assert "now set to" in a or "already" in a.lower() or g.split()[1] in a, a
             y = L.TOWN + 1; sx, sz = (-8, 14) if piece.people else ((x0 + x1) // 2, (z0 + z1) // 2)

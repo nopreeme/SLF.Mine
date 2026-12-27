@@ -2,7 +2,7 @@
 
     SLF_JAVA=<java 25> SLF_MC_SERVER_DIR=<folder with server.jar> python tools/make_test_world.py [out.zip]
 
-Unzip it into .minecraft/saves. The data packs are inside, and so are the resource packs (the world's resourcepacks/resources.zip, which
+Unzip it into .minecraft/saves. The data pack is inside, and so is the resource pack (the world's resourcepacks/resources.zip, which
 the game loads with the world), so nothing else has to be installed. Creative, commands allowed, always noon, no natural mobs, items kept on death.
 It starts the server of tests/live (see tests/live/README.md for what that needs), builds the world there and packs what the server saved.
 """
@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT / "tests" / "live"))
 import harness  # noqa: E402
 
-NAME = "SLF.Mine Test World"; WEAPONS = ROOT / "weapons" / "java_out"
+NAME = "SLF.Mine Test World"
 RULES = ("spawn_mobs false", "advance_time false", "advance_weather false", "keep_inventory true", "mob_griefing false", "spawn_wandering_traders false", "spawn_phantoms false", "raids false", "respawn_radius 0")
 
 
@@ -22,9 +22,9 @@ def pack(z, folder, base=""):
 
 
 def resources():
-    """Both resource packs as one; where both have a file, the weapons pack's counts, as it lies on top."""
+    """The resource pack, zipped."""
     files = {}
-    for d in (ROOT / "resource_pack", WEAPONS / "SLF_Weapons_ResourcePack"):
+    for d in (ROOT / "resource_pack",):
         for f in sorted(d.rglob("*")):
             n = f.relative_to(d).as_posix()
             if f.is_file() and (n.startswith("assets/") or n not in files): files[n] = f
@@ -48,7 +48,7 @@ def main():
     harness.PROPERTIES = harness.PROPERTIES.replace("view-distance=3", "view-distance=5") + "level-type=minecraft:flat\ngenerate-structures=false\n"
     shutil.rmtree(world, ignore_errors=True); passed = lambda S, q: "passed" in S.cmd("execute " + q)
     try:
-        with harness.LiveServer({"SLF": ROOT / "data_pack", "SLF_Weapons": WEAPONS / "SLF_Weapons_Datapack"}, keep_world=True) as S:
+        with harness.LiveServer({"SLF": ROOT / "data_pack"}, keep_world=True) as S:
             for r in RULES:
                 a = S.cmd("gamerule minecraft:" + r); assert "now set to" in a or "already" in a.lower() or r.split()[1] in a, a
             for q in ("time set noon", "weather clear", "defaultgamemode creative", f"gamemode creative {S.player}", f"tp {S.player} 0.5 -60 0.5", "setworldspawn 0 -60 0 180 0"): print(S.cmd(q))

@@ -238,7 +238,7 @@ def spear() -> None:
     g.cmd("kill @e[tag=slf.scene]")
 
 
-HELD = ("weapons/give/togetsu", "give/ravenous_serpent_spear", "give/goblin_hand_axe")
+HELD = ("give/togetsu_waxing", "give/ravenous_serpent_spear", "give/goblin_hand_axe")
 
 
 def held() -> None:

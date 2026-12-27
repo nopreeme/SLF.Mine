@@ -114,6 +114,7 @@ HANDWRITTEN = {
     "bradion": "Haste I–II while sprinting",
     "spirit_fist": "Call Red or Black onto your fists, or both for Flame Crimson (status window, or sneak twice quickly with empty hands)",
     "dark_overstrike": "Spirit Fist of three colours: one enormous blow, then you are worn out",
+    "baby_blue_smash": "Spirit Fist of three colours: a leaping finisher, one punch that lands far harder from the air",
     "daybreak": "Spirit Fist of three colours: punch an arrow or another shot as it reaches you and it flies back at whoever sent it",
 }
 NAMES = {"armor": "armour", "armor_toughness": "armour toughness", "attack_damage": "attack damage", "attack_knockback": "attack knockback",

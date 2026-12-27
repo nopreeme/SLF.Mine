@@ -195,7 +195,7 @@
       "kind": "Quest",
       "quest": "Clearing the Outskirts",
       "objective": "Defeat 5 Goblins.",
-      "reward": "100 EXP, Starter Iron Dagger, 20 Mahni",
+      "reward": "100 EXP, Iron Dagger, 20 Mahni",
       "buttons": [
         {
           "label": "Accept",
@@ -542,7 +542,7 @@
     "guardian": {"npc": "guard_captain", "quest": "The Rampant Forest Guardian", "reward": "+300 EXP, +100 Mahni, Devourer's Scale, Python White Hair"},
     "herd": {"npc": "farmer", "quest": "The Missing Herd", "reward": "+120 EXP, +30 Mahni, Fresh Milk Bundle"},
     "miner": {"npc": "garren", "quest": "The Missing Miner", "reward": "+300 EXP, +100 Mahni, Iron Pickaxe (Reinforced), Tomic's Journal"},
-    "outskirts": {"npc": "guard_captain", "quest": "Clearing the Outskirts", "reward": "+100 EXP, +20 Mahni, Starter Iron Dagger"},
+    "outskirts": {"npc": "guard_captain", "quest": "Clearing the Outskirts", "reward": "+100 EXP, +20 Mahni, Iron Dagger"},
     "reeds": {"npc": "halvor", "quest": "Red Hoods in the Reeds", "reward": "+400 EXP, +125 Mahni, Redcap Iron Axe; keep the Unknown Sigil Banner"},
     "serpent": {"npc": "guard_captain", "quest": "The Serpent's Shadow", "reward": "+50 EXP"},
     "thirdrema": {"npc": "garren", "quest": "Path to Thirdrema", "reward": "+500 EXP, +200 Mahni, Garren's Plated Vambraces, the road to Thirdrema"},
