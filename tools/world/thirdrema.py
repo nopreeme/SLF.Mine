@@ -27,8 +27,8 @@ GATES = {"iron": (89, 142, "n", ("To the", "Iron Ruin of", "the Divinity")), "gr
 PASS = 30                                                      # the level from which the guards let someone into the Upper Tier
 
 SANDY = (("slf:city_wall_bricks", 1),); PALE = (("slf:pale_paving", 80), ("calcite", 8), ("polished_diorite", 12)); WHITE = (("slf:white_town_bricks", 86), ("quartz_bricks", 14))
-MAIN = (("slf:pale_paving", 78), ("polished_diorite", 12), ("smooth_stone", 10)); SETTS = (("slf:grey_setts", 76), ("tuff_bricks", 16), ("andesite", 8)); KERB = (("smooth_stone", 60), ("slf:pale_paving", 40))
-LOWER = ("t_cream", "t_cream", "t_grey", "t_red", "t_grid", "t_grid", "t_ochre", "t_ochre", "t_warmgrid", "t_maroon", "t_blue"); UPPER = ("t_white", "t_white", "t_white", "t_white", "t_white", "t_whiteblue", "t_cream", "t_cream", "t_teal")
+MAIN = (("slf:pale_paving", 1),); SETTS = (("slf:street_bricks", 1),); KERB = (("smooth_stone", 1),)
+LOWER = ("t_cream", "t_red", "t_grey", "t_red", "t_sage", "t_rose", "t_ochre", "t_ochre", "t_sage", "t_maroon", "t_blue"); UPPER = ("t_white", "t_white", "t_white", "t_white", "t_white", "t_whiteblue", "t_cream", "t_cream", "t_teal")
 
 
 def bow(v): return 14 * (np.asarray(v, float) / 130) ** 2
@@ -72,7 +72,7 @@ def plots():
                 while v < 140:
                     w = r.choice((7, 9, 9, 11) if not up else (9, 11, 11)); d = r.choice((9, 9, 11) if row < 2 else (9,)); c = side * (v + w // 2); a = lot(q, c, way, w, d)
                     if not fits(a, (e, f)): v += 1; continue
-                    n = r.choice((2, 2, 3, 3) if not up else (3, 3, 4)); lots.append(a); out.append((round(q + float(bow(c))), c, way, w, d, n, r.choice(UPPER if up else LOWER), dict(gable_front=r.random() < 0.6, chimney=r.random() < 0.6), f"{k}/{row}/{c}")); run += 1; v += w + (1 if run % 4 else 4)
+                    n = r.choice((2, 2, 3, 3) if not up else (3, 3, 4)); lots.append(a); out.append((round(q + float(bow(c))), c, way, w, d, n, r.choice(UPPER if up else LOWER), dict(gable_front=r.random() < 0.22, chimney=r.random() < 0.6), f"{k}/{row}/{c}")); run += 1; v += w + (1 if run % 4 else 4)
     plots.done = out; return out
 plots.done = None
 
@@ -110,20 +110,20 @@ def shape(p):
     F["mountain"][s | inside & near] = 0; F["forest"][inside & near] = -50; high = s & (ramp > 0.12); F["forest"][high] = np.maximum(F["forest"][high], (22 + 40 * n)[high]); F["cliff"] = np.where(near, ramp, 0)
 
 
-CLIFF = ("stone", "andesite", "stone", "dripstone_block", "tuff", "stone", "smooth_sandstone", "andesite", "dripstone_block", "calcite", "stone", "granite")
+CLIFF = ("tuff", "stone", "andesite", "stone", "stone", "andesite", "stone", "andesite", "stone", "dripstone_block", "smooth_sandstone", "stone")
 
 
 def ground(p):
     c, h = p.c, p.h; low = np.minimum.reduce([np.roll(h, s, a) for s in (-1, 1) for a in (0, 1)]); k, i = np.nonzero((p.F["cliff"] > 0) & (h - low > 1)); x, z = p.gx[k, i], p.gz[k, i]; ids = np.array([c.id(n) for n in CLIFF]); green = np.array([c.id("moss_block"), c.id("grass_block[snowy=false]")])        # the cliffs: slanting bands of grey and tan, moss on the ledges
     for y in range(int(FRONT) - 4, int(h.max()) + 1):
         s = (y <= h[k, i]) & (y >= low[k, i] - 1)
-        if s.any(): X, Z = x[s], z[s]; v = noise(X + 0.6 * y, Z * 0.8 + 2.2 * y, 17, 306, 3) + 0.5 * noise(X, Z, 60, 307); g = noise(X + 9 * (y // 5), Z - 7 * (y // 5), 6, 308, 2) > 0.42; c.a[y - c.LOW, k[s], i[s]] = np.where(g, green[0], ids[np.clip((v + 1.2) / 2.4 * len(ids), 0, len(ids) - 1).astype(int)])
+        if s.any(): X, Z = x[s], z[s]; v = noise(X + 0.6 * y, Z * 0.8 + 2.2 * y, 17, 306, 3) + 0.5 * noise(X, Z, 60, 307); g = noise(X + 1.7 * y, Z - 1.3 * y, 7, 308, 3) + 0.35 * noise(X + 5 * y, Z + 3 * y, 2, 310) > 0.4; c.a[y - c.LOW, k[s], i[s]] = np.where(g, green[0], ids[np.clip((v + 1.2) / 2.4 * len(ids), 0, len(ids) - 1).astype(int)])
     s = np.s_[max(GZ - 150 - p.box[1], 0):GZ + 151 - p.box[1], max(GX - END - 4 - p.box[0], 0):GX + 14 - p.box[0]]; u, v = local(p.gx[s], p.gz[s]); q = u - bow(v); d = depth(u, v); lane = np.zeros(q.shape, bool); a = np.abs(v)
     for lo, hi in STREETS: lane |= (q > lo) & (q < hi + 0.4 * noise(u, v, 7, 303)) & (d > 4)
     for w in LANES: lane |= (np.abs(v - w) < 2.6) & (q > 3) & (q < EDGES[2]) & (d > 4)
     for U, V, way, *_ in [q for q in plots() if q[2] in "ew"]: k = 1 if way == "e" else -1; lane |= ((U - u) * k > 0) & ((U - u) * k < 4) & (np.abs(v - V) < 1.6)
     for U, V, way, _ in GATES.values(): lane |= (np.abs(u - U) < 5) & (np.abs(v - V) < 13) & (d > 0)
-    kerb = np.logical_or.reduce([((q > lo) & (q < lo + 2) | (q > hi - 2) & (q < hi)) for lo, hi in STREETS]) & (d > 4) & ~(np.abs(np.abs(v) - 64) < 2.6); p.paint(s, lane & (d > 0), SETTS, 304, 3); p.paint(s, kerb, KERB, 309, 3); p.paint(s, (d > 0) & ((a < 6.6) & (q < EDGES[4]) | (a < 17) & (q < 25) & (q > 2) | (a < 20) & (q > 262) & (q < 272)) | (a < 5) & (u > -20) & (u <= 0), MAIN, 305, 3); p.free &= ~((p.F["cliff"] > 0) & (depth(*local(p.gx, p.gz)) > -7))
+    kerb = np.logical_or.reduce([((q > lo + 1) & (q < lo + 2) | (q > hi - 2) & (q < hi - 1)) for lo, hi in STREETS]) & (d > 4) & ~(np.abs(np.abs(v) - 64) < 2.6); p.paint(s, lane & (d > 0), SETTS, 304, 3); p.paint(s, kerb, KERB, 309, 3); p.paint(s, (d > 0) & ((a < 6.6) & (q < EDGES[4]) | (a < 17) & (q < 25) & (q > 2) | (a < 20) & (q > 262) & (q < 272)) | (a < 5) & (u > -20) & (u <= 0), MAIN, 305, 3); p.free &= ~((p.F["cliff"] > 0) & (depth(*local(p.gx, p.gz)) > -7))
 
 
 def keep(p): p.free &= depth(*local(p.gx, p.gz)) < -5; u, v = local(p.gx, p.gz); p.free &= ~((np.abs(v) < 22) & (u > -34) & (u < 1))
@@ -362,7 +362,7 @@ def build(p):
     for i, (q, v, way, colour, goods, sign) in enumerate(STALLS): B.stall(Frame(c, *_xz(q + float(bow(v)), v, int(level(q)) + 1), TURN[way]), colour, goods, i + 80, sign)
     u, v, way, w, d, *_ = next(q for q in plots() if q[-1] == "serpent"); f = Frame(c, *_xz(u, v, int(level(u - float(bow(v)))) + 1), TURN[way])       # the Serpent's Apple: its sign glows green and pink
     for x, y, s in ((2, 5, "verdant_froglight[axis=y]"), (3, 6, "verdant_froglight[axis=y]"), (4, 5, "verdant_froglight[axis=y]"), (3, 5, "pearlescent_froglight[axis=y]"), (3, 4, "verdant_froglight[axis=y]")): f.set(x, y, 1, s)
-    green(p, r)
+    green(p, r); p.displays += c.props
 
 
 STALLS = [(14, -12, "s", "red", ("melon", "pumpkin", "hay_block[axis=y]"), ["PRODUCE"]), (14, 12, "n", "orange", ("cake", "dried_kelp_block", "cake"), ["BREAD"]), (21, -12, "s", "blue", ("decorated_pot[facing=south]", "candle[candles=3]", "lantern"), ["WARES"]), (21, 12, "n", "green", ("potted_fern", "brown_mushroom", "potted_red_mushroom"), ["HERBS"])]

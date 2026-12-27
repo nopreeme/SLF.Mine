@@ -1758,11 +1758,11 @@ class Building(Base):
     def test_blocks_side_by_side_stay_as_they_are_and_drop_themselves(self):
         x, y, z = self.spot(); y += 6; put = {}
         for i, b in enumerate(blocks.BLOCKS):
-            for d in range(8): at = (x + i % 4 * 2 + d % 2, y + i // 4 * 2 + d // 2 % 2, z + 6 + d // 4); put[at] = b; S.cmd(f"execute positioned {at[0]} {at[1]} {at[2]} run function slf:block/set/{b}")
+            for d in range(8): at = (x + i % 8 * 2 + d % 2, y + i // 8 * 2 + d // 2 % 2, z + 6 + d // 4); put[at] = b; S.cmd(f"execute positioned {at[0]} {at[1]} {at[2]} run function slf:block/set/{b}")
         try:
             S.wait_ticks(4); self.assertEqual([(b, at) for at, b in put.items() if not self.is_ours(b, at)], [])
             for at, b in list(put.items())[::8]: self.assertIn(f"[{blocks.BLOCKS[b][0]}]", S.cmd(f"loot spawn {x} {y} {z} mine {at[0]} {at[1]} {at[2]} minecraft:iron_axe"))
-        finally: S.cmd(f"fill {x} {y} {z + 6} {x + 7} {y + 7} {z + 7} minecraft:air"); S.cmd("kill @e[type=minecraft:item]")
+        finally: S.cmd(f"fill {x} {y} {z + 6} {x + 15} {y + 9} {z + 7} minecraft:air"); S.cmd("kill @e[type=minecraft:item]")
 
     def test_the_item_becomes_the_block(self):
         x, y, z = self.spot(); at = (x, y + 1, z + 3); S.cmd(f"tp {S.player} {x}.5 {y} {z}.5 0 0"); S.wait_ticks(3); S.cmd(f"setblock {at[0]} {at[1]} {at[2]} minecraft:petrified_oak_slab[type=double]")

@@ -63,10 +63,13 @@ def people(S, piece):
         S.cmd("function slf:npc/upkeep"); x, y, z = (0, L.TOWN + 1, 0) if t == "firstia" else m.HEART; S.cmd(f"execute positioned {x} {y} {z} run function slf:area/set/{t}"); S.wait_ticks(10); S.cmd("forceload remove all")
     marks = [("wanderer/set_firstia_inn", (-14, L.TOWN + 1, -22, 0))] * ("firstia" in piece.towns) + [(MARKS[k], piece.marks[k]) for k in MARKS if k in piece.marks]
     for f, (x, y, z, yaw) in marks: S.cmd(f"forceload add {x} {z}"); wait(S, x, z, x, z); S.cmd(f'summon minecraft:marker {x + 0.5} {y} {z + 0.5} {{Tags:["slf.world_mark"],Rotation:[{yaw}f,0f]}}'); S.cmd(f"execute as @e[tag=slf.world_mark] at @s run function slf:{f}"); S.cmd("kill @e[tag=slf.world_mark]"); S.wait_ticks(10)
-    if piece.displays:                                         # the bridge's ropes
-        x = [int(d[0]) for d in piece.displays]; z = [int(d[2]) for d in piece.displays]; q = (min(x) - 1, min(z) - 1, max(x) + 1, max(z) + 1); S.cmd("forceload add " + " ".join(map(str, q))); wait(S, *q)
-        for x, y, z, tag in piece.displays: S.cmd(f"summon minecraft:block_display {x} {y} {z} {tag}")
-        print("ropes:", len(piece.displays), S.cmd("execute if entity @e[tag=slf.world_part]"))
+    if piece.displays:                                         # the ropes of the bridge, lamps, signs and flower crates
+        near = {}
+        for d in piece.displays: near.setdefault((int(d[0]) // 128, int(d[2]) // 128), []).append(d)
+        for part in near.values():
+            x = [int(d[0]) for d in part]; z = [int(d[2]) for d in part]; q = (min(x) - 1, min(z) - 1, max(x) + 1, max(z) + 1); S.cmd("forceload add " + " ".join(map(str, q))); wait(S, *q)
+            for x, y, z, tag, *kind in part: S.cmd(f"summon minecraft:{kind[0] if kind else 'block_display'} {x} {y} {z} {tag}")
+            S.wait_ticks(5); print("ropes and street furniture:", len(part), S.cmd("execute if entity @e[tag=slf.world_part]")); S.cmd("forceload remove all")
     ore = [v for v in piece.veins if (M.ROOT / f"data_pack/data/slf/function/ore/place/{v[0]}.mcfunction").exists()]
     for n in range(0, len(ore), 100):                          # the ore veins (the pack's own: slf:ore/place/*)
         for _, x, y, z in ore[n:n + 100]: S.cmd(f"forceload add {x} {z}")

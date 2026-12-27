@@ -15,7 +15,7 @@ class Canvas:
     LOW, TALL = 48, 224                                        # y 48 to 271; below is rock, above is air
     def __init__(self, box):
         self.x0, self.z0, self.x1, self.z1 = box; assert not any(v % 16 for v in box), "whole chunks only"
-        self.a = np.zeros((self.TALL, self.z1 - self.z0, self.x1 - self.x0), np.uint16); self.names = ["minecraft:air"]; self.ids = {"air": 0}; self.ents = {}; self.settle = set()
+        self.a = np.zeros((self.TALL, self.z1 - self.z0, self.x1 - self.x0), np.uint16); self.names = ["minecraft:air"]; self.ids = {"air": 0}; self.ents = {}; self.settle = set(); self.props = []
     def id(self, s):
         if s not in self.ids: self.ids[s] = len(self.names); self.names.append("minecraft:" + s)
         return self.ids[s]

@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/door_top_right_open", "textures": {"bottom": "slf:block/town/arched_door_bottom", "top": "slf:block/town/arched_door_top"}}

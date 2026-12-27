@@ -18,7 +18,7 @@ ITEM_DEFS = ROOT / "resource_pack" / "assets" / "minecraft" / "items"
 def items():
     out = []
     for f in sorted(ITEM_DEFS.glob("*.json")):
-        for c in json.loads(f.read_text(encoding="utf-8"))["model"]["cases"]:
+        for c in json.loads(f.read_text(encoding="utf-8"))["model"].get("cases", []):
             for w in (c["when"] if isinstance(c["when"], list) else [c["when"]]): out.append((f.stem, w[4:]))
     return out
 

@@ -1,0 +1,148 @@
+"""Doors, wall lamps, signs, awnings and flower crates for the house fronts of Thirdrema (tools/world/townhouse.py puts them up).
+
+    python tools/gen_town.py
+
+The two doors are the looks of the waxed oxidized and the waxed exposed copper door, which in the game look just like the ones without wax: they open by hand.
+The rest are models an item display shows (slf:town/<name>), 16 units to a block: the block in front of the wall, with the wall at z = 0.
+"""
+from __future__ import annotations
+import json, sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+TOOLS = Path(__file__).resolve().parent; ROOT = TOOLS.parent
+sys.path.insert(0, str(TOOLS))
+import block_art as A  # noqa: E402
+from png_out import save_png  # noqa: E402
+
+RP = ROOT / "resource_pack" / "assets"; N = 32
+DOORS = {"waxed_oxidized_copper_door": ("green_door", "Green Town Door"), "waxed_exposed_copper_door": ("arched_door", "Arched Town Door")}
+IRON = A.pal("#15161b", "#24262d", "#363a43", "#4d525d", "#6a707c"); LAMP = A.pal("#9ab4b8", "#bcd6d6", "#d9ecea", "#f0faf6", "#ffffff"); CRATE = A.pal("#33230f", "#4c3619", "#694c26", "#866336", "#a17c49"); LEAF = A.pal("#1d4a2a", "#2c6a3a", "#3d8a4a", "#58a85c", "#83c874")
+RIM = A.pal("#6f6a62", "#8b867c", "#a5a095", "#bdb8ac", "#d2cdc0"); CLOTH = {"red": A.pal("#7a2230", "#9c3040", "#bd4553", "#d46a70", "#e59290"), "green": A.pal("#1f4a38", "#2d6a4f", "#418a69", "#64a987", "#92c8aa")}
+INK = {".": None, "k": "#33343c", "r": "#a83238", "g": "#3a8a58", "b": "#3f6ea8", "y": "#d9a93c", "w": "#8a94a4", "n": "#7a5230", "p": "#8a5bb0"}
+ICONS = {                                                      # eleven dots a side
+    "petal": "rrr.....www|rrrrr.wwwww|rrrrr.wwwww|.rrrr.wwww.|.rrrr.wwww.|...........|.wwww.rrrr.|.wwww.rrrr.|wwwww.rrrrr|wwwww.rrrrr|www.....rrr",
+    "bed": "...........|...........|n..........|n..........|nwww.......|nwwwrrrrrr.|nrrrrrrrrrn|nrrrrrrrrrn|nnnnnnnnnnn|n.........n|n.........n",
+    "map": "nnn.....nnn|nyynnnnnyyn|nyyyyyyyyyn|nyygyyyyryn|nyggyyyyyyn|nygyyybbyyn|nyyyybbbyyn|nyyyyybyyyn|nyyyyyyyyyn|nyynnnnnyyn|nnn.....nnn",
+    "potion": "....nnn....|....nnn....|....w.w....|....w.w....|...w...w...|..w.....w..|.wpppppppw.|.wpppppppw.|.wpppppppw.|..wpppppw..|...wwwww...",
+    "shield": "kkkkkkkkkkk|kbbbbybbbbk|kbbbbybbbbk|kbbbbybbbbk|kyyyyyyyyyk|kbbbbybbbbk|kbbbbybbbbk|.kbbbybbbk.|..kbbybbk..|...kbybk...|....kkk....",
+    "apple": "......gg...|.....ggg...|.....n.....|..rrrnrrr..|.rrrrrrrrr.|.r.rrrrrrr.|.r.rrrrrrr.|.rrrrrrrrr.|.rrrrrrrrr.|..rrrrrrr..|...rr.rr...",
+    "sword": ".........ww|........www|.......www.|......www..|.....www...|.n..www....|.nnwww.....|..nnw......|..nnn......|.nn.nn.....|nn.........",
+    "helmet": "....rrr....|...rrrrr...|..wwwrwww..|.wwwwwwwww.|.wwwwwwwww.|.wkkkwkkkw.|.wwwwwwwww.|.wwwkwkwww.|.www...www.|.ww.....ww.|...........",
+    "flower": "....ppp....|...ppppp...|.pp.pyp.pp.|ppppyyypppp|.pp.pyp.pp.|...ppppp...|....pgp....|.gg..g..gg.|..gg.g.gg..|...ggggg...|.....g.....",
+    "cup": "...w..w....|....w..w...|...w..w....|...........|.kkkkkkkk..|.knnnnnnkkk|.kwwwwwwk.k|.kwwwwwwkkk|..kwwwwk...|...kkkk....|.kkkkkkkk..",
+    "gem": "...........|...........|..bbbbbbb..|.bwbwwwbwb.|bbbbbbbbbbb|.bbwbbbwbb.|..bbwbwbb..|...bbwbb...|....bbb....|.....b.....|...........",
+    "notice": "wwwwwwwwww.|...........|wwwwwwwwwww|...........|www...r.r..|w.w..rrrrr.|www...rrr..|.......r...|...........|..gggggggg.|..........."}
+
+
+def planks(p, seed=1):
+    y, x = np.mgrid[0:N, 0:N]; r = np.random.default_rng(seed); k = np.full((N, N), 2.0); k[:, x[0] % 8 == 0] = 0.4; k[:, x[0] % 8 == 1] = 3
+    for _ in range(12): a, b, c = r.integers(N), r.integers(4, 12), r.integers(N); k[(a + np.arange(b)) % N, c] -= 0.9
+    return A.paint(p, k)
+
+
+def green_door(top):
+    y, x = np.mgrid[0:N, 0:N]; k = np.full((N, N), 2.0); k[:, :1] = k[:, -1:] = 0; k[:, 1] = 3.4; k[:, 30] = 1; out = A.paint(A.GREEN, k)
+    if top:
+        g = np.where((x + y) % 24 < 5, 3.4, 2.2); glass = A.paint(A.pal("#3c4a2a", "#58683a", "#7c8a4c", "#a3ac66", "#c9cf90"), g); m = (x > 5) & (x < 26) & (y > 4) & (y < 29); out[m] = glass[m]
+        for v in (12, 19): out[5:29, v] = A.CHALK[3]
+        for v in (12, 20): out[v, 6:26] = A.CHALK[3]
+        out[4, 5:27] = out[29, 5:27] = A.GREEN[0]; out[4:30, 5] = out[4:30, 26] = A.GREEN[0]; out[0] = A.GREEN[4]
+    else:
+        for a, b in ((3, 14), (17, 28)):
+            out[a:b, 5:27] = A.GREEN[1]; out[a, 5:27] = A.GREEN[0]; out[b, 5:27] = A.GREEN[4]; out[a + 2:b - 1, 7:25] = A.GREEN[3]; out[a + 2, 7:25] = A.GREEN[4]
+        out[1:4, 26:30] = A.OCHRE[3]; out[31] = A.GREEN[0]
+    return out
+
+
+def arched_door(top):
+    y, x = np.mgrid[0:N, 0:N]; out = planks(A.OAK, 4)
+    for v in ((22, 25) if top else (8, 11)): out[v:v + 3, 2:30] = IRON[2]; out[v, 2:30] = IRON[4]
+    if not top: out[2:6, 25:28] = A.OCHRE[3]; out[3:5, 26] = A.OCHRE[0]
+    if top:
+        q = np.hypot(x - 15.5, y - 16); out[(q > 13.5) & (y < 16)] = A.OAK[0]; out[(q > 15.5) & (y < 16)] = RIM[2]; out[(q > 15.5) & (q < 16.8) & (y < 16)] = RIM[3]
+    out[:, 0] = out[:, 31] = A.OAK[0]; return out
+
+
+def rgba(a, m=None): return Image.fromarray(np.dstack([a, np.full((N, N), 255, np.uint8) if m is None else m.astype(np.uint8) * 255]), "RGBA")
+
+
+def greens(colours, seed):
+    """Dense leaves with flowers, ragged along the top."""
+    r = np.random.default_rng(seed); k = np.full((N, N), 1.0); hole = np.zeros((N, N), bool)
+    for _ in range(150): x, y, v = r.integers(N), r.integers(N), r.choice((0, 1.6, 2.4, 3, 4)); k[y, x] = v; k[y, (x + 1) % N] = v; k[(y + 1) % N, x] = max(v - 1, 0)
+    out = A.paint(LEAF, k)
+    for x in range(N): hole[:r.integers(0, 5), x] = True
+    for i in range(16):
+        c = np.array([int(colours[i % len(colours)][j:j + 2], 16) for j in (1, 3, 5)]); x, y = r.integers(1, N - 3), r.integers(3, N - 6); out[y:y + 3, x:x + 3] = np.clip(c * 0.85, 0, 255); out[y:y + 2, x:x + 2] = c; hole[y:y + 3, x:x + 3] = False
+    return rgba(out, ~hole)
+
+
+def board(icon):
+    out = np.zeros((N, N, 3), np.uint8); out[:] = (232, 233, 230); out[:2] = out[-2:] = out[:, :2] = out[:, -2:] = A.CHALK[0]; out[2, 2:-2] = out[2:-2, 2] = (196, 199, 200)
+    for y, row in enumerate(ICONS[icon].split("|")):
+        for x, c in enumerate(row):
+            if INK[c]: out[5 + 2 * y:7 + 2 * y, 5 + 2 * x:7 + 2 * x] = [int(INK[c][i:i + 2], 16) for i in (1, 3, 5)]
+    return rgba(out)
+
+
+def awning(p):
+    y, x = np.mgrid[0:N, 0:N]; k = np.where(x % 16 < 8, 2.0, 3.4) - (y % 16 == 15) * 0.4; return rgba(A.paint(p, k))
+def scallop(p): y, x = np.mgrid[0:N, 0:N]; return rgba(A.paint(p, np.where(x % 16 < 8, 1.4, 3.0)), y < 7 + 4 * np.sin(np.pi * ((x % 8) + 0.5) / 8))
+
+
+def box(a, b, tex, uv=None, turn=None, faces="north east south west up down"):
+    """One cuboid; its picture goes on by place, so that what lies side by side fits together."""
+    a, b = list(map(float, a)), list(map(float, b)); clip = lambda *q: [min(16, max(0, v)) for v in q]
+    own = {"north": clip(16 - b[0], 16 - b[1], 16 - a[0], 16 - a[1]), "south": clip(a[0], 16 - b[1], b[0], 16 - a[1]), "west": clip(a[2], 16 - b[1], b[2], 16 - a[1]), "east": clip(16 - b[2], 16 - b[1], 16 - a[2], 16 - a[1]), "up": clip(a[0], a[2], b[0], b[2]), "down": clip(a[0], 16 - b[2], b[0], 16 - a[2])}
+    e = {"from": a, "to": b, "faces": {s: {"texture": f"#{tex}", "uv": (uv or {}).get(s, own[s])} for s in faces.split()}}
+    if turn: e["rotation"] = turn
+    return e
+
+
+ALL = "north east south west up".split(); FULL = {s: [0, 0, 16, 16] for s in ALL}
+def crate(x0, x1, y0, y1, z1, tex): return [box((x0, y0, 0.5), (x1, y1, z1), "crate", {s: [0, 0, 16, 2 * (y1 - y0)] for s in ("north", "south", "east", "west")})] + [box(a, b, tex, FULL) for a, b in (((x0 + 0.3, y1 - 1, 0.8), (x1 - 0.3, y1 + 5, z1 - 0.3)), ((x0 + 2, y1 + 2, 2), (x1 - 2, y1 + 7.5, z1 - 1.5)))]
+def slope(): return {"origin": [8, 15, 0], "axis": "x", "angle": 22.5}
+
+
+MODELS = {
+    "wall_lamp": ({"iron": "lamp_iron", "glass": "lamp_glass"}, [box((7, 5, 0), (9, 14, 0.8), "iron"), box((7.5, 12.4, 0.8), (8.5, 13.4, 6), "iron"), box((5.4, 10, 3.4), (10.6, 11.2, 8.6), "iron"), box((6.4, 11.2, 4.4), (9.6, 12.4, 7.6), "iron"), box((7.4, 12.4, 5.4), (8.6, 14.6, 6.6), "iron"), box((6, 4, 4), (10, 10, 8), "glass", FULL), box((5.6, 3, 3.6), (10.4, 4, 8.4), "iron"), box((7.2, 1.8, 5.2), (8.8, 3, 6.8), "iron")]),
+    "planter": ({"crate": "crate", "leaf": "greens_violet"}, crate(0.5, 15.5, 0, 7, 12, "leaf")), "planter_white": ({"crate": "crate", "leaf": "greens_white"}, crate(0.5, 15.5, 0, 7, 12, "leaf")), "window_box": ({"crate": "crate", "leaf": "greens_red"}, crate(-1, 17, 9, 13, 5.5, "leaf")),
+    **{f"awning_{c}": ({"cloth": f"awning_{c}", "edge": f"scallop_{c}"}, [box((0, 14.4, 0), (16, 15, 16), "cloth", FULL, slope()), box((0, 10, 15.9), (16, 14.5, 16), "edge", {"south": [0, 0, 16, 6], "north": [0, 0, 16, 6]}, slope(), "north south")]) for c in CLOTH},
+    **{f"sign_{i}": ({"iron": "lamp_iron", "icon": f"sign_{i}"}, [box((7.5, 14.2, 0), (8.5, 15.2, 15), "iron"), box((7.6, 12.5, 4), (8.4, 14.2, 4.6), "iron"), box((7.6, 12.5, 11.4), (8.4, 14.2, 12), "iron"), box((7.4, 0.5, 2), (8.6, 12.5, 14), "icon", {"east": [0, 0, 16, 16], "west": [0, 0, 16, 16], **{s: [0, 0, 1, 16] for s in ("north", "south")}, "up": [0, 0, 1, 16], "down": [0, 0, 1, 16]})]) for i in ICONS}}
+
+
+def dump(path, obj): path.parent.mkdir(parents=True, exist_ok=True); path.write_text(json.dumps(obj) + "\n", encoding="utf-8", newline="\n")
+
+
+def main():
+    T = RP / "slf" / "textures" / "block" / "town"; y, x = np.mgrid[0:N, 0:N]
+    lamp = A.paint(LAMP, np.where((x < 3) | (x > 28), 0, 3.4 - np.abs(y - 18) / 9)); lamp[(x < 2) | (x > 29) | (y < 2) | (y > 29)] = IRON[1]
+    art = {"lamp_iron": rgba(A.paint(IRON, 2 + 0.8 * np.sin(x * 1.7 + y))), "lamp_glass": rgba(lamp), "crate": rgba(np.transpose(planks(CRATE, 7), (1, 0, 2))), "greens_violet": greens(("#7a5ad0", "#9a7ae8", "#5a48b0"), 1), "greens_white": greens(("#f4f4ee", "#f0d860", "#ffffff"), 2), "greens_red": greens(("#e05038", "#f0c040", "#e88030", "#f4e070"), 3),
+           **{f"awning_{c}": awning(p) for c, p in CLOTH.items()}, **{f"scallop_{c}": scallop(p) for c, p in CLOTH.items()}, **{f"sign_{i}": board(i) for i in ICONS}}
+    for name, im in art.items(): save_png(im, T / f"{name}.png")
+    for name, (tex, els) in MODELS.items():
+        dump(RP / "slf" / "models" / "town" / f"{name}.json", {"textures": {**{k: f"slf:block/town/{v}" for k, v in tex.items()}, "particle": f"slf:block/town/{next(iter(tex.values()))}"}, "elements": els}); dump(RP / "slf" / "items" / "town" / f"{name}.json", {"model": {"type": "minecraft:model", "model": f"slf:town/{name}"}})
+    for door, (look, _) in DOORS.items():
+        draw = globals()[look]; halves = [rgba(draw(top)) for top in (True, False)]
+        for half, im in zip(("top", "bottom"), halves): save_png(im, T / f"{look}_{half}.png")
+        icon = Image.new("RGBA", (N, N)); [icon.paste(im.resize((16, 16), Image.NEAREST), (8, 16 * i)) for i, im in enumerate(halves)]; save_png(icon, RP / "slf" / "textures" / "item" / f"{look}.png")
+        V = {}
+        for i, facing in enumerate(("east", "south", "west", "north")):
+            for half, part in (("lower", "bottom"), ("upper", "top")):
+                for hinge in ("left", "right"):
+                    for is_open in (False, True):
+                        turn = (90 * i + ((90 if hinge == "left" else 270) if is_open else 0)) % 360; V[f"facing={facing},half={half},hinge={hinge},open={str(is_open).lower()}"] = {"model": f"slf:block/town/{look}_{part}_{hinge}" + ("_open" if is_open else ""), **({"y": turn} if turn else {})}
+        dump(RP / "minecraft" / "blockstates" / f"{door}.json", {"variants": V})
+        for part in ("bottom", "top"):
+            for hinge in ("left", "right"):
+                for o in ("", "_open"): dump(RP / "slf" / "models" / "block" / "town" / f"{look}_{part}_{hinge}{o}.json", {"parent": f"minecraft:block/door_{part}_{hinge}{o}", "textures": {"bottom": f"slf:block/town/{look}_bottom", "top": f"slf:block/town/{look}_top"}})
+        dump(RP / "slf" / "models" / "item" / f"{look}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"slf:item/{look}"}}); dump(RP / "minecraft" / "items" / f"{door}.json", {"model": {"type": "minecraft:model", "model": f"slf:item/{look}"}})
+    L = RP / "slf" / "lang" / "en_us.json"; words = json.loads(L.read_text(encoding="utf-8")); new = {**words, **{f"block.minecraft.{d}": n for d, (_, n) in DOORS.items()}}
+    if new != words: L.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    print(f"gen_town: {len(DOORS)} doors, {len(MODELS)} models")
+
+
+if __name__ == "__main__": main()

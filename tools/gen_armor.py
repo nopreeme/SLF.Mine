@@ -44,7 +44,7 @@ def wj(path, data):
 def set_case(base, when, model):
     """Point the base item's custom_model_data case for `when` at a different model (kept in place, same order)."""
     p = os.path.join(MC_ITEMS, f"{base}.json"); d = json.load(open(p, encoding="utf-8"))
-    for c in d["model"]["cases"]:
+    for c in d["model"].get("cases", []):
         if c["when"] == when or (isinstance(c["when"], list) and when in c["when"]): c["model"] = model
     with open(p, "w", encoding="utf-8", newline="\n") as f: f.write(json.dumps(d, indent=2) + "\n")
 

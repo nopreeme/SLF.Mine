@@ -624,7 +624,8 @@ The vein's rock is reinforced deepslate, which this pack makes minable and gives
 
 ### Building blocks and houses
 
-Nineteen blocks of our own, which you place and break like any other. Ordinary blocks keep their look.
+Thirty-eight blocks of our own, which you place and break like any other. Ordinary blocks keep their look, but for two: the *waxed*
+oxidized copper door is the Green Town Door, the *waxed* exposed one the Arched Town Door (without wax they look as ever).
 
 | For | `<block>` |
 |---|---|
@@ -632,6 +633,7 @@ Nineteen blocks of our own, which you place and break like any other. Ordinary b
 | Vysache's palace | `palace_boards`, `palace_wood`, `palace_roof_tiles`, `paper_window` |
 | Human towns | `orange_roof_tiles`, `warm_plaster`, `timbered_warm_plaster`, `grey_setts`, `grey_town_stone` |
 | City walls and gates | `city_wall_bricks`, `carved_capital` (head of a column), `dentil_moulding`, `carved_frieze` |
+| House fronts of Thirdrema | `sage_plaster`, `ochre_plaster`, `grey_plaster`, `rose_plaster`; with a beam: `cream_beam`, `rose_beam`, `sage_beam`, `ochre_beam`, `grey_beam`; `cream_post`, `rose_post`, `cream_braces`; windows, two blocks high: `oak_window_low`/`_high`, `white_window_low`/`_high`; `green_shutters`, `plum_shutters`; `street_bricks` |
 
 ```
 /function slf:block/give/<block>       a stack of it (slf:block/give_all: a stack of each)
@@ -644,7 +646,7 @@ A stonecutter makes the blocks too (bricks into roof tiles, terracotta into plas
 A building appears three blocks in front of you with its door towards you. **It replaces whatever stands there, and
 removing it leaves grass, not what was there before**, so try it on open ground first.
 
-They are spare looks of the two huge mushroom blocks, so three things to know: don't put ordinary mushroom blocks
+They are spare looks of the huge mushroom blocks and their stem, so three things to know: don't put ordinary mushroom blocks
 right next to them, don't push them with pistons, and don't copy them with `/clone` or a structure block by an odd
 number of blocks or turned (they would change their look). They are all full blocks; use ordinary stairs and slabs with them.
 
@@ -740,6 +742,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status line (`slf:player/hud`), notices, the HP / MP / STM bars (`slf:ui/*`) area banners (`slf:area/*`), mob health panels (`slf:ui/panel/*`), the LEVEL UP / CLASS CHANGE / boss-defeated banners and boss intro cards (`slf:ui/fanfare/*`, `slf:ui/boss_intro/*`), status-effect cards (`slf:ui/status/*`), the quest tracker (`slf:ui/track/*`), damage numbers (`slf:ui/dmg/*`) |
 | `tools/gen_npcs.py` | The people: skins, clothes, hair and what they carry, `slf:npc/body/*` and `slf:npc/place/*`, and what the townsfolk say. Their looks are in `tools/npc_looks.py`; the rabbits of Rabituza are in `tools/rabbit_npcs.py` |
 | `tools/gen_blocks.py` | The building blocks (`slf:block/*`): blockstates, models, items, drops and stonecutter recipes; their textures are drawn by `tools/block_art.py` |
+| `tools/gen_town.py` | Doors, wall lamps, signs, awnings and flower crates for the house fronts of Thirdrema (`slf:town/*`) |
 | `tools/gen_buildings.py` | The ready-made buildings (`slf:build/*`) and their roof models |
 | `tools/gen_palace.py` | The palace on the giant tree (`slf:build/palace`): its structure files, the roof model and Rabituza's biome; its textures are drawn by `tools/palace_art.py` |
 | `tools/gen_ore.py` | The ore veins: how they look, what they drop and how they grow back (`slf:ore/*`); drawings in `tools/ore_art.py` |

@@ -1,0 +1,67 @@
+"""The fronts of Thirdrema's houses, after the anime's streets: flat walls in changing colours, thin beams between the floors, tall framed windows close together,
+lamps, signs, flower crates and barrels along the street, small dormers in the roofs. houses.cottage builds the house, this dresses it."""
+from __future__ import annotations
+import random
+
+DARK, QUARTZ = "stripped_dark_oak_log[axis=y]", "quartz_pillar[axis=y]"
+STYLES = {                                                     # wall, post between the windows, beam over a floor, window, corner, lowest row
+    "t_cream": ("slf:cream_plaster", "slf:cream_post", "slf:cream_beam", "oak", None, None), "t_red": ("slf:cream_plaster", "slf:cream_post", "slf:cream_braces", "oak", None, None), "t_rose": ("slf:rose_plaster", "slf:rose_post", "slf:rose_beam", "oak", None, None),
+    "t_maroon": ("slf:rose_plaster", "slf:rose_post", "slf:rose_beam", "white", None, "slf:pale_paving"), "t_sage": ("slf:sage_plaster", None, "slf:sage_beam", "white", DARK, None), "t_ochre": ("slf:ochre_plaster", None, "slf:ochre_beam", "oak", DARK, "slf:white_town_bricks"),
+    "t_grey": ("slf:grey_plaster", None, "slf:grey_beam", "white", DARK, None), "t_stone": ("slf:city_wall_bricks", None, "smooth_quartz", "white", "slf:city_wall_bricks", None), "t_blue": ("slf:sage_plaster", None, "slf:sage_beam", "oak", DARK, "slf:white_town_bricks"),
+    "t_white": ("slf:white_town_bricks", None, "smooth_quartz", "white", QUARTZ, None), "t_whiteblue": ("slf:white_town_bricks", None, "slf:dentil_moulding", "white", QUARTZ, "slf:pale_paving"), "t_teal": ("slf:cream_plaster", None, "smooth_quartz", "white", QUARTZ, "slf:white_town_bricks")}
+ICON = {"INN": "bed", "GRAND INN": "bed", "MAPS": "map", "PHARMACISTS'": "potion", "GUARD": "shield", "The Serpent's": "apple", "WEAPONS": "sword", "ARMOUR": "helmet", "FLORIST": "flower", "CAFE": "cup", "JEWELLER": "gem", "ADVENTURERS'": "notice"}
+APART = {3: (0,), 4: (-2, 2), 5: (-3, 0, 3), 6: (-4, 0, 4), 7: (-5, 0, 5)}          # windows with a shutter on each side, by half the width
+
+
+def prop(f, x, y, z, name, scale=1.0, glow=False):
+    """One of tools/gen_town.py's models in the block in front of a wall."""
+    a, b, c = f.at(x, y, z); s = f"{scale}f"; light = ",brightness:{sky:15,block:15}" if glow else ""
+    f.c.props.append((a + 0.5, b + 0.5, c + 0.5, f'{{Tags:["slf.world_part"],Rotation:[{(f.yaw() + 180) % 360}f,0f],item:{{id:"minecraft:stick",count:1,components:{{"minecraft:item_model":"slf:town/{name}"}}}}{light},transformation:{{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[{s},{s},{s}]}}}}', "item_display"))
+
+
+def dress(f, w, d, floors, look, gable_front, door, rooms, sign, seed, top, tiles):
+    r = random.Random(seed + 77); wall, post, beam, win, corner, low = STYLES[look]; h, b, q = w // 2, 1 - d, d // 2; win = f"slf:{win}_window"; plain = look[2:] in ("white", "whiteblue", "teal")
+    shut = ("green" if look == "t_ochre" else r.choice(("green", "plum", "plum"))) if not post and not plain and r.random() < 0.45 else None; cols = APART[h] if shut and h in APART else tuple(range(-h + 1, h, 2))
+    walls = ((h, cols, lambda t, y: (t, y, 0)), (h, tuple(t for t in range(-h + 2, h - 1, 4)), lambda t, y: (t, y, b)), (q, (-2, 2) if q > 3 else (0,), lambda t, y: (h, y, t - q)), (q, (-2, 2) if q > 3 else (0,), lambda t, y: (-h, y, t - q)))
+    for i, (n, windows, at) in enumerate(walls):
+        for y in range(4 * floors):
+            row, ground = y % 4, y < 4
+            for t in range(-n, n + 1):
+                by_door = i == 0 and ground and abs(t - door) <= 1
+                if abs(t) == n and (corner or post) and (at(t, y)[0] < 0 or corner != DARK): s = corner or (beam if row == 3 else post)                       # (dark posts: one to a house, as houses stand side by side)
+                elif row == 3: s = beam
+                elif by_door: s = wall
+                elif t in windows and row: s = f"{win}_{'low' if row == 1 else 'high'}"
+                elif shut and i == 0 and row and (t - 1 in windows or t + 1 in windows) and not (ground and (abs(t + 1 - door) <= 1 or abs(t - 1 - door) <= 1)): s = f"slf:{shut}_shutters"
+                elif post and t not in windows and (i == 0 or t % 2 == 0): s = post
+                else: s = low if ground and row == 0 and low else wall
+                f.set(*at(t, y), s)
+    kind = "waxed_oxidized_copper_door" if r.random() < 0.45 else "waxed_exposed_copper_door"; f.fill(door, 0, 1, door, 2, 1, "air")
+    for y, p in ((0, "lower"), (1, "upper")): f.set(door, y, 0, f"{kind}[facing=north,half={p},hinge=left,open=false,powered=false]")
+    f.set(door, -1, 1, "smooth_stone")
+    if gable_front:                                            # the gable over the street
+        for t in range(-h + 1, h): f.set(t, top, 0, beam) if abs(t) < h and f.get(t, top, 0) != "air" and not plain else None
+        for z in (0, b): f.set(0, top + 1, z, f"{win}_low"); f.set(0, top + 2, z, f"{win}_high")
+    else:
+        for x in (-h, h):
+            for t in (1, 2): f.set(x, top + t, b // 2, f"{win}_{'low' if t == 1 else 'high'}")
+        whole, wood = tiles; k = h // 2 + 1
+        for x in ((-k, k) if h > 3 else (0,)) if q > 3 else ():         # dormers
+            for t in (-1, 0, 1): f.set(x + t, top + 3, -1, f"{win}_high" if t == 0 else wall)
+            for z in (0, -1, -2): f.set(x - 1, top + 4, z, f"{wood}_stairs[facing=east]"); f.set(x, top + 4, z, whole); f.set(x + 1, top + 4, z, f"{wood}_stairs[facing=west]"); f.set(x, top + 5, z, f"{wood}_slab[type=bottom]")
+    # ---- along the street
+    s = 1 if r.random() < 0.5 else -1; f.set(door + s, 2, 1, "light[level=13,waterlogged=false]"); prop(f, door + s, 2, 1, "wall_lamp", 1.1, True)
+    icon = ICON.get(sign[0]) if sign else r.choice(("petal", "notice", "cup", "bed")) if r.random() < 0.09 else None
+    if icon: prop(f, door - 2 * s if abs(door - 2 * s) < h else door, 4, 1, f"sign_{icon}", 1.3)
+    free = [t for t in range(-h, h + 1) if abs(t - door) > 1]; seen = [t for t in cols if t in free]
+    if sign and rooms not in ("hall", "guard") or r.random() < 0.06:
+        cloth = r.choice(("red", "red", "green"))
+        for t in free: prop(f, t, 3, 1, f"awning_{cloth}") if abs(t) < h else None
+    for t in free:
+        if f.get(t, 0, 1) != "air": continue
+        x = r.random()
+        if t in seen and x < 0.38: f.set(t, 0, 1, "barrier"); prop(f, t, 0, 1, r.choice(("planter", "planter", "planter_white")))
+        elif x > 0.9: f.set(t, 0, 1, "barrel[facing=up]")
+    for n in range(1, floors):
+        if r.random() < 0.28:
+            for t in cols: prop(f, t, 4 * n, 1, "window_box")

@@ -18,21 +18,21 @@ def shown(kind, state):
 
 class TestBlocks(unittest.TestCase):
     def test_every_block_has_a_state_of_its_own(self):
-        self.assertEqual(len({tuple(s.values()) for s in G.STATE.values()}), len(G.BLOCKS))
+        self.assertEqual(len({(b in G.STEMS, *s.values()) for b, s in G.STATE.items()}), len(G.BLOCKS))
         for b, s in G.STATE.items():                    # a huge mushroom has pores below, and never the cap on two sides across from each other, so these can't grow anywhere
             self.assertEqual(s["up"], "false", b); self.assertTrue(s["down"] == "true" or s["west"] == s["east"] == "true" or s["north"] == s["south"] == "true", b)
 
     def test_ordinary_mushroom_blocks_look_as_in_the_game(self):
-        for kind in G.TYPES:
+        for kind in (*G.TYPES, G.STEM):
             for s in STATES:
                 got = shown(kind, s)
-                if s in G.STATE.values(): self.assertEqual(len(got), 1); continue
+                if s in [G.STATE[b] for b in G.ours(kind)]: self.assertEqual(len(got), 1); continue
                 self.assertEqual(len(got), 6)
                 want = {(f"minecraft:block/{kind}" if s[k] == "true" else "minecraft:block/mushroom_block_inside", *G.TURN[k].items()) for k in G.SIDES}
                 self.assertEqual({(m["model"], *[(k, m[k]) for k in ("x", "y") if k in m]) for m in got}, want, s)
 
     def test_models_and_textures_exist(self):
-        models = [m["model"] for kind in G.TYPES for s in G.STATE.values() for a in shown(kind, s) for m in (a if isinstance(a, list) else [a])] + [f"slf:build/{p.stem}" for p in (A / "slf" / "models" / "build").glob("*.json")]
+        models = [m["model"] for kind in (*G.TYPES, G.STEM) for b in G.ours(kind) for a in shown(kind, G.STATE[b]) for m in (a if isinstance(a, list) else [a])] + [f"slf:build/{p.stem}" for p in (A / "slf" / "models" / "build").glob("*.json")]
         for m in models:
             for t in json.loads((A / "slf" / "models" / f"{m[4:]}.json").read_text())["textures"].values(): self.assertTrue(t.startswith("minecraft:") or (A / "slf" / "textures" / f"{t[4:]}.png").exists(), t)
 

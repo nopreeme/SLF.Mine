@@ -43,7 +43,7 @@ def main():
     for name in ITEMS: write(RP / "slf" / "items" / f"{name}.json", {"model": look(name)})
     for f in sorted((RP / "minecraft" / "items").glob("*_sword.json")):
         d = json.loads(f.read_text(encoding="utf-8")); before = json.dumps(d)
-        for case in d["model"]["cases"]:
+        for case in d["model"].get("cases", []):
             if (n := case["when"].removeprefix("slf.")) in CMD: case["model"] = look(n)
         if json.dumps(d) != before: write(f, d)
     print("wrote", ", ".join({**CMD, **ITEMS}))

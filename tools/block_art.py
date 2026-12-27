@@ -133,7 +133,61 @@ def garland(p):
     return paint(p, k)
 
 
+# ---- the house fronts of Thirdrema
+SAGE = pal("#8b8f78", "#a5a98f", "#c2c5ab", "#cbceb4", "#d3d5be"); OCHRE = pal("#8a7450", "#a68f64", "#c7b184", "#d0bb8e", "#d8c59a"); GREY = pal("#76808f", "#8e98a7", "#b0bac6", "#bac3ce", "#c4ccd6"); ROSE = pal("#b58f90", "#cdaaa8", "#e7cfca", "#eed8d3", "#f3e0db")
+REDWOOD = pal("#4a2219", "#6b3526", "#864837", "#9d5c48", "#b4735c"); FRAME = pal("#553718", "#7b5527", "#9d7238", "#b98b4c", "#d0a768"); CHALK = pal("#7c8492", "#a4abb5", "#cdd1d6", "#e6e8ea", "#fbfbfa")
+GLASS = pal("#2d4a72", "#446f9f", "#6595c4", "#8dbade", "#cbe3f3"); GREEN = pal("#113829", "#1b523d", "#297054", "#3a8968", "#56a583"); PLUM = pal("#291a22", "#3e2832", "#553846", "#6d4a5a", "#866070"); TAN = pal("#7b7362", "#877e6b", "#928976", "#9d9481", "#a9a08d"); JOINT = np.array([184, 177, 160], np.uint8)
+
+
+def pane(frame, high):
+    """Half of a window two blocks high: a frame as wide as the block, two by four panes of sky-coloured glass, a lintel above or a sill below."""
+    x, y = grid(); Y = y + (0 if high else N); g = np.where((x + Y) % 27 < 5, 3.6, np.where((x + Y) % 27 < 7, 2.8, 2.0)) + (Y < 14) * 0.7 - (Y > 48) * 0.6; out = paint(GLASS, g); k = np.full((N, N), -1.0)
+    def bar(m, light): k[m] = light
+    for yy in (18, 32, 46): bar(np.abs(Y - yy + 0.5) < 1, 3)
+    for xx in (15, 16): bar(x == xx, 3.4 if xx == 15 else 1.6)
+    for a, b in ((0, 5), (27, 32)): bar((x >= a) & (x < b), 2.6)
+    bar((x == 0) | (x == 31), 0); bar(x == 1, 3.8); bar(x == 4, 1); bar(x == 27, 3.6)
+    if high: bar(y < 6, 3); bar(y == 0, 4); bar(y == 5, 1); bar((y == 6) & (x > 4) & (x < 27), 0)
+    else: bar(y > 25, 3.2); bar(y == 25, 1); bar(y == 26, 4); bar(y == 31, 0)
+    m = k >= 0; out[m] = paint(frame, k)[m]; m = (Y == 7) & (x > 4) & (x < 27) & ~((x == 15) | (x == 16)); out[m] = GLASS[0]; return out
+
+
+def shutters(p):
+    """Two closed shutters with slats, one leaf beside the other."""
+    x, y = grid(); u = x % 16; k = np.array([3.6, 2.4, 0.8])[y % 3]; k = np.where((u < 3) | (u > 12) | (y < 3) | (y > 28), 2.6, k); k[(u == 0) | (y == 0)] = 3.8; k[(u == 15) | (y == 31)] = 0; k[((u == 3) | (u == 12)) & (y > 3) & (y < 28)] = 1; return paint(p, k)
+
+
+def band(p, wood, w, seed=1):
+    """Plaster with a beam lying across its middle, and the shadow under it."""
+    out = plaster(p, seed); a = 16 - w // 2; out[a:a + w] = beam(wood, 0, w, "x", seed); out[a + w:a + w + 2] = out[a + w:a + w + 2] * 0.78
+    if w > 9: out[a + 3] = wood[4]; out[a + w - 4] = wood[0]
+    return out
+
+
+def upright(p, wood, w, seed=1): out = plaster(p, seed); a = 16 - w // 2; out[:, a:a + w] = beam(wood, 0, w, "y", seed); return out
+def braces(p, wood):
+    """Between two beams: a short post with a brace to each side, as over every floor of the tall timber house by the gate."""
+    out = plaster(p, 3); x, y = grid()
+    for s in (-1, 1): d = s * (x - 15.5) * 1.35 + (y - 26); m = (np.abs(d) < 3.6) & (s * (x - 15.5) > 0); out[m] = paint(wood, np.where(d < -1.6, 3.2, np.where(d > 1.8, 0.8, 2)))[m]
+    out[:, 13:19] = beam(wood, 0, 6, "y", 2); out[:5] = beam(wood, 0, 5, "x", 3); out[27:] = beam(wood, 0, 5, "x", 4); return out
+
+
+def street(seed):
+    """Long bricks laid across the street, each a slightly different tan, with pale joints."""
+    r = np.random.default_rng(seed + 70); out = np.zeros((N, N, 3), np.uint8); out[:] = JOINT; tint = np.array([[0, 0, 0], [5, -1, -7], [-7, -5, -3], [-13, -12, -9], [7, 6, 3]])
+    for row in range(4):
+        for c in range(2):
+            xs = (8 * (row % 2) + 16 * c + np.arange(15)) % N; b = r.integers(1, 4); t = tint[r.integers(5)]; k = np.full((7, 15), float(b)); k[0] += 1; k[-1] -= 1
+            for _ in range(3): k[r.integers(1, 6), r.integers(0, 14)] -= 1
+            out[np.ix_(row * 8 + np.arange(7), xs)] = np.clip(paint(TAN, k).astype(int) + t, 0, 255)
+    return out
+
+
 ART = {
+    "oak_window_low": lambda s: pane(FRAME, False), "oak_window_high": lambda s: pane(FRAME, True), "white_window_low": lambda s: pane(CHALK, False), "white_window_high": lambda s: pane(CHALK, True), "green_shutters": lambda s: shutters(GREEN), "plum_shutters": lambda s: shutters(PLUM),
+    "sage_plaster": lambda s: plaster(SAGE, s + 11), "ochre_plaster": lambda s: plaster(OCHRE, s + 21), "grey_plaster": lambda s: plaster(GREY, s + 31), "rose_plaster": lambda s: plaster(ROSE, s + 41),
+    "sage_beam": lambda s: band(SAGE, DARK, 14), "ochre_beam": lambda s: band(OCHRE, DARK, 14, 2), "grey_beam": lambda s: band(GREY, DARK, 14, 3), "cream_beam": lambda s: band(CREAM, REDWOOD, 8, 4), "rose_beam": lambda s: band(ROSE, REDWOOD, 8, 5),
+    "cream_post": lambda s: upright(CREAM, REDWOOD, 6), "rose_post": lambda s: upright(ROSE, REDWOOD, 6, 2), "cream_braces": lambda s: braces(CREAM, REDWOOD), "street_bricks": street,
     "city_wall_bricks": lambda s: small_bricks(SAND, s), "smooth_marble": lambda s: paint(MARBLE, patches(5, 4, (9, 15), (1, 3), 3, 0.6)), "carved_capital": lambda s: capital(MARBLE), "dentil_moulding": lambda s: dentils(MARBLE), "carved_frieze": lambda s: garland(MARBLE),
     "red_roof_tiles": lambda s: tiles(RED, s), "cream_plaster": lambda s: plaster(CREAM, s), "rabbit_crest": lambda s: rabbit(WHITE, RED), "timbered_cream_plaster": lambda s: timber(CREAM, OAK, s),
     "pale_paving": lambda s: slabs(PALE, PAVE, s, 0.6), "white_town_bricks": lambda s: slabs(WHITE, BRICK, s, 0.4), "palace_boards": lambda s: boards(PALACE, s), "palace_wood": lambda s: ends(PALACE), "palace_roof_tiles": lambda s: tiles(BLUE, s), "paper_window": lambda s: paper(PAPER, PALACE),
