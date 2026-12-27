@@ -9,6 +9,8 @@ tag @s add slf.boss_new
 tag @s add slf.seen
 scoreboard players set @s slf.mob_level 25
 scoreboard players set @s slf.timer 0
+# nobody has fought it yet (joined, solo)
+scoreboard players set #digger slf.pid 0
 data merge entity @s {Silent:1b,PersistenceRequired:1b,CustomNameVisible:1b,DeathLootTable:"slf:mud_digger_drops"}
 effect give @s minecraft:invisibility infinite 0 true
 attribute @s minecraft:knockback_resistance base set 1

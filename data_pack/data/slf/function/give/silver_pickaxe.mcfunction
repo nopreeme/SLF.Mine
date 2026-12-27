@@ -1,0 +1,1 @@
+give @s minecraft:diamond_pickaxe[minecraft:item_model="slf:silver_pickaxe",minecraft:item_name={text:"Silver Pickaxe",color:"aqua"},minecraft:lore=[{text:"Silver Ore on a dark haft. Bites through rock a good deal faster than iron.",color:"gray",italic:true}]] 1

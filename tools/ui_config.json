@@ -52,6 +52,8 @@
       "cows": {"_about": "Cows brought home (The Missing Herd)", "icon": "points", "color": "#FFD648", "parts": ["Cows home ", {"score": "slf.notice_v"}, "/3"], "reserve": "Cows home 9/3"},
       "watch": {"_about": "The Night Watch timer", "icon": "clock", "color": "#7FE8FF", "parts": ["On watch ", {"score": "slf.q.watch_t"}, "/45 s"], "reserve": "On watch 45/45 s"},
       "watch_away": {"_about": "Too far from Guard Halvor", "icon": "clock", "color": "#7FE8FF", "parts": ["Stay near Guard Halvor"], "reserve": "Stay near Guard Halvor"},
+      "vein_pick": {"_about": "Ore vein broken without a pickaxe", "icon": "none", "color": "#C9C1B6", "parts": ["You need a pickaxe"], "reserve": "You need a pickaxe"},
+      "vein_iron": {"_about": "Ore vein broken with too soft a pickaxe", "icon": "none", "color": "#C9C1B6", "parts": ["You need an iron pickaxe"], "reserve": "You need an iron pickaxe"},
       "marsh_quake": {
         "_about": "The Mud Digger's quake",
         "icon": "none",

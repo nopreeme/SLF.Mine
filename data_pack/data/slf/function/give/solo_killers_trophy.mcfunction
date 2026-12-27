@@ -1,0 +1,1 @@
+give @s minecraft:paper[minecraft:item_model="slf:solo_killers_trophy",minecraft:item_name={text:"Solo Killer's Trophy",color:"gold",italic:false},minecraft:rarity="rare",minecraft:max_stack_size=1,minecraft:lore=[{text:"The Mud Digger's head, for whoever beat it alone.",color:"gray",italic:true},{text:"Hang it in an item frame.",color:"gray",italic:true}]] 1

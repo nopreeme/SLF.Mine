@@ -1,0 +1,1 @@
+give @s minecraft:paper[minecraft:item_name={"text": "Silver Ore", "color": "aqua"},minecraft:item_model="slf:silver_ore",minecraft:lore=[{"text": "A silvery iron ore. Gear made with it resists magic.", "color": "gray", "italic": true}]] 1

@@ -2,9 +2,10 @@
 # Opens the status window for this player (a dialog). Dialogs can't read scores, so the numbers are copied
 # into storage first and the window is shown by a macro.
 function slf:player/init_scores
-execute if score @s slf.talk matches 1.. run function slf:talk/close
+execute if score @s slf.talk matches 1.. run function slf:talk/leave
 execute unless entity @s[tag=slf.class_chosen] run return run dialog show @s slf:menu/no_class
-data remove storage slf:menu v
+data modify storage slf:menu v set value {c:[],name:"Player"}
+execute at @s run function slf:menu/window/name
 execute store result score @s slf.ui.hp_max run attribute @s minecraft:max_health get
 data modify storage slf:menu v.level set value 0
 execute store result storage slf:menu v.level int 1 run scoreboard players get @s slf.level
@@ -57,7 +58,99 @@ execute if score #n slf.tmp matches ..-1 run scoreboard players set #n slf.tmp 0
 execute store result storage slf:menu v.n int 1 run scoreboard players get #n slf.tmp
 function slf:menu/window/bar with storage slf:menu v
 function slf:menu/window/class
-data modify storage slf:menu v.body set value [{type:"minecraft:plain_message",width:320,contents:["",{text:"",font:"slf:window",color:"white"}]}]
+# The plan: a stat with one shows what it will be, in gold
+scoreboard players add @s slf.plan_total 0
+execute if score @s slf.plan_total > @s slf.sp_points run function slf:menu/stats/reset
+scoreboard players add @s slf.plan.hp 0
+scoreboard players operation #new slf.tmp = @s slf.stat.hp
+scoreboard players operation #new slf.tmp += @s slf.plan.hp
+execute store result storage slf:menu v.n_hp int 1 run scoreboard players get #new slf.tmp
+data modify storage slf:menu v merge value {c_hp:"#EAF4FA",d_hp:"#5C5C5C"}
+execute if score @s slf.plan.hp matches 1.. run data modify storage slf:menu v merge value {c_hp:"#FFD24A",d_hp:"#FFFFFF"}
+scoreboard players add @s slf.plan.mp 0
+scoreboard players operation #new slf.tmp = @s slf.stat.mp
+scoreboard players operation #new slf.tmp += @s slf.plan.mp
+execute store result storage slf:menu v.n_mp int 1 run scoreboard players get #new slf.tmp
+data modify storage slf:menu v merge value {c_mp:"#EAF4FA",d_mp:"#5C5C5C"}
+execute if score @s slf.plan.mp matches 1.. run data modify storage slf:menu v merge value {c_mp:"#FFD24A",d_mp:"#FFFFFF"}
+scoreboard players add @s slf.plan.str 0
+scoreboard players operation #new slf.tmp = @s slf.stat.str
+scoreboard players operation #new slf.tmp += @s slf.plan.str
+execute store result storage slf:menu v.n_str int 1 run scoreboard players get #new slf.tmp
+data modify storage slf:menu v merge value {c_str:"#EAF4FA",d_str:"#5C5C5C"}
+execute if score @s slf.plan.str matches 1.. run data modify storage slf:menu v merge value {c_str:"#FFD24A",d_str:"#FFFFFF"}
+scoreboard players add @s slf.plan.dex 0
+scoreboard players operation #new slf.tmp = @s slf.stat.dex
+scoreboard players operation #new slf.tmp += @s slf.plan.dex
+execute store result storage slf:menu v.n_dex int 1 run scoreboard players get #new slf.tmp
+data modify storage slf:menu v merge value {c_dex:"#EAF4FA",d_dex:"#5C5C5C"}
+execute if score @s slf.plan.dex matches 1.. run data modify storage slf:menu v merge value {c_dex:"#FFD24A",d_dex:"#FFFFFF"}
+scoreboard players add @s slf.plan.vit 0
+scoreboard players operation #new slf.tmp = @s slf.stat.vit
+scoreboard players operation #new slf.tmp += @s slf.plan.vit
+execute store result storage slf:menu v.n_vit int 1 run scoreboard players get #new slf.tmp
+data modify storage slf:menu v merge value {c_vit:"#EAF4FA",d_vit:"#5C5C5C"}
+execute if score @s slf.plan.vit matches 1.. run data modify storage slf:menu v merge value {c_vit:"#FFD24A",d_vit:"#FFFFFF"}
+scoreboard players add @s slf.plan.agi 0
+scoreboard players operation #new slf.tmp = @s slf.stat.agi
+scoreboard players operation #new slf.tmp += @s slf.plan.agi
+execute store result storage slf:menu v.n_agi int 1 run scoreboard players get #new slf.tmp
+data modify storage slf:menu v merge value {c_agi:"#EAF4FA",d_agi:"#5C5C5C"}
+execute if score @s slf.plan.agi matches 1.. run data modify storage slf:menu v merge value {c_agi:"#FFD24A",d_agi:"#FFFFFF"}
+scoreboard players add @s slf.plan.tec 0
+scoreboard players operation #new slf.tmp = @s slf.stat.tec
+scoreboard players operation #new slf.tmp += @s slf.plan.tec
+execute store result storage slf:menu v.n_tec int 1 run scoreboard players get #new slf.tmp
+data modify storage slf:menu v merge value {c_tec:"#EAF4FA",d_tec:"#5C5C5C"}
+execute if score @s slf.plan.tec matches 1.. run data modify storage slf:menu v merge value {c_tec:"#FFD24A",d_tec:"#FFFFFF"}
+scoreboard players add @s slf.plan.lck 0
+scoreboard players operation #new slf.tmp = @s slf.stat.lck
+scoreboard players operation #new slf.tmp += @s slf.plan.lck
+execute store result storage slf:menu v.n_lck int 1 run scoreboard players get #new slf.tmp
+data modify storage slf:menu v merge value {c_lck:"#EAF4FA",d_lck:"#5C5C5C"}
+execute if score @s slf.plan.lck matches 1.. run data modify storage slf:menu v merge value {c_lck:"#FFD24A",d_lck:"#FFFFFF"}
+scoreboard players add @s slf.plan.stm 0
+scoreboard players operation #new slf.tmp = @s slf.stat.stm
+scoreboard players operation #new slf.tmp += @s slf.plan.stm
+execute store result storage slf:menu v.n_stm int 1 run scoreboard players get #new slf.tmp
+data modify storage slf:menu v merge value {c_stm:"#EAF4FA",d_stm:"#5C5C5C"}
+execute if score @s slf.plan.stm matches 1.. run data modify storage slf:menu v merge value {c_stm:"#FFD24A",d_stm:"#FFFFFF"}
+scoreboard players operation #left slf.tmp = @s slf.sp_points
+scoreboard players operation #left slf.tmp -= @s slf.plan_total
+execute store result storage slf:menu v.left int 1 run scoreboard players get #left slf.tmp
+data modify storage slf:menu v merge value {add:"#5C5C5C",points_color:"#86A6C0",focus_text:"",zero:"0"}
+execute if score #left slf.tmp matches 1.. run data modify storage slf:menu v merge value {add:"#FFFFFF",points_color:"#FFD24A"}
+execute if score @s slf.level matches 10.. run data modify storage slf:menu v.zero set value ""
+function slf:menu/window/texts with storage slf:menu v
+# Where every one of them starts and ends
+function slf:menu/window/pad {key:"lv",style:"level",room:552}
+function slf:menu/window/pad {key:"points_text",style:"small",room:760}
+function slf:menu/window/pad {key:"exp_text",style:"small",room:600}
+function slf:menu/window/pad {key:"focus_text",style:"small",room:576}
+function slf:menu/window/pad {key:"mahni",style:"number",room:776}
+execute unless score @s slf.sp_points matches 1.. run function slf:menu/window/pad {key:"n_hp",style:"number",room:312}
+execute unless score @s slf.sp_points matches 1.. run function slf:menu/window/pad {key:"n_mp",style:"number",room:312}
+execute if score @s slf.sp_points matches 1.. run function slf:menu/window/pad {key:"n_hp",style:"number",room:184}
+execute if score @s slf.sp_points matches 1.. run function slf:menu/window/pad {key:"n_mp",style:"number",room:184}
+execute unless score @s slf.sp_points matches 1.. run function slf:menu/window/pad {key:"n_stm",style:"number",room:312}
+execute if score @s slf.sp_points matches 1.. run function slf:menu/window/pad {key:"n_stm",style:"number",room:184}
+execute unless score @s slf.sp_points matches 1.. run function slf:menu/window/pad {key:"n_str",style:"number",room:312}
+execute unless score @s slf.sp_points matches 1.. run function slf:menu/window/pad {key:"n_agi",style:"number",room:312}
+execute if score @s slf.sp_points matches 1.. run function slf:menu/window/pad {key:"n_str",style:"number",room:184}
+execute if score @s slf.sp_points matches 1.. run function slf:menu/window/pad {key:"n_agi",style:"number",room:184}
+execute unless score @s slf.sp_points matches 1.. run function slf:menu/window/pad {key:"n_dex",style:"number",room:312}
+execute unless score @s slf.sp_points matches 1.. run function slf:menu/window/pad {key:"n_tec",style:"number",room:312}
+execute if score @s slf.sp_points matches 1.. run function slf:menu/window/pad {key:"n_dex",style:"number",room:184}
+execute if score @s slf.sp_points matches 1.. run function slf:menu/window/pad {key:"n_tec",style:"number",room:184}
+execute unless score @s slf.sp_points matches 1.. run function slf:menu/window/pad {key:"n_vit",style:"number",room:312}
+execute unless score @s slf.sp_points matches 1.. run function slf:menu/window/pad {key:"n_lck",style:"number",room:312}
+execute if score @s slf.sp_points matches 1.. run function slf:menu/window/pad {key:"n_vit",style:"number",room:184}
+execute if score @s slf.sp_points matches 1.. run function slf:menu/window/pad {key:"n_lck",style:"number",room:184}
+# A long name is written smaller
+scoreboard players set #long slf.tmp 0
+function slf:menu/window/pad {key:"name",style:"big",room:1168}
+execute if score #p slf.tmp matches ..0 run scoreboard players set #long slf.tmp 1
+execute if score #long slf.tmp matches 1 run function slf:menu/window/pad {key:"name",style:"text",room:1168}
 function slf:menu/window/body with storage slf:menu v
 function slf:menu/window/buttons
 function slf:menu/window/show with storage slf:menu v

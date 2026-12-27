@@ -5,6 +5,6 @@ execute store result score #x slf.talk run data get entity @s Pos[0]
 execute store result score #z slf.talk run data get entity @s Pos[2]
 scoreboard players operation #x slf.talk -= @s slf.talk_x
 scoreboard players operation #z slf.talk -= @s slf.talk_z
-execute unless score #x slf.talk matches -5..5 run return run function slf:talk/close
-execute unless score #z slf.talk matches -5..5 run return run function slf:talk/close
+execute unless score #x slf.talk matches -5..5 run return run function slf:talk/leave
+execute unless score #z slf.talk matches -5..5 run return run function slf:talk/leave
 function slf:talk/show

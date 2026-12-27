@@ -63,7 +63,7 @@ Join the world
             └─ Right-click the Status Crystal (always in hotbar slot 9): your status window
                  │  class, level, EXP, health, mana, stats, points and Mahni, with buttons:
                  ├─ [Skills]  focus a skill, then earn it by playing
-                 ├─ [Stats]   spend stat points
+                 ├─ gold arrows   spend stat points
                  ├─ [Class]   evolve your class once you meet the level
                  └─ [Quests]  your quests (also the Quest Journal in slot 8)
 ```
@@ -221,7 +221,8 @@ As in the series, stat points come from levels and from meeting Unique Monsters 
 
 ### The nine stats
 
-Spend points from **[Stats]** in the menu. Effects are applied every second.
+Spend points in the status window: the gold arrows next to each stat plan them (one, five, or one back), **Confirm** spends
+them and **Reset** forgets the plan. Point at a stat to see what it does. Effects are applied every second.
 
 | Stat | Effect |
 |---|---|
@@ -325,6 +326,8 @@ at anyone close, and while it is dug in little more than its dorsal fin shows ab
   its last death for whoever is on *Path to Thirdrema*, 15 minutes for everyone else. With everyone gone it goes back into the mud
 - In a world without that canyon it appears in swamps near players of level 14–30 (2% a minute), or when you accept *Path to Thirdrema*
 - Reward: its level in EXP + 800. Drops **Mud Digger Tooth** (1–3), **Digger Hide** (1–2), 10–15 Mahni Purses
+- **Beat it alone** and you win the **Solo Killer's Trophy**, once: its head on a shield, to hang in an item frame, and
+  the title **[Solo Killer]** before your name. Alone means that nobody else hit it and it hit nobody else
 
 ---
 
@@ -442,7 +445,7 @@ Opens after the beef delivery or The Night Watch.
 
 | Quest | What you do | Reward |
 |---|---|---|
-| The Iron Pickaxe | Bring back 5 raw iron | 200 EXP, Basic Iron Chestplate, 75 Mahni |
+| The Iron Pickaxe | Bring back 5 Gray Ore (plain raw iron counts too) | 200 EXP, Basic Iron Chestplate, 75 Mahni |
 | Splitblade Set | Bring 4 Mud Frog Skins | 250 EXP, Splitblade leather set, 50 Mahni |
 | The Missing Miner | Find **Tomic's Journal** at his dig site and bring it to Garren | 300 EXP, Iron Pickaxe (Reinforced), 100 Mahni |
 | Red Hoods in the Reeds | Show the journal to Halvor; at night, lead two Secondil Guards against a Redcap camp (two waves) and bring back its banner | 400 EXP, Redcap Iron Axe, 125 Mahni |
@@ -465,18 +468,46 @@ it up. Quests pay Mahni too.
 |---|---|
 | Lysa (florist) | Antidote 15 (cures poison), Basic Health Potion 20 |
 | The Bartender | Strong Ale 10 (a minute of Strength), Secondil Stew 5 |
+| Garren (armour shop) | Basic Iron Helmet 50, Chestplate 80, Leggings 70, Boots 40, and **repairs** |
 
-Talk to the shopkeeper and click an item.
+When the talk with a shopkeeper is over, the shop opens: a window in the look of the series, with a picture, the price and a
+**Buy** button for every item, and your Mahni. Prices you can't pay are red. If you sneak or walk away from the talk, a
+**[See the shop]** line in chat opens it later. Garren's shop opens once you are his customer (*Secondil Supply Delivery*, or
+*Fellow Survivor* for a Wanderer), and you have to stand at it.
+
+- **Repairs:** he mends everything you are wearing for 1 Mahni per 10 points of wear
+- **Trusted of Garren** (*A Brother's Letter*): 10% off everything he sells or mends
 
 ---
 
 ## The Diremarsh
 
-Swamps and mangrove swamps are the Diremarsh.
+Swamps and mangrove swamps are the Diremarsh, and so is `slf:diremarsh`, the biome made for it: a pale grey sky, mist that hides what is
+more than about 150 blocks away, murky water and dull grass. New land doesn't have it by itself: the map does, or
+`/fillbiome <from> <to> slf:diremarsh`. As with any new biome, **restart** the server or world after installing the pack.
 
 - **The walking state:** standing on marsh ground roots one leg in the mud: −40% movement and −40% jump. Rock, logs
   and planks free you, so fight from high ground. This applies in the Mud Digger fight
 - **Splitblade leather resists slashes:** it reduces the damage you take from slash attacks
+- **Ore veins:** crystals in a block of rock. Mining one takes about 10 seconds with an iron pickaxe; then it is empty, for
+  everyone, and grows back by itself. Halfway there, small crystals show in the rubble
+
+| Vein | Pickaxe | Drops | Back after |
+|---|---|---|---|
+| Gray Ore | any | 1–3 Gray Ore (smelts into iron), 1–3 Stone | 10 minutes |
+| Silver Ore | iron or better | 1–2 Silver Ore, 1–2 Stone | 20 minutes |
+| Marshcoffin Fossil | iron or better | 1 Marshcoffin Fossil, 1–2 Stone | 30 minutes |
+
+Silver Ore and Marshcoffin Fossils have no use yet: Secondil's blacksmith will make weapons from them.
+
+Four pickaxes have a look of their own, and all of them work on every vein:
+
+| Pickaxe | As strong as | Where from |
+|---|---|---|
+| Garren's Iron Pickaxe | iron | Given with The Iron Pickaxe |
+| Iron Pickaxe (Reinforced) | iron, Efficiency 2, Unbreaking 2 | Reward for The Missing Miner |
+| Silver Pickaxe | diamond | `/function slf:give/silver_pickaxe` for now |
+| Marshcoffin Pickaxe | netherite, about 6 seconds a vein | `/function slf:give/marshcoffin_pickaxe` for now |
 
 ---
 
@@ -579,6 +610,16 @@ get the new bodies by themselves.
 ```
 
 Set a monster's level first with `/scoreboard players set #spawn_lv slf.mob_level <level>`.
+
+### Ore veins
+
+```
+/execute positioned <x y z> run function slf:ore/place/<gray|silver|fossil>    a vein in that block; keep the block above it free
+/function slf:ore/remove                                                       takes the nearest one away (within 6 blocks)
+/function slf:ore/regrow_all                                                   every loaded vein is back at once
+```
+
+The vein's rock is reinforced deepslate, which this pack makes minable and gives the look of marsh rock, also in ancient cities.
 
 ### Building blocks and houses
 
@@ -699,6 +740,8 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_blocks.py` | The building blocks (`slf:block/*`): blockstates, models, items, drops and stonecutter recipes; their textures are drawn by `tools/block_art.py` |
 | `tools/gen_buildings.py` | The ready-made buildings (`slf:build/*`) and their roof models |
 | `tools/gen_palace.py` | The palace on the giant tree (`slf:build/palace`): its structure files, the roof model and Rabituza's biome; its textures are drawn by `tools/palace_art.py` |
+| `tools/gen_ore.py` | The ore veins: how they look, what they drop and how they grow back (`slf:ore/*`); drawings in `tools/ore_art.py` |
+| `tools/gen_shop.py` | The shops: their windows, prices and buying, from `tools/shops.json` (`slf:shop/*`) |
 | `tools/gen_dialogs.py` | The talk box: everything NPCs say and offer, from `tools/dialogs.json`, with portraits (`slf:dialog/*`, `slf:talk/*`) |
 | `tools/gen_menu.py` | The status window, the Status Crystal in slot 9 and the Quick Actions launcher (`slf:menu/window`, `slf:menu/crystal/*`) |
 | `tools/gen_showcase.py` | The showcase plaza (`slf:test/showcase/*`): every item, monster, boss and person |

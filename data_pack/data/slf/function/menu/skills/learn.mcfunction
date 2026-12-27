@@ -2,7 +2,7 @@
 # Opens the Skills window's Learn page (/trigger slf.menu set 3, or after any of its buttons).
 execute unless entity @s[tag=slf.class_chosen] run return run dialog show @s slf:menu/no_class
 function slf:player/init_scores
-execute if score @s slf.talk matches 1.. run function slf:talk/close
+execute if score @s slf.talk matches 1.. run function slf:talk/leave
 data remove storage slf:menu k
 data modify storage slf:menu k.actions set value []
 data modify storage slf:menu k.fline set value {text:"Not focusing a skill. Pick one below to start earning it.",color:"gray"}

@@ -20,7 +20,8 @@ from . import ornate
 FONT_DIR = Path(__file__).resolve().parent / "talk_fonts"
 FONT_FILES = {"text": "Jersey15-Regular.ttf", "fancy": "MedievalSharp.ttf"}
 FONT_NOTES = ("Jersey15-OFL.txt", "MedievalSharp-OFL.txt")
-STYLES = {"text": ("text", 13), "small": ("text", 11), "name": ("fancy", 15)}      # what texts are written in: (font, size)
+STYLES = {"text": ("text", 13), "small": ("text", 11), "name": ("fancy", 15),
+          "tiny": ("text", 9), "number": ("text", 16), "big": ("text", 20), "level": ("text", 22)}      # what texts are written in: (font, size)
 OVERSAMPLE = 8
 SPACE = 4
 NBSP = "\u00a0"

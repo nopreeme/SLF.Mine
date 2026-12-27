@@ -1,0 +1,37 @@
+{
+  "criteria": {
+    "hit": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "nbt": "{Tags:[\"slf.mud_digger\"]}"
+            }
+          }
+        ]
+      }
+    },
+    "was_hit": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "source_entity": {
+            "nbt": "{Tags:[\"slf.mud_digger\"]}"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hit",
+      "was_hit"
+    ]
+  ],
+  "rewards": {
+    "function": "slf:mob/boss/mud_digger/joined"
+  }
+}

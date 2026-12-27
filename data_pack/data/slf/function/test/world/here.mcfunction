@@ -87,7 +87,10 @@ tag @e[tag=slf.world_stand] remove slf.world_stand
 summon minecraft:text_display ~-15 ~2.35 ~91 {Tags:["slf.world_part"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.7f,0.7f,0.7f]},text:{text:"Leather",color:"#E6F4FF"}}
 setblock ~-10 ~-1 ~91 minecraft:sea_lantern
 summon minecraft:armor_stand ~-10 ~ ~91 {Tags:["slf.world_part","slf.world_stand"],Rotation:[180f,0f],ShowArms:1b,Invulnerable:1b,NoGravity:1b}
+item replace entity @n[tag=slf.world_stand] armor.feet with minecraft:iron_boots[minecraft:item_name={text:"Basic Iron Boots",color:"white",italic:false}]
 item replace entity @n[tag=slf.world_stand] armor.chest with minecraft:iron_chestplate[minecraft:item_name={text:"Basic Iron Chestplate",color:"white",italic:false}]
+item replace entity @n[tag=slf.world_stand] armor.head with minecraft:iron_helmet[minecraft:item_name={text:"Basic Iron Helmet",color:"white",italic:false}]
+item replace entity @n[tag=slf.world_stand] armor.legs with minecraft:iron_leggings[minecraft:item_name={text:"Basic Iron Leggings",color:"white",italic:false}]
 tag @e[tag=slf.world_stand] remove slf.world_stand
 summon minecraft:text_display ~-10 ~2.35 ~91 {Tags:["slf.world_part"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.7f,0.7f,0.7f]},text:{text:"Basic Iron",color:"#E6F4FF"}}
 setblock ~-5 ~-1 ~91 minecraft:sea_lantern

@@ -14,6 +14,7 @@ Usage:
   python3 -m pytest tests/                   # once pytest is available
 """
 
+import json
 import re
 import unittest
 from collections import Counter
@@ -429,6 +430,16 @@ class TestGiveFunctions(unittest.TestCase):
                 self.assertIn('strings:["slf.', text,
                               f"{f.name}: custom_model_data should use strings array format "
                               f"(e.g. strings:[\"slf.item_name\"])")
+
+
+class TestDiremarsh(unittest.TestCase):
+    def test_the_marsh_is_asked_for_by_its_tag(self):
+        """Its own biome (slf:diremarsh) counts as well as the swamps, so no function may name just one of them."""
+        for f in (ROOT / "data_pack/data/slf/function").rglob("*.mcfunction"):
+            self.assertIsNone(re.search(r"biome ~ ~ ~ (minecraft:(mangrove_)?swamp|slf:diremarsh)", _read(f)), f"{f}: use #slf:area/diremarsh")
+        biome = json.loads(_read(ROOT / "data_pack/data/slf/worldgen/biome/diremarsh.json"))
+        kinds = {m["type"] for group in biome["spawners"].values() for m in group}
+        self.assertLessEqual({"minecraft:frog", "minecraft:zombie"}, kinds, "Mud Frogs and Redcaps come from these")
 
 
 # ---------------------------------------------------------------------------

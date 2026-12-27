@@ -8,104 +8,104 @@ scoreboard players set #shown slf.tmp 0
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_fighter] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_barbarian] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Barbarian]","color":"red","click_event":{"action":"run_command","command":"trigger slf.evolve set 14"},"hover_event":{"action":"show_text","value":"Barbarian (蛮兵). From Fighter, requires level 20"}},{"text":"  level 20+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Barbarian]","color":"red","click_event":{"action":"run_command","command":"trigger slf.evolve set 14"},"hover_event":{"action":"show_text","value":"Barbarian. From Fighter, requires level 20"}},{"text":"  level 20+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_swordsman] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_sword_master] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Sword Master]","color":"aqua","click_event":{"action":"run_command","command":"trigger slf.evolve set 10"},"hover_event":{"action":"show_text","value":"Sword Master (剣豪). From Swordsman, requires level 20"}},{"text":"  level 20+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Sword Master]","color":"aqua","click_event":{"action":"run_command","command":"trigger slf.evolve set 10"},"hover_event":{"action":"show_text","value":"Sword Master. From Swordsman, requires level 20"}},{"text":"  level 20+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_swordsman] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_magic_swordsman] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Magic Swordsman]","color":"aqua","click_event":{"action":"run_command","command":"trigger slf.evolve set 11"},"hover_event":{"action":"show_text","value":"Magic Swordsman (魔法剣士) - a hidden job. From Swordsman, requires level 20"}},{"text":"  level 20+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Magic Swordsman]","color":"aqua","click_event":{"action":"run_command","command":"trigger slf.evolve set 11"},"hover_event":{"action":"show_text","value":"Magic Swordsman - a hidden job. From Swordsman, requires level 20"}},{"text":"  level 20+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_brawler] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_destroyer] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Destroyer]","color":"dark_red","click_event":{"action":"run_command","command":"trigger slf.evolve set 21"},"hover_event":{"action":"show_text","value":"Destroyer (破壊者). From Brawler, requires level 20"}},{"text":"  level 20+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Destroyer]","color":"dark_red","click_event":{"action":"run_command","command":"trigger slf.evolve set 21"},"hover_event":{"action":"show_text","value":"Destroyer. From Brawler, requires level 20"}},{"text":"  level 20+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_mercenary] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_veteran] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Veteran]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 31"},"hover_event":{"action":"show_text","value":"Veteran (戦巧者). From Mercenary, requires level 20"}},{"text":"  level 20+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Veteran]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 31"},"hover_event":{"action":"show_text","value":"Veteran. From Mercenary, requires level 20"}},{"text":"  level 20+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_monk] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_monk_soldier] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Monk Soldier]","color":"dark_purple","click_event":{"action":"run_command","command":"trigger slf.evolve set 60"},"hover_event":{"action":"show_text","value":"Monk Soldier (僧兵). From Monk, requires level 20"}},{"text":"  level 20+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Monk Soldier]","color":"dark_purple","click_event":{"action":"run_command","command":"trigger slf.evolve set 60"},"hover_event":{"action":"show_text","value":"Monk Soldier. From Monk, requires level 20"}},{"text":"  level 20+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_thief] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_master_thief] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Master Thief]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 50"},"hover_event":{"action":"show_text","value":"Master Thief (大盗賊). From Thief, requires level 20"}},{"text":"  level 20+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Master Thief]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 50"},"hover_event":{"action":"show_text","value":"Master Thief. From Thief, requires level 20"}},{"text":"  level 20+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_thief] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_assassin] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Assassin]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 16"},"hover_event":{"action":"show_text","value":"Assassin (暗殺者) - a hidden job. From Thief, requires level 20"}},{"text":"  level 20+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Assassin]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 16"},"hover_event":{"action":"show_text","value":"Assassin - a hidden job. From Thief, requires level 20"}},{"text":"  level 20+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_priest] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_bishop] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Bishop]","color":"white","click_event":{"action":"run_command","command":"trigger slf.evolve set 18"},"hover_event":{"action":"show_text","value":"Bishop (僧侶). From Priest, requires level 20"}},{"text":"  level 20+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Bishop]","color":"white","click_event":{"action":"run_command","command":"trigger slf.evolve set 18"},"hover_event":{"action":"show_text","value":"Bishop. From Priest, requires level 20"}},{"text":"  level 20+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_priest] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_cleric] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Cleric]","color":"white","click_event":{"action":"run_command","command":"trigger slf.evolve set 80"},"hover_event":{"action":"show_text","value":"Cleric (洗礼者). From Priest, requires level 20"}},{"text":"  level 20+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Cleric]","color":"white","click_event":{"action":"run_command","command":"trigger slf.evolve set 80"},"hover_event":{"action":"show_text","value":"Cleric. From Priest, requires level 20"}},{"text":"  level 20+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_priest] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_enchanter] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Enchanter]","color":"white","click_event":{"action":"run_command","command":"trigger slf.evolve set 81"},"hover_event":{"action":"show_text","value":"Enchanter (恩寵者). From Priest, requires level 20"}},{"text":"  level 20+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Enchanter]","color":"white","click_event":{"action":"run_command","command":"trigger slf.evolve set 81"},"hover_event":{"action":"show_text","value":"Enchanter. From Priest, requires level 20"}},{"text":"  level 20+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_priest] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_pilgrim] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Pilgrim]","color":"white","click_event":{"action":"run_command","command":"trigger slf.evolve set 82"},"hover_event":{"action":"show_text","value":"Pilgrim (巡礼者). From Priest, requires level 20"}},{"text":"  level 20+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Pilgrim]","color":"white","click_event":{"action":"run_command","command":"trigger slf.evolve set 82"},"hover_event":{"action":"show_text","value":"Pilgrim. From Priest, requires level 20"}},{"text":"  level 20+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_magician] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_sorcerer] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Sorcerer]","color":"light_purple","click_event":{"action":"run_command","command":"trigger slf.evolve set 71"},"hover_event":{"action":"show_text","value":"Sorcerer (魔術師). From Magician, requires level 20"}},{"text":"  level 20+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Sorcerer]","color":"light_purple","click_event":{"action":"run_command","command":"trigger slf.evolve set 71"},"hover_event":{"action":"show_text","value":"Sorcerer. From Magician, requires level 20"}},{"text":"  level 20+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_swordsman] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_fighter] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_brawler] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_knight] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Knight]","color":"gold","click_event":{"action":"run_command","command":"trigger slf.evolve set 40"},"hover_event":{"action":"show_text","value":"Knight (騎士). From Swordsman or Fighter or Brawler, requires level 30"}},{"text":"  level 30+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Knight]","color":"gold","click_event":{"action":"run_command","command":"trigger slf.evolve set 40"},"hover_event":{"action":"show_text","value":"Knight. From Swordsman or Fighter or Brawler, requires level 30"}},{"text":"  level 30+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_thief] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_phantom_thief] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Phantom Thief]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 54"},"hover_event":{"action":"show_text","value":"Phantom Thief (怪盗) - a hidden job. From Thief, requires level 30"}},{"text":"  level 30+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Phantom Thief]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 54"},"hover_event":{"action":"show_text","value":"Phantom Thief - a hidden job. From Thief, requires level 30"}},{"text":"  level 30+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_thief] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_ninja] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Ninja]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 51"},"hover_event":{"action":"show_text","value":"Ninja (忍者) - a hidden job. From Thief, requires level 30"}},{"text":"  level 30+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Ninja]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 51"},"hover_event":{"action":"show_text","value":"Ninja - a hidden job. From Thief, requires level 30"}},{"text":"  level 30+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_barbarian] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_war_king] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[War King]","color":"red","click_event":{"action":"run_command","command":"trigger slf.evolve set 15"},"hover_event":{"action":"show_text","value":"War King (戦王). From Barbarian, requires level 50"}},{"text":"  level 50+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[War King]","color":"red","click_event":{"action":"run_command","command":"trigger slf.evolve set 15"},"hover_event":{"action":"show_text","value":"War King. From Barbarian, requires level 50"}},{"text":"  level 50+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_sword_master] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_master_swordsman] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Master Swordsman]","color":"aqua","click_event":{"action":"run_command","command":"trigger slf.evolve set 12"},"hover_event":{"action":"show_text","value":"Master Swordsman (剣聖). From Sword Master, requires level 50"}},{"text":"  level 50+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Master Swordsman]","color":"aqua","click_event":{"action":"run_command","command":"trigger slf.evolve set 12"},"hover_event":{"action":"show_text","value":"Master Swordsman. From Sword Master, requires level 50"}},{"text":"  level 50+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_magic_swordsman] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_mysterious_swordsman] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Mysterious Swordsman]","color":"aqua","click_event":{"action":"run_command","command":"trigger slf.evolve set 13"},"hover_event":{"action":"show_text","value":"Mysterious Swordsman (神秘の剣) - a hidden job. From Magic Swordsman, requires level 50"}},{"text":"  level 50+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Mysterious Swordsman]","color":"aqua","click_event":{"action":"run_command","command":"trigger slf.evolve set 13"},"hover_event":{"action":"show_text","value":"Mysterious Swordsman - a hidden job. From Magic Swordsman, requires level 50"}},{"text":"  level 50+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_destroyer] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_berserker] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Berserker]","color":"dark_red","click_event":{"action":"run_command","command":"trigger slf.evolve set 22"},"hover_event":{"action":"show_text","value":"Berserker (狂拳). From Destroyer, requires level 50"}},{"text":"  level 50+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Berserker]","color":"dark_red","click_event":{"action":"run_command","command":"trigger slf.evolve set 22"},"hover_event":{"action":"show_text","value":"Berserker. From Destroyer, requires level 50"}},{"text":"  level 50+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_veteran] run scoreboard players set #ok slf.tmp 1
@@ -115,62 +115,62 @@ execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_monk_soldier] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_warrior_monk] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Warrior Monk]","color":"dark_purple","click_event":{"action":"run_command","command":"trigger slf.evolve set 61"},"hover_event":{"action":"show_text","value":"Warrior Monk (武僧兵). From Monk Soldier, requires level 50"}},{"text":"  level 50+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Warrior Monk]","color":"dark_purple","click_event":{"action":"run_command","command":"trigger slf.evolve set 61"},"hover_event":{"action":"show_text","value":"Warrior Monk. From Monk Soldier, requires level 50"}},{"text":"  level 50+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_master_thief] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_great_stealth] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Great Stealth]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 55"},"hover_event":{"action":"show_text","value":"Great Stealth (隠密). From Master Thief, requires level 50"}},{"text":"  level 50+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Great Stealth]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 55"},"hover_event":{"action":"show_text","value":"Great Stealth. From Master Thief, requires level 50"}},{"text":"  level 50+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_ninja] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_star_ninja] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Star Ninja]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 52"},"hover_event":{"action":"show_text","value":"Star Ninja (星忍) - a hidden job. From Ninja, requires level 50"}},{"text":"  level 50+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Star Ninja]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 52"},"hover_event":{"action":"show_text","value":"Star Ninja - a hidden job. From Ninja, requires level 50"}},{"text":"  level 50+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_ninja] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_jonin] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Jonin]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 56"},"hover_event":{"action":"show_text","value":"Jonin (上忍) - a hidden job. From Ninja, requires level 50"}},{"text":"  level 50+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Jonin]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 56"},"hover_event":{"action":"show_text","value":"Jonin - a hidden job. From Ninja, requires level 50"}},{"text":"  level 50+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_sorcerer] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_sage] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Sage]","color":"light_purple","click_event":{"action":"run_command","command":"trigger slf.evolve set 70"},"hover_event":{"action":"show_text","value":"Sage (賢者). From Sorcerer, requires level 50"}},{"text":"  level 50+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Sage]","color":"light_purple","click_event":{"action":"run_command","command":"trigger slf.evolve set 70"},"hover_event":{"action":"show_text","value":"Sage. From Sorcerer, requires level 50"}},{"text":"  level 50+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_holy_knight] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_paladin] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Paladin]","color":"gold","click_event":{"action":"run_command","command":"trigger slf.evolve set 43"},"hover_event":{"action":"show_text","value":"Paladin (聖輝士). From Holy Knight, requires level 70"}},{"text":"  level 70+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Paladin]","color":"gold","click_event":{"action":"run_command","command":"trigger slf.evolve set 43"},"hover_event":{"action":"show_text","value":"Paladin. From Holy Knight, requires level 70"}},{"text":"  level 70+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_dark_knight] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_dark_crusader] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Dark Crusader]","color":"dark_gray","click_event":{"action":"run_command","command":"trigger slf.evolve set 44"},"hover_event":{"action":"show_text","value":"Dark Crusader (黒忌士). From Dark Knight, requires level 70"}},{"text":"  level 70+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Dark Crusader]","color":"dark_gray","click_event":{"action":"run_command","command":"trigger slf.evolve set 44"},"hover_event":{"action":"show_text","value":"Dark Crusader. From Dark Knight, requires level 70"}},{"text":"  level 70+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_assassin] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_killing_joker] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Killing Joker]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 17"},"hover_event":{"action":"show_text","value":"Killing Joker (殺戮の鬼札) - a hidden job. From Assassin, requires level 80"}},{"text":"  level 80+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Killing Joker]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 17"},"hover_event":{"action":"show_text","value":"Killing Joker - a hidden job. From Assassin, requires level 80"}},{"text":"  level 80+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_phantom_thief] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_still_joker] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Still Joker]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 58"},"hover_event":{"action":"show_text","value":"Still Joker (華麗なる鬼札) - a hidden job. From Phantom Thief, requires level 80"}},{"text":"  level 80+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Still Joker]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 58"},"hover_event":{"action":"show_text","value":"Still Joker - a hidden job. From Phantom Thief, requires level 80"}},{"text":"  level 80+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_star_ninja] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_sacred_star_ninja] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Sacred Star Ninja]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 53"},"hover_event":{"action":"show_text","value":"Sacred Star Ninja (星忍聖) - a hidden job. From Star Ninja, requires level 80"}},{"text":"  level 80+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Sacred Star Ninja]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 53"},"hover_event":{"action":"show_text","value":"Sacred Star Ninja - a hidden job. From Star Ninja, requires level 80"}},{"text":"  level 80+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_jonin] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_shinobi] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Shinobi]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 57"},"hover_event":{"action":"show_text","value":"Shinobi (忍聖) - a hidden job. From Jonin, requires level 80"}},{"text":"  level 80+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[Shinobi]","color":"dark_green","click_event":{"action":"run_command","command":"trigger slf.evolve set 57"},"hover_event":{"action":"show_text","value":"Shinobi - a hidden job. From Jonin, requires level 80"}},{"text":"  level 80+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 scoreboard players set #ok slf.tmp 0
 execute if entity @s[tag=slf.was_pilgrim] run scoreboard players set #ok slf.tmp 1
 execute if entity @s[tag=slf.was_the_saint] run scoreboard players set #ok slf.tmp 0
-execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[The Saint]","color":"white","click_event":{"action":"run_command","command":"trigger slf.evolve set 19"},"hover_event":{"action":"show_text","value":"The Saint (大聖者) - a hidden job. From Pilgrim, requires level 80"}},{"text":"  level 80+","color":"gray"}]
+execute if score #ok slf.tmp matches 1 run tellraw @s [" ",{"text":"[The Saint]","color":"white","click_event":{"action":"run_command","command":"trigger slf.evolve set 19"},"hover_event":{"action":"show_text","value":"The Saint - a hidden job. From Pilgrim, requires level 80"}},{"text":"  level 80+","color":"gray"}]
 execute if score #ok slf.tmp matches 1 run scoreboard players set #shown slf.tmp 1
 # Knights pick Holy or Dark through the trials, not from this list
 execute if entity @s[tag=slf.was_knight,tag=!slf.was_holy_knight,tag=!slf.was_dark_knight] run tellraw @s ["",{"text":" Knight Trials: ","color":"gold"},{"score":{"name":"@s","objective":"slf.knight_trials"},"color":"white"},{"text":"/3 - then choose Holy or Dark","color":"gray"}]

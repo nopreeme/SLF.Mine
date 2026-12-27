@@ -1,5 +1,5 @@
 {
-  "_about": "What the quest givers say and offer (tools/gen_dialogs.py), shown in the talk box at the bottom of the screen. offers: what they say, the quest card and the buttons (jump takes the first, sneak the second or 'Not now'); a button runs quest/accept with its trigger number. says: single lines; {n} is a number from 'count'. done: the 'Quest complete' page. notes: chat lines that wait until the talk is over. Text in (brackets) is drawn softer. Use them with: function slf:dialog/offer/<id>, say/<id>, done/<id>, note/<id>.",
+  "_about": "What the quest givers say and offer (tools/gen_dialogs.py), shown in the talk box at the bottom of the screen. offers: what they say, the quest card and the buttons (jump takes the first, sneak the second or 'Not now'); a button runs quest/accept with its trigger number. says: single lines; {n} is a number from 'count'. done: the 'Quest complete' page. notes: chat lines that wait until the talk is over. One with run calls a function then instead (a shop opens). Text in (brackets) is drawn softer. Use them with: function slf:dialog/offer/<id>, say/<id>, done/<id>, note/<id>.",
   "npcs": {
     "bartender": {"name": "Bartender", "color": "#FFFF55"},
     "borric": {"name": "Old Borric", "color": "#AAAAAA"},
@@ -301,7 +301,7 @@
       ],
       "kind": "Garren's quest",
       "quest": "The Iron Pickaxe",
-      "objective": "Take Garren's pickaxe west to the Diremarsh swamps and bring back 5 raw iron before dusk.",
+      "objective": "Take Garren's pickaxe west to the Diremarsh swamps and bring back 5 Gray Ore before dusk.",
       "reward": "200 EXP, Basic Iron Chestplate, 75 Mahni, the Diremarsh",
       "buttons": [
         {
@@ -463,7 +463,7 @@
     "marrow_bed_1": {"npc": "marrow", "text": "Your room's upstairs. Lie down in the bed - that's what registers you here, love."},
     "marrow_bed_2": {"npc": "marrow", "text": "Back again? Good. Every pioneer who stumbles through those doors poisoned makes me glad of the ones who register first."},
     "bar_nonsense": {"npc": "bartender", "text": "Nonsense? Funny - a miner told me the same thing last week. Think again."},
-    "pickaxe_more": {"npc": "garren", "text": "Five raw iron, pioneer. You've got {n}.", "count": {"score": "#ore slf.tmp", "to": 4}},
+    "pickaxe_more": {"npc": "garren", "text": "Five Gray Ore, pioneer. You've got {n}.", "count": {"score": "#ore slf.tmp", "to": 4}},
     "pickaxe_end": {"npc": "garren", "text": "Five! Half the marsh's miners can't manage that in a week. Here - you've earned a proper chestplate."},
     "spear_offer": {"npc": "garren", "text": "Is that the Ravenous Snake's fang? Still wet with venom... I could make a spear of that. Bring me two of its scales, a lock of its white hair and 100 Mahni for the work."},
     "spear_made": {"npc": "garren", "text": "There. The fang for the head, its scales on the shaft, its hair for the tassel. It's still hungry - whatever you stick with it, the venom does the rest."},
@@ -545,13 +545,14 @@
     "thirdrema": {"npc": "garren", "quest": "Path to Thirdrema", "reward": "+500 EXP, +200 Mahni, Garren's Plated Vambraces, the road to Thirdrema"},
     "watch": {"npc": "halvor", "quest": "The Night Watch", "reward": "+125 EXP, +40 Mahni, Guard Issue Cloak, Garren's first quest unlocked"},
     "fellow_survivor": {"npc": "garren", "quest": "Fellow Survivor", "reward": "+150 EXP, +75 Mahni, Garren's Full Meal, Garren as your armorer"},
-    "letter": {"npc": "garren", "quest": "A Brother's Letter", "reward": "+250 EXP, +100 Mahni, Fresh-Baked Bread, Trusted of Garren"}
+    "letter": {"npc": "garren", "quest": "A Brother's Letter", "reward": "+250 EXP, +100 Mahni, Fresh-Baked Bread, Trusted of Garren (10% off at his shop)"}
   },
   "notes": {
-    "wares_bartender": ["", {"text": " Bartender's wares: ", "color": "gray"}, {"text": "[Strong Ale - 10 M]", "color": "gold", "bold": true, "click_event": {"action": "run_command", "command": "/trigger slf.shop set 3"}, "hover_event": {"action": "show_text", "value": "Buy Strong Ale for 10 Mahni"}}, {"text": " "}, {"text": "[Secondil Stew - 5 M]", "color": "gold", "bold": true, "click_event": {"action": "run_command", "command": "/trigger slf.shop set 4"}, "hover_event": {"action": "show_text", "value": "Buy Secondil Stew for 5 Mahni"}}, {"text": " "}],
+    "shop_bartender": {"run": "slf:shop/after_talk/bartender"},
+    "shop_garren": {"run": "slf:shop/after_talk/garren"},
+    "shop_lysa": {"run": "slf:shop/after_talk/lysa"},
     "bar_told": {"text": " Quest updated: tell the Bartender whether Borric's marsh story is true.", "color": "yellow"},
     "herd_saved": {"text": " Quest updated: the daughter is safe. Now lead the 3 cows back to the farmer.", "color": "yellow"},
-    "wares_lysa": ["", {"text": " Lysa's wares: ", "color": "gray"}, {"text": "[Antidote - 15 M]", "color": "gold", "bold": true, "click_event": {"action": "run_command", "command": "/trigger slf.shop set 1"}, "hover_event": {"action": "show_text", "value": "Buy Antidote for 15 Mahni"}}, {"text": " "}, {"text": "[Basic Health Potion - 20 M]", "color": "gold", "bold": true, "click_event": {"action": "run_command", "command": "/trigger slf.shop set 2"}, "hover_event": {"action": "show_text", "value": "Buy Basic Health Potion for 20 Mahni"}}, {"text": " "}],
     "spear": ["", {"text": "Ravenous Serpent Spear: ", "color": "dark_purple"}, {"text": "Ravenous Fang ✔, Devourer's Scale ", "color": "gray"}, {"score": {"name": "@s", "objective": "slf.note1"}, "color": "yellow"}, {"text": "/2, Python White Hair ", "color": "gray"}, {"score": {"name": "@s", "objective": "slf.note2"}, "color": "yellow"}, {"text": "/1, 100 Mahni", "color": "gray"}],
     "reeds_camp": ["", {"text": " Quest: the Redcap camp is near ", "color": "yellow"}, {"text": "x ", "color": "gray"}, {"score": {"name": "@s", "objective": "slf.note1"}, "color": "white"}, {"text": "  z ", "color": "gray"}, {"score": {"name": "@s", "objective": "slf.note2"}, "color": "white"}],
     "reeds_night": {"text": " Quest updated: talk to Halvor again at night to lead the patrol.", "color": "yellow"},

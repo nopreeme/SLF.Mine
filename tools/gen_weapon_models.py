@@ -18,7 +18,8 @@ RP, BAKED = ROOT / "resource_pack" / "assets", ROOT / "tools" / "ref_models" / "
 CMD = {"wethermon_katana": "wethermon_katana", "crescent_blade": "crescent_blade", "gilta_brille": "gilta_brille", "rust_saber": "rust_saber",
        "whalelore_goldsheen": "whalelore", "whalelore_netherlight": "whalelore_twin", "mercenary_twin_blades_v1": "mercenary_blade",
        "togetsu_waxing": "togetsu", "togetsu_waning": "togetsu_twin"}
-ITEMS = {"redcap_axe": "redcap_axe", "iron_dagger": "iron_dagger", "vorpal_chopper": "vorpal_chopper"}
+ITEMS = {"redcap_axe": "redcap_axe", "iron_dagger": "iron_dagger", "vorpal_chopper": "vorpal_chopper",
+         **{f"{n}_pickaxe": f"{n}_pickaxe" for n in ("miner", "reinforced", "silver", "marshcoffin")}}
 FLAT = ["gui", "ground", "fixed", "on_shelf"]
 
 

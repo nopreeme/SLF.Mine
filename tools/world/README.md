@@ -50,7 +50,7 @@ memory. `anvil.py` writes that as region files. `pack.py` lets the real server l
 and the marks (`slf:area/set/firstia`, `slf:area/set/secondil`, `slf:wanderer/set_firstia_inn`, `slf:wanderer/set_forest`), and zips the world.
 
 - Heights: water at y 62, Firstia's ground at 71. Around a piece built alone lies flat grass at y 70.
-- Biomes are vanilla ones (`forest`, `dark_forest`, `swamp`...), because the pack's monsters, bosses and mud look for those.
+- Biomes are vanilla ones (`forest`, `dark_forest`...), because the pack's monsters and bosses look for those; the marsh has the pack's own `slf:diremarsh`.
 - To look at it in the real client: `SLF_KEEP_WORLD=<folder>` with `world` keeps the world as a folder; then `SLF_WORLD=<folder> python tests/live/client/game.py start`.
 - A big piece is built in tiles, several at once (`World` in `build.py`). Tiles overlap by 48 blocks and are cut to size, so there is no seam. A town has to lie
   wholly in one tile (`CUTS`), and in at most 256 chunks (`BOX`), which is what the game loads at once.

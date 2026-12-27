@@ -22,6 +22,7 @@ OUT = ROOT / "ITEMS.md"
 # ------------------------------------------------------------------ names for the places an item comes from
 MOBS = {"vorpal_bunny": "Vorpal Bunny", "goblin": "Goblin", "red_hat_goblin": "Redcap Goblin", "orc": "Orc", "mud_frog": "Mud Frog",
         "ravenous_snake": "the Ravenous Snake (area boss)", "mud_digger": "the Mud Digger (area boss)", "lycagon": "Lycagon the Nightslayer (boss)",
+        "gray": "Gray Ore vein", "silver": "Silver Ore vein", "fossil": "Marshcoffin Fossil vein",
         "wethermon": "Wethermon the Tombguard (boss)", "wezaemon": "Wethermon the Tombguard (boss)",
         "ctarnidd": "Ctarnidd of the Abyss (boss)", "siegwurm": "Siegwurm the Sky Ruler (boss)"}
 QUESTS = {"awaken": "A Pioneer's Awakening", "outskirts": "Clearing the Outskirts", "brute": "The Brute Threat", "herd": "The Missing Herd",
@@ -33,7 +34,7 @@ QUESTS = {"awaken": "A Pioneer's Awakening", "outskirts": "Clearing the Outskirt
           "tick": "Red Hoods in the Reeds", "journal_item": "The Missing Miner", "camp": "The Missing Herd",
           "book": "Every Magician Needs a Book (Emul)", "soul": "Someone Stronger (Vysache)", "horn": "What It Wants to Be (Bilac)"}
 # Items that are the project's own rather than from Shangri-La Frontier (give command name). Marked * in the tables.
-ORIGINAL = {"rust_saber", "crescent_blade", "goblin_hand_axe", "redcap_axe", "garrens_pickaxe", "reinforced_pickaxe", "basic_iron_chestplate",
+ORIGINAL = {"rust_saber", "crescent_blade", "goblin_hand_axe", "redcap_axe", "garrens_pickaxe", "reinforced_pickaxe", "silver_pickaxe", "marshcoffin_pickaxe", "basic_iron_helmet", "basic_iron_chestplate", "basic_iron_leggings", "basic_iron_boots", "solo_killers_trophy",
             "plated_vambraces", "guard_cloak", "mud_digger_tooth", "digger_hide", "seiten_memory", "antidote", "health_potion",
             "fresh_baked_bread", "garrens_full_meal", "stew", "strong_ale", "sealed_letter", "antidote_bundle", "tomic_journal",
             "sigil_banner", "wild_herb"}
@@ -168,8 +169,8 @@ def sources(item, give=None):
             mob = MOBS.get(stem.replace("_drops", "").replace("boss/", ""), stem.replace("_drops", "").replace("_", " "))
             out.append(f"Drop: {mob} ({chance_in(json.loads(text), key or names[1])})")
         elif rel.startswith("function/shop/item/"):
-            price = re.search(r"remove @s slf.mahni (\d+)", text)
-            npc = "Lysa (florist)" if stem in ("1", "2") else "the Bartender"
+            price = re.search(r"(?:remove @s slf.mahni|set #price slf.tmp) (\d+)", text)
+            npc = "Lysa (florist)" if stem in ("1", "2") else "the Bartender" if stem in ("3", "4") else "Garren (armour shop)"
             out.append(f"Shop: {npc}, {price.group(1) if price else '?'} Mahni")
         elif rel.startswith("function/quest/garren/spear"):                     # Garren makes the Ravenous Serpent Spear
             out.append("Made by Garren (Secondil) from a Ravenous Fang, 2 Devourer's Scales, a Python White Hair and 100 Mahni"
@@ -183,6 +184,7 @@ def sources(item, give=None):
             line = next(l for l in text.splitlines() if re.search(rf"function slf:give/{give}\b", l))
             who = "to one of the participants" if "slf.spoils_pick" in line else "everyone in the fight"
             out.append(f"Drop: {MOBS.get(f.parent.name, f.parent.name)} ({who})")
+        elif rel == "function/mob/boss/mud_digger/solo.mcfunction": out.append("Beat the Mud Digger alone (once per player)")
         elif rel.startswith("function/mob/body/"): out.append(f"Carried by {MOBS[{'redcap': 'red_hat_goblin'}.get(stem, stem)]}")
         elif rel.startswith("function/mob/"): out.append(f"Carried by {MOBS.get(f.parent.name, f.parent.name.replace('_', ' '))}")
         elif rel.startswith("advancement/"):

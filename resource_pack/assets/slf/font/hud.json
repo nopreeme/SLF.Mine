@@ -133,7 +133,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_marsh_quake.png",
+      "file": "slf:font/hud/pill_notice_vein_pick.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -142,11 +142,29 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_marsh_stuck.png",
+      "file": "slf:font/hud/pill_notice_vein_iron.png",
       "height": 13,
       "ascent": 10,
       "chars": [
         "\ue10e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_marsh_quake.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue10f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_marsh_stuck.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue110"
       ]
     },
     {

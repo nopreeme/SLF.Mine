@@ -87,6 +87,25 @@ def talk_runs(c):
     return [x for x in parts if isinstance(x, dict) and re.match("slf:talk/(text|small|name)_", str(x.get("font")))]
 
 
+def plain(text):
+    """Without the letters that are pictures or invisible steps."""
+    return re.sub("[\ue000-\uf8ff]", "", text)
+
+
+def drawn_buttons(c, out=None):
+    """Buttons drawn in a window's text (the shops): (what they say when pointed at, command), each once."""
+    out = [] if out is None else out
+    if isinstance(c, list):
+        for x in c: drawn_buttons(x, out)
+    elif isinstance(c, dict):
+        press, tip = c.get("click_event"), c.get("hover_event") or {}
+        if press and press.get("command"):
+            b = (component_text(tip.get("value")) if tip.get("action") == "show_text" else component_text(c), press["command"])
+            if b not in out: out.append(b)
+        drawn_buttons(c.get("extra", []), out)
+    return out
+
+
 def dialog_parts(d, texts=None, clicks=None):
     """What a dialog window shows: (texts, [(label, command)]) from its title, body and buttons, in order."""
     texts = [] if texts is None else texts; clicks = [] if clicks is None else clicks
@@ -97,7 +116,9 @@ def dialog_parts(d, texts=None, clicks=None):
         if isinstance(act, dict) and "command" in act:              # a button: label + what clicking it runs
             clicks.append((component_text(d.get("label")), act["command"]))
         for k, v in d.items():
-            if k in ("title", "contents", "label", "external_title"): texts.append(component_text(v))
+            if k in ("title", "contents", "label", "external_title"):
+                texts.append(component_text(v))
+                if k == "contents": clicks += drawn_buttons(v)
             elif k == "action" and isinstance(v, dict) and "command" in v: continue          # this button's own click, taken above
             elif k != "tooltip": dialog_parts(v, texts, clicks)                              # e.g. a notice's single button
     return texts, clicks

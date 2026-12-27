@@ -2,6 +2,7 @@
   "values": [
     "slf:skills/tick",
     "slf:ui/tick",
-    "slf:menu/tick"
+    "slf:menu/tick",
+    "slf:ore/tick"
   ]
 }

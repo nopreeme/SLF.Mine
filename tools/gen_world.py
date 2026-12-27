@@ -26,7 +26,7 @@ def strip(z):
 
 
 def heightmap(folder):
-    """height.png: 16 bit grey, 256 steps to a block, 0 = y 0. biome.png: one number per vanilla biome (land.BIOMES)."""
+    """height.png: 16 bit grey, 256 steps to a block, 0 = y 0. biome.png: one number per biome (land.BIOMES)."""
     import concurrent.futures as cf
     import numpy as np
     from PIL import Image
