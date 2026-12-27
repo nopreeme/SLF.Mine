@@ -17,7 +17,7 @@ TOWNS = (firstia, secondil)
 
 class Piece:
     """`world`: the box of the whole world this is a tile of, when it is one: only the world's own edge is brought down to the flat land."""
-    def __init__(self, land, box, world=None): self.land, self.box, self.world = land, box, world or box; self.c = Canvas(box); x0, z0, x1, z1 = box; self.gx, self.gz = np.meshgrid(np.arange(x0, x1), np.arange(z0, z1)); self.people = []
+    def __init__(self, land, box, world=None): self.land, self.box, self.world = land, box, world or box; self.c = Canvas(box); x0, z0, x1, z1 = box; self.gx, self.gz = np.meshgrid(np.arange(x0, x1), np.arange(z0, z1)); self.people = []; self.marks = {}; self.displays = []
     def ix(self, x, z): return int(np.clip(x - self.box[0], 0, self.gx.shape[1] - 1)), int(np.clip(z - self.box[1], 0, self.gx.shape[0] - 1))
     def holds(self, x, z): return self.box[0] <= x < self.box[2] and self.box[1] <= z < self.box[3]
     def near(self, x, z, by): return self.box[0] - by <= x < self.box[2] + by and self.box[1] - by <= z < self.box[3] + by
@@ -118,7 +118,9 @@ def tiles(area):
 def tile(job):
     area, box, want = job; land = L.Land(); p = Piece(land, tuple(v + s * MARGIN for v, s in zip(box, (-1, -1, 1, 1))), area); p.make()
     if want == "picture": return p.picture(box)
-    f = next((int(p.h[p.ix(x, z)[::-1]]) + 1 for x, z in [FOREST] if box[0] <= x < box[2]), None); return p.chunks(box), p.people, f, [t.__name__.split(".")[-1] for t in p.towns]
+    x, z = FOREST
+    if p.near(x, z, -MARGIN): p.marks["forest"] = (x, int(p.h[p.ix(x, z)[::-1]]) + 1, z, 0)
+    return p.chunks(box), p.people, p.marks, p.displays, [t.__name__.split(".")[-1] for t in p.towns]
 
 
 FOREST = (-300, 60)                                            # the mark round which Wanderers start
@@ -131,8 +133,8 @@ class World:
         self.box = area; jobs = [(area, b, want) for b in tiles(area)]
         with cf.ProcessPoolExecutor(3) as ex: parts = list(ex.map(tile, jobs))
         if want == "picture": im = np.hstack(parts); self.image = Image.fromarray(im); return
-        self.chunks, self.people, self.forest, self.towns = {}, [], None, []
-        for c, people, f, towns in parts: self.chunks.update(c); self.people += people; self.forest = f or self.forest; self.towns += towns
+        self.chunks, self.people, self.marks, self.displays, self.towns = {}, [], {}, [], []
+        for c, people, marks, displays, towns in parts: self.chunks.update(c); self.people += people; self.marks.update(marks); self.displays += displays; self.towns += towns
     def regions(self):
         R = {}
         for (cx, cz), q in self.chunks.items(): R.setdefault((cx >> 5, cz >> 5), {})[cx, cz] = q

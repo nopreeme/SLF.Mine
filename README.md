@@ -302,7 +302,10 @@ fangs and strikes. When it dies it rolls over and bursts into light.
 - Level 15, 150 health, bite 6. Recommended: level 10, a party of three
 - Every 5 seconds a purple ring appears around its tail; about a second later the white tuft opens like a flower and fills the ring with
   **poison**. It lasts 30 seconds — it is still on you after the fight
-- Appears in forests near players of level 8–25 (2% a minute), or when you accept *The Rampant Forest Guardian*
+- **It guards the bridge to Secondil.** On the world map it waits in a clearing before the bridge, comes out when someone walks in, and does not leave it. With nobody
+  left to fight it heals. The bridge stays closed to you until you have beaten it; everyone within 64 blocks when it dies may cross from then on
+- It returns 15 seconds later for whoever still has to beat it (for the bridge or for *The Rampant Forest Guardian*), and after 15 minutes for everyone else
+- In a world without a lair it appears in forests near players of level 8–25 (2% a minute), or when you accept the quest
 - Reward: its level in EXP + 300. Drops the **Ravenous Fang** (貪食の牙, always), **Devourer's Scale** (1–2), **Python White Hair**
   (50%), 5–8 Mahni Purses
 - Garren makes the **Ravenous Serpent Spear** (貪食の蛇槍) from its materials — see [Garren's questline](#garrens-questline)
@@ -553,6 +556,8 @@ get the new bodies by themselves.
 |---|---|
 | `/function slf:wanderer/set_firstia_inn` | Marks where Wanderers wake from the dream |
 | `/function slf:wanderer/set_forest` | Marks the Rampant Forest's centre; Wanderers start within 64 blocks |
+| `/function slf:mob/boss/ravenous_snake/lair/set` | The Ravenous Snake lives where you stand, and nowhere else (`lair/remove` undoes it) |
+| `/function slf:mob/boss/ravenous_snake/lair/set_gate` | The bridge it guards begins where you stand; look across it |
 | `/function slf:area/set/<town>` | Marks the town's centre for its area banner (`firstia`, `secondil`); `slf:area/remove/<town>` undoes it |
 | `/function slf:area/banner/<area>` | Shows you an area's banner, to check how it looks |
 | `/function slf:altar/place` | Builds the Altar of Awakening four blocks south of you (otherwise it rises on its own) |

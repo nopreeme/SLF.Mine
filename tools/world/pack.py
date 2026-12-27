@@ -5,7 +5,7 @@ import json, os, re, shutil, sys, zipfile
 from pathlib import Path
 
 import make_test_world as M
-from . import build, firstia, land as L, secondil
+from . import firstia, land as L, secondil
 
 NAME = "SLF.Mine World"
 FLAT = {"layers": [{"block": "minecraft:bedrock", "height": 1}, {"block": "minecraft:deepslate", "height": 63}, {"block": "minecraft:stone", "height": L.TOWN - 4}, {"block": "minecraft:dirt", "height": 3}, {"block": "minecraft:grass_block", "height": 1}], "biome": "minecraft:plains", "features": False, "lakes": False, "structure_overrides": []}
@@ -49,13 +49,20 @@ def wait(S, *corner):
     raise SystemExit(f"chunks not loaded: {corner}")
 
 
+MARKS = {"forest": "wanderer/set_forest", "snake": "mob/boss/ravenous_snake/lair/set", "gate": "mob/boss/ravenous_snake/lair/set_gate"}                       # what the pack asks an admin to mark
+
+
 def people(S, piece):
-    """The townsfolk, and the marks the pack asks an admin for: the towns, Firstia's inn, the Rampant Forest."""
+    """The townsfolk, and the marks the pack asks an admin for: the towns, Firstia's inn, the Rampant Forest, the snake's lair and its bridge."""
     for t in piece.towns:
         m = {"firstia": firstia, "secondil": secondil}[t]; q = " ".join(str(v) for v in m.BOX); S.cmd("forceload add " + q); wait(S, *m.BOX); S.cmd("kill @e[tag=slf.npc]") if t == piece.towns[0] else None
         for who, x, y, z, way in piece.people:
-            if m.BOX[0] <= x <= m.BOX[2] and m.BOX[1] <= z <= m.BOX[3]: S.cmd(f"execute positioned {x}.5 {y} {z}.5 rotated {YAW[way]} 0 run function slf:npc/body/{who}")
+            if m.BOX[0] <= x <= m.BOX[2] and m.BOX[1] <= z <= m.BOX[3]: S.cmd(f"execute positioned {x + 0.5} {y} {z + 0.5} rotated {YAW[way]} 0 run function slf:npc/body/{who}")
         S.cmd("function slf:npc/upkeep"); x, y, z = (0, L.TOWN + 1, 0) if t == "firstia" else (secondil.MID[0], secondil.BASE + 1, secondil.MID[1]); S.cmd(f"execute positioned {x} {y} {z} run function slf:area/set/{t}"); S.wait_ticks(10); S.cmd("forceload remove " + q)
-    fx, fz = build.FOREST; marks = ([("firstia_inn", -14, L.TOWN + 1, -22)] if "firstia" in piece.towns else []) + ([("forest", fx, piece.forest, fz)] if piece.forest else [])
-    for name, x, y, z in marks: S.cmd(f"forceload add {x} {z}"); wait(S, x, z, x, z); S.cmd(f'summon minecraft:marker {x} {y} {z} {{Tags:["slf.world_mark"]}}'); S.cmd(f"execute as @e[tag=slf.world_mark] at @s run function slf:wanderer/set_{name}"); S.cmd("kill @e[tag=slf.world_mark]"); S.wait_ticks(10)
+    marks = [("wanderer/set_firstia_inn", (-14, L.TOWN + 1, -22, 0))] * ("firstia" in piece.towns) + [(MARKS[k], piece.marks[k]) for k in MARKS if k in piece.marks]
+    for f, (x, y, z, yaw) in marks: S.cmd(f"forceload add {x} {z}"); wait(S, x, z, x, z); S.cmd(f'summon minecraft:marker {x + 0.5} {y} {z + 0.5} {{Tags:["slf.world_mark"],Rotation:[{yaw}f,0f]}}'); S.cmd(f"execute as @e[tag=slf.world_mark] at @s run function slf:{f}"); S.cmd("kill @e[tag=slf.world_mark]"); S.wait_ticks(10)
+    if piece.displays:                                         # the bridge's ropes
+        x = [int(d[0]) for d in piece.displays]; z = [int(d[2]) for d in piece.displays]; q = (min(x) - 1, min(z) - 1, max(x) + 1, max(z) + 1); S.cmd("forceload add " + " ".join(map(str, q))); wait(S, *q)
+        for x, y, z, tag in piece.displays: S.cmd(f"summon minecraft:block_display {x} {y} {z} {tag}")
+        print("ropes:", len(piece.displays), S.cmd("execute if entity @e[tag=slf.world_part]"))
     print("people:", len(piece.people), "marks:", S.cmd("data get storage slf:world")); S.cmd("forceload remove all")

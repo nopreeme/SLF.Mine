@@ -53,5 +53,6 @@ and the marks (`slf:area/set/firstia`, `slf:area/set/secondil`, `slf:wanderer/se
   wholly in one tile (`CUTS`), and in at most 256 chunks (`BOX`), which is what the game loads at once.
 - A piece holds y 48 to 239 (`Canvas` in `canvas.py`).
 - The gorge under the bridge runs from the mountains to the sea, so the bridge is the only way to walk to Secondil. A ladder south of the bridge leads whoever falls back up on
-  the forest's side. The Ravenous Snake itself still appears at random in the forest (`mob/boss/roll`), not at the bridge.
+  the forest's side. The Ravenous Snake waits on a round of bare dirt before the bridge, as in the series
+  (`SNAKE` in `wilds.py` is how wide it is) and lets nobody across who has not beaten it: `slf:mob/boss/ravenous_snake/lair/set` and `set_gate` mark both.
 - Not done yet: Diremarsh Waste beyond its first edge, and Thirdrema.

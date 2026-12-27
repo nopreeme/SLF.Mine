@@ -1185,6 +1185,40 @@ class RavenousSnake(Base):
         S.wait_cycle(); self.assertIn("hidden", S.cmd("bossbar get slf:ravenous_snake visible"))
         S.wait_ticks(40); self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.snake_part]"), "body parts outlived the snake")
 
+class SnakesLair(Base):
+    """With a lair set (slf:mob/boss/ravenous_snake/lair/*) the snake guards the bridge and appears nowhere else."""
+    SNAKE = "@e[tag=slf.snake,limit=1]"; AT = (6000, 250, 6000)                                 # a floor of its own, high in the air; the bridge begins 28 blocks west of the middle
+    floor = False
+
+    def setUp(self):
+        super().setUp(); x, y, z = self.AT; S.cmd(f"tag {S.player} remove slf.bridge_open"); S.cmd(f"tp {S.player} {x} {y} {z} 90 0"); S.cmd(f"forceload add {x - 48} {z - 16} {x + 64} {z + 16}"); S.wait_ticks(60); self.assertIn("filled", S.cmd(f"fill {x - 40} {y - 1} {z - 14} {x + 64} {y - 1} {z + 14} minecraft:stone") + "filled" * self.floor); type(self).floor = True
+        S.as_player("function slf:mob/boss/ravenous_snake/lair/set"); S.as_player("execute positioned ~-28 ~ ~ run function slf:mob/boss/ravenous_snake/lair/set_gate")
+        S.cmd(f"effect give {S.player} resistance 600 4 true"); self.stand(40); S.cmd(f"gamemode survival {S.player}"); S.wait_ticks(25)
+
+    def tearDown(self):
+        S.cmd(f"gamemode creative {S.player}"); self.stand(0); S.wait_ticks(5); S.as_player("function slf:mob/boss/ravenous_snake/lair/remove"); S.cmd("kill @e[tag=slf.snake]"); S.wait_ticks(90); S.cmd("forceload remove all"); S.cmd(f"effect clear {S.player}"); S.cmd(f"tag {S.player} remove slf.bridge_open")
+
+    def stand(self, dx, dy=0): x, y, z = self.AT; S.cmd(f"tp {S.player} {x + dx} {y + dy} {z} 90 0")
+    def here(self): return "passed" in S.cmd(f"execute if entity {self.SNAKE}")
+    def x(self, who): return float(re.search(r"\[(-?[\d.]+)d", S.cmd(f"data get entity {who} Pos")).group(1)) - self.AT[0]
+
+    def test_it_waits_in_the_clearing_and_stays_there(self):
+        self.assertFalse(self.here(), "it is out before anyone comes"); self.stand(15); self.assertTrue(self.wait_for(self.here, 4), "nobody guards the bridge"); self.assertLess(abs(self.x(self.SNAKE)), 15)
+        S.cmd(f"data merge entity {self.SNAKE} {{NoAI:1b,Health:50f}}"); S.cmd(f"execute as {self.SNAKE} at @s run tp @s ~32 ~ ~"); self.assertTrue(self.wait_for(lambda: abs(self.x(self.SNAKE)) < 1, 4), "it left its clearing")
+        self.assertNotIn("150.0f", S.cmd(f"data get entity {self.SNAKE} Health"), "it heals in the middle of a fight"); self.stand(60); self.assertTrue(self.wait_for(lambda: "150.0f" in S.cmd(f"data get entity {self.SNAKE} Health"), 4), "it does not heal once everyone is gone")
+
+    def test_the_bridge_opens_when_it_is_beaten(self):
+        self.stand(-32); S.wait_ticks(6); self.assertAlmostEqual(self.x(S.player), -25, delta=1.5, msg="the bridge is open"); self.stand(8); self.assertTrue(self.wait_for(self.here, 4))
+        S.as_player(f"damage {self.SNAKE} 100000 minecraft:player_attack by @s"); S.wait_ticks(10); self.stand(-32); S.wait_ticks(6); self.assertAlmostEqual(self.x(S.player), -32, delta=1, msg="the bridge is still shut")
+        self.stand(5); S.wait_ticks(120); self.assertFalse(self.here(), "it is back at once"); S.cmd("scoreboard players set #snake_rest slf.timer 500"); S.wait_ticks(45); self.assertFalse(self.here(), "it bothers those who beat it")
+        self.set("slf.q.guardian", 1); self.set("slf.q.snake", 0); self.assertTrue(self.wait_for(self.here, 4), "the quest cannot be done after the bridge is open")
+
+    def test_the_quest_points_to_the_lair(self):
+        S.as_player("function slf:quest/start/guardian"); self.assertEqual((S.score("slf.note1"), S.score("slf.note2")), (self.AT[0], self.AT[2])); self.assertFalse(self.here(), "the quest summoned another snake")
+
+    def test_who_beat_it_before_may_cross(self): self.set("slf.q.guardian", 2); self.stand(-32); S.wait_ticks(6); self.assertAlmostEqual(self.x(S.player), -32, delta=1)
+
+
 class MudDigger(Base):
     """The Diremarsh area boss: dives and bursts out at its target, Phase 2 quake and launch, solo trophy."""
     DIG, MAIN = "@e[tag=slf.mud_digger,limit=1]", "@e[tag=slf.main_mud_digger,limit=1]"

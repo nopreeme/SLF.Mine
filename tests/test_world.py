@@ -129,6 +129,13 @@ class TestSecondil(unittest.TestCase):
     def test_no_monsters_appear_in_town(self):
         a = self.p.c.a; names = np.array([n[10:].split("[")[0] for n in self.p.c.names]); inside = D.within(self.p.gx, self.p.gz) > 0; dark = (a[:-1] != 0) & (names[a[:-1]] != "light") & (a[1:] == 0) & inside; self.assertEqual(int(dark.sum()), 0)
 
+    def test_the_snake_has_a_round_of_bare_dirt_to_fight_on(self):
+        (sx, sz), _ = wilds.spots(self.p.land); r = wilds.DIRT - 5
+        for a in range(-r, r + 1):
+            for b in range(-r, r + 1):
+                if a * a + b * b <= r * r: self.assertIn(self.p.c.get(sx + a, 90, sz + b).split("[")[0], ("coarse_dirt", "dirt", "rooted_dirt", "packed_mud")); self.assertEqual([self.p.c.get(sx + a, y, sz + b) for y in (91, 92, 93)], ["air"] * 3)
+        self.assertEqual(self.p.marks["snake"][:3], (sx, 91, sz)); x, y, z, _ = self.p.marks["gate"]; self.assertGreater(sx - x, wilds.DIRT); self.assertIn((x, z), self.walk((sx, 91, sz)))
+
     def test_the_game_can_load_a_town_at_once_with_everyone_in_it(self):
         for m, people in ((F, [(who, x, z) for who, x, z, _ in F.PEOPLE]), (D, [(who, x, z) for who, x, _, z, _ in D.people()])):
             x0, z0, x1, z1 = m.BOX; self.assertEqual([q for q in people if not (x0 <= q[1] <= x1 and z0 <= q[2] <= z1)], []); self.assertLessEqual(((x1 >> 4) - (x0 >> 4) + 1) * ((z1 >> 4) - (z0 >> 4) + 1), 256)

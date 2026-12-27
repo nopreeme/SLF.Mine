@@ -80,7 +80,7 @@ What V9 asks for. Compass directions follow the map: V9's part 6.6 has Firstia n
   stalls that teach beginners the game, a town guard and walls. Its gates face the forest.
 - **The Rampant Forest** (levels 1–12): a classic beginner forest, peaceful at the edge, with thicker canopy and more
   dangerous animals further in. Wanderers start somewhere inside. No quest givers. The only way out is the **bridge** to
-  Secondil, held by the Ravenous Snake.
+  Secondil, held by the Ravenous Snake: it waits in a small clearing, a round of bare dirt, before the bridge, and nobody crosses before beating it.
 - **Secondil**, the Crafted City: far more developed, wood and brick on a rising slope, cobbled main streets with stalls,
   tall stone street lamps at night. An inn (the first stop, near the bridge side), Garren's armour shop, a weapon shop with
   a blacksmith, a bar, a florist, a western gate towards the marsh. On the hilltop in the middle a **castle**, seen from

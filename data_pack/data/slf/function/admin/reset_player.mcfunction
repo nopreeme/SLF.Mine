@@ -189,6 +189,7 @@ tag @s remove slf.fellow_survivor
 tag @s remove slf.trusted_of_garren
 tag @s remove slf.origin_chosen
 tag @s remove slf.slew_snake
+tag @s remove slf.bridge_open
 tag @s remove slf.citizen
 tag @s remove slf.greeted_guard_captain
 tag @s remove slf.greeted_elder
