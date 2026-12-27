@@ -2,10 +2,12 @@
 # Reward of the advancement fist_hit: a punch landed while a colour burns.
 advancement revoke @s only slf:fist_hit
 execute if score @s slf.fist matches 5 run scoreboard players set @s slf.fist_parry 8
-scoreboard players set #done slf.tmp 0
+scoreboard players set #air slf.tmp 0
+execute if predicate slf:fist/leaping run scoreboard players set #air slf.tmp 1
 tag @s add slf.fist_me
 execute at @s as @e[distance=..8,tag=!slf.fist_me,sort=nearest,nbt={HurtTime:10s},limit=1] at @s run function slf:fist/land
 tag @s remove slf.fist_me
 execute if score @s slf.fist matches 4 at @s run function slf:fist/spent
+execute if score @s slf.fist matches 6 at @s run function slf:fist/end
 execute if score @s slf.fist_p matches 1.. run attribute @s minecraft:attack_damage modifier remove slf:fist/perfect
 scoreboard players set @s slf.fist_p 0

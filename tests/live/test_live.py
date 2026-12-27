@@ -545,6 +545,12 @@ class SpiritFist(Base):
         S.wait_ticks(10); S.cmd(f"effect clear {S.player}"); S.cmd(f"effect give {S.player} minecraft:instant_health 1 4 true"); S.wait_ticks(3)
         arrow(1.0); S.wait_ticks(12); self.assertLess(float(re.search(r"([\d.]+)f", S.cmd(f"data get entity {S.player} Health")).group(1)), 20)      # what isn't punched hits
 
+    def test_baby_blue_smash_is_stronger_from_the_air(self):
+        self.monk("monk_soldier", "warrior_monk"); S.platform(); bare = S.attribute("attack_damage"); S.as_player("trigger slf.menu set 16"); S.wait_ticks(4)
+        self.assertEqual((S.score("slf.fist"), S.attribute("attack_damage")), (6, bare + 6)); self.assertIn("minecraft:jump_boost", S.cmd(f"data get entity {S.player} active_effects"))
+        S.bot.leave_ground(); S.bot.hold_air(0.4); self.assertEqual(S.attribute("attack_damage"), bare + 16); S.bot.land(); S.wait_ticks(4); self.assertEqual(S.attribute("attack_damage"), bare + 6)
+        self.husk(); S.as_player("damage @e[tag=slf.husk2,limit=1] 1 minecraft:player_attack by @s"); S.wait_ticks(3); self.assertEqual((S.score("slf.fist"), S.attribute("attack_damage")), (0, bare))      # one punch
+
     def test_weapons_do_nothing_in_a_monks_hands(self):
         self.monk(); bare = S.attribute("attack_damage")
         for weapon in ("minecraft:diamond_sword", "minecraft:mace"):

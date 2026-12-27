@@ -5,7 +5,9 @@ execute if score #id slf.tmp matches 12 if entity @s[tag=slf.skill.spirit_fist] 
 execute if score #id slf.tmp matches 13 if entity @s[tag=slf.skill.spirit_fist] run scoreboard players set @s slf.fist_pick 2
 execute if score #id slf.tmp matches 14 if entity @s[tag=slf.skill.dark_overstrike] run scoreboard players set @s slf.fist_pick 4
 execute if score #id slf.tmp matches 15 if entity @s[tag=slf.skill.daybreak] run scoreboard players set @s slf.fist_pick 5
+execute if score #id slf.tmp matches 16 if entity @s[tag=slf.skill.baby_blue_smash] run scoreboard players set @s slf.fist_pick 6
 execute if score #id slf.tmp matches 12 at @s run return run function slf:fist/call/red
 execute if score #id slf.tmp matches 13 at @s run return run function slf:fist/call/black
 execute if score #id slf.tmp matches 14 at @s run return run function slf:fist/call/overstrike
 execute if score #id slf.tmp matches 15 at @s run return run function slf:fist/call/daybreak
+execute if score #id slf.tmp matches 16 at @s run return run function slf:fist/call/smash

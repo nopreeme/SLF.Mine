@@ -65,7 +65,7 @@ JOBS = [
     ("berserker", 22, "Berserker", "狂拳", "dark_red", 50, ["destroyer"], ["strong_puncher", "one_inch_impact", "hundred_sounding"],
      ["tag @s remove slf.skill.knuckle_rush", "tag @s add slf.title.apex_crazy_fist"], False),
     ("warlord", 32, "Warlord", None, "dark_green", 50, ["veteran"], ["bradion", "gobus_courage", "serial_killer"], ["tag @s add slf.title.apex_veteran"], False),
-    ("warrior_monk", 61, "Warrior Monk", "武僧兵", "dark_purple", 50, ["monk_soldier"], ["hand_of_fortune", "kings_silver_arm", "hundred_sounding", "daybreak"], [], False),
+    ("warrior_monk", 61, "Warrior Monk", "武僧兵", "dark_purple", 50, ["monk_soldier"], ["hand_of_fortune", "kings_silver_arm", "hundred_sounding", "daybreak", "baby_blue_smash"], [], False),
     ("great_stealth", 55, "Great Stealth", "隠密", "dark_green", 50, ["master_thief"], ["acrobat", "rechette_step", "hate_trumple"], [], False),
     ("star_ninja", 52, "Star Ninja", "星忍", "dark_green", 50, ["ninja"], ["skywalker", "after_all_unyo", "burnout"], [], True),
     ("jonin", 56, "Jonin", "上忍", "dark_green", 50, ["ninja"], ["stealth_assault", "gravity_zero", "quick_spin"], [], True),
