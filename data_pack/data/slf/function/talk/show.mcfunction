@@ -249,3 +249,5 @@ execute if score @s slf.talk matches 247 run return run function slf:talk/page/2
 execute if score @s slf.talk matches 248 run return run function slf:talk/page/248
 execute if score @s slf.talk matches 249 run return run function slf:talk/page/249
 execute if score @s slf.talk matches 250 run return run function slf:talk/page/250
+execute if score @s slf.talk matches 251 run return run function slf:talk/page/251
+execute if score @s slf.talk matches 252 run return run function slf:talk/page/252

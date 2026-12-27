@@ -13,7 +13,7 @@
   ],
   "fallback": {
    "type": "minecraft:model",
-   "model": "slf:item/marsh_dagger"
+   "model": "slf:item/weapon_marsh_dagger"
   }
  }
 }

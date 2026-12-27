@@ -21,7 +21,7 @@ class TestGeneratorsLeaveFilesAlone(unittest.TestCase):
     def test_rerunning_changes_nothing(self):
         tmp = Path(tempfile.mkdtemp())
         try:
-            for rel in ("resource_pack", "tools", "data_pack", ".claude/skills/minecraft-model"): shutil.copytree(ROOT / rel, tmp / rel)
+            for rel in ("resource_pack", "tools", "data_pack", "weapons/tools", ".claude/skills/minecraft-model"): shutil.copytree(ROOT / rel, tmp / rel)
             before = snapshot(tmp)
             for g in GENERATORS:
                 r = subprocess.run([sys.executable, str(tmp / "tools" / g)], cwd=tmp, capture_output=True, text=True)

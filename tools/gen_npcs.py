@@ -18,7 +18,7 @@ import npc_looks, rabbit_npcs, refmodel, skinpaint  # noqa: E402
 
 A = ROOT / "resource_pack" / "assets" / "slf"; FN = ROOT / "data_pack" / "data" / "slf" / "function" / "npc"
 # id: (name over the head, its colour, the looks it is picked from)
-PEOPLE = {"elder": ("Town Elder", "gold", ["elder"]), "guard_captain": ("Guard Captain", "aqua", ["guard_captain"]), "garren": ("Garren", "gold", ["garren"]),
+PEOPLE = {"elder": ("Town Elder", "gold", ["elder"]), "guard_captain": ("Guard Captain", "aqua", ["guard_captain"]), "garren": ("Garren", "gold", ["garren"]), "forgemaster": ("Forgemaster", "aqua", ["forgemaster"]),
           "alchemist": ("Local Alchemist", "light_purple", ["alchemist"]), "farmer": ("Distressed Farmer", "yellow", ["farmer"]), "daughter": ("Farmer's Daughter", "light_purple", ["daughter"]), "marrow": ("Innkeeper Marrow", "gold", ["marrow"]),
           "lysa": ("Lysa", "light_purple", ["lysa"]), "halvor": ("Guard Halvor", "aqua", ["halvor"]), "borric": ("Old Borric", "gray", ["borric"]), "bartender": ("Bartender", "yellow", ["bartender"])}
 NAMES = ("garren", "lysa", "borric", "halvor", "marrow")          # called by name: no "the"

@@ -1,0 +1,33 @@
+{
+  "description": {
+    "translate": "enchantment.slf.marsh_dagger",
+    "fallback": "Marsh Dagger"
+  },
+  "supported_items": "#minecraft:swords",
+  "weight": 1,
+  "max_level": 1,
+  "min_cost": {
+    "base": 100,
+    "per_level_above_first": 0
+  },
+  "max_cost": {
+    "base": 100,
+    "per_level_above_first": 0
+  },
+  "anvil_cost": 8,
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {
+    "minecraft:post_attack": [
+      {
+        "enchanted": "attacker",
+        "affected": "attacker",
+        "effect": {
+          "type": "minecraft:run_function",
+          "function": "slf:mob/marsh_dagger/hit"
+        }
+      }
+    ]
+  }
+}

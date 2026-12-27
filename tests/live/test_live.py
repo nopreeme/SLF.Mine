@@ -1603,6 +1603,46 @@ class Secondil(Base):
         self.set("slf.mahni", 36); self.buy(9); self.assertEqual(S.score("slf.mahni"), 0); self.assertTrue(self.has("minecraft:iron_boots"))
         S.cmd("kill @e[tag=slf.npc]"); self.set("slf.mahni", 100); self.buy(6); self.assertEqual(S.score("slf.mahni"), 100)    # not from afar
 
+    def test_the_forgemaster_sells_makes_and_raises(self):
+        self.place("forgemaster"); self.set("slf.mahni", 1000); S.cmd(f"tag {S.player} remove slf.greeted_forgemaster")
+        held = lambda path: S.cmd(f"data get entity {S.player} SelectedItem.components.{path}")
+        ore = lambda **k: [S.as_player(f"function slf:give/{n}") for n, c in k.items() for _ in range(c)]
+        left = lambda n: int((re.search(r"Count: (\d+)", S.cmd(f'execute if items entity {S.player} container.* *[minecraft:item_model="slf:{n}"]')) or [0, 0])[1])
+        said = self.talk("forgemaster"); self.assertTrue(any("Diremarsh Waste" in c for c in said), said); self.assertTrue(any("finished" in c for c in self.talk("forgemaster")))
+        # for Mahni
+        text, buttons = self.shop("forgemaster"); self.assertIn("60 M", text); self.assertIn("Buy: Fossil Rod", buttons); self.assertEqual(len([b for b in buttons if "Buy" in b]), 6); self.assertIn("Forge", buttons)
+        self.assertIn("You bought: Iron Sword.", self.buy(10)); self.assertEqual(S.score("slf.mahni"), 940); self.assertTrue(self.has('minecraft:iron_sword[minecraft:item_model="slf:iron_sword"]'))
+        # from ore: nothing is taken while something is missing
+        text, buttons = self.shop("forge"); self.assertIn("0/5", text); self.assertEqual([b for b in buttons if "Make" in b or "Raise" in b], [])
+        ore(gray_ore=4, marshcoffin_fossil=1); S.cmd(f"give {S.player} minecraft:raw_iron 5"); text = self.shop("forge")[0]; self.assertIn("4/5", text); self.assertIn("1/1", text)
+        self.assertIn("don't have everything", self.buy(18)); self.assertEqual((left("gray_ore"), left("marshcoffin_fossil"), S.score("slf.mahni")), (4, 1, 940))
+        ore(gray_ore=2); self.assertIn("Make: Two Marsh Daggers", self.shop("forge")[1]); self.assertIn("Done: Two Marsh Daggers.", self.buy(18))
+        self.assertEqual((left("gray_ore"), left("marshcoffin_fossil"), left("marsh_dagger"), S.score("slf.mahni")), (1, 0, 2, 790))
+        ore(gray_ore=1, silver_ore=6, marshcoffin_fossil=2); self.buy(19); self.buy(20)
+        self.assertTrue(self.has("minecraft:diamond_pickaxe")); self.assertTrue(self.has("minecraft:netherite_pickaxe")); self.assertEqual((left("gray_ore"), left("silver_ore"), left("marshcoffin_fossil"), S.score("slf.mahni")), (0, 0, 0, 370))
+        # raising what is in the hand, twice and no further
+        S.cmd(f"clear {S.player}"); S.as_player("function slf:give/iron_hammer"); S.cmd(f'item modify entity {S.player} weapon.mainhand {{function:"minecraft:set_damage",damage:0.5}}')
+        self.assertIn("15 M", self.shop("forge")[0]); ore(gray_ore=11, silver_ore=2)
+        self.assertIn("Version 2", self.buy(17)); self.assertIn("Iron Hammer (Version 2)", held('"minecraft:item_name"')); self.assertIn(": 450", held('"minecraft:max_damage"')); self.assertNotRegex(held('"minecraft:damage"'), r": [1-9]")
+        self.assertEqual((left("gray_ore"), left("silver_ore"), S.score("slf.mahni")), (6, 2, 290)); self.buy(17)
+        self.assertIn("Version 3", held('"minecraft:item_name"')); self.assertIn(": 600", held('"minecraft:max_damage"')); self.assertEqual(held('"minecraft:attribute_modifiers"').count("slf:raised"), 1)
+        self.assertIn(" 11.0", S.cmd(f"attribute {S.player} minecraft:attack_damage get"))                         # 1 of their own, 1 from Power Slash, 7 of the hammer, 2 for its versions
+        self.assertEqual((left("gray_ore"), S.score("slf.mahni")), (0, 90)); self.assertIn("as good as he can make it", self.shop("forge")[0]); self.buy(17); self.assertEqual(S.score("slf.mahni"), 90)
+        # mending
+        S.cmd(f'item modify entity {S.player} weapon.mainhand {{function:"minecraft:set_components",components:{{"minecraft:damage":101}}}}'); self.assertIn("11 M", self.shop("forge")[0])
+        self.assertIn("Good as new", self.buy(16)); self.assertEqual(S.score("slf.mahni"), 79); self.assertNotRegex(held('"minecraft:damage"'), r": [1-9]")
+        S.cmd("kill @e[tag=slf.npc]"); self.assertIn("too far", self.buy(16))
+
+    def test_marsh_dagger_spares_itself_after_a_critical_hit(self):
+        wear = lambda: int((re.search(r": (\d+)$", S.cmd(f'data get entity {S.player} SelectedItem.components."minecraft:damage"').strip()) or [0, 0])[1])
+        S.as_player("function slf:give/marsh_dagger"); S.cmd(f'item modify entity {S.player} weapon.mainhand {{function:"minecraft:set_components",components:{{"minecraft:damage":50}}}}')
+        S.cmd(f"scoreboard players reset {S.player} slf.marsh_t"); S.cmd(f"scoreboard players set {S.player} slf.marsh_n 0")
+        for _ in range(4): S.as_player("function slf:mob/marsh_dagger/hit")
+        self.assertEqual(wear(), 50)                                                                             # standing: an ordinary hit
+        S.as_player("execute store result score #now slf.tmp run time query gametime"); S.as_player("function slf:mob/marsh_dagger/critical")
+        for _ in range(4): S.as_player("function slf:mob/marsh_dagger/hit")
+        self.assertEqual(wear(), 48)                                                                             # every second point comes back
+
     def test_the_night_watch(self):
         self.place("halvor"); self.talk("halvor"); self.trig("slf.quest", 10); self.assertEqual(S.score("slf.q.watch"), 1)
         S.cmd("time set 1000"); S.wait_cycle(); S.wait_cycle(); self.assertEqual(S.score("slf.q.watch_t"), 0)   # daytime: no watch

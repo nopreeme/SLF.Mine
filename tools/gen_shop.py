@@ -3,6 +3,8 @@
     slf:shop/after_talk/<shop>   the talk is over: opens the shop (or leaves a [See the shop] line when they walked off)
     slf:shop/open/<shop>         shows the window, with this player's Mahni, prices and what just happened
     slf:shop/item/<n>            buys (or mends) something; the Buy buttons run /trigger slf.shop set <n>
+    slf:shop/count/<n>           has the player what <n> is made from? (things the forgemaster makes)
+    slf:shop/raise/<version>     makes the weapon in the hand better
     slf:shop/pay/<shop>          are they allowed, near enough and rich enough? then takes the money
 
 The window is a dialog with one long text in it. Dialogs have no pictures or columns, so the pictures are letters of a font
@@ -37,7 +39,7 @@ UP = 4                                       # pictures start this far above the
 NEAR = 8                                     # buying works this close to the shopkeeper
 OPEN, CLOSE = 100, 100                       # slf.shop: 100 closes the window, 100 + a shop's id opens it
 CYAN, SOFT, GOLD, RED, DIM, GREEN, WHITE = "#8FE4FF", "#A9B3C2", "#FFD24A", "#FF7B7B", "#6B7688", "#8CFFB0", "#FFFFFF"
-MCFONT = {**dict.fromkeys("0123456789M", 6), " ": 4}
+MCFONT = {**dict.fromkeys("0123456789M/", 6), " ": 4}
 DISCOUNT = lambda p: -(-p * 9 // 10)         # 10% off, rounded up (shop/discount does the same)
 
 
@@ -75,7 +77,7 @@ def show_item(give: str) -> dict:
 class Fonts:
     """The pictures and letters the windows need."""
     def __init__(self, folder: str = "shop"):
-        self.folder = folder; self.pictures: dict = {}; self.rows: set = set(); self.providers: list = []; self.files: dict = {}; self.next = 0xE200
+        self.folder = folder; self.pictures: dict = {}; self.rows: set = set(); self.providers: list = []; self.files: dict = {}; self.next = 0xE200; self.counts = False
 
     def glyph(self, key, file: str, height: int, ascent: int, width: int) -> tuple[str, int]:
         """(character, how far it moves on) for a texture."""
@@ -101,6 +103,9 @@ class Fonts:
     def write(self) -> dict:
         folder = RP / "font" / self.folder; dump = lambda o: (json.dumps(o, indent=1) + "\n").encode()
         self.files[folder / "art.json"] = dump({"providers": self.providers})
+        if self.counts:                                                    # the game's own digits, 4 pixels lower: what an item is made from
+            rows = ["\0" * 16] * 2 + ["\0" * 15 + "/", "0123456789" + "\0" * 6] + ["\0" * 16] * 12
+            self.files[folder / "count.json"] = dump({"providers": [{"type": "bitmap", "file": "minecraft:font/ascii.png", "ascent": talk.ASCENT - 4, "chars": rows}]})
         for style, down in sorted(self.rows):
             name, size = talk.STYLES[style]
             self.files[folder / (self.letters(style, down).split("/")[1] + ".json")] = dump({"providers": [
@@ -156,6 +161,18 @@ def header(f: Fonts, s: dict) -> list:
     return [*Line(f).picture("header", art.header(), up=UP).say(s["title"], mid(talk.width(s["title"])), CYAN, down=5.5).end(), {"text": "\n"}]
 
 
+def tab_band(f: Fonts, key: str, tabs: list[tuple[str, dict]]) -> list:
+    """The shopkeeper's windows, side by side: a click opens the other one."""
+    lit = [k for k, _ in tabs].index(key); lines = [Line(f).picture(f"tabs_{len(tabs)}_{lit}", art.tabs(len(tabs), lit), up=UP), Line(f)]
+    for i, (k, s) in enumerate(tabs):
+        x = art.tab_x(len(tabs), i); wx = x + (art.TAB[0] - talk.width(s["tab"])) / 2
+        press = {} if i == lit else {"click_event": {"action": "run_command", "command": f"trigger slf.shop set {OPEN + s['id']}"}, "hover_event": {"action": "show_text", "value": s["title"]}}
+        if press:                                                          # a letter can be clicked in its own line only: one blank for each
+            for l in lines: l.picture("tab_press", Image.new("RGBA", (art.TAB[0], 9)), x, 0, **press)
+        lines[0].say(s["tab"], wx, WHITE if i == lit else DIM, down=1, **press)
+    return [c for l in lines for c in l.end()]
+
+
 def price_line(line: Line, price: int, full: int, color: str) -> None:
     """The price at the right end, with the old one struck out in front of it when there is a discount."""
     new = f"{price} M"; x = art.RIGHT - mc_width(new)
@@ -163,8 +180,10 @@ def price_line(line: Line, price: int, full: int, color: str) -> None:
     line.mc(new, x, color)
 
 
-def row(f: Fonts, item: dict, icon_width: dict, full: int | str, price: int | str, can_buy: bool, digits: int = 0) -> list:
-    """An item's four lines. price "$(..)" is filled in by a macro and has `digits` digits; None: nothing to mend."""
+def row(f: Fonts, item: dict, icon_width: dict, full: int | str, price: int | str, can_buy: bool, digits: int = 0, needs: dict | None = None, key: str = "") -> list:
+    """An item's four lines. price "$(..)" is filled in by a macro and has `digits` digits; None: nothing to mend (or to raise).
+    needs: the materials it is made from, {give: how many}; the macro fills in how many of them the player has ($(h<key>_<give>)),
+    and $(c...) and $(p<key>) are the colours of that and of the price."""
     lines = [Line(f) for _ in range(4)]; first = lines[0].picture("row", art.row(), up=UP)
     hover = {"hover_event": show_item(item["give"])} if item.get("give") else {}
     for layer in item["icon"]:
@@ -176,14 +195,19 @@ def row(f: Fonts, item: dict, icon_width: dict, full: int | str, price: int | st
     if price is None: pass
     elif digits:                                                           # a repair: the numbers are only known in the game
         w = 6 * digits + 10; first.mc(f"{price} M", art.RIGHT - w, GOLD if can_buy else RED, w)
-    else: price_line(first, price, full, GOLD if can_buy else RED)
-    room = art.RIGHT - art.TEXT_X - art.BUTTON[0] - 6; words = wrap(item["text"] if price is not None else "Not a scratch on you. Nothing to mend.", room)
-    if len(words) > 2: raise ValueError(f"{item['name']}: the text is too long ({words})")
-    for k, w in enumerate(words): lines[1 + k].say(w, art.TEXT_X, SOFT, "small", 3)
-    x = art.RIGHT - art.BUTTON[0]; word = "Repair" if item.get("repair") else "Buy"; wx = x + (art.BUTTON[0] - talk.width(word)) / 2
+    else: price_line(first, price, full, f"$(p{key})" if needs else GOLD if can_buy else RED)
+    room = art.RIGHT - art.TEXT_X - art.BUTTON[0] - 6; words = wrap(item["text"] if price is not None else item.get("idle") or "Not a scratch on you. Nothing to mend.", room)
+    if len(words) > (1 if needs else 2): raise ValueError(f"{item['name']}: the text is too long ({words})")
+    for k, w in enumerate(words): lines[1 + k].say(w, art.TEXT_X, SOFT, "small", 2 if needs else 3)
+    at = art.TEXT_X; f.counts |= bool(needs)
+    for give, n in (needs or {}).items():                                  # a small picture of each material, and how many of them they have
+        tex = f"slf:item/{give}"; ch, step = f.glyph(tex, f"{tex}.png", 11, talk.ASCENT - 2, icon_width[tex, 11]); w = 12 * len(str(n)) + 6
+        lines[2].to(at); tip = {"hover_event": show_item(give)}; lines[2].out.append({"text": ch, "font": "slf:shop/art", "color": WHITE, **tip}); lines[2].at += step
+        lines[2].mc(f"$(h{key}_{give})/{n}", lines[2].at + 2, f"$(c{key}_{give})", w, font=f"slf:{f.folder}/count", **tip); at = lines[2].at + 9
+    x = art.RIGHT - art.BUTTON[0]; word = item["word"] if "word" in item else "Repair" if item.get("repair") else "Make" if needs else "Buy"; wx = x + (art.BUTTON[0] - talk.width(word)) / 2
     if price is not None:
         press = {"click_event": {"action": "run_command", "command": f"trigger slf.shop set {item['id']}"}} if can_buy else {}
-        tip = {"hover_event": {"action": "show_text", "value": f"{word}: {item['name']}" if can_buy else "Not enough Mahni"}}
+        tip = {"hover_event": {"action": "show_text", "value": f"{word}: {item['name']}" if can_buy else "Not enough Mahni" if not needs else "Not enough materials or Mahni"}}
         blank = Image.new("RGBA", (art.BUTTON[0], 11)); lines[1].picture("press", blank, x, 0, **press, **tip)      # a letter can be clicked in its own line only: the button's upper half
         lines[2].picture("buy" if can_buy else "buy_off", art.button(can_buy), x, UP + 2, **press, **tip).say(word, wx, WHITE if can_buy else DIM, down=-3, **press, **tip)
     return [c for l in lines for c in l.end()]
@@ -194,14 +218,25 @@ def icon_widths(cfg: dict) -> dict:
     own can't be read here: these are their widths (of 16)."""
     known = {"honey_bottle": 13, "potion": 13, "potion_overlay": 12, "mushroom_stew": 14, "iron_helmet": 13, "iron_chestplate": 15, "iron_leggings": 13, "iron_boots": 15}
     out = {}
+    def width(tex: str, high: int) -> int:
+        im = Image.open(ROOT / "resource_pack" / "assets" / "slf" / "textures" / f"{tex.split(':')[1]}.png").convert("RGBA"); return int(im.getchannel("A").getbbox()[2] * high / im.height + .5)
     for s in cfg["shops"].values():
         for item in s["items"]:
+            for stage in (item, *item.get("raise", ())):
+                for give in stage.get("needs", ()): out[f"slf:item/{give}", 11] = width(f"slf:item/{give}", 11)
             for layer in item["icon"]:
                 tex = layer[0] if isinstance(layer, list) else layer; space, path = tex.split(":")
                 if space == "minecraft": out[tex] = known[path.split("/")[-1]] * 2; continue
                 im = model_icon(path) if space == "model" else Image.open(ROOT / "resource_pack" / "assets" / space / "textures" / f"{path}.png").convert("RGBA")
                 out[tex] = int(im.getchannel("A").getbbox()[2] * 32 / im.height + .5)
     return out
+
+
+@lru_cache(maxsize=None)
+def material(give: str) -> str:
+    """The item a material is, for clear: what it is and how it looks, from its give command."""
+    line = next(l for l in (GIVE / f"{give}.mcfunction").read_text(encoding="utf-8").splitlines() if l.startswith("give @s "))
+    return re.match(r"give @s (minecraft:[a-z_]+)", line)[1] + "[" + re.search(r'minecraft:item_model="slf:[a-z_]+"', line)[0] + "]"
 
 
 @lru_cache(maxsize=None)
@@ -219,9 +254,10 @@ def files(cfg: dict) -> dict[Path, bytes]:
     dispatch = ["# As a player who used /trigger slf.shop: buy item <n>, 100 closes the window, 101.. open a shop.",
                 "scoreboard players operation #item slf.tmp = @s slf.shop", "scoreboard players set @s slf.shop 0", "scoreboard players enable @s slf.shop",
                 "function slf:player/init_scores", f"execute if score #item slf.tmp matches {CLOSE} run return run dialog clear @s"]
-    seen: set[int] = set()
+    seen: set[int] = set(); place = lambda key: cfg["shops"][key].get("at", key)
     for key, s in cfg["shops"].items():
-        near = f"@e[tag=slf.npc.{key},distance=..{NEAR}]"; needs, off = s.get("needs"), s.get("discount")
+        tabs = [(k, o) for k, o in cfg["shops"].items() if place(k) == place(key)]; before = []       # before: what the window needs to know first
+        near = f"@e[tag=slf.npc.{place(key)},distance=..{NEAR}]"; needs, off = s.get("needs"), s.get("discount")
         dispatch.append(f"execute if score #item slf.tmp matches {OPEN + s['id']} run return run function slf:shop/visit/{key}")
         gate = [f"execute unless entity @s[{needs}] run return 0"] if needs else []
         fn(f"after_talk/{key}", f"# The talk with {s['npc']} is over: the shop opens. Whoever walked off gets a line in chat instead.", *gate, "scoreboard players enable @s slf.shop",
@@ -239,19 +275,61 @@ def files(cfg: dict) -> dict[Path, bytes]:
         # the window
         window = ["# Macro: the window's lines, top to bottom. An item they can't pay for has a red price and no button.", add(header(f, s))]
         window += ["data modify storage slf:shop v.c append from storage slf:shop msg", "$" + add([{"text": "     Mahni ", "color": "#7CC8E8", "font": f.letters("small", 5)}, {"text": "$(mahni)", "color": GOLD, "font": f.letters("small", 5)}, {"text": "\n\n"}])]
+        if len(tabs) > 1: window.append(add(tab_band(f, key, tabs)))
+        def made(n: str, price: int, stuff: dict, note: str) -> list[str]:
+            """For something made from materials: shop/count/<n>, and the lines that check, take the price and take the materials."""
+            fn(f"count/{n}", f"# {note} Sets #can slf.tmp to 1 if the player has everything it takes, and notes for the window how much of it that is.", "scoreboard players set #can slf.tmp 1",
+               *(l for give, k in stuff.items() for l in (
+                   f"execute store result score #have slf.tmp run clear @s {material(give)} 0", f"execute if score #have slf.tmp matches {k}.. run scoreboard players set #have slf.tmp {k}",
+                   f"execute store result storage slf:shop v.h{n}_{give} int 1 run scoreboard players get #have slf.tmp", f'data modify storage slf:shop v.c{n}_{give} set value "{GREEN}"',
+                   f'execute if score #have slf.tmp matches ..{k - 1} run data modify storage slf:shop v.c{n}_{give} set value "{RED}"', f"execute if score #have slf.tmp matches ..{k - 1} run scoreboard players set #can slf.tmp 0")),
+               f'data modify storage slf:shop v.p{n} set value "{GOLD}"', f'execute unless score @s slf.mahni matches {price}.. run data modify storage slf:shop v.p{n} set value "{RED}"',
+               f"execute unless score @s slf.mahni matches {price}.. run scoreboard players set #can slf.tmp 0", f"scoreboard players operation #can_{n} slf.tmp = #can slf.tmp")
+            before.append(f"function slf:shop/count/{n}")
+            return [f"execute unless function slf:shop/near/{key} run return 0", f"function slf:shop/count/{n}", "execute if score #can slf.tmp matches 0 run " + message("You don't have everything I need for that.", RED),
+                    f"execute if score #can slf.tmp matches 0 run return run function slf:shop/open/{key}", f"scoreboard players set #price slf.tmp {price}", f"execute unless function slf:shop/pay/{key} run return 0",
+                    *(f"clear @s {material(give)} {k}" for give, k in stuff.items()), "playsound minecraft:block.anvil.use neutral @s ~ ~ ~ 0.7 1"]
+        def made_rows(n: str, item: dict, price: int, stuff: dict, when: str = "") -> list[str]:
+            return [f"$execute {when}if score #can_{n} slf.tmp matches {int(can)} run " + add(row(f, item, widths, price, price, can, needs=stuff, key=n)) for can in (True, False)]
         for item in s["items"]:
             if item["id"] in seen or item["id"] >= OPEN: raise ValueError(f"{item['name']}: the number {item['id']} is taken")
             seen.add(item["id"]); n = item["id"]
             dispatch.append(f"execute if score #item slf.tmp matches {n} run return run function slf:shop/item/{n}")
+            if item.get("raise"):                                          # the weapon in the hand, one version up
+                stages = item["raise"]; last = len(stages) + 1; before.append("function slf:shop/version")
+                for v, stage in enumerate(stages, 2):
+                    lines = made(f"{n}_{v}", stage["price"], stage["needs"], f"Raising a weapon to Version {v}.")
+                    window += made_rows(f"{n}_{v}", {**item, "text": stage["text"], "word": "Raise"}, stage["price"], stage["needs"], f"if score #version slf.tmp matches {v - 1} ")
+                    fn(f"raise/{v}", f"# {s['npc']} raises the weapon in the player's hand to Version {v}: it is mended, lasts longer and hits harder.", *lines,
+                       *(f'execute if items entity @s weapon.mainhand *[minecraft:custom_data~{{slf:{{weapon:"{w}"}}}}] run item modify entity @s weapon.mainhand ' + snbt([
+                           {"function": "minecraft:set_name", "target": "item_name", "name": {"text": f"{o['name']} (Version {v})", "color": o.get("color", "white"), "italic": False}},
+                           {"function": "minecraft:set_components", "components": {"minecraft:max_damage": o["wear"] * (v + 1) // 2, "minecraft:damage": 0}},
+                           {"function": "minecraft:set_custom_data", "tag": {"slf": {"version": v}}},
+                           {"function": "minecraft:set_attributes", "replace": False, "modifiers": [{"attribute": "minecraft:attack_damage", "id": "slf:raised", "amount": v - 1, "operation": "add_value", "slot": "mainhand"}]}])
+                         for w, o in item["weapons"].items()), message(f"There. Version {v}.", GREEN), f"function slf:shop/open/{key}")
+                for when, idle in (("matches 0", item["idle"]), (f"matches {last}..", item["done"])): window.append(f"execute if score #version slf.tmp {when} run " + add(row(f, {**item, "idle": idle}, widths, None, None, False)))
+                fn(f"item/{n}", f"# {s['npc']} raises the weapon in the player's hand, if it is one of theirs and can still get better.", "function slf:shop/version",
+                   *(f"execute if score #version slf.tmp matches {v - 1} run return run function slf:shop/raise/{v}" for v in range(2, last + 1)), f"function slf:shop/visit/{key}")
+                fn("version", "# Sets #version slf.tmp to the version of the weapon in the player's hand: 0 if it isn't one that can be raised.", "scoreboard players set #version slf.tmp 0",
+                   'execute if items entity @s weapon.mainhand *[minecraft:custom_data~{slf:{version:1}}] run scoreboard players set #version slf.tmp 1',
+                   *(f"execute if items entity @s weapon.mainhand *[minecraft:custom_data~{{slf:{{version:{v}}}}}] run scoreboard players set #version slf.tmp {v}" for v in range(2, last + 1)))
+                continue
+            if item.get("needs"):
+                lines = made(str(n), item["price"], item["needs"], f"{item['name']}.")
+                window += made_rows(str(n), item, item["price"], item["needs"])
+                fn(f"item/{n}", f"# {s['npc']} makes: {item['name']}.", *lines, f"function slf:give/{item['give']}", message(f"Done: {item['name']}.", GREEN), f"function slf:shop/open/{key}")
+                continue
             if item.get("repair"):
+                hand = item["repair"] == "hand"; price_fn = "slf:shop/repair_price_hand" if hand else "slf:shop/repair_price"; before.append(f"function {price_fn}")
                 window.append("execute if score #repair slf.tmp matches 0 run " + add(row(f, item, widths, None, None, False)))
                 for digits, span in ((1, "1..9"), (2, "10..99"), (3, "100..999"), (4, "1000..")):
                     for can, test in ((True, "if"), (False, "unless")):
                         window.append(f"$execute if score #repair slf.tmp matches {span} {test} score @s slf.mahni >= #repair slf.tmp run " + add(row(f, item, widths, "$(repair)", "$(repair)", can, digits)))
-                fn(f"item/{n}", f"# {s['npc']} mends the armour the player wears.", "function slf:shop/repair_price",
+                fn(f"item/{n}", f"# {s['npc']} mends " + ("what the player holds." if hand else "the armour the player wears."), f"function {price_fn}",
                    "execute if score #price slf.tmp matches 0 run " + message("Not a scratch on it. Nothing to mend.", SOFT), f"execute if score #price slf.tmp matches 0 run return run function slf:shop/visit/{key}",
                    f"execute unless function slf:shop/pay/{key} run return 0",
-                   *(f'execute if score #{slot} slf.tmp matches 1.. run item modify entity @s armor.{slot} {{function:"minecraft:set_damage",damage:1.0}}' for slot in ("head", "chest", "legs", "feet")),
+                   *(['item modify entity @s weapon.mainhand {function:"minecraft:set_damage",damage:1.0}'] if hand else []),
+                   *(f'execute if score #{slot} slf.tmp matches 1.. run item modify entity @s armor.{slot} {{function:"minecraft:set_damage",damage:1.0}}' for slot in ("head", "chest", "legs", "feet") if not hand),
                    "playsound minecraft:block.smithing_table.use neutral @s ~ ~ ~ 0.8 1", message("Good as new.", GREEN), f"function slf:shop/open/{key}")
                 continue
             prices = [(f"unless entity @s[{off}] ", item["price"]), (f"if entity @s[{off}] ", DISCOUNT(item["price"]))] if off else [("", item["price"])]
@@ -264,7 +342,7 @@ def files(cfg: dict) -> dict[Path, bytes]:
         fn(f"window/{key}", *window)
         fn(f"open/{key}", f"# Shows {s['npc']}'s shop. slf:shop msg: what just happened (otherwise the greeting).", "scoreboard players enable @s slf.shop", "data modify storage slf:shop v set value {c:[],title:" + json.dumps(s["npc"]) + "}",
            "execute unless data storage slf:shop msg run " + message(s["greeting"], SOFT), "execute store result storage slf:shop v.mahni int 1 run scoreboard players get @s slf.mahni",
-           *(["function slf:shop/repair_price", *([f"execute if entity @s[{off}] run function slf:shop/discount"] if off else []), "scoreboard players operation #repair slf.tmp = #price slf.tmp",
+           *(l for l in before if "repair_price" not in l), *([next(l for l in before if "repair_price" in l), *([f"execute if entity @s[{off}] run function slf:shop/discount"] if off else []), "scoreboard players operation #repair slf.tmp = #price slf.tmp",
               "execute store result storage slf:shop v.repair int 1 run scoreboard players get #repair slf.tmp"] if any(i.get("repair") for i in s["items"]) else []),
            f"function slf:shop/window/{key} with storage slf:shop v", "data remove storage slf:shop msg")
     fn("buy", *dispatch)
@@ -274,6 +352,8 @@ def files(cfg: dict) -> dict[Path, bytes]:
     fn("repair_price", "# What mending the worn armour costs, before any discount: #price slf.tmp = 1 Mahni for every 10 points of wear, rounded up.", "# Also leaves the wear of each piece in #head, #chest, #legs and #feet.",
        *(f'execute store result score #{x} slf.tmp run data get entity @s equipment.{x}.components."minecraft:damage"' for x in slots), "scoreboard players set #price slf.tmp 9",
        *(f"scoreboard players operation #price slf.tmp += #{x} slf.tmp" for x in slots), "scoreboard players set #ten slf.tmp 10", "scoreboard players operation #price slf.tmp /= #ten slf.tmp")
+    fn("repair_price_hand", "# The same for the thing in the player's hand (0 if it can't wear out).", 'execute store result score #price slf.tmp run data get entity @s SelectedItem.components."minecraft:damage"',
+       "scoreboard players add #price slf.tmp 9", "scoreboard players set #ten slf.tmp 10", "scoreboard players operation #price slf.tmp /= #ten slf.tmp")
     body = [{"type": "minecraft:plain_message", "width": art.WIDTH + 14, "contents": {"text": "", "shadow_color": 0, "extra": Raw("$(c)")}}]
     dialog = {"type": "minecraft:notice", "title": {"text": "$(title)", "color": "#BEF5FF"}, "external_title": {"text": "Shop"}, "body": body,
               "action": {"label": {"text": "Close"}, "width": 90, "action": {"type": "minecraft:run_command", "command": f"trigger slf.shop set {CLOSE}"}},

@@ -165,6 +165,8 @@ scoreboard objectives add slf.timer dummy
 scoreboard objectives add slf.npc_yaw dummy
 scoreboard objectives add slf.hp dummy
 scoreboard objectives add slf.venom dummy
+scoreboard objectives add slf.marsh_t dummy
+scoreboard objectives add slf.marsh_n dummy
 scoreboard objectives add slf.hurt dummy
 scoreboard objectives add slf.pose dummy
 scoreboard objectives add slf.frame dummy

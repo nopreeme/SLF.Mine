@@ -23,7 +23,8 @@ class TestShops(unittest.TestCase):
     def test_every_shop_is_reached(self):
         """Somebody's talk ends in it, and the talk box knows it."""
         notes = json.loads((ROOT / "tools/dialogs.json").read_text(encoding="utf-8"))["notes"]
-        for key in self.cfg["shops"]:
+        for key, shop in self.cfg["shops"].items():
+            if "at" in shop: self.assertEqual(shop["tab"] and self.cfg["shops"][shop["at"]]["tab"] and self.cfg["shops"][shop["at"]]["npc"], shop["npc"]); continue      # a tab of another window
             self.assertEqual(notes[f"shop_{key}"], {"run": f"slf:shop/after_talk/{key}"})
             self.assertIn(f"function slf:dialog/note/shop_{key}", (FN / f"npc/{key}.mcfunction").read_text(encoding="utf-8"))
 
@@ -32,7 +33,7 @@ class TestShops(unittest.TestCase):
         for p, data in self.files.items():
             if p.suffix == ".json":
                 for g in json.loads(data)["providers"]:
-                    if g["type"] == "bitmap": self.assertLessEqual(g["ascent"], g["height"], g["file"])
+                    if g["type"] == "bitmap": self.assertLessEqual(g["ascent"], g.get("height", 8), g["file"])
 
     def test_no_japanese_in_the_packs(self):
         """Everything players read is in English (the owner's choice)."""

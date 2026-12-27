@@ -51,7 +51,7 @@ def bust(who: str, color: str, size: float = 3.0, lift: float = 27.0, side: floa
 
 
 # who, and where the standard cut doesn't fit (tall hats, rabbits): pixels per texel, how high the middle of the picture is, its x, the turn
-BUSTS = {"elder": (), "guard_captain": (2.7, 28.4), "farmer": (2.7, 27.8), "garren": (), "marrow": (2.9, 27.4), "lysa": (2.9, 27.4), "halvor": (2.9, 27.2), "borric": (2.8, 27.6), "bartender": (2.9, 27.2),
+BUSTS = {"elder": (), "guard_captain": (2.7, 28.4), "farmer": (2.7, 27.8), "garren": (), "forgemaster": (2.9, 27.4), "marrow": (2.9, 27.4), "lysa": (2.9, 27.4), "halvor": (2.9, 27.2), "borric": (2.8, 27.6), "bartender": (2.9, 27.2),
          "alchemist": (2.9, 27.4), "daughter": (), "emul": (2.3, 17, 8, 0), "vysache": (2.6, 20.5), "bilac": (2.2, 18.5)}
 
 

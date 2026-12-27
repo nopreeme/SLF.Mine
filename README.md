@@ -464,6 +464,7 @@ it up. Quests pay Mahni too.
 | Lysa (florist) | Antidote 15 (cures poison), Basic Health Potion 20 |
 | The Bartender | Strong Ale 10 (a minute of Strength), Secondil Stew 5 |
 | Garren (armour shop) | Basic Iron Helmet 50, Chestplate 80, Leggings 70, Boots 40, and **repairs** |
+| Forgemaster (weapon shop) | Iron Sword 60, Iron Dagger 45, Iron Hammer 75, Wood Staff 30, Fossil Rod 20 (breaks fast), Wood Shield 35, and his **forge** |
 
 When the talk with a shopkeeper is over, the shop opens: a window in the look of the series, with a picture, the price and a
 **Buy** button for every item, and your Mahni. Prices you can't pay are red. If you sneak or walk away from the talk, a
@@ -474,6 +475,24 @@ When the talk with a shopkeeper is over, the shop opens: a window in the look of
 - **Trusted of Garren** (*A Brother's Letter*): 10% off everything he sells or mends
 
 ---
+
+### The forgemaster
+
+Secondil's blacksmith has a second tab in his window, the **Forge**. It shows what each thing takes and how much of it you carry:
+
+| At the forge | Gray Ore | Silver Ore | Marshcoffin Fossil | Mahni |
+|---|---|---|---|---|
+| Two **Marsh Daggers**, one for each hand | 5 | – | 1 | 150 |
+| Silver Pickaxe | 2 | 3 | – | 120 |
+| Marshcoffin Pickaxe | – | 3 | 2 | 300 |
+| Raise the weapon in your hand to **Version 2** | 5 | – | – | 80 |
+| Raise it to **Version 3** | 6 | 2 | – | 200 |
+| Repair what you hold | – | – | – | 1 for every 10 points of wear |
+
+- **Raising** works on the weapons he sells and on Marsh Daggers. Each version adds 1 attack damage and half of the first durability,
+  mends the weapon, and keeps its enchantments
+- **Marsh Dagger:** for ten seconds after a critical hit it wears half as fast
+- Only ore from the veins counts, not raw iron from elsewhere
 
 ## The Diremarsh
 
@@ -493,7 +512,7 @@ more than about 150 blocks away, murky water and dull grass. New land doesn't ha
 | Silver Ore | iron or better | 1–2 Silver Ore, 1–2 Stone | 20 minutes |
 | Marshcoffin Fossil | iron or better | 1 Marshcoffin Fossil, 1–2 Stone | 30 minutes |
 
-Silver Ore and Marshcoffin Fossils have no use yet: Secondil's blacksmith will make weapons from them.
+Take it all to Secondil's [forgemaster](#the-forgemaster): he makes and raises weapons with it.
 
 Four pickaxes have a look of their own, and all of them work on every vein:
 
@@ -501,8 +520,8 @@ Four pickaxes have a look of their own, and all of them work on every vein:
 |---|---|---|
 | Garren's Iron Pickaxe | iron | Given with The Iron Pickaxe |
 | Iron Pickaxe (Reinforced) | iron, Efficiency 2, Unbreaking 2 | Reward for The Missing Miner |
-| Silver Pickaxe | diamond | `/function slf:give/silver_pickaxe` for now |
-| Marshcoffin Pickaxe | netherite, about 6 seconds a vein | `/function slf:give/marshcoffin_pickaxe` for now |
+| Silver Pickaxe | diamond | the forgemaster: 2 Gray Ore, 3 Silver Ore, 120 Mahni |
+| Marshcoffin Pickaxe | netherite, about 6 seconds a vein | the forgemaster: 3 Silver Ore, 2 Marshcoffin Fossils, 300 Mahni |
 
 ---
 
@@ -570,7 +589,7 @@ facing you:
 | Town | `<name>` |
 |---|---|
 | Firstia | `elder`, `alchemist`, `guard_captain`, `farmer` |
-| Secondil | `marrow`, `lysa`, `halvor`, `borric`, `bartender`, `garren` |
+| Secondil | `marrow`, `lysa`, `halvor`, `borric`, `bartender`, `garren`, `forgemaster` |
 | Any town (no quest, a few words when clicked, several looks each) | `townsman`, `townswoman`, `town_guard`, `merchant`, `adventurer`, `child` |
 | Rabituza (no quest yet) | `emul`, `vysache` (seated, needs 3 blocks of room), `bilac` (the smith, swings her mallet), `rabbit` (four looks) |
 

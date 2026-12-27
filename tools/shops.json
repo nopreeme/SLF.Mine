@@ -1,5 +1,5 @@
 {
-  "_about": "What the shopkeepers sell (tools/gen_shop.py makes the shop windows and the buying from this). id: the shop's number (/trigger slf.shop set 100 + id opens it). needs / discount: who may buy, and who gets 10% off (parts of a target selector). items: id is the number of slf.shop that buys it, give a function of slf:give, icon the pictures drawn over each other (a texture, [texture, colour], or model:<name> for the drawing of a model in tools/ref_models). repair: an item that mends the worn armour instead (shop/repair_price). Names and texts stay short: python tools/gen_shop.py says when one is too long.",
+  "_about": "What the shopkeepers sell (tools/gen_shop.py makes the shop windows and the buying from this). id: the shop's number (/trigger slf.shop set 100 + id opens it). needs / discount: who may buy, and who gets 10% off (parts of a target selector). items: id is the number of slf.shop that buys it, give a function of slf:give, icon the pictures drawn over each other (a texture, [texture, colour], or model:<name> for the drawing of a model in tools/ref_models). repair: an item that mends the worn armour instead (shop/repair_price), or \"hand\" what the player holds. needs: the materials it is made from ({give: how many}). raise: the steps that make the weapon in the hand better (weapons: which ones, and their wear when new). A shopkeeper with two windows: the second one says at, and both have a tab. Names and texts stay short: python tools/gen_shop.py says when one is too long.",
   "shops": {
     "lysa": {
       "id": 1, "npc": "Lysa", "color": "#FF55FF", "title": "Flower Shop", "greeting": "Fresh this morning. What do you need?",
@@ -24,6 +24,30 @@
         {"id": 7, "name": "Basic Iron Chestplate", "text": "Body armour forged from iron. Simple and straightforward.", "price": 80, "give": "basic_iron_chestplate", "icon": ["minecraft:item/iron_chestplate"]},
         {"id": 8, "name": "Basic Iron Leggings", "text": "Leg armour forged from iron. Simple and straightforward.", "price": 70, "give": "basic_iron_leggings", "icon": ["minecraft:item/iron_leggings"]},
         {"id": 9, "name": "Basic Iron Boots", "text": "Boots forged from iron. Simple and straightforward.", "price": 40, "give": "basic_iron_boots", "icon": ["minecraft:item/iron_boots"]}
+      ]
+    },
+    "forgemaster": {
+      "id": 4, "npc": "Forgemaster", "color": "#55FFFF", "title": "Weapon Shop", "tab": "Weapons", "greeting": "Iron, wood and old bone. Pick one.",
+      "items": [
+        {"id": 10, "name": "Iron Sword", "text": "A sword made of iron. You can't go wrong with it.", "price": 60, "give": "iron_sword", "icon": ["model:iron_sword"]},
+        {"id": 11, "name": "Iron Dagger", "text": "A short dagger made of iron. Quick in the hand.", "price": 45, "give": "iron_dagger", "icon": ["model:iron_dagger"]},
+        {"id": 12, "name": "Iron Hammer", "text": "A large mallet made of iron. Slow, but it hurts.", "price": 75, "give": "iron_hammer", "icon": ["model:iron_hammer"]},
+        {"id": 13, "name": "Wood Staff", "text": "A simple, straightforward weapon.", "price": 30, "give": "wood_staff", "icon": ["model:wood_staff"]},
+        {"id": 14, "name": "Fossil Rod", "text": "Hits well for its price. Extremely fragile.", "price": 20, "give": "fossil_rod", "icon": ["model:fossil_rod"]},
+        {"id": 15, "name": "Wood Shield", "text": "A round wooden shield.", "price": 35, "give": "wood_shield", "icon": ["model:wood_shield"]}
+      ]
+    },
+    "forge": {
+      "id": 5, "at": "forgemaster", "npc": "Forgemaster", "color": "#55FFFF", "title": "Forge", "tab": "Forge", "greeting": "Bring me ore from the Diremarsh.",
+      "items": [
+        {"id": 16, "name": "Weapon Repair", "text": "He mends whatever you are holding.", "repair": "hand", "idle": "Nothing in your hand needs mending.", "icon": ["model:forge_hammer"]},
+        {"id": 17, "name": "Raise a Weapon", "idle": "Hold a weapon from this shop, and he can make it better.", "done": "This one is as good as he can make it.", "icon": ["model:iron_sword"],
+         "raise": [{"price": 80, "needs": {"gray_ore": 5}, "text": "To Version 2: stronger and tougher."}, {"price": 200, "needs": {"gray_ore": 6, "silver_ore": 2}, "text": "To Version 3: the best it can be."}],
+         "weapons": {"iron_sword": {"name": "Iron Sword", "wear": 250}, "iron_dagger": {"name": "Iron Dagger", "wear": 250}, "iron_hammer": {"name": "Iron Hammer", "wear": 300}, "wood_staff": {"name": "Wood Staff", "wear": 120},
+                     "fossil_rod": {"name": "Fossil Rod", "wear": 40}, "marsh_dagger": {"name": "Marsh Dagger", "wear": 250, "color": "aqua"}}},
+        {"id": 18, "name": "Two Marsh Daggers", "text": "Best for critical hits. One per hand.", "price": 150, "needs": {"gray_ore": 5, "marshcoffin_fossil": 1}, "give": "marsh_dagger", "icon": ["model:marsh_dagger"]},
+        {"id": 19, "name": "Silver Pickaxe", "text": "Digs a good deal faster than iron.", "price": 120, "needs": {"gray_ore": 2, "silver_ore": 3}, "give": "silver_pickaxe", "icon": ["model:silver_pickaxe"]},
+        {"id": 20, "name": "Marshcoffin Pickaxe", "text": "The fastest pickaxe he knows.", "price": 300, "needs": {"silver_ore": 3, "marshcoffin_fossil": 2}, "give": "marshcoffin_pickaxe", "icon": ["model:marshcoffin_pickaxe"]}
       ]
     }
   }

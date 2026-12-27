@@ -188,6 +188,7 @@ tag @s remove slf.first_survivor
 tag @s remove slf.fellow_survivor
 tag @s remove slf.trusted_of_garren
 tag @s remove slf.garren_customer
+tag @s remove slf.greeted_forgemaster
 tag @s remove slf.solo_killer
 execute if entity @s[team=slf.solo_killer] run team leave @s
 tag @s remove slf.origin_chosen

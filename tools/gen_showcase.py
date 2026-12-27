@@ -36,7 +36,7 @@ TAG = "slf.showcase"
 HALF = 24                    # the plaza is (2*HALF+1) blocks square
 HEIGHT = 15                  # air cleared above the floor
 ITEM_COLS, ITEM_STEP = 16, 3
-ITEM_ROWS_Z = (-23, -20, -17, -14, -11, -8, -5)
+ITEM_ROWS_Z = (-23, -20.5, -18, -15.5, -13, -10.5, -8, -5.5)
 
 # SLF's own monsters: (label, spawn function, level for #spawn_lv or None for its usual range)
 SLF_MOBS = [("Goblin", "goblin", None), ("Redcap Goblin", "red_hat_goblin", None), ("Orc", "orc", None),
@@ -243,7 +243,7 @@ def npc_lines() -> list[str]:
     out = ["# The quest givers, then general townsfolk, in rows facing the middle; right-click one to talk"]
     for i, n in enumerate(npcs()):
         x = 4 + (i % 5) * 4
-        z = 9 + i // 5 * 4
+        z = 9 + i // 5 * 3
         out += [f"setblock ~{x} ~-1 ~{z} minecraft:sea_lantern",
                 f"execute positioned ~{x} ~ ~{z} run function slf:npc/place/{n}",
                 f"execute positioned ~{x} ~ ~{z} as @n[tag=slf.npc.{n},distance=..1] run tp @s ~ ~ ~ 180 0",

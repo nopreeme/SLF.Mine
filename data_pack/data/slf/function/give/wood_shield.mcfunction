@@ -1,0 +1,1 @@
+give @s minecraft:shield[minecraft:item_model="slf:wood_shield",minecraft:item_name={text:"Wood Shield",color:"white",italic:false},minecraft:lore=[{text:"A round wooden shield.",color:"gray",italic:true}],minecraft:custom_data={slf:{weapon:"wood_shield"}}] 1
