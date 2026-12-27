@@ -7,7 +7,7 @@ Every item in the SLF packs: 69 in the main packs and 21 in the 3D weapons pack.
 the way the game's tooltip does, plus enchantments and other modifiers. Items without a custom icon use the vanilla
 item's look.
 
-**23 items are not obtainable in survival yet**: they exist in the packs but no monster, quest or shop gives
+**22 items are not obtainable in survival yet**: they exist in the packs but no monster, quest or shop gives
 them. They're marked in the tables below.
 
 \* the project's own: not from Shangri-La Frontier (quest rewards, shop goods and gear made for this pack).
@@ -40,7 +40,7 @@ Weapons that also have a 3D model in the weapons pack are listed once, with both
 | | Item | Base | Stats | Description | Where it comes from | Give command |
 |---|---|---|---|---|---|---|
 |  | **Basic Iron Chestplate** \* | iron chestplate | - | - | Quest reward: The Iron Pickaxe | `/function slf:give/basic_iron_chestplate` |
-| <img src="resource_pack/assets/slf/textures/item/helm_battlehorn.png" width="32" alt=""> | **Battlehorn Helm "4A"** | iron helmet | - | - | *Not obtainable in survival yet* (give command only) | `/function slf:give/helm_battlehorn` |
+| <img src="resource_pack/assets/slf/textures/item/helm_battlehorn.png" width="32" alt=""> | **Battlehorn Helm "4A"** | iron helmet | - | - | Quest reward: What It Wants to Be (Bilac) | `/function slf:give/helm_battlehorn` |
 | <img src="resource_pack/assets/slf/textures/item/plated_vambraces.png" width="32" alt=""> | **Garren's Plated Vambraces** \* | paper | +4 armor (offhand), +10% knockback resistance | Hold in your off hand: +4 armour, +10% knockback resistance. | Quest reward: Path to Thirdrema | `/function slf:give/plated_vambraces` |
 |  | **Guard Issue Cloak** \* | leather chestplate | dyed | - | Quest reward: The Night Watch | `/function slf:give/guard_cloak` |
 | <img src="resource_pack/assets/slf/textures/item/boots_guardian.png" width="32" alt=""> | **Guardian's Great Boots** | iron boots | - | - | *Not obtainable in survival yet* (give command only) | `/function slf:give/boots_guardian` |
@@ -75,7 +75,7 @@ Weapons that also have a 3D model in the weapons pack are listed once, with both
 | | Item | Base | Stats | Description | Where it comes from | Give command |
 |---|---|---|---|---|---|---|
 |  | **Antidote** \* | honey bottle | - | Cures poison. Lysa makes them daily. | Quest reward: Antidote Run<br>Shop: Lysa (florist), 15 Mahni | `/function slf:give/antidote` |
-|  | **Basic Health Potion** \* | potion | potion: healing | - | Quest reward: A Pioneer's Awakening<br>Shop: Lysa (florist), 20 Mahni | `/function slf:give/health_potion` |
+|  | **Basic Health Potion** \* | potion | potion: healing | - | Quest reward: A Pioneer's Awakening<br>Quest reward: Every Magician Needs a Book (Emul)<br>Shop: Lysa (florist), 20 Mahni | `/function slf:give/health_potion` |
 |  | **Fresh-Baked Bread** \* | bread | when eaten: instant health 5 | From home. A full heal. | Quest reward: A Brother's Letter (Wanderer) | `/function slf:give/fresh_baked_bread` |
 |  | **Garren's Full Meal** \* | mushroom stew | when eaten: instant health 3, saturation 5 | - | Quest reward: Fellow Survivor (Wanderer) | `/function slf:give/garrens_full_meal` |
 |  | **Secondil Stew** \* | mushroom stew | - | - | Quest reward: A Soft Bed at Last<br>Shop: the Bartender, 5 Mahni | `/function slf:give/stew` |
@@ -89,10 +89,10 @@ Weapons that also have a 3D model in the weapons pack are listed once, with both
 | <img src="resource_pack/assets/slf/textures/item/seiten_memory.png" width="32" alt=""> | **Age of Divinity Memory** \* | book | - | - | Advancement: Inventoria | `/function slf:give/seiten_memory` |
 | <img src="resource_pack/assets/slf/textures/item/brooch_of_faraway_prayer.png" width="32" alt=""> | **Brooch of Faraway Prayer** | paper | - | A brooch that holds a prayer from long ago. / Dropped by Wethermon the Tombguard. | Drop: Wethermon the Tombguard (boss) (to one of the participants) | `/function slf:give/brooch_of_faraway_prayer` |
 | <img src="resource_pack/assets/slf/textures/item/devourers_scale.png" width="32" alt=""> | **Devourer's Scale** | paper | - | A square piece of hardened scale from the Ravenous Snake. | Used for the Ravenous Serpent Spear (Garren)<br>Quest reward: The Rampant Forest Guardian<br>Drop: the Ravenous Snake (area boss) (1-2) | `/function slf:give/devourers_scale` |
-| <img src="resource_pack/assets/slf/textures/item/digger_hide.png" width="32" alt=""> | **Digger Hide** \* | paper | - | Crafting material for armour that resists knockback. | Drop: the Mud Digger (area boss) (1-2) | `/function slf:give/digger_hide` |
+| <img src="resource_pack/assets/slf/textures/item/digger_hide.png" width="32" alt=""> | **Digger Hide** \* | paper | - | Crafting material for armour that resists knockback. | Used in What It Wants to Be (Bilac)<br>Drop: the Mud Digger (area boss) (1-2) | `/function slf:give/digger_hide` |
 | <img src="resource_pack/assets/slf/textures/item/gleaming_crystal_stinger.png" width="32" alt=""> | **Gleaming Crystal Stinger** | book | - | - | *Not obtainable in survival yet* (give command only) | `/function slf:give/gleaming_crystal_stinger` |
 | <img src="resource_pack/assets/slf/textures/item/inventoria_key.png" width="32" alt=""> | **Inventoria Key** | paper | - | A key to Inventoria. / Given to everyone who defeated Wethermon the Tombguard. | Drop: Wethermon the Tombguard (boss) (everyone in the fight) | `/function slf:give/inventoria_key` |
-| <img src="resource_pack/assets/slf/textures/item/mud_digger_tooth.png" width="32" alt=""> | **Mud Digger Tooth** \* | paper | - | Crafting material for piercing weapons. | Drop: the Mud Digger (area boss) (1-3) | `/function slf:give/mud_digger_tooth` |
+| <img src="resource_pack/assets/slf/textures/item/mud_digger_tooth.png" width="32" alt=""> | **Mud Digger Tooth** \* | paper | - | Crafting material for piercing weapons. | Used in What It Wants to Be (Bilac)<br>Drop: the Mud Digger (area boss) (1-3) | `/function slf:give/mud_digger_tooth` |
 | <img src="resource_pack/assets/slf/textures/item/mud_frog_skin.png" width="32" alt=""> | **Mud Frog Skin** | book | - | - | Quest reward: Splitblade Set<br>Drop: Mud Frog (player kills, 50%)<br>Used in Splitblade Set (Garren) | `/function slf:give/mud_frog_skin` |
 | <img src="resource_pack/assets/slf/textures/item/ether_reactor.png" width="32" alt=""> | **Non-Standard Ether Reactor (Damaged)** | paper | - | An Age of Divinity ether reactor, built beyond standard. Broken. / Dropped by Wethermon the Tombguard. | Drop: Wethermon the Tombguard (boss) (to one of the participants) | `/function slf:give/ether_reactor` |
 | <img src="resource_pack/assets/slf/textures/item/python_white_hair.png" width="32" alt=""> | **Python White Hair** | paper | - | A lock of white hair from the Ravenous Snake's mane. | Used for the Ravenous Serpent Spear (Garren)<br>Quest reward: The Rampant Forest Guardian<br>Drop: the Ravenous Snake (area boss) (player kills, 50%) | `/function slf:give/python_white_hair` |
@@ -107,10 +107,10 @@ Weapons that also have a 3D model in the weapons pack are listed once, with both
 | | Item | Base | Stats | Description | Where it comes from | Give command |
 |---|---|---|---|---|---|---|
 | <img src="resource_pack/assets/slf/textures/item/sealed_letter.png" width="32" alt=""> | **A Sealed Letter** \* | paper | - | From the farmer in Firstia, for his brother Garren. | Quest reward: A Brother's Letter (Wanderer) | `/function slf:give/sealed_letter` |
-| <img src="resource_pack/assets/slf/textures/item/antidote_bundle.png" width="32" alt=""> | **Antidote Bundle** \* | paper | - | For the inn. Lysa's Antidote Run. | Given when you accept Antidote Run<br>Quest reward: Antidote Run | `/function slf:give/antidote_bundle` |
+| <img src="resource_pack/assets/slf/textures/item/antidote_bundle.png" width="32" alt=""> | **Antidote Bundle** \* | paper | - | For the inn. Lysa's Antidote Run. | Given when you accept Antidote Run<br>Used in Antidote Run | `/function slf:give/antidote_bundle` |
 | <img src="resource_pack/assets/slf/textures/item/tomic_journal.png" width="32" alt=""> | **Tomic's Journal** \* | written book | a readable book | Found half-buried in the Diremarsh mud. | Found at Tomic's dig site (The Missing Miner) | `/function slf:give/tomic_journal` |
 |  | **Unknown Sigil Banner** \* | black banner | banner with an unknown sigil | A heraldic mark nobody in Secondil recognises. | Left at the Redcap camp (Red Hoods in the Reeds) | `/function slf:give/sigil_banner` |
-| <img src="resource_pack/assets/slf/textures/item/wild_herb.png" width="32" alt=""> | **Wild Herb** \* | paper | - | A medicinal herb from the grass outside Firstia. | Quest reward: A Pioneer's Awakening | `/function slf:give/wild_herb` |
+| <img src="resource_pack/assets/slf/textures/item/wild_herb.png" width="32" alt=""> | **Wild Herb** \* | paper | - | A medicinal herb from the grass outside Firstia. | Used in A Pioneer's Awakening | `/function slf:give/wild_herb` |
 
 ## Currency (1)
 
@@ -140,7 +140,7 @@ Weapons that only the separate weapons data and resource packs have.
 | <img src="weapons/java_out/SLF_Weapons_ResourcePack/assets/slf/textures/item/marsh_dagger_icon.png" width="32" alt=""> | **Marsh Daggers** | iron sword | damage 5, speed 2.6 | *Evolves into Ducusram* | The 3D weapons pack (`weapons/`) | `/function slf:weapons/give/marsh_dagger` |
 | <img src="weapons/java_out/SLF_Weapons_ResourcePack/assets/slf/textures/item/slaughter_bringer_icon.png" width="32" alt=""> | **Slaughter Bringer** | stick | damage 10, speed 1.2 | - | The 3D weapons pack (`weapons/`) | `/function slf:weapons/give/slaughter_bringer` |
 | <img src="weapons/java_out/SLF_Weapons_ResourcePack/assets/slf/textures/item/super_cat_teaser_icon.png" width="32" alt=""> | **Super Cat-Teaser Lv.100** | iron sword | damage 6, speed 2 | - | The 3D weapons pack (`weapons/`) | `/function slf:weapons/give/super_cat_teaser` |
-| <img src="weapons/java_out/SLF_Weapons_ResourcePack/assets/slf/textures/item/vorpal_chopper_icon.png" width="32" alt=""> | **Vorpal Choppers** | iron sword | damage 7, speed 2.4 | - | Advancement: Vorpal Hunter<br>Drop: Vorpal Bunny (player kills, 5%)<br>The 3D weapons pack (`weapons/`) | `/function slf:weapons/give/vorpal_chopper` |
+| <img src="weapons/java_out/SLF_Weapons_ResourcePack/assets/slf/textures/item/vorpal_chopper_icon.png" width="32" alt=""> | **Vorpal Choppers** | iron sword | damage 7, speed 2.4 | - | Advancement: Vorpal Hunter<br>Quest reward: Someone Stronger (Vysache)<br>Drop: Vorpal Bunny (player kills, 5%)<br>The 3D weapons pack (`weapons/`) | `/function slf:weapons/give/vorpal_chopper` |
 | <img src="weapons/java_out/SLF_Weapons_ResourcePack/assets/slf/textures/item/vorpal_sledge_icon.png" width="32" alt=""> | **Vorpal Sledge** | stick | damage 10, speed 0.8 | - | The 3D weapons pack (`weapons/`) | `/function slf:weapons/give/vorpal_sledge` |
 | <img src="weapons/java_out/SLF_Weapons_ResourcePack/assets/slf/textures/item/wood_shield_icon.png" width="32" alt=""> | **Wood Shield** | shield | - | - | The 3D weapons pack (`weapons/`) | `/function slf:weapons/give/wood_shield` |
 | <img src="weapons/java_out/SLF_Weapons_ResourcePack/assets/slf/textures/item/wood_staff_icon.png" width="32" alt=""> | **Wood Staff** | stick | damage 4, speed 1.4 | - | The 3D weapons pack (`weapons/`) | `/function slf:weapons/give/wood_staff` |

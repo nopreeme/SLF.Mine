@@ -2,6 +2,9 @@
 
 Thank you for helping bring the world of Shangri-La Frontier into Minecraft. This guide covers everything you need to add skills, classes, items, or textures without breaking the existing system.
 
+Read [DESIGN.md](DESIGN.md) first: what has been decided, what is still open and who is working on what. Update it in the
+same change when you make or alter a decision.
+
 ---
 
 ## What We Need Most

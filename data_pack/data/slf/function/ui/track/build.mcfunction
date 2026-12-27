@@ -21,3 +21,6 @@ execute if score @s slf.q_track matches 15 run return run function slf:ui/track/
 execute if score @s slf.q_track matches 16 run return run function slf:ui/track/q/awaken
 execute if score @s slf.q_track matches 17 run return run function slf:ui/track/q/outskirts
 execute if score @s slf.q_track matches 18 run return run function slf:ui/track/q/brute
+execute if score @s slf.q_track matches 19 run return run function slf:ui/track/q/book
+execute if score @s slf.q_track matches 20 run return run function slf:ui/track/q/soul
+execute if score @s slf.q_track matches 21 run return run function slf:ui/track/q/horn

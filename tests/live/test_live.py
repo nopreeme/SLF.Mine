@@ -1557,6 +1557,37 @@ class Secondil(Base):
         self.assertEqual((S.score("slf.q.bar"), S.score("slf.exp"), S.score("slf.mahni")), (5, 60, 20))
         self.assertTrue(self.has("minecraft:potion"))
 
+    def test_emuls_book(self):
+        self.place("emul"); said = self.talk("emul"); self.assertTrue(any("[Every Magician Needs a Book]" in c for c in said), said); self.trig("slf.quest", 20); self.assertEqual(S.score("slf.q.book"), 1)
+        for item in ("lapis_lazuli 8", "carrot 16"): S.cmd(f"give {S.player} minecraft:{item}")
+        S.as_player("function slf:give/quad_beetle_shell"); self.talk("emul")                                    # a book underneath, but not for her
+        self.assertEqual(S.score("slf.q.book"), 1); self.assertTrue(self.has("minecraft:carrot"))
+        S.cmd(f"give {S.player} minecraft:book"); self.talk("emul")
+        self.assertEqual((S.score("slf.q.book"), S.score("slf.exp"), S.score("slf.mahni")), (2, 120, 40)); self.assertTrue(self.has("minecraft:potion"))
+        self.assertFalse(self.has("minecraft:carrot")); self.assertFalse(self.has("minecraft:lapis_lazuli")); self.assertTrue(self.has("minecraft:book[minecraft:custom_model_data]")); self.assertFalse(self.has("minecraft:book[!minecraft:custom_model_data]"))
+        self.assertIn("jump_boost", S.cmd(f"data get entity {S.player} active_effects")); S.cmd(f"effect clear {S.player}")
+        said = self.talk("emul"); self.assertFalse(any("Every Magician" in c for c in said), said)                 # small talk again
+
+    def test_vysaches_someone_stronger(self):
+        def beat(level):
+            self.set("slf.level", level); S.as_player("execute positioned ^ ^ ^3 run summon minecraft:enderman ~ ~ ~ {NoAI:1b,Tags:[\"slf.t_elite\"]}"); S.wait_ticks(3)
+            S.as_player("damage @e[tag=slf.t_elite,limit=1] 1000 minecraft:player_attack by @s"); S.wait_ticks(5)
+        self.place("vysache", 0); beat(1); self.assertEqual(S.score("slf.q.soul"), 0)                              # before the quest: doesn't count
+        self.talk("vysache"); self.trig("slf.quest", 21); self.assertEqual(S.score("slf.q.soul"), 1)
+        beat(21); self.assertEqual(S.score("slf.q.soul"), 1); self.assertTrue(any("scared you" in c for c in self.talk("vysache")))      # level 40: only 19 above
+        beat(20); self.assertEqual(S.score("slf.q.soul"), 2)
+        self.set("slf.exp", 0); self.set("slf.mahni", 0); self.set("slf.sp_points", 0); self.talk("vysache")
+        self.assertEqual([S.score(f"slf.{k}") for k in ("q.soul", "exp", "mahni", "sp_points")], [3, 300, 100, 10])
+        self.assertTrue(self.has('minecraft:iron_sword[minecraft:item_model="slf:vorpal_chopper"]')); self.talk("vysache"); self.assertEqual(S.score("slf.exp"), 300)
+
+    def test_bilacs_helm(self):
+        self.place("bilac"); self.talk("bilac"); self.trig("slf.quest", 22); self.assertEqual(S.score("slf.q.horn"), 1)
+        S.as_player("function slf:give/mud_digger_tooth"); S.as_player("function slf:give/digger_hide"); S.cmd(f"give {S.player} minecraft:iron_ingot 7")
+        self.assertTrue(any("half a helmet" in c for c in self.talk("bilac"))); self.assertTrue(self.has("minecraft:iron_ingot"))
+        S.cmd(f"give {S.player} minecraft:iron_ingot 3"); self.set("slf.exp", 0); self.talk("bilac")
+        self.assertEqual((S.score("slf.q.horn"), S.score("slf.exp")), (2, 300)); self.assertTrue(self.has("minecraft:iron_helmet")); self.assertFalse(self.has("minecraft:paper"))
+        self.assertIn("2 matching", S.cmd(f"clear {S.player} minecraft:iron_ingot 0"))
+
 class Building(Base):
     """The building blocks (tools/gen_blocks.py) and ready-made buildings (tools/gen_buildings.py)."""
     def is_ours(self, block, at): return "passed" in S.cmd(f"execute if block {at[0]} {at[1]} {at[2]} {blocks.block(block, sum(at) % 2)}")

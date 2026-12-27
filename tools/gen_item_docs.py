@@ -30,7 +30,8 @@ QUESTS = {"awaken": "A Pioneer's Awakening", "outskirts": "Clearing the Outskirt
           "splitblade": "Splitblade Set", "splitblade_check": "Splitblade Set", "pickaxe_check": "The Iron Pickaxe", "miner": "The Missing Miner",
           "reeds": "Red Hoods in the Reeds", "thirdrema": "Path to Thirdrema", "fellow_survivor": "Fellow Survivor (Wanderer)",
           "letter_start": "A Brother's Letter (Wanderer)", "letter_turn_in": "A Brother's Letter (Wanderer)", "site": "The Missing Miner",
-          "tick": "Red Hoods in the Reeds", "journal_item": "The Missing Miner", "camp": "The Missing Herd"}
+          "tick": "Red Hoods in the Reeds", "journal_item": "The Missing Miner", "camp": "The Missing Herd",
+          "book": "Every Magician Needs a Book (Emul)", "soul": "Someone Stronger (Vysache)", "horn": "What It Wants to Be (Bilac)"}
 # Items that are the project's own rather than from Shangri-La Frontier (give command name). Marked * in the tables.
 ORIGINAL = {"rust_saber", "crescent_blade", "goblin_hand_axe", "redcap_axe", "garrens_pickaxe", "reinforced_pickaxe", "basic_iron_chestplate",
             "plated_vambraces", "guard_cloak", "mud_digger_tooth", "digger_hide", "seiten_memory", "antidote", "health_potion",
@@ -176,6 +177,7 @@ def sources(item, give=None):
         elif rel.startswith(("function/quest/", "function/wanderer/")) and stem not in ("log",):
             q = QUESTS.get(stem) or QUESTS.get(f.parent.name) or stem.replace("_", " ")
             if "start" in f.parts: out.append(f"Given when you accept {q}")
+            elif "turn_in" in f.parts and not calls and not any(re.search(r"\bgive @s\b", l) for l in text.splitlines() if any(n in l for n in names or (key,))): out.append(f"Used in {q}")
             else: out.append(f"Quest reward: {q}")
         elif rel.startswith("function/mob/boss/") and stem == "spoils" and calls:      # a Colossus's drops from the series
             line = next(l for l in text.splitlines() if re.search(rf"function slf:give/{give}\b", l))
@@ -201,7 +203,7 @@ def section(item, srcs):
     if any(b.endswith(s) for s in ("_sword", "_spear", "_axe", "_pickaxe", "mace", "trident", "bow")) or "dagger" in k: return "Weapons"
     if any(b.endswith(s) for s in ("_helmet", "_chestplate", "_leggings", "_boots")) or "vambraces" in k: return "Armour and accessories"
     if b in ("potion", "honey_bottle", "mushroom_stew", "bread", "milk_bucket"): return "Consumables"
-    if any(s.startswith(("Given when", "Quest reward")) for s in srcs) and not any(s.startswith(("Drop", "Shop")) for s in srcs): return "Quest items"
+    if any(s.startswith(("Given when", "Quest reward", "Used in A Pioneer")) for s in srcs) and not any(s.startswith(("Drop", "Shop")) for s in srcs): return "Quest items"
     if b in ("black_banner", "written_book") or k in ("slf:beef_package", "slf:sealed_letter", "slf:antidote_bundle", "slf:tomic_journal"): return "Quest items"
     return "Materials and trophies"
 

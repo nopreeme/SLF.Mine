@@ -1,0 +1,60 @@
+{
+ "_about": "The world map, traced from the owner's map (see DESIGN.md). Units: x to the east, y to the south, about 2254 x 1380 for the continent; the scale in blocks is not decided. Towns are exact, roads and coast within about 5 units, places and outer lands are approximate. Japanese names and the order of the roads come from the author's own table (22951.mitemin.net/i431222), the notes from the English wiki.",
+ "towns": {
+  "Firstia": {"jp": "ファステイア", "at": [2261, 827], "size": 24},
+  "Secondil": {"jp": "セカンディル", "at": [2104, 844], "size": 24},
+  "Thirdrema": {"jp": "サードレマ", "at": [1940, 861], "size": 87},
+  "Fourfolkshire": {"jp": "フォスフォシエ", "at": [1652, 334], "size": 58},
+  "Fivelle": {"jp": "ファイヴァル", "at": [1515, 732], "size": 43},
+  "Sixenveldt": {"jp": "シクセンベルト", "at": [1707, 1166], "size": 43},
+  "Sevenburg": {"jp": "セブラセブル", "at": [1153, 693], "size": 43},
+  "Eighthold": {"jp": "エイドルト", "at": [1228, 290], "size": 58},
+  "Nineshill": {"jp": "ニーネスヒル", "at": [1329, 1028], "size": 87},
+  "Tenverdt": {"jp": "テンバート", "at": [1313, 1366], "size": 32},
+  "Eleventar": {"jp": "イレベンタル", "at": [779, 428], "size": 43},
+  "Twelmus": {"jp": "トゥエルレムス", "at": [833, 716], "size": 43},
+  "Thirteed": {"jp": "サーティード", "at": [820, 965], "size": 32},
+  "Fourtian": {"jp": "フォルティアン", "at": [761, 1160], "size": 32},
+  "Fifticia": {"jp": "フィフティシア", "at": [136, 820], "size": 58}
+ },
+ "roads": [
+  {"from": "Firstia", "to": "Secondil", "area": "The Rampant Forest", "jp": "跳梁跋扈の森", "via": [[2195, 835]]},
+  {"from": "Secondil", "to": "Thirdrema", "area": "Diremarsh Waste", "jp": "四駆八駆の沼荒野", "via": [[2036, 854]]},
+  {"from": "Thirdrema", "to": "Fourfolkshire", "area": "Prismatic Forest Grotto", "jp": "千紫万紅の樹海窟", "via": [[1894, 767], [1829, 661], [1796, 555], [1758, 472], [1699, 401]]},
+  {"from": "Fourfolkshire", "to": "Eighthold", "area": "Canyon of Ancient Souls", "jp": "奥古来魂の渓谷", "note": "a maze-like rocky canyon in purple miasma, only undead; Crystal Nest Cliff is on top of it", "via": [[1510, 299], [1416, 288], [1322, 293]]},
+  {"from": "Eighthold", "to": "Eleventar", "area": "Ruins of Past Glories", "jp": "去栄の残骸遺道", "note": "an ancient factory: huge man-made backbones and ribs over the whole area", "via": [[1133, 316], [1015, 346], [897, 375]]},
+  {"from": "Eleventar", "to": "Fifticia", "area": "Barren Darkruin", "jp": "無果落耀の古城骸", "note": "an ancient battlefield of ruined castles; also translated as The Castle Ruins of Endless Fallen Radiance", "via": [[696, 466], [614, 555], [519, 602], [425, 673], [342, 710], [236, 743]]},
+  {"from": "Thirdrema", "to": "Fivelle", "area": "Deathcrater Lake of Fortunes", "jp": "栄古斉衰の死火口湖", "note": "a dead volcano whose crater is now a lake; a cavern of frozen lava below it", "via": [[1841, 820], [1746, 802], [1628, 755]]},
+  {"from": "Fivelle", "to": "Sevenburg", "area": "The Great Crater of Zenith Decay", "jp": "天頂地朽の大穴", "via": [[1416, 696], [1274, 673]]},
+  {"from": "Sevenburg", "to": "Twelmus", "area": "The Indomitable Path to The Underworld", "jp": "冥府への不暁不窟", "via": [[1062, 708], [968, 688]]},
+  {"from": "Twelmus", "to": "Fifticia", "area": "The Subterranean Labyrinth of Tragic Jade Gloom", "jp": "参姿翠冥の地底迷宮", "via": [[755, 743], [673, 773], [590, 776], [437, 765], [307, 785]]},
+  {"from": "Thirdrema", "to": "Sixenveldt", "area": "Iron Ruin of the Divinity", "jp": "神代の鐵遺跡", "note": "dark ancient-tech ruins with floating panels, behind a strip of forest; Tearlight Lake is a cavern underneath", "via": [[1864, 968], [1823, 1062], [1782, 1115]]},
+  {"from": "Sixenveldt", "to": "Nineshill", "area": "The Torrential River of Soaring Winds", "jp": "翔風楼結の大河", "via": [[1640, 1147], [1522, 1092], [1428, 1056]]},
+  {"from": "Nineshill", "to": "Thirteed", "area": "The Great Desert Of Scorching Wastelands and Toxic Rain", "jp": "晴荒雨毒の大砂漠", "via": [[1204, 982], [1074, 979], [920, 940]]},
+  {"from": "Thirteed", "to": "Fifticia", "area": "Great Mythological Forest", "jp": "神話の大森林", "via": [[614, 948], [507, 909], [378, 879], [260, 852]]},
+  {"from": "Sixenveldt", "to": "Tenverdt", "area": "The Floating Sea of Woven Clouds", "jp": "雲上流編の雲海地", "via": [[1640, 1221], [1475, 1310], [1369, 1369]]},
+  {"from": "Tenverdt", "to": "Fourtian", "area": "Magnanimous Sanctuary", "jp": "気宇蒼大の天聖地", "note": "plateaus rising from dense forest; the middle one is the highest point of the continent, with Siegwurm the Sky Ruler on top", "via": [[1227, 1304], [1168, 1292], [1027, 1290], [909, 1263], [838, 1210]]},
+  {"from": "Fourtian", "to": "Fifticia", "area": "The Boardwalk of Flashing Thunder and Countless Harvests", "jp": "閃霆万里の坂道", "note": "the Japanese name says a sloping road, not a boardwalk", "via": [[661, 1074], [566, 1015], [484, 985], [354, 956], [236, 909]]}
+ ],
+ "beyond": [
+  {"name": "Severed Sea", "jp": "隔絶の大海", "from": "Fifticia", "to": "New Land", "note": "west of Fifticia; Ruluiath lies under it"},
+  {"name": "New Land", "jp": "新大陸", "note": "another continent"}
+ ],
+ "places": [
+  {"name": "Hidden Garden", "at": [1738, 565], "boss": "Wethermon the Tombguard"},
+  {"name": "Crystal Nest Cliff", "at": [1385, 370], "boss": "Goldy Scorpion"},
+  {"name": "Weapons Development Lab", "at": [1038, 225]},
+  {"name": "Tearlight Lake", "at": [1900, 1072]},
+  {"name": "The Castle Ruins of Endless Fallen Radiance", "at": [435, 430], "same_as": "Barren Darkruin"}
+ ],
+ "coast": [[1274, 130], [1492, 134], [1596, 186], [1688, 204], [1796, 242], [1822, 290], [1882, 334], [1886, 388], [1894, 402], [1920, 424], [1982, 450], [2026, 490], [2024, 576], [2056, 582], [2072, 600], [2102, 600], [2104, 576], [2152, 592], [2164, 604], [2186, 658], [2246, 694], [2298, 770], [2302, 856], [2244, 948], [2188, 980], [2152, 1048], [2104, 1064], [2100, 1042], [2072, 1042], [2058, 1058], [2026, 1064], [2028, 1146], [2022, 1156], [1982, 1190], [1920, 1216], [1894, 1238], [1886, 1252], [1882, 1306], [1842, 1330], [1818, 1356], [1802, 1392], [1782, 1406], [1668, 1442], [1602, 1452], [1504, 1502], [1474, 1508], [1274, 1510], [1182, 1482], [1152, 1482], [1098, 1498], [1030, 1460], [948, 1436], [874, 1436], [804, 1456], [732, 1378], [718, 1314], [668, 1268], [650, 1232], [592, 1166], [568, 1040], [458, 1050], [450, 1080], [434, 1092], [432, 1070], [422, 1066], [420, 1052], [358, 1018], [314, 1022], [280, 1052], [272, 1052], [264, 1026], [222, 1032], [202, 986], [188, 972], [130, 946], [102, 894], [56, 870], [48, 854], [48, 786], [62, 764], [102, 746], [128, 696], [182, 672], [202, 654], [222, 608], [264, 612], [272, 588], [324, 622], [358, 622], [398, 598], [424, 572], [434, 550], [442, 550], [462, 572], [514, 598], [568, 600], [592, 474], [660, 382], [718, 326], [726, 310], [728, 268], [804, 184], [874, 204], [946, 204], [1006, 190], [1098, 142], [1152, 158], [1182, 158], [1272, 132]],
+ "outer_lands": {
+  "north-west": [[832, 165], [779, 118], [732, 53], [688, 20], [643, 35], [602, 100], [549, 148], [513, 224], [507, 295], [519, 366], [549, 437], [572, 474]],
+  "north-east, inner": [[1644, 171], [1664, 144], [1711, 139], [1746, 100], [1817, 78], [1870, 83], [1893, 65], [1918, 80], [1994, 77], [2053, 94], [2090, 126], [2059, 177], [2041, 254], [2059, 330], [2065, 401], [2059, 454], [2083, 463], [2047, 481]],
+  "north-east, outer": [[2090, 126], [2183, 114], [2266, 112], [2313, 136], [2301, 177], [2277, 242], [2295, 295], [2301, 384], [2342, 413], [2342, 454], [2301, 476], [2242, 470], [2195, 480], [2124, 466], [2083, 463], [2059, 454], [2065, 401], [2059, 330], [2041, 254], [2059, 177], [2090, 126]],
+  "south-east, inner": [[1644, 1468], [1664, 1495], [1711, 1500], [1746, 1539], [1817, 1561], [1870, 1556], [1893, 1574], [1918, 1559], [1994, 1562], [2053, 1545], [2090, 1513], [2059, 1462], [2041, 1385], [2059, 1309], [2065, 1238], [2059, 1185], [2083, 1176], [2047, 1158]],
+  "south-east, outer": [[2090, 1513], [2183, 1525], [2266, 1527], [2313, 1503], [2301, 1462], [2277, 1397], [2295, 1344], [2301, 1256], [2342, 1226], [2342, 1185], [2301, 1163], [2242, 1169], [2195, 1159], [2124, 1173], [2083, 1176], [2059, 1185], [2065, 1238], [2059, 1309], [2041, 1385], [2059, 1462], [2090, 1513]],
+  "south-west": [[622, 1243], [602, 1310], [555, 1363], [502, 1398], [496, 1434], [531, 1487], [566, 1558], [614, 1607], [655, 1617], [696, 1611], [755, 1546], [791, 1499], [838, 1473]],
+  "south, below Fourtian": [[643, 1235], [732, 1274], [814, 1316], [920, 1357], [1003, 1410], [1030, 1457], [1003, 1522], [932, 1569], [826, 1599], [696, 1611], [755, 1546], [791, 1499], [838, 1473]]
+ }
+}
