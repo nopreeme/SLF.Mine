@@ -16,7 +16,7 @@ them. They're marked in the tables below.
 
 | | Item | Base | Stats | Description | Where it comes from | Give command |
 |---|---|---|---|---|---|---|
-|  | **Arrow** | arrow | **Common** | For a bow. | Starting gear: Thief | `/function slf:give/arrows` |
+| <img src="resource_pack/assets/slf/textures/item/arrows_icon.png" width="32" alt=""> | **Arrow** | arrow | **Common** | For a bow. | Starting gear: Thief | `/function slf:give/arrows` |
 | <img src="resource_pack/assets/slf/textures/item/fossil_rod_icon.png" width="32" alt=""> | **Fossil Rod** | stick | **Common**, damage 5, speed 1.6 | A rod made from some kind of fossil. Extremely fragile. | Shop: Secondil's forgemaster, 20 Mahni | `/function slf:give/fossil_rod` |
 | <img src="resource_pack/assets/slf/textures/item/miner_pickaxe_icon.png" width="32" alt=""> | **Garren's Iron Pickaxe** \* | iron pickaxe | **Common**, damage 4, speed 1.2 | On loan. Bring back ore. | Given when you accept The Iron Pickaxe | `/function slf:give/garrens_pickaxe` |
 | <img src="resource_pack/assets/slf/textures/item/goblin_axe.png" width="32" alt=""> | **Goblin Hand Axe** \* | stone axe | **Common**, damage 7, speed 0.9 | A crude stone axe lashed to a stick. Every goblin carries one. | Drop: Goblin (player kills, 25%) | `/function slf:give/goblin_hand_axe` |
@@ -25,7 +25,7 @@ them. They're marked in the tables below.
 | <img src="resource_pack/assets/slf/textures/item/iron_spear_icon.png" width="32" alt=""> | **Iron Spear** | iron spear | **Common**, damage 3, speed 1.05 | A spear made of iron. Jab, or hold and charge. | Shop: Secondil's forgemaster, 70 Mahni | `/function slf:give/iron_spear` |
 | <img src="resource_pack/assets/slf/textures/item/iron_sword_icon.png" width="32" alt=""> | **Iron Sword** | iron sword | **Common**, damage 6, speed 1.6 | A sword made of iron. | Starting gear: Mercenary<br>Starting gear: Swordsman<br>Shop: Secondil's forgemaster, 60 Mahni | `/function slf:give/iron_sword` |
 | <img src="resource_pack/assets/slf/textures/item/rust_saber_icon.png" width="32" alt=""> | **Rust Saber** \* | iron sword | **Common**, damage 5, speed 1.8 | A worn blade from the early days of Sunraku's journey. | *Not obtainable in survival yet* (give command only) | `/function slf:give/rust_saber` |
-|  | **Short Bow** | bow | **Common** | A plain wooden bow. / Drawn all the way it hits hardest. | Starting gear: Thief | `/function slf:give/short_bow` |
+| <img src="resource_pack/assets/slf/textures/item/short_bow_icon.png" width="32" alt=""> | **Short Bow** | bow | **Common** | A plain wooden bow. / Drawn all the way it hits hardest. | Starting gear: Thief | `/function slf:give/short_bow` |
 | <img src="resource_pack/assets/slf/textures/item/stone_axe_icon.png" width="32" alt=""> | **Stone Axe** | stone axe | **Common**, damage 9, speed 0.8 | A heavy stone head on a wooden haft. | Starting gear: Fighter | `/function slf:give/stone_axe` |
 | <img src="resource_pack/assets/slf/textures/item/stone_shield_icon.png" width="32" alt=""> | **Stone Shield** | shield | **Common** | A round shield made of stone. Heavy, but it lasts. | Shop: Secondil's forgemaster, 55 Mahni | `/function slf:give/stone_shield` |
 | <img src="resource_pack/assets/slf/textures/item/stone_staff_icon.png" width="32" alt=""> | **Stone Staff** | stick | **Common**, damage 5, speed 1.2 | A staff made of stone. | Shop: Secondil's forgemaster, 45 Mahni | `/function slf:give/stone_staff` |

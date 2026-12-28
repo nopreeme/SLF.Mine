@@ -1,8 +1,8 @@
 {
  "_": "Every item that is neither a weapon nor armor. tools/gen_items.py makes slf:give/<name> and puts them in the loot tables, all with the weapons' tooltip. name, rarity (tools/weapons.json), kind (where ITEMS.md and the test kits put it), base: the game's item. model: slf:<model>, cmd: found by custom_model_data slf.<name>, neither: the look of the base item. stats: numbers with an icon (STATS in gen_weapons.py). effect: what it does, lore: what is told about it, one text per line. more: further components. count: how many at once. loot: has a loot table of its own. function: made there instead of in give/, with raw components for its macro.",
  "items": {
-  "short_bow": {"name": "Short Bow", "rarity": "common", "kind": "ranged", "base": "bow", "stats": {"damage": "6-10", "wear": "384"}, "lore": ["A plain wooden bow.", "Drawn all the way it hits hardest."]},
-  "arrows": {"name": "Arrow", "rarity": "common", "kind": "ranged", "base": "arrow", "count": 16, "lore": ["For a bow."]},
+  "short_bow": {"name": "Short Bow", "rarity": "common", "kind": "ranged", "base": "bow", "model": "short_bow", "stats": {"damage": "6-10", "wear": "384"}, "lore": ["A plain wooden bow.", "Drawn all the way it hits hardest."]},
+  "arrows": {"name": "Arrow", "rarity": "common", "kind": "ranged", "base": "arrow", "model": "arrows", "count": 16, "lore": ["For a bow."]},
   "bread": {"name": "Bread", "rarity": "common", "kind": "food", "base": "bread", "count": 8, "stats": {"food": "+5"}, "lore": ["Plain and filling."]},
   "antidote": {"name": "Antidote", "rarity": "common", "kind": "food", "base": "honey_bottle", "stats": {"food": "+6"}, "effect": ["Cures poison."], "lore": ["Lysa makes them daily."]},
   "health_potion": {"name": "Basic Health Potion", "rarity": "common", "kind": "food", "base": "potion", "stats": {"heal": "+4"}, "lore": ["Bitter, but it closes a wound."], "more": {"minecraft:potion_contents": {"potion": "minecraft:healing"}}},

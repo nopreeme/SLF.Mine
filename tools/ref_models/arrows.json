@@ -1,0 +1,18 @@
+{
+ "name": "arrows",
+ "source": "A starting weapon; no art of it exists. The project's own design: a plain arrow, the one on the bow's string.",
+ "grip": [0, 20],
+ "palettes": {"iron": "@iron", "wood": "@wood", "feather": ["#4a4f63", "#7d859c", "#aab2c4", "#d0d6e0", "#f2f5f8"]},
+ "parts": [
+  {"name": "shaft", "pal": "wood", "poly": [[-0.5, 3], [0.5, 3], [0.5, 27], [-0.5, 27]], "depth": {"type": "flat", "d": 1}, "paint": "shade", "base": 0.75, "light": 0.2},
+  {"name": "head", "pal": "iron", "poly": [[-0.4, 0], [0.4, 0], [1.6, 3], [1.6, 4.4], [-1.6, 4.4], [-1.6, 3]], "depth": {"type": "flat", "d": 1.25}, "paint": "shade", "base": 0.75, "thin": 0.3},
+  {"name": "fletch", "pal": "feather", "poly": [[0.5, 21], [1.6, 22], [1.6, 26], [0.5, 26]], "depth": {"type": "flat", "d": 0.75}, "paint": "shade", "base": 0.6},
+  {"name": "fletch_left", "pal": "feather", "poly": [[-0.5, 21], [-1.6, 22], [-1.6, 26], [-0.5, 26]], "depth": {"type": "flat", "d": 0.75}, "paint": "shade", "base": 0.75}
+ ],
+ "patterns": [
+  
+ ],
+ "strokes": [
+  
+ ]
+}
