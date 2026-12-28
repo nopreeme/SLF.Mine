@@ -445,6 +445,12 @@ class TestWeaponTooltips(unittest.TestCase):
             said = {k.lower(): float(v) for k, v in re.findall(r'(Damage|Speed): ",color:"#AAAAAA"},{text:"\+?([0-9.]+)"', text)}
             self.assertAlmostEqual(said["damage"], real["damage"] + 1, msg=name); self.assertAlmostEqual(said["speed"], real["speed"] + 4, places=2, msg=name)
 
+    def test_a_dropped_weapon_says_the_same(self):
+        entries = [e for f in (ROOT / "data_pack/data/slf/loot_table").rglob("*.json") for p in json.loads(_read(f)).get("pools", []) for e in p["entries"]]
+        weapons = [c for e in entries for f in e.get("functions", ()) for c in [f.get("components", {})] if "weapon" in c.get("minecraft:custom_data", {}).get("slf", {})]
+        self.assertGreaterEqual(len(weapons), 3)
+        for c in weapons: self.assertEqual(c["minecraft:lore"], gen_weapons.tooltip(c["minecraft:custom_data"]["slf"]["weapon"]))
+
     def test_a_raised_weapon_says_its_new_numbers(self):
         for version in (2, 3):
             lines = [l for l in _read(DATA / "shop" / "raise" / f"{version}.mcfunction").splitlines() if "item modify" in l]; self.assertGreater(len(lines), 10)

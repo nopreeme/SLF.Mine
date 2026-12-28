@@ -2533,7 +2533,9 @@ class Weapons(Base):
     def test_drops_are_the_same_weapons(self):
         """A Vorpal Bunny leaves a pair, with the numbers and the rarity of the list."""
         table = json.load(open(os.path.join(REPO, "data_pack/data/slf/loot_table/vorpal_bunny_drops.json"), encoding="utf-8"))
-        entry = next(e for p in table["pools"] for e in p["entries"] if "vorpal_chopper" in json.dumps(e)); inline = json.dumps({"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": [entry]}]}, ensure_ascii=False)
+        entry = next(e for p in table["pools"] for e in p["entries"] if "vorpal_chopper" in json.dumps(e))
+        for f in entry["functions"]: f.get("components", {}).pop("minecraft:lore", None)                 # the console takes 1446 bytes at most; tests/test_datapack.py reads the text
+        inline = json.dumps({"type": "minecraft:generic", "pools": [{"rolls": 1, "entries": [entry]}]}, ensure_ascii=False)
         S.cmd(f"clear {S.player}"); S.wait_ticks(2); S.cmd(f"loot give {S.player} loot {inline}"); S.wait_ticks(3)
         self.assertIn("Count: 2", S.cmd(f'execute if items entity {S.player} container.* minecraft:iron_sword[minecraft:item_model="slf:vorpal_chopper",minecraft:tooltip_style="slf:rare",minecraft:custom_data~{{slf:{{weapon:"vorpal_chopper"}}}}]'))
         S.cmd(f"clear {S.player}")
