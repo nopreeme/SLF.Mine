@@ -34,9 +34,77 @@
                     "italic": false
                   },
                   {
+                    "text": ""
+                  },
+                  {
+                    "text": "",
+                    "italic": false,
+                    "extra": [
+                      {
+                        "text": "",
+                        "font": "slf:rarity",
+                        "color": "white"
+                      },
+                      {
+                        "text": " Damage: ",
+                        "color": "#AAAAAA"
+                      },
+                      {
+                        "text": "+9",
+                        "color": "#FF5555"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "",
+                    "italic": false,
+                    "extra": [
+                      {
+                        "text": "",
+                        "font": "slf:rarity",
+                        "color": "white"
+                      },
+                      {
+                        "text": " Speed: ",
+                        "color": "#AAAAAA"
+                      },
+                      {
+                        "text": "0.9",
+                        "color": "#FFFF55"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "",
+                    "italic": false,
+                    "extra": [
+                      {
+                        "text": "",
+                        "font": "slf:rarity",
+                        "color": "white"
+                      },
+                      {
+                        "text": " Durability: ",
+                        "color": "#AAAAAA"
+                      },
+                      {
+                        "text": "300",
+                        "color": "#AAC8E6"
+                      }
+                    ]
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
                     "text": "Forged iron. Someone is teaching them.",
-                    "color": "gray",
-                    "italic": true
+                    "color": "#AAAAAA",
+                    "italic": false
                   }
                 ],
                 "minecraft:tooltip_style": "slf:uncommon",
@@ -57,6 +125,11 @@
                   }
                 ],
                 "minecraft:max_damage": 300,
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:attribute_modifiers"
+                  ]
+                },
                 "minecraft:custom_data": {
                   "slf": {
                     "weapon": "redcap_axe",

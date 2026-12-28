@@ -202,7 +202,7 @@ def row(f: Fonts, item: dict, icon_width: dict, full: int | str, price: int | st
     for k, w in enumerate(words): lines[1 + k].say(w, art.TEXT_X, SOFT, "small", 2 if needs else 3)
     at = art.TEXT_X; f.counts |= bool(needs)
     for give, n in (needs or {}).items():                                  # a small picture of each material, and how many of them they have
-        tex = f"slf:item/{give}"; ch, step = f.glyph(tex, f"{tex}.png", 11, talk.ASCENT - 2, icon_width[tex, 11]); w = 12 * len(str(n)) + 6
+        tex = picture_of(give); ch, step = f.glyph(tex, f"{tex}.png", 11, talk.ASCENT - 2, icon_width[tex, 11]); w = 12 * len(str(n)) + 6
         lines[2].to(at); tip = {"hover_event": show_item(give)}; lines[2].out.append({"text": ch, "font": "slf:shop/art", "color": WHITE, **tip}); lines[2].at += step
         lines[2].mc(f"$(h{key}_{give})/{n}", lines[2].at + 2, f"$(c{key}_{give})", w, font=f"slf:{f.folder}/count", **tip); at = lines[2].at + 9
     x = art.RIGHT - art.BUTTON[0]; word = item["word"] if "word" in item else "Repair" if item.get("repair") else "Make" if needs else "Buy"; wx = x + (art.BUTTON[0] - talk.width(word)) / 2
@@ -224,7 +224,7 @@ def icon_widths(cfg: dict) -> dict:
     for s in cfg["shops"].values():
         for item in s["items"]:
             for stage in (item, *item.get("raise", ())):
-                for give in stage.get("needs", ()): out[f"slf:item/{give}", 11] = width(f"slf:item/{give}", 11)
+                for give in stage.get("needs", ()): out[picture_of(give), 11] = width(picture_of(give), 11)
             for layer in item["icon"]:
                 tex = layer[0] if isinstance(layer, list) else layer; space, path = tex.split(":")
                 if space == "minecraft": out[tex] = known[path.split("/")[-1]] * 2; continue
@@ -237,7 +237,12 @@ def icon_widths(cfg: dict) -> dict:
 def material(give: str) -> str:
     """The item a material is, for clear: what it is and how it looks, from its give command."""
     line = next(l for l in (GIVE / f"{give}.mcfunction").read_text(encoding="utf-8").splitlines() if l.startswith("give @s "))
-    return re.match(r"give @s (minecraft:[a-z_]+)", line)[1] + "[" + re.search(r'minecraft:item_model="slf:[a-z_]+"', line)[0] + "]"
+    return re.match(r"give @s (minecraft:[a-z_]+)", line)[1] + "[" + re.search(r'minecraft:(?:item_model="slf:[a-z_]+"|custom_model_data=\{strings:\["slf\.[a-z_]+"\]\})', line)[0] + "]"
+
+
+def picture_of(give: str) -> str:
+    """The material's own picture: it has the name of its model."""
+    return "slf:item/" + re.search(r'slf[:.]([a-z_]+)"', material(give))[1]
 
 
 @lru_cache(maxsize=None)
@@ -304,10 +309,11 @@ def files(cfg: dict) -> dict[Path, bytes]:
                     fn(f"raise/{v}", f"# {s['npc']} raises the weapon in the player's hand to Version {v}: it is mended, lasts longer and hits harder.", *lines,
                        *(f'execute if items entity @s weapon.mainhand *[minecraft:custom_data~{{slf:{{weapon:"{w}"}}}}] run item modify entity @s weapon.mainhand ' + snbt([
                            {"function": "minecraft:set_name", "target": "item_name", "name": {"text": f"{o['name']} (Version {v})", "color": gen_weapons.RARITIES[o["rarity"]]["color"], "italic": False}},
-                           {"function": "minecraft:set_components", "components": {"minecraft:max_damage": o.get("wear", gen_weapons.RARITIES[o["rarity"]]["wear"]) * (v + 1) // 2, "minecraft:damage": 0}},
+                           {"function": "minecraft:set_components", "components": {"minecraft:max_damage": lasts, "minecraft:damage": 0, "minecraft:tooltip_display": gen_weapons.hidden(w),
+                                                                                          "minecraft:lore": gen_weapons.tooltip(w, o["damage"] + v - 1, lasts)}},
                            {"function": "minecraft:set_custom_data", "tag": {"slf": {"version": v}}},
                            {"function": "minecraft:set_attributes", "replace": False, "modifiers": [{"attribute": "minecraft:attack_damage", "id": "slf:raised", "amount": v - 1, "operation": "add_value", "slot": "mainhand"}]}])
-                         for w in item["weapons"] for o in (gen_weapons.WEAPONS[w],)), message(f"There. Version {v}.", GREEN), f"function slf:shop/open/{key}")
+                         for w in item["weapons"] for o in (gen_weapons.WEAPONS[w],) for lasts in (gen_weapons.wear(w) * (v + 1) // 2,)), message(f"There. Version {v}.", GREEN), f"function slf:shop/open/{key}")
                 for when, idle in (("matches 0", item["idle"]), (f"matches {last}..", item["done"])): window.append(f"execute if score #version slf.tmp {when} run " + add(row(f, {**item, "idle": idle}, widths, None, None, False)))
                 fn(f"item/{n}", f"# {s['npc']} raises the weapon in the player's hand, if it is one of theirs and can still get better.", "function slf:shop/version",
                    *(f"execute if score #version slf.tmp matches {v - 1} run return run function slf:shop/raise/{v}" for v in range(2, last + 1)), f"function slf:shop/visit/{key}")

@@ -53,6 +53,33 @@
    "chars": [
     "\ue005"
    ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/rarity/icon_sword.png",
+   "height": 8,
+   "ascent": 7,
+   "chars": [
+    "\ue010"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/rarity/icon_lightning.png",
+   "height": 8,
+   "ascent": 7,
+   "chars": [
+    "\ue011"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/rarity/icon_shield.png",
+   "height": 8,
+   "ascent": 7,
+   "chars": [
+    "\ue012"
+   ]
   }
  ]
 }

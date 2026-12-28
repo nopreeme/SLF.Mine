@@ -77,7 +77,7 @@ def tabs(n: int, lit: int) -> Image.Image:
     return im
 
 
-def tab_w(n: int) -> int: return TAB[0] if n < 3 else 84                        # three have to fit
+def tab_w(n: int) -> int: return {3: 84, 4: 64}.get(n, TAB[0])                 # they all have to fit
 
 
 def tab_x(n: int, i: int) -> int:

@@ -57,14 +57,15 @@ def parse_give(line):
     """{base, key, name, lore, enchantments, attributes, extras} from one '/give @s item[components] n' line."""
     m = re.match(r"give @s (?:minecraft:)?([a-z_]+)(?:\[(.*)\])?(?:\s+\d+)?$", line.strip())
     if not m: return None
-    base, comps = m.group(1), m.group(2) or ""
+    base, comps = m.group(1), m.group(2) or ""; ours = re.search(r'slf:\{weapon:"([a-z0-9_]+)"', comps)
     it = {"base": base, "key": None, "name": None, "lore": [], "enchantments": {}, "attributes": [], "extras": []}
     k = re.search(r'custom_model_data=\{strings:\["([^"]+)"\]\}', comps) or re.search(r'item_model="([^"]+)"', comps)
     if k: it["key"] = k.group(1)
     n = re.search(r'item_name=(\{[^}]*\}|"[^"]*")', comps)
     if n: it["name"] = text_of(n.group(1)) if n.group(1).startswith("{") else n.group(1).strip('"')
     lore = re.search(r"lore=\[(.*?)\](?:,minecraft:|,[a-z_]+=|$)", comps)
-    if lore: it["lore"] = [t.replace("\\'", "'") for t in re.findall(r'text:"((?:[^"\\]|\\.)*)"', lore.group(1)) if t not in gen_weapons.BADGE.values()]
+    if lore: it["lore"] = [t.replace("\\'", "'") for t in re.findall(r'text:"((?:[^"\\]|\\.)*)"', lore.group(1))]
+    if ours: w = gen_weapons.WEAPONS[ours[1]]; it["lore"] = [*w.get("lore", ()), *w.get("effect", ())]      # not the numbers: they have a column
     for e, lv in re.findall(r'"minecraft:([a-z_]+)":(\d+)', (re.search(r"enchantments=\{([^}]*)\}", comps) or [None, ""])[1] if re.search(r"enchantments=\{", comps) else ""):
         it["enchantments"][e] = int(lv)
     for typ, amt, slot in re.findall(r'type:"minecraft:([a-z_]+)",id:"[^"]+",amount:(-?[\d.]+),operation:"[a-z_]+",slot:"([a-z]+)"', comps):
@@ -150,7 +151,8 @@ SHOP_ITEMS = {str(i["id"]): (SHOP[s.get("at", k)], i) for k, s in json.loads((RO
 
 
 def in_words(needs):
-    names = {"gray_ore": ("Gray Ore", "Gray Ore"), "silver_ore": ("Silver Ore", "Silver Ore"), "marshcoffin_fossil": ("Marshcoffin Fossil", "Marshcoffin Fossils")}
+    names = {"gray_ore": ("Gray Ore", "Gray Ore"), "silver_ore": ("Silver Ore", "Silver Ore"), "marshcoffin_fossil": ("Marshcoffin Fossil", "Marshcoffin Fossils"),
+             "stone": ("Stone", "Stone"), "mud_frog_skin": ("Mud Frog Skin", "Mud Frog Skins")}
     return ", ".join(f"{n} {names[g][n > 1]}" for g, n in needs.items())
 
 

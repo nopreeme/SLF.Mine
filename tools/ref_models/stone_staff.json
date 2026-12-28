@@ -1,0 +1,26 @@
+{
+ "name": "stone_staff",
+ "source": "No art of it exists, only its name in the weapon shop's stock (anime, episode 2). The project's own design: carved from one block, a broken ring at the top with a rune stone hanging in it.",
+ "first": 0.6,
+ "grip": [0, 42],
+ "palettes": {"stone": ["#3a3b53", "#5c6179", "#858c9f", "#b0b6c0", "#e2e4e4"], "dark": "@blacksteel", "wrap": "@leather", "rune": "@aqua"},
+ "parts": [
+  {"name": "shaft", "pal": "stone", "poly": [[-1.7, 17], [1.7, 17], [1.4, 30], [1.4, 60], [1.8, 68], [-1.8, 68], [-1.4, 60], [-1.4, 30]], "depth": {"type": "round", "d": 1.6, "axis": [[0, 17], [0, 68]]}, "paint": "shade", "base": 0.6},
+  {"name": "ring", "pal": "stone", "poly": [[5.54, 0.91], [7.66, 3.27], [8.82, 6.22], [8.89, 9.39], [7.86, 12.38], [5.85, 14.84], [3.12, 16.44], [0.0, 17.0], [-3.12, 16.44], [-5.85, 14.84], [-7.86, 12.38], [-8.89, 9.39], [-8.82, 6.22], [-7.66, 3.27], [-5.54, 0.91], [-3.2, 3.9], [-4.42, 5.27], [-5.1, 6.97], [-5.14, 8.8], [-4.54, 10.53], [-3.38, 11.95], [-1.8, 12.88], [0.0, 13.2], [1.8, 12.88], [3.38, 11.95], [4.54, 10.53], [5.14, 8.8], [5.1, 6.97], [4.42, 5.27], [3.2, 3.9]], "depth": {"type": "bevel", "lo": 1, "hi": 2, "width": 1.5}, "paint": "shade", "base": 0.66, "light": 0.7, "thin": 0.35},
+  {"name": "socket", "pal": "stone", "poly": [[-4.4, 14.6], [4.4, 14.6], [3.4, 18], [2.4, 22], [-2.4, 22], [-3.4, 18]], "depth": {"type": "flat", "d": 2.25}, "paint": "shade", "base": 0.6},
+  {"name": "gem", "pal": "rune", "poly": [[0, 3.6], [2.4, 7], [2, 10.4], [0, 12.6], [-2, 10.4], [-2.4, 7]], "depth": {"type": "bevel", "lo": 1, "hi": 1.75, "width": 1.5}, "paint": "shade", "base": 0.62},
+  {"name": "link", "pal": "stone", "poly": [[-1.2, 12], [1.2, 12], [1.2, 14.8], [-1.2, 14.8]], "depth": {"type": "flat", "d": 1}, "paint": "shade", "base": 0.4},
+  {"name": "band", "pal": "dark", "poly": [[-2, 30], [2, 30], [2, 32.4], [-2, 32.4]], "depth": {"type": "flat", "d": 1.9}, "paint": "shade", "base": 0.55},
+  {"name": "grip", "pal": "wrap", "poly": [[-1.7, 36], [1.7, 36], [1.7, 48], [-1.7, 48]], "depth": {"type": "round", "d": 1.75, "axis": [[0, 36], [0, 48]]}, "paint": "shade", "base": 0.62},
+  {"name": "foot", "pal": "stone", "poly": [[-1.8, 65], [1.8, 65], [2.8, 67], [2.4, 70], [-2.4, 70], [-2.8, 67]], "depth": {"type": "flat", "d": 2}, "paint": "shade", "base": 0.66}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "wrap", "every": 3, "slant": 0.5}
+ ],
+ "strokes": [
+  {"pts": [[-7, 6], [-6.6, 11]], "pal": "stone", "shade": 1, "w": 0.5, "on": ["ring"]},
+  {"pts": [[7, 5], [6.4, 12]], "pal": "stone", "shade": 1, "w": 0.5, "on": ["ring"]},
+  {"pts": [[-1.4, 17.6], [0, 19.6], [1.4, 17.6]], "pal": "rune", "shade": 3, "w": 0.5, "on": ["socket"]},
+  {"pts": [[0, 54], [0, 60]], "pal": "stone", "shade": 1, "w": 0.45, "on": ["shaft"]}
+ ]
+}

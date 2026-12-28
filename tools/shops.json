@@ -27,14 +27,22 @@
       ]
     },
     "forgemaster": {
-      "id": 4, "npc": "Forgemaster", "color": "#55FFFF", "title": "Weapon Shop", "tab": "Weapons", "greeting": "Iron, wood and old bone. Pick one.",
+      "id": 4, "npc": "Forgemaster", "color": "#55FFFF", "title": "Weapon Shop", "tab": "Weapons", "greeting": "Iron and wood. Pick one.",
       "items": [
         {"id": 10, "name": "Iron Sword", "text": "A sword made of iron. You can't go wrong with it.", "price": 60, "give": "iron_sword", "icon": ["model:iron_sword"]},
         {"id": 11, "name": "Iron Dagger", "text": "A short dagger made of iron. Quick in the hand.", "price": 45, "give": "iron_dagger", "icon": ["model:iron_dagger"]},
-        {"id": 12, "name": "Iron Hammer", "text": "A large mallet made of iron. Slow, but it hurts.", "price": 75, "give": "iron_hammer", "icon": ["model:iron_hammer"]},
+        {"id": 24, "name": "Iron Spear", "text": "Long reach. Jab with it, or hold and charge.", "price": 70, "give": "iron_spear", "icon": ["model:iron_spear"]},
+        {"id": 12, "name": "Iron Hammer", "text": "A large mallet made of iron. Slow, but it hurts.", "price": 75, "give": "iron_hammer", "icon": ["model:iron_hammer"]}
+      ]
+    },
+    "staffs": {
+      "id": 7, "at": "forgemaster", "npc": "Forgemaster", "color": "#55FFFF", "title": "Staffs and Shields", "tab": "Staffs", "greeting": "For those who stand behind someone else.",
+      "items": [
         {"id": 13, "name": "Wood Staff", "text": "A simple, straightforward weapon.", "price": 30, "give": "wood_staff", "icon": ["model:wood_staff"]},
+        {"id": 25, "name": "Stone Staff", "text": "Heavier than wood, and it lasts longer.", "price": 45, "give": "stone_staff", "icon": ["model:stone_staff"]},
         {"id": 14, "name": "Fossil Rod", "text": "Hits well for its price. Extremely fragile.", "price": 20, "give": "fossil_rod", "icon": ["model:fossil_rod"]},
-        {"id": 15, "name": "Wood Shield", "text": "A round wooden shield.", "price": 35, "give": "wood_shield", "icon": ["model:wood_shield"]}
+        {"id": 15, "name": "Wood Shield", "text": "A round wooden shield.", "price": 35, "give": "wood_shield", "icon": ["model:wood_shield"]},
+        {"id": 26, "name": "Stone Shield", "text": "Takes a beating.", "price": 55, "give": "stone_shield", "icon": ["model:stone_shield"]}
       ]
     },
     "forge": {
@@ -43,18 +51,21 @@
         {"id": 16, "name": "Weapon Repair", "text": "He mends whatever you are holding.", "repair": "hand", "idle": "Nothing in your hand needs mending.", "icon": ["model:forge_hammer"]},
         {"id": 17, "name": "Raise a Weapon", "idle": "Hold a weapon from this shop, and he can make it better.", "done": "This one is as good as he can make it.", "icon": ["model:iron_sword"],
          "raise": [{"price": 80, "needs": {"gray_ore": 5}, "text": "To Version 2: stronger and tougher."}, {"price": 200, "needs": {"gray_ore": 6, "silver_ore": 2}, "text": "To Version 3: the best it can be."}],
-         "weapons": ["iron_sword", "iron_dagger", "iron_hammer", "wood_staff", "fossil_rod", "marsh_dagger", "fossil_nail_dagger", "fossil_tail_sword", "fossil_spine_spear"]},
+         "weapons": ["iron_sword", "iron_dagger", "iron_spear", "iron_hammer", "wood_staff", "stone_staff", "fossil_rod", "marsh_dagger", "fossil_nail_dagger", "fossil_tail_sword", "fossil_spine_spear", "mire_straight_sword", "bog_spear", "mudclod_hammer"]},
         {"id": 18, "name": "Two Marsh Daggers", "text": "Best for critical hits. One per hand.", "price": 150, "needs": {"gray_ore": 5, "marshcoffin_fossil": 1}, "give": "marsh_dagger", "icon": ["model:marsh_dagger"]},
         {"id": 19, "name": "Silver Pickaxe", "text": "Digs a good deal faster than iron.", "price": 120, "needs": {"gray_ore": 2, "silver_ore": 3}, "give": "silver_pickaxe", "icon": ["model:silver_pickaxe"]},
         {"id": 20, "name": "Marshcoffin Pickaxe", "text": "The fastest pickaxe he knows.", "price": 300, "needs": {"silver_ore": 3, "marshcoffin_fossil": 2}, "give": "marshcoffin_pickaxe", "icon": ["model:marshcoffin_pickaxe"]}
       ]
     },
-    "fossils": {
-      "id": 6, "at": "forgemaster", "npc": "Forgemaster", "color": "#55FFFF", "title": "Fossil Weapons", "tab": "Fossils", "greeting": "Old bone bites deep, but it won't last.",
+    "marsh": {
+      "id": 6, "at": "forgemaster", "npc": "Forgemaster", "color": "#55FFFF", "title": "Marsh Weapons", "tab": "Marsh", "greeting": "Bone and mud. The marsh gives, if you dig.",
       "items": [
         {"id": 21, "name": "Fossil Nail Dagger", "text": "A claw. Quick and sharp, breaks easily.", "price": 100, "needs": {"gray_ore": 3, "marshcoffin_fossil": 1}, "give": "fossil_nail_dagger", "icon": ["model:fossil_nail_dagger"]},
         {"id": 22, "name": "Fossil Tail Sword", "text": "Hits very hard, breaks easily.", "price": 130, "needs": {"gray_ore": 4, "marshcoffin_fossil": 1}, "give": "fossil_tail_sword", "icon": ["model:fossil_tail_sword"]},
-        {"id": 23, "name": "Fossil Spine Spear", "text": "Long reach. Hold it out and charge.", "price": 160, "needs": {"gray_ore": 5, "marshcoffin_fossil": 1}, "give": "fossil_spine_spear", "icon": ["model:fossil_spine_spear"]}
+        {"id": 23, "name": "Fossil Spine Spear", "text": "Long reach. Hold it out and charge.", "price": 160, "needs": {"gray_ore": 5, "marshcoffin_fossil": 1}, "give": "fossil_spine_spear", "icon": ["model:fossil_spine_spear"]},
+        {"id": 27, "name": "Mire Straight Sword", "text": "Its mud slows whatever it hits.", "price": 110, "needs": {"gray_ore": 4, "stone": 2, "mud_frog_skin": 1}, "give": "mire_straight_sword", "icon": ["model:mire_straight_sword"]},
+        {"id": 28, "name": "Bog Spear", "text": "A real spear, and its mud slows.", "price": 120, "needs": {"gray_ore": 3, "stone": 2, "mud_frog_skin": 2}, "give": "bog_spear", "icon": ["model:bog_spear"]},
+        {"id": 29, "name": "Mudclod Stone Hammer", "text": "Slow, heavy, and its mud slows.", "price": 130, "needs": {"gray_ore": 2, "stone": 8, "mud_frog_skin": 1}, "give": "mudclod_hammer", "icon": ["model:mudclod_hammer"]}
       ]
     }
   }

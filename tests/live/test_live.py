@@ -1681,7 +1681,8 @@ class Secondil(Base):
         left = lambda n: int((re.search(r"Count: (\d+)", S.cmd(f'execute if items entity {S.player} container.* *[minecraft:item_model="slf:{n}"]')) or [0, 0])[1])
         said = self.talk("forgemaster"); self.assertTrue(any("Diremarsh Waste" in c for c in said), said); self.assertTrue(any("finished" in c for c in self.talk("forgemaster")))
         # for Mahni
-        text, buttons = self.shop("forgemaster"); self.assertIn("60 M", text); self.assertIn("Buy: Fossil Rod", buttons); self.assertEqual(len([b for b in buttons if "Buy" in b]), 6); self.assertIn("Forge", buttons)
+        text, buttons = self.shop("staffs"); self.assertIn("Buy: Fossil Rod", buttons); self.assertEqual(len([b for b in buttons if "Buy" in b]), 5)
+        text, buttons = self.shop("forgemaster"); self.assertIn("60 M", text); self.assertEqual(len([b for b in buttons if "Buy" in b]), 4); self.assertTrue({"Forge", "Staffs and Shields", "Marsh Weapons"} <= set(buttons), buttons)
         self.assertIn("You bought: Iron Sword.", self.buy(10)); self.assertEqual(S.score("slf.mahni"), 940); self.assertTrue(self.has('minecraft:iron_sword[minecraft:item_model="slf:iron_sword"]'))
         # from ore: nothing is taken while something is missing
         text, buttons = self.shop("forge"); self.assertIn("0/5", text); self.assertEqual([b for b in buttons if "Make" in b or "Raise" in b], [])
@@ -1704,17 +1705,21 @@ class Secondil(Base):
         self.assertIn("Good as new", self.buy(16)); self.assertEqual(S.score("slf.mahni"), 79); self.assertNotRegex(held('"minecraft:damage"'), r": [1-9]")
         S.cmd("kill @e[tag=slf.npc]"); self.assertIn("too far", self.buy(16))
 
-    def test_the_forgemaster_makes_fossil_weapons(self):
-        """A tab of its own; each takes one fossil. They can be raised like his others, and the spear stays a real spear."""
+    def test_the_forgemaster_makes_marsh_weapons(self):
+        """A tab of its own: three from fossils, three from mud. They can be raised like his others, and the spear stays a real spear."""
         self.place("forgemaster"); self.set("slf.mahni", 1000); ore = lambda n, c: [S.as_player(f"function slf:give/{n}") for _ in range(c)]
-        text, buttons = self.shop("fossils"); self.assertIn("0/1", text); self.assertIn("Forge", buttons); self.assertIn("Weapon Shop", buttons); self.assertEqual([b for b in buttons if "Make" in b], [])
+        text, buttons = self.shop("marsh"); self.assertIn("0/1", text); self.assertIn("Forge", buttons); self.assertIn("Weapon Shop", buttons); self.assertEqual([b for b in buttons if "Make" in b], [])
         self.assertIn("don't have everything", self.buy(21)); ore("gray_ore", 12); ore("marshcoffin_fossil", 3)
         for item, name in ((21, "Fossil Nail Dagger"), (22, "Fossil Tail Sword"), (23, "Fossil Spine Spear")):
-            self.assertIn(f"Make: {name}", self.shop("fossils")[1]); self.assertIn(f"Done: {name}.", self.buy(item))
+            self.assertIn(f"Make: {name}", self.shop("marsh")[1]); self.assertIn(f"Done: {name}.", self.buy(item))
         self.assertEqual(S.score("slf.mahni"), 610); self.assertFalse(self.has('*[minecraft:item_model="slf:gray_ore"]')); self.assertFalse(self.has('*[minecraft:item_model="slf:marshcoffin_fossil"]'))
         self.assertTrue(self.has('minecraft:iron_spear[minecraft:item_model="slf:fossil_spine_spear",minecraft:kinetic_weapon]'))
         S.cmd(f"clear {S.player}"); S.as_player("function slf:give/fossil_spine_spear"); ore("gray_ore", 5); self.assertIn("Version 2", self.buy(17))
-        self.assertIn(": 210", S.cmd(f'data get entity {S.player} SelectedItem.components."minecraft:max_damage"')); S.cmd("kill @e[tag=slf.npc]")
+        self.assertIn(": 210", S.cmd(f'data get entity {S.player} SelectedItem.components."minecraft:max_damage"'))
+        text = S.cmd(f'data get entity {S.player} SelectedItem.components."minecraft:lore"'); self.assertIn('"+6"', text); self.assertIn('"210"', text)       # the tooltip says so too
+        S.cmd(f"clear {S.player}"); self.set("slf.mahni", 1000); ore("gray_ore", 9); ore("stone", 12); ore("mud_frog_skin", 4)
+        for item, name in ((27, "Mire Straight Sword"), (28, "Bog Spear"), (29, "Mudclod Stone Hammer")): self.assertIn(f"Done: {name}.", self.buy(item))
+        self.assertEqual(S.score("slf.mahni"), 640); self.assertFalse(self.has('*[minecraft:item_model="slf:stone_lump"]')); self.assertFalse(self.has("minecraft:book")); S.cmd("kill @e[tag=slf.npc]")
 
     def test_marsh_dagger_spares_itself_after_a_critical_hit(self):
         wear = lambda: int((re.search(r": (\d+)$", S.cmd(f'data get entity {S.player} SelectedItem.components."minecraft:damage"').strip()) or [0, 0])[1])
@@ -2509,7 +2514,21 @@ class Weapons(Base):
             self.assertIn("passed", S.cmd(f'execute if items entity {S.player} weapon.mainhand minecraft:{w["base"]}[{look},minecraft:tooltip_style="slf:{w["rarity"]}"]'), name)
             self.assertIn(f"Count: {w.get('count', 1)}", S.cmd(f'execute if items entity {S.player} container.* *[minecraft:custom_data~{{slf:{{weapon:"{name}"}}}}]'), name)
             if "damage" in w: self.assertAlmostEqual(S.attribute("attack_damage"), bare + w["damage"] - 1, places=3, msg=name)
+            if "damage" in w: self.assertIn(f'"+{w["damage"]:g}"', S.cmd(f'data get entity {S.player} SelectedItem.components."minecraft:lore"'), name)      # what the tooltip says
         S.cmd(f"clear {S.player}")
+
+    def test_mud_slows(self):
+        """The three mud weapons (enchantment slf:mire): Slowness for 3 seconds, but not for a boss."""
+        for name in ("mire_straight_sword", "bog_spear", "mudclod_hammer"):
+            self.held(name); self.assertIn('"slf:mire": 1', S.cmd(f"data get entity {S.player} SelectedItem.components"), name)
+        S.platform(); S.cmd(f"gamemode survival {S.player}"); self.held("mire_straight_sword")
+        for tags, slowed in (('"slf.test"', True), ('"slf.test","slf.boss"', False)):
+            S.cmd("kill @e[tag=slf.test]"); S.wait_ticks(2)
+            S.as_player(f'summon minecraft:pig ~1.5 ~ ~ {{NoAI:1b,Tags:[{tags}],PersistenceRequired:1b,attributes:[{{id:"minecraft:max_health",base:200}}],Health:200f}}'); S.wait_ticks(14)
+            S.bot.attack(S.entity_uuid("@e[type=minecraft:pig,tag=slf.test,limit=1]")); S.wait_ticks(4)
+            self.assertLess(float(re.search(r"([\d.]+)f", S.cmd("data get entity @e[tag=slf.test,limit=1] Health"))[1]), 200, "the hit didn't land")
+            self.assertEqual("minecraft:slowness" in S.cmd("data get entity @e[tag=slf.test,limit=1] active_effects"), slowed, tags)
+        S.cmd("kill @e[tag=slf.test]"); S.cmd(f"gamemode creative {S.player}"); S.cmd(f"clear {S.player}")
 
     def test_drops_are_the_same_weapons(self):
         """A Vorpal Bunny leaves a pair, with the numbers and the rarity of the list."""

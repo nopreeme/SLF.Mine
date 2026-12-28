@@ -164,7 +164,7 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/tabs_3_0_0.png",
+   "file": "slf:font/shop/tabs_4_0_0.png",
    "height": 18,
    "ascent": 11,
    "chars": [
@@ -173,7 +173,7 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/tabs_3_0_1.png",
+   "file": "slf:font/shop/tabs_4_0_1.png",
    "height": 18,
    "ascent": 11,
    "chars": [
@@ -182,7 +182,7 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/tab_press_84_0.png",
+   "file": "slf:font/shop/tab_press_64_0.png",
    "height": 9,
    "ascent": 7,
    "chars": [
@@ -209,7 +209,7 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/iron_hammer.png",
+   "file": "slf:font/shop/iron_spear.png",
    "height": 32,
    "ascent": 9,
    "chars": [
@@ -218,7 +218,7 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/wood_staff.png",
+   "file": "slf:font/shop/iron_hammer.png",
    "height": 32,
    "ascent": 9,
    "chars": [
@@ -227,43 +227,43 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/fossil_rod.png",
-   "height": 32,
-   "ascent": 9,
+   "file": "slf:font/shop/tabs_4_1_0.png",
+   "height": 18,
+   "ascent": 11,
    "chars": [
     "\ue219"
    ]
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/wood_shield.png",
-   "height": 32,
-   "ascent": 9,
+   "file": "slf:font/shop/tabs_4_1_1.png",
+   "height": 18,
+   "ascent": 11,
    "chars": [
     "\ue21a"
    ]
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/tabs_3_1_0.png",
-   "height": 18,
-   "ascent": 11,
+   "file": "slf:font/shop/wood_staff.png",
+   "height": 32,
+   "ascent": 9,
    "chars": [
     "\ue21b"
    ]
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/tabs_3_1_1.png",
-   "height": 18,
-   "ascent": 11,
+   "file": "slf:font/shop/stone_staff.png",
+   "height": 32,
+   "ascent": 9,
    "chars": [
     "\ue21c"
    ]
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/forge_hammer.png",
+   "file": "slf:font/shop/fossil_rod.png",
    "height": 32,
    "ascent": 9,
    "chars": [
@@ -272,43 +272,43 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:item/gray_ore.png",
-   "height": 11,
-   "ascent": 5,
+   "file": "slf:font/shop/wood_shield.png",
+   "height": 32,
+   "ascent": 9,
    "chars": [
     "\ue21e"
    ]
   },
   {
    "type": "bitmap",
-   "file": "slf:item/silver_ore.png",
-   "height": 11,
-   "ascent": 5,
+   "file": "slf:font/shop/stone_shield.png",
+   "height": 32,
+   "ascent": 9,
    "chars": [
     "\ue21f"
    ]
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/marsh_dagger.png",
-   "height": 32,
-   "ascent": 9,
+   "file": "slf:font/shop/tabs_4_2_0.png",
+   "height": 18,
+   "ascent": 11,
    "chars": [
     "\ue220"
    ]
   },
   {
    "type": "bitmap",
-   "file": "slf:item/marshcoffin_fossil.png",
-   "height": 11,
-   "ascent": 5,
+   "file": "slf:font/shop/tabs_4_2_1.png",
+   "height": 18,
+   "ascent": 11,
    "chars": [
     "\ue221"
    ]
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/silver_pickaxe.png",
+   "file": "slf:font/shop/forge_hammer.png",
    "height": 32,
    "ascent": 9,
    "chars": [
@@ -317,43 +317,43 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/marshcoffin_pickaxe.png",
-   "height": 32,
-   "ascent": 9,
+   "file": "slf:item/gray_ore.png",
+   "height": 11,
+   "ascent": 5,
    "chars": [
     "\ue223"
    ]
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/tabs_3_2_0.png",
-   "height": 18,
-   "ascent": 11,
+   "file": "slf:item/silver_ore.png",
+   "height": 11,
+   "ascent": 5,
    "chars": [
     "\ue224"
    ]
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/tabs_3_2_1.png",
-   "height": 18,
-   "ascent": 11,
+   "file": "slf:font/shop/marsh_dagger.png",
+   "height": 32,
+   "ascent": 9,
    "chars": [
     "\ue225"
    ]
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/fossil_nail_dagger.png",
-   "height": 32,
-   "ascent": 9,
+   "file": "slf:item/marshcoffin_fossil.png",
+   "height": 11,
+   "ascent": 5,
    "chars": [
     "\ue226"
    ]
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/fossil_tail_sword.png",
+   "file": "slf:font/shop/silver_pickaxe.png",
    "height": 32,
    "ascent": 9,
    "chars": [
@@ -362,11 +362,101 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/shop/fossil_spine_spear.png",
+   "file": "slf:font/shop/marshcoffin_pickaxe.png",
    "height": 32,
    "ascent": 9,
    "chars": [
     "\ue228"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/shop/tabs_4_3_0.png",
+   "height": 18,
+   "ascent": 11,
+   "chars": [
+    "\ue229"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/shop/tabs_4_3_1.png",
+   "height": 18,
+   "ascent": 11,
+   "chars": [
+    "\ue22a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/shop/fossil_nail_dagger.png",
+   "height": 32,
+   "ascent": 9,
+   "chars": [
+    "\ue22b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/shop/fossil_tail_sword.png",
+   "height": 32,
+   "ascent": 9,
+   "chars": [
+    "\ue22c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/shop/fossil_spine_spear.png",
+   "height": 32,
+   "ascent": 9,
+   "chars": [
+    "\ue22d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/shop/mire_straight_sword.png",
+   "height": 32,
+   "ascent": 9,
+   "chars": [
+    "\ue22e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:item/stone_lump.png",
+   "height": 11,
+   "ascent": 5,
+   "chars": [
+    "\ue22f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:item/mud_frog_skin.png",
+   "height": 11,
+   "ascent": 5,
+   "chars": [
+    "\ue230"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/shop/bog_spear.png",
+   "height": 32,
+   "ascent": 9,
+   "chars": [
+    "\ue231"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/shop/mudclod_hammer.png",
+   "height": 32,
+   "ascent": 9,
+   "chars": [
+    "\ue232"
    ]
   }
  ]
