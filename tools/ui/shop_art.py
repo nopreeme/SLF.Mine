@@ -67,18 +67,21 @@ def row() -> Image.Image:
 
 def tabs(n: int, lit: int) -> Image.Image:
     """The band with n tabs in it; the one that is open is lit."""
-    im = _body(TABS); d = ImageDraw.Draw(im)
+    w = tab_w(n); im = _body(TABS); d = ImageDraw.Draw(im)
     for i in range(n):
         x = tab_x(n, i); on = i == lit; top, low, rim = ((34, 96, 160), (20, 52, 112), EDGE) if on else ((18, 28, 58), (12, 20, 44), (46, 74, 128, 255))
-        for y in range(TAB[1]): d.line([(x, y), (x + TAB[0] - 1, y)], fill=(*_mix(top, low, y / TAB[1]), 255))
-        d.line([(x, 0), (x + TAB[0] - 1, 0)], fill=BRIGHT if on else rim); d.line([(x, 0), (x, TAB[1] - 1)], fill=rim); d.line([(x + TAB[0] - 1, 0), (x + TAB[0] - 1, TAB[1] - 1)], fill=rim)
-        if on: d.rectangle([x + 8, TAB[1] - 2, x + TAB[0] - 9, TAB[1] - 1], fill=GREEN)
+        for y in range(TAB[1]): d.line([(x, y), (x + w - 1, y)], fill=(*_mix(top, low, y / TAB[1]), 255))
+        d.line([(x, 0), (x + w - 1, 0)], fill=BRIGHT if on else rim); d.line([(x, 0), (x, TAB[1] - 1)], fill=rim); d.line([(x + w - 1, 0), (x + w - 1, TAB[1] - 1)], fill=rim)
+        if on: d.rectangle([x + 8, TAB[1] - 2, x + w - 9, TAB[1] - 1], fill=GREEN)
     if n: d.line([(TILE[0], TAB[1]), (WIDTH - 1 - TILE[0], TAB[1])], fill=NAVY)
     return im
 
 
+def tab_w(n: int) -> int: return {3: 84, 4: 64}.get(n, TAB[0])                 # they all have to fit
+
+
 def tab_x(n: int, i: int) -> int:
-    return (WIDTH - n * TAB[0] - (n - 1) * 6) // 2 + i * (TAB[0] + 6)
+    w = tab_w(n); return (WIDTH - n * w - (n - 1) * 6) // 2 + i * (w + 6)
 
 
 def foot() -> Image.Image:

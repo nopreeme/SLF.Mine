@@ -140,8 +140,10 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   The forgemaster makes the last two, from Silver Ore and from Marshcoffin Fossils.
 - **Weapons** are one pack and one list, `tools/weapons.json` (the separate 3D weapons pack is gone; its old cube models are in the git
   history). Six rarities: Common, Uncommon, Rare, Epic, Legendary, and Unique for gear tied to the Colossi and for
-  what the series itself calls a unique weapon (Antinomy, and Hero Weapons like Caledfwlch). The tooltip frames and
-  badges come from MCGUI Maker's art. Rarities and numbers are ours: the series has neither, though it calls Gilta Brille and
+  what the series itself calls a unique weapon (Antinomy, and Hero Weapons like Caledfwlch). The tooltips are
+  MCGUI Maker's: frame, badge, damage, speed and durability with icons, then Effect and Information. The game's own damage lines
+  are hidden, so anything that changes a weapon's numbers has to write its text again (`tooltip` in `tools/gen_weapons.py`). Armour works the same from `tools/armor.json`; its rarities are ours, and its numbers are still
+  those of the vanilla piece it is made from, so a Rare iron helmet protects no better than a plain one yet. Rarities and numbers are ours: the series has neither, though it calls Gilta Brille and
   Dis Pater "Re-Legacy" gear (both Legendary here). A target can only be hurt twice a second,
   so what counts is damage x speed, with speed above 2 counted as 2: about 6 to 10 for Common, 10 to 12 Uncommon, 11 to 14 Rare,
   15 to 16 Epic, 17 to 20 Legendary, 17 to 22 Unique; heavy weapons sit lower, because they hit hard at once. Paired weapons are two items.
@@ -155,10 +157,14 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   may still wear armour, because so many quests give it. Left for later: the tandem and alchemic fists.
 - **The forgemaster** (`slf:npc/place/forgemaster`) is Secondil's blacksmith, after the anime's episode 2: grey hair combed back, a
   beard along the jaw, cream shirt, blue-grey apron, a big stone-grey hammer. He has no name in the series, so he has none here. He
-  serves everyone from the start. One window, two tabs: ready-made weapons for Mahni (the stock from the anime that we have models
-  for), and the forge, where things cost marsh ore as well. He makes Marsh Daggers two at a time, as for Sunraku. "Raising" goes to
-  Version 3, as with Sunraku's daggers. Still missing from the anime's stock: Fossil Nail Dagger, Fossil Tail Sword, Fossil Spine
-  Spear, the mud weapons, Stone Staff and Stone Shield. Ascending Marsh Daggers into Ducusram is Bilac's work, later.
+  serves everyone from the start. One window, four tabs: weapons, and staffs and shields, for Mahni; the forge, where things cost marsh
+  ore as well; and the weapons of the marsh, from fossils and mud. Together that is the whole stock of the anime. He makes Marsh Daggers two at a time, as for Sunraku. "Raising" goes to
+  Version 3, as with Sunraku's daggers. The Fossil Nail Dagger, Tail Sword and Spine Spear are
+  in the anime's stock too, but only by name: their look (cream bone, Marshcoffin crystal in the seams) is ours, and so is making them
+  from ore. What they share is the Fossil Rod's one known trait: hard hits, short life. The three mud weapons have only
+  Japanese names there; Mire Straight Sword, Bog Spear and Mudclod Stone Hammer are our translations. Their look, their material (Stone
+  from the veins, Mud Frog Skin) and what they share, mud that slows what they hit, are ours. So is the look of the Stone Staff,
+  Stone Shield and Iron Spear. Ascending Marsh Daggers into Ducusram is Bilac's work, later.
 - **The Diremarsh's look**: mud, pools and curved horns of rock as in the anime; mist, dead trees, reeds and purple algae from V9.
   Its sky is pale grey by day, in a biome of its own (`slf:diremarsh`). Sunset stays orange: the game has no setting for that in a biome.
   Whatever asks "is this the marsh?" asks for the tag `#slf:area/diremarsh`, never for a biome by name.

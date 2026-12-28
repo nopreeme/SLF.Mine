@@ -55,9 +55,77 @@
                     "italic": false
                   },
                   {
+                    "text": ""
+                  },
+                  {
+                    "text": "",
+                    "italic": false,
+                    "extra": [
+                      {
+                        "text": "",
+                        "font": "slf:rarity",
+                        "color": "white"
+                      },
+                      {
+                        "text": " Damage: ",
+                        "color": "#AAAAAA"
+                      },
+                      {
+                        "text": "+7",
+                        "color": "#FF5555"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "",
+                    "italic": false,
+                    "extra": [
+                      {
+                        "text": "",
+                        "font": "slf:rarity",
+                        "color": "white"
+                      },
+                      {
+                        "text": " Speed: ",
+                        "color": "#AAAAAA"
+                      },
+                      {
+                        "text": "2.4",
+                        "color": "#FFFF55"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "",
+                    "italic": false,
+                    "extra": [
+                      {
+                        "text": "",
+                        "font": "slf:rarity",
+                        "color": "white"
+                      },
+                      {
+                        "text": " Durability: ",
+                        "color": "#AAAAAA"
+                      },
+                      {
+                        "text": "700",
+                        "color": "#C8CDDC"
+                      }
+                    ]
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
                     "text": "What the Vorpal Bunnies carry. One for each hand.",
-                    "color": "gray",
-                    "italic": true
+                    "color": "#AAAAAA",
+                    "italic": false
                   }
                 ],
                 "minecraft:tooltip_style": "slf:rare",
@@ -78,6 +146,11 @@
                   }
                 ],
                 "minecraft:max_damage": 700,
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:attribute_modifiers"
+                  ]
+                },
                 "minecraft:custom_data": {
                   "slf": {
                     "weapon": "vorpal_chopper",

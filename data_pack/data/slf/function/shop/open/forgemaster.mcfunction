@@ -2,7 +2,7 @@
 # Shows Forgemaster's shop. slf:shop msg: what just happened (otherwise the greeting).
 scoreboard players enable @s slf.shop
 data modify storage slf:shop v set value {c:[],title:"Forgemaster"}
-execute unless data storage slf:shop msg run data modify storage slf:shop msg set value {text:"Iron, wood and old bone. Pick one.",font:"slf:shop/small_5",color:"#A9B3C2"}
+execute unless data storage slf:shop msg run data modify storage slf:shop msg set value {text:"Iron and wood. Pick one.",font:"slf:shop/small_5",color:"#A9B3C2"}
 execute store result storage slf:shop v.mahni int 1 run scoreboard players get @s slf.mahni
 function slf:shop/window/forgemaster with storage slf:shop v
 data remove storage slf:shop msg

@@ -53,6 +53,60 @@
    "chars": [
     "\ue005"
    ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/rarity/icon_sword.png",
+   "height": 8,
+   "ascent": 7,
+   "chars": [
+    "\ue010"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/rarity/icon_lightning.png",
+   "height": 8,
+   "ascent": 7,
+   "chars": [
+    "\ue011"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/rarity/icon_shield.png",
+   "height": 8,
+   "ascent": 7,
+   "chars": [
+    "\ue012"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/rarity/icon_star.png",
+   "height": 8,
+   "ascent": 7,
+   "chars": [
+    "\ue013"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/rarity/icon_gem.png",
+   "height": 8,
+   "ascent": 7,
+   "chars": [
+    "\ue014"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/rarity/icon_anvil.png",
+   "height": 8,
+   "ascent": 7,
+   "chars": [
+    "\ue015"
+   ]
   }
  ]
 }

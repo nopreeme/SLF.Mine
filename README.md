@@ -480,7 +480,7 @@ it up. Quests pay Mahni too.
 | Lysa (florist) | Antidote 15 (cures poison), Basic Health Potion 20 |
 | The Bartender | Strong Ale 10 (a minute of Strength), Secondil Stew 5 |
 | Garren (armour shop) | Basic Iron Helmet 50, Chestplate 80, Leggings 70, Boots 40, and **repairs** |
-| Forgemaster (weapon shop) | Iron Sword 60, Iron Dagger 45, Iron Hammer 75, Wood Staff 30, Fossil Rod 20 (breaks fast), Wood Shield 35, and his **forge** |
+| Forgemaster (weapon shop) | Iron Sword 60, Iron Dagger 45, Iron Spear 70, Iron Hammer 75; under **Staffs**: Wood Staff 30, Stone Staff 45, Fossil Rod 20 (breaks fast), Wood Shield 35, Stone Shield 55; and his **forge** |
 
 When the talk with a shopkeeper is over, the shop opens: a window in the look of the series, with a picture, the price and a
 **Buy** button for every item, and your Mahni. Prices you can't pay are red. If you sneak or walk away from the talk, a
@@ -494,18 +494,27 @@ When the talk with a shopkeeper is over, the shop opens: a window in the look of
 
 ### The forgemaster
 
-Secondil's blacksmith has a second tab in his window, the **Forge**. It shows what each thing takes and how much of it you carry:
+Secondil's blacksmith makes things too, in two more tabs of his window: the **Forge** and the **Marsh** weapons. They show what each thing takes and how much of it you carry:
 
-| At the forge | Gray Ore | Silver Ore | Marshcoffin Fossil | Mahni |
-|---|---|---|---|---|
-| Two **Marsh Daggers**, one for each hand | 5 | – | 1 | 150 |
-| Silver Pickaxe | 2 | 3 | – | 120 |
-| Marshcoffin Pickaxe | – | 3 | 2 | 300 |
-| Raise the weapon in your hand to **Version 2** | 5 | – | – | 80 |
-| Raise it to **Version 3** | 6 | 2 | – | 200 |
-| Repair what you hold | – | – | – | 1 for every 10 points of wear |
+| At the forge | Gray Ore | Silver Ore | Marshcoffin Fossil | Stone | Mud Frog Skin | Mahni |
+|---|---|---|---|---|---|---|
+| Two **Marsh Daggers**, one for each hand | 5 | – | 1 | – | – | 150 |
+| **Fossil Nail Dagger** | 3 | – | 1 | – | – | 100 |
+| **Fossil Tail Sword** | 4 | – | 1 | – | – | 130 |
+| **Fossil Spine Spear** | 5 | – | 1 | – | – | 160 |
+| **Mire Straight Sword** | 4 | – | – | 2 | 1 | 110 |
+| **Bog Spear** | 3 | – | – | 2 | 2 | 120 |
+| **Mudclod Stone Hammer** | 2 | – | – | 8 | 1 | 130 |
+| Silver Pickaxe | 2 | 3 | – | – | – | 120 |
+| Marshcoffin Pickaxe | – | 3 | 2 | – | – | 300 |
+| Raise the weapon in your hand to **Version 2** | 5 | – | – | – | – | 80 |
+| Raise it to **Version 3** | 6 | 2 | – | – | – | 200 |
+| Repair what you hold | – | – | – | – | – | 1 for every 10 points of wear |
 
-- **Raising** works on the weapons he sells and on Marsh Daggers. Each version adds 1 attack damage and half of the first durability,
+- **Fossil weapons** hit harder than iron ones but last only about half as long. The Spine Spear is a real spear: jab, or hold the use
+  button and charge
+- **Mud weapons** slow what they hit for 3 seconds (Slowness II); bosses don't notice. The Bog Spear and the Iron Spear charge like the Spine Spear
+- **Raising** works on the weapons he sells, on Marsh Daggers, and on fossil and mud weapons; not on shields. Each version adds 1 attack damage and half of the first durability,
   mends the weapon, and keeps its enchantments
 - **Marsh Dagger:** for ten seconds after a critical hit it wears half as fast
 - Only ore from the veins counts, not raw iron from elsewhere
@@ -583,18 +592,28 @@ chances, quest rewards, shop prices) and its give command. It is generated from 
 It also marks the 34 items that nothing in survival gives yet.
 
 Every weapon has a 3D model in the hand and a drawn icon in the inventory, and one of six **rarities**, which gives its tooltip a
-frame, a badge and a name colour. Paired weapons are two items, one for each hand.
+frame, a badge and a name colour. Under the badge it says **damage**, **speed** and **durability**, then what the weapon does besides
+(Effect) and a few words about it (Information). Paired weapons are two items, one for each hand.
 
 | Rarity | Weapons |
 |---|---|
-| **Common** | Iron Sword, Iron Dagger, Iron Hammer, Wood Staff, Fossil Rod, Wood Shield, Rust Saber, Goblin Hand Axe |
-| **Uncommon** | Marsh Daggers, Mercenary Twinblades, Redcap Iron Axe, Crescent Blade; the Reinforced and Silver Pickaxes |
+| **Common** | Iron Sword, Iron Dagger, Iron Spear, Iron Hammer, Wood Staff, Stone Staff, Fossil Rod, Wood Shield, Stone Shield, Rust Saber, Goblin Hand Axe |
+| **Uncommon** | Marsh Daggers, Fossil Nail Dagger, Fossil Tail Sword, Fossil Spine Spear, Mire Straight Sword, Bog Spear, Mudclod Stone Hammer, Mercenary Twinblades, Redcap Iron Axe, Crescent Blade; the Reinforced and Silver Pickaxes |
 | **Rare** | Vorpal Choppers, Ravenous Serpent Spear, Super Cat-Teaser, Vorpal Sledge, Giant-Killing Skewer; the Marshcoffin Pickaxe |
 | **Epic** | Togetsu, Ducusram, Empire Bee Twin, General Dullahan's Decapitator, Blue Predator, Slaughter Bringer, Zanbaralia |
 | **Legendary** | Whalelore, Gilta Brille, Dis Pater, Flame General's Decapitator |
 | **Unique** | Wethermon's Blade, Antinomy, Holy Spear Caledfwlch. Only for gear tied to the Colossi and for what the series itself calls a unique weapon |
 
-All numbers are in one list, `tools/weapons.json`; run `tools/gen_weapons.py` after changing it.
+Armour has rarities and the same tooltip, with **armour**, **toughness** and **durability**:
+
+| Rarity | Armour |
+|---|---|
+| **Common** | Starting leather and chainmail, Beginner Leather Chestplate, Basic Armor Piece, Garren's Basic Iron |
+| **Uncommon** | Splitblade set, Guard Issue Cloak |
+| **Rare** | Battlehorn Helm "4A", Guardian's Great set, Garren's Plated Vambraces |
+| **Epic** | Lacedaemon Helm and Girdle |
+
+All numbers are in two lists, `tools/weapons.json` and `tools/armor.json`; run `tools/gen_weapons.py` or `tools/gen_armor_items.py` after changing one.
 
 **[STYLE.md](STYLE.md)** is the style guide: pixel size, colours, movement and effects for anything new.
 

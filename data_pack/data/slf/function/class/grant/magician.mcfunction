@@ -10,7 +10,7 @@ tag @s add slf.skill.wisdoms_divine_eye
 tag @s add slf.skill.chanting_and_memorizing
 tag @s add slf.skill.tanda_breathing
 give @s minecraft:wooden_sword
-give @s minecraft:leather_helmet
-give @s minecraft:leather_chestplate
+function slf:give/leather_cap
+function slf:give/leather_tunic
 tellraw @s {"text":"You have become a Magician.","color":"light_purple","bold":true}
 function slf:class/select_cleanup

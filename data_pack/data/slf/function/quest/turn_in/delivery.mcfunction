@@ -2,7 +2,7 @@ clear @s minecraft:paper[minecraft:item_model="slf:beef_package"] 1
 scoreboard players set @s slf.q.delivery 2
 scoreboard players add @s slf.exp 250
 scoreboard players add @s slf.mahni 50
-give @s minecraft:chainmail_chestplate[minecraft:item_name={text:"Basic Armor Piece",color:"white",italic:false}] 1
+function slf:give/basic_armor_piece
 tag @s add slf.garren_customer
 function slf:dialog/say/delivery_end_1
 function slf:dialog/say/delivery_end_2

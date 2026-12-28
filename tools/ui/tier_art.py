@@ -33,6 +33,17 @@ CRESTS = {
     "flame": ["...X...", "..XX...", "..XXX..", ".XXXX.X", ".XXXXXX", "XXXXXXX", ".XXXXX."],
 }
 
+ICONS = {
+    "sword": (["......WW", ".....WLW", "....WLW.", "Y..WLW..", ".YWLW...", "..YW....", ".B.YY...", "B......."],
+              {"W": "#C8CDDC", "L": "#FFFFFF", "Y": "#D7A03C", "B": "#784B28"}),
+    "lightning": (["....YYY.", "...YYY..", "..YYY...", ".YYYYYY.", "...YYY..", "..YYY...", ".YY.....", "Y......."], {"Y": "#FFDC3C"}),
+    "shield": (["SSSSSSSS", "SLLLLLLS", "SLLGGLLS", "SLGGGGLS", ".SLGGLS.", ".SLLLLS.", "..SLLS..", "...SS..."],
+               {"S": "#506487", "L": "#AABEDC", "G": "#FFD250"}),
+    "star": (["...YY...", "...YY...", "YYYYYYYY", ".YYYYYY.", "..YYYY..", ".YY..YY.", "YY....YY", "........"], {"Y": "#FFD746"}),
+    "gem": (["..CCCC..", ".CLCCCC.", "CLCCCCCC", "CCCCCCCC", ".CCCCCC.", "..CCCC..", "...CC...", "........"], {"C": "#50DCE6", "L": "#DCFFFF"}),
+    "anvil": (["........", "LLLLLLLL", "SSLLLLSS", "..SLLS..", "...SS...", "..SLLS..", ".SLLLLS.", ".SSSSSS."], {"S": "#6E7387", "L": "#C8CDDC"}),      # ours
+}
+
 
 def rgba(h: str, a: int = 255): return int(h[1:3], 16), int(h[3:5], 16), int(h[5:7], 16), a
 
@@ -49,6 +60,15 @@ def frame(t: dict) -> Image.Image:
 
 def background(t: dict) -> Image.Image:
     img = Image.new("RGBA", (SIZE, SIZE)); ImageDraw.Draw(img).rectangle((BOX, BOX, END, END), fill=rgba(t["fill"], 238)); return img
+
+
+
+def icon(name: str) -> Image.Image:
+    rows, pal = ICONS[name]; img = Image.new("RGBA", (8, 8))
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            if c != ".": img.putpixel((x, y), rgba(pal[c]))
+    return img
 
 
 def badge(t: dict, text: str) -> Image.Image:

@@ -20,6 +20,7 @@ RP, BAKED = ROOT / "resource_pack" / "assets", ROOT / "tools" / "ref_models" / "
 ART = {n: w.get("art", item_id(n)) for n, w in WEAPONS.items() if n != "goblin_hand_axe"}
 CMD = {n: a for n, a in ART.items() if a and WEAPONS[n].get("cmd")}
 ITEMS = {item_id(n): a for n, a in ART.items() if a and not WEAPONS[n].get("cmd")}
+SPEARS = {item_id(n) for n, w in WEAPONS.items() if w["base"].endswith("_spear")}                              # they come up slowly when you change to them, as the game's own
 FLAT = ["gui", "ground", "fixed", "on_shelf"]
 
 
@@ -108,7 +109,7 @@ def main():
         m, blocking = shield(json.loads((mod / f"{name}.json").read_text(encoding="utf-8")), BAKED / f"{ART[name]}.png")
         (mod / f"{name}.json").write_text(json.dumps(m, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
         write(mod / f"{name}_blocking.json", {"parent": f"slf:item/{name}", "display": blocking})
-    for name in ITEMS: write(RP / "slf" / "items" / f"{name}.json", {"model": look(name)})
+    for name in ITEMS: write(RP / "slf" / "items" / f"{name}.json", {"model": look(name), **({"swap_animation_scale": 1.95} if name in SPEARS else {})})
     for f in sorted((RP / "minecraft" / "items").glob("*_sword.json")):
         d = json.loads(f.read_text(encoding="utf-8")); before = json.dumps(d)
         for case in d["model"]["cases"]:
