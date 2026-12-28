@@ -13,8 +13,8 @@ from PIL import Image, ImageDraw
 PLAN = Path(__file__).resolve().parent / "plan.json"; MAP = PLAN.parent.parent / "world_map.json"             # the first region; the owner's map of the whole continent
 WATER, TOWN = 62, 71
 CELL = 4                                                       # the distance fields are kept at one value per 4 x 4 blocks
-PLAINS, FOREST, DEEP, MARSH, PEAKS, RIVER, BEACH, OCEAN, GROTTO = range(9)           # vanilla biomes, which the pack looks for, and its own one for the marsh
-BIOMES = ("minecraft:plains", "minecraft:forest", "minecraft:dark_forest", "slf:diremarsh", "minecraft:stony_peaks", "minecraft:river", "minecraft:beach", "minecraft:ocean", "slf:grotto")
+PLAINS, FOREST, DEEP, MARSH, PEAKS, RIVER, BEACH, OCEAN, GROTTO, GARDEN = range(10)           # vanilla biomes, which the pack looks for, and its own one for the marsh
+BIOMES = ("minecraft:plains", "minecraft:forest", "minecraft:dark_forest", "slf:diremarsh", "minecraft:stony_peaks", "minecraft:river", "minecraft:beach", "minecraft:ocean", "slf:grotto", "slf:hidden_garden")
 WALK, SPRINT = 4.317, 5.612                                    # blocks a second
 
 
@@ -115,8 +115,8 @@ class Land:
         return F
 
     def edge(self, F, x, z, box, flat=TOWN - 1, over=40):
-        """Lets a piece that is built alone end level with the flat land the game makes around it."""
-        x0, z0, x1, z1 = box; t = smooth(np.minimum.reduce([x - x0, x1 - 1 - x, z - z0, z1 - 1 - z]) / over); F["height"] = F["height"] * t + flat * (1 - t); F["h"] = np.rint(F["height"]).astype(int)
+        """Lets a piece that is built alone end level with the flat land the game makes around it. `box` may be several that overlap: together they are the world."""
+        t = smooth(np.max([np.minimum.reduce([x - x0, x1 - 1 - x, z - z0, z1 - 1 - z]) for x0, z0, x1, z1 in (box if isinstance(box[0], tuple) else (box,))], axis=0) / over); F["height"] = F["height"] * t + flat * (1 - t); F["h"] = np.rint(F["height"]).astype(int)
 
     def distances(self):
         """Blocks along the roads between the places (for the walking times)."""

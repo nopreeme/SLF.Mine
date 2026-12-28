@@ -7,7 +7,7 @@ import math, random
 
 import numpy as np
 
-from . import castle, grotto, houses as B, trees as T
+from . import castle, houses as B, trees as T
 from .canvas import Frame
 from .land import line_distance, noise, rnd, smooth
 
@@ -306,13 +306,13 @@ def build(p):
     great_gate(c, r); castle.castle(c, r)
     small_gate(Frame(c, *_xz(EDGES[2] + 3, 0, LEVELS[3] + 1), 3), 4, 9, r, 10, 3, 14, castle.CLEAN, words=("UPPER TIER", f"level {PASS}", "and above"))
     p.marks["upper"] = (*_xz(EDGES[2] + 3, 0, LEVELS[3] + 1), 90)
-    for u, v, way, words in GATES.values():
+    for name, (u, v, way, words) in GATES.items():
         if way == "e": small_gate(Frame(c, *_xz(u, v, LEVELS[2] + 1), TURN[way]), 3, 7, r, 6, 3, 11, WHITE, True, words); continue          # the western one goes under the Upper Tier
-        small_gate(Frame(c, *_xz(u, v, int(level(u - float(bow(v)))) + 1), TURN[way]), 4, 9, r, 8, 3, 14, SANDY if abs(v) == 142 else PALE, True, words)
+        small_gate(Frame(c, *_xz(u, v, int(level(u - float(bow(v)))) + 1), TURN[way]), 4, 9, r, 8, 3, 14, SANDY if abs(v) == 142 else PALE, name != "grotto", words)
     for i, (q, v, way, colour, goods, sign) in enumerate(STALLS): B.stall(Frame(c, *_xz(q + float(bow(v)), v, int(level(q)) + 1), TURN[way]), colour, goods, i + 80, sign)
     u, v, way, w, d, *_ = next(q for q in plots() if q[-1] == "serpent"); f = Frame(c, *_xz(u, v, int(level(u - float(bow(v)))) + 1), TURN[way])       # the Serpent's Apple: its sign glows green and pink
     for x, y, s in ((2, 5, "verdant_froglight[axis=y]"), (3, 6, "verdant_froglight[axis=y]"), (4, 5, "verdant_froglight[axis=y]"), (3, 5, "pearlescent_froglight[axis=y]"), (3, 4, "verdant_froglight[axis=y]")): f.set(x, y, 1, s)
-    grotto.build(p); green(p, r); thicket(p, r); p.displays += c.props
+    green(p, r); thicket(p, r); p.displays += c.props
 
 
 STALLS = [(14, -12, "s", "red", ("melon", "pumpkin", "hay_block[axis=y]"), ["PRODUCE"]), (14, 12, "n", "orange", ("cake", "dried_kelp_block", "cake"), ["BREAD"]), (21, -12, "s", "blue", ("decorated_pot[facing=south]", "candle[candles=3]", "lantern"), ["WARES"]), (21, 12, "n", "green", ("potted_fern", "brown_mushroom", "potted_red_mushroom"), ["HERBS"])]

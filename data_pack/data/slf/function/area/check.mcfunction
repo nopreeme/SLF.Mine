@@ -17,3 +17,5 @@ execute if score #a slf.tmp matches 2 run return run function slf:area/banner/se
 execute if score #a slf.tmp matches 3 run return run function slf:area/banner/thirdrema
 execute if score #a slf.tmp matches 4 run return run function slf:area/banner/rampant_forest
 execute if score #a slf.tmp matches 5 run return run function slf:area/banner/diremarsh
+execute if score #a slf.tmp matches 6 run return run function slf:area/banner/grotto
+execute if score #a slf.tmp matches 7 run return run function slf:area/banner/hidden_garden

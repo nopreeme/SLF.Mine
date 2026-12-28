@@ -46,6 +46,24 @@
       ]
     },
     {
+      "type": "bitmap",
+      "file": "slf:font/banner/grotto.png",
+      "height": 56,
+      "ascent": 56,
+      "chars": [
+        "\ue305"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/banner/hidden_garden.png",
+      "height": 56,
+      "ascent": 56,
+      "chars": [
+        "\ue306"
+      ]
+    },
+    {
       "type": "space",
       "advances": {
         " ": 4,

@@ -44,8 +44,10 @@ Inside the walls of Firstia, Secondil and Thirdrema no monsters appear: `build.p
   `GATES` (the exits to the Iron Ruin, the Grotto and the Crater Lake: built, but shut until those lands exist), `PASS` (the level for the Upper Tier; the same number stands in
   `slf:town/upper/watch`). The gate, the wall and the three tiers follow the anime; the street plan is our own. Each exit is on the side its road leaves by on the owner's map (`../world_map.json`; a test
   compares them): Grotto north, Crater Lake west, under the Upper Tier, Iron Ruin south. The castle (`castle.py`) follows the anime too and is closed for now.
-- **Prismatic Forest Grotto:** `grotto.py`. So far the brick tunnel behind Thirdrema's north gate and the first hall, under the hill north of the city: `TRUNKS`, `TOADSTOOLS`, then the skins
-  (moss, blossom bark, light in the clefts) and the flowers. It has its own biome under the ground only (`slf:grotto`, `under` in `build.py`). The gate stays shut until the way to Fourfolkshire is there.
+- **Prismatic Forest Grotto:** `grotto.py`, the whole way from Thirdrema's north gate to a shut gate before Fourfolkshire. It follows the road of the owner's map at **half its length** (the owner's choice: four blocks to a
+  unit north of Thirdrema, eight elsewhere; `grotto.at` does the sum). `HALLS` and `AISLES` are the plan: change a line there and trunks, mushrooms, clefts and flowers follow. `shape` lays a highland over it, `carve` cuts
+  and dresses it square by square, `small` hangs mushrooms and flowers (item displays). Two biomes lie under the ground only (`slf:grotto`, `slf:hidden_garden`; `under` in `build.py`). The land there is `NORTH` in `build.py`.
+  The Hidden Garden (`GARDEN`, `night`) is built but walled off: its way in at full moon is still to come. `python -m unittest tests.test_world.Grotto` walks all of it.
 - **Between the towns:** `wilds.py`: the rope bridge, the snake's ground, signposts, camps, goblin huts, the spring.
 - **How a house looks:** `houses.py`, for Thirdrema's fronts `townhouse.py` (`STYLES`: wall, posts, beams, windows); doors, lamps, signs, awnings and flower crates: `../gen_town.py`; trees and rocks: `trees.py`; ground, water, heights: `land.py`.
 

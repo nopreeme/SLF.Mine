@@ -43,7 +43,7 @@ def main(argv):
     elif what == "heightmap": heightmap(out or Path("slf_heightmap"))
     elif what in ("map", "world"):
         from world import build
-        area = tuple(int(v) for v in argv[2].split(",")) if len(argv) > 2 else AREA; piece = build.World(area, "picture" if what == "map" else "chunks")
+        area = tuple(int(v) for v in argv[2].split(",")) if len(argv) > 2 else build.whole(AREA); piece = build.World(area, "picture" if what == "map" else "chunks")
         if what == "map": piece.image.save(out or Path("slf_map.png"))
         else:
             from world import pack

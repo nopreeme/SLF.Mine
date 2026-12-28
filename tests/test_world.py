@@ -197,6 +197,49 @@ def marsh_piece(box): p = build.Piece(L.Land(), box, Diremarsh.WORLD); p.make();
 
 
 
+def cavern(z0, z1):
+    """A strip of the Prismatic Forest Grotto, cut into solid rock (for a worker of its own)."""
+    from types import SimpleNamespace
+    from world import grotto as G
+    from world.canvas import Canvas
+    box = (-3632, z0 - 32, -2512, z1 + 32); c = type("Low", (Canvas,), {"TALL": 96})(box); c.a[:] = c.id("stone"); gx, gz = np.meshgrid(np.arange(box[0], box[2]), np.arange(box[1], box[3]))
+    near = lambda x, z, by: box[0] - by <= x < box[2] + by and box[1] - by <= z < box[3] + by; p = SimpleNamespace(c=c, box=box, core=(box[0], z0, box[2], z1), gx=gx, gz=gz, F={}, displays=[], near=near, holds=lambda x, z: near(x, z, 0)); G.build(p)
+    kind = np.array([0 if n.split("[")[0][10:] in G.SOFT or "wall_sign" in n or "glow_lichen" in n else 1 if "water" in n and "waterlogged" not in n or "sea_pickle" in n or "lily_pad" in n else 2 for n in c.names], np.uint8); return kind[c.a[:, 32:-32]], p.displays
+
+
+class Grotto(unittest.TestCase):
+    """The Prismatic Forest Grotto: one can walk from Thirdrema's gate to the far end and into every hall, and nowhere else."""
+    @classmethod
+    def setUpClass(cls):
+        import concurrent.futures as cf
+        from world import grotto as G
+        cuts = (-1664, -1184, -704, -224, 144)
+        with cf.ProcessPoolExecutor(3) as ex: parts = list(ex.map(cavern, cuts, cuts[1:]))
+        cls.G, cls.A, cls.displays = G, np.concatenate([q[0] for q in parts], axis=1), [d for q in parts for d in q[1]]; cls.x0, cls.z0 = -3632, cuts[0]; soft, hard = cls.A == 0, cls.A == 2
+        stand = np.zeros(cls.A.shape, bool); stand[1:-1] = soft[1:-1] & soft[2:] & hard[:-2]; flat = stand.ravel(); seen = np.zeros(flat.size, bool); w = cls.A.shape[2]; layer = w * cls.A.shape[1]; at = np.array([(107 - 48) * layer + (G.GATE[1] - 6 - cls.z0) * w + G.GATE[0] - cls.x0]); cls.starts = bool(flat[at[0]]); seen[at] = True
+        steps = np.array([h * layer + k for h in (-3, -2, -1, 0, 1) for k in (1, -1, w, -w)])
+        while at.size: q = np.unique((at[:, None] + steps).ravel()); q = q[(q >= 0) & (q < flat.size)]; at = q[flat[q] & ~seen[q]]; seen[at] = True
+        cls.seen = seen.reshape(cls.A.shape)
+
+    def near(self, x, z, r): return self.seen[:, z - r - self.z0:z + r + 1 - self.z0, x - r - self.x0:x + r + 1 - self.x0].any()
+
+    def test_the_whole_way_can_be_walked(self):
+        self.assertTrue(self.starts, "the tunnel is blocked")
+        for name, (x, z, rx, *_) in self.G.HALLS.items(): self.assertTrue(self.near(x, z, min(26, int(rx * 0.7))), name)
+        self.assertTrue(self.near(self.G.END[0], self.G.END[1] - 18, 2), "the far gate")
+
+    def test_nobody_gets_out_or_into_the_garden(self):
+        self.assertFalse(self.near(*self.G.GARDEN[:2], 50), "the Hidden Garden is open"); self.assertLess(np.nonzero(self.seen.any(axis=(1, 2)))[0].max() + 48, self.G.TOP + 1)
+        self.assertFalse((self.seen[:, :3].any() or self.seen[:, :, :3].any() or self.seen[:, :, -3:].any()), "a way out at the side")
+
+    def test_it_is_filled(self): self.assertGreater(self.seen.sum(), 100000); self.assertTrue(1500 < len(self.displays) < 4500, len(self.displays))
+
+    def test_it_follows_the_owners_map(self):
+        """The road of the owner's map, at half its length: no point of it is far from the way, up to the last hall."""
+        m = json.loads((ROOT / "tools/world_map.json").read_text(encoding="utf-8")); road = next(r for r in m["roads"] if (r["from"], r["to"]) == ("Thirdrema", "Fourfolkshire"))["via"]
+        for q in road: x, z = self.G.at(*q); self.assertLess(float(self.G.lane(np.array([x]), np.array([z]))[0]), 110, q)
+
+
 class Thirdrema(unittest.TestCase):
     """The big city: every door can be reached, and what is to be shut is shut."""
     walk, reaches = Diremarsh.walk, Diremarsh.reaches
@@ -205,7 +248,8 @@ class Thirdrema(unittest.TestCase):
     def setUpClass(cls):
         from world import thirdrema as T
         cls.T, cls.p = T, build.Piece(L.Land(), (-2976, -144, -2384, 688), (-3024, -512, 704, 1040)); cls.p.make(); g = np.array(cls.p.gx), np.array(cls.p.gz); cls.X, cls.Z = np.broadcast_arrays(*g); cls.u, cls.v = T.local(cls.X, cls.Z); cls.deep = T.depth(cls.u, cls.v)
-        cls.gate = (np.abs(cls.X - T.GX) < 4) & (np.abs(cls.Z - T.GZ) < 6); cls.out, cls.inside = (T.GX + 25, T.FRONT + 1, T.GZ), (T.GX - 15, T.LEVELS[0] + 1, T.GZ)
+        from world.grotto import GATE as N; cls.gate = (np.abs(cls.X - T.GX) < 4) & (np.abs(cls.Z - T.GZ) < 6) | (np.abs(cls.X - N[0]) < 7) & (np.abs(cls.Z - N[1] + 8) < 3);          # the great gate, and the tunnel to the Grotto
+        cls.out, cls.inside = (T.GX + 25, T.FRONT + 1, T.GZ), (T.GX - 15, T.LEVELS[0] + 1, T.GZ)
 
     def at(self, been): q = np.array(sorted(been)); return self.T.local(q[:, 0], q[:, 1])
 
@@ -221,19 +265,6 @@ class Thirdrema(unittest.TestCase):
         for gate, town in (("grotto", "Fourfolkshire"), ("lake", "Fivelle"), ("iron", "Sixenveldt")):
             a, b = next(r for r in m["roads"] if (r["from"], r["to"]) == ("Thirdrema", town))["via"][0]; dx, dy = a - x, b - y
             way = ("w" if dx < 0 else "e") if abs(dx) > abs(dy) else ("n" if dy < 0 else "s"); self.assertEqual(self.T.GATES[gate][2], {"n": "s", "s": "n", "w": "e", "e": "w"}[way], gate)
-
-    def test_the_grotto_lies_behind_the_north_gate(self):
-        from world import grotto as G
-        c, box = self.p.c, self.p.box; x, y, z = G.GATE[0] - box[0], 107 - c.LOW, G.GATE[1] - 6 - box[1]; north = z
-        solid = np.array([n.split("[")[0].endswith(("_block", "wood", "bricks", "_stairs", "copper", "stone", "roots", "leaves", "froglight", "grate", "calcite")) for n in c.names])[c.a]; seen = {(x, y, z)}; todo = [(x, y, z)]
-        self.assertFalse(solid[y, z, x], "the tunnel is blocked")
-        while todo:                                            # one step up or down at a time, north of the gate
-            x, y, z = todo.pop()
-            for i, k in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                for h in (0, -1, 1):
-                    a, b, d = x + i, y + h, z + k
-                    if (a, b, d) not in seen and d <= north and solid[b - 1, d, a] and not solid[b, d, a] and not solid[b + 1, d, a]: seen.add((a, b, d)); todo.append((a, b, d))
-        self.assertGreater(len(seen), 4000, "the first hall cannot be reached"); self.assertLess(max(q[1] for q in seen) + c.LOW, 122, "a way out through the roof")
 
     def test_the_great_gate_is_the_only_way_in(self):
         self.assertFalse((self.T.depth(*self.at(self.walk(self.p, self.out, self.gate))) > 3).any(), "a way in beside the gate")

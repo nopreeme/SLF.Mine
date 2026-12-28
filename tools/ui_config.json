@@ -121,7 +121,9 @@
         "custom_biome": "slf:rampant_forest",
         "accent": "#7CE07C"
       },
-      "diremarsh": {"kind": "biome", "name": "Diremarsh", "caption": "Mind your footing", "biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"], "custom_biome": "slf:diremarsh", "accent": "#9CC83C"}
+      "diremarsh": {"kind": "biome", "name": "Diremarsh", "caption": "Mind your footing", "biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"], "custom_biome": "slf:diremarsh", "accent": "#9CC83C"},
+      "grotto": {"kind": "biome", "name": "Forest Grotto", "caption": "Prismatic", "biomes": [], "custom_biome": "slf:grotto", "accent": "#E07CD0"},
+      "hidden_garden": {"kind": "biome", "name": "Hidden Garden", "caption": "The moon never sets", "biomes": [], "custom_biome": "slf:hidden_garden", "accent": "#C8283C"}
     }
   },
 

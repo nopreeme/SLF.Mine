@@ -1,7 +1,7 @@
 {
  "_about": "The land of the first region, Firstia to Thirdrema, top-down. Positions are in units of the owner's map (tools/world_map.json) counted from Firstia: x to the east, z to the south; `scale` is how many blocks a unit is, so the whole land grows or shrinks with one number (towns keep their size). The coast comes from world_map.json. Towns and roads follow the owner's map; the shapes of forest, marsh, water and mountains are a proposal after the maps shown in the anime. After a change: python tools/gen_world.py plan",
  "scale": 8,
- "bounds": [-410, -250, 85, 260],
+ "bounds": [-480, -250, 85, 260],
  "places": {
   "firstia": {
    "name": "Firstia",

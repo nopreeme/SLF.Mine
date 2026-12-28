@@ -9,4 +9,6 @@ execute if score @s slf.area matches 3 if entity @e[type=minecraft:marker,tag=sl
 execute if entity @e[type=minecraft:marker,tag=slf.area.thirdrema,distance=..185] run return 3
 execute if biome ~ ~ ~ #slf:area/rampant_forest run return 4
 execute if biome ~ ~ ~ #slf:area/diremarsh run return 5
+execute if biome ~ ~ ~ #slf:area/grotto run return 6
+execute if biome ~ ~ ~ #slf:area/hidden_garden run return 7
 return 0

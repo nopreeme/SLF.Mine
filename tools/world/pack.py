@@ -25,8 +25,8 @@ def world(piece, out, keep=None):
                 a = S.cmd("gamerule minecraft:" + g); assert "now set to" in a or "already" in a.lower() or g.split()[1] in a, a
             y = L.TOWN + 1; sx, sz = (-8, 14) if piece.people else ((x0 + x1) // 2, (z0 + z1) // 2)
             for q in ("time set noon", "weather clear", "defaultgamemode creative", f"gamemode creative {S.player}", f"tp {S.player} 0.5 {y + 40} 0.5"): S.cmd(q)
-            for x in range(x0, x1, 256):                       # every chunk once, 256 at a time
-                for z in range(z0, z1, 256): q = f"{x} {z} {min(x + 255, x1 - 1)} {min(z + 255, z1 - 1)}"; S.cmd("forceload add " + q); wait(S, x, z, min(x + 255, x1 - 1), min(z + 255, z1 - 1)); S.cmd("forceload remove " + q)
+            for x0, z0, x1, z1 in piece.boxes:                 # every chunk once, 256 at a time
+                for x, z in ((x, z) for x in range(x0, x1, 256) for z in range(z0, z1, 256)): q = f"{x} {z} {min(x + 255, x1 - 1)} {min(z + 255, z1 - 1)}"; S.cmd("forceload add " + q); wait(S, x, z, min(x + 255, x1 - 1), min(z + 255, z1 - 1)); S.cmd("forceload remove " + q)
             if piece.people: people(S, piece)
             print(S.cmd(f"setworldspawn {sx} {y} {sz} 180 0")); S.wait_ticks(20); print(S.cmd("save-all flush")); bad = [l for l in S.read_log().splitlines() if re.search(r"^\[.*(ERROR|WARN)\]", l) and not re.search(r"offline|OFFLINE|SERVER IS|username|hackers|online-mode|moved too|keep up|Ambiguity|yggdrasil", l)]; print("server log:", *(bad[:12] or ["clean"]), sep="\n  ")
         skip = re.compile(r"session\.lock|(^|/)(playerdata|players|stats|advancements)/|_old$")

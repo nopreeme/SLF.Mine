@@ -91,10 +91,10 @@ What V9 asks for. Compass directions follow the map: V9's part 6.6 has Firstia n
   (they are to hum at night), in the far west the Mud Digger's canyon with rocks to stand on. Ore veins on the banks: Gray Ore
   everywhere, Silver away from the track, fossils by the deep pools and far out. Redcaps at night, also at Secondil's western edge.
 - **Thirdrema**: the capital, where Garren hopes for answers. Built on the world map after the anime: a valley between cliffs, one great gate, three tiers. The Upper Tier
-  opens at level 30, the castle and the three exits are shut for now. They follow the map: north to the Grotto and
+  opens at level 30, the castle and the exits to the west and south are shut for now. They follow the map: north to the Grotto and
   Fourfolkshire, west to the Crater Lake and Fivelle, south to the Iron Ruin and Sixenveldt.
-- **Prismatic Forest Grotto**: begun. A brick tunnel leads down from Thirdrema's north gate to the first hall of a cavern forest: giant trunks full of flowers, mushrooms taller than a
-  house, red and pale light in the clefts. The gate stays shut until the way to Fourfolkshire is built.
+- **Prismatic Forest Grotto**: built on the world map, from Thirdrema's north gate (open now) to a shut gate before Fourfolkshire, at half the length of the owner's map. Halls joined by winding aisles: big mushrooms, a pool,
+  the nests of the Empire Bees, one huge tree, webs, and the round lair of the Clown Spider last; loops and dead ends beside the way. No monsters live there yet. The Hidden Garden lies beside it, walled off until its door opens at full moon.
 
 What the manga's own "Strategy Forum" pages (volumes 7 and 14, sent by the owner) say about the towns and beyond:
 
