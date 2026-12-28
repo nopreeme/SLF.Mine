@@ -61,6 +61,7 @@
    "at": [[-290.5, 102.2], [-283.0, 101.2], [-269.7, 109.2], [-257.7, 107.5], [-250.2, 97.8], [-241.7, 99.2], [-239.2, 106.2], [-246.2, 109.4], [-259.6, 119.0], [-271.0, 117.1], [-284.7, 111.9]]
   }
  ],
+ "hills": [{"name": "The wooded ridge west of Firstia, as the anime shows it behind the town", "up": 66, "wide": 120, "at": [[-31, 4], [-32.5, -6], [-31, -14]]}],
  "mountains": [
   {
    "name": "The range goes on to the north coast: no way round the gorge",

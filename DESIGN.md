@@ -129,6 +129,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   is about 5 minutes on foot at base speed, to Thirdrema 10, to Fifticia a bit over an hour. Stats, armour and items make
   it quicker. The world is for a **server**.
 - Firstia has much simpler walls than a castle: low field stone with timber gates.
+- Firstia looks as in the anime's two pictures of it: grey boards, green-grey shingles, sandy streets, a wooded ridge to the west. Boards Lane is that very street.
 - **Rabituza's quests** (Emul, Vysache, Bilac) follow who they are in the series: Emul's magic book and carrots, Vysache's
   Vorpal Soul (beat something 20 levels above you), Bilac's Battlehorn Helm "4A". Each can be taken on its own, in any
   order. The series' own scenarios ("Tour of Rabituza", "Invitation from Rabituza", "Rabituza Defensive") are not built.

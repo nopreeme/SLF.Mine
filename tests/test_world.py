@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 try: import numpy as np
 except ImportError: np = None
-if np is not None: from world import anvil, build, firstia as F, land as L, marsh as M, secondil as D, wilds  # noqa: E402
+if np is not None: from world import anvil, build, firstia as F, land as L, marsh as M, secondil as D, weathered, wilds  # noqa: E402
+if np is not None: from world.canvas import Frame  # noqa: E402
 
 OPEN = ("air", "light", "short_grass", "tall_grass", "poppy", "dandelion", "cornflower", "oxeye_daisy", "azure_bluet", "allium", "fern", "leaf_litter")
 
@@ -70,6 +71,18 @@ class TestWorld(unittest.TestCase):
         """Wherever there is something to stand on inside the wall, the air above it is lit."""
         a = self.p.c.a; names = np.array([n[10:].split("[")[0] for n in self.p.c.names]); inside = F.within(self.p.gx, self.p.gz) > 0; dark = (a[:-1] != 0) & (names[a[:-1]] != "light") & (a[1:] == 0) & inside
         self.assertEqual(int(dark.sum()), 0)
+
+    def test_every_house_can_be_entered(self):
+        """From the square one walks to every door; and no roof model reaches further than the game allows."""
+        c = self.p.c; walk = lambda x, z: all(c.get(x, F.Y + i, z).split("[")[0] in OPEN + ("stone_button", "smooth_stone_slab") for i in (0, 1)); seen = {(0, 8)}; todo = [(0, 8)]
+        while todo:
+            x, z = todo.pop()
+            for q in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)):
+                if q not in seen and walk(*q) and float(F.within(*q)) > 0: seen.add(q); todo.append(q)
+        for x, z, way, w, d, floors, look, more in F.HOUSES:
+            a, _, b = Frame(c, x, 0, z, F.TURN[way]).at(more.get("door", 0), 0, 1); i, _, k = Frame(c, x, 0, z, F.TURN[way]).at(more.get("door", 0), 0, -1); self.assertIn((a, b), seen, f"nobody reaches the door at {x} {z}"); self.assertTrue(walk(i, k), f"something stands behind the door at {x} {z}")
+            m = json.loads((ROOT / "resource_pack/assets/slf/models/town" / f"{weathered.roof_name(*weathered.roof(w, d, floors, look, **more))}.json").read_text(encoding="utf-8"))
+            for e in m["elements"]: self.assertTrue(all(-16 <= v <= 32 for v in e["from"] + e["to"]), f"the roof of the house at {x} {z}")
 
     def test_people_stand_on_the_ground(self):
         for who, x, z, _ in F.PEOPLE:

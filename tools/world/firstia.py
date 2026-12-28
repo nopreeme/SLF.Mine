@@ -6,37 +6,80 @@ import math, random
 
 import numpy as np
 
-from . import houses as B, trees as T, walls
+from . import houses as B, trees as T, walls, weathered as W
 from .canvas import Frame
 from .land import TOWN, noise, rnd, line_distance
 
 Y = TOWN + 1                                                   # where people stand
 WALL = [(-79, -30), (-79, 30), (-56, 58), (-8, 70), (46, 62), (79, 32), (79, -28), (58, -58), (6, -72), (-52, -62)]
 GATES = (-79, 79); WALLS = "simple"                          # "simple": low and plain, timber gates; "castle": high, with towers and gatehouses
-STREETS = [([(-79, 0), (-45, 1), (-14, 0), (14, 0), (46, -1), (79, 0)], 4.2), ([(0, -10), (1, -30), (0, -46)], 2.9), ([(0, 10), (-1, 30), (2, 44)], 2.9), ([(-60, -4), (-58, -28), (-36, -44), (0, -47), (34, -44), (60, -26), (62, 0), (60, 26), (34, 47), (2, 45), (-36, 45), (-60, 26), (-60, 0)], 1.9)]
+STREETS = [([(-79, 0), (-45, 1), (-14, 0), (14, 0), (46, -1), (79, 0)], 4.2), ([(0, -10), (1, -30), (0, -46)], 2.9), ([(0, 10), (-1, 30), (2, 44)], 2.9), ([(0, -46), (34, -44), (60, -26), (62, 0), (60, 26), (34, 47), (2, 45), (-36, 45), (-60, 26), (-60, 0), (-59, -25), (-50, -32)], 1.9),
+           ([(5, -44), (-20, -44.2), (-36, -44), (-43, -39.5), (-47, -34), (-51, -31)], 3.7)]            # Boards Lane: the street of the anime's two pictures (see LANE)
 PLAZA = 15.5
 HOUSES = [
     # the main street, north side, then south side
-    (-68, -7, "s", 9, 9, 2, "stonefoot", dict(rooms="guard", sign=["GUARD"], gable_front=False)), (-49, -6, "s", 9, 9, 1, "brown", dict()), (-37, -7, "s", 9, 11, 2, "plasterfoot", dict(rooms="alchemist", sign=["ALCHEMIST"])), (-25, -6, "s", 9, 9, 1, "shingle", dict(gable_front=False)),
-    (25, -7, "s", 9, 9, 2, "shingle", dict()), (37, -7, "s", 11, 9, 1, "light", dict(gable_front=False, rooms="shop", sign=["WEAPONS"])), (50, -8, "s", 9, 11, 2, "plaster", dict()), (70, -7, "s", 7, 7, 1, "brown", dict()),
-    (-69, 7, "n", 9, 9, 1, "shingle", dict(gable_front=False)), (-49, 8, "n", 9, 11, 2, "brown", dict()), (-37, 7, "n", 9, 9, 1, "light", dict()), (-25, 8, "n", 9, 9, 2, "plaster", dict(gable_front=False)),
-    (26, 7, "n", 9, 11, 2, "brown", dict(rooms="shop", sign=["ARMOUR"])), (53, 6, "n", 7, 9, 1, "shingle", dict()), (70, 7, "n", 7, 7, 1, "light", dict()),
+    (-68, -7, "s", 9, 9, 2, "w_foot", dict(rooms="guard", sign=["GUARD"], gable_front=False)), (-49, -6, "s", 9, 9, 1, "w_boards", dict()), (-37, -7, "s", 9, 11, 2, "w_foot", dict(rooms="alchemist", sign=["ALCHEMIST"])), (-25, -6, "s", 9, 9, 1, "w_clap", dict(gable_front=False)),
+    (25, -7, "s", 9, 9, 2, "w_clap", dict()), (37, -7, "s", 11, 9, 1, "w_clap", dict(gable_front=False, rooms="shop", sign=["WEAPONS"])), (50, -8, "s", 9, 11, 2, "w_boards", dict()), (70, -7, "s", 7, 7, 1, "w_boards", dict()),
+    (-69, 7, "n", 9, 9, 1, "w_clap", dict(gable_front=False)), (-49, 8, "n", 9, 11, 2, "w_boards", dict()), (-37, 7, "n", 9, 9, 1, "w_clap", dict()), (-25, 8, "n", 9, 9, 2, "w_boards", dict(gable_front=False)),
+    (26, 7, "n", 9, 11, 2, "w_boards", dict(rooms="shop", sign=["ARMOUR"])), (53, 6, "n", 7, 9, 1, "w_clap", dict()), (70, 7, "n", 7, 7, 1, "w_clap", dict()),
     # round the square
-    (-14, -20, "s", 15, 13, 2, "stonefoot", dict(rooms="inn", sign=["INN"], gable_front=False)), (14, -20, "s", 15, 13, 2, "plasterfoot", dict(rooms="hall", sign=["TOWN HALL"])), (-13, 20, "n", 13, 11, 2, "brown", dict(rooms="shop", sign=["ITEM"])), (13, 20, "n", 13, 11, 1, "stonefoot", dict(rooms="shop", sign=["TUTORIAL"], gable_front=False)),
+    (-14, -20, "s", 15, 13, 2, "w_foot", dict(rooms="inn", sign=["INN"], gable_front=False)), (14, -20, "s", 15, 13, 2, "w_foot", dict(rooms="hall", sign=["TOWN HALL"])), (-13, 20, "n", 13, 11, 2, "w_boards", dict(rooms="shop", sign=["BOOKS"])), (13, 20, "n", 13, 11, 1, "w_foot", dict(rooms="shop", sign=["TUTORIAL"], gable_front=False)),
     # the lanes along the wall
-    (-46, -44, "e", 9, 9, 1, "brown", dict()), (-23, -53, "s", 9, 7, 1, "shingle", dict(gable_front=False)), (-28, -36, "n", 9, 9, 1, "light", dict()), (29, -36, "n", 9, 9, 1, "brown", dict()), (20, -53, "s", 9, 7, 1, "light", dict(gable_front=False)), (38, -50, "s", 9, 9, 2, "stonefoot", dict()),
-    (67, -22, "w", 9, 7, 1, "shingle", dict(gable_front=False)), (67, 20, "w", 9, 7, 1, "brown", dict(gable_front=False)), (-26, 38, "s", 9, 9, 1, "plaster", dict()), (30, 38, "s", 9, 9, 1, "shingle", dict()), (-20, 51, "n", 9, 9, 1, "brown", dict()), (24, 53, "n", 9, 9, 1, "light", dict()), (-44, 50, "n", 9, 7, 1, "shingle", dict(gable_front=False)),
-    (-67, -23, "e", 9, 7, 1, "light", dict(gable_front=False)), (-67, 23, "e", 9, 7, 1, "brown", dict(gable_front=False)),
+    (29, -36, "n", 9, 9, 1, "w_boards", dict()), (20, -53, "s", 9, 7, 1, "w_clap", dict(gable_front=False)), (38, -50, "s", 9, 9, 2, "w_foot", dict()),
+    (67, -22, "w", 9, 7, 1, "w_clap", dict(gable_front=False)), (67, 20, "w", 9, 7, 1, "w_boards", dict(gable_front=False)), (-26, 38, "s", 9, 9, 1, "w_boards", dict()), (30, 38, "s", 9, 9, 1, "w_clap", dict()), (-20, 51, "n", 9, 9, 1, "w_boards", dict()), (24, 53, "n", 9, 9, 1, "w_clap", dict()), (-44, 50, "n", 9, 7, 1, "w_clap", dict(gable_front=False)),
+    (-67, -23, "e", 9, 7, 1, "w_clap", dict(gable_front=False)), (-67, 23, "e", 9, 7, 1, "w_boards", dict(gable_front=False)),
+    # Boards Lane, as the anime shows it from the flat stone at LANE, looking west; on the left ...
+    (-12, -39, "n", 7, 5, 1, "w_clap", dict(gable_front=False, door=-2, front=[1], side=[], dormers=[0, 2], shut=[1], arch=True, low=1, chimney=False, rooms="nook", porch=False, out=False)),
+    (-21, -39, "n", 9, 5, 2, "w_boards", dict(gable_front=False, low=1, front=[-3, 3], side=[], dormers=[], shut=[], chimney=False, rooms="loft", porch=False, out=False, lamp=-1)),
+    (-32, -39, "n", 9, 5, 1, "w_clap", dict(gable_front=False, door=-3, front=[0, 2], side=[], dormers=[], shut=[], low=1, chimney=False, rooms="nook", porch=False, out=False, icon=(-4, 3, "sign_oval"))),
+    # ... and on the right: the ITEM shop, the house behind it, the barn; and the house at the end
+    (-19, -53, "e", 7, 7, 1, "w_clap", dict(front=[-2, 2], side=[-1, -3, -5], low=1, attic=1, shut=[], chimney=False, rooms="counter", sign=["ITEM"], out=False)),
+    (-31, -50, "s", 7, 5, 1, "w_boards", dict(gable_front=False, front=[2], side=[], door=-1, dormers=[1], low=1, shut=[], chimney=False, rooms="nook", porch=False, out=False)),
+    (-45, -49, "e", 7, 7, 1, "w_boards", dict(barn=True, low=1, front=[], side=[], shut=[], chimney=False, rooms="barn", porch=False, out=False)),
+    (-55, -42, "e", 7, 5, 1, "w_clap", dict(front=[-2, 2], side=[-2], low=1, attic=1, shut=[], chimney=False, rooms="nook", porch=False, out=False)),
 ]
+LANE = (2, -44)                                                # the flat stone: stand on it, look west, field of view 40
 STALLS = [(-7, -10, "s", "red", ("melon", "pumpkin", "red_candle[candles=4]"), ["FRUIT"]), (7, -10, "s", "yellow", ("cake", "hay_block[axis=y]", "cake"), ["BREAD"]), (-11, -4, "e", "green", ("potted_oak_sapling", "potted_fern", "potted_blue_orchid"), ["HERBS"]), (11, 4, "w", "blue", ("decorated_pot[facing=south]", "lantern", "flower_pot"), ["POTIONS"]), (-7, 10, "n", "orange", ("lectern[facing=south]", "bookshelf", "candle[candles=2]"), ["SKILLS"]), (7, 10, "n", "purple", ("flower_pot", "amethyst_cluster[facing=up]", "gold_block"), ["ACCESSORIES"]),
           (-57, 8, "n", "red", ("pumpkin", "melon", "hay_block[axis=y]"), ["PRODUCE"]), (58, -7, "s", "green", ("potted_red_tulip", "potted_allium", "potted_cornflower"), ["FLOWERS"]), (61, 7, "n", "yellow", ("dried_kelp_block", "barrel[facing=up]", "cake"), ["RATIONS"]), (-59, -8, "s", "blue", ("barrel[facing=up]", "flower_pot", "candle[candles=3]"), ["TOOLS"])]
 FIELDS = [(98, -62, 152, -30, "wheat"), (98, 24, 140, 58, "wheat"), (146, 26, 180, 56, "carrots"), (100, 66, 140, 96, "potatoes"), (28, 88, 74, 118, "wheat"), (-30, 92, 16, 116, "beetroots"), (172, -70, 206, -40, "wheat"), (24, -118, 66, -92, "carrots")]
-FARM = [(120, -16, "s", 11, 9, 1, "brown", dict(gable_front=False)), (160, -26, "s", 13, 11, 1, "shingle", dict(rooms="barn", chimney=False)), (152, 74, "w", 9, 9, 1, "light", dict())]
+FARM = [(120, -16, "s", 11, 9, 1, "w_boards", dict(gable_front=False)), (160, -26, "s", 13, 11, 1, "w_clap", dict(rooms="barn", chimney=False)), (152, 74, "w", 9, 9, 1, "w_clap", dict())]
 MILL = (118, -88); TURN = {"s": 0, "w": 1, "n": 2, "e": 3}
 PEOPLE = [                                                     # who (slf:npc/body/<who>), x, z, the way they look
     ("elder", 9, -17, "s"), ("alchemist", -34, -5, "s"), ("guard_captain", -65, -5, "s"), ("farmer", 116, -13, "s"), ("town_guard", -74, -3, "e"), ("town_guard", -86, 5, "w"), ("town_guard", -86, -5, "w"), ("town_guard", 86, 5, "e"), ("town_guard", 86, -5, "e"),
     ("merchant", -7, -11, "s"), ("merchant", 7, -11, "s"), ("merchant", -12, -4, "e"), ("merchant", 12, 4, "w"), ("adventurer", -7, 11, "n"), ("merchant", 7, 11, "n"), ("merchant", -57, 9, "n"), ("merchant", 58, -8, "s"), ("merchant", 61, 8, "n"), ("merchant", -59, -9, "s"),
-    ("townsman", -22, 2, "e"), ("townswoman", -20, 2, "w"), ("adventurer", 4, -5, "w"), ("child", -4, 5, "n"), ("child", -2, 6, "w"), ("townswoman", 33, 3, "n"), ("townsman", 44, -3, "s"), ("adventurer", -43, 3, "w"), ("townswoman", 2, 32, "n"), ("townsman", -2, -34, "s"), ("adventurer", 4, 17, "n")]
+    ("townsman", -22, 2, "e"), ("townswoman", -20, 2, "w"), ("adventurer", 4, -5, "w"), ("child", -4, 5, "n"), ("child", -2, 6, "w"), ("townswoman", 33, 3, "n"), ("townsman", 44, -3, "s"), ("adventurer", -43, 3, "w"), ("townswoman", 2, 32, "n"), ("townsman", -2, -34, "s"), ("adventurer", 4, 17, "n"),
+    # Boards Lane, as in the anime's evening picture
+    ("townswoman", -13, -42, "s"), ("adventurer", -11, -43, "e"), ("townsman", -18, -42, "e"), ("townsman", -31, -44, "w"), ("adventurer", -31, -46, "s"), ("townswoman", -11, -48, "w"), ("townsman", -13, -51, "s")]
+
+
+def lane(p):
+    """What stands along Boards Lane: `d` blocks from the flat stone, `s` to the right of the middle of the street."""
+    c = p.c; x0, z0 = LANE; at = lambda d, s: (x0 - d, z0 - s); left = lambda d, s, turn=2: Frame(c, x0 - d, Y, z0 - s, turn); r = random.Random(12)
+    c.set(x0, Y, z0, "smooth_stone_slab[type=bottom]")
+    # the left side: a board fence with a hedge behind it, the notice, the jar, the fruit, a slate, a crate
+    for s in range(-8, -4): x, z = at(9, s); c.set(x, Y, z, "dark_oak_trapdoor[facing=east,open=true,half=bottom]"); x, z = at(10, s); c.set(x, Y, z, "oak_leaves[persistent=true]"); c.set(x, Y + 1, z, "moss_carpet")
+    W.prop(left(10, -5, 3), 0, 2, 0, "notice_big"); W.put(left(11, -4), 0, 0, 0, "clay_jar", 1.1)
+    for d, what in ((14, "red"), (15, "gold"), (16, "red")): W.put(left(d, -4), 0, 0, 0, f"fruit_{what}")
+    W.put(left(18, -4, 3), 0, 0, 0, "a_board"); x, z = at(28, -4); c.set(x, Y, z, "barrel[facing=up]")
+    # the right side: rails along the street, the barrels and a stool by the shop, its notice
+    for d in (12, 13, 14, 15, 16, 17): x, z = at(d, 5); c.set(x, Y, z, "spruce_fence")
+    for s in range(5, 10): x, z = at(8, s); c.set(x, Y, z, "spruce_fence")
+    for d in (23, 25): x, z = at(d, 5); c.set(x, Y, z, "barrel[facing=up]")
+    W.put(left(21, 5), 0, 0, 0, "stool"); W.put(left(19, 11, 3), 0, 0, 0, "notice_post"); x, z = at(20, 12); c.set(x, Y, z, "spruce_fence"); x, z = at(20, 13); c.set(x, Y, z, "spruce_fence")
+    # chimneys
+    for d, s, y0, y1 in ((22, -8, 7, 9), (24, 8, 6, 7), (60, -2, 5, 8)): x, z = at(d, s); c.fill(x, Y + y0, z, x, Y + y1, z, "bricks"); c.set(x, Y + y1 + 1, z, "brick_slab[type=bottom]")
+    # trees and bushes behind, grass and stones at the edges
+    for d, s, kind in ((19, 15, "pine"), (23, 17, "pine"), (29, 14, "oak"), (35, 14, "oak"), (39, 13, "pine"), (45, 11, "oak"), (15, 13, "pine")):
+        x, z = at(d, s)
+        if kind == "pine": T.pine(c, x, Y, z, r)
+        else: T.broad(c, x, Y, z, r, 0)
+    for d, s in ((7, 7), (6, 9), (17, 13), (43, 3), (54, 4)): x, z = at(d, s); T.blob(c, x, Y, z, 1.4, 1.2, "azalea_leaves", r.randrange(1 << 30))
+    for d in range(6, 56):
+        for s in (-6, -5, -4, -3, 3, 4, 5, 6):
+            x, z = at(d, s); under, here = c.get(x, Y - 1, z), c.get(x, Y, z)
+            if 10 < d < 20 and -6 < s < -3: continue
+            if here == "air" and under.startswith("grass_block") and r.random() < (0.35 if s == -4 and d < 20 else 0.55): c.set(x, Y, z, "short_grass")
+            elif here == "air" and under.startswith("waxed") and r.random() < 0.025: c.set(x, Y, z, "stone_button[face=floor,facing=north,powered=false]")
 
 
 def footprint(x, z, way, w, d, more=1):
@@ -73,8 +116,8 @@ def shape(p):
 def ground(p):
     """Streets and the square, painted on the grass."""
     for pts, w in STREETS:
-        x0, z0, x1, z1 = min(a for a, _ in pts) - 6, min(b for _, b in pts) - 6, max(a for a, _ in pts) + 6, max(b for _, b in pts) + 6; (i0, k0), (i1, k1) = p.ix(x0, z0), p.ix(x1, z1); s = np.s_[k0:k1, i0:i1]; d = line_distance(p.gx[s], p.gz[s], pts) + 0.9 * noise(p.gx[s], p.gz[s], 5, 31); p.paint(s, d < w, (("coarse_dirt", 24), ("dirt_path", 60), ("packed_mud", 16)), 32)
-    (i0, k0), (i1, k1) = p.ix(-20, -20), p.ix(20, 20); s = np.s_[k0:k1, i0:i1]; d = np.hypot(p.gx[s], p.gz[s]) + 0.8 * noise(p.gx[s], p.gz[s], 4, 33); p.paint(s, d < PLAZA, (("coarse_dirt", 12), ("dirt_path", 42), ("andesite", 14), ("stone_bricks", 20), ("cobblestone", 12)), 34); p.paint(s, d < 5.2, (("stone_bricks", 60), ("cobblestone", 25), ("mossy_stone_bricks", 15)), 35)
+        x0, z0, x1, z1 = min(a for a, _ in pts) - 6, min(b for _, b in pts) - 6, max(a for a, _ in pts) + 6, max(b for _, b in pts) + 6; (i0, k0), (i1, k1) = p.ix(x0, z0), p.ix(x1, z1); s = np.s_[k0:k1, i0:i1]; d = line_distance(p.gx[s], p.gz[s], pts) + 0.9 * noise(p.gx[s], p.gz[s], 5, 31); p.paint(s, d < w, ((W.EARTH, 1),), 32)
+    (i0, k0), (i1, k1) = p.ix(-20, -20), p.ix(20, 20); s = np.s_[k0:k1, i0:i1]; d = np.hypot(p.gx[s], p.gz[s]) + 0.8 * noise(p.gx[s], p.gz[s], 4, 33); p.paint(s, d < PLAZA, ((W.EARTH, 54), ("andesite", 14), ("stone_bricks", 20), ("cobblestone", 12)), 34); p.paint(s, d < 5.2, (("stone_bricks", 60), ("cobblestone", 25), ("mossy_stone_bricks", 15)), 35)
 
 
 def field(p, x0, z0, x1, z1, crop):
@@ -95,6 +138,7 @@ def build(p):
     for i, (x, z, way, colour, goods, sign) in enumerate(STALLS): B.stall(Frame(c, x, Y, z, TURN[way]), colour, goods, i, sign)
     B.well(Frame(c, 0, Y, 0)); B.chapel(Frame(c, 0, Y, -49)); B.smithy(Frame(c, 43, Y, 11, 2)); B.windmill(Frame(c, MILL[0], int(p.h[p.ix(*MILL)[::-1]]) + 1, MILL[1]))
     for f in FIELDS: field(p, *f)
+    lane(p)
     for x, z in ((-70, 4), (-43, -5), (-31, 6), (-19, -6), (19, 6), (31, -6), (44, -6), (64, -5), (-5, -22), (5, -32), (-5, 26), (4, 37), (-55, -30), (40, -40), (-40, 41), (44, 40), (58, 20), (57, -20), (-100, 7), (-100, -7), (98, 6)): i, k = p.ix(x, z); B.lamp(Frame(c, x, int(p.h[k, i]) + 1, z))
     B.cart(Frame(c, 32, Y, 5, 1)); B.cart(Frame(c, -31, Y, 3, 3)); B.cart(Frame(c, 142, int(p.h[p.ix(142, -14)[::-1]]) + 1, -14, 0))
     r = random.Random(5)
@@ -103,6 +147,7 @@ def build(p):
     for x in range(-9, 10): c.set(x, Y, 54, "spruce_fence")
     for x in (-9, 9): c.fill(x, Y, 47, x, Y, 54, "spruce_fence")
     for x, z in ((-7, 48), (7, 48)): c.set(x, Y, z, "spruce_fence"); c.set(x, Y + 1, z, "hay_block[axis=y]"); c.set(x, Y + 2, z, "carved_pumpkin[facing=north]")
-    for x, z in ((-15, -39), (15, -41), (-46, 34), (46, 32), (-47, -24), (48, -29), (-16, 36), (17, 38), (-66, 38), (66, 36), (-38, 28), (38, 25)):  # trees in the yards
+    for x, z in ((15, -41), (-46, 34), (46, 32), (-47, -24), (48, -29), (-16, 36), (17, 38), (-66, 38), (66, 36), (-38, 28), (38, 25)):  # trees in the yards
         i, k = p.ix(x, z)
         if p.free[k, i]: T.broad(c, x, Y, z, r, 0) if r.random() < 0.7 else T.pine(c, x, Y, z, r)
+    p.displays += c.props

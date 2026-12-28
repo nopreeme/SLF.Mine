@@ -674,6 +674,8 @@ Thirty-eight blocks of our own, which you place and break like any other. Ordina
 Blue Tiles, both with stairs and slab; exposed copper is Tan Cliff Rock, weathered copper Pale Cliff Rock.
 For the Grotto: oxidized copper and the plain, exposed and weathered chiseled ones are blossom bark (violet, teal, pink, golden), oxidized chiseled is Pink Mushroom Cap,
 the exposed and weathered grates are Red and Pale Cleft Light.
+For Firstia: the plain copper block is Weathered Clapboard, the plain grate a Small Lattice Window; the bulbs are Weathered Boards (plain), the halves of a Lattice Window
+(exposed below, weathered above) and Trodden Earth (oxidized); the weathered door is the Weathered Door.
 
 | For | `<block>` |
 |---|---|

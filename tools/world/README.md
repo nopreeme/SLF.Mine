@@ -31,9 +31,12 @@ Inside the walls of Firstia, Secondil and Thirdrema no monsters appear: `build.p
 ## Changing it
 
 - **Bigger or smaller land:** `scale` in `plan.json` (blocks to a map unit; 8 is decided, see DESIGN.md). Towns keep their size.
-- **Moving things:** `places`, `roads`, `forests`, `mountains`, `marsh`, `lakes`, `rivers` are lists of corners in map units: x east, z south, Firstia at 0,0.
+- **Moving things:** `places`, `roads`, `forests`, `mountains`, `hills` (wooded, never on a road), `marsh`, `lakes`, `rivers` are lists of corners in map units: x east, z south, Firstia at 0,0.
 - **Firstia:** `firstia.py` lists every house, stall, field, street and person by position. `python -m unittest tests/test_world.py` says when two of them
   stand in each other, or when the wall has a hole.
+- **The anime's street:** Boards Lane, west of the chapel. Stand on the flat stone at 2 72 -44, look west (`/tp @s 2.5 72.5 -43.5 90 -1`), field of view 40.
+  `lane` in `firstia.py` places what stands along it, by distance from the stone. Its houses and all the others in town are dressed by `weathered.py`; the smooth roofs are one
+  model a house, made by `../gen_town.py` from the list of houses: **run it after changing a house's size.**
 - **Firstia's wall:** `WALLS` in `firstia.py`: `simple` (low field stone, timber gates) or `castle` (high, with towers and gatehouses; `walls.py`).
 - **The Diremarsh:** `marsh.py`, and in `land.py` the mud, pools and banks (`F["bank"]` above 0 is rock). `horns()` lists every horn of rock, `veins()` every ore vein
   (its kind and block); the veins themselves are the pack's (`slf:ore/place/<kind>`), and a pack without them gets a map without. `ARENA`, `DIG`, `CAMP` and `POOLS` are

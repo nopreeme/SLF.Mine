@@ -3,7 +3,7 @@ x to the east, y 0 is where people stand, z = 0 is the front wall, the house lie
 from __future__ import annotations
 import random
 
-from . import townhouse
+from . import townhouse, weathered
 
 WOODS = {                                                      # wall boards, posts and beams, roof, ground floor
     "brown": ("spruce_planks", "dark_oak_log", "dark_oak", "spruce_planks"), "shingle": ("spruce_planks", "stripped_dark_oak_log", "spruce", "spruce_planks"), "light": ("oak_planks", "spruce_log", "dark_oak", "oak_planks"),
@@ -15,6 +15,7 @@ for _look, _tiles in (("cream", "t_orange"), ("red", "t_orange"), ("rose", "t_or
     _wall = townhouse.STYLES[f"t_{_look}"][0]; WOODS[f"t_{_look}"] = (_wall, "stripped_dark_oak_log", _tiles, _wall)                     # Thirdrema: the fronts are townhouse.py's
 TILES = {"orange": ("slf:orange_roof_tiles", "acacia"), "red": ("slf:red_roof_tiles", "mangrove"), "blue": ("lapis_block", "deepslate_tile"),
          "t_orange": ("waxed_exposed_cut_copper",) * 2, "t_blue": ("waxed_weathered_cut_copper",) * 2, "t_red": ("slf:red_roof_tiles", "mangrove")}            # roofs of whole blocks, and the slabs that go with them
+WOODS.update(weathered.LOOKS)                                  # Firstia: weathered boards
 FLOWERS = ("potted_poppy", "potted_dandelion", "potted_cornflower", "potted_red_tulip", "potted_oxeye_daisy", "potted_allium")
 STONES = (("stone_bricks", 45), ("cobblestone", 20), ("andesite", 10), ("cracked_stone_bricks", 12), ("mossy_stone_bricks", 8), ("mossy_cobblestone", 5))
 
@@ -23,16 +24,18 @@ def pick(r, table): return r.choices([a for a, _ in table], [b for _, b in table
 def log(name, axis): return f"{name}[axis={axis}]"
 
 
-def roof(f, half, v0, v1, y, wood, gable, along, window=True):
-    """A steep roof over walls at u = -half..half whose tops are at y; the ridge runs along v0..v1 (local z, or x if `along` is "x")."""
+def roof(f, half, v0, v1, y, wood, gable, along, window=True, bare=False):
+    """A steep roof over walls at u = -half..half whose tops are at y; the ridge runs along v0..v1 (local z, or x if `along` is "x").
+    `bare`: nothing overhangs, as a model with the eaves will lie over it."""
     P = (lambda u, h, v, s: f.set(u, h, v, s)) if along == "z" else (lambda u, h, v, s: f.set(v, h, u, s)); hi, lo = ("west", "east") if along == "z" else ("north", "south")
     city = wood.startswith("t_"); whole, wood = TILES.get(wood, (None, wood)); whole = None if city else whole          # (in Thirdrema stairs, so that the slope is even)
-    for i in range(half + 1):
-        for v in range(v0 - 1, v1 + 2): P(half + 1 - i, y + i, v, whole or f"{wood}_stairs[facing={hi}]"); P(-(half + 1 - i), y + i, v, whole or f"{wood}_stairs[facing={lo}]")
+    o = 0 if bare else 1
+    for i in range(1 - o, half + 1):
+        for v in range(v0 - o, v1 + 1 + o): P(half + 1 - i, y + i, v, whole or f"{wood}_stairs[facing={hi}]"); P(-(half + 1 - i), y + i, v, whole or f"{wood}_stairs[facing={lo}]")
         if i:
             for u in range(-(half - i), half - i + 1):
                 for v in (v0, v1): P(u, y + i, v, gable)
-    for v in range(v0 - 1, v1 + 2): P(0, y + half + 1, v, f"{wood}_slab[type=bottom]")
+    for v in range(v0 - o, v1 + 1 + o): P(0, y + half + 1, v, f"{wood}_slab[type=bottom]")
     if window and half >= 3:
         for v in (v0, v1): P(0, y + 2, v, "glass_pane")
 
@@ -66,10 +69,11 @@ def openings(f, h, b, d, floors, top, tiles, post, gable_front, door, r):
         window(f, 0, y, b, 2, r, box=False)
 
 
-def cottage(f, w, d, floors=1, look="brown", gable_front=True, seed=0, sign=None, chimney=True, rooms="home", door=0):
-    """A house w wide and d deep (both odd). `sign`: words on the board over the street."""
-    assert w % 2 and d % 2; r = random.Random(seed); wall, post, tiles, foot = WOODS[look]; h, b = w // 2, 1 - d; top = 3 + 4 * (floors - 1); city = look.startswith("t_")
-    f.fill(-h - 1, 0, 1, h + 1, top + 12, b - 1, "air"); f.fill(-h, -2, 0, h, -2, b, "cobblestone"); f.fill(-h, -1, 0, h, -1, b, "spruce_planks" if look != "light" else "oak_planks")
+def cottage(f, w, d, floors=1, look="brown", gable_front=True, seed=0, sign=None, chimney=True, rooms="home", door=0, low=0, barn=False, **dress):
+    """A house w wide and d deep (both odd). `sign`: words on the board over the street. `low`: how much lower the upper floor is
+    (its people walk under the roof). `barn`: a broken roof. `dress`: for weathered.dress."""
+    assert w % 2 and d % 2; r = random.Random(seed); wall, post, tiles, foot = WOODS[look]; h, b = w // 2, 1 - d; top = 3 + 4 * (floors - 1) - low; city = look.startswith("t_"); old = look.startswith("w_")
+    f.fill(-h - 1, 0, 1, h + 1, top + 12, b - 1, "air"); f.fill(-h, -2, 0, h, -2, b, "cobblestone"); f.fill(-h, -1, 0, h, -1, b, "spruce_planks")
     for n in range(floors):
         y = 4 * n; m = foot if n == 0 else wall; ceiling = y + 3
         for x in range(-h, h + 1):
@@ -83,10 +87,13 @@ def cottage(f, w, d, floors=1, look="brown", gable_front=True, seed=0, sign=None
         if "plaster" in wall and "timbered" not in wall and (n or foot == wall) and not city:          # half-timbering
             for x in range(-h, h + 1, max(2, h)):
                 for z in (0, b): f.fill(x, y + (n == 0), z, x, y + 2, z, log(post, "y"))
-    if gable_front: roof(f, h, b, 0, top, tiles, wall, "z")
+    if low: f.fill(-h - 1, top + 2, 1, h + 1, top + 6, b - 1, "air")
+    if barn: weathered.gambrel(f, h, b, 0, top, wall)
+    elif gable_front: roof(f, h, b, 0, top, tiles, wall, "z", not old, old)
     else:
-        g = f.sub(0, 0, b // 2); roof(g, d // 2, -h, h, top, tiles, wall, "x")
-    if city: townhouse.dress(f, w, d, floors, look, gable_front, door, rooms, sign, seed, top, TILES.get(tiles, (tiles, tiles)))
+        g = f.sub(0, 0, b // 2); roof(g, d // 2, -h, h, top, tiles, wall, "x", not old, old)
+    if old: weathered.dress(f, w, d, floors, look, gable_front, door, rooms, sign, seed, top, barn=barn, low=low, **dress)
+    elif city: townhouse.dress(f, w, d, floors, look, gable_front, door, rooms, sign, seed, top, TILES.get(tiles, (tiles, tiles)))
     else: openings(f, h, b, d, floors, top, tiles, post, gable_front, door, r)
     # ---- inside
     if chimney:
@@ -95,7 +102,7 @@ def cottage(f, w, d, floors=1, look="brown", gable_front=True, seed=0, sign=None
         for y in range(0, 4 * (floors - 1)): f.set(-h + 1, y, b + 1, "ladder[facing=south]")
     for n in range(floors): f.set(0, 4 * n + 2, b // 2, "lantern[hanging=true]")
     furnish(f, h, b, floors, rooms, r)
-    if sign: f.set(door - 2 if door - 2 > -h else door + 2, 1 if city else 2, 1, "spruce_wall_hanging_sign[facing=east]", ["", *sign])
+    if sign and not old: f.set(door - 2 if door - 2 > -h else door + 2, 1 if city else 2, 1, "spruce_wall_hanging_sign[facing=east]", ["", *sign])
     return peak + 1 if chimney else top + h + 2
 
 
@@ -146,6 +153,7 @@ def furnish(f, h, b, floors, rooms, r):
     elif rooms == "guard":
         for x in range(-h + 2, h - 1, 2): bed(f, x, up, b + 1, "gray")
         f.set(h - 1, 0, -1, "barrel[facing=up]"); f.set(h - 1, 0, -2, "target"); table(f, 0, 0, mid + 1, r); f.set(-h + 1, 0, -1, "grindstone[face=floor,facing=east]")
+    elif rooms in ("nook", "loft", "counter"): weathered.furnish(f, h, b, rooms, r)
     elif rooms == "barn":
         for x in range(-h + 1, h, 2): f.fill(x, 0, b + 1, x, r.randint(0, 2), b + 2, "hay_block[axis=x]")
         f.set(h - 1, 0, -1, "composter"); f.set(-h + 1, 0, -1, "barrel[facing=up]")

@@ -98,6 +98,8 @@ class Land:
         F["gorge"] = np.min([v for v, q in zip(r, self.plan["rivers"]) if "gorge" in q] or [np.full(x.shape, 1e4)], axis=0); rim = max([q.get("gorge", 0) for q in self.plan["rivers"]])
         h = TOWN + 2.5 * noise(x, z, 170, 4, 2) + noise(x, z, 45, 5); rough = smooth(F["forest"] / 160)
         h = h + rough * (4 + 8 * noise(x, z, 120, 6, 3)) + 13 * smooth(F["forest"] / 420) * smooth((-x - 60 * blocks) / (60 * blocks))                 # the forest climbs towards the gorge
+        for q in self.plan.get("hills", ()):                   # wooded hills: round-backed ridges, never on a road
+            d = line_distance(x, z, [(a * blocks, b * blocks) for a, b in q["at"]]) + 22 * noise(x, z, 90, 21, 3); h = h + q["up"] * smooth(1 - d / q["wide"]) * smooth((F["road"] - 22) / 60)
         m = np.zeros_like(h)
         for i, q in enumerate(self.plan["mountains"]):
             d = self.at(self.inside("mountains", i, q["at"]), wx, wz); m = np.maximum(m, q["peak"] * np.clip(d / (105 * s), 0, 1) ** 0.75 * (0.38 + 0.95 * (1 - np.abs(noise(x, z, 95 * s, 7, 4))) ** 2.2) + 10 * smooth((d + 30 * s) / (45 * s)))

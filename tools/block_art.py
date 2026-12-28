@@ -212,6 +212,50 @@ def street(seed):
     return out
 
 
+WEATHERED = pal("#5b5243", "#786d5a", "#91856f", "#a59a84", "#b9af9a"); MUNTIN = pal("#6a6354", "#8a8270", "#cfc9b2", "#e6e1cc", "#f4f0de"); DIM = pal("#33424f", "#43566a", "#546b80", "#6c8598", "#93a9b6"); SANDY = pal("#8d7b60", "#ad9b7e", "#c2b195", "#d0c1a6", "#dfd3bb")
+
+
+def clapboard(p, seed=1):
+    """Firstia's walls: weathered boards laid over one another, eight pixels each, with a butt joint here and there."""
+    x, y = grid(); r = np.random.default_rng(seed + 90); u = y % 8; k = np.array([3.4, 2.7, 2.4, 2.3, 2.2, 2, 1.5, 0])[u] + np.array([0.1, -0.35, 0.3, -0.1])[y // 8]
+    for i in range(4):
+        for _ in range(3): a, b, c = r.integers(0, 24), r.integers(5, 14), r.integers(2, 6); k[8 * i + c, a:a + b] -= 0.8
+        if i % 2 == seed % 2: j = r.integers(4, 28); k[8 * i:8 * i + 7, j] = 0.6
+    return paint(p, k)
+
+
+def upright_boards(p, seed=1): return np.transpose(clapboard(p, seed + 3), (1, 0, 2))[:, ::-1]
+def lattice(wall, row):
+    """A window with pale bars, two panes wide: the lower half, the upper half, or a small one by itself (row 0, 1, 2)."""
+    x, y = grid(); Y = y + {0: N, 1: 0, 2: 0}[row]; end = N if row == 2 else 2 * N; out = paint(DIM, 2.2 - (x + Y) / 40 + ((x + Y) % 23 < 5) * 1.0); bars = (15, 16)
+    for q in (range(7, end - 6, 9) if row == 2 else (14, 24, 34, 44)): m = np.abs(Y - q - (row == 2) * 0) < 1; out[m] = MUNTIN[3]
+    out[(x == bars[0]) | (x == bars[1])] = MUNTIN[3]; side = np.minimum(np.minimum(x, 31 - x), np.minimum(Y, end - 1 - Y))
+    out[side == 5] = MUNTIN[1]; out[side == 4] = MUNTIN[4]; out[side == 3] = MUNTIN[2]; m = side < 3; out[m] = paint(wall, np.where(side == 0, 0, np.where(side == 2, 1, 2.6)))[m]; return out
+
+SHINGLE = pal("#303a34", "#404c45", "#515e55", "#647166", "#7b877b")
+
+
+def shingles(p, seed=1):
+    """Wooden shingles: four courses, each board a little lighter or darker, with a shadow under every course."""
+    r = np.random.default_rng(seed + 50); k = np.zeros((N, N))
+    for row in range(4):
+        i = -(row * 3) % 7 - 7
+        while i < N:
+            w = r.integers(4, 8); v = r.uniform(1.5, 3.1)
+            for j in range(max(i, 0), min(i + w, N)): k[8 * row:8 * row + 8, j] = v; k[8 * row + 1:8 * row + 8, j] -= 1.1 * (j == i)
+            i += w
+        k[8 * row] -= 1.2; k[8 * row + 7] += 0.5
+    return paint(p, k)
+
+
+def trodden(p, seed=1):
+    """A sandy street, walked bare: flat patches, a few darker scuffs."""
+    r = np.random.default_rng(seed + 60); k = patches(seed + 60, 7, (6, 14), (2, 4), 2.6, 0.7)
+    for _ in range(5): a, b, w = r.integers(N), r.integers(N), r.integers(3, 8); k[b, (a + np.arange(w)) % N] = 1.2
+    for _ in range(3): k[r.integers(N), r.integers(N)] = 0.3
+    return paint(p, k)
+
+
 ART = {
     "oak_window_low": lambda s: pane(FRAME, False), "oak_window_high": lambda s: pane(FRAME, True), "white_window_low": lambda s: pane(CHALK, False), "white_window_high": lambda s: pane(CHALK, True), "green_shutters": lambda s: shutters(GREEN), "plum_shutters": lambda s: shutters(PLUM),
     "sage_plaster": lambda s: plaster(SAGE, s + 11), "ochre_plaster": lambda s: plaster(OCHRE, s + 21), "grey_plaster": lambda s: plaster(GREY, s + 31), "rose_plaster": lambda s: plaster(ROSE, s + 41),
