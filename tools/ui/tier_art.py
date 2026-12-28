@@ -39,6 +39,9 @@ ICONS = {
     "lightning": (["....YYY.", "...YYY..", "..YYY...", ".YYYYYY.", "...YYY..", "..YYY...", ".YY.....", "Y......."], {"Y": "#FFDC3C"}),
     "shield": (["SSSSSSSS", "SLLLLLLS", "SLLGGLLS", "SLGGGGLS", ".SLGGLS.", ".SLLLLS.", "..SLLS..", "...SS..."],
                {"S": "#506487", "L": "#AABEDC", "G": "#FFD250"}),
+    "star": (["...YY...", "...YY...", "YYYYYYYY", ".YYYYYY.", "..YYYY..", ".YY..YY.", "YY....YY", "........"], {"Y": "#FFD746"}),
+    "gem": (["..CCCC..", ".CLCCCC.", "CLCCCCCC", "CCCCCCCC", ".CCCCCC.", "..CCCC..", "...CC...", "........"], {"C": "#50DCE6", "L": "#DCFFFF"}),
+    "anvil": (["........", "LLLLLLLL", "SSLLLLSS", "..SLLS..", "...SS...", "..SLLS..", ".SLLLLS.", ".SSSSSS."], {"S": "#6E7387", "L": "#C8CDDC"}),      # ours
 }
 
 

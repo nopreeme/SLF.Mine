@@ -604,7 +604,16 @@ frame, a badge and a name colour. Under the badge it says **damage**, **speed** 
 | **Legendary** | Whalelore, Gilta Brille, Dis Pater, Flame General's Decapitator |
 | **Unique** | Wethermon's Blade, Antinomy, Holy Spear Caledfwlch. Only for gear tied to the Colossi and for what the series itself calls a unique weapon |
 
-All numbers are in one list, `tools/weapons.json`; run `tools/gen_weapons.py` after changing it.
+Armour has rarities and the same tooltip, with **armour**, **toughness** and **durability**:
+
+| Rarity | Armour |
+|---|---|
+| **Common** | Starting leather and chainmail, Beginner Leather Chestplate, Basic Armor Piece, Garren's Basic Iron |
+| **Uncommon** | Splitblade set, Guard Issue Cloak |
+| **Rare** | Battlehorn Helm "4A", Guardian's Great set, Garren's Plated Vambraces |
+| **Epic** | Lacedaemon Helm and Girdle |
+
+All numbers are in two lists, `tools/weapons.json` and `tools/armor.json`; run `tools/gen_weapons.py` or `tools/gen_armor_items.py` after changing one.
 
 **[STYLE.md](STYLE.md)** is the style guide: pixel size, colours, movement and effects for anything new.
 

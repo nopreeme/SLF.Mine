@@ -34,7 +34,7 @@ def tearDownModule():
 
 T1 = {"Swordsman": 1, "Fighter": 2, "Thief": 3, "Priest": 4, "Monk": 5, "Magician": 6, "Brawler": 20, "Mercenary": 30}
 # evolution id -> (grant chain to become eligible, required level), from the class table (tools/gen_classes.py)
-sys.path.insert(0, os.path.join(REPO, "tools")); import gen_classes, gen_weapons
+sys.path.insert(0, os.path.join(REPO, "tools")); import gen_armor_items, gen_classes, gen_weapons
 _JOB = {j[0]: j for j in gen_classes.JOBS}
 def _chain(key): return (_chain(_JOB[key][6][0]) if _JOB[key][6] else []) + [key]
 EVOLUTIONS = {j[1]: (_chain(j[6][0]), j[5]) for j in gen_classes.JOBS if j[5] is not None}
@@ -2515,6 +2515,16 @@ class Weapons(Base):
             self.assertIn(f"Count: {w.get('count', 1)}", S.cmd(f'execute if items entity {S.player} container.* *[minecraft:custom_data~{{slf:{{weapon:"{name}"}}}}]'), name)
             if "damage" in w: self.assertAlmostEqual(S.attribute("attack_damage"), bare + w["damage"] - 1, places=3, msg=name)
             if "damage" in w: self.assertIn(f'"+{w["damage"]:g}"', S.cmd(f'data get entity {S.player} SelectedItem.components."minecraft:lore"'), name)      # what the tooltip says
+        S.cmd(f"clear {S.player}")
+
+    def test_every_piece_of_armour_has_its_numbers(self):
+        """tools/armor.json, worn: the points the tooltip promises."""
+        S.as_player("function slf:admin/reset_player"); S.cmd(f"clear {S.player}"); S.wait_cycle(); bare = S.attribute("armor")
+        for name, a in gen_armor_items.ARMOR.items():
+            self.held(name); slot = "weapon.offhand" if "slot" in a else "armor." + gen_armor_items.SLOTS[a["base"].split("_")[-1]]
+            S.cmd(f"item replace entity {S.player} {slot} from entity {S.player} weapon.mainhand"); S.cmd(f"item replace entity {S.player} weapon.mainhand with minecraft:air"); S.wait_ticks(3)
+            self.assertIn("passed", S.cmd(f'execute if items entity {S.player} {slot} minecraft:{a["base"]}[minecraft:tooltip_style="slf:{a["rarity"]}",minecraft:custom_data~{{slf:{{armor:"{name}"}}}}]'), name)
+            self.assertAlmostEqual(S.attribute("armor"), bare + a["armor"], places=3, msg=name)
         S.cmd(f"clear {S.player}")
 
     def test_mud_slows(self):

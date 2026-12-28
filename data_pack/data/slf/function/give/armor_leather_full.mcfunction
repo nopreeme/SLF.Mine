@@ -1,4 +1,4 @@
-give @s minecraft:leather_helmet
-give @s minecraft:leather_chestplate
-give @s minecraft:leather_leggings
-give @s minecraft:leather_boots
+function slf:give/leather_cap
+function slf:give/leather_tunic
+function slf:give/leather_pants
+function slf:give/leather_boots

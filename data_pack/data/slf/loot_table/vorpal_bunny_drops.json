@@ -100,7 +100,7 @@
                     "italic": false,
                     "extra": [
                       {
-                        "text": "",
+                        "text": "",
                         "font": "slf:rarity",
                         "color": "white"
                       },
@@ -110,7 +110,7 @@
                       },
                       {
                         "text": "700",
-                        "color": "#AAC8E6"
+                        "color": "#C8CDDC"
                       }
                     ]
                   },

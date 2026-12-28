@@ -142,7 +142,8 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   history). Six rarities: Common, Uncommon, Rare, Epic, Legendary, and Unique for gear tied to the Colossi and for
   what the series itself calls a unique weapon (Antinomy, and Hero Weapons like Caledfwlch). The tooltips are
   MCGUI Maker's: frame, badge, damage, speed and durability with icons, then Effect and Information. The game's own damage lines
-  are hidden, so anything that changes a weapon's numbers has to write its text again (`tooltip` in `tools/gen_weapons.py`). Rarities and numbers are ours: the series has neither, though it calls Gilta Brille and
+  are hidden, so anything that changes a weapon's numbers has to write its text again (`tooltip` in `tools/gen_weapons.py`). Armour works the same from `tools/armor.json`; its rarities are ours, and its numbers are still
+  those of the vanilla piece it is made from, so a Rare iron helmet protects no better than a plain one yet. Rarities and numbers are ours: the series has neither, though it calls Gilta Brille and
   Dis Pater "Re-Legacy" gear (both Legendary here). A target can only be hurt twice a second,
   so what counts is damage x speed, with speed above 2 counted as 2: about 6 to 10 for Common, 10 to 12 Uncommon, 11 to 14 Rare,
   15 to 16 Epic, 17 to 20 Legendary, 17 to 22 Unique; heavy weapons sit lower, because they hit hard at once. Paired weapons are two items.

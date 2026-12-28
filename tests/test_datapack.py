@@ -22,7 +22,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
-sys.path.insert(0, str(ROOT / "tools")); import gen_weapons  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools")); import gen_armor_items, gen_weapons  # noqa: E402
 DATA = ROOT / "data_pack/data/slf/function"
 SETUP_F = DATA / "setup.mcfunction"
 TICK_F = DATA / "skills/tick.mcfunction"
@@ -444,6 +444,20 @@ class TestWeaponTooltips(unittest.TestCase):
             real = {k: float(v) for k, v in re.findall(r'base_attack_(damage|speed)",amount:(-?[0-9.]+)', text)}
             said = {k.lower(): float(v) for k, v in re.findall(r'(Damage|Speed): ",color:"#AAAAAA"},{text:"\+?([0-9.]+)"', text)}
             self.assertAlmostEqual(said["damage"], real["damage"] + 1, msg=name); self.assertAlmostEqual(said["speed"], real["speed"] + 4, places=2, msg=name)
+
+    def test_armour_says_the_real_numbers(self):
+        """Also the same as the base item's own, which these used until they had a list."""
+        kinds = {"armor": "Armour", "armor_toughness": "Toughness", "knockback_resistance": "Knockback resistance"}
+        for name, a in gen_armor_items.ARMOR.items():
+            text = _read(DATA / "give" / f"{name}.mcfunction"); self.assertIn('hidden_components:["minecraft:attribute_modifiers"', text, name); self.assertIn(a["rarity"], gen_weapons.RARITIES, name)
+            real = {kinds[k]: float(v) for k, v in re.findall(r'type:"minecraft:([a-z_]+)",id:"[a-z_:.]+",amount:([0-9.]+)', text)}
+            said = {k: float(v) / (100 if p else 1) for k, v, p in re.findall(r'(Armour|Toughness|Knockback resistance): ",color:"#AAAAAA"},{text:"\+([0-9.]+)(%?)"', text)}
+            self.assertEqual(said, real, name); self.assertTrue(real, name)
+
+    def test_no_armour_with_the_games_own_tooltip(self):
+        """Players get armour only through slf:give, never as a plain item."""
+        for f in DATA.rglob("*.mcfunction"):
+            if f.parent.name != "give": self.assertIsNone(re.search(r"^(execute .* run )?give @s minecraft:[a-z]+_(helmet|chestplate|leggings|boots)", _read(f), re.M), f)
 
     def test_a_dropped_weapon_says_the_same(self):
         entries = [e for f in (ROOT / "data_pack/data/slf/loot_table").rglob("*.json") for p in json.loads(_read(f)).get("pools", []) for e in p["entries"]]

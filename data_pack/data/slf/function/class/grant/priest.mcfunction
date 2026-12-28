@@ -11,7 +11,7 @@ tag @s add slf.skill.phalanx
 tag @s add slf.skill.protect_charge
 give @s minecraft:wooden_sword
 give @s minecraft:shield
-give @s minecraft:leather_chestplate
+function slf:give/leather_tunic
 give @s minecraft:bread 8
 tellraw @s {"text":"You have become a Priest.","color":"white","bold":true}
 function slf:class/select_cleanup
