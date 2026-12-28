@@ -39,7 +39,7 @@
  "silver_pickaxe":  {"name": "Silver Pickaxe", "rarity": "uncommon", "base": "diamond_pickaxe", "damage": 5, "speed": 1.2, "wear": 1561, "lore": ["Silver Ore on a dark haft. Bites through rock a good deal faster than iron."]},
 
  "vorpal_chopper":  {"name": "Vorpal Chopper", "rarity": "rare", "base": "iron_sword", "damage": 7, "speed": 2.4, "count": 2, "lore": ["What the Vorpal Bunnies carry. One for each hand."]},
- "ravenous_serpent_spear": {"name": "Ravenous Serpent Spear", "rarity": "rare", "base": "iron_spear", "damage": 3, "speed": 1.05, "art": null, "lore": ["Its head is the Ravenous Snake's fang."], "effect": ["Poisons what it hits for 6 seconds."],
+ "ravenous_serpent_spear": {"name": "Ravenous Serpent Spear", "rarity": "rare", "base": "iron_spear", "damage": 5, "speed": 1.05, "art": null, "lore": ["Its head is the Ravenous Snake's fang."], "effect": ["Poisons what it hits for 6 seconds."],
                      "about": "A spear made from the Ravenous Snake's fang, scales and white hair. An iron spear underneath (jab and charge); its slf:serpent_venom enchantment poisons what it hits. Garren makes it (quest/garren/spear).",
                      "more": {"minecraft:enchantments": {"slf:serpent_venom": 1}, "minecraft:enchantment_glint_override": false}},
  "super_cat_teaser": {"name": "Super Cat-Teaser Lv.100", "rarity": "rare", "base": "iron_sword", "damage": 7, "speed": 2.0, "lore": ["No cat has ever looked away from it."]},
