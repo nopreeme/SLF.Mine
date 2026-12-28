@@ -9,9 +9,9 @@ scoreboard players set @s slf.level 1
 tag @s add slf.skill.breath_of_anti_harm
 tag @s add slf.skill.phalanx
 tag @s add slf.skill.protect_charge
-give @s minecraft:wooden_sword
-give @s minecraft:shield
+function slf:give/wooden_sword
+function slf:give/wood_shield
 function slf:give/leather_tunic
-give @s minecraft:bread 8
+function slf:give/bread
 tellraw @s {"text":"You have become a Priest.","color":"white","bold":true}
 function slf:class/select_cleanup

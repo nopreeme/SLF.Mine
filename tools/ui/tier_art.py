@@ -41,6 +41,8 @@ ICONS = {
                {"S": "#506487", "L": "#AABEDC", "G": "#FFD250"}),
     "star": (["...YY...", "...YY...", "YYYYYYYY", ".YYYYYY.", "..YYYY..", ".YY..YY.", "YY....YY", "........"], {"Y": "#FFD746"}),
     "gem": (["..CCCC..", ".CLCCCC.", "CLCCCCCC", "CCCCCCCC", ".CCCCCC.", "..CCCC..", "...CC...", "........"], {"C": "#50DCE6", "L": "#DCFFFF"}),
+    "heart": ([".RR..RR.", "RRRRRRRR", "RPRRRRRR", "RRRRRRRR", ".RRRRRR.", "..RRRR..", "...RR...", "........"], {"R": "#E63246", "P": "#FFAFB9"}),
+    "drumstick": (["...MMM..", "..MLLMM.", ".MLMMMM.", ".MMMMMM.", ".MMMMM..", "..MMB...", ".WB.....", "WW......"], {"M": "#B4692D", "L": "#E6A55A", "B": "#D7CDB9", "W": "#FFFFFF"}),      # ours
     "anvil": (["........", "LLLLLLLL", "SSLLLLSS", "..SLLS..", "...SS...", "..SLLS..", ".SLLLLS.", ".SSSSSS."], {"S": "#6E7387", "L": "#C8CDDC"}),      # ours
 }
 

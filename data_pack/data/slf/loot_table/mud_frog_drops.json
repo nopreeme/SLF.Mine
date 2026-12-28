@@ -26,8 +26,42 @@
                   ]
                 },
                 "minecraft:item_name": {
-                  "translate": "item.slf.mud_frog_skin",
+                  "text": "Mud Frog Skin",
+                  "color": "#E4E8F0",
                   "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "Slick and tough.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "Garren sews the Splitblade set from it.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  }
+                ],
+                "minecraft:tooltip_style": "slf:common",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "mud_frog_skin",
+                    "rarity": "common"
+                  }
                 }
               }
             }

@@ -12,6 +12,46 @@
               "function": "minecraft:set_components",
               "components": {
                 "minecraft:item_model": "slf:tomic_journal",
+                "minecraft:item_name": {
+                  "text": "Tomic's Journal",
+                  "color": "#6BE585",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Effect:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "Right-click to read it.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "Found half-buried in the Diremarsh mud.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  }
+                ],
+                "minecraft:tooltip_style": "slf:uncommon",
                 "minecraft:written_book_content": {
                   "title": "Tomic's Journal",
                   "author": "Tomic",
@@ -33,13 +73,22 @@
                     }
                   ]
                 },
-                "minecraft:lore": [
-                  {
-                    "text": "Found half-buried in the Diremarsh mud.",
-                    "color": "gray",
-                    "italic": true
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:written_book_content"
+                  ]
+                },
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "tomic_journal",
+                    "rarity": "uncommon"
                   }
-                ]
+                },
+                "minecraft:custom_name": {
+                  "text": "Tomic's Journal",
+                  "color": "#6BE585",
+                  "italic": false
+                }
               }
             }
           ]

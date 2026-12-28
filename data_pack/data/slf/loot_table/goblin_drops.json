@@ -79,7 +79,7 @@
                     "italic": false,
                     "extra": [
                       {
-                        "text": "",
+                        "text": "",
                         "font": "slf:rarity",
                         "color": "white"
                       },
@@ -186,16 +186,42 @@
                 "minecraft:item_model": "slf:mahni_purse",
                 "minecraft:item_name": {
                   "text": "Mahni Purse",
-                  "color": "gold",
+                  "color": "#E4E8F0",
                   "italic": false
                 },
                 "minecraft:lore": [
                   {
-                    "text": "10 Mahni. Added to your purse when you pick it up.",
-                    "color": "gray",
-                    "italic": true
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Effect:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "10 Mahni. Added to your purse",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "when you pick it up.",
+                    "color": "#AAAAAA",
+                    "italic": false
                   }
-                ]
+                ],
+                "minecraft:tooltip_style": "slf:common",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "mahni_purse",
+                    "rarity": "common"
+                  }
+                }
               }
             }
           ]

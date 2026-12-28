@@ -9,7 +9,7 @@ scoreboard players set @s slf.level 1
 tag @s add slf.skill.wisdoms_divine_eye
 tag @s add slf.skill.chanting_and_memorizing
 tag @s add slf.skill.tanda_breathing
-give @s minecraft:wooden_sword
+function slf:give/wooden_sword
 function slf:give/leather_cap
 function slf:give/leather_tunic
 tellraw @s {"text":"You have become a Magician.","color":"light_purple","bold":true}

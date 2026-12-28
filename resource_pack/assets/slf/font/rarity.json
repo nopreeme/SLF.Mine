@@ -101,11 +101,29 @@
   },
   {
    "type": "bitmap",
-   "file": "slf:font/rarity/icon_anvil.png",
+   "file": "slf:font/rarity/icon_heart.png",
    "height": 8,
    "ascent": 7,
    "chars": [
     "\ue015"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/rarity/icon_drumstick.png",
+   "height": 8,
+   "ascent": 7,
+   "chars": [
+    "\ue016"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/rarity/icon_anvil.png",
+   "height": 8,
+   "ascent": 7,
+   "chars": [
+    "\ue017"
    ]
   }
  ]
