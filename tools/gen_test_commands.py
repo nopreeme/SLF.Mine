@@ -25,9 +25,9 @@ NAMES = {
 }
 import gen_armor_items, gen_items, gen_weapons
 NAMES.update({n: d["name"] for l in (gen_weapons.WEAPONS, gen_armor_items.ARMOR, gen_items.ITEMS) for n, d in l.items()})
-KITS = {"weapons": ("common", "uncommon", "rare"), "great_weapons": ("epic", "legendary", "unique")}      # by rarity: together they need more room than an inventory has
+KITS = {"weapons": ("common", "uncommon"), "great_weapons": ("rare", "epic", "legendary", "unique")}      # by rarity: together they need more room than an inventory has
 GROUPS = [  # kit name, label, colour, which items: weapons of these rarities, all armor, or these kinds of tools/items.json
-    ("weapons", "Weapons", "red", KITS["weapons"]), ("great_weapons", "Epic weapons", "light_purple", KITS["great_weapons"]),
+    ("weapons", "Weapons", "red", KITS["weapons"]), ("great_weapons", "Rare weapons", "light_purple", KITS["great_weapons"]),
     ("armor", "Armor", "aqua", None),
     ("skill_books", "Skill books", "light_purple", {"book"}),
     ("materials", "Materials & trophies", "gold", {"material", "trophy"}), ("supplies", "Food & quest items", "green", {"food", "ranged", "quest"}),
@@ -136,7 +136,7 @@ def main():
     kits = {}
     for key, label, color, pick in GROUPS:
         names = [n for r in pick for n, w in gen_weapons.WEAPONS.items() if w["rarity"] == r] if isinstance(pick, tuple) else [n for n, i in gen_items.ITEMS.items() if i["kind"] in pick and "function" not in i] if pick else list(gen_armor_items.ARMOR); kits[key] = (label, color, names)
-        size = sum(gen_weapons.WEAPONS.get(n, {}).get("count", 1) for n in names); assert size <= 36, f"kit {key} has {size} items, more than an inventory holds"
+        size = sum(gen_weapons.WEAPONS.get(n, {}).get("count", 1) for n in names); assert size <= 34, f"kit {key} has {size} items, more than an inventory holds besides the crystal and the journal"
         consumed = [n for n in names if consumed_on_pickup(n)]
         note = (["tellraw @s " + J(["", T("[SLF Test] ", "gold"), T(", ".join(NAMES.get(n, title(n)) for n in consumed) +
                  " teach their skill and are used up the first time you pick them up; later kits keep them.", "gray")])] if consumed else [])
