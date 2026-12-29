@@ -290,7 +290,7 @@ creature types). Each shows its level in its name.
 | **Goblin** | Forests and taiga, above ground: two in five wild zombies | 3–10 | Goblin Hand Axe 25%, Rust Saber 5%, Mahni Purse 30% |
 | **Almiraj** | The Rampant Forest (forests and taiga): half of the wild rabbits and three in twenty wild zombies make way for one | 3–9 | 1–2 Almiraj Meat; 35% a Mahni Purse |
 | **Goblin Chief** | The goblin camps of the Rampant Forest | 10–13 | 2–3 Mahni Purses; 1–3 leather; 40% Goblin Hand Axe |
-| **Orc** | The Rampant Forest between Firstia and Secondil (forests and taiga): one in twenty wild zombies, always leading two goblins | 10–14 | 1–2 Mahni Purses |
+| **Orc** | The Rampant Forest between Firstia and Secondil (forests and taiga): one in twenty wild zombies (one in four near a player on *The Brute Threat*), always leading two goblins | 10–14 | 1–2 Mahni Purses |
 | **Vorpal Bunny** | Forests and taiga, rare: one in three wild rabbits, one in twenty wild zombies | 8–30 | **Vorpal Choppers 5%**, Rabbit Neckband 12% |
 | **Redcap Goblin** | Swamps (the Diremarsh), **night only**: half of the wild zombies; gone at dawn | 14–22 | Redcap Iron Axe 20%, Red Hood 5%, 1–2 Mahni Purses |
 | **Mud Frog** | Swamps: every frog | 14–18 | Mud Frog Skin 50% |
@@ -753,8 +753,12 @@ get the new bodies by themselves.
 
 **Goblin camps:** `/function slf:mob/camp/place` where you stand (level ground, 5 by 5 blocks free) puts the chest and the goblins; `/function slf:mob/camp/remove` takes the nearest one away.
 
+**Only our own monsters:** with `/function slf:admin/own_monsters {on:1}` no plain zombie, skeleton, creeper, spider or other wild monster of the game is left in this world. Zombies
+turn into what lives in the area (Goblins, Orcs, Almiraj and Vorpal Bunnies in the forest, Redcaps in the marsh at night, up to three weak Goblins in the open), the rest goes. It holds about
+33 goblins within 110 blocks of a player in the forest at night, for each player; towns stay free of them. Named monsters and those you placed stay. `{on:0}` turns it off, which is how a world starts.
+
 **How fast players level:** `/function slf:admin/exp_rate {n:15}` makes all EXP in this world, from kills and quests alike, count 15 times. 1 is the pack's own pace.
-`/function slf:alpha/start` is that and the closing message of the alpha, for whoever first reaches Thirdrema.
+`/function slf:alpha/start` is both of these and the closing message of the alpha, for whoever first reaches Thirdrema.
 
 ### Spawning and giving
 

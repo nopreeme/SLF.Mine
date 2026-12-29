@@ -1800,6 +1800,40 @@ class AlphaWorld(Base):
         self.assertIn("passed", S.cmd("execute if entity @a[tag=slf.alpha_done]")); self.assertEqual(int(re.search(r"has (-?\d+)", S.cmd("scoreboard players get #exp_rate slf.exp_seen"))[1]), 15)
 
 
+
+class OwnMonsters(Base):
+    """A world with only our own monsters (admin/own_monsters): zombies become what lives in the area, the rest of the game's wild monsters goes."""
+
+    def setUp(self): super().setUp(); S.platform(); S.cmd("time set 18000"); S.cmd("function slf:admin/own_monsters {on:1}")
+    def tearDown(self):
+        S.cmd("function slf:admin/own_monsters {on:0}"); S.cmd("time set 6000"); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:plains"); S.cmd("kill @e[tag=slf.mob]"); S.cmd("kill @e[tag=!slf.mob,type=#slf:wild_monsters]")
+
+    def zombies(self, n):
+        for i in range(n): S.as_player(f"summon minecraft:zombie ~{i % 5 - 2} ~ ~{i // 5 % 3 + 3} {{IsBaby:0b,Silent:1b}}")
+        S.wait_cycle(); S.wait_ticks(6)
+    def count(self, sel): m = re.search(r"Count: (\d+)", S.cmd(f"execute if entity @e[{sel}]")); return int(m[1]) if m else 0
+
+    def test_only_ours_are_left(self):
+        for biome, tag, most in (("minecraft:forest", "slf.forest_mob", 9), ("minecraft:swamp", "slf.red_hat_goblin", 4), ("minecraft:plains", "slf.goblin", 3)):
+            with self.subTest(biome):
+                S.cmd("kill @e[tag=slf.mob]"); S.platform(); S.as_player(f"fillbiome ~-8 190 ~-8 ~8 210 ~8 {biome}")
+                for _ in range(4): self.zombies(30)
+                self.assertGreater(self.count(f"tag={tag}"), 0); self.assertLessEqual(self.count("tag=slf.mob,type=zombie"), most)
+                self.assertEqual(self.count("type=#slf:wild_monsters,tag=!slf.mob"), 0)
+
+    def test_the_games_others_go_and_placed_ones_stay(self):
+        for m in ("creeper", "skeleton", "spider", "enderman", "witch", "slime"): S.as_player(f"summon minecraft:{m} ~2 ~ ~3")
+        S.as_player('summon minecraft:creeper ~-3 ~ ~3 {CustomName:"Bob",NoAI:1b}'); S.as_player("summon minecraft:skeleton ~-3 ~ ~-3 {PersistenceRequired:1b,NoAI:1b}"); S.wait_cycle(); S.wait_ticks(6)
+        self.assertEqual((self.count("type=#slf:wild_monsters"), self.count("type=creeper"), self.count("type=skeleton")), (2, 1, 1))
+
+    def test_a_monster_hits_as_hard_as_its_level_says(self):
+        """What it holds is invisible and adds nothing: a stone axe in a goblin's hand once made 3 damage into 11."""
+        for name, tag, formula in (("goblin", "goblin", lambda l: l // 3 + 1), ("red_hat_goblin", "red_hat_goblin", lambda l: l // 3 + 2), ("goblin_chief", "goblin_chief", lambda l: l // 3 + 2)):
+            with self.subTest(name):
+                S.cmd("kill @e[tag=slf.mob]"); S.as_player(f"function slf:mob/{name}/spawn"); S.wait_ticks(5); e = f"@e[tag=slf.{tag},limit=1]"
+                level = int(re.search(r"has (\d+)", S.cmd(f"scoreboard players get {e} slf.mob_level"))[1])
+                self.assertEqual(float(re.search(r"is ([\d.]+)", S.cmd(f"attribute {e} minecraft:attack_damage get"))[1]), formula(level))
+
 class GoblinCamp(Base):
     """A goblin camp (mob/camp): it wakes when a player comes, its chest opens when the last goblin is down, and it fills again. And the chief's war cry."""
     CHIEF, GANG = "@e[tag=slf.goblin_chief,limit=1]", "@e[tag=slf.camp_mob]"
@@ -2289,6 +2323,13 @@ class MainQuests(Base):
         self.assertEqual((S.score("slf.q.delivery"), S.score("slf.exp"), S.score("slf.mahni")), (2, 250, 50))
         self.assertIn("failed", S.cmd(f'execute if items entity {S.player} container.* *[minecraft:item_model="slf:beef_package"]'))
         self.assertIn("passed", S.cmd(f"execute if items entity {S.player} container.* minecraft:chainmail_chestplate"))
+
+    def test_the_captain_still_gives_his_other_quests_while_the_snake_lives(self):
+        CAPT = "@e[tag=slf.npc.guard_captain,limit=1]"; self.place("guard_captain", 3)
+        for q, v in (("herd", 2), ("serpent", 2), ("guardian", 1)): self.set(f"slf.q.{q}", v)
+        self.assertTrue(any("Clearing the Outskirts" in c for c in self.talk(CAPT))); self.accept(2); self.set("slf.q.goblins", 5); self.talk(CAPT); self.assertEqual(S.score("slf.q.outskirts"), 2)
+        self.accept(3); self.set("slf.q.orcs", 2); self.talk(CAPT); self.assertEqual(S.score("slf.q.brute"), 2)
+        self.assertTrue(any("still holds the bridge" in c for c in self.talk(CAPT)))
 
     def test_quests_out_of_order_are_refused(self):
         for n in (5, 6, 7): self.accept(n)

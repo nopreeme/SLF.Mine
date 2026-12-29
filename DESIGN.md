@@ -240,6 +240,9 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 - **Pace of levels.** At the pack's own pace the road to Thirdrema takes far too long for a test: 12,850 EXP to level 10 and 5,000 a level from there, against 5 to 12 EXP a kill.
   The alpha world therefore counts all EXP 15 times (`slf:alpha/start`), which gives about level 10 at the snake and about 20 at the Mud Digger with the quests and some fighting.
   The curve itself is unchanged: how fast it should be in the end is still open.
+- **Only our own monsters** (the owner's decision): zombies, skeletons, creepers and the rest of the game's monsters aren't from Shangri-La Frontier. In the alpha world they turn into ours or go
+  (`slf:admin/own_monsters`, `mob/own/seen`). The number is per stretch of land and not per server, and dense on purpose: the forest is huge. A monster's attack is what its level says; what it
+  holds is invisible and adds nothing.
 - **The Almiraj** is a common monster of the Rampant Forest: web novel chapters 5 to 7 name it ("a rabbit that has grown a horn") and its meat, nothing else, and the series
   never drew it. Its look follows the legend it is named for (al-mi'raj, in a manuscript from 1565); the charge and the stuck horn are ours.
 - **Wyvern Zombies** are the common undead of the same canyon. Known from the series: small undead dragons; that is all, no attacks and no drops are named. Ours: the

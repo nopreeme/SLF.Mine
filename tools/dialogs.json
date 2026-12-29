@@ -478,7 +478,7 @@
     "antidote_start": {"npc": "lysa", "text": "Three bundles. Marrow will know what to do with them. Thank you!"},
     "awaken_start": {"npc": "elder", "text": "Bless you, pioneer. Find our Alchemist at the edge of the square; she will tell you what she needs."},
     "bar_start": {"npc": "borric", "text": "Right then. Talk to me again - one story at a time, I'm not as young as I was."},
-    "bed_start": {"npc": "marrow", "text": "First night's on the house. Up the stairs - and actually lie down, mind."},
+    "bed_start": {"npc": "marrow", "text": "First night's on the house. Up the stairs after dark - and actually lie down, mind."},
     "brute_start": {"npc": "guard_captain", "text": "Orcs lead those goblin parties - bigger, meaner, slower. Bring down two of them near the tree line."},
     "delivery_start": {"npc": "farmer", "text": "His finest customer will be you, I'm sure. Secondil is a real city - brick, lamps, even a castle. Your journey's truly begun."},
     "guardian_start": {"npc": "guard_captain", "text": "Prove your worth as a Pioneer and reopen the path. Bring friends. And bring antidotes."},

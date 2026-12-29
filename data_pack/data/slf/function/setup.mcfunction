@@ -210,3 +210,5 @@ scoreboard objectives add slf.gold_hp dummy
 scoreboard objectives add slf.moon dummy
 
 tellraw @a[gamemode=creative] {"text":"[SLF] Shangri-La Frontier pack loaded.","color":"gold"}
+# An alpha world made before admin/own_monsters existed gets it now
+execute if score #alpha slf.exp_seen matches 1 unless score #own slf.mob_level matches -2147483648..2147483647 run scoreboard players set #own slf.mob_level 1

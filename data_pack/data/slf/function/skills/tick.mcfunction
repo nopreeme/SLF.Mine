@@ -153,6 +153,9 @@ execute if score #timer slf.timer matches 20.. as @a[tag=slf.class_chosen] run f
 execute if score #timer slf.timer matches 20.. as @a if score @s slf.stat.lck matches 1.. run function slf:stats/lck_check
 execute if score #timer slf.timer matches 20.. run function slf:class/select_expire
 execute if score #timer slf.timer matches 20.. run function slf:altar/tick
+# A world with only our own monsters (admin/own_monsters): the game's wild ones turn into ours or go. Every tick, or players see them blink.
+# (`tag=`: whatever has no tag at all, so nothing of ours)
+execute if score #own slf.mob_level matches 1 as @a at @s as @e[type=#slf:wild_monsters,tag=,distance=..128] at @s run function slf:mob/own/seen
 execute if score #timer slf.timer matches 20.. run function slf:mob/tick
 execute if score #timer slf.timer matches 20.. as @a run function slf:ui/second
 execute if score #timer slf.timer matches 20.. run scoreboard players set #timer slf.timer 0
