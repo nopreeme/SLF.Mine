@@ -5,7 +5,7 @@ import json, os, re, shutil, sys, zipfile
 from pathlib import Path
 
 import make_test_world as M
-from . import firstia, land as L, rabituza, secondil, thirdrema, wilds
+from . import firstia, land as L, places, rabituza, secondil, thirdrema, wilds
 
 NAME = "SLF.Mine World"
 FLAT = {"layers": [{"block": "minecraft:bedrock", "height": 1}, {"block": "minecraft:deepslate", "height": 63}, {"block": "minecraft:stone", "height": L.TOWN - 4}, {"block": "minecraft:dirt", "height": 3}, {"block": "minecraft:grass_block", "height": 1}], "biome": "minecraft:plains", "features": False, "lakes": False, "structure_overrides": []}
@@ -28,7 +28,7 @@ def world(piece, out, keep=None):
             for x0, z0, x1, z1 in piece.boxes:                 # every chunk once, 256 at a time
                 for x, z in ((x, z) for x in range(x0, x1, 256) for z in range(z0, z1, 256)): q = f"{x} {z} {min(x + 255, x1 - 1)} {min(z + 255, z1 - 1)}"; S.cmd("forceload add " + q); wait(S, x, z, min(x + 255, x1 - 1), min(z + 255, z1 - 1)); S.cmd("forceload remove " + q)
             if piece.people or piece.marks or piece.displays: people(S, piece)
-            print(S.cmd(f"setworldspawn {sx} {y} {sz} 180 0")); hearts(S, piece.towns); finish(S)
+            print(S.cmd(f"setworldspawn {sx} {y} {sz} 180 0")); hearts(S, piece.towns); told(S, piece.towns); finish(S)
         save(w, out)
         if keep: shutil.rmtree(keep, ignore_errors=True); shutil.copytree(w, keep)
     finally: H.PROPERTIES = old; shutil.rmtree(w, ignore_errors=True)
@@ -40,6 +40,21 @@ def hearts(S, towns):
     at = {t: (0, 0) if t == "firstia" else (m.HEART[0], m.HEART[2]) for t, m in dict(firstia=firstia, secondil=secondil, thirdrema=thirdrema, rabituza=rabituza).items() if t in towns}
     for t, (x, z) in at.items(): S.cmd(f"forceload add {x} {z}"); wait(S, x, z, x, z)
     S.wait_ticks(60); print("town centres loaded:", *(t for t in at if "passed" in S.cmd(f"execute if entity @e[type=minecraft:marker,tag=slf.area.{t}]")))
+
+
+TOWNS = ("firstia", "secondil", "thirdrema", "rabituza")
+
+
+def told(S, towns):
+    """places.py: the white room, and the marks where one rests. Also in a finished world (repack), so it may find what it put there before."""
+    mark = lambda x, y, z, f: [S.cmd(q) for q in (f"summon minecraft:marker {x + 0.5} {y} {z + 0.5} {{Tags:[\"slf.world_mark\"],Rotation:[180f,0f]}}", f"execute as @e[tag=slf.world_mark] at @s run function slf:{f}", "kill @e[tag=slf.world_mark]")]
+    if "firstia" in towns:
+        x, y, z = places.START; n = places.HALF + 1; S.cmd(f"forceload add {x - n} {z - n} {x + n} {z + n}"); wait(S, x - n, z - n, x + n, z + n); done = [S.cmd(q) for q in places.room()]; assert all(re.search(r"filled|No blocks|biome", a) for a in done[-3:]) and all("Summoned" in a for a in done[1:-3]), done
+        mark(x, y, z, 'spot/set {id:"start"}'); S.wait_ticks(5); print("white room:", done[-3]); S.cmd(f"forceload remove {x - n} {z - n} {x + n} {z + n}"); S.cmd("forceload add 0 0")
+    if not (M.ROOT / "data_pack/data/slf/function/town/inn/set.mcfunction").exists(): return print("inns: the pack has no slf:town/inn/set")
+    S.cmd("kill @e[type=minecraft:marker,tag=slf.inn]")
+    for t in towns:
+        for x, y, z in places.inns()[t]: near = "passed" in S.cmd(f"execute if loaded {x} {y} {z}"); S.cmd(f"forceload add {x} {z}"); wait(S, x, z, x, z); S.wait_ticks(5); S.cmd(f"execute positioned {x} {y} {z} run kill @e[type=minecraft:marker,tag=slf.inn,distance=..3]"); mark(x, y, z, "town/inn/set"); S.wait_ticks(5); print("inn:", t, S.cmd(f"execute positioned {x} {y} {z} if entity @e[type=minecraft:marker,tag=slf.inn,distance=..3]")); None if near else S.cmd(f"forceload remove {x} {z}")
 
 
 def finish(S):
@@ -65,7 +80,7 @@ def repack(old, out):
                 if not n.endswith("/") and not n.startswith((f"{NAME}/datapacks/", f"{NAME}/resourcepacks/")): to.parent.mkdir(parents=True, exist_ok=True); to.write_bytes(z.read(n))
         d = w / "level.dat"; d.write_bytes(M.level(d.read_bytes(), "world", 0, NAME))
         with H.LiveServer({"SLF": M.ROOT / "data_pack"}, keep_world=True) as S:
-            S.cmd("defaultgamemode survival"); S.cmd("time set noon"); S.cmd("weather clear"); hearts(S, ("firstia", "secondil", "thirdrema", "rabituza")); finish(S)
+            S.cmd("defaultgamemode survival"); S.cmd("time set noon"); S.cmd("weather clear"); hearts(S, TOWNS); told(S, TOWNS); finish(S)
         save(w, out)
     finally: shutil.rmtree(w, ignore_errors=True)
     print(f"gen_world: {out} ({Path(out).stat().st_size / 1e6:.1f} MB)")
