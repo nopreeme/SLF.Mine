@@ -98,6 +98,16 @@ def _was_tags_added() -> set[str]:
 # 1. Setup / Scoreboard Tests
 # ---------------------------------------------------------------------------
 
+class TestTags(unittest.TestCase):
+    def test_every_slf_tag_exists(self):
+        """A function that names a tag that isn't there doesn't load at all (tools/gen_ui.py owns tags/worldgen/biome/area: nothing else belongs in it)."""
+        tags = ROOT / "data_pack/data/slf/tags"; have = {p.relative_to(tags).with_suffix("").as_posix() for p in tags.rglob("*.json")}; wrong = []
+        for p in (*(ROOT / "data_pack/data").rglob("*.mcfunction"), *(ROOT / "data_pack/data").rglob("*.json")):
+            for t in set(re.findall(r"#slf:([a-z0-9_/]+)", _read(p))):
+                if not any(h.split("/", n)[-1] == t for h in have for n in range(1, h.count("/") + 1)): wrong.append(f"{p.relative_to(ROOT)}: #slf:{t}")
+        self.assertEqual(wrong, [])
+
+
 class TestSetup(unittest.TestCase):
     def setUp(self):
         self.text = _read(SETUP_F)

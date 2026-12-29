@@ -1,0 +1,319 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.6
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "slf.quad_beetle_shell"
+                  ]
+                },
+                "minecraft:item_name": {
+                  "text": "Quad Beetle Shell",
+                  "color": "#6BE585",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "A flat piece of a Quad Beetle's armour.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "It takes many blows to crack.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  }
+                ],
+                "minecraft:tooltip_style": "slf:uncommon",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "quad_beetle_shell",
+                    "rarity": "uncommon"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.4
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "slf:quad_beetle_horn",
+                "minecraft:item_name": {
+                  "text": "Quad Beetle Horn",
+                  "color": "#6BE585",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "A piece of the beetle's great horn.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "Good for weapons and armour.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  }
+                ],
+                "minecraft:tooltip_style": "slf:uncommon",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "quad_beetle_horn",
+                    "rarity": "uncommon"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.4
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "slf:quad_beetle_mandible",
+                "minecraft:item_name": {
+                  "text": "Quad Beetle Mandible",
+                  "color": "#6BE585",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "A crescent from a Quad Beetle's jaws.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  }
+                ],
+                "minecraft:tooltip_style": "slf:uncommon",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "quad_beetle_mandible",
+                    "rarity": "uncommon"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.4
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "slf:quad_beetle_elytron",
+                "minecraft:item_name": {
+                  "text": "Quad Beetle Elytron",
+                  "color": "#6BE585",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "A Quad Beetle's wing.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  }
+                ],
+                "minecraft:tooltip_style": "slf:uncommon",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "quad_beetle_elytron",
+                    "rarity": "uncommon"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 5
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "slf:mahni_purse",
+                "minecraft:item_name": {
+                  "text": "Mahni Purse",
+                  "color": "#E4E8F0",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Effect:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "10 Mahni. Added to your purse",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "when you pick it up.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  }
+                ],
+                "minecraft:tooltip_style": "slf:common",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "mahni_purse",
+                    "rarity": "common"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        }
+      ]
+    }
+  ]
+}

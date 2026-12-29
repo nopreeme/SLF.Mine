@@ -1250,6 +1250,67 @@ class GroundSheep(Base):
         for _ in range(12): S.as_player('summon minecraft:sheep ~ ~ ~-3 {NoAI:1b,Tags:["slf.test"]}')
         S.wait_cycle(); S.wait_ticks(5); self.assertFalse(self.has("tag=slf.ground_sheep")); S.cmd("kill @e[tag=slf.test]"); S.as_player("setblock ~3 ~-1 ~3 minecraft:stone"); S.cmd("kill @e[type=minecraft:item]")
 
+class QuadBeetle(Base):
+    """The giant beetle of the Prismatic Forest Grotto: its shell has to break first, by blows or by a wall it flies into."""
+    BUG = "@e[tag=slf.quad_beetle,limit=1]"
+    life, has = GroundSheep.life, GroundSheep.has
+
+    def tearDown(self): GroundSheep.tearDown(self)
+
+    def spawn(self, away=9):
+        S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24); S.platform(); S.as_player("tp @s ~ ~ ~ 0 0"); S.cmd("scoreboard players set #spawn_lv slf.mob_level 28")
+        S.as_player(f"execute positioned ~ ~ ~{away} run function slf:mob/quad_beetle/spawn"); S.wait_ticks(2)
+
+    def armour(self): return float(re.search(r"is ([\d.]+)", S.cmd(f"attribute {self.BUG} minecraft:armor base get"))[1])
+    def parts(self): return int(re.search(r"Count: (\d+)", S.cmd("execute if entity @e[type=minecraft:item_display,predicate=slf:has_vehicle,tag=!slf.boss]"))[1])
+
+    def fly(self):
+        """Sends it straight at the player, as if it had just finished its warning."""
+        S.cmd(f"data merge entity {self.BUG} {{NoAI:1b}}"); S.cmd(f"execute as {self.BUG} at @s facing entity {S.player} feet run rotate @s ~ 0")
+        S.cmd(f"tag {self.BUG} add slf.qb_drill"); S.cmd(f"scoreboard players set {self.BUG} slf.beetle 24")
+
+    def test_stats_and_body(self):
+        S.cmd(f"gamemode creative {S.player}"); self.spawn(); self.assertIn("Quad Beetle Lv.28", S.cmd(f"data get entity {self.BUG} CustomName"))
+        for stat, n in (("max_health", 78.0), ("attack_damage", 11.0), ("armor", 20.0)): self.assertIn(f"is {n}", S.cmd(f"attribute {self.BUG} minecraft:{stat} base get"))
+        self.assertEqual(self.parts(), 8); self.assertIn("slf:quad_beetle_drops", S.cmd(f"data get entity {self.BUG} DeathLootTable"))
+
+    def test_the_shell_breaks_at_the_eighth_blow(self):
+        S.cmd(f"gamemode creative {S.player}"); self.spawn(); S.cmd(f"scoreboard players set {self.BUG} slf.beetle -32000"); S.cmd(f"data merge entity {self.BUG} {{NoAI:1b}}"); lost = []
+        for n in range(1, 10):
+            before = self.life(self.BUG); S.cmd(f"damage {self.BUG} 6 minecraft:player_attack by {S.player}"); S.wait_ticks(12)
+            self.assertEqual(S.score("slf.shell", self.BUG), max(0, 8 - n)); self.assertEqual(self.armour(), 20 if n < 8 else 0); lost.append(before - self.life(self.BUG))
+        self.assertLess(max(lost[:8]), 2); self.assertAlmostEqual(lost[8], 6, 1); self.assertEqual(self.parts(), 6)
+
+    def test_the_drill(self):
+        """It warns first; who stays in its way is hit hard, once, and so is a monster. Without a wall it lands unhurt."""
+        self.spawn(); S.cmd(f"gamemode survival {S.player}"); self.assertTrue(self.wait_for(lambda: self.has("tag=slf.qb_lift"), 8), "no warning"); S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24)
+        self.spawn(6); S.cmd(f"effect give {S.player} instant_health 1 10"); S.wait_ticks(2); S.as_player('summon minecraft:zombie ~ ~ ~3.5 {NoAI:1b,Silent:1b,Tags:["slf.test","slf.seen"],equipment:{head:{id:"minecraft:stone_button",count:1}}}')
+        before = self.life(S.player); self.fly(); self.assertTrue(self.wait_for(lambda: self.life(S.player) < before, 3)); hurt = before - self.life(S.player); self.assertGreaterEqual(hurt, 15)                        # 11 + 5 (a little may have healed)
+        S.cmd(f"gamemode creative {S.player}"); self.assertFalse(self.has("tag=slf.test") and self.life("@e[tag=slf.test,limit=1]") > 10, "the zombie is unhurt")
+        self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.qb_drill"), 4)); self.assertEqual((S.score("slf.shell", self.BUG), self.armour()), (8, 20)); self.assertNotIn("1b", S.cmd(f"data get entity {self.BUG} NoAI"))
+        self.assertFalse(self.has("tag=slf.qb_struck") or "passed" in S.cmd(f"execute if entity {S.player}[tag=slf.qb_struck]")); S.cmd("kill @e[tag=slf.test]")
+
+    def test_a_wall_cracks_it(self):
+        """Two walls and the shell is gone; it lies stunned without its armour in between."""
+        S.cmd(f"gamemode creative {S.player}"); self.spawn(); S.as_player("fill ~-5 ~ ~3 ~5 ~5 ~3 minecraft:stone")
+        for left in (4, 0):
+            self.fly(); self.assertTrue(self.wait_for(lambda: self.has("tag=slf.qb_stun"), 4)); self.assertEqual((S.score("slf.shell", self.BUG), self.armour()), (left, 0))
+            self.assertIn("passed", S.as_player("execute positioned ~ ~ ~8 if entity @e[tag=slf.quad_beetle,distance=..5]"), "it went through the wall")
+            self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.qb_stun"), 6)); self.assertEqual(self.armour(), 20 if left else 0); S.cmd(f"execute as {self.BUG} at @s run tp @s ~ ~ ~2"); S.wait_ticks(2)
+        self.assertEqual(self.parts(), 6); S.as_player("fill ~-5 ~ ~3 ~5 ~5 ~3 minecraft:air")
+
+    def test_where_they_come_from(self):
+        """Lush caves: some zombies are replaced where a beetle fits, none where it doesn't; the Grotto's hoglins become beetles, one at a time."""
+        S.cmd(f"gamemode creative {S.player}"); S.platform(); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:lush_caves"); zombie = '{Silent:1b,PersistenceRequired:1b,Tags:["slf.test"],equipment:{head:{id:"minecraft:stone_button",count:1}}}'
+        S.as_player("fill ~-7 ~2 ~-7 ~7 ~2 ~7 minecraft:stone")                                                                # a ceiling two blocks up
+        for _ in range(24): S.as_player(f"summon minecraft:zombie ~ ~ ~4 {zombie}")
+        S.wait_cycle(); S.wait_ticks(25); self.assertFalse(self.has("tag=slf.quad_beetle"), "no room for it here"); S.cmd("kill @e[tag=slf.test]"); S.as_player("fill ~-7 ~2 ~-7 ~7 ~2 ~7 minecraft:air"); S.wait_ticks(24)
+        for _ in range(40): S.as_player(f"summon minecraft:zombie ~ ~ ~4 {zombie}")
+        self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.test,tag=!slf.seen"), 4)); self.assertIn("Count: 1", S.cmd("execute if entity @e[tag=slf.quad_beetle]")); S.cmd("kill @e[tag=slf.test]"); S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24)
+        for x in (-4, 4): S.as_player(f'summon minecraft:hoglin ~{x} ~ ~4 {{NoAI:1b,Tags:["slf.test"]}}')
+        self.assertTrue(self.wait_for(lambda: "Count: 1" in S.cmd("execute if entity @e[type=minecraft:hoglin]"), 5)); self.assertTrue(self.has("tag=slf.quad_beetle"))
+        S.cmd("kill @e[tag=slf.test]"); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:plains"); S.cmd("kill @e[type=minecraft:item]")
+
 class RavenousSnake(Base):
     """The Rampant Forest area boss: an invisible ravager hitbox with a 3D head and a body chain that follows it."""
     SNAKE = "@e[tag=slf.snake,limit=1]"
@@ -1937,7 +1998,7 @@ class TestWorld(Base):
         S.cmd(f"tp {S.player} {x}.5 {Y} {z}.5 0 0"); S.wait_ticks(20); S.as_player("function slf:test/world/build")
         done = lambda: S.score("slf.timer", "#palace_want") == 0             # (the palace is out of sight from here)
         self.assertTrue(self.wait_for(done, 90), "never finished"); self.assertEqual(self.count("tag=slf.world,tag=!slf.world_new"), 1); self.assertIn("No force loaded", S.cmd("forceload query"))
-        want = dict(goblin=3, red_hat_goblin=1, orc=1, vorpal_bunny=2, mud_frog=1, ground_sheep=1)                     # (the Orc brings two goblins)
+        want = dict(goblin=3, red_hat_goblin=1, orc=1, vorpal_bunny=2, mud_frog=1, ground_sheep=1, quad_beetle=1)                     # (the Orc brings two goblins)
         self.assertEqual({k: self.count(f"tag=slf.showcase_mob,tag=slf.{k}") for k in want}, want); self.assertEqual({k: self.count(f"tag=slf.showcase_mob,type=minecraft:{k}") for _, k in W.show.TIER_MOBS} | {"zombie": 1}, {k: 1 for _, k in W.show.TIER_MOBS})
         S.as_player("function slf:test/world/build"); self.assertEqual(self.count("tag=slf.world"), 1, "a second one on top of the first")
         for a, b, (dx, dy, dz, yaw) in W.TOUR:                    # room to stand, and a floor within a block or two

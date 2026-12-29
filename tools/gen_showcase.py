@@ -40,7 +40,7 @@ ITEM_ROWS_Z = tuple(-23 + round(2.2 * i, 1) for i in range(9))
 # SLF's own monsters: (label, spawn function, level for #spawn_lv or None for its usual range)
 SLF_MOBS = [("Goblin", "goblin", None), ("Redcap Goblin", "red_hat_goblin", None), ("Orc", "orc", None),
             ("Vorpal Bunny", "vorpal_bunny", 10), ("Vorpal Bunny Lv.30", "vorpal_bunny", 30),
-            ("Mud Frog", "mud_frog", None), ("Ground Sheep", "ground_sheep", None)]
+            ("Mud Frog", "mud_frog", None), ("Ground Sheep", "ground_sheep", None), ("Quad Beetle", "quad_beetle", None)]
 # One mob per mob-card shade (hit them to see the card)
 TIER_MOBS = [("Passive", "cow"), ("Neutral", "wolf"), ("Hostile", "zombie"), ("Elite", "evoker")]
 BOSSES = [("Ravenous Snake", "boss_ravenous_snake"), ("Mud Digger", "boss_mud_digger"),

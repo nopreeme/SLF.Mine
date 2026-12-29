@@ -191,6 +191,7 @@ def main():
                              run("[Orc]", "dark_green", "/function slf:test/mob/orc", "An Orc (random level 10-14) with its two-goblin scouting party"),
                              run("[Mud Frog]", "dark_aqua", "/function slf:test/mob/mud_frog", "A Mud Frog (random level 14-18): swords barely hurt it"),
                              run("[Ground Sheep]", "light_purple", "/function slf:test/mob/ground_sheep", "A Ground Sheep (random level 14-20): it charges, and is open to attack when it stops"),
+                             run("[Quad Beetle]", "blue", "/function slf:test/mob/quad_beetle", "A Quad Beetle (random level 26-32): break its shell, or let it fly into a wall"),
                              run("[Clear mobs]", "dark_gray", "/function slf:test/mob/clear", "Removes SLF mobs within 32 blocks")]))
     menu.append(row("Bosses", [run(f"[{name}]", color, f"/function slf:test/mob/boss_{bid}", f"{full}, level {lv}, six blocks ahead") for bid, name, full, color, lv in BOSSES] +
                        [run("[Night]", "dark_blue", "/function slf:test/time_night", "Midnight of a full moon (Lycagon comes out at night)"),
@@ -262,7 +263,7 @@ def main():
               "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T(f"{full} appears.", "yellow")])])
     write("test/time_night.mcfunction", [GENERATED, "time set 18000", "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T("Midnight, full moon.", "yellow")])])
     write("test/time_day.mcfunction", [GENERATED, "time set 1000", "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T("Morning.", "yellow")])])
-    for gid, name in (("goblin", "Goblin"), ("red_hat_goblin", "Redcap Goblin"), ("orc", "Orc"), ("mud_frog", "Mud Frog"), ("ground_sheep", "Ground Sheep")):
+    for gid, name in (("goblin", "Goblin"), ("red_hat_goblin", "Redcap Goblin"), ("orc", "Orc"), ("mud_frog", "Mud Frog"), ("ground_sheep", "Ground Sheep"), ("quad_beetle", "Quad Beetle")):
         write(f"test/mob/{gid}.mcfunction", [GENERATED, f"execute positioned ^ ^ ^3 run function slf:mob/{gid}/spawn",
               "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T(f"A {name} appears.", "yellow")])])
     write("test/mob/clear.mcfunction", [GENERATED, "execute store result score #n slf.tmp run kill @e[tag=slf.mob,distance=..32]",

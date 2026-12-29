@@ -186,6 +186,11 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   Ours: the levels (14–20), the numbers, the wind-up that shows a charge is coming, and that its wool is armour it loses when it stops. The biome
   spawns them as hoglins, by day too, and `spawn_costs` keeps them about 5 to a player's surroundings. It drops wool,
   meat and money; whether its horns should become a material is open. Bandit Vultures, also listed for the marsh, have no picture yet.
+- **The Quad Beetle** lives in the Prismatic Forest Grotto. Known from the series: over 5 metres long, navy with yellow eyes, four horns; it flies straight ahead
+  spinning like a drill, through monsters and terrain; its shell takes many blows to crack, and then it is open; it drops horn, mandible, shell and elytron.
+  Ours: the levels (26–32), the numbers, that a wall cracks the shell, that it never breaks blocks (players' buildings), and the soft back under the wing cases, which
+  no picture shows. It is a hoglin inside, so a biome that should have it spawns hoglins: `slf:grotto` needs them in its `spawners` (with `spawn_costs`, as `slf:diremarsh`
+  has them). Togetsu needs its shell; that recipe waits for the reference library.
 - **The Solo Killer's Trophy** is won once per player. "Alone" means nobody else hit the Mud Digger and it hit nobody else;
   bystanders don't count. The title stands before the player's name.
 

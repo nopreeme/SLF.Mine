@@ -1,0 +1,7 @@
+{
+ "parent": "slf:item/quad_beetle_pin_m",
+ "textures": {
+  "0": "slf:item/quad_beetle_hurt",
+  "particle": "slf:item/quad_beetle_hurt"
+ }
+}

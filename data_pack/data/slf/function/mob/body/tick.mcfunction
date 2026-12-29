@@ -1,6 +1,6 @@
 # Every tick while any mob body exists (skills/tick). A body is the 3D model riding an invisible mob (mob/body/bunny, frog, goblin,
-# redcap, orc, ground_sheep).
-# Goblins, Redcaps, orcs and Ground Sheep are made of several, one per moving part (mob/rig): the main one is slf.mob_body, the others slf.mob_bone.
+# redcap, orc, ground_sheep, quad_beetle).
+# Goblins, Redcaps, orcs, Ground Sheep and Quad Beetles are made of several, one per moving part (mob/rig): the main one is slf.mob_body, the others slf.mob_bone.
 # A body whose mob has died is no longer riding anything: remove it.
 kill @e[tag=slf.mob_body,predicate=!slf:has_vehicle]
 kill @e[tag=slf.mob_bone,predicate=!slf:has_vehicle]
