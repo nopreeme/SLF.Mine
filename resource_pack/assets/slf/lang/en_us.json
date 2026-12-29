@@ -91,5 +91,10 @@
   "item.slf.boots_thirdrema_guard": "Thirdrema Guard Boots",
   "item.slf.chest_thirdrema_guard": "Thirdrema Guard Chestplate",
   "item.slf.mask_thirdrema_guard": "Thirdrema Guard Helmet",
-  "item.slf.pants_thirdrema_guard": "Thirdrema Guard Leggings"
+  "item.slf.pants_thirdrema_guard": "Thirdrema Guard Leggings",
+  "item.slf.leather_boots": "Leather Boots",
+  "item.slf.leather_tunic": "Leather Tunic",
+  "item.slf.guard_cloak": "Guard Issue Cloak",
+  "item.slf.leather_cap": "Leather Cap",
+  "item.slf.leather_pants": "Leather Pants"
 }

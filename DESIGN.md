@@ -132,6 +132,8 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 - Names follow the official English ones: Emul, Vysache, Rabituza, Bilac. "Wethermon" stays.
 - NPCs talk in the box at the bottom of the screen; money is Mahni.
+- Worn looks: the Battlehorn Helm "4A" follows episode 17 (one long and one short horn, a curved pair at the sides, a beak between red eyes); its back is ours.
+  The Guard Issue Cloak is Halvor's teal cloak and hangs down the back. The Guardian's Great set and the leather set are our own design: no picture of them exists.
 - Models follow STYLE.md. Armour isn't made with Meshy. The owner will polish armour and icon textures by hand later.
 - Thirdrema and the Diremarsh lie west of Secondil.
 - **Map scale: 8 blocks to a unit** of `world_map.json`. The continent is about 18,000 x 11,000 blocks; Firstia to Secondil

@@ -428,13 +428,8 @@ STEEL, GOLD, BONE = (215, 0.22, 0.86), (44, 0.78, 0.98), (42, 0.20, 0.93)
 ITEMS = {
     # ---- weapons
     # ---- armour
-    "helm_battlehorn":          ("horned_helm", STEEL, BONE, (0, 0, 1)),
     "helm_lacedaemon":          ("helmet",     (30, 0.62, 0.78), (355, 0.74, 0.70), (0, 0, 1)),
     "belt_lacedaemon":          ("belt",       (30, 0.62, 0.78), (355, 0.74, 0.70), (48, 0.7, 1.0)),
-    "helm_guardian":            ("helmet",     (208, 0.26, 0.90), GOLD, (0, 0, 1)),
-    "chest_guardian":           ("chestplate", (208, 0.26, 0.90), GOLD, (195, 0.6, 1.0)),
-    "legs_guardian":            ("leggings",   (208, 0.26, 0.90), GOLD, (0, 0, 1)),
-    "boots_guardian":           ("boots",      (208, 0.26, 0.90), GOLD, (0, 0, 1)),
     # ---- skill books and tomes
     "skill_ignition":           ("book", (8, 0.72, 0.74), GOLD, (30, 0.85, 1.0), "flame"),
     "skill_skywalker":          ("book", (202, 0.58, 0.86), BONE, (190, 0.25, 1.0), "wing"),

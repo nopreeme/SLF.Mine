@@ -9,6 +9,13 @@
           "type": "minecraft:model",
           "model": "slf:item/pants_splitblade"
         }
+      },
+      {
+        "when": "slf.leather_pants",
+        "model": {
+          "type": "minecraft:model",
+          "model": "slf:item/leather_pants"
+        }
       }
     ],
     "fallback": {

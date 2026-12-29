@@ -5,7 +5,11 @@
 Coordinates are skin pixels. Each box's four sides are one strip that wraps round the body: x = 0 is the middle of the
 front, positive toward the wearer's LEFT (the viewer's right), so a shape can run from the front round to the back;
 y = 0 is the top edge. `top` shapes use x the same way and y from the back edge to the front edge.
+"pieces" lists the pieces of a set that isn't whole; "icon_3d" draws the helmet's icon from its 3D model;
 "icon_point": [widths] puts a point on the helmet's icon, row by row.
+A cloak that hangs down the back is a "wings" layer with the box "wing": the game draws it on the elytra's two flat boxes, crossed at
+the shoulders. Draw the LEFT half: its outside is x = 7 (the outer edge) to 17, the inside x = -5 to 5. The middle of the back runs from
+x = 12 at the top to x = 17 at the bottom.
 For arms and legs draw the wearer's RIGHT limb: x < 0 is its outer side. The game mirrors it for the left.
 """
 from __future__ import annotations
@@ -14,7 +18,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from refmodel import rgb, segdist
 
-BOX = {"head": (0, 0, 8, 8, 8), "body": (16, 16, 8, 12, 4), "arm": (40, 16, 4, 12, 4), "leg": (0, 16, 4, 12, 4)}
+BOX = {"head": (0, 0, 8, 8, 8), "body": (16, 16, 8, 12, 4), "arm": (40, 16, 4, 12, 4), "leg": (0, 16, 4, 12, 4), "wing": (22, 0, 10, 20, 2)}
 SS = 4
 
 
@@ -111,15 +115,36 @@ def sheet(outer, inner, scale=13):
     return out
 
 
+def front_of(helmet, pals):
+    """A 3D helmet from the front, two texels to the unit, for its icon."""
+    import skinpaint                                       # it needs this file too
+    els, tex = skinpaint.head({"palettes": pals, "head": helmet}); t = np.array(tex.convert("RGBA")); k = tex.width / 16; n = 64; out = np.zeros((n, n, 4), np.uint8); far = np.full((n, n), -99.0)
+    for e in els:
+        q = e["faces"].get("south"); (x0, y0, _), (x1, y1, z) = e["from"], e["to"]
+        if not q or "rotation" in e: continue
+        u0, v0, u1, v1 = (c * k for c in q["uv"])
+        for yy in range(n):
+            y = 24 - (yy + 0.5) / 2
+            if not y0 <= y < y1: continue
+            for xx in range(n):
+                x = (xx + 0.5) / 2 - 8
+                if x0 <= x < x1 and z > far[yy, xx]:
+                    c = t[int(np.clip(v0 + (v1 - v0) * (y1 - y) / (y1 - y0), 0, tex.height - 1)), int(np.clip(u0 + (u1 - u0) * (x - x0) / (x1 - x0), 0, tex.width - 1))]
+                    if c[3]: out[yy, xx] = c; far[yy, xx] = z
+    return Image.fromarray(out, "RGBA")
+
+
 def icons(spec):
-    """32x32 inventory icons cut from the same painting: mask, chest, pants, boots."""
+    """32x32 inventory icons cut from the same painting: mask, chest, pants, boots, or only the spec's "pieces"."""
     pals = {k: [rgb(c) for c in v] for k, v in spec["palettes"].items()}
     def front(layer, box, r):
-        t = paint_layer({box: spec["layers"][layer].get(box, {})}, pals, r); u, v, w, h, d = BOX[box]; return t.crop(((u + d) * r, (v + d) * r, (u + d + w) * r, (v + d + h) * r))
+        t = paint_layer({box: spec["layers"].get(layer, {}).get(box, {})}, pals, r); u, v, w, h, d = BOX[box]; return t.crop(((u + d) * r, (v + d) * r, (u + d + w) * r, (v + d + h) * r))
     def finish(parts):
         im = Image.new("RGBA", (64, 64)); x0 = min(x for _, x, _ in parts); y0 = min(y for *_, y in parts)
         for p, x, y in parts: im.alpha_composite(p, (x - x0, y - y0))
-        b = im.getbbox(); im = im.crop(b); o = Image.new("RGBA", (32, 32)); o.alpha_composite(im, ((32 - im.width) // 2, (32 - im.height) // 2)); a = np.array(o); s = a[..., 3] > 0; P = np.pad(a, ((1, 1), (1, 1), (0, 0)))
+        b = im.getbbox()
+        if not b: return Image.new("RGBA", (32, 32))
+        im = im.crop(b); o = Image.new("RGBA", (32, 32)); o.alpha_composite(im, ((32 - im.width) // 2, (32 - im.height) // 2)); a = np.array(o); s = a[..., 3] > 0; P = np.pad(a, ((1, 1), (1, 1), (0, 0)))
         for y in range(32):
             for x in range(32):
                 n = [P[y + 1 + q, x + 1 + r, :3] for q, r in ((0, 1), (0, -1), (1, 0), (-1, 0)) if P[y + 1 + q, x + 1 + r, 3] and 0 <= y + q < 32 and 0 <= x + r < 32]
@@ -138,22 +163,28 @@ def icons(spec):
         a = np.array(mask); up = np.repeat(np.array(f)[:1], len(point), 0)
         for y, w in enumerate(reversed(point)): up[y, np.abs(np.arange(24) - 11.5) > w / 2] = 0
         mask = Image.fromarray(np.concatenate([up, a]), "RGBA")
-    return {"mask": finish([(mask, 0, 0)]),
-            "chest": finish([(body, 7, 0), (arm, 0, 1), (mir(arm), 22, 1)]),
+    if spec.get("icon_3d"): im = front_of(spec["helmet"], spec["palettes"]); im = im.crop(im.getbbox()); x = max(0, (im.width - 32) // 2); mask = im.crop((x, 0, x + min(32, im.width), min(32, im.height)))
+    cloak = []
+    if "wings" in spec["layers"]:                          # hangs behind, a little longer than the rest
+        w = paint_layer(spec["layers"]["wings"], pals, 2).crop((72, 4, 92, 44)); w = cut(w.crop((0, 0, 20, 14)).resize((15, 30), Image.NEAREST), {(0, 1): 3}); cloak = [(w, 0, 1), (mir(w), 15, 1)]
+    made = {"mask": finish([(mask, 0, 0)]),
+            "chest": finish([*cloak, (body, 7, 0), (arm, 0, 1), (mir(arm), 22, 1)]),
             "pants": finish([(hip, 0, 0), (leg, -1, 36), (mir(leg), 13, 36)]), "boots": finish([(boot, 0, 0), (mir(boot), 15, 0)])}
+    return {k: v for k, v in made.items() if k in spec.get("pieces", made)}
 
 
 def build(spec):
     res = spec["res"]; pals = {k: [rgb(c) for c in v] for k, v in spec["palettes"].items()}
-    return [paint_layer(spec["layers"][n], pals, res) for n in ("humanoid", "humanoid_leggings")]
+    return [paint_layer(spec["layers"].get(n, {}), pals, res) for n in ("humanoid", "humanoid_leggings", "wings")]
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("spec"); ap.add_argument("--out", required=True); ap.add_argument("--res", type=int); ap.add_argument("--bake", help="folder for the finished textures and icons gen_armor.py uses"); a = ap.parse_args()
     spec = json.load(open(a.spec, encoding="utf-8")); spec["res"] = a.res or spec["res"]; os.makedirs(a.out, exist_ok=True)
-    o, i = build(spec); n = spec["name"]; o.save(f"{a.out}/{n}_humanoid.png"); i.save(f"{a.out}/{n}_humanoid_leggings.png"); w = sheet(o, i); ic = icons(spec); big = Image.new("RGB", (w.width, w.height + 270), (46, 48, 56)); big.paste(w)
+    o, i, wings = build(spec); n = spec["name"]; o.save(f"{a.out}/{n}_humanoid.png"); i.save(f"{a.out}/{n}_humanoid_leggings.png"); w = sheet(o, i); ic = icons(spec); big = Image.new("RGB", (w.width, w.height + 270), (46, 48, 56)); big.paste(w)
     for k, (t, c) in enumerate(ic.items()): c.save(f"{a.out}/{t}_{n}.png"); c = c.resize((256, 256), Image.NEAREST); big.paste(c, (20 + k * 280, w.height), c)
     big.save(f"{a.out}/{n}_worn.png"); print(n, o.size)
     for d in [a.bake] if a.bake else []:
-        o.save(f"{d}/{n}_humanoid.png"); i.save(f"{d}/{n}_humanoid_leggings.png")
+        for im, layer in ((o, "humanoid"), (i, "humanoid_leggings"), (wings, "wings")):
+            if layer in spec["layers"] and spec.get("pieces") != ["mask"]: im.save(f"{d}/{n}_{layer}.png")
         for t, c in ic.items(): c.save(f"{d}/{t}_{n}.png")

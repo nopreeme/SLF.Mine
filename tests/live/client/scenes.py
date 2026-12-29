@@ -173,7 +173,10 @@ ARMOUR_SETS = {"splitblade": {"head": "mask_splitblade", "chest": "chest_splitbl
                "secondil_guard": {"head": "mask_secondil_guard", "chest": "chest_secondil_guard", "legs": "pants_secondil_guard",
                                   "feet": "boots_secondil_guard"},
                "thirdrema_guard": {"head": "mask_thirdrema_guard", "chest": "chest_thirdrema_guard", "legs": "pants_thirdrema_guard",
-                                   "feet": "boots_thirdrema_guard"}}   # worn armour sets (tools/gen_armor.py): slot -> give function
+                                   "feet": "boots_thirdrema_guard"},
+               "guardian": {"head": "helm_guardian", "chest": "chest_guardian", "legs": "legs_guardian", "feet": "boots_guardian"},
+               "leather": {"head": "leather_cap", "chest": "leather_tunic", "legs": "leather_pants", "feet": "leather_boots"},
+               "battlehorn": {"head": "helm_battlehorn"}, "guard_cloak": {"chest": "guard_cloak"}}   # worn armour sets (tools/gen_armor.py): slot -> give function
 
 
 def _give_spec(name: str) -> str:
