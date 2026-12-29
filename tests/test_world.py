@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 try: import numpy as np
 except ImportError: np = None
-if np is not None: from world import anvil, build, firstia as F, land as L, marsh as M, secondil as D, weathered, wilds  # noqa: E402
+if np is not None: from world import anvil, build, firstia as F, land as L, marsh as M, rabituza as R, rocks as K, secondil as D, weathered, wilds  # noqa: E402
 if np is not None: from world.canvas import Frame  # noqa: E402
 
 OPEN = ("air", "light", "short_grass", "tall_grass", "poppy", "dandelion", "cornflower", "oxeye_daisy", "azure_bluet", "allium", "fern", "leaf_litter")
@@ -51,6 +51,18 @@ class TestWorld(unittest.TestCase):
                     self.assertGreater(float(F.within(x, z)), 2.5, f"{a} stands in the wall")
                     for t in F.WALL: self.assertGreater(np.hypot(x - t[0], z - t[1]), 5.7, f"{a} stands in the tower {t}")
         for f in F.FIELDS: self.assertTrue(all(apart(f, a) for a in lots), f"a house in the field {f}")
+
+    def test_windows_let_light_in_and_yards_can_be_entered(self):
+        """Every pane has its other half, open air outside and no wall right behind it; and the fenced yards have gates."""
+        import glass
+        c = self.p.c; A = c.a; names = [n[10:] for n in c.names]; panes = {i: n for i, n in enumerate(names) if n.startswith("iron_door[")}; n = 0
+        self.assertEqual({v for v in panes.values()} - {glass.state(l, o, h) for l in glass.LOOKS for o in glass.WAYS for h in glass.HALVES}, set())
+        for y, k, i in np.argwhere(np.isin(A, list(panes))):
+            x, y, z = int(i) + c.x0, int(y) + c.LOW, int(k) + c.z0; s = c.get(x, y, z)
+            if "half=lower" not in s: continue
+            n += 1; self.assertEqual(c.get(x, y + 1, z), s.replace("lower", "upper")); out = next(o for o in glass.WAYS if glass.state("lattice", o, "lower") == s); dx, dz = {"south": (0, 1), "north": (0, -1), "east": (1, 0), "west": (-1, 0)}[out]
+            self.assertIn(c.get(x + dx, y + 1, z + dz).split("[")[0], ("air", "light"), (x, y, z)); self.assertNotEqual(c.get(x - dx, y + 1, z - dz).split("[")[0], "spruce_planks", (x, y, z))
+        self.assertGreater(n, 250); self.assertGreater(sum(int((A == i).sum()) for i, v in enumerate(names) if v.startswith("spruce_fence_gate")), 30)
 
     def test_the_wall_is_closed(self):
         """Walking along the ground, the gates are the only way out (the insides of the towers reach 5 blocks past the wall)."""
@@ -122,6 +134,7 @@ class TestSecondil(unittest.TestCase):
     def test_from_the_forest_over_the_bridge_and_through_the_town(self):
         (sx, sz), (bx, bz) = wilds.spots(self.p.land); X, Z = D.MID; been = self.walk((sx, 91, sz)); inside = lambda x, z: D.WALL - 5 > float(D.out(x - X, z - Z))
         for what, x, z in (("the bridge", bx, bz), ("the east gate", X + D.WALL, Z), ("the inn", X + 61, Z), ("the market square", X + 38, Z - 32), ("the back alley", X + 65, Z + 27), ("the plaza", X + 44, Z), ("the castle's gate", X + 26, Z), ("the west gate", X - D.WALL, Z), ("the marsh road", X - 120, Z), ("the north street", X, Z - 80), ("the south street", X, Z + 80)): self.assertTrue(any((x + a, z + b) in been for a in (-1, 0, 1) for b in (-1, 0, 1)), f"no way to {what}")
+        x, y, z, _ = self.p.marks["magic_out"]; self.assertIn((x, z - 2), been); self.assertEqual(self.p.c.get(x, y, z + 1), "mud_bricks", "no wall behind the magic door")
         for u, v, way, *_, key in D.plots(): a, b = {"s": (0, 2), "n": (0, -2), "e": (2, 0), "w": (-2, 0)}[way]; self.assertIn((X + u + a, Z + v + b), been, f"no way to the door of {key}")
         self.assertFalse(any(max(abs(x - X), abs(z - Z)) < 19 for x, z in been), "the castle is open")
         there = self.walk((sx, 91, sz), [(bx - 2, bz - 3, bx + 2, bz + 4)]); self.assertFalse(any(x < bx - 25 for x, _ in there), "a way over the gorge beside the bridge")
@@ -157,6 +170,39 @@ class TestSecondil(unittest.TestCase):
         """The world is built in tiles: where two overlap, both have to hold the same."""
         x = build.CUTS[-1]; land = L.Land(); world = (-1552, -416, 704, 608); a, b = (build.Piece(land, box, world) for box in ((x - 112, 96, x + 48, 256), (x - 48, 96, x + 112, 256))); a.make(); b.make(); n = np.array
         A = n(a.c.names, object)[a.c.a[:, 32:-32, 112 - 4:112 + 4]]; B = n(b.c.names, object)[b.c.a[:, 32:-32, 48 - 4:48 + 4]]; self.assertEqual(int((A != B).sum()), 0)
+
+
+@unittest.skipIf(np is None, "needs numpy and Pillow")
+class SlantingRocks(unittest.TestCase):
+    """The great rocks of the Rampant Forest."""
+    land = None
+
+    def setUp(self): type(self).land = self.land or L.Land()
+
+    def test_they_keep_clear_of_the_road_and_the_places_in_the_forest(self):
+        others = [*wilds.CAMPS, *wilds.LAIRS, wilds.SPRING, *(s[:2] for s in wilds.SIGNS), wilds.spots(self.land)[0]]
+        for k, v in K.ROCKS.items():
+            q = K.Rock(k, *v); u, w = np.meshgrid(np.linspace(0, q.long, 40), np.linspace(-1, 1, 9)); x, z = q.place(u, w * (q.wide(u) + 3)); F = self.land.fields(x, z)
+            self.assertGreater(float(F["road"].min()), 10, k); self.assertLess(float(F["mountain"].max()), 1, k); self.assertGreater(min(float(np.hypot(x - a, z - b).min()) for a, b in others), 25, k)
+
+    def test_one_can_climb_them_and_the_cave_looks_out(self):
+        for k, v in K.ROCKS.items():
+            if not v[-1]: continue
+            q = K.Rock(k, *v); x0, z0, x1, z1 = q.box; p = build.Piece(self.land, (int(x0) // 16 * 16 - 48, int(z0) // 16 * 16 - 48, int(x1) // 16 * 16 + 64, int(z1) // 16 * 16 + 64)); p.make(); c = p.c
+            free = lambda x, y, z: c.get(x, y, z).split("[")[0] in OPEN + ("fern", "large_fern", "tall_grass", "short_grass", "moss_carpet", "leaf_litter", *K.T_FLOWERS)
+            x, y, z, _ = p.marks[k]; goals = {(x, y, z)} | ({p.marks["rock_cave"][:3]} if k == K.CAVE[0] else set()); self.assertGreater(y, 100); a, b = map(round, q.place(-12, 0))
+            for r in range(12):                                # the nearest open spot in the trees before its low end
+                s = next(((i, int(p.h[p.ix(i, j)[::-1]]) + 1, j) for i in range(a - r, a + r + 1) for j in range(b - r, b + r + 1) if all(free(i, int(p.h[p.ix(i, j)[::-1]]) + 1 + e, j) for e in (0, 1))), None)
+                if s: break
+            seen, todo = {s}, [s]
+            while todo and not goals <= seen:
+                i, h, j = todo.pop()
+                for d, e in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    for g in (h + 1, h, h - 1, h - 2):
+                        n = (i + d, g, j + e)
+                        if n in seen or not c.inside(*n) or not free(*n) or not free(n[0], g + 1, n[2]) or free(n[0], g - 1, n[2]) or (g > h and not free(i, h + 2, j)): continue
+                        seen.add(n); todo.append(n)
+            self.assertLessEqual(goals, seen, k)
 
 
 @unittest.skipIf(np is None, "needs numpy")
@@ -218,6 +264,53 @@ def cavern(z0, z1):
     box = (-3632, z0 - 32, -2512, z1 + 32); c = type("Low", (Canvas,), {"TALL": 96})(box); c.a[:] = c.id("stone"); gx, gz = np.meshgrid(np.arange(box[0], box[2]), np.arange(box[1], box[3]))
     near = lambda x, z, by: box[0] - by <= x < box[2] + by and box[1] - by <= z < box[3] + by; p = SimpleNamespace(c=c, box=box, core=(box[0], z0, box[2], z1), gx=gx, gz=gz, F={}, displays=[], marks={}, near=near, holds=lambda x, z: near(x, z, 0)); G.build(p)
     kind = np.array([0 if n.split("[")[0][10:] in G.SOFT or "wall_sign" in n or "glow_lichen" in n else 1 if "water" in n and "waterlogged" not in n or "sea_pickle" in n or "lily_pad" in n else 2 for n in c.names], np.uint8); return kind[c.a[:, 32:-32]], p.displays
+
+
+class Rabituza(unittest.TestCase):
+    """The rabbits' town: whoever comes out of the magic door can walk to every house, the palace, the arena and up the towers."""
+    @classmethod
+    def setUpClass(cls):
+        cls.p = p = build.Piece(L.Land(), (R.BOX[0] - 16, R.BOX[1] - 16, R.BOX[2] + 17, R.BOX[3] + 17), R.AREA); p.make(); names = [n[10:].split("[")[0] for n in p.c.names]
+        soft = np.array([n in OPEN or n in ("ladder", "wall_torch") or n.endswith(("_door", "_tulip", "carpet", "_wall_sign", "_wall_banner", "pressure_plate", "candle")) for n in names])[p.c.a]; hold = np.array([n == "ladder" for n in names])[p.c.a]
+        firm = ~soft & ~np.array([n.endswith(("fence", "_wall")) or n in ("water", "lava") for n in names])[p.c.a]; cls.stand = np.zeros(soft.shape, bool); cls.stand[1:-1] = soft[1:-1] & soft[2:] & (firm[:-2] | hold[1:-1]); cls.stand[1:-1] |= hold[1:-1] & soft[2:]
+        _, w, _ = p.c.a.shape; layer = p.c.a.shape[2] * w; row = p.c.a.shape[2]; steps = np.array([h * layer + k for h in (-3, -2, -1, 0, 1) for k in (1, -1, row, -row)] + [layer, -layer]); x, y, z = R.DOOR_IN; flat = cls.stand.ravel(); cls.seen = np.zeros(flat.size, bool)
+        at = np.array([(y - p.c.LOW) * layer + (R.MID[1] + z - p.c.z0) * row + R.MID[0] + x - p.c.x0]); cls.starts = bool(flat[at[0]]); cls.seen[at] = True
+        while at.size: q = np.unique((at[:, None] + steps).ravel()); q = q[(q >= 0) & (q < flat.size)]; at = q[flat[q] & ~cls.seen[q]]; cls.seen[at] = True
+        cls.seen = cls.seen.reshape(cls.stand.shape)
+
+    def been(self, u, v, low=R.G + 1, high=None, r=0): a, b = R.MID[1] + v - self.p.c.z0, R.MID[0] + u - self.p.c.x0; return bool(self.seen[low - self.p.c.LOW:(high or low) + 1 - self.p.c.LOW, a - r:a + r + 1, b - r:b + r + 1].any())
+
+    def test_one_can_walk_everywhere(self):
+        self.assertTrue(self.starts, "the magic door ends in a wall"); _, _, houses = R.plan(); self.assertGreater(len(houses), 170); self.assertEqual(sum(h[8] == "inn" for h in houses), 1)
+        for u, v, way, w, d, floors, kind, roof, rooms, _ in houses:
+            if rooms == "inn": continue
+            a, b = {"s": (0, 1), "n": (0, -1), "e": (1, 0), "w": (-1, 0)}[way]; self.assertTrue(self.been(u + a, v + b), f"no way to the house at {u} {v}"); self.assertTrue(self.been(u - 2 * a, v - 2 * b), f"no way into the {rooms} at {u} {v}")
+        for what, u, v in (("the outer gate", 0, 181), ("the inner gate", 0, -22), ("Peatz", R.PEATZ[0], R.PEATZ[1] - 2), ("the arena's floor", *R.ARENA), ("the passage to it", R.ARENA[0] + 60, R.ARENA[1]), ("the pumpkin house", R.PUMPKIN[0], R.PUMPKIN[1] + 1)): self.assertTrue(self.been(u, v), what)
+        self.assertTrue(self.been(R.ARENA[0], R.ARENA[1] + 55, R.G + 8, R.G + 18, 2), "the stands")
+        for u, v, look, k in R.TOWERS: self.assertTrue(self.been(u, v + (2 if k > 0.9 else 1)), f"into the tower at {u} {v}"); self.assertTrue(k < 0.9 or self.been(u, v, R.G + 18, R.G + 26, 2), f"up the tower at {u} {v}")
+
+    def test_the_palace_can_be_reached(self):
+        import gen_palace as Q
+        y = R.G + R.HILL + 1; self.assertTrue(self.been(R.TREE[0] - Q.KEEP[0], R.TREE[1] - Q.KEEP[1] - 2, y + 48, y + 50, 1), "Vysache's hall")
+
+    def test_the_closed_gates_stay_closed(self):
+        for a, b in ((0, -32), (0, 32), (-32, 0)): self.assertFalse(self.been(R.ARENA[0] + a, R.ARENA[1] + b), "behind a portcullis")
+
+    def test_people_stand_on_the_ground(self):
+        self.assertGreater(len(self.p.people), 55)
+        for who, x, y, z, _ in self.p.people:
+            self.assertTrue((ROOT / "data_pack/data/slf/function/npc/body" / f"{who}.mcfunction").exists(), who); self.assertTrue(self.stand[y - self.p.c.LOW, z - self.p.c.z0, x - self.p.c.x0], f"{who} at {x} {y} {z}")
+
+    def test_its_models_are_there(self):
+        import re
+        for q in self.p.displays:
+            for m in re.findall(r'item_model":"slf:(town/[a-z0-9_]+)"', q[3]): self.assertTrue((ROOT / f"resource_pack/assets/slf/items/{m}.json").exists(), m)
+
+    def test_it_lies_by_itself(self):
+        """In a piece of its own, away from the others; and all of it is the rabbits' land, where no monsters appear."""
+        import gen_world
+        B = build.whole(gen_world.AREA); self.assertEqual(B[-1], R.AREA); self.assertTrue(all(apart(R.AREA, b) for b in B[:-1])); self.assertEqual([b for b in build.tiles(B) if not apart(b, R.BOX)], [R.AREA]); self.assertTrue((self.p.F["biome"] == L.RABITUZA).all())
+        self.assertFalse(json.loads((ROOT / "data_pack/data/slf/worldgen/biome/rabituza.json").read_text())["spawners"].get("monster"))
 
 
 class Grotto(unittest.TestCase):

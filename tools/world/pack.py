@@ -5,7 +5,7 @@ import json, os, re, shutil, sys, zipfile
 from pathlib import Path
 
 import make_test_world as M
-from . import firstia, land as L, secondil, thirdrema
+from . import firstia, land as L, rabituza, secondil, thirdrema, wilds
 
 NAME = "SLF.Mine World"
 FLAT = {"layers": [{"block": "minecraft:bedrock", "height": 1}, {"block": "minecraft:deepslate", "height": 63}, {"block": "minecraft:stone", "height": L.TOWN - 4}, {"block": "minecraft:dirt", "height": 3}, {"block": "minecraft:grass_block", "height": 1}], "biome": "minecraft:plains", "features": False, "lakes": False, "structure_overrides": []}
@@ -49,13 +49,13 @@ def wait(S, *corner):
     raise SystemExit(f"chunks not loaded: {corner}")
 
 
-MARKS = {"forest": "wanderer/set_forest", "snake": "mob/boss/ravenous_snake/lair/set", "gate": "mob/boss/ravenous_snake/lair/set_gate", "upper": "town/upper/set", "moon": "town/moon_door/set", **{k: f'spot/set {{id:"{k}"}}' for k in ("miner", "redcaps", "digger")}}                       # what the pack asks an admin to mark
+MARKS = {"forest": "wanderer/set_forest", "snake": "mob/boss/ravenous_snake/lair/set", "gate": "mob/boss/ravenous_snake/lair/set_gate", "upper": "town/upper/set", "moon": "town/moon_door/set", "colosseum": "area/set/vorpal_colosseum", "magic_in": 'town/magic_door/set {id:"rabituza"}', "magic_out": 'town/magic_door/set {id:"secondil"}', **{k: f'spot/set {{id:"{k}"}}' for k in ("miner", "redcaps", "digger", *(f"lair_{i + 1}" for i in range(len(wilds.LAIRS))), "rock_1", "rock_2", "rock_3", "rock_4", "rock_cave")}}                       # what the pack asks an admin to mark
 
 
 def people(S, piece):
     """The townsfolk, and the marks the pack asks an admin for: the towns, Firstia's inn, the Rampant Forest, the snake's lair and its bridge."""
     for t in piece.towns:
-        m = {"firstia": firstia, "secondil": secondil, "thirdrema": thirdrema}[t]; X0, Z0, X1, Z1 = getattr(m, "HOMES", m.BOX)
+        m = {"firstia": firstia, "secondil": secondil, "thirdrema": thirdrema, "rabituza": rabituza}[t]; X0, Z0, X1, Z1 = getattr(m, "HOMES", m.BOX)
         for q in ((x, z, min(x + 255, X1), min(z + 255, Z1)) for x in range(X0, X1 + 1, 256) for z in range(Z0, Z1 + 1, 256)): S.cmd("forceload add " + " ".join(map(str, q))); wait(S, *q)              # (at most 256 chunks at a time)
         S.cmd("kill @e[tag=slf.npc]") if t == piece.towns[0] else None
         for who, x, y, z, way in piece.people:

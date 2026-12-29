@@ -49,6 +49,8 @@ execute as @e[type=minecraft:marker,tag=slf.upper_gate] at @s run function slf:t
 execute as @e[type=minecraft:marker,tag=slf.moon_door] at @s run function slf:town/moon_door/second
 # The goblin camps of the Rampant Forest
 execute as @e[type=minecraft:marker,tag=slf.camp] at @s run function slf:mob/camp/second
+# The magic doors between Secondil and Rabituza
+execute as @e[type=minecraft:marker,tag=slf.magic_door] at @s run function slf:town/magic_door/second
 # The Diremarsh's marked places (slf:spot/*)
 execute as @e[type=minecraft:marker,tag=slf.spot] at @s run function slf:spot/second
 # (a Lycagon or Wethermon from before their 3D bodies gets one)

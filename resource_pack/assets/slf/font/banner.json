@@ -2,7 +2,7 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "slf:font/banner/firstia.png",
+      "file": "slf:font/banner/vorpal_colosseum.png",
       "height": 56,
       "ascent": 56,
       "chars": [
@@ -11,7 +11,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/banner/secondil.png",
+      "file": "slf:font/banner/rabituza.png",
       "height": 56,
       "ascent": 56,
       "chars": [
@@ -20,7 +20,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/banner/thirdrema.png",
+      "file": "slf:font/banner/firstia.png",
       "height": 56,
       "ascent": 56,
       "chars": [
@@ -29,7 +29,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/banner/rampant_forest.png",
+      "file": "slf:font/banner/secondil.png",
       "height": 56,
       "ascent": 56,
       "chars": [
@@ -38,7 +38,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/banner/diremarsh.png",
+      "file": "slf:font/banner/thirdrema.png",
       "height": 56,
       "ascent": 56,
       "chars": [
@@ -47,7 +47,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/banner/grotto.png",
+      "file": "slf:font/banner/rampant_forest.png",
       "height": 56,
       "ascent": 56,
       "chars": [
@@ -56,11 +56,29 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/banner/hidden_garden.png",
+      "file": "slf:font/banner/diremarsh.png",
       "height": 56,
       "ascent": 56,
       "chars": [
         "\ue306"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/banner/grotto.png",
+      "height": 56,
+      "ascent": 56,
+      "chars": [
+        "\ue307"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/banner/hidden_garden.png",
+      "height": 56,
+      "ascent": 56,
+      "chars": [
+        "\ue308"
       ]
     },
     {

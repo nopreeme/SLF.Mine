@@ -5,14 +5,14 @@ import random
 import numpy as np
 from PIL import Image
 
-from . import anvil, firstia, grotto, land as L, marsh, secondil, thirdrema, trees as T, wilds
+from . import anvil, firstia, grotto, land as L, marsh, rabituza, rocks, secondil, thirdrema, trees as T, wilds
 import gen_blocks
 from .canvas import Canvas
 
 ROCK = ("stone", "andesite", "tuff", "calcite")
 
 
-TOWNS = (firstia, secondil, thirdrema)
+TOWNS = (firstia, secondil, thirdrema, rabituza)
 
 
 class Piece:
@@ -37,7 +37,7 @@ class Piece:
         for t in towns: t.ground(self); t.keep(self)
         wilds.ground(self); marsh.ground(self)
         for t in towns: t.build(self); self.people += t.people(self)
-        wilds.build(self); marsh.build(self); self.woods(); self.grow(); grotto.build(self)
+        wilds.build(self); marsh.build(self); rocks.build(self); self.woods(); self.grow(); grotto.build(self)
         for t in towns: self.safe(t.safe(self))
 
     def safe(self, where):
@@ -116,11 +116,11 @@ NORTH = (-3760, -1760, -2640, -512); CORNER = (-3136, -512, -3024, -256)        
 
 def whole(area):
     """The main piece with the north, as boxes that overlap (so that land.edge sees no edge between them)."""
-    return (area, NORTH, CORNER, (area[0], NORTH[1], NORTH[2], area[3]), (CORNER[0], NORTH[1], NORTH[2], CORNER[3]))
+    return (area, NORTH, CORNER, (area[0], NORTH[1], NORTH[2], area[3]), (CORNER[0], NORTH[1], NORTH[2], CORNER[3]), rabituza.AREA)
 
 
 def tiles(area):
-    if isinstance(area[0], tuple): x0, z0, x1, z1 = NORTH; return [*tiles(area[0]), (x0, -1136, x1, z1), (x0, z0, x1, -1136), CORNER]
+    if isinstance(area[0], tuple): x0, z0, x1, z1 = NORTH; return [*tiles(area[0]), (x0, -1136, x1, z1), (x0, z0, x1, -1136), CORNER, rabituza.AREA]
     x0, z0, x1, z1 = area; cut = [x0, *(x for x in CUTS if x0 < x < x1), x1]; return [(a, z0, b, z1) for a, b in zip(cut, cut[1:])]
 
 
@@ -139,7 +139,7 @@ class World:
     """A piece of any size, built in tiles by several processes."""
     def __init__(self, area, want="chunks"):
         import concurrent.futures as cf
-        self.boxes = [area] if not isinstance(area[0], tuple) else list(area[:3]); self.box = self.boxes[0]; jobs = [(area, b, want) for b in tiles(area)]
+        self.boxes = [area] if not isinstance(area[0], tuple) else [*area[:3], area[5]]; self.box = self.boxes[0]; jobs = [(area, b, want) for b in tiles(area)]
         with cf.ProcessPoolExecutor(3) as ex: parts = list(ex.map(tile, jobs))
         if want == "picture":
             B = [j[1] for j in jobs]; x0, z0 = min(b[0] for b in B), min(b[1] for b in B); im = np.full((max(b[3] for b in B) - z0, max(b[2] for b in B) - x0, 3), 24, np.uint8)

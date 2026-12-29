@@ -9,7 +9,7 @@ from .canvas import Frame
 
 SMOOTH, PILLAR, TEETH, GLASS = "smooth_quartz", "quartz_pillar[axis=y]", "slf:dentil_moulding", "light_blue_stained_glass"
 CLEAN = ((SMOOTH, 94), ("quartz_bricks", 6)); CREAM = (("slf:cream_plaster", 1),)
-ORANGE, GREEN = "waxed_cut_copper", "waxed_oxidized_cut_copper"
+ORANGE, GREEN = "waxed_cut_copper", "oxidized_cut_copper"                      # (the waxed oxidized one is a red roof tile in this pack)
 
 
 def tower(c, x, y, z, q0, high, r, cone, gallery=8, battlements=False, needle=6):

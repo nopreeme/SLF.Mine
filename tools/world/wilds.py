@@ -51,7 +51,7 @@ def build(p):
     for i, (x, z) in enumerate(CAMPS):
         if p.near(x, z, -16): camp(Frame(c, x, y0(x, z), z, i), r)
     for i, (x, z) in enumerate(LAIRS):
-        if p.near(x, z, -16): lair(Frame(c, x, y0(x, z), z, i), random.Random(i))
+        if p.near(x, z, -16): lair(Frame(c, x, y0(x, z), z, i), random.Random(i)); p.marks[f"lair_{i + 1}"] = (x, y0(x, z), z + 3, 90 * i)          # (for the goblins of the camp)
     x, z = SPRING
     if p.near(x, z, -16):
         for a in range(-9, 10):

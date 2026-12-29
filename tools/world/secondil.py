@@ -7,7 +7,7 @@ import math, random
 
 import numpy as np
 
-from . import shops, houses as B, trees as T, weathered as W
+from . import rabituza, shops, houses as B, trees as T, weathered as W
 from .canvas import Frame
 from .land import noise
 
@@ -122,6 +122,7 @@ def build(p):
     x, z = X(46, -47); T.broad(c, x, BASE + STEP + 1, z, r, 1)                              # the market's own tree
     for v, far in ((-13, 119), (14, 121), (-19, 126), (20, 129)):                       # the great trees on both sides of the road to the gate
         x, z = X(far, v); i, k = p.ix(x, z); T.broad(c, x, int(p.h[k, i]) + 1, z, r, 1)
+    x, z = X(65, 28); rabituza.magic_door(Frame(c, x, BASE + 1, z, TURN["n"])); p.marks["magic_out"] = (x, BASE + 1, z, 180)              # the end of the back alley
     p.displays += c.props
 
 
@@ -156,7 +157,7 @@ def flight(c, r, s, e, mid, half, low):
 
 
 def main_street(c):
-    """Kerbs along the main street, and behind its south side the narrow back alley: it bends once and ends at a wall of brown brick, where one day the door to Rabituza opens."""
+    """Kerbs along the main street, and behind its south side the narrow back alley: it bends once and ends at a wall of brown brick, where the door to Rabituza is (rabituza.magic_door)."""
     X, Z = MID; y = BASE + 1
     for u in [*range(62, 76), *range(83, 97)]:
         for v in (-3, 3): c.set(X + u, BASE, Z + v, "polished_tuff")

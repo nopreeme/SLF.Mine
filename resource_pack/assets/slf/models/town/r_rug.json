@@ -1,0 +1,1 @@
+{"textures": {"own": "slf:block/town/r_rug", "particle": "slf:block/town/r_rug"}, "elements": [{"from": [2.1333, 8.0, -4.8], "to": [13.8667, 8.16, 20.8], "faces": {"up": {"texture": "#own", "uv": [0, 0, 16, 16]}}}]}

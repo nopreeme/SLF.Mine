@@ -7,7 +7,7 @@ import numpy as np
 import gen_blocks
 
 DIRS = ("south", "west", "north", "east")                      # a quarter turn each (clockwise from above), as a sign's rotation counts them
-HOLDS = {"chest": "chest", "barrel": "barrel", "furnace": "furnace", "smoker": "smoker", "blast_furnace": "blast_furnace", "campfire": "campfire", "bell": "bell", "brewing_stand": "brewing_stand", "decorated_pot": "decorated_pot", "lectern": "lectern"}
+HOLDS = {"chest": "chest", "barrel": "barrel", "furnace": "furnace", "smoker": "smoker", "blast_furnace": "blast_furnace", "campfire": "campfire", "bell": "bell", "brewing_stand": "brewing_stand", "decorated_pot": "decorated_pot", "lectern": "lectern", "enchanting_table": "enchanting_table", "chiseled_bookshelf": "chiseled_bookshelf"}
 JOINS = re.compile(r"_(fence|wall|stairs|pane|bars)$")         # what the game joins to its neighbours
 
 

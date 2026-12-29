@@ -82,11 +82,11 @@ plots.done = None
 
 
 # who stands about: (npc, q, v, looks)
-FOLK = [("town_guard", -19, -9, "e"), ("town_guard", -19, 9, "e"), ("town_guard", 12, -4, "e"), ("town_guard", 163.4, -7, "e"), ("town_guard", 163.4, 7, "e"), ("town_guard", 258, -7, "e"), ("town_guard", 258, 7, "e"), ("town_guard", 180, 3, "w"),
+FOLK = [("thirdrema_guard", -19, -9, "e"), ("thirdrema_guard", -19, 9, "e"), ("thirdrema_guard", 12, -4, "e"), ("thirdrema_guard", 163.4, -7, "e"), ("thirdrema_guard", 163.4, 7, "e"), ("thirdrema_guard", 258, -7, "e"), ("thirdrema_guard", 258, 7, "e"), ("thirdrema_guard", 180, 3, "w"),
         ("merchant", 33, -13, "w"), ("merchant", 33, 13, "w"), ("merchant", 55, -11, "s"), ("merchant", 55, 11, "n"), ("merchant", 65, 40, "e"), ("merchant", 65, -40, "e"), ("townsman", 5, 30, "n"), ("townswoman", 6, -30, "s"), ("adventurer", 17, 2, "e"), ("adventurer", 18, -3, "s"), ("adventurer", 35, 40, "n"),
         ("child", 35, -26, "w"), ("child", 36, -24, "e"), ("townswoman", 34, -60, "s"), ("adventurer", 35, 84, "s"), ("townsman", 63, 20, "s"), ("townswoman", 62, -20, "n"), ("adventurer", 62, 5, "e"), ("townsman", 93, 30, "n"), ("townswoman", 94, -34, "s"), ("child", 92, 52, "w"), ("townsman", 93, -80, "s"),
         ("adventurer", 117, 12, "w"), ("adventurer", 116, -9, "s"), ("townswoman", 117, 50, "n"), ("townsman", 147, -30, "n"), ("adventurer", 147, 100, "s"), ("adventurer", 147, -100, "n"), ("townswoman", 171, 30, "n"), ("adventurer", 171, -34, "s"), ("adventurer", 200, 14, "w"), ("townsman", 221, -20, "s"), ("adventurer", 221, 24, "n")]
-INDOORS = {"tavern": [("merchant", 1, -6, "s")], "sweets": [("townswoman", 1, -6, "s")], "tailor": [("merchant", 1, -6, "s")], "inn": [("townswoman", 4, -7, "s")], "maps": [("merchant", 1, -6, "s")], "serpent": [("merchant", 1, -8, "s"), ("adventurer", -1, -4, "s")], "pharmacy": [("townswoman", 1, -6, "s")], "guard": [("town_guard", 2, -2, "s")], "jeweller": [("merchant", 1, -6, "s")]}
+INDOORS = {"tavern": [("merchant", 1, -6, "s")], "sweets": [("townswoman", 1, -6, "s")], "tailor": [("merchant", 1, -6, "s")], "inn": [("townswoman", 4, -7, "s")], "maps": [("merchant", 1, -6, "s")], "serpent": [("merchant", 1, -8, "s"), ("adventurer", -1, -4, "s")], "pharmacy": [("townswoman", 1, -6, "s")], "guard": [("thirdrema_guard", 2, -2, "s")], "jeweller": [("merchant", 1, -6, "s")]}
 
 
 def ground_at(q): return FRONT if q < -8.5 else int(LEVELS[0]) if q < 0 else int(level(q))
