@@ -11,6 +11,7 @@ function slf:test/showcase/remove
 kill @e[tag=slf.world_part]
 fill ~-24 ~ ~-24 ~24 ~15 ~0 minecraft:air
 fill ~-24 ~ ~1 ~24 ~15 ~24 minecraft:air
+fill ~25 ~ ~-24 ~37 ~15 ~24 minecraft:air
 fill ~-24 ~0 ~25 ~24 ~7 ~64 minecraft:air
 fill ~-24 ~8 ~25 ~24 ~15 ~64 minecraft:air
 fill ~-24 ~0 ~65 ~24 ~7 ~86 minecraft:air
@@ -25,7 +26,7 @@ fill ~-24 ~-1 ~25 ~24 ~-1 ~64 minecraft:grass_block
 fill ~-24 ~-1 ~65 ~24 ~-1 ~86 minecraft:grass_block
 fill ~-24 ~-1 ~87 ~24 ~-1 ~104 minecraft:grass_block
 fill ~-2 ~-1 ~-49 ~2 ~-1 ~-25 minecraft:grass_block
-fill ~-24 ~-1 ~-24 ~24 ~-1 ~24 minecraft:grass_block
-fill ~-24 ~-2 ~-24 ~24 ~-2 ~24 minecraft:dirt
+fill ~-24 ~-1 ~-24 ~37 ~-1 ~24 minecraft:grass_block
+fill ~-24 ~-2 ~-24 ~37 ~-2 ~24 minecraft:dirt
 kill @e[type=minecraft:item,distance=..130,nbt={Age:0s}]
 kill @s

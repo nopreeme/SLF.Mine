@@ -2,6 +2,7 @@
 execute if entity @e[tag=slf.talking,tag=slf.npc.townsman] run function slf:npc/townsman
 execute if entity @e[tag=slf.talking,tag=slf.npc.townswoman] run function slf:npc/townswoman
 execute if entity @e[tag=slf.talking,tag=slf.npc.town_guard] run function slf:npc/town_guard
+execute if entity @e[tag=slf.talking,tag=slf.npc.thirdrema_guard] run function slf:npc/thirdrema_guard
 execute if entity @e[tag=slf.talking,tag=slf.npc.merchant] run function slf:npc/merchant
 execute if entity @e[tag=slf.talking,tag=slf.npc.adventurer] run function slf:npc/adventurer
 execute if entity @e[tag=slf.talking,tag=slf.npc.child] run function slf:npc/child

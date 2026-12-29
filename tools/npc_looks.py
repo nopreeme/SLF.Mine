@@ -345,6 +345,43 @@ def bartender():
     O["leg"] = {"shapes": [poly("cloth", [[-2.6, 0], [3, 0], [3, 8.4], [-2.6, 8.4]], 0.1), line("cloth", [[-2.6, 8.0], [3, 8.0]], 0.6, -0.2)], "light": [fold([[0.2, 1], [0.6, 8]])]}; return l
 
 
+# ---------------------------------------------------------------------------- the gate guards of Thirdrema (after the anime)
+RUST, SASH, PLATE, PALE = ["#4a1c1e", "#76332c", "#a0503f", "#bf6b52", "#d88f6e"], ["#241618", "#3c2624", "#573a33", "#705045", "#8d6b5b"], ["#4b525e", "#6d7681", "#8f999e", "#adb6b8", "#ccd3d2"], ["#7e8798", "#acb4c0", "#d2d8dd", "#ebeff0", "#ffffff"]
+
+
+def thirdrema_guard(skin, hair_, eyes, stache=False, **f):
+    """A tall pointed helmet with a pale ridge and a nose guard over a rust-brown cloth hood; grey plate with raised pale lines; round white shoulder plates; a brown sash; a
+    long rust-red skirt with a yellow edge, open at the front. Shoulders and skirt are 3D and part of the head's model: a guard never turns its head without its body."""
+    hem = lambda side, a, b: [{"on": ["skirt"], "from": side, "line": [[a, -15.3], [b, -15.3]], "w": 1.3, "pal": "yellow", "level": 0.1}]
+    parts = [
+        {"name": "helmet", "pal": "plate", "rows": [[12.2, 5.0, 5.1, 8, 8], [14.4, 4.2, 4.3, 8, 7.9], [16.2, 3.1, 3.2, 8, 7.8], [17.7, 1.9, 1.9, 8, 7.7], [18.9, 0.8, 0.8, 8, 7.6]], "step": 1.35, "soft": 1, "base": 0.5, "light": 0.3}, box("crown", "plate", [3.0, 9.6, 2.9, 13.0, 12.4, 13.1], 0.5),
+        plate("ridge", "pale", [[13.0, 10.4], [13.9, 10.4], [13.8, 12.6], [12.9, 14.8], [11.7, 16.8], [10.2, 18.6], [8.2, 19.5], [8.2, 18.4], [10.4, 16.2], [12.2, 13.0]], "x", 8, 1.5, 0.66),
+        box("brow", "pale", [2.8, 9.4, 8.4, 13.2, 10.8, 13.5], 0.6), plate("nose", "pale", [[6.9, 10.6], [9.1, 10.6], [8.8, 7.6], [8, 6.8], [7.2, 7.6]], "z", 13.5, 0.9, 0.72),
+        box("nape", "rust", [3.2, 2.6, 2.9, 12.8, 9.9, 4.5], 0.5), box("hood", "rust", [11.9, 2.8, 3.6, 13.0, 9.9, 12.4], 0.56, True), box("cheek", "rust", [11.2, 2.8, 11.6, 12.6, 6.6, 12.9], 0.5, True), box("throat", "rust", [4.0, 2.4, 11.0, 12.0, 3.9, 12.9], 0.4),
+        {"name": "shoulder", "pal": "pale", "blob": [14.7, 2.1, 8], "r": [3.2, 2.7, 3.6], "step": 1.5, "power": 2.6, "mirror": True, "base": 0.6, "light": 0.3}, box("rim", "plate", [12.3, -1.3, 4.9, 17.1, -0.4, 11.1], 0.4, True), box("collar", "pale", [11.6, 2.4, 5.0, 12.7, 5.0, 11.0], 0.66, True),
+        {"name": "sash", "pal": "sash", "rows": [[-7.8, 5.2, 3.3, 8, 8], [-4.6, 5.2, 3.3, 8, 8]], "step": 1.6, "base": 0.5}, box("buckle", "plate", [6.7, -7.1, 11.1, 9.3, -5.1, 11.8], 0.44),
+        {"name": "skirt", "pal": "rust", "rows": [[-16, 6.0, 4.9, 8, 7.8], [-13, 5.6, 4.4, 8, 7.8], [-10, 5.2, 3.8, 8, 7.9], [-7.4, 4.8, 3.1, 8, 8]], "step": 2.9, "base": 0.62, "light": 0.08}]
+    if stache: parts.append(plate("stache", "hair", [[8, 6.9], [10.0, 6.6], [11.0, 5.0], [10.2, 4.9], [9.2, 5.7], [8, 5.8]], "z", 12.9, 0.9, 0.62, True))
+    decals = [{"on": ["skirt"], "from": "front", "poly": [[7.1, -7.0], [8.9, -7.0], [10.3, -17], [5.7, -17]], "pal": "black", "level": -0.05}, {"on": ["skirt"], "from": "front", "line": [[9.0, -7], [10.5, -17]], "w": 0.9, "pal": "yellow", "level": 0.15}, {"on": ["skirt"], "from": "front", "line": [[7.0, -7], [5.5, -17]], "w": 0.9, "pal": "yellow", "level": 0.15},
+              {"on": ["skirt"], "from": "front", "line": [[10.8, -15.3], [15, -15.3]], "w": 1.3, "pal": "yellow", "level": 0.1}, {"on": ["skirt"], "from": "front", "line": [[1, -15.3], [5.2, -15.3]], "w": 1.3, "pal": "yellow", "level": 0.1}, *hem("back", 1, 15), {"on": ["skirt"], "from": "sides", "line": [[1, -15.3], [15, -15.3]], "w": 1.3, "pal": "yellow", "level": 0.1},
+              {"on": ["skirt"], "from": "back", "line": [[5.4, -8], [4.6, -14]], "w": 0.7, "pal": "rust", "level": -0.22}, {"on": ["skirt"], "from": "back", "line": [[10.2, -9], [11.2, -14]], "w": 0.7, "pal": "rust", "level": -0.22}, {"on": ["skirt"], "from": "sides", "line": [[6.6, -9], [5.8, -14]], "w": 0.7, "pal": "rust", "level": -0.22},
+              {"on": ["shoulder", "shoulder_m"], "from": "front", "line": [[12.0, -0.2], [18.6, -0.2]], "w": 0.6, "pal": "pale", "level": -0.4}, {"on": ["shoulder"], "from": "front", "poly": [[13.0, 2.6], [13.7, 2.6], [13.7, 3.3], [13.0, 3.3]], "pal": "plate", "level": -0.3}, {"on": ["shoulder_m"], "from": "front", "poly": [[2.3, 2.6], [3.0, 2.6], [3.0, 3.3], [2.3, 3.3]], "pal": "plate", "level": -0.3},
+              {"on": ["sash"], "from": "front", "line": [[3.4, -5.2], [12.6, -6.8]], "w": 0.6, "pal": "sash", "level": -0.25}, {"on": ["sash"], "from": "back", "line": [[3.4, -6.6], [12.6, -5.2]], "w": 0.6, "pal": "sash", "level": -0.25}]
+    L = person(skin, hair_, eyes=eyes, parts=parts, scalp=False, hand="thirdrema_spear", **f); L["head"]["decals"] = decals
+    L["palettes"].update(rust=RUST, sash=SASH, plate=PLATE, pale=PALE, yellow=["#7a6a34", "#a8964c", "#d2c474", "#ebe09a", "#fbf6c8"])
+    ring = [band("pale", 8.2, 9.2, 0.05, 0.25), band("plate", 9.2, 12, -0.08), *[line("black", [[x, 10.2], [x, 12]], 0.4, 0.1) for x in (-1, 0, 1)]]
+    L["skin"].update(body={"shapes": [full("plate")]}, arm={"shapes": [full("plate", 0.02), band("pale", 4.6, 5.4, -0.1, 0.25), *ring], "light": [fold([[-0.6, 5.6], [-0.4, 8]], 0.14)], "bottom": [full("black", 0.1)]},
+                     leg={"shapes": [full("black", 0.05), band("plate", 8.6, 12, 0.0), band("plate", 8.6, 9.4, 0.22, 0.25)], "light": [{"at": [0, 10.6], "r": [1.6, 0.8], "k": 0.14}]})
+    L["outfit"] = {"body": {"shapes": [full("plate", 0.06), line("pale", [[-4.6, 0.6], [0, 4.0], [4.6, 0.6]], 1.0, 0.1, 0.22), line("pale", [[0, 4.0], [0, 6.6]], 1.0, 0.1, 0.22), line("pale", [[-5, 9.0], [0, 6.4], [5, 9.0]], 1.0, 0.1, 0.22),
+                                       line("pale", [[7.6, 3.4], [9.4, 1.6], [12, 1.5]], 1.0, 0.1, 0.22, mirror=True), line("pale", [[7.0, 9.0], [9.6, 7.4], [10.6, 5.6], [12, 5.2]], 1.0, 0.1, 0.22, mirror=True), line("pale", [[4.2, 9.2], [7.0, 9.0]], 1.0, 0.05, 0.22, mirror=True), line("plate", [[12, 1.9], [12, 3.9]], 0.6, -0.3), {"pal": None, "band": [9.4, 12]}],
+                            "light": [{"at": [2.3, 3.0], "r": [1.3, 1.6], "k": 0.12, "mirror": True}, {"at": [0, 8.8], "r": [2.2, 1.0], "k": -0.12}]}}
+    return L
+
+
+FOLK.update(thirdrema_guard_1=lambda: thirdrema_guard("tan", "grey", GREY, True, eyes_="stern", brows="bushy", mouth="none"), thirdrema_guard_2=lambda: thirdrema_guard("fair", "brown", GREEN, eyes_="open", brows="worried", mouth="open"))
+# (end of the guards of Thirdrema)
+
+
 LOOKS = {**{f.__name__: f for f in (elder, guard_captain, garren, forgemaster, alchemist, farmer, daughter, marrow, lysa, halvor, borric, bartender)}, **FOLK}
 
 

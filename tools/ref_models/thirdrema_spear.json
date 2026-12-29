@@ -1,0 +1,278 @@
+{
+ "name": "thirdrema_spear",
+ "source": "Held by the gate guards of Thirdrema (anime): a black shaft a little longer than the guard, a long four-sided steel point widest near its foot, a pale collar with a ring, a pale metal foot.",
+ "pose": "upright",
+ "size": 0.85,
+ "grip": [
+  0,
+  56
+ ],
+ "palettes": {
+  "steel": [
+   "#3c4450",
+   "#66707c",
+   "#98a2a8",
+   "#c0c8ca",
+   "#eef2f2"
+  ],
+  "black": [
+   "#15161c",
+   "#24262f",
+   "#363944",
+   "#4c505c",
+   "#6c717d"
+  ],
+  "pale": [
+   "#7e8798",
+   "#acb4c0",
+   "#d2d8dd",
+   "#ebeff0",
+   "#ffffff"
+  ]
+ },
+ "parts": [
+  {
+   "name": "shaft",
+   "pal": "black",
+   "poly": [
+    [
+     -1.2,
+     20
+    ],
+    [
+     1.2,
+     20
+    ],
+    [
+     1.2,
+     90
+    ],
+    [
+     -1.2,
+     90
+    ]
+   ],
+   "depth": {
+    "type": "round",
+    "d": 1.2,
+    "axis": [
+     [
+      0,
+      20
+     ],
+     [
+      0,
+      90
+     ]
+    ]
+   },
+   "paint": "shade",
+   "base": 0.5
+  },
+  {
+   "name": "foot",
+   "pal": "pale",
+   "poly": [
+    [
+     -1.5,
+     86
+    ],
+    [
+     1.5,
+     86
+    ],
+    [
+     1.3,
+     94
+    ],
+    [
+     -1.3,
+     94
+    ]
+   ],
+   "depth": {
+    "type": "round",
+    "d": 1.5,
+    "axis": [
+     [
+      0,
+      86
+     ],
+     [
+      0,
+      94
+     ]
+    ]
+   },
+   "paint": "shade",
+   "base": 0.55
+  },
+  {
+   "name": "tip",
+   "pal": "steel",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     1.1,
+     3
+    ],
+    [
+     4.4,
+     14
+    ],
+    [
+     1.5,
+     19
+    ],
+    [
+     -1.5,
+     19
+    ],
+    [
+     -4.4,
+     14
+    ],
+    [
+     -1.1,
+     3
+    ]
+   ],
+   "depth": {
+    "type": "bevel",
+    "lo": 0.6,
+    "hi": 2.2,
+    "width": 4
+   },
+   "paint": "shade",
+   "base": 0.62,
+   "light": 0.25
+  },
+  {
+   "name": "collar",
+   "pal": "pale",
+   "poly": [
+    [
+     -1.6,
+     18.4
+    ],
+    [
+     1.6,
+     18.4
+    ],
+    [
+     1.6,
+     22.4
+    ],
+    [
+     -1.6,
+     22.4
+    ]
+   ],
+   "depth": {
+    "type": "round",
+    "d": 1.6,
+    "axis": [
+     [
+      0,
+      18.4
+     ],
+     [
+      0,
+      22.4
+     ]
+    ]
+   },
+   "paint": "shade",
+   "base": 0.6
+  },
+  {
+   "name": "ring",
+   "pal": "pale",
+   "poly": [
+    [
+     -2.1,
+     22.2
+    ],
+    [
+     2.1,
+     22.2
+    ],
+    [
+     2.1,
+     23.8
+    ],
+    [
+     -2.1,
+     23.8
+    ]
+   ],
+   "depth": {
+    "type": "round",
+    "d": 2.1,
+    "axis": [
+     [
+      0,
+      22.2
+     ],
+     [
+      0,
+      23.8
+     ]
+    ]
+   },
+   "paint": "shade",
+   "base": 0.5
+  }
+ ],
+ "decals": [
+  {
+   "on": [
+    "tip"
+   ],
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     4.6,
+     14
+    ],
+    [
+     0,
+     14
+    ]
+   ],
+   "pal": "steel",
+   "level": -0.14
+  },
+  {
+   "on": [
+    "tip"
+   ],
+   "poly": [
+    [
+     -4.6,
+     14
+    ],
+    [
+     4.6,
+     14
+    ],
+    [
+     1.5,
+     19.2
+    ],
+    [
+     -1.5,
+     19.2
+    ]
+   ],
+   "pal": "steel",
+   "level": -0.42
+  }
+ ]
+}

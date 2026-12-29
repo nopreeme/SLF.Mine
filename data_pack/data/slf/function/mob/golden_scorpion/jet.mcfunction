@@ -1,0 +1,10 @@
+# As a Golden Scorpion: the jet of poison, from the point of its stinger to the ring.
+execute unless entity @n[tag=slf.fx_acid_shot_warn,distance=..40] unless entity @n[tag=slf.fx_acid_wide_warn,distance=..40] run return 0
+execute positioned ^ ^4.6 ^2 facing entity @n[tag=slf.fx,distance=..40] feet positioned ^ ^0.51 ^1.6 if entity @n[tag=slf.fx,distance=1..] run particle minecraft:dust{color:[0.78,0.92,0.2],scale:2.2} ~ ~ ~ 0.15 0.15 0.15 0 5 force
+execute positioned ^ ^4.6 ^2 facing entity @n[tag=slf.fx,distance=..40] feet positioned ^ ^0.9 ^3.2 if entity @n[tag=slf.fx,distance=1..] run particle minecraft:dust{color:[0.78,0.92,0.2],scale:2.2} ~ ~ ~ 0.15 0.15 0.15 0 5 force
+execute positioned ^ ^4.6 ^2 facing entity @n[tag=slf.fx,distance=..40] feet positioned ^ ^1.16 ^4.8 if entity @n[tag=slf.fx,distance=1..] run particle minecraft:dust{color:[0.78,0.92,0.2],scale:2.2} ~ ~ ~ 0.15 0.15 0.15 0 5 force
+execute positioned ^ ^4.6 ^2 facing entity @n[tag=slf.fx,distance=..40] feet positioned ^ ^1.28 ^6.4 if entity @n[tag=slf.fx,distance=1..] run particle minecraft:dust{color:[0.78,0.92,0.2],scale:2.2} ~ ~ ~ 0.15 0.15 0.15 0 5 force
+execute positioned ^ ^4.6 ^2 facing entity @n[tag=slf.fx,distance=..40] feet positioned ^ ^1.28 ^8.0 if entity @n[tag=slf.fx,distance=1..] run particle minecraft:dust{color:[0.78,0.92,0.2],scale:2.2} ~ ~ ~ 0.15 0.15 0.15 0 5 force
+execute positioned ^ ^4.6 ^2 facing entity @n[tag=slf.fx,distance=..40] feet positioned ^ ^1.16 ^9.6 if entity @n[tag=slf.fx,distance=1..] run particle minecraft:dust{color:[0.78,0.92,0.2],scale:2.2} ~ ~ ~ 0.15 0.15 0.15 0 5 force
+execute positioned ^ ^4.6 ^2 facing entity @n[tag=slf.fx,distance=..40] feet positioned ^ ^0.9 ^11.2 if entity @n[tag=slf.fx,distance=1..] run particle minecraft:dust{color:[0.78,0.92,0.2],scale:2.2} ~ ~ ~ 0.15 0.15 0.15 0 5 force
+execute positioned ^ ^4.6 ^2 facing entity @n[tag=slf.fx,distance=..40] feet positioned ^ ^0.51 ^12.8 if entity @n[tag=slf.fx,distance=1..] run particle minecraft:dust{color:[0.78,0.92,0.2],scale:2.2} ~ ~ ~ 0.15 0.15 0.15 0 5 force

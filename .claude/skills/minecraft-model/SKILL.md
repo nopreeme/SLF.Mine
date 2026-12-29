@@ -103,13 +103,14 @@ Add `--bake tools/ref_models/baked`. The generators read the baked files, so the
   `FOLK` in `tools/gen_npcs.py` and run that. `person(...)` mixes skin, hair, clothes and hats for townsfolk; a named character gets a
   function of its own. Shade the head's sides with 3D pieces, keep the eyes free (rows 7 to 10 of the face), and start a skirt below the
   belt. A quest giver also goes in `BUSTS` in `tools/gen_portraits.py`; then run that and `gen_dialogs.py`. What they carry is a weapon
-  spec with `"pose": "upright"`. At most 300 faces on a head: a town has many.
+  spec with `"pose": "upright"`. At most 300 faces on a head: a town has many. Shoulder plates and a wide skirt can be 3D too, as
+  parts of the head's model (`thirdrema_guard`; the body goes down to y = -20, the model only to -16): then list the person in `ATTENTION`, or the head turns without the body.
 - **Bow:** `"pose": "bow"`, drawn upright with the arrow pointing to -x and the string on the right; one spec for each stage (`short_bow`, `short_bow_pulling_0` to `_2`).
   It is held where the game holds its own. An item of kind `ranged` with a `model` in `tools/items.json`; `gen_weapon_models.py` does the rest.
 - **Building block or house**: a texture in `tools/block_art.py` and a line in `BLOCKS` of `tools/gen_blocks.py` (one spare state is left: `CODES`); a house is a plan in `tools/gen_buildings.py`. Never tilt a face by exactly 45 degrees: the game shades some of them as walls. A roof's entity (`top`) must be in the open, or the whole roof takes the dark of the attic (or give it `brightness:{sky:15,block:0}`, as the palace has). Something huge is a structure file, see `tools/gen_palace.py`. `BLOCKS` is full (15); new blocks need another kind of spare state.
 - **Person who isn't human** (the rabbits of Rabituza): a mob spec with a `"rig"` of `body` and `head` (and `arm`), listed in `PEOPLE` and `SIZE` in
   `tools/rabbit_npcs.py`; `gen_npcs.py` builds it straight from the spec. Copy `rabbit_folk_1.json`, or `vysache.json` for someone seated.
-- **Armour:** a line in `SETS` of `tools/gen_armor.py` and, in `tools/armor.json`, `"cmd": true` and an `asset_id` for all but the helmet. A cloak: the `wings` layer, copy `guard_cloak.json`. `tools/render_armor_preview.py` draws the finished set.
+- **Armour:** a line in `SETS` of `tools/gen_armor.py` and, in `tools/armor.json`, `"cmd": true` and an `asset_id` for all but the helmet. A cloak: the `wings` layer, copy `guard_cloak.json`. `tools/render_armor_preview.py` draws the finished set. Then a line in `SETS` of `tools/gen_showcase.py`: every set stands on an armour stand there.
 - Change the spec and bake again; never edit generated files. A texture polished by hand can be saved over the baked PNG,
   but the next bake would overwrite it, so say so in the spec's `source`.
 

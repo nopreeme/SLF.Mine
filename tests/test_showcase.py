@@ -46,6 +46,11 @@ class TestContents(unittest.TestCase):
         for spec in shown:
             self.assertIn(f"contents with {spec}\n", self.text)
 
+    def test_every_armour_set_has_a_stand(self):
+        sets = gs.armour(); self.assertTrue(all(sets.values()), "a stand with nothing on"); text = (gs.OUT / "armour.mcfunction").read_text(encoding="utf-8")
+        self.assertEqual(text.count("summon minecraft:armor_stand"), len(sets))
+        for spec in (s for parts in sets.values() for _, s in parts): self.assertIn(f"with {spec}\n", text)
+
     def test_every_npc_is_placed(self):
         places = sorted(p.stem for p in (FN / "npc" / "place").glob("*.mcfunction"))
         self.assertTrue(places)
@@ -68,7 +73,7 @@ class TestContents(unittest.TestCase):
         offsets = re.findall(r"~(-?\d+(?:\.\d+)?) ~-?\d*(?:\.\d+)? ~(-?\d+(?:\.\d+)?)", self.text)
         self.assertTrue(offsets)
         for x, z in offsets:
-            self.assertLessEqual(abs(float(x)), gs.HALF, f"x {x} is off the plaza")
+            self.assertTrue(-gs.HALF <= float(x) <= gs.WING, f"x {x} is off the plaza")
             self.assertLessEqual(abs(float(z)), gs.HALF, f"z {z} is off the plaza")
         self.assertLessEqual(len(gs.items()), gs.ITEM_COLS * len(gs.ITEM_ROWS_Z))
 

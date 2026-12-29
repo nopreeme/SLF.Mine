@@ -27,13 +27,18 @@ MOBS = {"goblin": {"scale": 0.8, "y": -0.81}, "red_hat_goblin": {"scale": 0.84, 
         # reach: how near its prey is when it swings; moves: more animations, each played while the mob has that tag; cry: what is heard when it dies
         "ground_sheep": {"scale": 1.4, "y": -1.242, "reach": 3.6, "moves": {"paw": "slf.gs_paw", "charge": "slf.gs_charge", "skid": "slf.gs_skid"}, "cry": "minecraft:entity.goat.screaming.death"},
         "quad_beetle": {"scale": 1.7, "y": -1.764, "z": -0.95, "reach": 4.2, "moves": {"lift": "slf.qb_lift", "drill": "slf.qb_drill", "stun": "slf.qb_stun"}, "cry": "minecraft:entity.silverfish.death"},
+        "golden_scorpion": {"scale": 2.8, "y": -2.036, "z": -1.1, "reach": 5.5, "moves": {"brace": "slf.cs_brace", "charge": "slf.cs_charge", "stab": "slf.cs_stab", "spray": "slf.gs_spray", "bask": "slf.gs_bask"}, "cry": "minecraft:block.amethyst_cluster.break"},
+        "humming_lich_shade": {"scale": 1.0, "y": -2.0, "z": -0.2, "reach": 3.6, "moves": {"sing": "slf.ls_sing", "draw": "slf.ls_draw"}, "cry": "minecraft:entity.vex.death"},
         "crystal_scorpion": {"scale": 2.3, "y": -1.688, "z": -0.9, "reach": 4.5, "moves": {"sleep": "slf.cs_sleep", "wake": "slf.cs_wake", "brace": "slf.cs_brace", "charge": "slf.cs_charge", "stab": "slf.cs_stab"}, "cry": "minecraft:block.amethyst_cluster.break"},
+        "wyvern_zombie": {"scale": 1.25, "y": -1.689, "z": -0.1, "reach": 3.2, "moves": {"heap": "slf.wz_heap", "wake": "slf.wz_wake", "crouch": "slf.wz_crouch", "leap": "slf.wz_leap"}, "cry": "minecraft:entity.skeleton_horse.death"},
         "general_dullahan": {"scale": 1.15, "y": -2.846, "z": -0.5, "reach": 4, "moves": {"rear": "slf.gd_rear", "charge": "slf.gd_charge", "skid": "slf.gd_skid"}, "cry": "minecraft:entity.skeleton_horse.death"},
         "empire_bee": {"scale": 0.55, "y": -0.47}, "empire_bee_worker": {"scale": 0.55, "y": -0.47},
         "empire_bee_queen": {"scale": 0.85, "y": -1.32, "reach": 4, "moves": {"call": "slf.eb_call"}, "cry": "minecraft:entity.allay.death"}}
 # y: from where a rider sits down to the middle of the model (feet on the ground)
 # part: the tag of all of a boss's parts (mob/flash); tags: more tags; run: what else happens at a tick of an animation
-BOSSES = {"mud_digger": {"scale": 2.1, "y": 1.05, "z": -1.3, "part": "slf.digger_part", "run": {("dive", 12): "slf:mob/boss/mud_digger/slam", ("attack", 12): "slf:mob/boss/mud_digger/snap"}},
+BOSSES = {"humming_lich": {"scale": 1.3, "y": 0.8, "z": -0.3, "part": "slf.lich_part", "light": 7, "run": {("attack", 12): "slf:mob/boss/humming_lich/snap", ("cast", 8): "slf:mob/boss/humming_lich/volley", ("sing", 4): "slf:mob/boss/humming_lich/sing",
+                           ("sing", 44): "slf:mob/boss/humming_lich/sung", ("split", 28): "slf:mob/boss/humming_lich/seven"}},
+          "mud_digger": {"scale": 2.1, "y": 1.05, "z": -1.3, "part": "slf.digger_part", "run": {("dive", 12): "slf:mob/boss/mud_digger/slam", ("attack", 12): "slf:mob/boss/mud_digger/snap"}},
           "ravenous_snake_head": {"scale": 1.5, "y": 2.25, "part": "slf.snake_part", "tags": ["slf.seg0"], "run": {("attack", 12): "slf:mob/boss/ravenous_snake/snap"}},
           "ravenous_snake_tail": {"scale": 1.5, "y": 2.25, "part": "slf.snake_part", "tags": ["slf.seg8"], "run": {("poison", 18): "slf:mob/boss/ravenous_snake/burst"}},
           # bright: bones that glow in the dark; light: how light the rest is at least (0-15), so that a black wolf can be seen at night
@@ -100,7 +105,7 @@ execute on passengers if entity @s[tag=slf.rig] run scoreboard players set @s sl
     for a in (*STATES, *cfg.get("moves", ())):
         an = rig["anims"][a]; assert all(k % 2 == 0 for s in R.steps(an) for k in s), a
         out[a] = head + "".join(f"execute if score @s slf.frame matches {k} on vehicle on passengers run function {fn}/{a}/{k}\n" for k, _ in R.steps(an)) + "scoreboard players add @s slf.frame 2\n" \
-            + ("" if a in ("death", "skid", "lift", "stun", "call", "rear", "wake", "brace", "stab") else f"execute if score @s slf.frame matches {an['len']}.. run scoreboard players set @s slf.frame 0\n")
+            + ("" if a in ("death", "skid", "lift", "stun", "call", "rear", "wake", "brace", "stab", "spray", "sing", "draw", "heap", "crouch", "leap") else f"execute if score @s slf.frame matches {an['len']}.. run scoreboard players set @s slf.frame 0\n")
         if a == "death": out[a] = out[a].replace(head, head + "# Red while it dies, like any mob (mob/flash only sees living ones)\n" + "".join(f"execute if score @s slf.frame matches 0 on vehicle on passengers if entity @s[tag={t}] run item modify entity @s contents slf:mob/hurt_on\n" for t in ("slf.mob_body", "slf.mob_bone")))
         if a == "death" and "cry" in cfg: out[a] += f"execute if score @s slf.frame matches 2 at @s run playsound {cfg['cry']} hostile @a ~ ~ ~ 1 0.8\n"
         for k, to in R.steps(an):

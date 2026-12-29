@@ -1,4 +1,5 @@
 # As a Crystal Scorpion after a special attack: it fights on; the next one comes in 5 seconds at the earliest.
+execute if entity @s[tag=slf.golden_scorpion] run return run function slf:mob/golden_scorpion/recover
 tag @s remove slf.cs_brace
 tag @s remove slf.cs_charge
 tag @s remove slf.cs_stab

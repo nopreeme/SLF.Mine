@@ -255,7 +255,7 @@ def load(path):
     the middle, y down from the tip. "first" (default 0.8) is its size in first person, less for a wide head. "mirror": true on a part or stroke adds its copy on the other side (x to -x)."""
     s = json.loads(Path(path).read_text(encoding="utf-8"))
     if "extends" in s:
-        o = load(Path(path).parent / s.pop("extends")); s["palettes"] = {**o["palettes"], **s.get("palettes", {})}; s = {**o, **s}
+        o = load(Path(path).parent / s.pop("extends")); s["palettes"] = {**o["palettes"], **s.get("palettes", {})}; s = {k: v for k, v in {**o, **s}.items() if v is not None}    # null: leave the other one's out
         drop, change, add = (s.pop(k, v) for k, v in (("drop", ()), ("change", {}), ("add", [])))
         if drop or change or add: s["parts"] = [{**p, **change.get(p["name"], {})} for p in s["parts"] if p["name"] not in drop] + add
         gone = {*drop, *s.pop("repaint", ())}; s["decals"] = [d for d in s.get("decals", []) if not gone & set(d["on"])] + s.pop("add_decals", [])

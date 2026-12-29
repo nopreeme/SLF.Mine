@@ -18,6 +18,7 @@ execute if entity @e[tag=slf.boss,limit=1] run function slf:mob/boss/bars
 execute if entity @e[tag=slf.snake_part,limit=1] run function slf:mob/boss/ravenous_snake/tick
 execute as @e[type=minecraft:marker,tag=slf.snake_gate,limit=1] at @s run function slf:mob/boss/ravenous_snake/lair/gate
 execute if entity @e[tag=slf.digger_part,limit=1] run function slf:mob/boss/mud_digger/tick
+execute if entity @e[tag=slf.lich_part,limit=1] run function slf:mob/boss/humming_lich/tick
 execute if entity @e[tag=slf.lycagon_part,limit=1] run function slf:mob/boss/lycagon/tick
 execute if entity @e[tag=slf.wethermon_part,limit=1] run function slf:mob/boss/wethermon/tick
 execute if entity @e[tag=slf.ctarnidd_part,limit=1] run function slf:mob/boss/ctarnidd/tick
@@ -28,6 +29,8 @@ execute as @e[tag=slf.flash_mob] run function slf:mob/flash/check
 execute as @e[type=minecraft:hoglin,tag=slf.ground_sheep] at @s if entity @a[distance=..48] run function slf:mob/ground_sheep/tick
 execute as @e[type=minecraft:hoglin,tag=slf.quad_beetle] at @s if entity @a[distance=..48] run function slf:mob/quad_beetle/tick
 execute as @e[type=minecraft:zombie,tag=slf.general_dullahan] at @s if entity @a[distance=..48] run function slf:mob/general_dullahan/tick
+execute as @e[type=minecraft:zombie,tag=slf.wyvern_zombie] at @s if entity @a[distance=..48] run function slf:mob/wyvern_zombie/tick
+execute as @e[type=minecraft:hoglin,tag=slf.golden_scorpion] at @s if entity @a[distance=..64] run function slf:mob/golden_scorpion/tick
 execute as @e[type=minecraft:hoglin,tag=slf.crystal_scorpion] at @s if entity @a[distance=..48] run function slf:mob/crystal_scorpion/tick
 execute as @e[type=minecraft:bee,tag=slf.empire_bee] at @s if entity @a[distance=..48] run function slf:mob/empire_bee/tick
 execute if entity @e[tag=slf.fx,limit=1] run function slf:fx/tick
@@ -128,7 +131,7 @@ execute as @a[tag=slf.was_knight,tag=!slf.was_holy_knight,tag=!slf.was_dark_knig
 
 # --- NPCs look at whoever comes close, every 2 ticks ---
 scoreboard players add #look_at slf.timer 1
-execute if score #look_at slf.timer matches 2.. as @e[tag=slf.npc] at @s run function slf:npc/look
+execute if score #look_at slf.timer matches 2.. as @e[tag=slf.npc,tag=!slf.npc_attention] at @s run function slf:npc/look
 execute if score #look_at slf.timer matches 2.. run scoreboard players set #look_at slf.timer 0
 
 # --- The Diremarsh walking state, every 4 ticks ---

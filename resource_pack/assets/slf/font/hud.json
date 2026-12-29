@@ -250,6 +250,69 @@
     },
     {
       "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_stinger_off.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue11a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_moonlight.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue11b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_needs_holy.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue11c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cursed.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue11d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_blessed.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue11e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_holy_over.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue11f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_bones.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue120"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "slf:font/hud/icon_star.png",
       "height": 9,
       "ascent": 8,
