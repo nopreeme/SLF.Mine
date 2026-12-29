@@ -1,0 +1,7 @@
+{
+ "parent": "slf:item/empire_bee_worker_body",
+ "textures": {
+  "0": "slf:item/empire_bee_worker_hurt",
+  "particle": "slf:item/empire_bee_worker_hurt"
+ }
+}

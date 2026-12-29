@@ -40,7 +40,8 @@ ITEM_ROWS_Z = tuple(-23 + round(2.2 * i, 1) for i in range(9))
 # SLF's own monsters: (label, spawn function, level for #spawn_lv or None for its usual range)
 SLF_MOBS = [("Goblin", "goblin", None), ("Redcap Goblin", "red_hat_goblin", None), ("Orc", "orc", None),
             ("Vorpal Bunny", "vorpal_bunny", 10), ("Vorpal Bunny Lv.30", "vorpal_bunny", 30),
-            ("Mud Frog", "mud_frog", None), ("Ground Sheep", "ground_sheep", None), ("Quad Beetle", "quad_beetle", None)]
+            ("Mud Frog", "mud_frog", None), ("Ground Sheep", "ground_sheep", None), ("Quad Beetle", "quad_beetle", None),
+            ("Empire Bee Worker", "empire_bee_worker", None), ("Empire Bee Hunter", "empire_bee_hunter", None), ("Empire Bee Queen", "empire_bee_queen", None)]
 # One mob per mob-card shade (hit them to see the card)
 TIER_MOBS = [("Passive", "cow"), ("Neutral", "wolf"), ("Hostile", "zombie"), ("Elite", "evoker")]
 BOSSES = [("Ravenous Snake", "boss_ravenous_snake"), ("Mud Digger", "boss_mud_digger"),
@@ -254,7 +255,7 @@ def npc_lines() -> list[str]:
 def mob_lines() -> list[str]:
     out = ["# The gallery's mobs, standing still (NoAI) so you can look at them and hit them",
            *remove_mobs("40")]
-    spots = [(-21 + (i % 4) * 5, 9 if i < 4 else 15) for i in range(len(SLF_MOBS))]
+    spots = [(-22 + (i % 5) * 4, 9 + i // 5 * 5) for i in range(len(SLF_MOBS))]
     for (label_text, fn, lv), (x, z) in zip(SLF_MOBS, spots):
         if lv is not None:
             out.append(f"scoreboard players set #spawn_lv slf.mob_level {lv}")
@@ -267,7 +268,7 @@ def mob_lines() -> list[str]:
         if lv is not None:
             out.append("scoreboard players reset #spawn_lv slf.mob_level")
     for i, (tier, mob) in enumerate(TIER_MOBS):
-        x, z = -21 + i * 5, 21
+        x, z = -22 + i * 4, 23
         out += [f"setblock ~{x} ~-1 ~{z} minecraft:sea_lantern",
                 f"summon minecraft:{mob} ~{x} ~ ~{z} {{NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f],"
                 f'Tags:["slf.showcase_mob"],equipment:{{head:{{id:"minecraft:leather_helmet",count:1,'

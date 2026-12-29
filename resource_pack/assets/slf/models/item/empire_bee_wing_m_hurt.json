@@ -1,0 +1,7 @@
+{
+ "parent": "slf:item/empire_bee_wing_m",
+ "textures": {
+  "0": "slf:item/empire_bee_hurt",
+  "particle": "slf:item/empire_bee_hurt"
+ }
+}

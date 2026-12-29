@@ -189,8 +189,14 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 - **The Quad Beetle** lives in the Prismatic Forest Grotto. Known from the series: over 5 metres long, navy with yellow eyes, four horns; it flies straight ahead
   spinning like a drill, through monsters and terrain; its shell takes many blows to crack, and then it is open; it drops horn, mandible, shell and elytron.
   Ours: the levels (26–32), the numbers, that a wall cracks the shell, that it never breaks blocks (players' buildings), and the soft back under the wing cases, which
-  no picture shows. It is a hoglin inside, so a biome that should have it spawns hoglins: `slf:grotto` needs them in its `spawners` (with `spawn_costs`, as `slf:diremarsh`
+  no picture shows. It is a hoglin inside. A biome that should have it, or Empire Bees, spawns hoglins (`mob/grotto`): `slf:grotto` needs them in its `spawners` (with `spawn_costs`, as `slf:diremarsh`
   has them). Togetsu needs its shell; that recipe waits for the reference library.
+- **Empire Bees** live in the same Grotto. Known from the series: Workers collect, Hunters attack; weak alone, dangerous as a swarm; a Queen, much bigger, with orange
+  stripes, red eyes and leafy feelers, makes them attack together, and when she dies they scatter; the stinger has no venom; the drops Pollen Hair, Stinger and Mandible.
+  Ours: levels and numbers, the pollen balls on a Worker's legs (to tell it from a Hunter), that the Queen calls Hunters three times, and the Queen Stinger (the series only
+  says that parts of a Queen went into the Empire Bee Twin; its recipe waits for the reference library). The web novel's other bees (General, Chancellor, Knights, Guards,
+  Princess) are not made: no pictures. Inside each is a real bee, so it flies and stings by itself; `mob/empire_bee` keeps it angry, alive and out of beehives.
+  `mob/grotto` decides what comes in a cave monster's place.
 - **The Solo Killer's Trophy** is won once per player. "Alone" means nobody else hit the Mud Digger and it hit nobody else;
   bystanders don't count. The title stands before the player's name.
 

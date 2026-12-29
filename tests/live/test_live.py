@@ -1300,7 +1300,8 @@ class QuadBeetle(Base):
         self.assertEqual(self.parts(), 6); S.as_player("fill ~-5 ~ ~3 ~5 ~5 ~3 minecraft:air")
 
     def test_where_they_come_from(self):
-        """Lush caves: some zombies are replaced where a beetle fits, none where it doesn't; the Grotto's hoglins become beetles, one at a time."""
+        """Lush caves: some zombies are replaced where a beetle fits, none where it doesn't; so are the Grotto's hoglins, one at a time."""
+        S.cmd("scoreboard players set #grotto slf.tmp 1"); self.addCleanup(S.cmd, "scoreboard players reset #grotto slf.tmp")                 # beetles, not bees
         S.cmd(f"gamemode creative {S.player}"); S.platform(); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:lush_caves"); zombie = '{Silent:1b,PersistenceRequired:1b,Tags:["slf.test"],equipment:{head:{id:"minecraft:stone_button",count:1}}}'
         S.as_player("fill ~-7 ~2 ~-7 ~7 ~2 ~7 minecraft:stone")                                                                # a ceiling two blocks up
         for _ in range(24): S.as_player(f"summon minecraft:zombie ~ ~ ~4 {zombie}")
@@ -1310,6 +1311,68 @@ class QuadBeetle(Base):
         for x in (-4, 4): S.as_player(f'summon minecraft:hoglin ~{x} ~ ~4 {{NoAI:1b,Tags:["slf.test"]}}')
         self.assertTrue(self.wait_for(lambda: "Count: 1" in S.cmd("execute if entity @e[type=minecraft:hoglin]"), 5)); self.assertTrue(self.has("tag=slf.quad_beetle"))
         S.cmd("kill @e[tag=slf.test]"); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:plains"); S.cmd("kill @e[type=minecraft:item]")
+
+class EmpireBees(Base):
+    """Workers are peaceful, Hunters are not, and a Queen makes them fight as one until she dies."""
+    QUEEN, HUNTER, WORKER = (f"@e[tag=slf.empire_bee_{k},limit=1]" for k in ("queen", "hunter", "worker")); life, has = GroundSheep.life, GroundSheep.has
+
+    def tearDown(self): GroundSheep.tearDown(self)
+
+    def count(self, sel): return int((re.search(r"Count: (\d+)", S.cmd(f"execute if entity @e[{sel}]")) or [0, 0])[1])
+
+    def spawn(self, *kinds, lv=None, away=5):
+        for k in kinds:
+            if lv: S.cmd(f"scoreboard players set #spawn_lv slf.mob_level {lv}")
+            S.as_player(f"execute positioned ~ ~1 ~{away} run function slf:mob/empire_bee_{k}/spawn")
+        S.wait_ticks(2)
+
+    def clear(self): S.cmd(f"gamemode creative {S.player}"); S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24); S.platform(); S.as_player("tp @s ~ ~ ~ 0 0")
+
+    def test_stats_and_bodies(self):
+        self.clear()
+        for k, name, lv, hp, atk, parts in (("worker", "Worker", 20, 20, 5, 3), ("hunter", "Hunter", 24, 26, 6, 3), ("queen", "Queen", 35, 130, 12, 6)):
+            self.spawn(k, lv=lv); bee = f"@e[tag=slf.empire_bee_{k},limit=1]"; self.assertIn(f"Empire Bee {name} Lv.{lv}", S.cmd(f"data get entity {bee} CustomName"))
+            self.assertIn(f"is {float(hp)}", S.cmd(f"attribute {bee} minecraft:max_health base get")); self.assertIn(f"is {float(atk)}", S.cmd(f"attribute {bee} minecraft:attack_damage base get"))
+            self.assertEqual(self.life(bee), hp); self.assertIn(f"slf:empire_bee_{k}_drops", S.cmd(f"data get entity {bee} DeathLootTable")); self.assertEqual(self.count("type=minecraft:item_display,predicate=slf:has_vehicle,tag=!slf.boss"), parts)
+            S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24)
+
+    def test_a_hunter_stings_again_and_again_without_venom(self):
+        self.clear(); self.spawn("hunter"); S.cmd(f"gamemode survival {S.player}"); stings, venom, before = 0, 0, self.life(S.player)
+        for _ in range(60):
+            S.wait_ticks(4); now = self.life(S.player); stings += now < before - 2; venom += "poison" in S.cmd(f"data get entity {S.player} active_effects")
+            if now < 12: S.cmd(f"effect give {S.player} instant_health 1 10")
+            before = self.life(S.player)
+            if stings >= 2: break
+        self.assertGreaterEqual(stings, 2, "a real bee stings only once"); self.assertEqual(venom, 0); self.assertTrue(self.has("tag=slf.empire_bee_hunter")); self.assertIn("0b", S.cmd(f"data get entity {self.HUNTER} HasStung"))
+
+    def test_a_worker_only_fights_back(self):
+        self.clear(); self.spawn("worker", away=3); S.cmd(f"gamemode survival {S.player}"); S.wait_ticks(60); self.assertEqual(self.life(S.player), 20); self.assertIn("-1L", S.cmd(f"data get entity {self.WORKER} anger_end_time"))
+        S.cmd(f"damage {self.WORKER} 1 minecraft:player_attack by {S.player}"); S.wait_ticks(3); self.assertNotIn("-1L", S.cmd(f"data get entity {self.WORKER} anger_end_time"))
+
+    def test_the_queens_command(self):
+        """She calls two Hunters and the whole swarm hunts; when she dies it falls apart, and no one hunts any more."""
+        self.clear(); self.spawn("queen", "worker", away=7); S.cmd(f"gamemode survival {S.player}"); S.cmd(f"effect give {S.player} resistance 60 4 true")
+        self.assertTrue(self.wait_for(lambda: self.has("tag=slf.eb_call"), 6)); self.assertTrue(self.wait_for(lambda: self.count("tag=slf.eb_swarm") == 3, 4)); self.assertEqual(self.count("tag=slf.empire_bee"), 4)
+        self.assertEqual(S.score("slf.brood", self.QUEEN), 2); self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.eb_call"), 4)); self.assertLess(S.score("slf.call", self.QUEEN), -150)
+        self.assertTrue(self.wait_for(lambda: "-1L" not in S.cmd(f"data get entity {self.WORKER} anger_end_time"), 3), "the Worker doesn't obey")
+        S.cmd(f"gamemode creative {S.player}"); S.cmd(f"kill {self.QUEEN}"); self.assertTrue(self.wait_for(lambda: self.count("tag=slf.eb_lost") == 3, 4)); self.assertFalse(self.has("tag=slf.eb_swarm"))
+        S.cmd(f"gamemode survival {S.player}"); S.wait_ticks(40)
+        for kind in ("hunter", "worker"): self.assertIn("-1L", S.cmd(f"data get entity @e[tag=slf.empire_bee_{kind},limit=1] anger_end_time"))
+
+    def test_she_calls_only_three_times_for_hunters(self):
+        self.clear(); self.spawn("queen"); made = []
+        for _ in range(5): S.cmd(f"execute as {self.QUEEN} at @s run function slf:mob/empire_bee_queen/shriek"); S.wait_ticks(2); made.append(self.count("tag=slf.empire_bee_hunter")); S.cmd("kill @e[tag=slf.empire_bee_hunter]")
+        self.assertEqual(made, [2, 2, 2, 0, 0])
+
+    def test_where_they_come_from(self):
+        """In the Grotto a swarm comes instead of a cave monster, now and then with its Queen; never many swarms at once. With no one near they go."""
+        self.clear(); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:lush_caves"); S.cmd("scoreboard players set #grotto slf.tmp 2"); S.cmd("scoreboard players set #queen slf.bee 1")
+        for n in ("#grotto slf.tmp", "#queen slf.bee"): self.addCleanup(S.cmd, f"scoreboard players reset {n}")
+        for _ in range(3): S.as_player('summon minecraft:hoglin ~ ~ ~4 {NoAI:1b,Tags:["slf.test"]}')
+        self.assertTrue(self.wait_for(lambda: self.count("type=minecraft:hoglin") == 0, 6)); self.assertEqual([self.count(f"tag=slf.empire_bee_{k}") for k in ("queen", "worker", "hunter")], [1, 2, 6])
+        self.assertFalse(self.has("tag=slf.quad_beetle")); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:plains"); S.cmd("tag @e[tag=slf.empire_bee] add slf.stay")
+        S.as_player("execute positioned ~ ~ ~90 run forceload add ~ ~"); S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24); S.as_player("execute positioned ~ ~ ~90 run function slf:mob/empire_bee_worker/spawn")
+        self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.empire_bee_worker"), 5), "it stays for ever"); S.as_player("execute positioned ~ ~ ~90 run forceload remove ~ ~")
 
 class RavenousSnake(Base):
     """The Rampant Forest area boss: an invisible ravager hitbox with a 3D head and a body chain that follows it."""
@@ -1998,7 +2061,7 @@ class TestWorld(Base):
         S.cmd(f"tp {S.player} {x}.5 {Y} {z}.5 0 0"); S.wait_ticks(20); S.as_player("function slf:test/world/build")
         done = lambda: S.score("slf.timer", "#palace_want") == 0             # (the palace is out of sight from here)
         self.assertTrue(self.wait_for(done, 90), "never finished"); self.assertEqual(self.count("tag=slf.world,tag=!slf.world_new"), 1); self.assertIn("No force loaded", S.cmd("forceload query"))
-        want = dict(goblin=3, red_hat_goblin=1, orc=1, vorpal_bunny=2, mud_frog=1, ground_sheep=1, quad_beetle=1)                     # (the Orc brings two goblins)
+        want = dict(goblin=3, red_hat_goblin=1, orc=1, vorpal_bunny=2, mud_frog=1, ground_sheep=1, quad_beetle=1, empire_bee_worker=1, empire_bee_hunter=1, empire_bee_queen=1)                     # (the Orc brings two goblins)
         self.assertEqual({k: self.count(f"tag=slf.showcase_mob,tag=slf.{k}") for k in want}, want); self.assertEqual({k: self.count(f"tag=slf.showcase_mob,type=minecraft:{k}") for _, k in W.show.TIER_MOBS} | {"zombie": 1}, {k: 1 for _, k in W.show.TIER_MOBS})
         S.as_player("function slf:test/world/build"); self.assertEqual(self.count("tag=slf.world"), 1, "a second one on top of the first")
         for a, b, (dx, dy, dz, yaw) in W.TOUR:                    # room to stand, and a floor within a block or two

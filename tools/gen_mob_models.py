@@ -100,16 +100,27 @@ def draw_black_fang(px):
 BEETLE = {"k": (4, 12, 38), "d": (10, 46, 92), "m": (20, 84, 146), "l": (60, 146, 200), "h": (150, 214, 242), "a": (120, 170, 196), "b": (178, 214, 224)}
 
 
-def draw_rows(rows):
+BEE = {"k": (34, 28, 34), "w": (240, 244, 236), "s": (168, 190, 190), "y": (232, 206, 82), "h": (250, 238, 160), "g": (166, 134, 44), "l": (214, 226, 230), "m": (150, 170, 182), "d": (96, 114, 130), "o": (222, 108, 48), "r": (146, 54, 28)}
+
+
+def draw_rows(rows, pal=BEETLE):
     def draw(px):
         for y, row in enumerate(rows):
             for x, c in enumerate(row):
-                if c != ".": px[x, y] = BEETLE[c] + (255,)
+                if c != ".": px[x, y] = pal[c] + (255,)
     return draw
 
 
 # Quad Beetle Horn: the forked end of the great horn, broken off below
 draw_beetle_horn = draw_rows(["................", "..k..........k..", "..kk........kk..", "..khk......kmk..", "...khk....kmk...", "...khmk..kmdk...", "...khlmkkmmdk...", "....khlmmmdk....", "....khlmmmdk....", ".....khlmdk.....", ".....khlmdk.....", ".....khmmdk.....", "......khmddk....", "......kmkmdk....", ".......k.kk.....", "................"])
+# Empire Bee: pollen hair
+draw_bee_pollen_hair = draw_rows(["................", "....k..k..k.....", "...kwkkwkkwk....", "..kwwykwwkywk...", "...kwwwwywwwwk..", "..kwywwwwwwykk..", ".kwwwwywwwwwwk..", "..kwwwwwwywwk...", ".kwywwwwwwwwwk..", "..kwwwywwwyywk..", "..kkwwwwwwwwk...", "...kwwwywwwyk...", "....kswwswsk....", ".....kskksk.....", "......k..k......", "................"], BEE)
+# Empire Bee: stinger
+draw_bee_stinger = draw_rows(["................", "............kk..", "...........klk..", "..........kldk..", ".........kldk...", "......k.klmdk...", ".....klkllmk....", "......klllmdk...", ".....klllmdkmk..", "....kklllmdkkk..", "...klklmmdk.....", "...kkllmddk.....", "....klmmdk......", "....kddkk.......", ".....kk.........", "................"], BEE)
+# Empire Bee: mandible
+draw_bee_mandible = draw_rows(["................", "......kkkkk.....", "....kkhhhyyk....", "...khhyyyyggk...", "..khyyyyggkk....", "..khyyggkk......", ".khyygkk........", ".khyygkykk......", ".khyyyyygk......", ".khyyygkk.......", "..khyygk........", "..khyyggk.......", "...khyyggkk.....", "....kkyyygggk...", "......kkkkkk....", "................"], BEE)
+# Empire Bee: queen stinger
+draw_bee_queen_stinger = draw_rows(["..............k.", ".............klk", "............klk.", "..........kkldk.", ".........klkldk.", ".........kllmk..", ".......kkllmdk..", ".......kkllmdk..", "......kllmmdk...", ".....kollmdkk...", "....koooomdk....", "...kyyooorrk....", "..koyyyorrk.....", "..kooyyyrk......", "...kroork.......", "....kkkk........"], BEE)
 # Mandible: a crescent with a tooth inside
 draw_mandible = draw_rows(["................", "......kkkk......", "....kkhhlmkk....", "...khhllmmmdk...", "..khlmmmmkkkk...", "..khlmmkk.......", ".khlmmk.........", ".khlmdkkk.......", ".khlmmmdk.......", ".khlmmdk........", ".kklmmdk........", "..klmmddk.......", "..kkmmmddkk.....", "...kkmmmdddkk...", "....kkkmmddkkk..", ".......kkkkk...."])
 # Elytron: a clear wing with dark veins
@@ -369,6 +380,7 @@ def trophy_icon(els, shield):
 BONES = ("_body", "_head", "_arm", "_arm_m", "_leg", "_leg_m")                    # split into moving parts (tools/gen_mob_anim.py)
 POSES = {"goblin": BONES, "red_hat_goblin": BONES, "orc": BONES, "vorpal_bunny": ("", "_leap"), "mud_frog": ("", "_leap"),
          "ground_sheep": ("_body", "_head", "_jaw", "_fore", "_fore_m", "_hind", "_hind_m"),
+         "empire_bee": ("_body", "_wing", "_wing_m"), "empire_bee_worker": ("_body", "_wing", "_wing_m"), "empire_bee_queen": ("_body", "_abd", "_head", "_wing", "_wing_m", "_legs"),
          "quad_beetle": ("_body", "_head", "_pin", "_pin_m", "_case", "_case_m", "_legs", "_legs_m"),
          # the bosses, in parts too (mob/boss/ravenous_snake, mud_digger)
          "ravenous_snake_head": ("_neck", "_head", "_jaw", "_tongue", "_fang", "_lfang"), "ravenous_snake_body": ("",),
@@ -407,6 +419,7 @@ def main():
               "mud_digger_tooth": item_icon("mud_digger_tooth", draw_tooth), "digger_hide": item_icon("digger_hide", draw_hide),
               "ravenous_fang": item_icon("ravenous_fang", draw_fang), "rabbit_neckband": item_icon("rabbit_neckband", draw_neckband),
               "flamehair_fin": item_icon("flamehair_fin", draw_fin), "mirror_bone": item_icon("mirror_bone", draw_mirror_bone), "lycagons_fang": item_icon("lycagons_fang", draw_black_fang),
+              "empire_bee_pollen_hair": item_icon("empire_bee_pollen_hair", draw_bee_pollen_hair), "empire_bee_stinger": item_icon("empire_bee_stinger", draw_bee_stinger), "empire_bee_mandible": item_icon("empire_bee_mandible", draw_bee_mandible), "empire_bee_queen_stinger": item_icon("empire_bee_queen_stinger", draw_bee_queen_stinger),
               "quad_beetle_horn": item_icon("quad_beetle_horn", draw_beetle_horn), "quad_beetle_mandible": item_icon("quad_beetle_mandible", draw_mandible), "quad_beetle_elytron": item_icon("quad_beetle_elytron", draw_elytron),
               "mahni_purse": item_icon("mahni_purse", draw_purse), "wild_herb": item_icon("wild_herb", draw_herb), "beef_package": item_icon("beef_package", draw_package), "antidote_bundle": item_icon("antidote_bundle", draw_antidote_bundle), "tomic_journal": item_icon("tomic_journal", draw_journal), "plated_vambraces": item_icon("plated_vambraces", draw_vambraces), "sealed_letter": item_icon("sealed_letter", draw_letter),
               "tome_of_truth_tombguard": item_icon("tome_of_truth_tombguard", draw_tome_tombguard), "tome_of_truth_abyss": item_icon("tome_of_truth_abyss", draw_tome_abyss),

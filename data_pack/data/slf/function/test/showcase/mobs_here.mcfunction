@@ -4,60 +4,75 @@ tag @e[tag=slf.mob,distance=..40] add slf.showcase_gone
 tag @e[tag=slf.showcase_mob] add slf.showcase_gone
 execute as @e[tag=slf.showcase_gone] at @s run tp @s ~ -500 ~
 kill @e[tag=slf.showcase_gone]
-setblock ~-21 ~-1 ~9 minecraft:sea_lantern
-execute positioned ~-21 ~ ~9 run function slf:mob/goblin/spawn
-execute positioned ~-21 ~ ~9 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
-execute positioned ~-21 ~ ~9 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
-summon minecraft:text_display ~-21 ~0.35 ~7.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Goblin",color:"#E6F4FF"}}
-setblock ~-16 ~-1 ~9 minecraft:sea_lantern
-execute positioned ~-16 ~ ~9 run function slf:mob/red_hat_goblin/spawn
-execute positioned ~-16 ~ ~9 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
-execute positioned ~-16 ~ ~9 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
-summon minecraft:text_display ~-16 ~0.35 ~7.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Redcap Goblin",color:"#E6F4FF"}}
-setblock ~-11 ~-1 ~9 minecraft:sea_lantern
-execute positioned ~-11 ~ ~9 run function slf:mob/orc/spawn
-execute positioned ~-11 ~ ~9 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
-execute positioned ~-11 ~ ~9 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
-summon minecraft:text_display ~-11 ~0.35 ~7.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Orc",color:"#E6F4FF"}}
+setblock ~-22 ~-1 ~9 minecraft:sea_lantern
+execute positioned ~-22 ~ ~9 run function slf:mob/goblin/spawn
+execute positioned ~-22 ~ ~9 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+execute positioned ~-22 ~ ~9 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
+summon minecraft:text_display ~-22 ~0.35 ~7.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Goblin",color:"#E6F4FF"}}
+setblock ~-18 ~-1 ~9 minecraft:sea_lantern
+execute positioned ~-18 ~ ~9 run function slf:mob/red_hat_goblin/spawn
+execute positioned ~-18 ~ ~9 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+execute positioned ~-18 ~ ~9 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
+summon minecraft:text_display ~-18 ~0.35 ~7.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Redcap Goblin",color:"#E6F4FF"}}
+setblock ~-14 ~-1 ~9 minecraft:sea_lantern
+execute positioned ~-14 ~ ~9 run function slf:mob/orc/spawn
+execute positioned ~-14 ~ ~9 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+execute positioned ~-14 ~ ~9 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
+summon minecraft:text_display ~-14 ~0.35 ~7.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Orc",color:"#E6F4FF"}}
 scoreboard players set #spawn_lv slf.mob_level 10
+setblock ~-10 ~-1 ~9 minecraft:sea_lantern
+execute positioned ~-10 ~ ~9 run function slf:mob/vorpal_bunny/spawn
+execute positioned ~-10 ~ ~9 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+execute positioned ~-10 ~ ~9 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
+summon minecraft:text_display ~-10 ~0.35 ~7.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Vorpal Bunny",color:"#E6F4FF"}}
+scoreboard players reset #spawn_lv slf.mob_level
+scoreboard players set #spawn_lv slf.mob_level 30
 setblock ~-6 ~-1 ~9 minecraft:sea_lantern
 execute positioned ~-6 ~ ~9 run function slf:mob/vorpal_bunny/spawn
 execute positioned ~-6 ~ ~9 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
 execute positioned ~-6 ~ ~9 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
-summon minecraft:text_display ~-6 ~0.35 ~7.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Vorpal Bunny",color:"#E6F4FF"}}
+summon minecraft:text_display ~-6 ~0.35 ~7.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Vorpal Bunny Lv.30",color:"#E6F4FF"}}
 scoreboard players reset #spawn_lv slf.mob_level
-scoreboard players set #spawn_lv slf.mob_level 30
-setblock ~-21 ~-1 ~15 minecraft:sea_lantern
-execute positioned ~-21 ~ ~15 run function slf:mob/vorpal_bunny/spawn
-execute positioned ~-21 ~ ~15 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
-execute positioned ~-21 ~ ~15 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
-summon minecraft:text_display ~-21 ~0.35 ~13.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Vorpal Bunny Lv.30",color:"#E6F4FF"}}
-scoreboard players reset #spawn_lv slf.mob_level
-setblock ~-16 ~-1 ~15 minecraft:sea_lantern
-execute positioned ~-16 ~ ~15 run function slf:mob/mud_frog/spawn
-execute positioned ~-16 ~ ~15 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
-execute positioned ~-16 ~ ~15 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
-summon minecraft:text_display ~-16 ~0.35 ~13.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Mud Frog",color:"#E6F4FF"}}
-setblock ~-11 ~-1 ~15 minecraft:sea_lantern
-execute positioned ~-11 ~ ~15 run function slf:mob/ground_sheep/spawn
-execute positioned ~-11 ~ ~15 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
-execute positioned ~-11 ~ ~15 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
-summon minecraft:text_display ~-11 ~0.35 ~13.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Ground Sheep",color:"#E6F4FF"}}
-setblock ~-6 ~-1 ~15 minecraft:sea_lantern
-execute positioned ~-6 ~ ~15 run function slf:mob/quad_beetle/spawn
-execute positioned ~-6 ~ ~15 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
-execute positioned ~-6 ~ ~15 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
-summon minecraft:text_display ~-6 ~0.35 ~13.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Quad Beetle",color:"#E6F4FF"}}
-setblock ~-21 ~-1 ~21 minecraft:sea_lantern
-summon minecraft:cow ~-21 ~ ~21 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f],Tags:["slf.showcase_mob"],equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:unbreakable":{}}}}}
-summon minecraft:text_display ~-21 ~0.35 ~19.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Passive card: hit me",color:"#E6F4FF"}}
-setblock ~-16 ~-1 ~21 minecraft:sea_lantern
-summon minecraft:wolf ~-16 ~ ~21 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f],Tags:["slf.showcase_mob"],equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:unbreakable":{}}}}}
-summon minecraft:text_display ~-16 ~0.35 ~19.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Neutral card: hit me",color:"#E6F4FF"}}
-setblock ~-11 ~-1 ~21 minecraft:sea_lantern
-summon minecraft:zombie ~-11 ~ ~21 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f],Tags:["slf.showcase_mob"],equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:unbreakable":{}}}}}
-summon minecraft:text_display ~-11 ~0.35 ~19.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Hostile card: hit me",color:"#E6F4FF"}}
-setblock ~-6 ~-1 ~21 minecraft:sea_lantern
-summon minecraft:evoker ~-6 ~ ~21 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f],Tags:["slf.showcase_mob"],equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:unbreakable":{}}}}}
-summon minecraft:text_display ~-6 ~0.35 ~19.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Elite card: hit me",color:"#E6F4FF"}}
+setblock ~-22 ~-1 ~14 minecraft:sea_lantern
+execute positioned ~-22 ~ ~14 run function slf:mob/mud_frog/spawn
+execute positioned ~-22 ~ ~14 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+execute positioned ~-22 ~ ~14 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
+summon minecraft:text_display ~-22 ~0.35 ~12.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Mud Frog",color:"#E6F4FF"}}
+setblock ~-18 ~-1 ~14 minecraft:sea_lantern
+execute positioned ~-18 ~ ~14 run function slf:mob/ground_sheep/spawn
+execute positioned ~-18 ~ ~14 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+execute positioned ~-18 ~ ~14 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
+summon minecraft:text_display ~-18 ~0.35 ~12.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Ground Sheep",color:"#E6F4FF"}}
+setblock ~-14 ~-1 ~14 minecraft:sea_lantern
+execute positioned ~-14 ~ ~14 run function slf:mob/quad_beetle/spawn
+execute positioned ~-14 ~ ~14 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+execute positioned ~-14 ~ ~14 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
+summon minecraft:text_display ~-14 ~0.35 ~12.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Quad Beetle",color:"#E6F4FF"}}
+setblock ~-10 ~-1 ~14 minecraft:sea_lantern
+execute positioned ~-10 ~ ~14 run function slf:mob/empire_bee_worker/spawn
+execute positioned ~-10 ~ ~14 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+execute positioned ~-10 ~ ~14 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
+summon minecraft:text_display ~-10 ~0.35 ~12.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Empire Bee Worker",color:"#E6F4FF"}}
+setblock ~-6 ~-1 ~14 minecraft:sea_lantern
+execute positioned ~-6 ~ ~14 run function slf:mob/empire_bee_hunter/spawn
+execute positioned ~-6 ~ ~14 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+execute positioned ~-6 ~ ~14 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
+summon minecraft:text_display ~-6 ~0.35 ~12.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Empire Bee Hunter",color:"#E6F4FF"}}
+setblock ~-22 ~-1 ~19 minecraft:sea_lantern
+execute positioned ~-22 ~ ~19 run function slf:mob/empire_bee_queen/spawn
+execute positioned ~-22 ~ ~19 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+execute positioned ~-22 ~ ~19 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
+summon minecraft:text_display ~-22 ~0.35 ~17.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Empire Bee Queen",color:"#E6F4FF"}}
+setblock ~-22 ~-1 ~23 minecraft:sea_lantern
+summon minecraft:cow ~-22 ~ ~23 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f],Tags:["slf.showcase_mob"],equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:unbreakable":{}}}}}
+summon minecraft:text_display ~-22 ~0.35 ~21.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Passive card: hit me",color:"#E6F4FF"}}
+setblock ~-18 ~-1 ~23 minecraft:sea_lantern
+summon minecraft:wolf ~-18 ~ ~23 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f],Tags:["slf.showcase_mob"],equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:unbreakable":{}}}}}
+summon minecraft:text_display ~-18 ~0.35 ~21.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Neutral card: hit me",color:"#E6F4FF"}}
+setblock ~-14 ~-1 ~23 minecraft:sea_lantern
+summon minecraft:zombie ~-14 ~ ~23 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f],Tags:["slf.showcase_mob"],equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:unbreakable":{}}}}}
+summon minecraft:text_display ~-14 ~0.35 ~21.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Hostile card: hit me",color:"#E6F4FF"}}
+setblock ~-10 ~-1 ~23 minecraft:sea_lantern
+summon minecraft:evoker ~-10 ~ ~23 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f],Tags:["slf.showcase_mob"],equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:unbreakable":{}}}}}
+summon minecraft:text_display ~-10 ~0.35 ~21.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Elite card: hit me",color:"#E6F4FF"}}
 tellraw @s ["",{"text":"[SLF Test] ","color":"gold"},{"text":"Gallery mobs are back.","color":"yellow"}]
