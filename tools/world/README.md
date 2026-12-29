@@ -9,6 +9,7 @@ continent) and [`plan.json`](plan.json) (the land of the first region). It needs
 | `plan [out.png] [scale]` | The first region, Firstia to Thirdrema, drawn from the land itself |
 | `map [out.png] [area]` | A piece as it is built, seen from above, in seconds |
 | `world [out.zip] [area]` | A piece as a world for a server or singleplayer, with both packs inside. Needs the server of [tests/live](../../tests/live/README.md) (`SLF_JAVA`, `SLF_MC_SERVER_DIR`) |
+| `repack old.zip new.zip` | A finished world with the packs as they are now, in a minute. Only when the land and what stands on it have not changed |
 | `heightmap [folder]` | Heights (16 bit) and biomes as pictures, to import into WorldPainter |
 
 An area is `x0,z0,x1,z1` in blocks, on whole chunks (default: `-3024,-512,704,1040`, from the

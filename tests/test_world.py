@@ -173,6 +173,16 @@ class TestSecondil(unittest.TestCase):
 
 
 @unittest.skipIf(np is None, "needs numpy and Pillow")
+class Packing(unittest.TestCase):
+    def test_the_whole_pack_goes_into_the_world(self):
+        """Players' own things stay out of the zip, but the pack has folders called stats too."""
+        import os
+        os.environ.setdefault("SLF_MC_SERVER_DIR", "."); from world import pack
+        left = [f for f in (ROOT / "data_pack").rglob("*") if f.is_file() and pack.M.OWN.search("datapacks/SLF/" + f.relative_to(ROOT / "data_pack").as_posix())]; self.assertEqual(left, [])
+        for n in ("players/data/a.dat", "playerdata/a.dat", "stats/a.json", "advancements/a.json", "session.lock", "level.dat_old", "dimensions/minecraft/overworld/stats/a"): self.assertTrue(pack.M.OWN.search(n), n)
+        for n in ("level.dat", "data/minecraft/scoreboard.dat", "dimensions/minecraft/overworld/region/r.0.0.mca"): self.assertFalse(pack.M.OWN.search(n), n)
+
+
 class SlantingRocks(unittest.TestCase):
     """The great rocks of the Rampant Forest."""
     land = None
