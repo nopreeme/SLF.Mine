@@ -15,9 +15,9 @@ tag @s add slf.seen
 attribute @s minecraft:scale base set 0.6
 attribute @s minecraft:movement_speed base set 0.3
 attribute @s minecraft:spawn_reinforcements base set 0
-# Stats from level: health 10 + 3 a level (52-76), attack 1 + 1/3 a level (5-8)
+# Stats from level: health 10 + 2 a level (38-54), attack 1 + 1/3 a level (5-8)
 scoreboard players operation #hp slf.tmp = @s slf.mob_level
-scoreboard players set #k slf.tmp 3
+scoreboard players set #k slf.tmp 2
 scoreboard players operation #hp slf.tmp *= #k slf.tmp
 scoreboard players add #hp slf.tmp 10
 execute store result storage slf:mob hp int 1 run scoreboard players get #hp slf.tmp

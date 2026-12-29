@@ -9,8 +9,8 @@
   },
 
   "boss_bars": {
-    "_about": "Fill color of each boss-bar color in the Holo style. SLF uses yellow (Ravenous Snake), green (Mud Digger), blue (Ctarnidd), purple (Lycagon) and white (Siegwurm, Wethermon).",
-    "pink": "#FF7DCD",
+    "_about": "Fill color of each boss-bar color in the Holo style. SLF uses yellow (Ravenous Snake), green (Mud Digger), blue (Ctarnidd), purple (Lycagon) and white (Siegwurm, Wethermon). null: the bar itself is invisible, only its title shows (pink: the compass).",
+    "pink": null,
     "blue": "#5AA8FF",
     "red": "#FF5A5A",
     "green": "#5AE68C",

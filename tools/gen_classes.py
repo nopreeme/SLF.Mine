@@ -105,7 +105,7 @@ def grant(job):
                                   f"scoreboard players set @s slf.class {cid}"]
     if not frm: lines.append("scoreboard players set @s slf.level 1")
     lines += [f"tag @s add slf.skill.{s}" for s in skills] + extra
-    if not frm: lines += ["function slf:give/bread"] * 5   # something to eat: nobody has found any food yet
+    if not frm: lines += ["function slf:give/bread"]   # something to eat: nobody has found any food yet
     if key in APEX: lines.append("playsound minecraft:ui.toast.challenge_complete master @s")
     lines.append("tellraw @s " + J({"text": f"You have become {article(name)} {name}.", "color": color, "bold": True}))
     if not frm: lines.append("function slf:class/select_cleanup")

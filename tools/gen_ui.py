@@ -186,6 +186,10 @@ def boss_bar_files(cfg: dict) -> dict[Path, bytes]:
     out = {}
     for name in vanilla.BOSS_BAR_COLORS:
         color = cfg["boss_bars"][name]
+        if color is None:                                      # nothing but its title (the compass, tools/gen_guide.py)
+            empty = png_bytes(Image.new("RGBA", vanilla.BOSS_BAR_SPRITE_SIZE, (0, 0, 0, 0)))
+            out[base / f"{name}_background.png"] = out[base / f"{name}_progress.png"] = empty
+            continue
         out[base / f"{name}_background.png"] = png_bytes(boss_bar_background(color))
         out[base / f"{name}_progress.png"] = png_bytes(boss_bar_progress(color))
     for n in vanilla.BOSS_BAR_NOTCHES:

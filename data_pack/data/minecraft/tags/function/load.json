@@ -5,6 +5,7 @@
     "slf:ui/load",
     "slf:menu/load",
     "slf:ore/load",
-    "slf:fist/load"
+    "slf:fist/load",
+    "slf:guide/load"
   ]
 }

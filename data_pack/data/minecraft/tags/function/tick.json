@@ -4,6 +4,7 @@
     "slf:ui/tick",
     "slf:menu/tick",
     "slf:ore/tick",
-    "slf:fist/tick"
+    "slf:fist/tick",
+    "slf:guide/tick"
   ]
 }

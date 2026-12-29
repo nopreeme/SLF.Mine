@@ -15,9 +15,5 @@ function slf:give/chainmail_chestplate
 function slf:give/leather_pants
 function slf:give/leather_boots
 function slf:give/bread
-function slf:give/bread
-function slf:give/bread
-function slf:give/bread
-function slf:give/bread
 tellraw @s {"text":"You have become a Mercenary.","color":"dark_green","bold":true}
 function slf:class/select_cleanup
