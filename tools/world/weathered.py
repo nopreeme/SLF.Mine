@@ -88,6 +88,13 @@ def dress(f, w, d, floors, look, gable_front, door, rooms, sign, seed, top, fron
 
 def show(name, scale, f): s = f"{scale:.5f}f"; return f'{{Tags:["slf.world_part"],view_range:4f,Rotation:[{(f.yaw() + 180) % 360}f,0f],item:{{id:"minecraft:stick",count:1,components:{{"minecraft:item_model":"slf:town/{name}"}}}},transformation:{{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[{s},{s},{s}]}}}}'
 def wide(f, x, y, z, name): a, b, c = f.at(x, y, z); f.c.props.append((a + 0.5, b + 0.5, c + 0.5, show(name, 1, f), "item_display"))
+def model(f, x, y, z, name, scale):
+    """A model larger than a block; its middle is over the middle of the block at x, z, and y blocks above the ground."""
+    a, b, c = f.at(x, 0, z); f.c.props.append((a + 0.5, b + y, c + 0.5, show(name, scale, f), "item_display"))
+def light_sign(f, x, y, z, colour, words, scale, ink):
+    """A sign of light that hangs in the air and is read from inside the frame's back (-z)."""
+    model(f, x, y, z, f"holo_{colour}", scale); a, b, c = f.at(x, 0, z); g = f.sub(0, 0, 0, 2); s = f"{scale * 0.95:.4f}f"; q = f.at(x, 0, z - 1); dx, dz = q[0] - a, q[2] - c
+    f.c.props.append((a + 0.5 + dx * 0.05, b + y - 0.13 * scale, c + 0.5 + dz * 0.05, f'{{Tags:["slf.world_part"],view_range:4f,Rotation:[{g.yaw()}f,0f],text:{{text:"{words}",color:"{ink}",bold:true}},line_width:400,background:0,shadow:0b,brightness:{{sky:15,block:15}},transformation:{{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[{s},{s},{s}]}}}}', "text_display"))
 def put(f, x, y, z, what, scale=1.0, solid=True): f.set(x, y, z, "barrier") if solid else None; prop(f, x, y, z, what, scale)
 
 

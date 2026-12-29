@@ -27,7 +27,8 @@ BLOOMS = {"waxed_oxidized_copper": ("violet_bark", "Violet Blossom Bark", ("#7a4
           "waxed_exposed_chiseled_copper": ("pink_bark", "Pink Blossom Bark", ("#f0508c", "#e83a5a", "#ff86b4", "#d0409c")), "waxed_weathered_chiseled_copper": ("gold_bark", "Golden Blossom Bark", ("#f4d23c", "#f0a030", "#c8e040", "#ffe880"))}          # the Prismatic Forest Grotto
 WOOD = {"waxed_copper_block": ("clapboard", "Weathered Clapboard", lambda i: A.clapboard(A.WEATHERED, i)), "waxed_copper_bulb": ("upright_boards", "Weathered Boards", lambda i: A.upright_boards(A.WEATHERED, i)), "waxed_oxidized_copper_bulb": ("trodden_earth", "Trodden Earth", lambda i: A.trodden(A.SANDY, i)),
         "waxed_exposed_copper_bulb": ("lattice_low", "Lattice Window, Lower Half", lambda i: A.lattice(A.WEATHERED, 0)), "waxed_weathered_copper_bulb": ("lattice_high", "Lattice Window, Upper Half", lambda i: A.lattice(A.WEATHERED, 1)), "waxed_copper_grate": ("lattice_small", "Small Lattice Window", lambda i: A.lattice(A.WEATHERED, 2))}          # Firstia; all full blocks
-LETTERS = {"I": "###|.#.|.#.|.#.|###", "T": "###|.#.|.#.|.#.|.#.", "E": "###|#..|##.|#..|###", "M": "#...#|##.##|#.#.#|#...#|#...#"}
+LETTERS = {"I": "###|.#.|.#.|.#.|###", "T": "###|.#.|.#.|.#.|.#.", "E": "###|#..|##.|#..|###", "M": "#...#|##.##|#.#.#|#...#|#...#", "X": "#.#|#.#|.#.|#.#|#.#", "F": "###|#..|##.|#..|#..", "R": "##.|#.#|##.|#.#|#.#", "S": "###|#..|###|..#|###", "A": "###|#.#|###|#.#|#.#"}
+GATEWOOD = A.pal("#5e4830", "#7e6343", "#9b7d57", "#b3956c", "#cbb189"); ROPE = A.pal("#7a684a", "#9d8a66", "#bba983", "#d3c4a0", "#e8dcc0")
 CAP = A.pal("#a8648e", "#cf86ae", "#eaa8c8", "#f8c8dc", "#ffe6f0")
 IRON = A.pal("#15161b", "#24262d", "#363a43", "#4d525d", "#6a707c"); LAMP = A.pal("#9ab4b8", "#bcd6d6", "#d9ecea", "#f0faf6", "#ffffff"); CRATE = A.pal("#33230f", "#4c3619", "#694c26", "#866336", "#a17c49"); LEAF = A.pal("#1d4a2a", "#2c6a3a", "#3d8a4a", "#58a85c", "#83c874")
 RIM = A.pal("#6f6a62", "#8b867c", "#a5a095", "#bdb8ac", "#d2cdc0"); CLOTH = {"red": A.pal("#7a2230", "#9c3040", "#bd4553", "#d46a70", "#e59290"), "green": A.pal("#1f4a38", "#2d6a4f", "#418a69", "#64a987", "#92c8aa")}
@@ -242,6 +243,45 @@ MODELS["dormer"] = ({"roof": "shingles", "trim": "trim_wood", "wall": "clapboard
 MODELS["porch"] = ({"roof": "shingles", "trim": "trim_wood"}, [box((a, 14.4, 0), (b, 15.6, 17), "roof", {"up": [0, 0, 16 * (b - a) / 16, 16]}, tilt(8, 15, 0, "x", 45), "up") for a, b in ((-12, 0), (0, 16), (16, 28))] + [box((-12, 14.2, 0), (28, 15.5, 17), "trim", {f: [0, 0, 16, 2] for f in ALL + ["down"]}, tilt(8, 15, 0, "x", 45), "south east west down")] + [box((x, 3, 0), (x + 1.6, 13, 1.6), "trim") for x in (-9, 23.4)] + [box((x, 4, 0), (x + 1.6, 5.6, 9), "trim", None, tilt(8, 4, 0, "x", -22.5)) for x in (-9, 23.4)])
 
 
+def gate_board(word):
+    """A long board in a frame, a word cut into it: 128 by 128, of which the top 24 rows are used."""
+    y, x = np.mgrid[0:128, 0:128]; r = np.random.default_rng(len(word)); k = 2.2 + 0.5 * np.sin(y * 1.9 + 1.5 * np.sin(x / 17)) + r.uniform(-0.3, 0.3, (128, 128)); frame = (y < 3) | ((y > 20) & (y < 24)) | (x < 5) | (x > 122); k[frame] += 0.8; k[(y == 3) | ((x == 5) & (y < 21))] = 0; k[(y == 0) | (y == 21)] = 3.8; k[y == 23] = 0.6
+    at = (128 - sum(len(LETTERS[c].split("|")[0]) * 2 + 5 for c in word) + 5) // 2
+    for c in word:
+        rows = LETTERS[c].split("|")
+        for j, row in enumerate(rows):
+            for i, q in enumerate(row):
+                if q == "#": k[7 + 2 * j:9 + 2 * j, at + 2 * i:at + 2 * i + 2] = -0.2; k[9 + 2 * j, at + 2 * i:at + 2 * i + 2] = 3.6 if j == len(rows) - 1 or rows[j + 1][i] != "#" else -0.2
+        at += len(rows[0]) * 2 + 5
+    return rgba(A.paint(GATEWOOD, k))
+
+
+def holo(c):
+    """A sign of light: a bright rim, and lines across a dark pane one can see through. 64 by 64, the top 16 rows are used."""
+    y, x = np.mgrid[0:64, 0:64]; q = np.minimum(np.minimum(x, 63 - x), np.minimum(y, 15 - y)); p = np.array([[int(h[i:i + 2], 16) for i in (1, 3, 5)] for h in c]); out = np.zeros((64, 64, 4), np.uint8); out[..., :3] = np.where((y % 2)[..., None], p[0], p[0] * 0.75); out[..., 3] = 170
+    out[q == 0] = (*p[1], 110); out[q == 1] = (*p[2], 255); out[q == 2] = (*p[1], 255); out[((x < 2) | (x > 61)) & ((y < 2) | (y > 13))] = 0; out[16:] = 0; return Image.fromarray(out, "RGBA")
+
+
+def big(k, parts): return [{**e, "from": [round(8 + v * 16 / k, 4) for v in e["from"]], "to": [round(8 + v * 16 / k, 4) for v in e["to"]], **({"rotation": {**e["rotation"], "origin": [round(8 + v * 16 / k, 4) for v in e["rotation"]["origin"]]}} if "rotation" in e else {})} for e in parts]      # places in blocks from the middle
+def part(a, b, tex, uv=(0, 0, 16, 16), faces="north east south west up down", turn=None): return {"from": list(a), "to": list(b), "faces": {f: {"texture": f"#{tex}", "uv": list(uv[f] if isinstance(uv, dict) else uv)} for f in faces.split()}, **({"rotation": turn} if turn else {})}
+def round_post(x, q, y0, y1, tex, step=1.0):
+    out = []; y = y0
+    while y < y1 - 1e-6:
+        t = min(y + step, y1)
+        for a in (-45, 0, 45, 90): out.append(part((x - q, y, -q * 0.414), (x + q, t, q * 0.414), tex, (0, 0, 16, 16 * (t - y) / step), "east west" + (" up" if t == y1 else ""), {"origin": [x, 0, 0], "axis": "y", "angle": a}))
+        for a in (-45, 0, 45, 90): out.append(part((x - q * 0.414, y, -q), (x + q * 0.414, t, q), tex, (0, 0, 16, 16 * (t - y) / step), "north south", {"origin": [x, 0, 0], "axis": "y", "angle": a})) if a in (0, 45) else None
+        y = t
+    return out
+
+
+_r = np.random.default_rng(8); GATE = 5.0                      # half the gate: how far its models reach from their middle (4 blocks over the ground)
+MODELS["town_gate"] = ({"log": "gate_log", "board": "gate_exit", "back": "gate_name", "rope": "rope"}, big(GATE / 1.5, [e for x in (-4, 4) for e in round_post(x, 0.62, -4, 2.45, "log") + round_post(x, 0.5, 2.45, 2.55, "log")]
+    + [part((-3.7, 0.62, -0.2), (3.7, 2.02, 0.2), "back", {"south": (0, 0, 16, 3), "north": (0, 0, 16, 3), "up": (0, 0, 16, 0.3), "down": (0, 2.7, 16, 3)}, "south up down"), part((-3.7, 0.62, -0.2), (3.7, 2.02, 0.2), "board", (0, 0, 16, 3), "north")]
+    + [part((x - 0.7, y, -0.7), (x + 0.7, y + 0.13, 0.7), "rope", (0, 0, 16, 2), "north east south west up down", {"origin": [x, y, 0], "axis": "z", "angle": a}) for x in (-4, 4) for y, a in ((0.45, 8), (0.8, -14), (1.15, 6), (1.3, 17), (1.75, -10), (2.1, 5))]))
+MODELS["palisade"] = ({"log": "gate_stake"}, big(3.0, [part((-2.5 + 0.5 * i + 0.03, -2, -0.09), (-2.5 + 0.5 * i + 0.44, -2 + float(h), 0.09), "log", (0, 0, 8, 16)) for i, h in enumerate(_r.uniform(3.3, 4.1, 10))] + [part((-2.5, y, z), (2.5, y + 0.28, z + 0.1), "log", (0, 0, 16, 2)) for y in (-1.2, 0.6) for z in (-0.19, 0.09)]))
+for _c in ("green",): MODELS[f"holo_{_c}"] = ({"pane": f"holo_{_c}"}, [{"from": [-14, 2, 8], "to": [30, 13, 8], "light_emission": 15, "shade": False, "faces": {s: {"texture": "#pane", "uv": [0, 0, 16, 4]} for s in ("north",)}}])      # (seen from the front only)
+
+
 def dump(path, obj): path.parent.mkdir(parents=True, exist_ok=True); path.write_text(json.dumps(obj) + "\n", encoding="utf-8", newline="\n")
 
 
@@ -251,6 +291,7 @@ def main():
     oval = np.array(written(N, N, 0)); oval[:, :, :3] = (222, 214, 190); oval[np.hypot((x - 15.5) / 15.5, (y - 15.5) / 11) > 1] = 0; oval[(np.hypot((x - 15.5) / 15.5, (y - 15.5) / 11) > 0.84) & (oval[..., 3] > 0), :3] = (92, 80, 60); oval[14:16, 9:23, :3] = oval[18, 11:20, :3] = (110, 96, 74); items = np.zeros((64, 64, 4), np.uint8); items[:20] = np.array(written(64, 20, 0, "ITEM"))
     own = {"clay": rgba(A.paint(A.pal("#4a5260", "#626c7c", "#7b8696", "#959fac", "#b4bcc6"), 3.4 - x / 12 + 0.4 * np.sin(y * 0.8))), "fruit_red": fruit(("#6a1418", "#94222a", "#bc3a3c", "#dc625a", "#f09a88"), 1), "fruit_gold": fruit(("#7a5a14", "#a8821e", "#d0a834", "#e8c858", "#f6e498"), 2), "notice_big": written(N, N, 5, None, True), "notice_small": written(N, N, 6), "sign_oval": Image.fromarray(oval, "RGBA"), "sign_item": Image.fromarray(items, "RGBA")}
     own |= {"shingles": rgba(A.shingles(A.SHINGLE)), "trim_wood": rgba(A.paint(A.WEATHERED, 1.7 + 0.5 * np.sin(y * 1.3) + 0.4 * ((x * 3 + y * 7) % 13 < 2)))}
+    grain = 2 + 0.7 * np.sin(x * 1.1 + 0.8 * np.sin(y / 5)) + 0.4 * ((x * 5 + y) % 19 < 2); own |= {"gate_log": rgba(A.paint(GATEWOOD, grain)), "gate_stake": rgba(A.paint(GATEWOOD, grain - 0.3)), "rope": rgba(A.paint(ROPE, 2 + 1.4 * np.sin((x + y) * 1.57))), "gate_exit": gate_board("EXIT"), "gate_name": gate_board("FIRSTIA"), "holo_green": holo(("#0c4a34", "#3fe0a0", "#d8ffee"))}
     art = {**own, "lamp_iron": rgba(A.paint(IRON, 2 + 0.8 * np.sin(x * 1.7 + y))), "lamp_glass": rgba(lamp), "crate": rgba(np.transpose(planks(CRATE, 7), (1, 0, 2))), "greens_violet": greens(("#7a5ad0", "#9a7ae8", "#5a48b0"), 1), "greens_white": greens(("#f4f4ee", "#f0d860", "#ffffff"), 2), "greens_red": greens(("#e05038", "#f0c040", "#e88030", "#f4e070"), 3),
            **{f"awning_{c}": awning(p) for c, p in CLOTH.items()}, **{f"scallop_{c}": scallop(p) for c, p in CLOTH.items()}, **{f"sign_{i}": board(i) for i in ICONS}, "moon": moon(), "heart": rgba(A.paint(A.pal("#c08a18", "#e0b030", "#f4d058", "#fce890", "#fffbd0"), 1.5 + (x * 7 + y * 5) % 3)), **{f"shelf_{c}": rgba(A.paint(A.pal(*q), 4 - 3 * np.hypot(x - 15.5, y - 15.5) / 21 - 0.5 * ((x * 5 + y * 3) % 11 < 2))) for c, q in (("pink", ("#b0609c", "#d484b8", "#eca6cc", "#f8c6dc", "#fde4ee")), ("pale", ("#b89488", "#d8b8a8", "#ecd4c4", "#f8e8dc", "#fffaf2")))}, "shelf_rim": rgba(A.paint(A.pal("#c8a0b4", "#dcbccc", "#ecd6e0", "#f6e8ee", "#ffffff"), 2.0 + (np.arctan2(y - 15.5, x - 15.5) * 9 % 2 < 1))), **{f"petal_{c}": rgba(A.paint(p, 4 - 3.4 * np.hypot(x - 15.5, y - 15.5) / 21 - 0.7 * (np.abs((x - 15.5) * 0.7) % 5 < 1))) for c, p in PETALS.items()}}
     for name, im in art.items(): save_png(im, T / f"{name}.png")

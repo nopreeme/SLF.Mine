@@ -1,0 +1,1 @@
+{"textures": {"pane": "slf:block/town/holo_green", "particle": "slf:block/town/holo_green"}, "elements": [{"from": [-14, 2, 8], "to": [30, 13, 8], "light_emission": 15, "shade": false, "faces": {"north": {"texture": "#pane", "uv": [0, 0, 16, 4]}}}]}

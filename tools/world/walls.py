@@ -4,7 +4,7 @@ import math, random
 
 import numpy as np
 
-from . import houses as B
+from . import houses as B, weathered as W
 from .canvas import Frame
 from .land import TOWN, line_distance
 
@@ -13,7 +13,7 @@ FIELDSTONE = (("cobblestone", 50), ("stone", 18), ("andesite", 14), ("mossy_cobb
 
 
 def simple(p, line, gates, within):
-    """A plain field stone wall, four and a half blocks high, a square pillar at every corner, and gates of timber."""
+    """A plain field stone wall, four and a half blocks high, a square pillar at every corner, and gates of two log posts."""
     c = p.c; X, Z = np.meshgrid(np.arange(-90, 91), np.arange(-84, 83)); d = within(X, Z); r = random.Random(2)
     for i in np.argwhere(np.abs(d) < 0.98):
         x, z = int(X[tuple(i)]), int(Z[tuple(i)])
@@ -23,30 +23,18 @@ def simple(p, line, gates, within):
         for a in (-1, 0, 1):
             for b in (-1, 0, 1): c.fill(x + a, Y - 4, z + b, x + a, Y + 5, z + b, "stone_bricks" if a and b else "cobblestone"); c.set(x + a, Y + 6, z + b, "stone_brick_slab[type=bottom]")
         c.set(x, Y + 6, z, "stone_bricks"); c.set(x, Y + 7, z, "lantern[hanging=false]")
-    for g in gates: timber_gate(p, g, lookout=g < 0)
+    for g in gates: log_gate(p, g, "Rampant Forest" if g < 0 else None)
 
 
-def timber_gate(p, gx, lookout):
-    """Two thick posts, a beam and a small roof; its leaves stand open. With a lookout: a platform for a guard on top."""
-    out = 1 if gx > 0 else -1; f = Frame(p.c, gx, Y, 0, 3 if out > 0 else 1); wood = "dark_oak_log[axis=y]"     # (+z: out of the town)
-    f.fill(-3, 0, -2, 3, 12, 2, "air"); top = 6 if lookout else 5
-    for x in (-4, 4): f.fill(x, -3, -1, x, top, 1, "stone_bricks"); f.fill(x, 0, -1, x, top, -1, wood); f.fill(x, 0, 1, x, top, 1, wood); f.fill(x, 4, 0, x, top, 0, "spruce_planks")
-    for z in (-1, 1): f.fill(-5, top, z, 5, top, z, "dark_oak_log[axis=x]"); f.set(-3, top - 1, z, f"dark_oak_stairs[facing=west,half=top]"); f.set(3, top - 1, z, f"dark_oak_stairs[facing=east,half=top]")
-    f.fill(-3, top, 0, 3, top, 0, "spruce_planks"); base = top
-    if lookout:
-        base = top + 4; f.fill(-4, top, -2, 4, top, 2, "spruce_planks")
-        for x in (-4, 4):
-            for z in (-2, 2): f.fill(x, top + 1, z, x, base, z, "dark_oak_log[axis=y]")
-        for x in range(-3, 4): f.set(x, top + 1, 2, "spruce_fence"); f.set(x, top + 1, -2, "spruce_fence")
-        for z in (-1, 0, 1): f.set(-4, top + 1, z, "spruce_fence"); f.set(4, top + 1, z, "spruce_fence")
-        f.fill(4, 0, -2, 4, top, -2, "ladder[facing=north]"); f.fill(4, 0, -1, 4, top, -1, wood); f.set(4, top + 1, -2, "air"); f.set(4, top + 2, -2, "air"); f.set(4, top + 3, -2, "air"); f.set(3, top + 1, -2, "air"); f.set(4, top + 1, -1, "air"); f.set(0, base - 1, 0, "lantern[hanging=true]"); f.set(0, base, 0, "spruce_planks")
-        for z in (-2, 2): f.fill(-4, base, z, 4, base, z, "dark_oak_log[axis=x]")
-        B.roof(f, 2, -4, 4, base, "spruce", "spruce_planks", "x", False)
-    else: B.roof(f, 1, -4, 4, base + 1, "spruce", "spruce_planks", "x", False)
-    for x, e in ((-3, "west"), (3, "east")): f.fill(x, 0, -4, x, 3, -2, "spruce_planks"); f.fill(x, 1, -4, x, 1, -2, "stripped_spruce_log[axis=z]"); f.fill(x, 3, -4, x, 3, -2, "stripped_spruce_log[axis=z]")
-    f.set(0, top, 2, "dark_oak_wall_sign[facing=south]" if not lookout else "spruce_planks", ["", "FIRSTIA", "Town of", "Beginnings"])
-    if lookout: f.set(0, top, 3, "dark_oak_wall_sign[facing=south]", ["", "FIRSTIA", "Town of", "Beginnings"])
-    for x in (-4, 4): f.set(x, 3, 2, "wall_torch[facing=south]")
+def log_gate(p, gx, way=None):
+    """The way out as the anime shows it: two thick posts bound with rope, a board between them, a plank fence to each side, and a sign of light that names what lies ahead."""
+    out = 1 if gx > 0 else -1; f = Frame(p.c, gx, Y, 0, 3 if out > 0 else 1)          # (+z: out of the town)
+    f.fill(-9, 0, -2, 9, 8, 2, "air")
+    for s in (-1, 1):
+        f.fill(4 * s, -3, 0, 4 * s, -1, 0, "cobblestone"); f.fill(4 * s, 0, 0, 4 * s, 5, 0, "barrier"); f.fill(5 * s, -3, 0, 9 * s, -1, 0, "cobblestone"); f.fill(5 * s, 0, 0, 9 * s, 4, 0, "barrier"); f.fill(10 * s, -3, -1, 10 * s, 5, 1, "stone_bricks"); f.fill(10 * s, 6, -1, 10 * s, 6, 1, "stone_brick_slab[type=bottom]")
+        W.model(f, 7 * s, 2, 0, "palisade", 3.0); g = f.sub(4 * s, 2, -1, 2); g.set(0, 0, 0, "light[level=13,waterlogged=false]"); W.prop(g, 0, 0, 0, "wall_lamp", 1.1, True)
+    W.model(f, 0, 4, 0, "town_gate", 5.0 / 1.5)
+    if way: W.light_sign(f, 0, 7.75, 0, "green", f"\u2191 {way}", 1.75, "#b8ffe0")
 
 
 def castle(p, line, gates, within):
