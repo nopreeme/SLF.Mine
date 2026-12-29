@@ -191,7 +191,7 @@ def chapel(f):
     for x in range(-h, h + 1):
         for z in range(b, -3):
             if x in (-h, h) or z == b:
-                for y in range(6): f.set(x, y, z, pick(r, STONES))
+                for y in range(7): f.set(x, y, z, pick(r, STONES))
     roof(f, h, b, -4, 6, "dark_oak", "stone_bricks", "z", False); f.fill(-3, 6, b + 1, 3, 6, -5, "air")
     for x in range(-h, h + 1):
         for y in range(7): f.set(x, y, -4, pick(r, STONES))

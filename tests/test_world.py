@@ -173,6 +173,39 @@ class TestSecondil(unittest.TestCase):
 
 
 @unittest.skipIf(np is None, "needs numpy and Pillow")
+class Loose:
+    """Just enough of a canvas to draw one house on, outside of any land."""
+    def __init__(self): self.d = {}; self.ents = {}; self.props = []; self.settle = set()
+    def set(self, x, y, z, s, *_): self.d[x, y, z] = s
+    def get(self, x, y, z): return self.d.get((x, y, z), "void")
+    def fill(self, a, b, c, d, e, g, s, *_): [self.set(x, y, z, s) for x in range(min(a, d), max(a, d) + 1) for y in range(min(b, e), max(b, e) + 1) for z in range(min(c, g), max(c, g) + 1)]
+
+
+def hole(draw, start):
+    """Where one could fly out of a room without opening a door or a window; None if it is closed."""
+    c = Loose(); draw(Frame(c, 0, 0, 0)); seen = {start}; todo = [start]
+    while todo:
+        x, y, z = todo.pop()
+        for q in ((x + 1, y, z), (x - 1, y, z), (x, y + 1, z), (x, y - 1, z), (x, y, z + 1), (x, y, z - 1)):
+            s = c.get(*q).split("[")[0].replace("minecraft:", "")
+            if s == "void": return x, y, z
+            if q not in seen and s in ("air", "light", "ladder", "candle", "lantern", "bell", "torch", "wall_torch"): seen.add(q); todo.append(q)
+
+
+@unittest.skipIf(np is None, "needs numpy")
+class Walls(unittest.TestCase):
+    def test_no_building_has_a_hole_in_its_walls(self):
+        """The chapel's end wall lacked the row under its gable."""
+        from world import houses as B, shops, thirdrema as T
+        self.assertIsNone(hole(B.chapel, (0, 1, -9)))
+        for t, plots in (("firstia", F.HOUSES), ("secondil", D.plots()), ("thirdrema", T.plots())):
+            for i, (_, _, _, w, d, n, look, more, *_) in enumerate(plots):
+                self.assertIsNone(hole(shops.inn if look == "inn" else lambda f: B.cottage(f, w, d, n, look, seed=i, **more), (more.get("door") or 0, 1, -2)), (t, i, look))
+        self.assertIsNone(hole(R.inn, (0, 1, -5)))
+        for i, (_, _, _, w, d, floors, kind, roof, rooms, seed) in enumerate(R.plan()[2]):
+            if rooms != "inn": self.assertIsNone(hole(lambda f: R.house(f, w, d, floors, kind, roof, rooms, seed), (0, 1, -2)), ("rabituza", i, kind))
+
+
 @unittest.skipIf(np is None, "needs numpy")
 class Places(unittest.TestCase):
     def test_one_can_rest_in_every_town(self):
