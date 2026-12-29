@@ -728,7 +728,8 @@ def area_files(cfg: dict) -> dict[Path, bytes]:
     hold = a["town_hold"]
     which = ["# Returns the number of the area this player is in (0 = none). First match wins: towns, then biomes.",
              f"# A town lets go only {hold} blocks past its radius, so walking along its edge doesn't flicker."]
-    for i, (key, raw) in enumerate(areas, start=1):
+    for key, raw in areas:                                       # (the order decides who wins; the number is each area's own and never changes)
+        i = raw["id"]
         if raw["kind"] == "town":
             sel = f"@e[type=minecraft:marker,tag=slf.area.{key},distance=..{{}}]"
             which += [f"execute if score @s slf.area matches {i} if entity {sel.format(raw['radius'] + hold)} "
@@ -743,7 +744,7 @@ def area_files(cfg: dict) -> dict[Path, bytes]:
         "execute as @a[gamemode=!spectator] at @s run function slf:area/check"])
     cooldown = a["cooldown_seconds"] * 20
     show = [f"execute if score #a slf.tmp matches {i} run return run function slf:area/banner/{key}"
-            for i, (key, _raw) in enumerate(areas, start=1)]
+            for i, key in sorted((raw["id"], key) for key, raw in areas)]
     out[AREA_FN / "check.mcfunction"] = _fn([
         "# As each player: show an area's banner when they enter it. Coming back to the same area within "
         f"{a['cooldown_seconds']} s shows nothing.",

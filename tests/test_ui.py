@@ -338,6 +338,11 @@ class TestAreas(unittest.TestCase):
         self.assertEqual(sorted(set(returns)), list(range(1, len(self.areas) + 1)))
         self.assertTrue(which.rstrip().endswith("return 0"))
 
+    def test_the_alpha_ends_in_thirdrema(self):
+        """An area's number is written by hand elsewhere, so it is its own and doesn't move when one is added."""
+        ids = {key: raw["id"] for key, raw in self.areas}; self.assertEqual(len(set(ids.values())), len(ids)); self.assertEqual((ids["firstia"], ids["secondil"], ids["thirdrema"]), (1, 2, 3))
+        self.assertIn(f"slf.area={ids['thirdrema']},", (FN / "skills" / "exp_tick.mcfunction").read_text(encoding="utf-8"))
+
     def test_every_area_has_its_functions(self):
         for key, raw in self.areas:
             self.assertTrue((FN / "area" / "banner" / f"{key}.mcfunction").exists(), key)

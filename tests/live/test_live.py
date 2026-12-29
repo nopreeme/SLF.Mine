@@ -2346,7 +2346,7 @@ class Secondil(Base):
         self.place("lysa"); self.place("bartender", 2)
         text, buttons = self.shop("lysa"); self.assertIn("Mahni 0", text); self.assertIn("15 M", text); self.assertEqual(buttons, [])      # nothing they can afford
         self.assertIn("Not enough Mahni", self.buy(1)); self.assertFalse(self.has("minecraft:honey_bottle"))
-        self.set("slf.mahni", 40); self.assertEqual(self.shop("lysa")[1], ["Buy: Antidote", "Buy: Basic Health Potion"])
+        self.set("slf.mahni", 40); self.assertEqual(self.shop("lysa")[1], ["Buy: Antidote", "Buy: Basic Health Potion", "Buy: Holy Water"])
         text = self.buy(1); self.assertIn("You bought: Antidote.", text); self.assertIn("Mahni 25", text)
         self.assertEqual(S.score("slf.mahni"), 25); self.assertTrue(self.has("minecraft:honey_bottle"))
         self.assertNotIn("You bought", self.shop("lysa")[0])                                                    # said once
