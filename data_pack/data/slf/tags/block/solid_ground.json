@@ -7,6 +7,8 @@
     "#minecraft:planks",
     "#minecraft:wooden_slabs",
     "#minecraft:stone_bricks",
-    "minecraft:gravel"
+    "minecraft:gravel",
+    "minecraft:dripstone_block",
+    "minecraft:reinforced_deepslate"
   ]
 }

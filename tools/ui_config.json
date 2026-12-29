@@ -111,8 +111,9 @@
     "name_color": "#BEF5FF",
     "caption_color": "#DCF6FF",
     "list": {
-      "firstia": {"kind": "town", "name": "Firstia", "caption": "Town of Beginnings", "radius": 48},
-      "secondil": {"kind": "town", "name": "Secondil", "caption": "Gateway to the Diremarsh", "radius": 48},
+      "firstia": {"kind": "town", "name": "Firstia", "caption": "Town of Beginnings", "radius": 80},
+      "secondil": {"kind": "town", "name": "Secondil", "caption": "Gateway to the Diremarsh", "radius": 104},
+      "thirdrema": {"kind": "town", "name": "Thirdrema", "caption": "The Big City", "radius": 185},
       "rampant_forest": {
         "kind": "biome",
         "name": "Rampant Forest",
@@ -121,7 +122,9 @@
         "custom_biome": "slf:rampant_forest",
         "accent": "#7CE07C"
       },
-      "diremarsh": {"kind": "biome", "name": "Diremarsh", "caption": "Mind your footing", "biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"], "custom_biome": "slf:diremarsh", "accent": "#9CC83C"}
+      "diremarsh": {"kind": "biome", "name": "Diremarsh", "caption": "Mind your footing", "biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"], "custom_biome": "slf:diremarsh", "accent": "#9CC83C"},
+      "grotto": {"kind": "biome", "name": "Forest Grotto", "caption": "Prismatic", "biomes": [], "custom_biome": "slf:grotto", "accent": "#E07CD0"},
+      "hidden_garden": {"kind": "biome", "name": "Hidden Garden", "caption": "The moon never sets", "biomes": [], "custom_biome": "slf:hidden_garden", "accent": "#C8283C"}
     }
   },
 

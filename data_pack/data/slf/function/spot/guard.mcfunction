@@ -1,0 +1,1 @@
+execute positioned over motion_blocking_no_leaves run summon minecraft:iron_golem ~ ~ ~ {Tags:["slf.patrol","slf.scene_new"],PlayerCreated:1b,CustomName:{text:"Secondil Guard",color:"aqua"},CustomNameVisible:1b}

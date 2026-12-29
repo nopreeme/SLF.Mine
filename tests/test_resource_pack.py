@@ -89,6 +89,7 @@ class TestItemDefinitions(unittest.TestCase):
 
     def test_definitions_keep_a_fallback(self):
         for f in sorted(ITEM_DEFS.glob("*.json")):
+            if load(f)["model"]["type"] == "minecraft:model": continue          # one look for every such item (tools/gen_town.py)
             self.assertIn("fallback", load(f)["model"], f"{f.name}: without a fallback the plain vanilla item has no model")
 
     def test_no_empty_case_lists(self):

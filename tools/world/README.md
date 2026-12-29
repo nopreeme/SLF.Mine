@@ -1,0 +1,76 @@
+# The world map
+
+`python tools/gen_world.py` makes the land of SLF.Mine from [`world_map.json`](../world_map.json) (the owner's map of the
+continent) and [`plan.json`](plan.json) (the land of the first region). It needs Python with numpy and Pillow.
+
+| Command | What you get |
+|---|---|
+| `continent [out.png]` | The whole continent after the owner's map, with walking times |
+| `plan [out.png] [scale]` | The first region, Firstia to Thirdrema, drawn from the land itself |
+| `map [out.png] [area]` | A piece as it is built, seen from above, in seconds |
+| `world [out.zip] [area]` | A piece as a world for a server or singleplayer, with both packs inside. Needs the server of [tests/live](../../tests/live/README.md) (`SLF_JAVA`, `SLF_MC_SERVER_DIR`) |
+| `heightmap [folder]` | Heights (16 bit) and biomes as pictures, to import into WorldPainter |
+
+An area is `x0,z0,x1,z1` in blocks, on whole chunks (default: `-3024,-512,704,1040`, from the
+coast by Firstia through the Rampant Forest over Secondil and the Diremarsh to Thirdrema). World files, pictures and reference art do not go into the repo.
+
+**Towns, roads and coast follow the owner's map** (a test holds the towns to it). The shapes of forest, marsh, rivers and mountains are a proposal
+after the maps shown in the anime: change a number in `plan.json` and run it again.
+
+## On a server
+
+1. Unzip the world and put the folder `SLF.Mine World` where the server's world is (or name it in `level-name` in `server.properties`). Both data packs are inside.
+2. Players get the look from the resource packs: the world's `resourcepacks/resources.zip` holds both in one. A server does not send that file by itself: put it
+   somewhere players can download it and name the address in `resource-pack=` in `server.properties`.
+3. Keep `view-distance` and `simulation-distance` at 8 or more (10 is the default): the pack knows a town by a mark in its middle, which has to be loaded at the edge too.
+4. Newcomers start at the inn's side of Firstia's square, in the server's `gamemode` (keep `survival`).
+
+Set in the world: natural mobs, day and weather on (the pack's monsters come from natural mobs), items kept on death, creepers break nothing. Change them with `/gamerule`.
+Inside the walls of Firstia, Secondil and Thirdrema no monsters appear: `build.py` (`safe`) puts a faint, invisible light wherever one could stand. They can still walk in through an open gate.
+
+## Changing it
+
+- **Bigger or smaller land:** `scale` in `plan.json` (blocks to a map unit; 8 is decided, see DESIGN.md). Towns keep their size.
+- **Moving things:** `places`, `roads`, `forests`, `mountains`, `hills` (wooded, never on a road), `marsh`, `lakes`, `rivers` are lists of corners in map units: x east, z south, Firstia at 0,0.
+- **Firstia:** `firstia.py` lists every house, stall, field, street and person by position. `python -m unittest tests/test_world.py` says when two of them
+  stand in each other, or when the wall has a hole.
+- **The anime's street:** Boards Lane, west of the chapel. Stand on the flat stone at 2 72 -44, look west (`/tp @s 2.5 72.5 -43.5 90 -1`), field of view 40.
+  `lane` in `firstia.py` places what stands along it, by distance from the stone. Its houses and all the others in town are dressed by `weathered.py`; the smooth roofs are one
+  model a house, made by `../gen_town.py` from the list of houses: **run it after changing a house's size.**
+- **Firstia's wall:** `WALLS` in `firstia.py`: `simple` (a tall wooden palisade, gates of huge logs with the EXIT board, as in the anime) or `castle` (high, with towers and gatehouses; `walls.py`).
+- **The Diremarsh:** `marsh.py`, and in `land.py` the mud, pools and banks (`F["bank"]` above 0 is rock). `horns()` lists every horn of rock, `veins()` every ore vein
+  (its kind and block); the veins themselves are the pack's (`slf:ore/place/<kind>`), and a pack without them gets a map without. `ARENA` (its outline: `canyon`), `DIG`, `CAMP` and `POOLS` are
+  the places; the first three are marked for the quests with `slf:spot/set`.
+- **Secondil:** `secondil.py`. Everything is counted from the town's middle and turned for its four sides: `EDGES` (terraces), `RINGS` (streets), `KNOWN` (the inn, bar,
+  shops), `ROWS` (the other houses fill up by themselves), `STALLS`, `FOLK`. Its castle is closed for now.
+  The main street runs straight up to the white inn (`INN`; the stairs go round it), with the market square (`SQUARE`, `TOWER`) beside it and a back alley that ends at a blank wall, where the magic door to Rabituza is to be
+  (`main_street`). What stands in the shops and in the inn: `shops.py` (`ROOMS`, `inn`, `tower`).
+  Its fronts are the `t_s_` looks of `townhouse.py` (`GROUND`: ground floors that differ, `SHOPS`: the boards and signs of light); the models come from `tools/gen_town.py`.
+- **Thirdrema:** `thirdrema.py`. Everything is counted from the front wall inwards (`u`) and from the main street to the south (`v`): `EDGES` and `LEVELS` (terraces), `KNOWN` (inn, shops),
+  `GATES` (the exits to the Iron Ruin, the Grotto and the Crater Lake: built, but shut until those lands exist), `PASS` (the level for the Upper Tier; the same number stands in
+  `slf:town/upper/watch`). The gate, the wall and the three tiers follow the anime; the street plan is our own. Each exit is on the side its road leaves by on the owner's map (`../world_map.json`; a test
+  compares them): Grotto north, Crater Lake west, under the Upper Tier, Iron Ruin south. The first houses on the main street stand in the anime's order (top of `KNOWN`); the round columns and the arch of the gate are models (`columns`, `gate_ring`). The castle (`castle.py`) follows the anime too and is closed for now.
+- **Prismatic Forest Grotto:** `grotto.py`, the whole way from Thirdrema's north gate to a shut gate before Fourfolkshire. It follows the road of the owner's map at **half its length** (the owner's choice: four blocks to a
+  unit north of Thirdrema, eight elsewhere; `grotto.at` does the sum). `HALLS` and `AISLES` are the plan: change a line there and trunks, mushrooms, clefts and flowers follow. `shape` lays a highland over it, `carve` cuts
+  and dresses it square by square, `small` hangs mushrooms and flowers (item displays). Two biomes lie under the ground only (`slf:grotto`, `slf:hidden_garden`; `under` in `build.py`). The land there is `NORTH` in `build.py`.
+  The Hidden Garden: `GARDEN`, `FIELD` (its ground), `crags`, `night` (tree, sky, moon). Its sky is painted (`night_sky` in `../gen_town.py`), its flower is the look of the torchflower, which never grows by itself.
+  `passage` leads there from `DOOR`, the glowing wall in hall "f" that `slf:town/moon_door` opens. `python -m unittest tests.test_world.Grotto` walks all of it.
+- **Between the towns:** `wilds.py`: the rope bridge, the snake's ground, signposts, camps, goblin huts, the spring.
+- **How a house looks:** `houses.py`, for Thirdrema's fronts `townhouse.py` (`STYLES`: wall, posts, beams, windows); doors, lamps, signs, awnings and flower crates: `../gen_town.py`; trees and rocks: `trees.py`; ground, water, heights: `land.py`.
+
+## How it works
+
+`land.py` turns the plan into heights and biomes, for any piece, always the same. `build.py` lays the ground, then the town, then woods and grass, in
+memory. `anvil.py` writes that as region files. `pack.py` lets the real server load every chunk once (light, fences joining up), places the townsfolk
+and the marks (`slf:area/set/firstia`, `slf:area/set/secondil`, `slf:area/set/thirdrema`, `slf:town/upper/set`, `slf:town/moon_door/set`, `slf:wanderer/set_firstia_inn`, `slf:wanderer/set_forest`), and zips the world.
+
+- Heights: water at y 62, Firstia's ground at 71. Around a piece built alone lies flat grass at y 70.
+- Biomes are vanilla ones (`forest`, `dark_forest`...), because the pack's monsters and bosses look for those; the marsh has the pack's own `slf:diremarsh`.
+- To look at it in the real client: `SLF_KEEP_WORLD=<folder>` with `world` keeps the world as a folder; then `SLF_WORLD=<folder> python tests/live/client/game.py start`.
+- A big piece is built in tiles, several at once (`World` in `build.py`). Tiles overlap by 48 blocks and are cut to size, so there is no seam. A town has to lie
+  wholly in one tile (`CUTS`), and in at most 256 chunks (`BOX`), which is what the game loads at once.
+- A piece holds y 48 to 271 (`Canvas` in `canvas.py`).
+- The gorge under the bridge runs from the mountains to the sea, so the bridge is the only way to walk to Secondil. A ladder south of the bridge leads whoever falls back up on
+  the forest's side. The Ravenous Snake waits on a round of bare dirt before the bridge, as in the series
+  (`SNAKE` in `wilds.py` is how wide it is) and lets nobody across who has not beaten it: `slf:mob/boss/ravenous_snake/lair/set` and `set_gate` mark both.
+- Not done yet: everything beyond Thirdrema.

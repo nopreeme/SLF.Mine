@@ -13,3 +13,4 @@ execute at @e[tag=slf.snake_part] run particle minecraft:end_rod ~ ~0.8 ~ 0.6 0.
 execute at @e[tag=slf.snake_part] run particle minecraft:poof ~ ~0.6 ~ 0.5 0.3 0.5 0.03 3
 execute at @s run playsound minecraft:block.amethyst_block.break hostile @a[distance=..32] ~ ~ ~ 1.5 0.7
 kill @e[tag=slf.snake_part]
+scoreboard players set #snake_rest slf.timer 900

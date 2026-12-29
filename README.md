@@ -343,7 +343,10 @@ fangs and strikes. When it dies it rolls over and bursts into light.
 - Level 15, 150 health, bite 6. Recommended: level 10, a party of three
 - Every 5 seconds a purple ring appears around its tail; about a second later the white tuft opens like a flower and fills the ring with
   **poison**. It lasts 30 seconds — it is still on you after the fight
-- Appears in forests near players of level 8–25 (2% a minute), or when you accept *The Rampant Forest Guardian*
+- **It guards the bridge to Secondil.** On the world map it waits in a clearing before the bridge, comes out when someone walks in, and does not leave it. With nobody
+  left to fight it heals. The bridge stays closed to you until you have beaten it; everyone within 64 blocks when it dies may cross from then on
+- It returns 15 seconds later for whoever still has to beat it (for the bridge or for *The Rampant Forest Guardian*), and after 15 minutes for everyone else
+- In a world without a lair it appears in forests near players of level 8–25 (2% a minute), or when you accept the quest
 - Reward: its level in EXP + 300. Drops the **Ravenous Fang** (貪食の牙, always), **Devourer's Scale** (1–2), **Python White Hair**
   (50%), 5–8 Mahni Purses
 - Garren makes the **Ravenous Serpent Spear** (貪食の蛇槍) from its materials — see [Garren's questline](#garrens-questline)
@@ -359,7 +362,9 @@ at anyone close, and while it is dug in little more than its dorsal fin shows ab
   ring. Alone, you are always the target
 - **Phase 2** (below 20% health): it roars, dives and sets off a quake that paralyses everyone standing in the
   mud, then bursts up right under a **random player**, ramming them and launching them high into the air
-- Appears in swamps near players of level 14–30 (2% a minute), or when you accept *Path to Thirdrema*
+- **In the world map** it lives in a canyon at the marsh's western edge and bursts out when somebody comes in: 15 seconds after
+  its last death for whoever is on *Path to Thirdrema*, 15 minutes for everyone else. With everyone gone it goes back into the mud
+- In a world without that canyon it appears in swamps near players of level 14–30 (2% a minute), or when you accept *Path to Thirdrema*
 - Reward: its level in EXP + 800. Drops **Mud Digger Tooth** (1–3), **Digger Hide** (1–2), 10–15 Mahni Purses
 - **Beat it alone** and you win the **Solo Killer's Trophy**, once: its head on a shield, to hang in an item frame, and
   the title **[Solo Killer]** before your name. Alone means that nobody else hit it and it hit nobody else
@@ -675,7 +680,8 @@ Everything below needs OP.
 
 ### Setting up a world
 
-The pack does not build the towns, but it has [blocks and houses](#building-blocks-and-houses) for them. Place the people yourself. Each command places the NPC where you stand,
+The world map is made by script and is still growing (Firstia, the Rampant Forest, Secondil, the Diremarsh and Thirdrema so far): see [tools/world](tools/world/README.md). In a world
+of your own the pack does not build the towns, but it has [blocks and houses](#building-blocks-and-houses) for them. Place the people yourself. Each command places the NPC where you stand,
 facing you:
 
 ```
@@ -698,7 +704,11 @@ get the new bodies by themselves.
 |---|---|
 | `/function slf:wanderer/set_firstia_inn` | Marks where Wanderers wake from the dream |
 | `/function slf:wanderer/set_forest` | Marks the Rampant Forest's centre; Wanderers start within 64 blocks |
-| `/function slf:area/set/<town>` | Marks the town's centre for its area banner (`firstia`, `secondil`); `slf:area/remove/<town>` undoes it |
+| `/function slf:mob/boss/ravenous_snake/lair/set` | The Ravenous Snake lives where you stand, and nowhere else (`lair/remove` undoes it) |
+| `/function slf:spot/set {id:"miner"}` | The place of a Diremarsh quest is where you stand: `miner` (Tomic's dig), `redcaps` (their camp), `digger` (the Mud Digger's canyon); `spot/remove` undoes all three |
+| `/function slf:mob/boss/ravenous_snake/lair/set_gate` | The bridge it guards begins where you stand; look across it |
+| `/function slf:town/upper/set` | The gate of Thirdrema's Upper Tier is where you stand, the tier to the west of it: players below level 30 are sent back; `town/upper/remove` ends it |
+| `/function slf:area/set/<town>` | Marks the town's centre for its area banner (`firstia`, `secondil`, `thirdrema`); `slf:area/remove/<town>` undoes it |
 | `/function slf:area/banner/<area>` | Shows you an area's banner, to check how it looks |
 | `/function slf:altar/place` | Builds the Altar of Awakening four blocks south of you (otherwise it rises on its own) |
 | `/function slf:altar/remove` | Retires the altar; a new one rises when someone needs it |
@@ -730,13 +740,21 @@ The vein's rock is reinforced deepslate, which this pack makes minable and gives
 
 ### Building blocks and houses
 
-Fifteen blocks of our own, which you place and break like any other. Ordinary blocks keep their look.
+Thirty-eight blocks of our own, which you place and break like any other. Ordinary blocks keep their look, but for some *waxed* copper
+(without wax it looks as ever): the oxidized door is the Green Town Door, the exposed one the Arched Town Door; exposed cut copper is Orange Tiles, weathered cut copper
+Blue Tiles, both with stairs and slab; exposed copper is Tan Cliff Rock, weathered copper Pale Cliff Rock.
+For the Grotto: oxidized copper and the plain, exposed and weathered chiseled ones are blossom bark (violet, teal, pink, golden), oxidized chiseled is Pink Mushroom Cap,
+the exposed and weathered grates are Red and Pale Cleft Light.
+For Firstia: the plain copper block is Weathered Clapboard, the plain grate a Small Lattice Window; the bulbs are Weathered Boards (plain), the halves of a Lattice Window
+(exposed below, weathered above) and Trodden Earth (oxidized); the weathered door is the Weathered Door.
 
 | For | `<block>` |
 |---|---|
 | Rabituza | `red_roof_tiles`, `cream_plaster`, `timbered_cream_plaster`, `rabbit_crest`, `pale_paving`, `white_town_bricks` |
 | Vysache's palace | `palace_boards`, `palace_wood`, `palace_roof_tiles`, `paper_window` |
 | Human towns | `orange_roof_tiles`, `warm_plaster`, `timbered_warm_plaster`, `grey_setts`, `grey_town_stone` |
+| City walls and gates | `city_wall_bricks`, `carved_capital` (head of a column), `dentil_moulding`, `carved_frieze` |
+| House fronts of Thirdrema | `sage_plaster`, `ochre_plaster`, `grey_plaster`, `rose_plaster`; with a beam: `cream_beam`, `rose_beam`, `sage_beam`, `ochre_beam`, `grey_beam`; `cream_post`, `rose_post`, `cream_braces`; windows, two blocks high: `oak_window_low`/`_high`, `white_window_low`/`_high`; `green_shutters`, `plum_shutters`; `street_bricks` |
 
 ```
 /function slf:block/give/<block>       a stack of it (slf:block/give_all: a stack of each)
@@ -749,7 +767,7 @@ A stonecutter makes the blocks too (bricks into roof tiles, terracotta into plas
 A building appears three blocks in front of you with its door towards you. **It replaces whatever stands there, and
 removing it leaves grass, not what was there before**, so try it on open ground first.
 
-They are spare looks of the two huge mushroom blocks, so three things to know: don't put ordinary mushroom blocks
+They are spare looks of the huge mushroom blocks and their stem, so three things to know: don't put ordinary mushroom blocks
 right next to them, don't push them with pistons, and don't copy them with `/clone` or a structure block by an odd
 number of blocks or turned (they would change their look). They are all full blocks; use ordinary stairs and slabs with them.
 
@@ -846,6 +864,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status line (`slf:player/hud`), notices, the HP / MP / STM bars (`slf:ui/*`) area banners (`slf:area/*`), mob health panels (`slf:ui/panel/*`), the LEVEL UP / CLASS CHANGE / boss-defeated banners and boss intro cards (`slf:ui/fanfare/*`, `slf:ui/boss_intro/*`), status-effect cards (`slf:ui/status/*`), the quest tracker (`slf:ui/track/*`), damage numbers (`slf:ui/dmg/*`) |
 | `tools/gen_npcs.py` | The people: skins, clothes, hair and what they carry, `slf:npc/body/*` and `slf:npc/place/*`, and what the townsfolk say. Their looks are in `tools/npc_looks.py`; the rabbits of Rabituza are in `tools/rabbit_npcs.py` |
 | `tools/gen_blocks.py` | The building blocks (`slf:block/*`): blockstates, models, items, drops and stonecutter recipes; their textures are drawn by `tools/block_art.py` |
+| `tools/gen_town.py` | Doors, wall lamps, signs, awnings and flower crates for the house fronts of Thirdrema, roof tiles, cliff rock, the bark, mushrooms and giant flowers of the Grotto (`slf:town/*`) |
 | `tools/gen_buildings.py` | The ready-made buildings (`slf:build/*`) and their roof models |
 | `tools/gen_palace.py` | The palace on the giant tree (`slf:build/palace`): its structure files, the roof model and Rabituza's biome; its textures are drawn by `tools/palace_art.py` |
 | `tools/gen_ore.py` | The ore veins: how they look, what they drop and how they grow back (`slf:ore/*`); drawings in `tools/ore_art.py` |
@@ -873,7 +892,7 @@ through the pack (183 tests, about 15 minutes); see [tests/live/README.md](tests
 
 Described in the design or the lore, but not built yet:
 
-- **Thirdrema** and everything beyond it
+- **Thirdrema's** quests and castle, and everything beyond the city
 - **More jobs:** the craft lines (Blacksmith → Master Craftsman, the hidden Ancient Craftsman → Divine Craftsman),
   the hidden Revenger, the Magic Archer, and the hidden **Mastermind** (全能たる叡智, "Omnipotent Wisdom"), which
   follows Sage; open slots in the class tree are kept for hidden and craft jobs

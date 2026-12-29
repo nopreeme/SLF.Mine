@@ -1,0 +1,42 @@
+{
+ "has_precipitation": false,
+ "temperature": 0.7,
+ "downfall": 0.8,
+ "effects": {
+  "water_color": "#3fb8b0",
+  "foliage_color": "#3f9a58",
+  "grass_color": "#4fae4a"
+ },
+ "attributes": {
+  "minecraft:visual/sky_color": "#1c3a38",
+  "minecraft:visual/fog_color": "#5f9c8a",
+  "minecraft:visual/fog_start_distance": 26.0,
+  "minecraft:visual/fog_end_distance": 170.0,
+  "minecraft:visual/sky_fog_end_distance": 140.0,
+  "minecraft:visual/ambient_particles": [
+   {
+    "particle": {
+     "type": "minecraft:firefly"
+    },
+    "probability": 0.0016
+   },
+   {
+    "particle": {
+     "type": "minecraft:spore_blossom_air"
+    },
+    "probability": 0.0015
+   }
+  ],
+  "minecraft:audio/background_music": {
+   "default": {
+    "max_delay": 24000,
+    "min_delay": 12000,
+    "sound": "minecraft:music.overworld.lush_caves"
+   }
+  }
+ },
+ "spawners": {"monster": [{"type": "minecraft:hoglin", "weight": 60, "minCount": 1, "maxCount": 1}]},
+ "spawn_costs": {"minecraft:hoglin": {"charge": 1.0, "energy_budget": 0.1}},
+ "carvers": [],
+ "features": []
+}

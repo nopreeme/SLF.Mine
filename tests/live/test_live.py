@@ -1545,6 +1545,117 @@ class RavenousSnake(Base):
         S.wait_cycle(); self.assertIn("hidden", S.cmd("bossbar get slf:ravenous_snake visible"))
         S.wait_ticks(40); self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.snake_part]"), "body parts outlived the snake")
 
+class SnakesLair(Base):
+    """With a lair set (slf:mob/boss/ravenous_snake/lair/*) the snake guards the bridge and appears nowhere else."""
+    SNAKE = "@e[tag=slf.snake,limit=1]"; AT = (6000, 250, 6000)                                 # a floor of its own, high in the air; the bridge begins 28 blocks west of the middle
+    floor = False
+
+    def setUp(self):
+        super().setUp(); x, y, z = self.AT; S.cmd(f"tag {S.player} remove slf.bridge_open"); S.cmd(f"tp {S.player} {x} {y} {z} 90 0"); S.cmd(f"forceload add {x - 48} {z - 16} {x + 64} {z + 16}"); S.wait_ticks(60); self.assertIn("filled", S.cmd(f"fill {x - 40} {y - 1} {z - 14} {x + 64} {y - 1} {z + 14} minecraft:stone") + "filled" * self.floor); type(self).floor = True
+        S.as_player("function slf:mob/boss/ravenous_snake/lair/set"); S.as_player("execute positioned ~-28 ~ ~ run function slf:mob/boss/ravenous_snake/lair/set_gate")
+        S.cmd(f"effect give {S.player} resistance 600 4 true"); self.stand(40); S.cmd(f"gamemode survival {S.player}"); S.wait_ticks(25)
+
+    def tearDown(self):
+        S.cmd(f"gamemode creative {S.player}"); self.stand(0); S.wait_ticks(5); S.as_player("function slf:mob/boss/ravenous_snake/lair/remove"); S.cmd("kill @e[tag=slf.snake]"); S.wait_ticks(90); S.cmd("forceload remove all"); S.cmd(f"effect clear {S.player}"); S.cmd(f"tag {S.player} remove slf.bridge_open")
+
+    def stand(self, dx, dy=0): x, y, z = self.AT; S.cmd(f"tp {S.player} {x + dx} {y + dy} {z} 90 0")
+    def here(self): return "passed" in S.cmd(f"execute if entity {self.SNAKE}")
+    def x(self, who): return float(re.search(r"\[(-?[\d.]+)d", S.cmd(f"data get entity {who} Pos")).group(1)) - self.AT[0]
+
+    def test_it_waits_in_the_clearing_and_stays_there(self):
+        self.assertFalse(self.here(), "it is out before anyone comes"); self.stand(15); self.assertTrue(self.wait_for(self.here, 4), "nobody guards the bridge"); self.assertLess(abs(self.x(self.SNAKE)), 15)
+        S.cmd(f"data merge entity {self.SNAKE} {{NoAI:1b,Health:50f}}"); S.cmd(f"execute as {self.SNAKE} at @s run tp @s ~32 ~ ~"); self.assertTrue(self.wait_for(lambda: abs(self.x(self.SNAKE)) < 1, 4), "it left its clearing")
+        self.assertNotIn("150.0f", S.cmd(f"data get entity {self.SNAKE} Health"), "it heals in the middle of a fight"); self.stand(60); self.assertTrue(self.wait_for(lambda: "150.0f" in S.cmd(f"data get entity {self.SNAKE} Health"), 4), "it does not heal once everyone is gone")
+
+    def test_the_bridge_opens_when_it_is_beaten(self):
+        self.stand(-32); S.wait_ticks(6); self.assertAlmostEqual(self.x(S.player), -25, delta=1.5, msg="the bridge is open"); self.stand(8); self.assertTrue(self.wait_for(self.here, 4))
+        S.as_player(f"damage {self.SNAKE} 100000 minecraft:player_attack by @s"); S.wait_ticks(10); self.stand(-32); S.wait_ticks(6); self.assertAlmostEqual(self.x(S.player), -32, delta=1, msg="the bridge is still shut")
+        self.stand(5); S.wait_ticks(120); self.assertFalse(self.here(), "it is back at once"); S.cmd("scoreboard players set #snake_rest slf.timer 500"); S.wait_ticks(45); self.assertFalse(self.here(), "it bothers those who beat it")
+        self.set("slf.q.guardian", 1); self.set("slf.q.snake", 0); self.assertTrue(self.wait_for(self.here, 4), "the quest cannot be done after the bridge is open")
+
+    def test_the_quest_points_to_the_lair(self):
+        S.as_player("function slf:quest/start/guardian"); self.assertEqual((S.score("slf.note1"), S.score("slf.note2")), (self.AT[0], self.AT[2])); self.assertFalse(self.here(), "the quest summoned another snake")
+
+    def test_who_beat_it_before_may_cross(self): self.set("slf.q.guardian", 2); self.stand(-32); S.wait_ticks(6); self.assertAlmostEqual(self.x(S.player), -32, delta=1)
+
+
+class UpperTierGate(Base):
+    """The gate of Thirdrema's Upper Tier (slf:town/upper/set) sends back whoever is below level 30."""
+    AT = (6000, 250, 8000); floor = False
+
+    def setUp(self):
+        super().setUp(); x, y, z = self.AT; S.cmd(f"tp {S.player} {x} {y} {z} 90 0"); S.cmd(f"forceload add {x - 32} {z - 16} {x + 16} {z + 16}"); S.wait_ticks(60); self.assertIn("filled", S.cmd(f"fill {x - 32} {y - 1} {z - 8} {x + 16} {y - 1} {z + 8} stone"))
+        S.as_player("function slf:town/upper/set"); S.cmd(f"gamemode survival {S.player}")
+
+    def tearDown(self):
+        x, y, z = self.AT; S.cmd(f"gamemode creative {S.player}"); S.cmd(f"tp {S.player} {x} {y} {z}"); S.wait_ticks(5); S.as_player("function slf:town/upper/remove"); S.cmd(f"fill {x - 32} {y - 1} {z - 8} {x + 16} {y - 1} {z + 8} air"); S.cmd("forceload remove all"); super().tearDown()
+
+    def past(self, dx): x, y, z = self.AT; S.cmd(f"tp {S.player} {x + dx} {y} {z} 90 0"); S.wait_ticks(45); return float(re.search(r"\[(-?[\d.]+)d", S.cmd(f"data get entity {S.player} Pos")).group(1)) - x
+
+    def test_only_from_level_30(self):
+        self.set("slf.level", 29); self.assertGreater(self.past(-20), 2, "level 29 gets in"); self.assertAlmostEqual(self.past(8), 8, delta=1, msg="sent back from before the gate")
+        self.set("slf.level", 30); self.assertAlmostEqual(self.past(-20), -20, delta=1, msg="level 30 does not get in")
+        self.set("slf.level", 5); S.as_player("function slf:town/upper/remove"); self.assertAlmostEqual(self.past(-20), -20, delta=1, msg="remove does not open it")
+
+
+class MoonDoor(Base):
+    """The way into the Hidden Garden (slf:town/moon_door): shut by day, open on a night of the full moon to whoever comes close, and never a trap."""
+    AT = (6000, 250, 9000); floor = False
+
+    def setUp(self):
+        super().setUp(); x, y, z = self.AT; S.cmd(f"gamemode creative {S.player}"); S.cmd("time set 6000"); S.cmd(f"tp {S.player} {x + 12} {y - 1} {z}"); S.cmd(f"forceload add {x - 16} {z - 16} {x + 16} {z + 16}"); S.wait_ticks(60)
+        self.assertIn("filled", S.cmd(f"fill {x - 14} {y - 2} {z - 4} {x + 14} {y - 2} {z + 4} stone")); S.cmd(f"fill {x} {y - 1} {z - 3} {x} {y + 2} {z + 3} waxed_chiseled_copper"); S.cmd(f"execute as {S.player} positioned {x + 0.5} {y} {z + 0.5} run function slf:town/moon_door/set")
+
+    def tearDown(self):
+        x, y, z = self.AT; S.cmd("kill @e[type=minecraft:marker,tag=slf.moon_door]"); S.cmd(f"fill {x - 14} {y - 2} {z - 4} {x + 14} {y + 2} {z + 4} air"); S.cmd("time set 1000"); S.cmd("forceload remove all"); super().tearDown()
+
+    def stand(self, dx): x, y, z = self.AT; S.cmd(f"tp {S.player} {x + dx + 0.5} {y - 1} {z + 0.5} 90 0"); S.wait_ticks(45)
+    def door(self): x, y, z = self.AT; return next((b for b in ("air", "moss_block", "waxed_chiseled_copper") if "passed" in S.cmd(f"execute if block {x} {y + 1} {z - 1} {b}")), "?")
+
+    def test_only_at_full_moon(self):
+        glow = "waxed_chiseled_copper"; self.stand(2); self.assertEqual(self.door(), glow, "open by day")
+        S.cmd("time set 42000"); self.stand(2); self.assertEqual(self.door(), glow, "open on the second night")
+        S.cmd("time set 18000"); self.stand(12); self.assertEqual(self.door(), "moss_block", "the moss still glows"); self.stand(2); self.assertEqual(self.door(), "air", "shut at full moon")
+        S.cmd("time set 30000"); self.stand(3); self.assertEqual(self.door(), "air", "shuts on someone"); self.stand(12); self.assertEqual(self.door(), glow, "stays open")
+        self.stand(-3); self.assertEqual(self.door(), "air", "locked in")
+
+
+class DiremarshPlaces(Base):
+    """With places set (slf:spot/set) the marsh's quests happen there, and only once the player comes."""
+    AT = (6000, 250, 7000)
+
+    def setUp(self):
+        super().setUp(); x, y, z = self.AT; S.cmd(f"tp {S.player} {x} {y} {z} 90 0"); S.cmd(f"forceload add {x - 16} {z - 16} {x + 80} {z + 16}"); S.wait_ticks(60); self.assertIn("filled", S.cmd(f"fill {x - 16} {y - 1} {z - 16} {x + 80} {y - 1} {z + 16} stone"))
+        for q in ("miner", "reeds", "thirdrema", "wave"): self.set(f"slf.q.{q}", 0)
+        S.cmd("scoreboard players set #digger_rest slf.timer 0"); S.cmd(f"effect give {S.player} resistance 600 4 true")
+
+    def tearDown(self):
+        S.cmd(f"gamemode creative {S.player}"); self.stand(0); S.wait_ticks(3); S.as_player("function slf:spot/remove")
+        for tag in ("camp_redcap", "patrol", "reeds_camp", "miner_site", "mud_digger", "digger_part"): S.cmd(f"kill @e[tag=slf.{tag}]")
+        S.cmd("kill @e[type=minecraft:item]"); S.cmd("time set 1000"); S.cmd("forceload remove all"); S.cmd(f"effect clear {S.player}")
+
+    def stand(self, dx): x, y, z = self.AT; S.cmd(f"tp {S.player} {x + dx} {y} {z} 90 0")
+    def place(self, what): self.stand(0); S.as_player(f'function slf:spot/set {{id:"{what}"}}')
+    def there(self, tag): return "passed" in S.cmd(f"execute if entity @e[tag=slf.{tag}]")
+    def noted(self): self.assertEqual((S.score("slf.note1"), S.score("slf.note2")), (self.AT[0], self.AT[2]))
+
+    def test_tomics_dig(self):
+        self.place("miner"); self.stand(70); S.as_player("function slf:quest/start/miner"); self.assertEqual(S.score("slf.q.miner"), 1); self.noted(); S.wait_ticks(45); self.assertFalse(self.there("miner_site"), "the finds lie there before anyone comes")
+        self.stand(20); self.assertTrue(self.wait_for(lambda: self.there("miner_site"), 4)); S.wait_ticks(45); self.assertIn("Count: 1", S.cmd("execute if entity @e[tag=slf.miner_site]")); self.assertIn("passed", S.cmd('execute if items entity @e[type=minecraft:item] contents *[minecraft:item_model="slf:tomic_journal"]'))
+
+    def test_the_redcaps_camp(self):
+        self.place("redcaps"); self.stand(70); S.cmd("time set 18000"); self.set("slf.q.reeds", 2); S.as_player("function slf:quest/reeds/patrol"); self.assertEqual((S.score("slf.q.reeds"), S.score("slf.q.wave")), (3, 1)); self.noted(); S.wait_ticks(65)
+        self.assertEqual(S.score("slf.q.wave"), 1, "waves count as beaten before the camp is found"); self.assertFalse(self.there("camp_redcap")); self.stand(20); self.assertTrue(self.wait_for(lambda: self.there("camp_redcap"), 4)); self.assertIn("Count: 2", S.cmd("execute if entity @e[tag=slf.patrol]"))
+        S.cmd("kill @e[tag=slf.patrol]"); S.cmd("kill @e[tag=slf.camp_redcap]"); self.assertTrue(self.wait_for(lambda: S.score("slf.q.wave") == 2, 4)); self.assertIn("Count: 4", S.cmd("execute if entity @e[tag=slf.camp_redcap]"))
+        S.cmd("kill @e[tag=slf.camp_redcap]"); self.assertTrue(self.wait_for(lambda: S.score("slf.q.wave") == 3, 4)); self.assertIn("passed", S.cmd("execute if items entity @e[type=minecraft:item] contents minecraft:black_banner"))
+
+    def test_the_mud_diggers_canyon(self):
+        self.place("digger"); self.stand(75); S.cmd(f"gamemode survival {S.player}"); S.as_player("function slf:quest/start/thirdrema"); self.noted(); S.wait_ticks(45); self.assertFalse(self.there("mud_digger"), "it is out before anyone comes")
+        self.stand(20); self.assertTrue(self.wait_for(lambda: self.there("mud_digger"), 4)); self.stand(78); self.assertTrue(self.wait_for(lambda: not self.there("mud_digger"), 6), "it stays when everyone has left"); S.wait_ticks(5); self.assertFalse(self.there("digger_part"))
+        self.stand(20); self.assertTrue(self.wait_for(lambda: self.there("mud_digger"), 4), "it does not come back"); S.wait_ticks(25); S.as_player("damage @e[tag=slf.mud_digger,limit=1] 100000 minecraft:player_attack by @s"); S.wait_ticks(8); self.assertEqual(S.score("slf.q.thirdrema"), 2)
+        S.wait_ticks(120); self.assertFalse(self.there("mud_digger"), "it is back at once"); S.cmd("scoreboard players set #digger_rest slf.timer 500"); S.wait_ticks(45); self.assertFalse(self.there("mud_digger"), "it bothers those who beat it"); self.set("slf.q.thirdrema", 1); self.assertTrue(self.wait_for(lambda: self.there("mud_digger"), 4), "the quest cannot be done")
+
+
 class MudDigger(Base):
     """The Diremarsh area boss: dives and bursts out at its target, Phase 2 quake and launch, solo trophy."""
     DIG, MAIN = "@e[tag=slf.mud_digger,limit=1]", "@e[tag=slf.main_mud_digger,limit=1]"
@@ -2101,11 +2212,11 @@ class Building(Base):
     def test_blocks_side_by_side_stay_as_they_are_and_drop_themselves(self):
         x, y, z = self.spot(); y += 6; put = {}
         for i, b in enumerate(blocks.BLOCKS):
-            for d in range(8): at = (x + i % 4 * 2 + d % 2, y + i // 4 * 2 + d // 2 % 2, z + 6 + d // 4); put[at] = b; S.cmd(f"execute positioned {at[0]} {at[1]} {at[2]} run function slf:block/set/{b}")
+            for d in range(8): at = (x + i % 8 * 2 + d % 2, y + i // 8 * 2 + d // 2 % 2, z + 6 + d // 4); put[at] = b; S.cmd(f"execute positioned {at[0]} {at[1]} {at[2]} run function slf:block/set/{b}")
         try:
             S.wait_ticks(4); self.assertEqual([(b, at) for at, b in put.items() if not self.is_ours(b, at)], [])
             for at, b in list(put.items())[::8]: self.assertIn(f"[{blocks.BLOCKS[b][0]}]", S.cmd(f"loot spawn {x} {y} {z} mine {at[0]} {at[1]} {at[2]} minecraft:iron_axe"))
-        finally: S.cmd(f"fill {x} {y} {z + 6} {x + 7} {y + 7} {z + 7} minecraft:air"); S.cmd("kill @e[type=minecraft:item]")
+        finally: S.cmd(f"fill {x} {y} {z + 6} {x + 15} {y + 9} {z + 7} minecraft:air"); S.cmd("kill @e[type=minecraft:item]")
 
     def test_the_item_becomes_the_block(self):
         x, y, z = self.spot(); at = (x, y + 1, z + 3); S.cmd(f"tp {S.player} {x}.5 {y} {z}.5 0 0"); S.wait_ticks(3); S.cmd(f"setblock {at[0]} {at[1]} {at[2]} minecraft:petrified_oak_slab[type=double]")
@@ -2487,25 +2598,26 @@ class AreaBanners(Base):
         x, _, z = [int(float(v)) for v in re.findall(r"(-?[\d.]+)d", S.cmd(f"data get entity {S.player} Pos"))]
         at = lambda dx: S.cmd(f"tp {S.player} {x + dx}.5 200 {z}.5")   # noqa: E731  (same height as the marker)
         self.assertEqual(self.area(), 0)
+        S.as_player("forceload add ~ ~"); self.addCleanup(S.cmd, "forceload remove all")                    # the town is wider than this server's 3 chunks of view
         S.as_player("function slf:area/set/firstia")
         self.assertEqual(self.area(), 1)
         self.assertEqual(S.score("slf.area_last"), 1, "entering Firstia showed no banner")
         shown = S.score("slf.area_time")
-        at(64)                                                # past the radius (48) and the hold (8)
+        at(96)                                                # past the radius (80) and the hold (8)
         self.assertEqual(self.area(), 0)
         at(0)                                                 # back within the cooldown: no second banner
         self.assertEqual(self.area(), 1)
         self.assertEqual(S.score("slf.area_time"), shown, "the banner showed again within the cooldown")
-        at(52)                                                # inside radius + hold: still in town
+        at(84)                                                # inside radius + hold: still in town
         self.assertEqual(self.area(), 1)
         at(0)
 
     def test_region_banner_from_biome(self):
         S.platform(); S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 slf:diremarsh")
-        self.assertEqual(self.area(), 4)                      # the Diremarsh
-        self.assertEqual(S.score("slf.area_last"), 4)
+        self.assertEqual(self.area(), 5)                      # the Diremarsh
+        self.assertEqual(S.score("slf.area_last"), 5)
         S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 minecraft:birch_forest")
-        self.assertEqual(self.area(), 3)                      # the Rampant Forest (any forest)
+        self.assertEqual(self.area(), 4)                      # the Rampant Forest (any forest)
 
     def test_town_wins_over_region(self):
         S.platform(); S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 minecraft:swamp")
@@ -2513,7 +2625,7 @@ class AreaBanners(Base):
         self.assertEqual(self.area(), 2)
 
     def test_banners_and_admin_functions_run(self):
-        for fn in ("area/banner/firstia", "area/banner/secondil", "area/banner/rampant_forest", "area/banner/diremarsh",
+        for fn in ("area/banner/firstia", "area/banner/secondil", "area/banner/thirdrema", "area/banner/rampant_forest", "area/banner/diremarsh",
                    "area/set/firstia", "area/remove/firstia"):
             out = S.as_player(f"function slf:{fn}")
             self.assertNotIn("Unknown", out, fn)

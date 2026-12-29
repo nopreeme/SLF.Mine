@@ -7,6 +7,8 @@ the UI really looks (fonts, dialogs, banners...), which the file tests and the p
     python tests/live/client/game.py cmd "..."   # run a command through RCON
     python tests/live/client/game.py stop
 
+SLF_WORLD=<world folder> opens a copy of that world instead of a fresh flat one (tools/gen_world.py makes one).
+
 From Python (see scenes.py):   from game import Game;  g = Game();  g.cmd("..."); g.shot("x"); g.key("e")
 
 Needs: fetch.py run once; Java 25 (SLF_JAVA, or java on PATH); Xvfb, xdotool and ImageMagick (`import`) for the
@@ -131,6 +133,8 @@ class Game:
         (SRV / "eula.txt").write_text("eula=true\n")
         (SRV / "server.properties").write_text(PROPS)
         (CLI / "options.txt").write_text(OPTIONS)
+        if os.environ.get("SLF_WORLD"):                                    # a world folder to open instead of a fresh flat one
+            shutil.copytree(os.environ["SLF_WORLD"], SRV / "world", ignore=shutil.ignore_patterns("session.lock", "datapacks", "resourcepacks"))
         self._copy_packs()
         log = open(SRV / "run.log", "w")
         server = subprocess.Popen([JAVA, "-Xmx3G", "-jar", "server.jar", "nogui"], cwd=SRV, stdin=subprocess.DEVNULL,

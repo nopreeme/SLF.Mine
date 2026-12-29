@@ -14,5 +14,8 @@ scoreboard players operation @s slf.area_last = #a slf.tmp
 scoreboard players operation @s slf.area_time = #now slf.tmp
 execute if score #a slf.tmp matches 1 run return run function slf:area/banner/firstia
 execute if score #a slf.tmp matches 2 run return run function slf:area/banner/secondil
-execute if score #a slf.tmp matches 3 run return run function slf:area/banner/rampant_forest
-execute if score #a slf.tmp matches 4 run return run function slf:area/banner/diremarsh
+execute if score #a slf.tmp matches 3 run return run function slf:area/banner/thirdrema
+execute if score #a slf.tmp matches 4 run return run function slf:area/banner/rampant_forest
+execute if score #a slf.tmp matches 5 run return run function slf:area/banner/diremarsh
+execute if score #a slf.tmp matches 6 run return run function slf:area/banner/grotto
+execute if score #a slf.tmp matches 7 run return run function slf:area/banner/hidden_garden

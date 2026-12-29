@@ -39,7 +39,14 @@ execute as @e[scores={slf.venom=1..}] at @s run function slf:mob/venom/second
 # Bosses: upkeep every second, encounter rolls once a minute (mob/boss/roll)
 function slf:mob/boss/tick
 execute as @e[tag=slf.snake] at @s run function slf:mob/boss/ravenous_snake/second
+execute as @e[type=minecraft:marker,tag=slf.snake_lair,limit=1] at @s run function slf:mob/boss/ravenous_snake/lair/second
 execute as @e[tag=slf.mud_digger] at @s run function slf:mob/boss/mud_digger/second
+# Thirdrema: the guards of the Upper Tier
+execute as @e[type=minecraft:marker,tag=slf.upper_gate] at @s run function slf:town/upper/watch
+# The Prismatic Forest Grotto: the way into the Hidden Garden
+execute as @e[type=minecraft:marker,tag=slf.moon_door] at @s run function slf:town/moon_door/second
+# The Diremarsh's marked places (slf:spot/*)
+execute as @e[type=minecraft:marker,tag=slf.spot] at @s run function slf:spot/second
 # (a Lycagon or Wethermon from before their 3D bodies gets one)
 execute if entity @e[tag=slf.boss_lycagon,tag=!slf.has_body,limit=1] run function slf:mob/boss/lycagon/rebuild
 execute if entity @e[tag=slf.boss_wethermon,tag=!slf.has_body,limit=1] run function slf:mob/boss/wethermon/rebuild

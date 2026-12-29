@@ -198,6 +198,7 @@ tag @s remove slf.solo_killer
 execute if entity @s[team=slf.solo_killer] run team leave @s
 tag @s remove slf.origin_chosen
 tag @s remove slf.slew_snake
+tag @s remove slf.bridge_open
 tag @s remove slf.citizen
 tag @s remove slf.greeted_guard_captain
 tag @s remove slf.greeted_elder

@@ -25,7 +25,8 @@ themselves are not in the repo.
 - **Travel goes west:** Firstia, Secondil, Thirdrema. From Thirdrema the road splits three ways, and four roads arrive
   in Fifticia.
 - **Towns first:** build the towns as anchor points, then the land between them. First region: Firstia to Thirdrema.
-- **Terrain:** on a grand scale, with WorldPainter (V9).
+- **Terrain:** on a grand scale (V9). It is made by our own generator, [`tools/world`](tools/world/README.md), not with
+  WorldPainter as V9 planned.
 - Terrain details of the Rampant Forest, the Diremarsh and the west coast can follow the maps shown in the anime.
 
 | Road | Area |
@@ -78,16 +79,27 @@ What V9 asks for. Compass directions follow the map: V9's part 6.6 has Firstia n
   stalls that teach beginners the game, a town guard and walls. Its gates face the forest.
 - **The Rampant Forest** (levels 1–12): a classic beginner forest, peaceful at the edge, with thicker canopy and more
   dangerous animals further in. Wanderers start somewhere inside. No quest givers. The only way out is the **bridge** to
-  Secondil, held by the Ravenous Snake.
+  Secondil, held by the Ravenous Snake: it waits in a small clearing, a round of bare dirt, before the bridge, and nobody crosses before beating it.
 - **Secondil**, the Crafted City: far more developed, wood and brick on a rising slope, cobbled main streets with stalls,
-  tall stone street lamps at night. An inn (the first stop, near the bridge side), Garren's armour shop, a weapon shop with
+  tall black iron street lamps. An inn (the first stop, near the bridge side), Garren's armour shop, a weapon shop with
   a blacksmith, a bar, a florist, a western gate towards the marsh. On the hilltop in the middle a **castle**, seen from
-  everywhere, closed for now.
-- **The Diremarsh Waste** (levels 14–22): pale green-grey water, twisted dead trees, low fog, patches of purple algae,
-  reeds taller than a player, always overcast. Mud slows you; rock outcrops and stumps free you, so place them on purpose,
-  above all in the Mud Digger's arena in the far west. Marked ore veins to mine. In the east Tomic's dig site, and deep
-  pools that hum at night. Redcaps at night, also at Secondil's western edge.
-- **Thirdrema**: the capital, where Garren hopes for answers. Not designed yet, but see below.
+  everywhere, closed for now. The long main street ends at the white inn on its own terrace; beside it lie the market square
+  with its pale tower and a back alley with a dead end, where the magic door to Rabituza is to be.
+  After the anime: a wall of tan brick, gates with two square towers and red-and-gold cloths, cream half-timbered and brick houses under
+  orange roofs, black iron lamps, and over every shop a sign of light. The castle on top is this project's own.
+- **The Diremarsh Waste** (levels 14–22), as in the series: a wasteland of rock and mud. Level brown mud and murky pools between
+  banks of pale rock, and horns of rock that curve up like the fins of sharks. Accents: reeds taller than a player round the
+  pools, twisted dead trees, purple algae. Low fog and a pale grey sky (biome `slf:diremarsh`). Mud slows you; rock, logs and planks
+  free you. A broken boardwalk leads through. Near Secondil the Redcaps' camp in the reeds and Tomic's dig site, three deep pools
+  (they are to hum at night), in the far west the Mud Digger's canyon: long, between high folded cliffs, with a gap at each end and low rocks to stand on. Ore veins on the banks: Gray Ore
+  everywhere, Silver away from the track, fossils by the deep pools and far out. Redcaps at night, also at Secondil's western edge.
+- **Thirdrema**: the capital, where Garren hopes for answers. Built on the world map after the anime: a valley between cliffs, one great gate, three tiers. The Upper Tier
+  opens at level 30, the castle and the exits to the west and south are shut for now. They follow the map: north to the Grotto and
+  Fourfolkshire, west to the Crater Lake and Fivelle, south to the Iron Ruin and Sixenveldt.
+- **Prismatic Forest Grotto**: built on the world map, from Thirdrema's north gate (open now) to a shut gate before Fourfolkshire, at half the length of the owner's map. Halls joined by winding aisles: big mushrooms, a pool,
+  the nests of the Empire Bees, one huge tree, webs, and the round lair of the Clown Spider last; loops and dead ends beside the way. Quad Beetles and swarms of Empire Bees live there. The Hidden Garden lies beside it.
+- **The Hidden Garden**, after the anime: one round, even field of red spider lilies, one huge old tree in the middle, pointed dark crags all round, and always night, with a moon larger than any real one.
+  On nights of the full moon the glowing moss goes dark on one small patch of wall in a side hall of the Grotto; whoever looks at it closely opens the passage. From inside it always opens. Setsuna and the Reverse Grave are still to come.
 
 What the manga's own "Strategy Forum" pages (volumes 7 and 14, sent by the owner) say about the towns and beyond:
 
@@ -118,6 +130,11 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 - NPCs talk in the box at the bottom of the screen; money is Mahni.
 - Models follow STYLE.md. Armour isn't made with Meshy. The owner will polish armour and icon textures by hand later.
 - Thirdrema and the Diremarsh lie west of Secondil.
+- **Map scale: 8 blocks to a unit** of `world_map.json`. The continent is about 18,000 x 11,000 blocks; Firstia to Secondil
+  is about 5 minutes on foot at base speed, to Thirdrema 10, to Fifticia a bit over an hour. Stats, armour and items make
+  it quicker. The world is for a **server**.
+- Firstia has much simpler walls than a castle: a tall wooden palisade; the gates are two huge roped logs with an EXIT board, as in the anime.
+- Firstia looks as in the anime's two pictures of it: grey boards, green-grey shingles, sandy streets, a wooded ridge to the west. Boards Lane is that very street.
 - **Rabituza's quests** (Emul, Vysache, Bilac) follow who they are in the series: Emul's magic book and carrots, Vysache's
   Vorpal Soul (beat something 20 levels above you), Bilac's Battlehorn Helm "4A". Each can be taken on its own, in any
   order. The series' own scenarios ("Tour of Rabituza", "Invitation from Rabituza", "Rabituza Defensive") are not built.
@@ -210,7 +227,8 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 ## Still open
 
-- **Map:** the scale in blocks; names and contents of the outer lands (fog until then).
+- **Map:** names and contents of the outer lands (fog until then); the exact shape of forest, marsh,
+  rivers and mountains in the first region (now a proposal after the anime's maps).
 - How clenching behaves; the five generic skill books; automatic skills for the newer jobs; whether the Splitblade mask
   can be worn.
 
@@ -223,8 +241,8 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 | Work | Branch |
 |---|---|
-| Shop windows, Garren's shop, the Solo Killer's Trophy, the ore veins, the pickaxes, the status window and the marsh's sky (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
-| World map: plan of the continent, then Firstia and the forest's edge | `claude/map-building` |
+| Shop windows, Garren's shop, the Solo Killer's Trophy, the ore veins, the pickaxes, the status window and the marsh's sky (built, in `Dev`) | `claude/dreamy-babbage-3s5lpa` |
+| World map: plan of the continent, Firstia, the Rampant Forest, the bridge, Secondil, the Diremarsh Waste and Thirdrema (built) | `claude/map-building` |
 
 ## Working together
 

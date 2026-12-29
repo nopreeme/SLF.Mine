@@ -1,0 +1,1 @@
+{"textures": {"moon": "slf:block/town/moon", "particle": "slf:block/town/moon"}, "elements": [{"from": [0, 0, 8], "to": [16, 16, 8], "shade": false, "light_emission": 15, "faces": {"north": {"texture": "#moon", "uv": [0, 0, 16, 16]}, "south": {"texture": "#moon", "uv": [0, 0, 16, 16]}}}]}

@@ -55,7 +55,7 @@ def items():
     out = []
     for f in sorted(glob.glob(os.path.join(REPO, "resource_pack", "assets", "minecraft", "items", "*.json"))):
         base = os.path.basename(f)[:-5]
-        for c in json.load(open(f, encoding="utf-8"))["model"]["cases"]:
+        for c in json.load(open(f, encoding="utf-8"))["model"].get("cases", []):
             for w in (c["when"] if isinstance(c["when"], list) else [c["when"]]): out.append((base, w[4:]))
     return out
 

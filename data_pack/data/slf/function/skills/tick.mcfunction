@@ -16,6 +16,7 @@ execute as @a[scores={slf.origin=1..}] run function slf:wanderer/origin
 execute as @a[tag=slf.mob_kill] run function slf:mob/kill_process
 execute if entity @e[tag=slf.boss,limit=1] run function slf:mob/boss/bars
 execute if entity @e[tag=slf.snake_part,limit=1] run function slf:mob/boss/ravenous_snake/tick
+execute as @e[type=minecraft:marker,tag=slf.snake_gate,limit=1] at @s run function slf:mob/boss/ravenous_snake/lair/gate
 execute if entity @e[tag=slf.digger_part,limit=1] run function slf:mob/boss/mud_digger/tick
 execute if entity @e[tag=slf.lycagon_part,limit=1] run function slf:mob/boss/lycagon/tick
 execute if entity @e[tag=slf.wethermon_part,limit=1] run function slf:mob/boss/wethermon/tick

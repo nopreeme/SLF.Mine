@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/slab", "textures": {"bottom": "slf:block/town/blue_tiles", "top": "slf:block/town/blue_tiles", "side": "slf:block/town/blue_tiles"}}
