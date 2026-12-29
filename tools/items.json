@@ -4,6 +4,7 @@
   "short_bow": {"name": "Short Bow", "rarity": "common", "kind": "ranged", "base": "bow", "model": "short_bow", "stats": {"damage": "6-10", "wear": "384"}, "lore": ["A plain wooden bow.", "Drawn all the way it hits hardest."]},
   "arrows": {"name": "Arrow", "rarity": "common", "kind": "ranged", "base": "arrow", "model": "arrows", "count": 16, "lore": ["For a bow."]},
   "bread": {"name": "Bread", "rarity": "common", "kind": "food", "base": "bread", "count": 8, "stats": {"food": "+5"}, "lore": ["Plain and filling."]},
+  "almiraj_meat": {"name": "Almiraj Meat", "rarity": "common", "kind": "food", "base": "rabbit", "stats": {"food": "+3"}, "effect": ["Cook it: it fills you more."], "lore": ["Lean meat of a one-horned rabbit."]},
   "antidote": {"name": "Antidote", "rarity": "common", "kind": "food", "base": "honey_bottle", "stats": {"food": "+6"}, "effect": ["Cures poison."], "lore": ["Lysa makes them daily."]},
   "health_potion": {"name": "Basic Health Potion", "rarity": "common", "kind": "food", "base": "potion", "stats": {"heal": "+4"}, "lore": ["Bitter, but it closes a wound."], "more": {"minecraft:potion_contents": {"potion": "minecraft:healing"}}},
   "holy_water": {"name": "Holy Water", "rarity": "uncommon", "kind": "food", "base": "potion", "effect": ["For 3 minutes your blows are holy", "and no curse reaches you."], "lore": ["Blessed far away, bottled carefully.", "The undead can't stand it."], "more": {"minecraft:potion_contents": {"custom_color": 16772778}}},

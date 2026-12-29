@@ -415,6 +415,7 @@ def trophy_icon(els, shield):
 # The models a mob wears or is drawn with; each gets a "<name>_hurt" twin drawn with red copies of its textures.
 BONES = ("_body", "_head", "_arm", "_arm_m", "_leg", "_leg_m")                    # split into moving parts (tools/gen_mob_anim.py)
 POSES = {"goblin": BONES, "red_hat_goblin": BONES, "orc": BONES, "vorpal_bunny": ("", "_leap"), "mud_frog": ("", "_leap"),
+         "almiraj": ("_body", "_head", "_ears", "_fore", "_hind"),
          "ground_sheep": ("_body", "_head", "_jaw", "_fore", "_fore_m", "_hind", "_hind_m"),
          "empire_bee": ("_body", "_wing", "_wing_m"), "empire_bee_worker": ("_body", "_wing", "_wing_m"), "empire_bee_queen": ("_body", "_abd", "_head", "_wing", "_wing_m", "_legs"),
          "golden_scorpion": ("_body", "_tail", "_sting", "_claw", "_claw_m", "_legs", "_legs_m"),

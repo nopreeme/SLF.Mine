@@ -83,7 +83,8 @@
       "cursed": {"_about": "The curse of the miasma (holy/curse)", "icon": "none", "color": "#C88CFF", "parts": ["Cursed! A quarter less health"], "reserve": "Cursed! A quarter less health"},
       "blessed": {"_about": "Holy Water was drunk", "icon": "none", "color": "#FFE99A", "parts": ["Blessed. Your blows are holy"], "reserve": "Blessed. Your blows are holy"},
       "holy_over": {"_about": "Holy Water wears off", "icon": "none", "color": "#B8B8C8", "parts": ["The blessing fades"], "reserve": "The blessing fades"},
-      "bones": {"_about": "A Wyvern Zombie fell to a heap and will stand again", "icon": "none", "color": "#C88CFF", "parts": ["The bones still move. Smash them!"], "reserve": "The bones still move. Smash them!"}
+      "bones": {"_about": "A Wyvern Zombie fell to a heap and will stand again", "icon": "none", "color": "#C88CFF", "parts": ["The bones still move. Smash them!"], "reserve": "The bones still move. Smash them!"},
+      "horn_stuck": {"_about": "An Almiraj ran into a tree or a wall (told once)", "icon": "none", "color": "#FFD98A", "parts": ["Its horn is stuck. Strike now!"], "reserve": "Its horn is stuck. Strike now!"}
     }
   },
 

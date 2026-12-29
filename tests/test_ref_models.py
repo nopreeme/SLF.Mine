@@ -13,7 +13,7 @@ except ImportError:
     numpy = None
 
 
-MOBS = ("vorpal_bunny", "mud_frog", "goblin", "red_hat_goblin", "orc", "ground_sheep", "quad_beetle", "general_dullahan", "wyvern_zombie", "crystal_scorpion", "golden_scorpion", "empire_bee", "empire_bee_worker", "empire_bee_queen", "ravenous_snake_head", "ravenous_snake_body", "ravenous_snake_tail", "mud_digger", "humming_lich", "humming_lich_shade", "lycagon", "wethermon", "ctarnidd", "siegwurm")
+MOBS = ("vorpal_bunny", "mud_frog", "goblin", "red_hat_goblin", "orc", "almiraj", "ground_sheep", "quad_beetle", "general_dullahan", "wyvern_zombie", "crystal_scorpion", "golden_scorpion", "empire_bee", "empire_bee_worker", "empire_bee_queen", "ravenous_snake_head", "ravenous_snake_body", "ravenous_snake_tail", "mud_digger", "humming_lich", "humming_lich_shade", "lycagon", "wethermon", "ctarnidd", "siegwurm")
 WEAPONS = sorted(p.stem.removesuffix("_icon") for p in BAKED.glob("*_icon.png"))   # only weapons have an icon there
 BOSSES = ("ravenous_snake", "mud_digger", "humming_lich_", "lycagon", "wethermon", "ctarnidd", "siegwurm")                  # only one of each exists at a time, so it may cost more
 

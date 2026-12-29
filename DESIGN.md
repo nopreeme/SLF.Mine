@@ -226,6 +226,8 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   attack from ambush, in swarms, with charges, claws and sting; they drop Carapace, Pincer, Leg and Claw, and more rarely the Stinger. Ours: the numbers, how they look hidden, and that
   the sting gets stuck in the ground. Until the map has the cliff they live on the ice spikes (`tags/worldgen/biome/crystal_mobs`); a biome called `slf:crystal_nest_cliff` gets them by
   itself. Gilta Brille, which is made from these pieces, waits for the owner's reference library.
+- **The Almiraj** is a common monster of the Rampant Forest: web novel chapters 5 to 7 name it ("a rabbit that has grown a horn") and its meat, nothing else, and the series
+  never drew it. Its look follows the legend it is named for (al-mi'raj, in a manuscript from 1565); the charge and the stuck horn are ours.
 - **Wyvern Zombies** are the common undead of the same canyon. Known from the series: small undead dragons; that is all, no attacks and no drops are named. Ours: the
   numbers, the pounce with the curse, and that they fall to a heap of bones and stand up once more unless the heap is smashed or struck with holy power.
 - **The Humming Lich** is the area boss of the same canyon and the source of its miasma. Known from the series: a sorceress with a grudge, now a singing skeleton; blows

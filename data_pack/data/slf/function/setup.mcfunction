@@ -173,6 +173,9 @@ scoreboard objectives add slf.marsh_n dummy
 scoreboard objectives add slf.hurt dummy
 scoreboard objectives add slf.pose dummy
 scoreboard objectives add slf.frame dummy
+# Where an Almiraj is in its charge (mob/almiraj/tick), and who has been told about its horn
+scoreboard objectives add slf.alm dummy
+scoreboard objectives add slf.alm_told dummy
 # Where a Ground Sheep is in its charge (mob/ground_sheep/tick)
 scoreboard objectives add slf.sheep dummy
 # Where a Quad Beetle is in its flight, and how many blows its shell still takes (mob/quad_beetle/tick)

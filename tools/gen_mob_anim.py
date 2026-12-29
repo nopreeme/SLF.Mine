@@ -25,6 +25,7 @@ import refmodel, rig as R
 OUT = ROOT / "data_pack" / "data" / "slf" / "function" / "mob" / "rig"
 MOBS = {"goblin": {"scale": 0.8, "y": -0.81}, "red_hat_goblin": {"scale": 0.84, "y": -0.79}, "orc": {"scale": 1.4, "y": -1.82},
         # reach: how near its prey is when it swings; moves: more animations, each played while the mob has that tag; cry: what is heard when it dies
+        "almiraj": {"scale": 1.0, "y": -0.396, "reach": 2.6, "moves": {"aim": "slf.al_aim", "dash": "slf.al_dash", "stuck": "slf.al_stuck"}, "cry": "minecraft:entity.rabbit.death"},
         "ground_sheep": {"scale": 1.4, "y": -1.242, "reach": 3.6, "moves": {"paw": "slf.gs_paw", "charge": "slf.gs_charge", "skid": "slf.gs_skid"}, "cry": "minecraft:entity.goat.screaming.death"},
         "quad_beetle": {"scale": 1.7, "y": -1.764, "z": -0.95, "reach": 4.2, "moves": {"lift": "slf.qb_lift", "drill": "slf.qb_drill", "stun": "slf.qb_stun"}, "cry": "minecraft:entity.silverfish.death"},
         "golden_scorpion": {"scale": 2.8, "y": -2.036, "z": -1.1, "reach": 5.5, "moves": {"brace": "slf.cs_brace", "charge": "slf.cs_charge", "stab": "slf.cs_stab", "spray": "slf.gs_spray", "bask": "slf.gs_bask"}, "cry": "minecraft:block.amethyst_cluster.break"},

@@ -313,6 +313,15 @@
     },
     {
       "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_horn_stuck.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue121"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "slf:font/hud/icon_star.png",
       "height": 9,
       "ascent": 8,

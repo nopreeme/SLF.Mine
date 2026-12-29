@@ -34,55 +34,60 @@ execute positioned ~-6 ~ ~9 run tag @e[tag=slf.mob,distance=..3] add slf.showcas
 summon minecraft:text_display ~-6 ~0.35 ~7.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Vorpal Bunny Lv.30",color:"#E6F4FF"}}
 scoreboard players reset #spawn_lv slf.mob_level
 setblock ~-22 ~-1 ~14 minecraft:sea_lantern
-execute positioned ~-22 ~ ~14 run function slf:mob/mud_frog/spawn
+execute positioned ~-22 ~ ~14 run function slf:mob/almiraj/spawn
 execute positioned ~-22 ~ ~14 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
 execute positioned ~-22 ~ ~14 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
-summon minecraft:text_display ~-22 ~0.35 ~12.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Mud Frog",color:"#E6F4FF"}}
+summon minecraft:text_display ~-22 ~0.35 ~12.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Almiraj",color:"#E6F4FF"}}
 setblock ~-18 ~-1 ~14 minecraft:sea_lantern
-execute positioned ~-18 ~ ~14 run function slf:mob/ground_sheep/spawn
+execute positioned ~-18 ~ ~14 run function slf:mob/mud_frog/spawn
 execute positioned ~-18 ~ ~14 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
 execute positioned ~-18 ~ ~14 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
-summon minecraft:text_display ~-18 ~0.35 ~12.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Ground Sheep",color:"#E6F4FF"}}
+summon minecraft:text_display ~-18 ~0.35 ~12.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Mud Frog",color:"#E6F4FF"}}
 setblock ~-14 ~-1 ~14 minecraft:sea_lantern
-execute positioned ~-14 ~ ~14 run function slf:mob/quad_beetle/spawn
+execute positioned ~-14 ~ ~14 run function slf:mob/ground_sheep/spawn
 execute positioned ~-14 ~ ~14 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
 execute positioned ~-14 ~ ~14 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
-summon minecraft:text_display ~-14 ~0.35 ~12.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Quad Beetle",color:"#E6F4FF"}}
+summon minecraft:text_display ~-14 ~0.35 ~12.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Ground Sheep",color:"#E6F4FF"}}
 setblock ~-10 ~-1 ~14 minecraft:sea_lantern
-execute positioned ~-10 ~ ~14 run function slf:mob/empire_bee_worker/spawn
+execute positioned ~-10 ~ ~14 run function slf:mob/quad_beetle/spawn
 execute positioned ~-10 ~ ~14 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
 execute positioned ~-10 ~ ~14 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
-summon minecraft:text_display ~-10 ~0.35 ~12.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Empire Bee Worker",color:"#E6F4FF"}}
+summon minecraft:text_display ~-10 ~0.35 ~12.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Quad Beetle",color:"#E6F4FF"}}
 setblock ~-6 ~-1 ~14 minecraft:sea_lantern
-execute positioned ~-6 ~ ~14 run function slf:mob/empire_bee_hunter/spawn
+execute positioned ~-6 ~ ~14 run function slf:mob/empire_bee_worker/spawn
 execute positioned ~-6 ~ ~14 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
 execute positioned ~-6 ~ ~14 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
-summon minecraft:text_display ~-6 ~0.35 ~12.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Empire Bee Hunter",color:"#E6F4FF"}}
+summon minecraft:text_display ~-6 ~0.35 ~12.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Empire Bee Worker",color:"#E6F4FF"}}
 setblock ~-22 ~-1 ~19 minecraft:sea_lantern
-execute positioned ~-22 ~ ~19 run function slf:mob/empire_bee_queen/spawn
+execute positioned ~-22 ~ ~19 run function slf:mob/empire_bee_hunter/spawn
 execute positioned ~-22 ~ ~19 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
 execute positioned ~-22 ~ ~19 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
-summon minecraft:text_display ~-22 ~0.35 ~17.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Empire Bee Queen",color:"#E6F4FF"}}
+summon minecraft:text_display ~-22 ~0.35 ~17.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Empire Bee Hunter",color:"#E6F4FF"}}
 setblock ~-18 ~-1 ~19 minecraft:sea_lantern
-execute positioned ~-18 ~ ~19 run function slf:mob/general_dullahan/spawn
+execute positioned ~-18 ~ ~19 run function slf:mob/empire_bee_queen/spawn
 execute positioned ~-18 ~ ~19 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
 execute positioned ~-18 ~ ~19 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
-summon minecraft:text_display ~-18 ~0.35 ~17.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"General Dullahan",color:"#E6F4FF"}}
+summon minecraft:text_display ~-18 ~0.35 ~17.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Empire Bee Queen",color:"#E6F4FF"}}
 setblock ~-14 ~-1 ~19 minecraft:sea_lantern
-execute positioned ~-14 ~ ~19 run function slf:mob/wyvern_zombie/spawn
+execute positioned ~-14 ~ ~19 run function slf:mob/general_dullahan/spawn
 execute positioned ~-14 ~ ~19 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
 execute positioned ~-14 ~ ~19 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
-summon minecraft:text_display ~-14 ~0.35 ~17.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Wyvern Zombie",color:"#E6F4FF"}}
+summon minecraft:text_display ~-14 ~0.35 ~17.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"General Dullahan",color:"#E6F4FF"}}
 setblock ~-10 ~-1 ~19 minecraft:sea_lantern
-execute positioned ~-10 ~ ~19 run function slf:mob/crystal_scorpion/spawn
+execute positioned ~-10 ~ ~19 run function slf:mob/wyvern_zombie/spawn
 execute positioned ~-10 ~ ~19 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
 execute positioned ~-10 ~ ~19 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
-summon minecraft:text_display ~-10 ~0.35 ~17.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Crystal Scorpion",color:"#E6F4FF"}}
+summon minecraft:text_display ~-10 ~0.35 ~17.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Wyvern Zombie",color:"#E6F4FF"}}
 setblock ~-6 ~-1 ~19 minecraft:sea_lantern
-execute positioned ~-6 ~ ~19 run function slf:mob/golden_scorpion/spawn
+execute positioned ~-6 ~ ~19 run function slf:mob/crystal_scorpion/spawn
 execute positioned ~-6 ~ ~19 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
 execute positioned ~-6 ~ ~19 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
-summon minecraft:text_display ~-6 ~0.35 ~17.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Golden Scorpion",color:"#E6F4FF"}}
+summon minecraft:text_display ~-6 ~0.35 ~17.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Crystal Scorpion",color:"#E6F4FF"}}
+setblock ~-22 ~-1 ~24 minecraft:sea_lantern
+execute positioned ~-22 ~ ~24 run function slf:mob/golden_scorpion/spawn
+execute positioned ~-22 ~ ~24 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+execute positioned ~-22 ~ ~24 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
+summon minecraft:text_display ~-22 ~0.35 ~22.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Golden Scorpion",color:"#E6F4FF"}}
 setblock ~-22 ~-1 ~23 minecraft:sea_lantern
 summon minecraft:cow ~-22 ~ ~23 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f],Tags:["slf.showcase_mob"],equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:unbreakable":{}}}}}
 summon minecraft:text_display ~-22 ~0.35 ~21.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Passive card: hit me",color:"#E6F4FF"}}

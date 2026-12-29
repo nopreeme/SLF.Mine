@@ -288,6 +288,7 @@ creature types). Each shows its level in its name.
 | Monster | Where it appears | Level | Notable drops |
 |---|---|---|---|
 | **Goblin** | Forests and taiga, above ground: two in five wild zombies | 3–10 | Goblin Hand Axe 25%, Rust Saber 5%, Mahni Purse 30% |
+| **Almiraj** | The Rampant Forest (forests and taiga): half of the wild rabbits and three in twenty wild zombies make way for one | 3–9 | 1–2 Almiraj Meat; 35% a Mahni Purse |
 | **Orc** | The Rampant Forest between Firstia and Secondil (forests and taiga): one in twenty wild zombies, always leading two goblins | 10–14 | 1–2 Mahni Purses |
 | **Vorpal Bunny** | Forests and taiga, rare: one in three wild rabbits, one in twenty wild zombies | 8–30 | **Vorpal Choppers 5%**, Rabbit Neckband 12% |
 | **Redcap Goblin** | Swamps (the Diremarsh), **night only**: half of the wild zombies; gone at dawn | 14–22 | Redcap Iron Axe 20%, Red Hood 5%, 1–2 Mahni Purses |
@@ -303,6 +304,8 @@ creature types). Each shows its level in its name.
 | **Golden Scorpion** | Rare: 1 in 30 zombies of the ice spikes (and of `slf:crystal_nest_cliff` once the map has it) at night, under the open sky; one at a time, gone at dawn | 115–120 | Gleaming Crystal Stinger (cut it off, or 25%), Reaping Crystal Claw 60%, Darkening Crystal Shell 60%, Whipping Crystal Tail 50%, Crystal Lifecore 20%, 20–30 Mahni Purses |
 
 - **Goblin** — small and quick: big ragged ears, red eyes, a tunic, bandaged feet and a stone axe. It walks, winds up, chops and falls over in one smooth movement
+- **Almiraj** — a golden, speckled rabbit with one long black horn. It lowers the horn (the warning), then runs 10 blocks straight ahead: its attack + 3. Step aside in
+  front of a tree or a wall and the horn gets **stuck for 3 seconds**: strike then. Its meat can be cooked
 - **Orc** — big and slow, hits hard: a brown pig-headed brute with tusks, a wooden club and a tattered loincloth. Orcs roam the Rampant Forest, each leading two goblins
 - **Vorpal Bunny** — an upright grey rabbit with a red scarf (a full 3D body). Fast, armoured and hostile. Its rare
   drop, the **Vorpal Choppers**, are the red twinblades. Beating a high-level one early is the classic way to earn Vorpal Soul
