@@ -31,9 +31,12 @@ LETTERS = {"I": "###|.#.|.#.|.#.|###", "B": "##.|#.#|##.|#.#|##.", "T": "###|.#.
 GATEWOOD = A.pal("#6a4726", "#8c6238", "#ab7e4b", "#c49a62", "#dcb981"); ROPE = A.pal("#7a684a", "#9d8a66", "#bba983", "#d3c4a0", "#e8dcc0")
 CAP = A.pal("#a8648e", "#cf86ae", "#eaa8c8", "#f8c8dc", "#ffe6f0")
 IRON = A.pal("#15161b", "#24262d", "#363a43", "#4d525d", "#6a707c"); LAMP = A.pal("#9ab4b8", "#bcd6d6", "#d9ecea", "#f0faf6", "#ffffff"); CRATE = A.pal("#33230f", "#4c3619", "#694c26", "#866336", "#a17c49"); LEAF = A.pal("#1d4a2a", "#2c6a3a", "#3d8a4a", "#58a85c", "#83c874")
-RIM = A.pal("#6f6a62", "#8b867c", "#a5a095", "#bdb8ac", "#d2cdc0"); CLOTH = {"red": A.pal("#7a2230", "#9c3040", "#bd4553", "#d46a70", "#e59290"), "green": A.pal("#1f4a38", "#2d6a4f", "#418a69", "#64a987", "#92c8aa")}
+RIM = A.pal("#6f6a62", "#8b867c", "#a5a095", "#bdb8ac", "#d2cdc0"); CLOTH = {"red": A.pal("#7a2230", "#9c3040", "#bd4553", "#d46a70", "#e59290"), "green": A.pal("#1f4a38", "#2d6a4f", "#418a69", "#64a987", "#92c8aa"), "cream": A.pal("#a89a7c", "#cbbf9f", "#e2d8bc", "#f0e8d2", "#faf5e6")}
 INK = {".": None, "k": "#33343c", "r": "#a83238", "g": "#3a8a58", "b": "#3f6ea8", "y": "#d9a93c", "w": "#8a94a4", "n": "#7a5230", "p": "#8a5bb0"}
 ICONS = {                                                      # eleven dots a side
+    "lamp": "...........|......yy...|.....yyyy..|......yy...|...yyyyyy..|y.yyyyyyyyy|yyyyyyyyy.y|.yyyyyyyy.y|..yyyyyyyy.|....yyyy...|...yyyyyy..",
+    "bread": "...........|...nnnnn...|..nyyyyyn..|.nynyynyyn.|.nyyyyyyyn.|..nnnnnnn..|...nnnnnnn.|..nyynyynyn|..nyyyyyyyn|...nnnnnnn.|...........",
+    "shirt": "ggggggggggg|ggwwgggwwgg|gwwwwwwwwwg|wwwwwwwwwww|wwgwwwwwgww|gggwwwwwggg|gggwwwwwggg|gggwwwwwggg|gggwwwwwggg|gggwwwwwggg|ggggggggggg",
     "check": "rrrrrbbbbbb|rrrrrbbbbbb|rrrrrbbbbbb|rrrrrbbbbbb|rrrrrbbbbbb|bbbbbrrrrrr|bbbbbrrrrrr|bbbbbrrrrrr|bbbbbrrrrrr|bbbbbrrrrrr|bbbbbrrrrrr",
     "petal": "rrr.....www|rrrrr.wwwww|rrrrr.wwwww|.rrrr.wwww.|.rrrr.wwww.|...........|.wwww.rrrr.|.wwww.rrrr.|wwwww.rrrrr|wwwww.rrrrr|www.....rrr",
     "bed": "...........|...........|n..........|n..........|nwww.......|nwwwrrrrrr.|nrrrrrrrrrn|nrrrrrrrrrn|nnnnnnnnnnn|n.........n|n.........n",
@@ -301,6 +304,27 @@ for _k in range(3):                                            # five blocks of 
     MODELS[f"palisade_{_k}"] = ({"log": "gate_stake"}, big(3.0, [part((-2.5 + 0.5 * i + 0.012, -4.4, -0.08), (-2.5 + 0.5 * i + 0.488, float(h), 0.08), "log", (4 * (i % 4), 0, 4 * (i % 4) + 4, 16)) for i, h in enumerate(_r.uniform(2.75, 3.4, 10))]
         + [part((x - 0.2, -4.4, -0.42), (x + 0.2, 3.55, -0.08), "log", (0, 0, 4, 16)) for x in (-1.25, 1.25)] + [part((-2.5, y, -0.26), (2.5, y + 0.34, -0.08), "log", (0, 0, 16, 2)) for y in (-2.9, 2.0)]))
 MODELS["palisade_post"] = ({"log": "gate_stake"}, big(3.0, [part((-0.34, -4.4, -0.34), (0.34, 3.8, 0.34), "log", (0, 0, 6, 16))]))
+def arc(x, y, r0, r1, z0, z1, tex, n=9):
+    """Stones set in a half circle over a door."""
+    w = math.pi * (r0 + r1) / 2 / n * 1.02; return [box((x - w / 2, y + r0, z0), (x + w / 2, y + r1 + 0.6 * (i % 2), z1), tex, None, {"origin": [x, y, 0], "axis": "z", "angle": round(90 - 180 * (i + 0.5) / n, 2)}) for i in range(n)]
+def flat(name, x0, x1, z0, z1, uv): return ({"own": name}, [{"from": [x0, 0.2, z0], "to": [x1, 0.6, z1], "faces": {"up": {"texture": "#own", "uv": uv}, "north": {"texture": "#own", "uv": [0, 0, 16, 0.5]}, "south": {"texture": "#own", "uv": [0, 0, 16, 0.5]}}}])
+def sheet(x0, x1, y0, y1, z, tex, uv): return {"from": [x0, y0, z], "to": [x1, y1, z + 0.6], "faces": {s: {"texture": f"#{tex}", "uv": uv if s == "south" else [uv[0], uv[1], uv[0] + 0.5, uv[1] + 0.5]} for s in ("south", "north", "east", "west", "up", "down")}}
+MODELS.update({                                                # Secondil's shops and inn (tools/world/shops.py)
+    "stone_arch": ({"stone": "pale_stone"}, [box((a, y, 0), (a + 5, y + 4.8, 2.2 + 0.5 * (i % 2)), "stone") for a in (-5, 16) for i, y in enumerate((0, 5, 10, 15, 20))] + arc(8, 24.5, 8, 13, 0, 2.4, "stone")),
+    "bay_window": ({"wood": "crate", "copper": "copper_hood", "pane": "bay_pane"}, [box((-3, 4, 0), (19, 8, 9), "copper"), sheet(-2.5, 18.5, 8, 30, 8, "pane", [0, 0, 16, 16]), box((-2.5, 8, 0), (-1.9, 30, 8.2), "pane"), box((17.9, 8, 0), (18.5, 30, 8.2), "pane")] + [box((-3.5 + 2 * i, 30 + 2.4 * i, 0), (19.5 - 2 * i, 32.4 + 2.4 * i, 10 - 2.2 * i), "copper") for i in range(4)]),
+    "teal_window": ({"own": "teal_window"}, [sheet(-0.6, 16.6, 0, 32, 0, "own", [0, 0, 8, 16]), sheet(-1.4, 17.4, -1.2, 0, 1, "own", [0, 0, 8, 0.4])]),
+    "weapon_panel": ({"own": "cork", "wood": "crate"}, [sheet(-12, 28, 0, 30, 0, "own", [0, 0, 16, 12])] + [box((-13, y, 0), (29, y + 1.6, 1.4), "wood") for y in (-1, 30)]),
+    "papers": ({"paper": "notice_small"}, [sheet(1, 7, 3, 12, 0, "paper", [0, 0, 16, 16]), sheet(9, 14, 5, 13, 0, "paper", [0, 0, 16, 16])]),
+    "bottles": ({"own": "bottles", "wood": "crate"}, [box((0, 0, 0), (16, 1, 7), "wood"), box((0, 8, 0), (16, 9, 7), "wood"), sheet(0, 16, 0, 16, 0, "wood", [0, 0, 16, 16])] + [box((x, y, 2), (x + 3, y + 4.4, 5), "own", {s: [4 * c, 0, 4 * c + 4, 8] for s in ALL}) for y in (1, 9) for x, c in ((0.6, 0), (4.4, 1), (8.4, 2), (12.4, 0 if y > 1 else 3))] + [box((x + 1, y + 4.4, 3), (x + 2, y + 5.8, 4), "wood") for y in (1, 9) for x in (0.6, 4.4, 8.4, 12.4)]),
+    "map_sheet": flat("map_art", -4, 20, 0.5, 15.5, [0, 0, 16, 10]), "map_wall": ({"own": "map_art", "wood": "crate"}, [sheet(-8, 24, 2, 22, 0.4, "own", [0, 0, 16, 10]), sheet(-9.5, 25.5, 0.5, 23.5, 0, "wood", [0, 0, 16, 16])]),
+    "rolls": ({"own": "roll"}, [box((x, 0, z), (x + 2.6, h, z + 2.6), "own", None, {"origin": [x, 0, z], "axis": a, "angle": q}) for x, z, h, a, q in ((3, 3, 9, "z", 8), (7, 2.6, 12, "x", -7), (10, 5, 10, "z", -9), (4, 8, 11, "x", 7), (8, 9, 9, "z", -6), (10.5, 10, 12, "x", 5))]),
+    "desk_sign": ({"own": "notice_small", "wood": "crate"}, [box((2, 0, 9), (14, 5, 10.8), "wood"), sheet(2.6, 13.4, 0.6, 4.4, 10.6, "own", [1.5, 1.2, 14, 1.8])]),
+    "rug": flat("rug", -40, 56, -16, 32, [0, 0, 16, 8]), "rug_small": flat("rug", -16, 32, -4, 20, [0, 0, 16, 8]),
+    "notice_board": ({"wood": "crate", "own": "written_board"}, big(1.6, [part((-1.5, -0.9, -0.49), (1.5, 0.9, -0.42), "wood"), part((-1.38, -0.78, -0.42), (1.38, 0.78, -0.39), "own", (0, 0, 16, 9))])),
+    "chandelier": ({"iron": "lamp_iron", "wax": "pale_stone", "fire": "heart"}, big(1.6, [part((-0.04, 0, -0.04), (0.04, 0.4, 0.04), "iron")] + [part((-0.95, -0.06, -0.05), (0.95, 0.04, 0.05), "iron", (0, 0, 16, 1), turn={"origin": [0, 0, 0], "axis": "y", "angle": a}) for a in (-45, 0, 45, 90)] + [part((-0.4, -0.08, z), (0.4, 0.06, z + 0.08), "iron", (0, 0, 16, 1), turn={"origin": [0, 0, 0], "axis": "y", "angle": a}) for a in (-45, 0, 45, 90) for z in (-0.97, 0.89)]
+        + [{**part((x - w, y0, z - w), (x + w, y1, z + w), tex, (0, 0, 2, 4)), **({"light_emission": 15} if tex == "fire" else {})} for x, z in ((0.93, 0), (-0.93, 0), (0, 0.93), (0, -0.93), (0.66, 0.66), (-0.66, 0.66), (0.66, -0.66), (-0.66, -0.66)) for w, y0, y1, tex in ((0.06, 0.06, 0.3, "wax"), (0.03, 0.3, 0.42, "fire"))])),
+    "washing": ({"rope": "rope", "cloth": "pale_stone", "blue": "copper_hood"}, big(2.0, [part((-2, 0.4, -0.02), (2, 0.44, 0.02), "rope", (0, 0, 16, 1))] + [part((x, 0.42 - h, -0.03), (x + w, 0.42, 0.03), c) for x, w, h, c in ((-1.7, 0.6, 0.9, "cloth"), (-0.9, 0.45, 0.6, "cloth"), (-0.2, 0.8, 1.05, "cloth"), (0.9, 0.5, 0.75, "cloth"))])),
+})
 HOLO = {"green": ("#0c4a34", "#3fe0a0", "#d8ffee"), "yellow": ("#3c3a0a", "#ff7a1a", "#ffc070"), "orange": ("#5a2408", "#ff6a1a", "#ffd0a0"), "magenta": ("#6e0a62", "#f040e0", "#ffd0ff"), "blue": ("#0a2c5a", "#3a90ff", "#d4eaff")}
 for _c in HOLO: MODELS[f"glow_{_c}"] = ({"pane": f"glow_{_c}"}, [{"from": [-4, 2, 8], "to": [20, 14, 8], "light_emission": 15, "shade": False, "faces": {"north": {"texture": "#pane", "uv": [0, 0, 16, 8]}}}])      # over a shop's door
 _ends = lambda n, d: {"north": (0, 0, n, d), "south": (0, 0, n, d), "up": (0, 0, n, 1), "down": (0, 0, n, 1), "east": (0, 0, 1, d), "west": (0, 0, 1, d)}
@@ -315,6 +339,12 @@ MODELS["signpost"] = ({"log": "gate_stake", "board": "gate_plank"}, big(1.8, [pa
 for _c in ("green",): MODELS[f"holo_{_c}"] = ({"pane": f"holo_{_c}"}, [{"from": [-14, 2, 8], "to": [30, 13, 8], "light_emission": 15, "shade": False, "faces": {s: {"texture": "#pane", "uv": [0, 0, 16, 4]} for s in ("north",)}}])      # (seen from the front only)
 
 
+def halved(model):
+    """The same at half its size, for what reaches further than a model may; it is shown twice as large."""
+    q = lambda v: [round(8 + (a - 8) / 2, 4) for a in v]; return model[0], [{**e, "from": q(e["from"]), "to": q(e["to"]), **({"rotation": {**e["rotation"], "origin": q(e["rotation"]["origin"])}} if "rotation" in e else {})} for e in model[1]]
+for _k in ("stone_arch", "bay_window", "rug"): MODELS[_k] = halved(MODELS[_k])
+
+
 def dump(path, obj): path.parent.mkdir(parents=True, exist_ok=True); path.write_text(json.dumps(obj) + "\n", encoding="utf-8", newline="\n")
 
 
@@ -325,6 +355,14 @@ def main():
     own = {"clay": rgba(A.paint(A.pal("#4a5260", "#626c7c", "#7b8696", "#959fac", "#b4bcc6"), 3.4 - x / 12 + 0.4 * np.sin(y * 0.8))), "fruit_red": fruit(("#6a1418", "#94222a", "#bc3a3c", "#dc625a", "#f09a88"), 1), "fruit_gold": fruit(("#7a5a14", "#a8821e", "#d0a834", "#e8c858", "#f6e498"), 2), "notice_big": written(N, N, 5, None, True), "notice_small": written(N, N, 6), "sign_oval": Image.fromarray(oval, "RGBA"), "sign_item": Image.fromarray(items, "RGBA")}
     own |= {"shingles": rgba(A.shingles(A.SHINGLE)), "trim_wood": rgba(A.paint(A.WEATHERED, 1.7 + 0.5 * np.sin(y * 1.3) + 0.4 * ((x * 3 + y * 7) % 13 < 2)))}
     grain = 2 + 0.7 * np.sin(x * 1.1 + 0.8 * np.sin(y / 5)) + 0.4 * ((x * 5 + y) % 19 < 2); own |= {"gate_log": rgba(A.paint(GATEWOOD, grain)), "gate_stake": rgba(A.paint(GATEWOOD, grain + 0.4)), "rope": rgba(A.paint(ROPE, 2 + 1.4 * np.sin((x + y) * 1.57))), "gate_exit": gate_board("EXIT"), "gate_name": gate_board("FIRSTIA"), "holo_green": holo(HOLO["green"]), "banner": banner(), "hang_bar": hang_bar(), "gate_plank": rgba(A.paint(GATEWOOD, 2.2 + 0.6 * np.sin(y * 1.4 + 1.5 * np.sin(x / 5)) - (y % 4 == 3) * 0.7)), **{f"glow_{c}": holo(q, 32) for c, q in HOLO.items()}}
+    sea = np.sin(x / 5.1 + 1.2 * np.sin(y / 4)) + np.sin(y / 3.7 + x / 9); chart = A.paint(A.pal("#8a6a3c", "#a8854c", "#c4a264", "#d6ba80", "#e6d2a0"), 2.6 + 0.6 * sea); chart[sea > 1.35] = (88, 128, 74); chart[sea < -1.5] = (84, 120, 190); chart[:1] = chart[19:20] = (120, 90, 52)
+    frame = lambda n, a, b: (x % n < a) | (y % n < a) | (x < b) | (x > N - 1 - b) | (y < b) | (y > N - 1 - b); bay = A.paint(A.pal("#5c7c94", "#7c9cb0", "#9cbaca", "#bcd4de", "#dcecf0"), 3.4 - (x + y) / 20); bay[frame(8, 1, 2)] = (112, 84, 52)
+    Y, X = np.mgrid[0:64, 0:64]; teal = A.paint(A.pal("#3a5a6c", "#527a8e", "#6e9aac", "#92bac6", "#bcdce2"), 3.2 - (X + Y / 2) / 22); teal[(X % 10 < 2) | (Y % 12 < 2) | (X > 29) | (Y > 61)] = (34, 74, 90); teal[(X < 3) | (Y < 3) | ((X > 28) & (X < 32)) | (Y > 60)] = (24, 56, 70)
+    rug = A.paint(A.pal("#5a1016", "#781820", "#96242a", "#ac3838", "#c45048"), 2 + 0.3 * np.sin(X * 1.7) + 0.3 * np.sin(Y * 1.3)); edge = np.minimum(np.minimum(X, 63 - X), np.minimum(Y, 31 - Y)); scroll = (np.abs(np.hypot((X - 32) / 1.8, Y - 16) - 5) < 0.8) | (np.abs(np.sin(X / 5) * 4 + 16 - Y) < 0.7) & (edge > 6); rug[(edge == 2) | (edge == 4) | scroll] = (206, 160, 74)
+    flasks = np.zeros((32, 32, 3), np.uint8)
+    for i, c in enumerate(("#27457a", "#2d6a58", "#3a3c78", "#7a4a2a")): flasks[:, 8 * i:8 * i + 8] = A.paint(A.pal(c, c, c, "#6a90b8", "#c8dce8"), 1.0 + 2.4 * (x[:, :8] == 1)); flasks[6:12, 8 * i + 1:8 * i + 7] = (226, 216, 184); flasks[8, 8 * i + 2:8 * i + 6] = (120, 100, 80)
+    own |= {"pale_stone": rgba(A.paint(A.pal("#a59c8a", "#bdb4a2", "#d2cab8", "#e2dccc", "#f0ece0"), 2.4 + 0.5 * np.sin(x * 2.1 + y) + 0.4 * ((x * 7 + y * 3) % 11 < 2))), "copper_hood": rgba(A.paint(A.pal("#6e3620", "#8e4a2c", "#ac6240", "#c67e58", "#dc9c78"), 2.2 + 0.8 * np.sin(x * 0.8))), "cork": rgba(A.paint(A.pal("#4e2a18", "#643a22", "#7a4a2c", "#8c5a38", "#a07048"), 2 + ((x * 7 + y * 13 + x * y) % 9) / 4 - 1)), "map_art": rgba(chart), "bay_pane": rgba(bay),
+            "teal_window": rgba(teal), "rug": rgba(rug), "bottles": rgba(flasks), "roll": rgba(A.paint(A.pal("#9a8a68", "#b8a884", "#d0c29e", "#e2d8b8", "#f0e8d0"), 2.4 + 1.2 * np.cos(x * 0.8))), "written_board": written(N, 32, 5)}
     art = {**own, "lamp_iron": rgba(A.paint(IRON, 2 + 0.8 * np.sin(x * 1.7 + y))), "lamp_glass": rgba(lamp), "crate": rgba(np.transpose(planks(CRATE, 7), (1, 0, 2))), "greens_violet": greens(("#7a5ad0", "#9a7ae8", "#5a48b0"), 1), "greens_white": greens(("#f4f4ee", "#f0d860", "#ffffff"), 2), "greens_red": greens(("#e05038", "#f0c040", "#e88030", "#f4e070"), 3),
            **{f"awning_{c}": awning(p) for c, p in CLOTH.items()}, **{f"scallop_{c}": scallop(p) for c, p in CLOTH.items()}, **{f"sign_{i}": board(i) for i in ICONS}, "moon": moon(), "heart": rgba(A.paint(A.pal("#c08a18", "#e0b030", "#f4d058", "#fce890", "#fffbd0"), 1.5 + (x * 7 + y * 5) % 3)), **{f"shelf_{c}": rgba(A.paint(A.pal(*q), 4 - 3 * np.hypot(x - 15.5, y - 15.5) / 21 - 0.5 * ((x * 5 + y * 3) % 11 < 2))) for c, q in (("pink", ("#b0609c", "#d484b8", "#eca6cc", "#f8c6dc", "#fde4ee")), ("pale", ("#b89488", "#d8b8a8", "#ecd4c4", "#f8e8dc", "#fffaf2")))}, "shelf_rim": rgba(A.paint(A.pal("#c8a0b4", "#dcbccc", "#ecd6e0", "#f6e8ee", "#ffffff"), 2.0 + (np.arctan2(y - 15.5, x - 15.5) * 9 % 2 < 1))), **{f"petal_{c}": rgba(A.paint(p, 4 - 3.4 * np.hypot(x - 15.5, y - 15.5) / 21 - 0.7 * (np.abs((x - 15.5) * 0.7) % 5 < 1))) for c, p in PETALS.items()}}
     for name, im in art.items(): save_png(im, T / f"{name}.png")

@@ -7,33 +7,41 @@ import math, random
 
 import numpy as np
 
-from . import houses as B, trees as T, weathered as W
+from . import shops, houses as B, trees as T, weathered as W
 from .canvas import Frame
 from .land import noise
 
 MID = (-1256, 136)                                             # the owner's spot for it (tools/world/plan.json)
 BASE, STEP = 88, 8; HEART = (MID[0], BASE + 1, MID[1])                                             # height of the lowest ground; a terrace is this much higher than the one below
 EDGES = (62, 30)                                               # where the second and the third terrace begin
+NOTCH = (49, 17)                                               # the main street goes straight on into the second terrace as far as u = 49, |v| < 17: there stands the inn, with the stairs up on both sides of it
 WALL = 101; HIGH = 8; STAIR = 3                                # the town wall; its walk; half the width of the stairs
 BOX = (MID[0] - 112, MID[1] - 112, MID[0] + 111, MID[1] + 111)                                                             # (at most 256 chunks: what the game loads at once)
 RINGS = ((79.5, 3.2), (46.5, 2.7))                             # the streets round the hill
 SIDES = "eswn"; TURN = {"s": 0, "w": 1, "n": 2, "e": 3}; BACK = {"e": "w", "w": "e", "n": "s", "s": "n"}
 LOOKS = tuple(f"t_s_{q}" for q in ("half", "half", "half", "tan", "tan", "red", "ochre", "rose"))
 # side, row (see ROWS), how far along it, width, depth, floors, look, then what else houses.cottage takes. The rest of a row fills up by itself.
-KNOWN = [("e", "low in", 17, 15, 11, 3, "t_s_half", dict(rooms="inn", sign=["INN"], gable_front=False)), ("e", "low in", -17, 13, 11, 3, "t_s_bar", dict(rooms="bar", sign=["BAR"], gable_front=False)),
-         ("e", "low out", -20, 11, 9, 3, "t_s_tan", dict(rooms="alchemist", sign=["REMEDIES"])), ("e", "low out", 20, 9, 9, 2, "t_s_florist", dict(rooms="florist", sign=["FLORIST"])),
-         ("e", "high in", -18, 11, 9, 2, "t_s_armour", dict(rooms="armour", sign=["ARMOUR"])), ("e", "high in", 18, 11, 9, 3, "t_s_tan", dict(rooms="weapons", sign=["WEAPONS"])),
+KNOWN = [("e", "low in", -22, 13, 11, 3, "t_s_bar", dict(rooms="bar", sign=["BAR"], gable_front=False)), ("e", "low in", 21, 9, 9, 3, "t_s_half", {}), ("e", "low in", 30, 9, 9, 3, "t_s_rose", {}),
+         ("e", "low out", 20, 9, 9, 2, "t_s_florist", dict(rooms="florist", sign=["FLORIST"])), ("e", "high out", -30, 9, 9, 2, "t_s_tan", dict(rooms="weapons", sign=["WEAPONS"])),
          ("w", "low out", -16, 11, 9, 2, "t_s_tan", dict(rooms="guard", sign=["GUARD"], gable_front=False)), ("w", "low out", 16, 9, 9, 2, "t_s_rose", dict(rooms="shop", sign=["MARSH", "OUTFITTER"]))]
+# the main street, from the gate to the inn, and the houses at the market square: u, v of the door, way, width, depth, floors, look, more
+STREET = [(92, -5, "s", 5, 9, 3, "t_s_lamp", dict(rooms="lamps", sign=["LAMPS"], chimney=False)), (86, -5, "s", 7, 9, 3, "t_s_fruit", dict(rooms="fruits", sign=["FRUITS"], gable_front=False)), (73, -5, "s", 7, 9, 3, "t_s_clothes", dict(rooms="clothes", sign=["TAILOR"], gable_front=False)), (66, -5, "s", 7, 9, 3, "t_s_tool", dict(rooms="tools", sign=["TOOL SHOP"], gable_front=False)),
+          (91, 5, "n", 7, 9, 3, "t_s_smith", dict(rooms="smith", sign=["ARMOUR"])), (85, 5, "n", 5, 9, 3, "t_s_maps", dict(rooms="maps", sign=["MAPS"], chimney=False)), (73, 5, "n", 7, 9, 3, "t_s_potion", dict(rooms="potions", sign=["REMEDIES"], chimney=False)), (66, 5, "n", 7, 9, 3, "t_s_bakery", dict(rooms="bakery", sign=["BAKERY"])),
+          (38, -28, "n", 11, 9, 4, "t_s_half", {}), (28, -38, "e", 11, 9, 2, "t_s_crimson", dict(gable_front=False))]
+INN = (59, 0); TOWER = (38, -14); SQUARE = (38, -38)
 ROWS = {"low in": (75, False, 41, 8), "low out": (84, True, 58, 13), "high in": (42, False, 25, 11), "high out": (51, True, 34, 12)}     # name: front wall at, looks inwards, reaches to, free in the middle
-STALLS = [(87, -8, "s", "red", ("melon", "pumpkin", "hay_block[axis=y]"), ["PRODUCE"]), (87, 8, "n", "red", ("potted_fern", "brown_mushroom", "potted_red_mushroom"), ["HERBS"]), (93, -8, "s", "orange", ("cake", "dried_kelp_block", "cake"), ["BREAD"]), (93, 8, "n", "orange", ("decorated_pot[facing=south]", "candle[candles=3]", "lantern"), ["POTIONS"]),
-          (54, -8, "s", "purple", ("amethyst_cluster[facing=up]", "gold_block", "candle[candles=2]"), ["JEWELLERY"]), (54, 8, "n", "yellow", ("lectern[facing=south]", "bookshelf", "candle[candles=4]"), ["BOOKS"]), (-87, -7, "s", "orange", ("lantern", "barrel[facing=up]", "lantern"), ["LAMPS"]), (-87, 7, "n", "red", ("dried_kelp_block", "barrel[facing=up]", "cake"), ["RATIONS"])]
-FOLK = [("town_guard", 106, -6, "e"), ("town_guard", 106, 6, "e"), ("town_guard", -106, -6, "w"), ("halvor", -96, 6, "w"), ("town_guard", 34, -5, "e"), ("town_guard", 34, 5, "e"), ("lysa", 82, -20, "w"), ("townswoman", 82, 20, "w"),
-        ("merchant", 87, -9, "s"), ("merchant", 87, 9, "n"), ("merchant", 93, -9, "s"), ("merchant", 93, 9, "n"), ("merchant", 54, -9, "s"), ("merchant", 54, 9, "n"), ("merchant", -87, -8, "s"), ("merchant", -87, 8, "n"),
-        ("townsman", 78, 5, "n"), ("townswoman", 78, 2, "s"), ("adventurer", 82, -2, "w"), ("adventurer", 48, -6, "s"), ("child", 50, 5, "w"), ("child", 48, 6, "e"), ("townswoman", 2, 78, "e"), ("townsman", 4, -79, "w"), ("adventurer", -79, -3, "n"), ("town_guard", -47, 2, "w"), ("townsman", -46, -12, "s"), ("townswoman", 3, 47, "w"), ("merchant", -4, -47, "e")]
-INDOORS = {("e", "low in", 17): [("marrow", 4, -6, "s")], ("e", "low in", -17): [("bartender", 1, -8, "s"), ("borric", -1, -2, "w")], ("e", "high in", -18): [("garren", 1, -6, "s")], ("e", "high in", 18): [("forgemaster", 1, -6, "s")]}       # inside a house: from its door, x and z as in houses.py
+STALLS = [(32, -45, "s", "orange", ("melon", "pumpkin", "hay_block[axis=y]"), ["PRODUCE"]), (40, -45, "s", "red", ("cake", "dried_kelp_block", "cake"), ["BREAD"]), (45, -33, "w", "red", ("decorated_pot[facing=south]", "candle[candles=3]", "lantern"), ["POTIONS"]), (45, -40, "w", "orange", ("lectern[facing=south]", "bookshelf", "candle[candles=4]"), ["BOOKS"]),
+          (44, 9, "n", "purple", ("amethyst_cluster[facing=up]", "gold_block", "candle[candles=2]"), ["JEWELLERY"]), (-87, -7, "s", "orange", ("lantern", "barrel[facing=up]", "lantern"), ["LAMPS"]), (-87, 7, "n", "red", ("dried_kelp_block", "barrel[facing=up]", "cake"), ["RATIONS"]), (-93, 7, "n", "red", ("potted_fern", "brown_mushroom", "potted_red_mushroom"), ["HERBS"])]
+FOLK = [("town_guard", 106, -6, "e"), ("town_guard", 106, 6, "e"), ("town_guard", -106, -6, "w"), ("halvor", -96, 6, "w"), ("town_guard", 34, -5, "e"), ("town_guard", 34, 5, "e"), ("lysa", 82, 24, "w"), ("townswoman", 81, 30, "w"),
+        ("merchant", 32, -46, "s"), ("merchant", 40, -46, "s"), ("merchant", 46, -33, "w"), ("merchant", 46, -40, "w"), ("merchant", 44, 10, "n"), ("merchant", -87, -8, "s"), ("merchant", -87, 8, "n"), ("merchant", -93, 8, "n"),
+        ("townsman", 78, 2, "n"), ("townswoman", 78, 0, "s"), ("adventurer", 83, -2, "w"), ("townswoman", 86, -3, "n"), ("adventurer", 69, 2, "w"), ("townsman", 65, 1, "e"), ("adventurer", 40, -34, "w"), ("townswoman", 34, -42, "s"), ("child", 36, -33, "w"), ("child", 34, -33, "e"), ("townswoman", 2, 78, "e"), ("townsman", 4, -79, "w"), ("adventurer", -79, -3, "n"), ("town_guard", -47, 2, "w"), ("townsman", -46, -12, "s"), ("townswoman", 3, 47, "w"), ("merchant", -4, -47, "e")]
+INDOORS = {("e", "low in", -22): [("bartender", 1, -8, "s"), ("borric", -1, -2, "w")], "t_s_smith": [("garren", 0, -6, "s")], "t_s_fruit": [("townswoman", 0, -5, "s")], "t_s_bakery": [("townsman", 0, -5, "s")], **{f"t_s_{q}": [("merchant", 0, -6, "s")] for q in ("clothes", "tool", "maps", "potion")}, ("e", "high out", -30): [("forgemaster", 1, -6, "s")], "inn": [("marrow", 1, -6, "s")]}       # inside a house: from its door, x and z as in houses.py
 
 
 def out(u, v): u, v = np.asarray(u, float), np.asarray(v, float); return (u ** 4 + v ** 4) ** 0.25
+def deep(u, v):
+    """How far out a spot counts, with the cut for the main street: there one is as low as at the foot of the hill."""
+    u, v = np.asarray(u, float), np.asarray(v, float); s = np.minimum(u - NOTCH[0], NOTCH[1] - np.abs(v)); return np.maximum(out(u, v), np.where(s > -4, EDGES[0] + s, 0))
 def turned(side, r, t): return {"e": (r, t), "s": (-t, r), "w": (-r, -t), "n": (t, -r)}[side]
 def level(d): return BASE + STEP * (np.asarray(d) < EDGES[0]) + STEP * (np.asarray(d) < EDGES[1])
 def within(x, z): return WALL - out(np.asarray(x) - MID[0], np.asarray(z) - MID[1])
@@ -42,10 +50,11 @@ def spot(row, side, t): r, inwards, _, _ = ROWS[row]; u, v = turned(side, r, t);
 
 def plots():
     """Every house: (u, v of the door, way, width, depth, floors, look, more, its key)."""
-    L = [(*spot(row, s, t), w, d, n, look, more, (s, row, t)) for s, row, t, w, d, n, look, more in KNOWN]; r = random.Random(12)
+    L = [(*spot(row, s, t), w, d, n, look, more, (s, row, t)) for s, row, t, w, d, n, look, more in KNOWN] + [(*q, q[6]) for q in STREET] + [(*INN, "e", 17, 9, 3, "inn", {}, "inn")]; r = random.Random(12)
+    busy = {("e", "low in"): [(-15, 16)], ("e", "low out"): [(-15, 15)], ("e", "high in"): [(-31, 14)], ("e", "high out"): [(-19, 19)], ("n", "high in"): [(16, 40)]}
     for row, (_, _, reach, free) in ROWS.items():
         for s in SIDES:
-            taken = [(t - w // 2, t + w // 2) for a, b, t, w, *_ in KNOWN if (a, b) == (s, row)] + ([(-14, 14)] if row.startswith("high") and s == "e" else [(-free + 1, free - 1)] if s in "ew" else [(-6, 6)])
+            taken = [(t - w // 2, t + w // 2) for a, b, t, w, *_ in KNOWN if (a, b) == (s, row)] + busy.get((s, row), []) + ([] if (s, row) in busy and s == "e" else [(-free + 1, free - 1)] if s in "ew" else [(-6, 6)])
             for sign in (-1, 1):
                 t = 0
                 while True:
@@ -58,15 +67,15 @@ def plots():
 
 
 def people(p=None):
-    P = [(who, MID[0] + u, int(level(out(u, v))) + 1, MID[1] + v, w) for who, u, v, w in FOLK]
+    P = [(who, MID[0] + u, int(level(deep(u, v))) + 1, MID[1] + v, w) for who, u, v, w in FOLK]
     for u, v, way, *_, key in plots():
         for who, x, z, look in INDOORS.get(key, ()):
-            f = Frame(None, MID[0] + u, int(level(out(u, v))) + 1, MID[1] + v, TURN[way]); P.append((who, *f.at(x, 0, z), "swne"[("swne".index(look) + TURN[way]) % 4]))
+            f = Frame(None, MID[0] + u, int(level(deep(u, v))) + 1, MID[1] + v, TURN[way]); P.append((who, *f.at(x, 0, z), "swne"[("swne".index(look) + TURN[way]) % 4]))
     return P
 
 
 def shape(p):
-    u, v = p.gx - MID[0], p.gz - MID[1]; d = out(u, v); s = d < WALL + 6; p.F["height"][s] = level(d)[s]; p.F["mountain"][s] = 0
+    u, v = p.gx - MID[0], p.gz - MID[1]; d = out(u, v); s = d < WALL + 6; p.F["height"][s] = level(deep(u, v))[s]; p.F["mountain"][s] = 0
 
 
 SETTS = (("slf:street_bricks", 1),)
@@ -75,7 +84,8 @@ SETTS = (("slf:street_bricks", 1),)
 def ground(p):
     s = np.s_[p.ix(0, BOX[1])[1]:p.ix(0, BOX[3])[1], p.ix(BOX[0], 0)[0]:p.ix(BOX[2], 0)[0]]; u, v = p.gx[s] - MID[0], p.gz[s] - MID[1]; d = out(u, v); street = np.zeros(d.shape, bool)
     for r, w in RINGS: street |= np.abs(d - r) < w + 0.35 * noise(u, v, 7, 41)
-    street |= (np.abs(v) < 4) & (d < WALL + 8); street |= (np.abs(u) < 3) & (d < 84); street |= (np.abs(v) < 12) & (u > 38) & (u < 58); street |= (d < EDGES[1] - 1); street |= (np.abs(v) < 12) & (np.abs(u) > 81) & (d < WALL - 3)
+    street |= (np.abs(v) < 4) & (d < WALL + 8); street |= (np.abs(u) < 3) & (d < 84); street |= (np.abs(v) < 12) & (u > 38) & (u < 58); street |= (d < EDGES[1] - 1); street |= (np.abs(v) < 12) & (u < -81) & (d < WALL - 3)
+    street |= (np.abs(v) < 5) & (u > 48) & (u < 98); street |= (np.abs(v) < NOTCH[1]) & (u > 37) & (u < 63); street |= (u > 27) & (u < 52) & (v < -27) & (v > -52) & (d < 58); street |= (v > 13) & (v < 17) & (u > 62) & (u < 78); street |= (u > 62) & (u < 67) & (v > 13) & (v < 30)
     for a, b, way, w, dd, *_ in plots():                       # a paved step before every door
         x, z = {"s": (0, 1), "n": (0, -1), "e": (1, 0), "w": (-1, 0)}[way]; along = (u - a) * x + (v - b) * z; across = np.abs((u - a) * z - (v - b) * x); street |= (along > 0) & (along < 5) & (across < 2)
     p.paint(s, street & (d < WALL + 8), SETTS, 42, 3)
@@ -90,25 +100,26 @@ def build(p):
     for u, v, way, *_ in plots():                              # before a door nothing may stand
         a, b = {"s": (0, 1), "n": (0, -1), "e": (1, 0), "w": (-1, 0)}[way]; steps |= {(u + a * i + b * q, v + b * i + a * q) for i in range(1, 4) for q in (-1, 0, 1)}
     terraces(c, r); town_wall(c, r)
-    for i, (u, v, way, w, d, n, look, more, _) in enumerate(plots()): x, z = X(u, v); B.cottage(Frame(c, x, int(level(out(u, v))) + 1, z, TURN[way]), w, d, n, look, seed=i + 400, **{"door": 0, **more})
-    for i, (u, v, way, colour, goods, sign) in enumerate(STALLS): x, z = X(u, v); B.stall(Frame(c, x, int(level(out(u, v))) + 1, z, TURN[way]), colour, goods, i + 50, sign)
-    castle(c, r); x, z = X(48, 0); fountain(Frame(c, x, BASE + STEP + 1, z)); x, z = X(*spot("high in", "e", 32)[:2]); B.smithy(Frame(c, x + 1, BASE + STEP + 1, z + 4, TURN["e"]))
+    for i, (u, v, way, w, d, n, look, more, _) in enumerate(plots()): x, z = X(u, v); g = Frame(c, x, int(level(deep(u, v))) + 1, z, TURN[way]); shops.inn(g) if look == "inn" else B.cottage(g, w, d, n, look, seed=i + 400, **{"door": 0, **more})
+    for i, (u, v, way, colour, goods, sign) in enumerate(STALLS): x, z = X(u, v); B.stall(Frame(c, x, int(level(deep(u, v))) + 1, z, TURN[way]), colour, goods, i + 50, sign)
+    castle(c, r); main_street(c); x, z = X(*TOWER); shops.tower(Frame(c, x, BASE + STEP + 1, z, TURN["n"])); x, z = X(*SQUARE); fountain(Frame(c, x, BASE + STEP + 1, z)); x, z = X(*spot("high in", "e", 32)[:2]); B.smithy(Frame(c, x + 1, BASE + STEP + 1, z + 4, TURN["e"]))
     for s in SIDES:
         for ra, ts in ((82, (-46, -30, 30, 46)), (75.9, (-52, 52)), (49.7, (-20, 20)), (43, (-29, 29))):
             for t in ts:
-                u, v = turned(s, round(ra), t); x, z = X(u, v); y = int(level(out(u, v))) + 1
+                u, v = turned(s, round(ra), t); x, z = X(u, v); y = int(level(deep(u, v))) + 1
                 if (u, v) not in steps and c.get(x, y, z) == "air" and c.get(x, y + 1, z) == "air": street_lamp(Frame(c, x, y, z))
-    for u, v in ((97, -5), (97, 5), (84, -5), (84, 5), (72, -5), (72, 5), (40, -5), (40, 5), (57, -5), (57, 5), (-97, -5), (-84, -5), (-84, 5), (-72, -5), (-72, 5), (-57, -5), (-57, 5), (-40, -5), (-40, 5), (112, -6), (112, 6), (-112, -6), (-112, 6)): x, z = X(u, v); street_lamp(Frame(c, x, int(level(out(u, v))) + 1, z))
+    for u, v in ((97, -5), (97, 5), (77, -5), (77, 5), (61, -9), (61, 9), (40, -6), (40, 6), (33, -34), (43, -43), (32, -40), (44, -29), (-97, -5), (-84, -5), (-84, 5), (-72, -5), (-72, 5), (-57, -5), (-57, 5), (-40, -5), (-40, 5), (112, -6), (112, 6), (-112, -6), (-112, 6)): x, z = X(u, v); street_lamp(Frame(c, x, int(level(deep(u, v))) + 1, z))
     for a in (1, 3, 5, 7):                                     # gardens in the corners between the rows
-        for q, many in ((88, 5), (68, 4), (53, 4), (38, 3)):
+        for q, many in ((88, 5), (68, 4), (53, 4), (38, 3)) if a != 7 else ((88, 5), (68, 4)):
             for i in range(many):
-                w = a * math.pi / 4 + (i - (many - 1) / 2) * 0.13; k = q / float(out(math.cos(w), math.sin(w))); u, v = round(k * math.cos(w)), round(k * math.sin(w)); x, z = X(u, v); y = int(level(out(u, v))) + 1
+                w = a * math.pi / 4 + (i - (many - 1) / 2) * 0.13; k = q / float(out(math.cos(w), math.sin(w))); u, v = round(k * math.cos(w)), round(k * math.sin(w)); x, z = X(u, v); y = int(level(deep(u, v))) + 1
                 if c.get(x, y - 1, z).startswith("grass_block") and all(c.get(x + e, y + 2, z + g) == "air" for e in range(-3, 4) for g in range(-3, 4)): (T.pine(c, x, y, z, r) if r.random() < 0.2 else T.broad(c, x, y, z, r, 0, *(("birch_leaves", "birch_log") if r.random() < 0.3 else ())))
         w = a * math.pi / 4
-        for q in (91, 57):
+        for q in (91, 57) if a != 7 else (91,):
             k = q / float(out(math.cos(w), math.sin(w))); x, z = X(round(k * math.cos(w)), round(k * math.sin(w))); y = int(level(q)) + 1
             for e in (-1, 0, 1): c.set(x + e, y, z + 2, "spruce_stairs[facing=south]") if c.get(x + e, y, z + 2) == "air" else None
-    x, z = X(90, 3); B.cart(Frame(c, x, BASE + 1, z, 1)); x, z = X(72, -8); signpost(Frame(c, x, BASE + 1, z, TURN["e"]))
+    x, z = X(-72, 9); x, z = X(81, -8); signpost(Frame(c, x, BASE + 1, z, TURN["e"]))
+    x, z = X(46, -47); T.broad(c, x, BASE + STEP + 1, z, r, 1)                              # the market's own tree
     for v, far in ((-13, 119), (14, 121), (-19, 126), (20, 129)):                       # the great trees on both sides of the road to the gate
         x, z = X(far, v); i, k = p.ix(x, z); T.broad(c, x, int(p.h[k, i]) + 1, z, r, 1)
     p.displays += c.props
@@ -120,7 +131,7 @@ def terraces(c, r):
         low = BASE + STEP * n; reach = e + 4
         for u in range(-reach, reach + 1):
             for v in range(-reach, reach + 1):
-                d = float(out(u, v))
+                d = float(deep(u, v) if n == 0 else out(u, v))
                 if not e - 2.0 < d < e + 0.9: continue
                 x, z = MID[0] + u, MID[1] + v; edge = d > e - 0.75
                 if d >= e or edge:
@@ -128,16 +139,39 @@ def terraces(c, r):
                     c.set(x, low + STEP, z, BAND); c.set(x, low + STEP + 1, z, "sandstone_wall")
         for s in SIDES:
             if n == 1 and s in "sn": continue
-            for t in range(-STAIR - 1, STAIR + 2):
-                for i in range(-3, STEP + 1):                  # i: steps down from the top
-                    u, v = turned(s, e + 1 + i, t); x, z = MID[0] + u, MID[1] + v; y = low + STEP - max(i, 0) - (i >= 0)
-                    if i >= STEP: continue
-                    c.fill(x, y + 1, z, x, low + STEP + 6, z, "air")
-                    if i < 0: c.set(x, low + STEP, z, "stone_bricks")
-                    else:
-                        for q in range(low - 1, y + 1): c.set(x, q, z, B.pick(r, TOWN_STONE))
-                    if abs(t) > STAIR: c.set(x, y + 1, z, "sandstone_wall") if i % 7 or i < 0 else (c.set(x, y + 1, z, BAND), c.set(x, y + 2, z, "lantern[hanging=false]"))
-                    elif i >= 0: c.set(x, y + 1, z, f"sandstone_stairs[facing={ {'e': 'west', 'w': 'east', 's': 'north', 'n': 'south'}[s]}]")
+            for mid, half, edge in ((-12, 2, NOTCH[0]), (12, 2, NOTCH[0])) if (n, s) == (0, "e") else ((0, STAIR, e),): flight(c, r, s, edge, mid, half, low)
+
+
+def flight(c, r, s, e, mid, half, low):
+    for t in range(-half - 1, half + 2):
+        for i in range(-3, STEP + 1):                          # i: steps down from the top
+            u, v = turned(s, e + 1 + i, mid + t); x, z = MID[0] + u, MID[1] + v; y = low + STEP - max(i, 0) - (i >= 0)
+            if i >= STEP: continue
+            c.fill(x, y + 1, z, x, low + STEP + 6, z, "air")
+            if i < 0: c.set(x, low + STEP, z, "stone_bricks")
+            else:
+                for q in range(low - 1, y + 1): c.set(x, q, z, B.pick(r, TOWN_STONE))
+            if abs(t) > half: c.set(x, y + 1, z, "sandstone_wall") if i % 7 or i < 0 else (c.set(x, y + 1, z, BAND), c.set(x, y + 2, z, "lantern[hanging=false]"))
+            elif i >= 0: c.set(x, y + 1, z, f"sandstone_stairs[facing={ {'e': 'west', 'w': 'east', 's': 'north', 'n': 'south'}[s]}]")
+
+
+def main_street(c):
+    """Kerbs along the main street, and behind its south side the narrow back alley: it bends once and ends at a wall of brown brick, where one day the door to Rabituza opens."""
+    X, Z = MID; y = BASE + 1
+    for u in [*range(62, 76), *range(83, 97)]:
+        for v in (-3, 3): c.set(X + u, BASE, Z + v, "polished_tuff")
+    for v in range(14, 30):                                    # the side towards the hill: a house front that hides the terrace
+        for h in range(STEP):
+            post = v % 4 == 2; c.set(X + 63, y + h, Z + v, "stripped_dark_oak_log[axis=y]" if post else "dark_oak_planks" if h in (3, 7) else f"slf:oak_window_{'low' if h % 4 == 1 else 'high'}" if v % 4 == 0 and h % 4 in (1, 2) else "slf:cream_plaster" if v < 22 else "slf:grey_plaster")
+    for u in range(64, 67):
+        for h in range(9): c.set(X + u, y + h, Z + 29, "mud_bricks")
+        for v in range(14, 29): c.set(X + u, BASE, Z + v, "mud_bricks")
+    for u in range(67, 77):
+        for v in range(14, 17): c.set(X + u, BASE, Z + v, "mud_bricks")
+    for u, v in ((66, 27), (66, 26), (64, 19), (74, 16), (70, 14), (70, 15)):
+        if c.get(X + u, y, Z + v) == "air" and (u, v) != (70, 15): c.set(X + u, y, Z + v, "barrel[facing=up]")
+    for u, v, turn, h in ((65, 20, 0, 7), (65, 24, 0, 8), (72, 15, 1, 8)): W.model(Frame(c, X + u, y, Z + v, turn), 0, h, 0, "washing", 2.0)
+    for u, v in ((64, 23), (68, 14)): c.set(X + u, y + 2, Z + v, "wall_torch[facing=%s]" % ("east" if u == 64 else "south"))
 
 
 TAN = "waxed_oxidized_copper_grate"                          # tan bricks (tools/gen_town.py)

@@ -1,0 +1,1 @@
+{"textures": {"own": "slf:block/town/map_art", "particle": "slf:block/town/map_art"}, "elements": [{"from": [-4, 0.2, 0.5], "to": [20, 0.6, 15.5], "faces": {"up": {"texture": "#own", "uv": [0, 0, 16, 10]}, "north": {"texture": "#own", "uv": [0, 0, 16, 0.5]}, "south": {"texture": "#own", "uv": [0, 0, 16, 0.5]}}}]}

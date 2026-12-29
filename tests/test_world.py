@@ -121,7 +121,7 @@ class TestSecondil(unittest.TestCase):
 
     def test_from_the_forest_over_the_bridge_and_through_the_town(self):
         (sx, sz), (bx, bz) = wilds.spots(self.p.land); X, Z = D.MID; been = self.walk((sx, 91, sz)); inside = lambda x, z: D.WALL - 5 > float(D.out(x - X, z - Z))
-        for what, x, z in (("the bridge", bx, bz), ("the east gate", X + D.WALL, Z), ("the plaza", X + 54, Z), ("the castle's gate", X + 26, Z), ("the west gate", X - D.WALL, Z), ("the marsh road", X - 120, Z), ("the north street", X, Z - 80), ("the south street", X, Z + 80)): self.assertTrue(any((x + a, z + b) in been for a in (-1, 0, 1) for b in (-1, 0, 1)), f"no way to {what}")
+        for what, x, z in (("the bridge", bx, bz), ("the east gate", X + D.WALL, Z), ("the inn", X + 61, Z), ("the market square", X + 38, Z - 32), ("the back alley", X + 65, Z + 27), ("the plaza", X + 44, Z), ("the castle's gate", X + 26, Z), ("the west gate", X - D.WALL, Z), ("the marsh road", X - 120, Z), ("the north street", X, Z - 80), ("the south street", X, Z + 80)): self.assertTrue(any((x + a, z + b) in been for a in (-1, 0, 1) for b in (-1, 0, 1)), f"no way to {what}")
         for u, v, way, *_, key in D.plots(): a, b = {"s": (0, 2), "n": (0, -2), "e": (2, 0), "w": (-2, 0)}[way]; self.assertIn((X + u + a, Z + v + b), been, f"no way to the door of {key}")
         self.assertFalse(any(max(abs(x - X), abs(z - Z)) < 19 for x, z in been), "the castle is open")
         there = self.walk((sx, 91, sz), [(bx - 2, bz - 3, bx + 2, bz + 4)]); self.assertFalse(any(x < bx - 25 for x, _ in there), "a way over the gorge beside the bridge")
@@ -131,7 +131,7 @@ class TestSecondil(unittest.TestCase):
         P = D.plots(); lots = [F.footprint(u, v, way, w, d, 0) for u, v, way, w, d, *_ in P]; self.assertGreater(len(P), 60)
         for i, (a, q) in enumerate(zip(lots, P)):
             for b in lots[:i]: self.assertTrue(apart(a, b), f"{q[-1]} stands in another house")
-            far = [float(D.out(x, z)) for x in (a[0], a[2]) for z in (a[1], a[3])]; self.assertEqual(len({int(D.level(f)) for f in far}), 1, f"{q[-1]} hangs over a terrace"); self.assertLess(max(far), D.WALL - 2.4, f"{q[-1]} stands in the wall")
+            far = [float(D.deep(x, z)) for x in (a[0], a[2]) for z in (a[1], a[3])]; self.assertEqual(len({int(D.level(f)) for f in far}), 1, f"{q[-1]} hangs over a terrace"); self.assertLess(max(far), D.WALL - 2.4, f"{q[-1]} stands in the wall")
 
     def test_people_stand_on_the_ground(self):
         for who, x, y, z, _ in D.people():
