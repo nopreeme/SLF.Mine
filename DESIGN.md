@@ -201,6 +201,10 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   horse, both in armour; a canyon full of undead in violet mist, where holy water helps; it drops its great sword, the Decapitator, which does more to a neck. Ours: the
   level (42–48), the numbers, and that its charge cuts at neck height, so that ducking saves you. Until the map has the canyon it lives in the badlands
   (`tags/worldgen/biome/canyon_mobs`); a biome called `slf:canyon` gets it by itself. The canyon's other monsters, the Wyvern Zombie and the Humming Lich, are still to do.
+- **Crystal Scorpions** live on the Crystal Nest Cliff. Known from the series: giants of pure white crystal without eyes, well over level 100; hidden among the crystals, they
+  attack from ambush, in swarms, with charges, claws and sting; they drop Carapace, Pincer, Leg and Claw, and more rarely the Stinger. Ours: the numbers, how they look hidden, and that
+  the sting gets stuck in the ground. Until the map has the cliff they live on the ice spikes (`tags/worldgen/biome/crystal_mobs`); a biome called `slf:crystal_nest_cliff` gets them by
+  itself. Gilta Brille, which is made from these pieces, waits for the owner's reference library.
 - **The Solo Killer's Trophy** is won once per player. "Alone" means nobody else hit the Mud Digger and it hit nobody else;
   bystanders don't count. The title stands before the player's name.
 

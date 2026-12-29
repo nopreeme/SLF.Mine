@@ -1,4 +1,6 @@
 # As General Dullahan at a gallop, at it: one step of 0.8 blocks along the way it faces, up a block or down a slope. A wall ends the charge.
+# whoever an earlier charge has hit can be hit again (it may have died before its charge ended)
+execute if score @s slf.ride matches 29 run tag @a remove slf.gd_met
 execute positioned ^ ^ ^1.4 unless block ~ ~1.1 ~ #minecraft:replaceable run return run function slf:mob/general_dullahan/crash
 execute positioned ^ ^ ^1.4 unless block ~ ~0.1 ~ #minecraft:replaceable unless block ~ ~2.1 ~ #minecraft:replaceable run return run function slf:mob/general_dullahan/crash
 execute positioned ^ ^ ^1.4 store success score #up slf.ride unless block ~ ~0.1 ~ #minecraft:replaceable

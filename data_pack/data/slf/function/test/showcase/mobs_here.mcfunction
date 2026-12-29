@@ -68,6 +68,11 @@ execute positioned ~-18 ~ ~19 run function slf:mob/general_dullahan/spawn
 execute positioned ~-18 ~ ~19 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
 execute positioned ~-18 ~ ~19 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
 summon minecraft:text_display ~-18 ~0.35 ~17.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"General Dullahan",color:"#E6F4FF"}}
+setblock ~-14 ~-1 ~19 minecraft:sea_lantern
+execute positioned ~-14 ~ ~19 run function slf:mob/crystal_scorpion/spawn
+execute positioned ~-14 ~ ~19 as @e[tag=slf.mob,distance=..3,tag=!slf.showcase_mob] run data merge entity @s {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+execute positioned ~-14 ~ ~19 run tag @e[tag=slf.mob,distance=..3] add slf.showcase_mob
+summon minecraft:text_display ~-14 ~0.35 ~17.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Crystal Scorpion",color:"#E6F4FF"}}
 setblock ~-22 ~-1 ~23 minecraft:sea_lantern
 summon minecraft:cow ~-22 ~ ~23 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Rotation:[180f,0f],Tags:["slf.showcase_mob"],equipment:{head:{id:"minecraft:leather_helmet",count:1,components:{"minecraft:unbreakable":{}}}}}
 summon minecraft:text_display ~-22 ~0.35 ~21.4 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.4f,0.4f,0.4f]},text:{text:"Passive card: hit me",color:"#E6F4FF"}}

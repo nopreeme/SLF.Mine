@@ -1,0 +1,388 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.5
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "slf:crystal_scorpion_carapace",
+                "minecraft:item_name": {
+                  "text": "Crystal Scorpion's Carapace",
+                  "color": "#55AAFF",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "A plate of living crystal.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "Hardly anything scratches it.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  }
+                ],
+                "minecraft:tooltip_style": "slf:rare",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "crystal_scorpion_carapace",
+                    "rarity": "rare"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.35
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "slf:crystal_pincer",
+                "minecraft:item_name": {
+                  "text": "Crystal Pincer",
+                  "color": "#55AAFF",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "A Crystal Scorpion's pincer.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "It still cuts.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  }
+                ],
+                "minecraft:tooltip_style": "slf:rare",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "crystal_pincer",
+                    "rarity": "rare"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.5
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "slf:crystal_leg",
+                "minecraft:item_name": {
+                  "text": "Crystal Leg",
+                  "color": "#55AAFF",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "A leg of crystal, and yet it bends.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  }
+                ],
+                "minecraft:tooltip_style": "slf:rare",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "crystal_leg",
+                    "rarity": "rare"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.4
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "slf:crystal_claw",
+                "minecraft:item_name": {
+                  "text": "Crystal Claw",
+                  "color": "#55AAFF",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "The tip of a Crystal Scorpion's foot.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "It finds a hold on any cliff.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  }
+                ],
+                "minecraft:tooltip_style": "slf:rare",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "crystal_claw",
+                    "rarity": "rare"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.08
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "slf:crystal_scorpion_stinger",
+                "minecraft:item_name": {
+                  "text": "Crystal Scorpion's Stinger",
+                  "color": "#C86EFF",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "The point of a Crystal Scorpion's tail.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "Few hunters ever bring one home.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  }
+                ],
+                "minecraft:tooltip_style": "slf:epic",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "crystal_scorpion_stinger",
+                    "rarity": "epic"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 6,
+                "max": 10
+              }
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "slf:mahni_purse",
+                "minecraft:item_name": {
+                  "text": "Mahni Purse",
+                  "color": "#E4E8F0",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Effect:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "10 Mahni. Added to your purse",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "when you pick it up.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  }
+                ],
+                "minecraft:tooltip_style": "slf:common",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "mahni_purse",
+                    "rarity": "common"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

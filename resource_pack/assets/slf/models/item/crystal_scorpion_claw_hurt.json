@@ -1,0 +1,7 @@
+{
+ "parent": "slf:item/crystal_scorpion_claw",
+ "textures": {
+  "0": "slf:item/crystal_scorpion_hurt",
+  "particle": "slf:item/crystal_scorpion_hurt"
+ }
+}

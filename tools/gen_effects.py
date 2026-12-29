@@ -274,6 +274,9 @@ EFFECTS = {
                       ("splash_night", 0, [(0, 0, (.8, .05), 0), (1, 3, (1.7, 1.5), 6), (5, 6, (2.0, .02), 12)], 12, True), ("shock_night", 0.1, [(0, 0, .3, 0), (1, 6, 2.8, 40)], 8, True)],
     "snake_warn": warning(3.5, 18, "ooze_warn", "ooze_fill"),
     "snake_burst": burst("ooze", 3, crack=False, deep=.8) + [("puddle", 0.04, [(0, 0, .3, 0), (1, 5, 3.6, 10), (10, 100, 3.6, 35), (112, 10, .05, 40)], 122, True)],
+    # the Crystal Scorpion's sting
+    "scorpion_warn": warning(1.8, 14),
+    "scorpion_sting": [("shock_air", 0.10, [(0, 0, .4, 0), (1, 6, 3, 30)], 8, True), ("shock_air", 0.08, [(0, 0, .2, 90), (3, 6, 2.3, 60)], 11, True), ("cracks", 0.03, [(0, 0, .5, 0), (1, 2, 1.7, 0)], 50, False)],
     # Spirit Fist (tools/gen_spirit_fist.py): where a punch lands
     "fist_red": hit("fist_red", .5), "fist_black": hit("fist_black", .55), "fist_perfect": hit("fist_black", .85) + hit("fist_volt", .5, .1), "fist_crimson": hit("fist_crimson", .65),
     "fist_overstrike": hit("fist_volt", 1.3) + [("shock_volt", -.8, [(0, 0, .3, 0), (1, 7, 3.4, 40)], 9, True), ("shock_volt", -.7, [(0, 0, .2, 90), (3, 7, 2.6, 60)], 11, True), ("cracks", -.95, [(0, 0, .2, 0), (1, 3, 2, 0)], 40, False)],

@@ -181,5 +181,7 @@ scoreboard objectives add slf.call dummy
 scoreboard objectives add slf.brood dummy
 # Where General Dullahan is in its charge (mob/general_dullahan/tick)
 scoreboard objectives add slf.ride dummy
+# Which special attack a Crystal Scorpion is in (mob/crystal_scorpion/tick)
+scoreboard objectives add slf.scorp dummy
 
 tellraw @a[gamemode=creative] {"text":"[SLF] Shangri-La Frontier pack loaded.","color":"gold"}

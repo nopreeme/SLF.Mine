@@ -10,6 +10,8 @@ execute if score @s slf.sheep matches 12 run particle minecraft:block{block_stat
 execute if score @s slf.sheep matches 6 run playsound minecraft:block.gravel.break hostile @a ~ ~ ~ 1 0.7
 execute if score @s slf.sheep matches 12 run playsound minecraft:block.gravel.break hostile @a ~ ~ ~ 1 0.7
 execute unless score @s slf.sheep matches 20 run return 0
+# whoever an earlier charge has hit can be hit again (it may have died before its charge ended)
+tag @a remove slf.gs_struck
 tag @s remove slf.gs_paw
 tag @s add slf.gs_charge
 playsound minecraft:entity.goat.screaming.long_jump hostile @a ~ ~ ~ 2 0.8
