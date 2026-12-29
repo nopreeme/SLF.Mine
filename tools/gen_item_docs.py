@@ -10,6 +10,8 @@ tests/test_test_suite.py fails while ITEMS.md is out of date.
 import json, re
 from pathlib import Path
 
+import gen_armor_items
+import gen_items
 import gen_weapons
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,7 +22,7 @@ LANG = json.loads((RP / "slf" / "lang" / "en_us.json").read_text(encoding="utf-8
 OUT = ROOT / "ITEMS.md"
 
 # ------------------------------------------------------------------ names for the places an item comes from
-MOBS = {"vorpal_bunny": "Vorpal Bunny", "goblin": "Goblin", "red_hat_goblin": "Redcap Goblin", "orc": "Orc", "mud_frog": "Mud Frog",
+MOBS = {"vorpal_bunny": "Vorpal Bunny", "goblin": "Goblin", "red_hat_goblin": "Redcap Goblin", "orc": "Orc", "mud_frog": "Mud Frog", "ground_sheep": "Ground Sheep",
         "ravenous_snake": "the Ravenous Snake (area boss)", "mud_digger": "the Mud Digger (area boss)", "lycagon": "Lycagon the Nightslayer (boss)",
         "gray": "Gray Ore vein", "silver": "Silver Ore vein", "fossil": "Marshcoffin Fossil vein",
         "wethermon": "Wethermon the Tombguard (boss)", "wezaemon": "Wethermon the Tombguard (boss)",
@@ -53,18 +55,24 @@ def text_of(snbt_or_json):
     return m.group(1).replace("\\'", "'") if m else None
 
 
+LEATHER = ("leather_cap", "leather_tunic", "leather_pants", "leather_boots")      # give/armor_leather_full gives all four
+LISTED = {**gen_weapons.WEAPONS, **gen_armor_items.ARMOR, **gen_items.ITEMS}
+KIND = {"material": "Materials and trophies", "trophy": "Materials and trophies", "quest": "Quest items", "food": "Consumables", "book": "Skill books", "currency": "Currency", "ranged": "Weapons"}
+
+
 def parse_give(line):
     """{base, key, name, lore, enchantments, attributes, extras} from one '/give @s item[components] n' line."""
     m = re.match(r"give @s (?:minecraft:)?([a-z_]+)(?:\[(.*)\])?(?:\s+\d+)?$", line.strip())
     if not m: return None
-    base, comps = m.group(1), m.group(2) or ""
+    base, comps = m.group(1), m.group(2) or ""; ours = re.search(r'slf:\{(?:weapon|armor|item):"([a-z0-9_]+)"', comps)
     it = {"base": base, "key": None, "name": None, "lore": [], "enchantments": {}, "attributes": [], "extras": []}
     k = re.search(r'custom_model_data=\{strings:\["([^"]+)"\]\}', comps) or re.search(r'item_model="([^"]+)"', comps)
     if k: it["key"] = k.group(1)
     n = re.search(r'item_name=(\{[^}]*\}|"[^"]*")', comps)
-    if n: it["name"] = text_of(n.group(1)) if n.group(1).startswith("{") else n.group(1).strip('"')
+    if n: it["name"] = (text_of(n.group(1)) or "").replace('\\"', '"') or None if n.group(1).startswith("{") else n.group(1).strip('"')
     lore = re.search(r"lore=\[(.*?)\](?:,minecraft:|,[a-z_]+=|$)", comps)
-    if lore: it["lore"] = [t.replace("\\'", "'") for t in re.findall(r'text:"((?:[^"\\]|\\.)*)"', lore.group(1)) if t not in gen_weapons.BADGE.values()]
+    if lore: it["lore"] = [t.replace("\\'", "'") for t in re.findall(r'text:"((?:[^"\\]|\\.)*)"', lore.group(1))]
+    if ours: w = LISTED[ours[1]]; it["name"] = w["name"]; it["lore"] = [*w.get("lore", ()), *w.get("effect", ())]      # not the numbers: they have a column
     for e, lv in re.findall(r'"minecraft:([a-z_]+)":(\d+)', (re.search(r"enchantments=\{([^}]*)\}", comps) or [None, ""])[1] if re.search(r"enchantments=\{", comps) else ""):
         it["enchantments"][e] = int(lv)
     for typ, amt, slot in re.findall(r'type:"minecraft:([a-z_]+)",id:"[^"]+",amount:(-?[\d.]+),operation:"[a-z_]+",slot:"([a-z]+)"', comps):
@@ -145,12 +153,15 @@ def chance_in(loot, key):
 FOUND = {"tomic_journal": "Found at Tomic's dig site (The Missing Miner)", "sigil_banner": "Left at the Redcap camp (Red Hoods in the Reeds)"}
 
 
-SHOP = {"lysa": "Lysa (florist)", "bartender": "the Bartender", "garren": "Garren (armour shop)", "forgemaster": "Secondil's forgemaster"}
+SHOP = {"lysa": "Lysa (florist)", "bartender": "the Bartender", "garren": "Garren (armour shop)", "forgemaster": "Secondil's forgemaster", "bilac": "Bilac (Rabituza)"}
 SHOP_ITEMS = {str(i["id"]): (SHOP[s.get("at", k)], i) for k, s in json.loads((ROOT / "tools" / "shops.json").read_text(encoding="utf-8"))["shops"].items() for i in s["items"]}
 
 
 def in_words(needs):
-    names = {"gray_ore": ("Gray Ore", "Gray Ore"), "silver_ore": ("Silver Ore", "Silver Ore"), "marshcoffin_fossil": ("Marshcoffin Fossil", "Marshcoffin Fossils")}
+    names = {"gray_ore": ("Gray Ore", "Gray Ore"), "silver_ore": ("Silver Ore", "Silver Ore"), "marshcoffin_fossil": ("Marshcoffin Fossil", "Marshcoffin Fossils"),
+             "stone": ("Stone", "Stone"), "mud_frog_skin": ("Mud Frog Skin", "Mud Frog Skins"), "rabbit_neckband": ("Rabbit Neckband", "Rabbit Neckbands"),
+             "marsh_dagger@3": ("Marsh Dagger (Version 3)", "Marsh Daggers (Version 3)"), **{g: (gen_items.ITEMS[g]["name"], {"python_white_hair": "Python White Hair", "mud_digger_tooth": "Mud Digger Teeth"}.get(g, gen_items.ITEMS[g]["name"] + "s")) for g in needs
+             if g in ("mud_digger_tooth", "digger_hide", "ravenous_fang", "python_white_hair", "lycagons_fang", "flamehair_fin", "mirror_bone")}}
     return ", ".join(f"{n} {names[g][n > 1]}" for g, n in needs.items())
 
 
@@ -165,7 +176,7 @@ def sources(item, give=None):
     for f in sorted(DP.rglob("*")):
         if not f.is_file() or "give" in f.parts or "test" in f.parts: continue
         text = f.read_text(encoding="utf-8", errors="replace")
-        calls = give is not None and re.search(rf"function slf:give/{give}\b", text)
+        calls = give is not None and re.search(rf"function slf:give/{'(?:armor_leather_full|' + give + ')' if give in LEATHER else give}\b", text)
         if key and key not in text and not calls: continue
         if names and not any(n in text for n in names) and not calls: continue
         rel = f.relative_to(DP).as_posix(); stem = f.stem
@@ -193,11 +204,9 @@ def sources(item, give=None):
             who = "to one of the participants" if "slf.spoils_pick" in line else "everyone in the fight"
             out.append(f"Drop: {MOBS.get(f.parent.name, f.parent.name)} ({who})")
         elif rel == "function/mob/boss/mud_digger/solo.mcfunction": out.append("Beat the Mud Digger alone (once per player)")
+        elif rel.startswith("function/class/grant/"): out.append(f"Starting gear: {stem.replace('_', ' ').title()}")
         elif rel.startswith("function/mob/body/"): out.append(f"Carried by {MOBS[{'redcap': 'red_hat_goblin'}.get(stem, stem)]}")
         elif rel.startswith("function/mob/"): out.append(f"Carried by {MOBS.get(f.parent.name, f.parent.name.replace('_', ' '))}")
-        elif rel.startswith("advancement/"):
-            title = LANG.get(f"advancements.slf.{stem}.title")
-            if title: out.append(f"Advancement: {title}")
         elif rel.startswith("function/skills/learn/"): out.append("Teaches its skill when picked up")
         elif rel.startswith("function/quest/garren/"): out.append(f"Used in {QUESTS.get(stem, stem)}")
     if item["key"] in ("slf.mud_frog_skin",): out.append("Used in Splitblade Set (Garren)")
@@ -208,6 +217,7 @@ def sources(item, give=None):
 # ------------------------------------------------------------------ categories and stats
 def section(item, srcs, stem=None):
     if stem in gen_weapons.WEAPONS: return "Weapons"
+    if stem in gen_items.ITEMS: return KIND[gen_items.ITEMS[stem]["kind"]]
     b, k = item["base"], item["key"] or ""
     if k == "slf:mahni_purse": return "Currency"
     if b == "enchanted_book" or "skill" in k: return "Skill books"
@@ -234,7 +244,7 @@ def row(item, srcs, command, rp_root=RP, stem=None):
     img = f'<img src="{icon.relative_to(ROOT).as_posix()}" width="32" alt="">' if icon else ""
     name = item["name"] or item["key"] or item["base"]
     mark = " \\*" if stem in ORIGINAL else ""
-    rarity = f"**{gen_weapons.RARITIES[gen_weapons.WEAPONS[stem]['rarity']]['name']}**" if stem in gen_weapons.WEAPONS else ""
+    rarity = f"**{gen_weapons.RARITIES[LISTED[stem]['rarity']]['name']}**" if stem in LISTED else ""
     desc = " / ".join(item["lore"] + ([f"*{EVOLVES[stem]}*"] if stem in EVOLVES else []))
     where = "<br>".join(srcs) if srcs else "*Not obtainable in survival yet* (give command only)"
     return f"| {img} | **{name}**{mark} | {item['base'].replace('_', ' ')} | {', '.join(x for x in (rarity, stats(item)) if x) or '-'} | {desc or '-'} | {where} | `{command}` |"
@@ -259,14 +269,14 @@ def main():
     header = "| | Item | Base | Stats | Description | Where it comes from | Give command |\n|---|---|---|---|---|---|---|"
     out = ["# SLF items", "",
            f"Every item in the pack: {count}. Generated by `tools/gen_item_docs.py` from the pack itself - don't edit this",
-           "file by hand; re-run the tool after changing an item. Weapons are listed by rarity; their numbers are in `tools/weapons.json`.", "",
+           "file by hand; re-run the tool after changing an item. Weapons and armour are listed by rarity; their numbers are in `tools/weapons.json` and `tools/armor.json`, everything else is in `tools/items.json`.", "",
            "*Give commands* need OP. `/function slf:test/menu` has kits with most of them. *Stats* show weapon damage and attack speed",
            "the way the game's tooltip does, plus enchantments and other modifiers. Items without a custom icon use the vanilla",
            "item's look.", "",
            f"**{unobtainable} items are not obtainable in survival yet**: they exist in the packs but no monster, quest or shop gives",
            "them. They're marked in the tables below.", "",
            "\\* the project's own: not from Shangri-La Frontier (quest rewards, shop goods and gear made for this pack).", ""]
-    order = {n: list(gen_weapons.RARITIES).index(w["rarity"]) for n, w in gen_weapons.WEAPONS.items()}
+    order = {n: list(gen_weapons.RARITIES).index(w["rarity"]) for n, w in LISTED.items()}
     for s in SECTIONS:
         if not groups[s]: continue
         out += [f"## {s} ({len(groups[s])})", "", header] + [r for _, r, _ in sorted(groups[s], key=lambda x: (order.get(x[2], 0), x[0].lower()))] + [""]

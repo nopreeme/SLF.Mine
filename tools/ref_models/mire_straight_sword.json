@@ -1,0 +1,23 @@
+{
+ "name": "mire_straight_sword",
+ "source": "No art of it exists, only its name in the weapon shop's stock (anime, episode 2). The project's own design: gray iron, clean at the tip, caked in dried marsh mud below; the grip is wound with reeds.",
+ "first": 0.58,
+ "grip": [0, 40],
+ "palettes": {"mud": ["#2b1d2b", "#4b3437", "#704f42", "#987350", "#c39f6c"], "reed": ["#2c302b", "#4c5030", "#76773a", "#a8a04e", "#dacf7c"], "iron": "@iron"},
+ "parts": [
+  {"name": "grip", "pal": "reed", "poly": [[-1.5, 34], [1.5, 34], [1.5, 45], [-1.5, 45]], "depth": {"type": "round", "d": 1.5, "axis": [[0, 34], [0, 45]]}, "paint": "shade", "base": 0.62},
+  {"name": "blade", "pal": "iron", "poly": [[0, 0], [2, 3.4], [3.4, 6], [3.4, 33], [-3.4, 33], [-3.4, 6], [-2, 3.4]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.25, "width": 2}, "paint": "shade", "base": 0.74, "light": 0.6, "thin": 0.35},
+  {"name": "cake", "pal": "mud", "poly": [[-3.6, 13], [-2, 14.6], [-1.2, 19], [0.2, 20.4], [1.2, 17], [2.4, 16.4], [3.8, 19], [3.8, 24], [5, 26.4], [4.2, 29], [5, 33], [-5, 33], [-4.2, 29.6], [-5, 26], [-3.9, 22]], "depth": {"type": "bevel", "lo": 1, "hi": 1.75, "width": 1.5}, "paint": "shade", "base": 0.58, "light": 0.7},
+  {"name": "guard", "pal": "mud", "poly": [[-7.4, 32], [-5.6, 30.6], [-3, 31.6], [3, 31.6], [5.4, 30.4], [7.4, 31.8], [7.6, 34], [5.2, 36], [2, 35.4], [-2, 35.6], [-5.4, 36], [-7.8, 34]], "depth": {"type": "flat", "d": 2.25}, "paint": "shade", "base": 0.52},
+  {"name": "knot", "pal": "reed", "poly": [[-2, 43.6], [2, 43.6], [2.2, 46], [0, 47.6], [-2.2, 46]], "depth": {"type": "flat", "d": 1.9}, "paint": "shade", "base": 0.6},
+  {"name": "tail", "pal": "reed", "poly": [[1, 46.4], [3, 48], [4.2, 51], [2.4, 49.8], [0.2, 47.4]], "depth": {"type": "flat", "d": 0.5}, "paint": "shade", "base": 0.66, "thin": 0.3}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "reed", "every": 3, "slant": 0.5}
+ ],
+ "strokes": [
+  {"pts": [[0, 5], [0, 20]], "pal": "iron", "shade": 1, "w": 0.5, "on": ["blade"]},
+  {"pts": [[-2.6, 23], [-0.6, 25.6], [0.4, 29.6]], "pal": "mud", "shade": 0, "w": 0.45, "on": ["cake"]},
+  {"pts": [[-5.4, 32.2], [-2.4, 33]], "pal": "mud", "shade": 4, "w": 0.45, "on": ["guard"]}
+ ]
+}

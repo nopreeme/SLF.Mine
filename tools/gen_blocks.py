@@ -22,6 +22,7 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent; ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 import block_art  # noqa: E402
+import gen_items  # noqa: E402
 from png_out import save_png  # noqa: E402
 
 A = ROOT / "resource_pack" / "assets"; D = ROOT / "data_pack" / "data"; FN = D / "slf" / "function" / "block"
@@ -57,7 +58,9 @@ def ours(kind): return [b for b in BLOCKS if (b in STEMS) == (kind == STEM)]    
 def block(name, odd): return f"minecraft:{STEM if name in STEMS else TYPES[odd]}[{','.join(f'{k}={v}' for k, v in STATE[name].items())}]"
 def write(path, text): path.parent.mkdir(parents=True, exist_ok=True); path.write_text(text, encoding="utf-8", newline="\n")
 def dump(path, obj): write(path, json.dumps(obj) + "\n")
-def components(b): return {"minecraft:item_name": {"text": BLOCKS[b][0], "color": "white"}, "minecraft:item_model": f"slf:block/{b}", "minecraft:block_state": {"type": "double"}, "minecraft:custom_data": {"slf_block": b}}
+def components(b):
+    look = {"minecraft:item_model": f"slf:block/{b}", "minecraft:block_state": {"type": "double"}}
+    return gen_items.dress({"name": BLOCKS[b][0], "rarity": "common", "lore": ["A building block."]}, more=look, slf_block=b, slf={"block": b, "rarity": "common"})
 
 
 def art():

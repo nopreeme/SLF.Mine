@@ -16,6 +16,7 @@ from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent; ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
+import gen_items  # noqa: E402
 import ore_art  # noqa: E402
 from png_out import save_png  # noqa: E402
 
@@ -30,13 +31,8 @@ VEINS = {
     "silver": ("Silver Ore vein", 20, IRON, [("silver_ore", {1: 3, 2: 2}), ("stone", {1: 2, 2: 1})]),
     "fossil": ("Marshcoffin Fossil", 30, IRON, [("marshcoffin_fossil", {1: 1}), ("stone", {1: 1, 2: 1})]),
 }
-# id: base item (what it counts as in recipes and in the furnace), name, colour, texture, what it says. All four are what the series has there.
-ITEMS = {
-    "gray_ore": ("minecraft:raw_iron", "Gray Ore", "aqua", "gray_ore", "Has no special characteristics, but can be put to various uses."),
-    "stone": ("minecraft:cobblestone", "Stone", "aqua", "stone_lump", "A completely unremarkable piece of rock."),
-    "silver_ore": ("minecraft:paper", "Silver Ore", "aqua", "silver_ore", "A silvery iron ore. Gear made with it resists magic."),
-    "marshcoffin_fossil": ("minecraft:paper", "Marshcoffin Fossil", "aqua", "marshcoffin_fossil", "Once part of some monster, long ago. Marsh Daggers are made from it."),
-}
+# what they drop: id in tools/items.json (its text is what the series says there) -> texture
+ITEMS = {"gray_ore": "gray_ore", "stone": "stone_lump", "silver_ore": "silver_ore", "marshcoffin_fossil": "marshcoffin_fossil"}
 FASTER = 0.375                                            # reinforced deepslate takes 13.75 s with an iron pickaxe; next to a vein, 10
 
 
@@ -52,7 +48,7 @@ def entity(kind): return (f'{{Tags:["slf.vein","slf.vein_{kind}","slf.vein_full"
 
 def art():
     for name, im in ore_art.pictures().items(): save_png(im, RP / "slf" / "textures" / f"{name}.png")
-    for name, (_, _, _, tex, _) in ITEMS.items():
+    for tex in ITEMS.values():
         dump(RP / "slf" / "models" / "item" / f"{tex}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"slf:item/{tex}"}})
         dump(RP / "slf" / "items" / f"{tex}.json", {"model": {"type": "minecraft:model", "model": f"slf:item/{tex}"}})
     for kind in VEINS:
@@ -65,11 +61,9 @@ def art():
 
 def data():
     dump(DP / "minecraft" / "tags" / "block" / "mineable" / "pickaxe.json", {"values": [BLOCK]})
-    comp = lambda i: {"minecraft:item_name": {"text": ITEMS[i][1], "color": ITEMS[i][2]}, "minecraft:item_model": f"slf:{ITEMS[i][3]}", "minecraft:lore": [{"text": ITEMS[i][4], "color": "gray", "italic": True}]}
-    for i, (base, *_r) in ITEMS.items(): write(DP / "slf" / "function" / "give" / f"{i}.mcfunction", f"give @s {base}[{','.join(f'{k}={json.dumps(v)}' for k, v in comp(i).items())}] 1\n")
     for kind, (_, _, _, drops) in VEINS.items():
-        dump(DP / "slf" / "loot_table" / "ore" / f"{kind}.json", {"pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": ITEMS[i][0], "weight": w, "functions": [
-            {"function": "minecraft:set_components", "components": comp(i)}, {"function": "minecraft:set_count", "count": n}]} for n, w in many.items()]} for i, many in drops]})
+        dump(DP / "slf" / "loot_table" / "ore" / f"{kind}.json", {"pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"minecraft:{gen_items.ITEMS[i]['base']}", "weight": w, "functions": [
+            {"function": "minecraft:set_components", "components": gen_items.components(i)}, {"function": "minecraft:set_count", "count": n}]} for n, w in many.items()]} for i, many in drops]})
     at = "~ ~-1 ~"                                        # from the entity to its block
     fn("load", "scoreboard objectives add slf.vein_use minecraft.mined:minecraft.reinforced_deepslate", "scoreboard objectives add slf.vein_at dummy", "scoreboard objectives add slf.vein_grow dummy")
     fn("tick", "# Every tick.", "execute as @a[scores={slf.vein_use=1..}] at @s run function slf:ore/mined", "scoreboard players add #vein slf.timer 1", "execute if score #vein slf.timer matches 20.. run function slf:ore/second")

@@ -137,11 +137,13 @@ class Game:
             shutil.copytree(os.environ["SLF_WORLD"], SRV / "world", ignore=shutil.ignore_patterns("session.lock", "datapacks", "resourcepacks"))
         self._copy_packs()
         log = open(SRV / "run.log", "w")
-        subprocess.Popen([JAVA, "-Xmx3G", "-jar", "server.jar", "nogui"], cwd=SRV, stdin=subprocess.DEVNULL,
+        server = subprocess.Popen([JAVA, "-Xmx3G", "-jar", "server.jar", "nogui"], cwd=SRV, stdin=subprocess.DEVNULL,
                          stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         for _ in range(360):
             if "RCON running on" in (SRV / "run.log").read_text(errors="replace"):
                 break
+            if server.poll() is not None:
+                raise SystemExit(f"the server stopped by itself: see {SRV / 'run.log'}")
             time.sleep(0.5)
         else:
             raise SystemExit(f"server did not start: see {SRV / 'run.log'}")

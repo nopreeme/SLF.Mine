@@ -16,11 +16,13 @@ Usage:
 
 import json
 import re
+import sys
 import unittest
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(ROOT / "tools")); import gen_armor_items, gen_items, gen_weapons  # noqa: E402
 DATA = ROOT / "data_pack/data/slf/function"
 SETUP_F = DATA / "setup.mcfunction"
 TICK_F = DATA / "skills/tick.mcfunction"
@@ -430,6 +432,85 @@ class TestGiveFunctions(unittest.TestCase):
                 self.assertIn('strings:["slf.', text,
                               f"{f.name}: custom_model_data should use strings array format "
                               f"(e.g. strings:[\"slf.item_name\"])")
+
+
+class TestWeaponTooltips(unittest.TestCase):
+    """The game's own damage and speed lines are hidden, so ours have to be right."""
+    def test_the_tooltip_says_the_real_numbers(self):
+        for name, w in gen_weapons.WEAPONS.items():
+            text = _read(DATA / "give" / f"{name}.mcfunction"); self.assertIn('hidden_components:["minecraft:attribute_modifiers"', text, name)
+            self.assertIn(f'Durability: ",color:"#AAAAAA"}},{{text:"{re.search(r"max_damage=([0-9]+)", text)[1]}"', text, name)
+            if w["base"] == "shield": self.assertNotIn("attribute_modifiers=", text, name); continue
+            real = {k: float(v) for k, v in re.findall(r'base_attack_(damage|speed)",amount:(-?[0-9.]+)', text)}
+            said = {k.lower(): float(v) for k, v in re.findall(r'(Damage|Speed): ",color:"#AAAAAA"},{text:"\+?([0-9.]+)"', text)}
+            self.assertAlmostEqual(said["damage"], real["damage"] + 1, msg=name); self.assertAlmostEqual(said["speed"], real["speed"] + 4, places=2, msg=name)
+
+    def test_armour_says_the_real_numbers(self):
+        kinds = {"armor": "Armour", "armor_toughness": "Toughness", "knockback_resistance": "Knockback resistance", "max_health": "Health"}
+        for name, a in gen_armor_items.ARMOR.items():
+            text = _read(DATA / "give" / f"{name}.mcfunction"); self.assertIn('hidden_components:["minecraft:attribute_modifiers"', text, name); self.assertIn(a["rarity"], gen_weapons.RARITIES, name)
+            real = {kinds[k]: float(v) for k, v in re.findall(r'type:"minecraft:([a-z_]+)",id:"[a-z_:.]+",amount:([0-9.]+)', text)}
+            said = {k: float(v) / (100 if p else 1) for k, v, p in re.findall(r'(Armour|Toughness|Knockback resistance|Health): ",color:"#AAAAAA"},{text:"\+([0-9.]+)(%?)"', text)}
+            self.assertEqual(said, real, name); self.assertTrue(real, name)
+
+    def test_rarer_armour_protects_better(self):
+        """For each part of the body, the best plain piece is no better than the worst Rare one, and so on: armour, then toughness."""
+        order = list(gen_weapons.RARITIES); worth = lambda a: (a["armor"], a.get("toughness", 0), a["wear"])
+        for part in gen_armor_items.SLOTS:
+            metal = [a for a in gen_armor_items.ARMOR.values() if a["base"].endswith(part) and a["base"].startswith(("iron", "chainmail", "diamond", "netherite"))]
+            for a in metal:
+                for b in metal:
+                    if order.index(a["rarity"]) > order.index(b["rarity"]): self.assertGreater(worth(a), worth(b), f"{a['name']} and {b['name']}")
+
+    def test_nothing_is_handed_out_with_the_games_own_tooltip(self):
+        """Players get items only through slf:give and the other generated functions, each with our frame, badge and text."""
+        for f in sorted(DATA.rglob("*.mcfunction")):
+            for line in re.findall(r"^\$?(?:execute .* run )?give @s .*", _read(f), re.M): self.assertRegex(line, r'minecraft:tooltip_style="slf:[a-z]+"', f"{f}: call slf:give/<item> (tools/items.json)")
+        for f in (*sorted((ROOT / "data_pack/data/slf/recipe").rglob("*.json")), *sorted((ROOT / "data_pack/data/slf/loot_table").rglob("*.json")), *sorted((ROOT / "data_pack/data/minecraft/loot_table").rglob("*.json"))):
+            for c in self.named(json.loads(_read(f))): self.assertIn("minecraft:tooltip_style", c, f); self.assertIn("minecraft:lore", c, f)
+
+    def named(self, o):
+        """The components of every item in it that has a name of ours."""
+        if isinstance(o, dict):
+            if "minecraft:item_name" in o: yield o
+            for v in o.values(): yield from self.named(v)
+        elif isinstance(o, list):
+            for v in o: yield from self.named(v)
+
+    def test_drops_are_the_same_items(self):
+        """A stack only takes items that are equal in everything: what a monster leaves and what slf:give hands out."""
+        seen = set()
+        for f in (*(ROOT / "data_pack/data/slf/loot_table").rglob("*.json"), *(ROOT / "data_pack/data/minecraft/loot_table").rglob("*.json")):
+            for c in self.named(json.loads(_read(f))):
+                if name := c.get("minecraft:custom_data", {}).get("slf", {}).get("item"): seen.add(name); self.assertEqual(c, gen_items.components(name), f"{f}: run gen_items.py")
+        self.assertGreaterEqual(len(seen), 14)
+
+    def test_every_item_says_something(self):
+        for name, i in gen_items.ITEMS.items():
+            if i["base"] in ("potion", "written_book"): self.assertEqual(gen_items.components(name)["minecraft:custom_name"]["text"], i["name"], "the game writes its own name otherwise")
+            self.assertIn(i["rarity"], gen_weapons.RARITIES, name); self.assertTrue(i.get("lore") or i.get("effect"), name)
+            for t in i.get("lore", []) + i.get("effect", []): self.assertLessEqual(len(t), 44, f"{name}: split {t!r}")
+
+    def test_a_dropped_weapon_says_the_same(self):
+        entries = [e for f in (ROOT / "data_pack/data/slf/loot_table").rglob("*.json") for p in json.loads(_read(f)).get("pools", []) for e in p["entries"]]
+        weapons = [c for e in entries for f in e.get("functions", ()) for c in [f.get("components", {})] if "weapon" in c.get("minecraft:custom_data", {}).get("slf", {})]
+        self.assertGreaterEqual(len(weapons), 3)
+        for c in weapons: self.assertEqual(c["minecraft:lore"], gen_weapons.tooltip(c["minecraft:custom_data"]["slf"]["weapon"]))
+
+    def test_a_raised_weapon_says_its_new_numbers(self):
+        for version in (2, 3):
+            lines = [l for l in _read(DATA / "shop" / "raise" / f"{version}.mcfunction").splitlines() if "item modify" in l]; self.assertGreater(len(lines), 10)
+            for l in lines:
+                name = re.search(r'weapon:"([a-z0-9_]+)"', l)[1]; self.assertIn(f'text:"+{gen_weapons.WEAPONS[name]["damage"] + version - 1:g}"', l, name)
+                self.assertIn(f'text:"{re.search(r"max_damage.:([0-9]+)", l)[1]}"', l, name)
+
+
+class TestEnchantments(unittest.TestCase):
+    def test_a_tag_is_never_in_a_list_of_items(self):
+        """The game takes one tag or a list of items. A tag in the list stops the whole server from starting."""
+        for f in (ROOT / "data_pack/data/slf/enchantment").glob("*.json"):
+            items = json.loads(_read(f))["supported_items"]
+            if isinstance(items, list): self.assertFalse([i for i in items if i.startswith("#")], f.name)
 
 
 class TestDiremarsh(unittest.TestCase):

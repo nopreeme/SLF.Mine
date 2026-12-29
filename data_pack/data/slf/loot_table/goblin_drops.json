@@ -34,9 +34,77 @@
                     "italic": false
                   },
                   {
+                    "text": ""
+                  },
+                  {
+                    "text": "",
+                    "italic": false,
+                    "extra": [
+                      {
+                        "text": "",
+                        "font": "slf:rarity",
+                        "color": "white"
+                      },
+                      {
+                        "text": " Damage: ",
+                        "color": "#AAAAAA"
+                      },
+                      {
+                        "text": "+7",
+                        "color": "#FF5555"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "",
+                    "italic": false,
+                    "extra": [
+                      {
+                        "text": "",
+                        "font": "slf:rarity",
+                        "color": "white"
+                      },
+                      {
+                        "text": " Speed: ",
+                        "color": "#AAAAAA"
+                      },
+                      {
+                        "text": "0.9",
+                        "color": "#FFFF55"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "",
+                    "italic": false,
+                    "extra": [
+                      {
+                        "text": "",
+                        "font": "slf:rarity",
+                        "color": "white"
+                      },
+                      {
+                        "text": " Durability: ",
+                        "color": "#AAAAAA"
+                      },
+                      {
+                        "text": "131",
+                        "color": "#C8CDDC"
+                      }
+                    ]
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
                     "text": "A crude stone axe lashed to a stick. Every goblin carries one.",
-                    "color": "gray",
-                    "italic": true
+                    "color": "#AAAAAA",
+                    "italic": false
                   }
                 ],
                 "minecraft:tooltip_style": "slf:common",
@@ -57,6 +125,11 @@
                   }
                 ],
                 "minecraft:max_damage": 131,
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:attribute_modifiers"
+                  ]
+                },
                 "minecraft:custom_data": {
                   "slf": {
                     "weapon": "goblin_hand_axe",
@@ -113,16 +186,42 @@
                 "minecraft:item_model": "slf:mahni_purse",
                 "minecraft:item_name": {
                   "text": "Mahni Purse",
-                  "color": "gold",
+                  "color": "#E4E8F0",
                   "italic": false
                 },
                 "minecraft:lore": [
                   {
-                    "text": "10 Mahni. Added to your purse when you pick it up.",
-                    "color": "gray",
-                    "italic": true
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Effect:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "10 Mahni. Added to your purse",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "when you pick it up.",
+                    "color": "#AAAAAA",
+                    "italic": false
                   }
-                ]
+                ],
+                "minecraft:tooltip_style": "slf:common",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "mahni_purse",
+                    "rarity": "common"
+                  }
+                }
               }
             }
           ]
@@ -135,6 +234,151 @@
         {
           "condition": "minecraft:random_chance",
           "chance": 0.3
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.05
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_sword",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "slf.rust_saber"
+                  ]
+                },
+                "minecraft:item_name": {
+                  "text": "Rust Saber",
+                  "color": "#E4E8F0",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "",
+                    "italic": false,
+                    "extra": [
+                      {
+                        "text": "",
+                        "font": "slf:rarity",
+                        "color": "white"
+                      },
+                      {
+                        "text": " Damage: ",
+                        "color": "#AAAAAA"
+                      },
+                      {
+                        "text": "+5",
+                        "color": "#FF5555"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "",
+                    "italic": false,
+                    "extra": [
+                      {
+                        "text": "",
+                        "font": "slf:rarity",
+                        "color": "white"
+                      },
+                      {
+                        "text": " Speed: ",
+                        "color": "#AAAAAA"
+                      },
+                      {
+                        "text": "1.8",
+                        "color": "#FFFF55"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "",
+                    "italic": false,
+                    "extra": [
+                      {
+                        "text": "",
+                        "font": "slf:rarity",
+                        "color": "white"
+                      },
+                      {
+                        "text": " Durability: ",
+                        "color": "#AAAAAA"
+                      },
+                      {
+                        "text": "180",
+                        "color": "#C8CDDC"
+                      }
+                    ]
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "A worn blade from the early days of Sunraku's journey.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  }
+                ],
+                "minecraft:tooltip_style": "slf:common",
+                "minecraft:attribute_modifiers": [
+                  {
+                    "type": "minecraft:attack_damage",
+                    "id": "minecraft:base_attack_damage",
+                    "amount": 4,
+                    "operation": "add_value",
+                    "slot": "mainhand"
+                  },
+                  {
+                    "type": "minecraft:attack_speed",
+                    "id": "minecraft:base_attack_speed",
+                    "amount": -2.2,
+                    "operation": "add_value",
+                    "slot": "mainhand"
+                  }
+                ],
+                "minecraft:max_damage": 180,
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:attribute_modifiers"
+                  ]
+                },
+                "minecraft:custom_data": {
+                  "slf": {
+                    "weapon": "rust_saber",
+                    "rarity": "common"
+                  }
+                }
+              }
+            }
+          ]
         }
       ]
     }

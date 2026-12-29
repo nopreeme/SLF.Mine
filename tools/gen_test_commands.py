@@ -23,13 +23,14 @@ NAMES = {
     "skill_book_slash": "Skill Book: Slash", "skill_book_thrust": "Skill Book: Thrust", "skill_book_void_lance": "Skill Book: Void Lance",
     "mercenary_twin_blades_v1": "Mercenary Twinblades",
 }
-import gen_weapons
-KITS = {"weapons": ("common", "uncommon", "rare"), "great_weapons": ("epic", "legendary", "unique")}      # by rarity: together they need more room than an inventory has
-GROUPS = [  # kit name, label, colour, which items (by base item)
-    ("weapons", "Weapons", "red", KITS["weapons"]), ("great_weapons", "Epic weapons", "light_purple", KITS["great_weapons"]),
-    ("armor", "Armor", "aqua", lambda base, n: base.split("_")[-1] in ("helmet", "chestplate", "leggings", "boots")),
-    ("skill_books", "Skill books", "light_purple", lambda base, n: base == "enchanted_book"),
-    ("materials", "Materials & tomes", "gold", lambda base, n: base == "book"),
+import gen_armor_items, gen_items, gen_weapons
+NAMES.update({n: d["name"] for l in (gen_weapons.WEAPONS, gen_armor_items.ARMOR, gen_items.ITEMS) for n, d in l.items()})
+KITS = {"weapons": ("common", "uncommon"), "great_weapons": ("rare", "epic", "legendary", "unique")}      # by rarity: together they need more room than an inventory has
+GROUPS = [  # kit name, label, colour, which items: weapons of these rarities, all armor, or these kinds of tools/items.json
+    ("weapons", "Weapons", "red", KITS["weapons"]), ("great_weapons", "Rare weapons", "light_purple", KITS["great_weapons"]),
+    ("armor", "Armor", "aqua", None),
+    ("skill_books", "Skill books", "light_purple", {"book"}),
+    ("materials", "Materials & trophies", "gold", {"material", "trophy"}), ("supplies", "Food & quest items", "green", {"food", "ranged", "quest"}),
 ]
 
 def J(o): return json.dumps(o, ensure_ascii=False, separators=(",", ":"))
@@ -134,15 +135,15 @@ def main():
         write(f"give/{n}.mcfunction", [GENERATED, f"give @s minecraft:{base}[" + ",".join(f"{k}={snbt(v)}" for k, v in comps.items()) + "] 1"]); made += 1
     kits = {}
     for key, label, color, pick in GROUPS:
-        names = [n for r in pick for n, w in gen_weapons.WEAPONS.items() if w["rarity"] == r] if isinstance(pick, tuple) else [n for base, n in all_items if pick(base, n)]; kits[key] = (label, color, names)
-        size = sum(gen_weapons.WEAPONS.get(n, {}).get("count", 1) for n in names); assert size <= 36, f"kit {key} has {size} items, more than an inventory holds"
+        names = [n for r in pick for n, w in gen_weapons.WEAPONS.items() if w["rarity"] == r] if isinstance(pick, tuple) else [n for n, i in gen_items.ITEMS.items() if i["kind"] in pick and "function" not in i] if pick else list(gen_armor_items.ARMOR); kits[key] = (label, color, names)
+        size = sum(gen_weapons.WEAPONS.get(n, {}).get("count", 1) for n in names); assert size <= 34, f"kit {key} has {size} items, more than an inventory holds besides the crystal and the journal"
         consumed = [n for n in names if consumed_on_pickup(n)]
-        note = (["tellraw @s " + J(["", T("[SLF Test] ", "gold"), T(", ".join(lang.get(f"item.slf.{n}", NAMES.get(n, title(n))) for n in consumed) +
+        note = (["tellraw @s " + J(["", T("[SLF Test] ", "gold"), T(", ".join(NAMES.get(n, title(n)) for n in consumed) +
                  " teach their skill and are used up the first time you pick them up; later kits keep them.", "gray")])] if consumed else [])
         write(f"test/kit/{key}.mcfunction", [GENERATED, f"# {label}: {len(names)} items"] + [f"function slf:give/{n}" for n in names] +
               ["tellraw @s " + J(["", T("[SLF Test] ", "gold"), T(f"Gave {len(names)} {label.lower()}.", "yellow")])] + note)
     grouped = {n for _, _, ns in kits.values() for n in ns}
-    assert grouped - gen_weapons.WEAPONS.keys() == {n for _, n in all_items} - gen_weapons.WEAPONS.keys(), f"items in no kit: {sorted({n for _, n in all_items} - grouped)}"
+    assert {n for _, n in all_items} <= grouped, f"items in no kit: {sorted({n for _, n in all_items} - grouped)}"
     classes = class_table()
     for k, c in classes.items():
         steps = chain(classes, k)
@@ -155,7 +156,7 @@ def main():
     def row(title_, buttons): return "tellraw @s " + J(["", T(title_.ljust(9), "gray"), *[x for b in buttons for x in (T(" "), b)]])
     menu = [GENERATED, "# /function slf:test/menu — test tools for operators. Every button runs a /function, so it needs OP.",
             "tellraw @s " + J(["", rule, T("\n SLF Test Menu ", "gold", bold=True), T(" (operators only)", "dark_gray")])]
-    menu.append(row("Items", [run(f"[{label}]", color, f"/function slf:test/kit/{key}", f"{len(ns)} items: " + ", ".join(lang.get(f'item.slf.{n}', NAMES.get(n, title(n))) for n in ns[:12]) + (" ..." if len(ns) > 12 else ""))
+    menu.append(row("Items", [run(f"[{label}]", color, f"/function slf:test/kit/{key}", f"{len(ns)} items: " + ", ".join(NAMES.get(n, title(n)) for n in ns[:12]) + (" ..." if len(ns) > 12 else ""))
                               for key, (label, color, ns) in kits.items()] +
                        [run("[Clear]", "dark_gray", "/clear @s", "Empty your inventory")]))
     lines = {}
@@ -189,6 +190,7 @@ def main():
                              run("[Redcap Goblin]", "red", "/function slf:test/mob/red_hat_goblin", "A Redcap Goblin (random level 14-22) three blocks ahead; hit it and it calls for help"),
                              run("[Orc]", "dark_green", "/function slf:test/mob/orc", "An Orc (random level 10-14) with its two-goblin scouting party"),
                              run("[Mud Frog]", "dark_aqua", "/function slf:test/mob/mud_frog", "A Mud Frog (random level 14-18): swords barely hurt it"),
+                             run("[Ground Sheep]", "light_purple", "/function slf:test/mob/ground_sheep", "A Ground Sheep (random level 14-20): it charges, and is open to attack when it stops"),
                              run("[Clear mobs]", "dark_gray", "/function slf:test/mob/clear", "Removes SLF mobs within 32 blocks")]))
     menu.append(row("Bosses", [run(f"[{name}]", color, f"/function slf:test/mob/boss_{bid}", f"{full}, level {lv}, six blocks ahead") for bid, name, full, color, lv in BOSSES] +
                        [run("[Night]", "dark_blue", "/function slf:test/time_night", "Midnight of a full moon (Lycagon comes out at night)"),
@@ -260,7 +262,7 @@ def main():
               "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T(f"{full} appears.", "yellow")])])
     write("test/time_night.mcfunction", [GENERATED, "time set 18000", "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T("Midnight, full moon.", "yellow")])])
     write("test/time_day.mcfunction", [GENERATED, "time set 1000", "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T("Morning.", "yellow")])])
-    for gid, name in (("goblin", "Goblin"), ("red_hat_goblin", "Redcap Goblin"), ("orc", "Orc"), ("mud_frog", "Mud Frog")):
+    for gid, name in (("goblin", "Goblin"), ("red_hat_goblin", "Redcap Goblin"), ("orc", "Orc"), ("mud_frog", "Mud Frog"), ("ground_sheep", "Ground Sheep")):
         write(f"test/mob/{gid}.mcfunction", [GENERATED, f"execute positioned ^ ^ ^3 run function slf:mob/{gid}/spawn",
               "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T(f"A {name} appears.", "yellow")])])
     write("test/mob/clear.mcfunction", [GENERATED, "execute store result score #n slf.tmp run kill @e[tag=slf.mob,distance=..32]",

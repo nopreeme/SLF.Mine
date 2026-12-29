@@ -23,20 +23,20 @@ LEATHER = ["function slf:give/armor_leather_full"]
 # key, id, name, Japanese, colour, level to evolve (None: starting class / chosen by alignment), from (any of), skills, extra lines, hidden
 JOBS = [
     # ---- the eight starting classes
-    ("swordsman", 1, "Swordsman", "剣士", "aqua", None, [], ["power_slash", "sword_of_rough_waves", "spin_slash"], ["give @s minecraft:iron_sword"] + LEATHER, False),
+    ("swordsman", 1, "Swordsman", "剣士", "aqua", None, [], ["power_slash", "sword_of_rough_waves", "spin_slash"], ["function slf:give/iron_sword"] + LEATHER, False),
     ("fighter", 2, "Fighter", "戦士", "red", None, [], ["megaton_swing", "rigid_strength", "front_position"],
-     ["give @s minecraft:stone_axe", "give @s minecraft:chainmail_chestplate", "give @s minecraft:leather_leggings", "give @s minecraft:leather_boots"], False),
+     ["function slf:give/stone_axe", "function slf:give/chainmail_chestplate", "function slf:give/leather_pants", "function slf:give/leather_boots"], False),
     ("brawler", 20, "Brawler", "闘士", "dark_red", None, [], ["dual_impact", "crash_upper", "knuckle_rush"], LEATHER, False),
     ("mercenary", 30, "Mercenary", "傭兵", "dark_green", None, [], ["manbufu", "duelism", "overheat", "ignition"],
-     ["give @s minecraft:iron_sword", "give @s minecraft:shield", "give @s minecraft:chainmail_chestplate", "give @s minecraft:leather_leggings",
-      "give @s minecraft:leather_boots"], False),
+     ["function slf:give/mercenary_twin_blades_v1", "function slf:give/chainmail_chestplate", "function slf:give/leather_pants",
+      "function slf:give/leather_boots"], False),
     ("thief", 3, "Thief", "盗賊", "dark_green", None, [], ["dirty_sword", "assassin_pierce", "big_tantrum"],
-     ["give @s minecraft:stone_sword"] + LEATHER + ["give @s minecraft:bow", "give @s minecraft:arrow 16"], False),
+     ["function slf:give/stone_sword"] + LEATHER + ["function slf:give/short_bow", "function slf:give/arrows"], False),
     ("monk", 5, "Monk", "修行僧", "dark_purple", None, [], ["tasram_fist", "skull_shaker", "tanda_breathing", "spirit_fist"], LEATHER + ["function slf:fist/teach"], False),
     ("priest", 4, "Priest", "聖職者", "white", None, [], ["breath_of_anti_harm", "phalanx", "protect_charge"],
-     ["give @s minecraft:wooden_sword", "give @s minecraft:shield", "give @s minecraft:leather_chestplate", "give @s minecraft:bread 8"], False),
+     ["function slf:give/wooden_sword", "function slf:give/wood_shield", "function slf:give/leather_tunic", "function slf:give/bread"], False),
     ("magician", 6, "Magician", "魔法使い", "light_purple", None, [], ["wisdoms_divine_eye", "chanting_and_memorizing", "tanda_breathing"],
-     ["give @s minecraft:wooden_sword", "give @s minecraft:leather_helmet", "give @s minecraft:leather_chestplate"], False),
+     ["function slf:give/wooden_sword", "function slf:give/leather_cap", "function slf:give/leather_tunic"], False),
     # ---- advanced jobs (level 20)
     ("barbarian", 14, "Barbarian", "蛮兵", "red", 20, ["fighter"], ["gigaton_swing", "fortress_breaker", "gobus_courage"], [], False),
     ("sword_master", 10, "Sword Master", "剣豪", "aqua", 20, ["swordsman"], ["lash_slash", "lion_fall", "shakudanzan"], [], False),

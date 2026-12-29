@@ -9,9 +9,9 @@ scoreboard players set @s slf.level 1
 tag @s add slf.skill.dirty_sword
 tag @s add slf.skill.assassin_pierce
 tag @s add slf.skill.big_tantrum
-give @s minecraft:stone_sword
+function slf:give/stone_sword
 function slf:give/armor_leather_full
-give @s minecraft:bow
-give @s minecraft:arrow 16
+function slf:give/short_bow
+function slf:give/arrows
 tellraw @s {"text":"You have become a Thief.","color":"dark_green","bold":true}
 function slf:class/select_cleanup

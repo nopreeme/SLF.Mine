@@ -4,7 +4,7 @@ execute unless score @s slf.q.bed matches 1 run return 0
 scoreboard players set @s slf.q.bed 2
 scoreboard players add @s slf.exp 75
 tag @s add slf.secondil_spawn
-give @s minecraft:mushroom_stew[minecraft:item_name={text:"Secondil Stew",color:"white",italic:false}] 1
+function slf:give/stew
 tellraw @s {"text":" Respawn point registered: Secondil.","color":"green"}
 tellraw @s ["",{"text":"✔ Quest complete: ","color":"green"},{"text":"A Soft Bed at Last","color":"gold","bold":true},{"text":"  +75 EXP, Secondil respawn point, Secondil Stew","color":"yellow"}]
 playsound minecraft:entity.player.levelup player @s ~ ~ ~ 0.6 1.4

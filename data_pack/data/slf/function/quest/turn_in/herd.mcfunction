@@ -1,7 +1,7 @@
 scoreboard players set @s slf.q.herd 2
 scoreboard players add @s slf.exp 120
 scoreboard players add @s slf.mahni 30
-give @s minecraft:milk_bucket[minecraft:item_name={text:"Fresh Milk Bundle",color:"white",italic:false}] 1
+function slf:give/milk_bundle
 scoreboard players operation #me slf.pid = @s slf.pid
 execute as @e[tag=slf.herd] if score @s slf.pid = #me slf.pid run data remove entity @s CustomName
 execute as @e[tag=slf.herd] if score @s slf.pid = #me slf.pid run tag @s remove slf.herd

@@ -3,7 +3,7 @@ hand, a drawn icon in the inventory, on the ground and in frames. Change the wea
 it again; never edit what this writes.
 
 Two kinds. CMD items are told apart by their custom_model_data text ("slf.<name>"), read by assets/minecraft/items; ITEMS
-have an item definition of their own ("slf:<name>").
+have an item definition of their own ("slf:<name>"). The bow and its arrows, from tools/items.json, are of the second kind.
 
 Run: python tools/gen_weapon_models.py
 """
@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from gen_weapons import SHIELDS, WEAPONS, model as item_id
+from gen_items import ITEMS as OTHER
 from png_out import save_png
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,6 +21,10 @@ RP, BAKED = ROOT / "resource_pack" / "assets", ROOT / "tools" / "ref_models" / "
 ART = {n: w.get("art", item_id(n)) for n, w in WEAPONS.items() if n != "goblin_hand_axe"}
 CMD = {n: a for n, a in ART.items() if a and WEAPONS[n].get("cmd")}
 ITEMS = {item_id(n): a for n, a in ART.items() if a and not WEAPONS[n].get("cmd")}
+RANGED = {i["model"]: i["base"] for i in OTHER.values() if i["kind"] == "ranged"}
+DRAW = [("pulling_0", 0), ("pulling_1", 0.65), ("pulling_2", 0.9)]                                               # a bow's models while it is drawn, and from when (the game's own times)
+ITEMS.update({n: n for n in RANGED})
+SPEARS = {item_id(n) for n, w in WEAPONS.items() if w["base"].endswith("_spear")}                              # they come up slowly when you change to them, as the game's own
 FLAT = ["gui", "ground", "fixed", "on_shelf"]
 
 
@@ -30,6 +35,9 @@ def write(path, obj):
 def look(name):
     model = lambda n: {"type": "minecraft:model", "model": f"slf:item/{n}"}
     held = {"type": "minecraft:condition", "property": "minecraft:using_item", "on_true": model(f"{name}_blocking"), "on_false": model(name)} if name in SHIELDS else model(name)
+    if RANGED.get(name) == "bow":
+        draw = {"type": "minecraft:range_dispatch", "property": "minecraft:use_duration", "scale": 0.05, "fallback": model(f"{name}_{DRAW[0][0]}"), "entries": [{"threshold": at, "model": model(f"{name}_{stage}")} for stage, at in DRAW[1:]]}
+        held = {"type": "minecraft:condition", "property": "minecraft:using_item", "on_true": draw, "on_false": held}
     return {"type": "minecraft:select", "property": "minecraft:display_context", "cases": [{"when": FLAT, "model": model(f"{name}_icon")}], "fallback": held}
 
 
@@ -104,11 +112,14 @@ def main():
         write(mod / f"{name}_icon.json", {"parent": "minecraft:item/handheld", "textures": {"layer0": f"slf:item/{name}_icon"}})
         save_png(Image.open(BAKED / f"{art}.png").convert("RGBA"), tex / f"{name}.png")
         save_png(Image.open(BAKED / f"{art}_icon.png").convert("RGBA"), tex / f"{name}_icon.png")
+    for name in (f"{n}_{stage}" for n, base in RANGED.items() if base == "bow" for stage, _ in DRAW):
+        m = json.loads((BAKED / f"{name}.json").read_text(encoding="utf-8")); (mod / f"{name}.json").write_text(json.dumps(m, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+        save_png(Image.open(BAKED / f"{name}.png").convert("RGBA"), tex / f"{name}.png")
     for name in SHIELDS:                                                   # put where the vanilla shield is; held differently while blocking
         m, blocking = shield(json.loads((mod / f"{name}.json").read_text(encoding="utf-8")), BAKED / f"{ART[name]}.png")
         (mod / f"{name}.json").write_text(json.dumps(m, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
         write(mod / f"{name}_blocking.json", {"parent": f"slf:item/{name}", "display": blocking})
-    for name in ITEMS: write(RP / "slf" / "items" / f"{name}.json", {"model": look(name)})
+    for name in ITEMS: write(RP / "slf" / "items" / f"{name}.json", {"model": look(name), **({"swap_animation_scale": 1.95} if name in SPEARS else {})})
     for f in sorted((RP / "minecraft" / "items").glob("*_sword.json")):
         d = json.loads(f.read_text(encoding="utf-8")); before = json.dumps(d)
         for case in d["model"].get("cases", []):

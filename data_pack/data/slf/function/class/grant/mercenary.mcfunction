@@ -10,10 +10,9 @@ tag @s add slf.skill.manbufu
 tag @s add slf.skill.duelism
 tag @s add slf.skill.overheat
 tag @s add slf.skill.ignition
-give @s minecraft:iron_sword
-give @s minecraft:shield
-give @s minecraft:chainmail_chestplate
-give @s minecraft:leather_leggings
-give @s minecraft:leather_boots
+function slf:give/mercenary_twin_blades_v1
+function slf:give/chainmail_chestplate
+function slf:give/leather_pants
+function slf:give/leather_boots
 tellraw @s {"text":"You have become a Mercenary.","color":"dark_green","bold":true}
 function slf:class/select_cleanup

@@ -13,7 +13,7 @@ except ImportError:
     numpy = None
 
 
-MOBS = ("vorpal_bunny", "mud_frog", "goblin", "red_hat_goblin", "orc", "ravenous_snake_head", "ravenous_snake_body", "ravenous_snake_tail", "mud_digger", "lycagon", "wethermon", "ctarnidd", "siegwurm")
+MOBS = ("vorpal_bunny", "mud_frog", "goblin", "red_hat_goblin", "orc", "ground_sheep", "ravenous_snake_head", "ravenous_snake_body", "ravenous_snake_tail", "mud_digger", "lycagon", "wethermon", "ctarnidd", "siegwurm")
 WEAPONS = sorted(p.stem.removesuffix("_icon") for p in BAKED.glob("*_icon.png"))   # only weapons have an icon there
 BOSSES = ("ravenous_snake", "mud_digger", "lycagon", "wethermon", "ctarnidd", "siegwurm")                  # only one of each exists at a time, so it may cost more
 
@@ -90,7 +90,7 @@ class InThePack(unittest.TestCase):
         for baked, used in (*((n, rp / f"item/{n}.png") for n in MOBS), ("nimbus_fist", rp / "item/fx/nimbus_fist.png"), ("goblin_axe", rp / "item/goblin_axe_in_hand.png"),
                             ("ravenous_serpent_spear", rp / "item/ravenous_serpent_spear_in_hand.png"),
                             ("splitblade_humanoid", rp / "entity/equipment/humanoid/splitblade.png"),
-                            *((n, rp / "item" / f"{made[n]}.png") for n in WEAPONS if n not in ("goblin_axe", "ravenous_serpent_spear"))):
+                            *((n, rp / "item" / f"{made.get(n, n)}.png") for n in WEAPONS if n not in ("goblin_axe", "ravenous_serpent_spear"))):
             self.assertTrue(same(Image.open(BAKED / f"{baked}.png"), Image.open(used)), f"{baked}: run its generator")
 
 
