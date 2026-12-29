@@ -13,8 +13,8 @@ from PIL import Image, ImageDraw
 PLAN = Path(__file__).resolve().parent / "plan.json"; MAP = PLAN.parent.parent / "world_map.json"             # the first region; the owner's map of the whole continent
 WATER, TOWN = 62, 71
 CELL = 4                                                       # the distance fields are kept at one value per 4 x 4 blocks
-PLAINS, FOREST, DEEP, MARSH, PEAKS, RIVER, BEACH, OCEAN, GROTTO, GARDEN = range(10)           # vanilla biomes, which the pack looks for, and its own one for the marsh
-BIOMES = ("minecraft:plains", "minecraft:forest", "minecraft:dark_forest", "slf:diremarsh", "minecraft:stony_peaks", "minecraft:river", "minecraft:beach", "minecraft:ocean", "slf:grotto", "slf:hidden_garden")
+PLAINS, FOREST, DEEP, MARSH, PEAKS, RIVER, BEACH, OCEAN, GROTTO, GARDEN, RABITUZA = range(11)           # vanilla biomes, which the pack looks for, and its own one for the marsh
+BIOMES = ("minecraft:plains", "minecraft:forest", "minecraft:dark_forest", "slf:diremarsh", "minecraft:stony_peaks", "minecraft:river", "minecraft:beach", "minecraft:ocean", "slf:grotto", "slf:hidden_garden", "slf:rabituza")
 WALK, SPRINT = 4.317, 5.612                                    # blocks a second
 
 

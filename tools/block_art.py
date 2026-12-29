@@ -256,11 +256,18 @@ def trodden(p, seed=1):
     return paint(p, k)
 
 
+def flags(p, seed=1):
+    """Big rough slabs of every shape, set in pale mortar."""
+    r = np.random.default_rng(seed + 70); g = [(i * 10.67 + r.uniform(1, 9), j * 10.67 + r.uniform(1, 9), r.choice([-0.7, 0, 0.3, 0.8])) for i in range(3) for j in range(3)]; x, y = grid(); D = np.array([np.hypot((x - a + 16) % N - 16, ((y - b + 16) % N - 16) * 1.15) for a, b, _ in g]); o = np.argsort(D, axis=0); d = np.take_along_axis(D, o[1:2], 0)[0] - np.take_along_axis(D, o[:1], 0)[0]
+    k = 2.6 + np.array([q[2] for q in g])[o[0]] - (d < 3.2) * 0.8; k[d < 1.5] = 0; return paint(p, k)
+
+
 ART = {
     "oak_window_low": lambda s: pane(FRAME, False), "oak_window_high": lambda s: pane(FRAME, True), "white_window_low": lambda s: pane(CHALK, False), "white_window_high": lambda s: pane(CHALK, True), "green_shutters": lambda s: shutters(GREEN), "plum_shutters": lambda s: shutters(PLUM),
     "sage_plaster": lambda s: plaster(SAGE, s + 11), "ochre_plaster": lambda s: plaster(OCHRE, s + 21), "grey_plaster": lambda s: plaster(GREY, s + 31), "rose_plaster": lambda s: plaster(ROSE, s + 41),
     "sage_beam": lambda s: band(SAGE, DARK, 14), "ochre_beam": lambda s: band(OCHRE, DARK, 14, 2), "grey_beam": lambda s: band(GREY, DARK, 14, 3), "cream_beam": lambda s: band(CREAM, REDWOOD, 8, 4), "rose_beam": lambda s: band(ROSE, REDWOOD, 8, 5),
     "cream_post": lambda s: upright(CREAM, REDWOOD, 6), "rose_post": lambda s: upright(ROSE, REDWOOD, 6, 2), "cream_braces": lambda s: braces(CREAM, REDWOOD), "street_bricks": street,
+    "tan_flagstones": lambda s: flags(pal("#6f6150", "#94846b", "#ab9b80", "#beae92", "#d1c3a8"), s), "grey_house_bricks": lambda s: small_bricks(pal("#6b665f", "#827c73", "#979085", "#aca598", "#c2bbad"), s + 7), "warm_paving": lambda s: slabs(pal("#a39a8b", "#b9af9e", "#cdc3b1", "#dad1c0", "#e7dfd0"), BRICK, s + 3, 0.7), "dark_boards": lambda s: upright_boards(pal("#2a211c", "#3c3029", "#50423a", "#66564b", "#7f6d60"), s),
     "city_wall_bricks": lambda s: small_bricks(SAND, s), "smooth_marble": lambda s: paint(MARBLE, patches(5, 4, (9, 15), (1, 3), 3, 0.6)), "carved_capital": lambda s: capital(MARBLE), "dentil_moulding": lambda s: dentils(MARBLE), "carved_frieze": lambda s: garland(MARBLE),
     "red_roof_tiles": lambda s: tiles(RED, s), "cream_plaster": lambda s: plaster(CREAM, s), "rabbit_crest": lambda s: rabbit(WHITE, RED), "timbered_cream_plaster": lambda s: timber(CREAM, OAK, s),
     "pale_paving": lambda s: slabs(PALE, PAVE, s, 0.6), "white_town_bricks": lambda s: slabs(WHITE, BRICK, s, 0.4), "palace_boards": lambda s: boards(PALACE, s), "palace_wood": lambda s: ends(PALACE), "palace_roof_tiles": lambda s: tiles(BLUE, s), "paper_window": lambda s: paper(PAPER, PALACE),

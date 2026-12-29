@@ -9,7 +9,7 @@ huge mushroom. That makes 15; four more have pores above, below and on one side,
 both show the cap (someone's own wall of mushroom blocks has them at its ends): 19 looks. So that our own blocks never change each other, they alternate like a chessboard: brown on even spots (x + y + z), red on odd.
 
 The next 19 are the same states of the mushroom stem. There is no second kind of stem to alternate with, so these are set with `strict`, which tells
-no neighbour: a side only turns to pores when a stem beside it is placed the ordinary way. 38 at most.
+no neighbour: a side only turns to pores when a stem beside it is placed the ordinary way. Four more stems show pores below and on one side. 42 at most.
 
 The item is a petrified oak slab (which can't be got in the game) that places a double slab; slf:block/placed/<id> then finds that and
 puts the right mushroom block there. Broken, the block drops its item again (loot tables of the two blocks). Textures: tools/block_art.py.
@@ -44,16 +44,18 @@ BLOCKS = {
     "sage_beam": ("Sage Plaster with a Beam", "sage_plaster", 1, "minecraft:terracotta"), "ochre_beam": ("Ochre Plaster with a Beam", "ochre_plaster", 1, "minecraft:terracotta"), "grey_beam": ("Grey Plaster with a Beam", "grey_plaster", 1, "minecraft:terracotta"),
     "cream_beam": ("Cream Plaster with a Beam", "cream_plaster", 1, "minecraft:white_terracotta"), "rose_beam": ("Rose Plaster with a Beam", "rose_plaster", 1, "minecraft:terracotta"), "cream_post": ("Cream Plaster with a Post", "cream_plaster", 1, "minecraft:white_terracotta"), "rose_post": ("Rose Plaster with a Post", "rose_plaster", 1, "minecraft:terracotta"),
     "cream_braces": ("Cream Plaster with Braces", "cream_plaster", 1, "minecraft:white_terracotta"), "street_bricks": ("Street Bricks", None, 3, "minecraft:bricks"),
+    "tan_flagstones": ("Tan Flagstones", None, 2, "minecraft:cobblestone"), "grey_house_bricks": ("Grey House Bricks", None, 2, "minecraft:stone_bricks"), "dark_boards": ("Dark Boards", None, 2, "minecraft:dark_oak_planks"), "warm_paving": ("Warm Paving", None, 3, "minecraft:smooth_sandstone"),
 }
 SIDES = ("north", "east", "south", "west", "up", "down"); TURN = {"north": {}, "east": {"y": 90}, "south": {"y": 180}, "west": {"y": 270}, "up": {"x": 270}, "down": {"x": 90}}
 X, Z = (("west",), ("east",), ("west", "east")), (("north",), ("south",), ("north", "south"))
 CODES = [("up", *x, *z) for x, z in product(X, Z)] + [("up", *q) for q in X + Z] + [("up", "down", s) for s in ("west", "east", "north", "south")]          # the sides that show pores
+CODES += [("down", s) for s in ("west", "east", "north", "south")]                                                   # (stems only)
 TYPES = ("brown_mushroom_block", "red_mushroom_block")         # on even spots, on odd ones
 STEM = "mushroom_stem"; FIRST_STEM = 19                         # from this place in the list on: stems
 
 
 def state(i): return {s: "false" if s in CODES[i] else "true" for s in SIDES}
-STATE = {b: state(i % FIRST_STEM) for i, b in enumerate(BLOCKS)}; STEMS = set(list(BLOCKS)[FIRST_STEM:])
+STATE = {b: state(i if i < FIRST_STEM else i - FIRST_STEM) for i, b in enumerate(BLOCKS)}; STEMS = set(list(BLOCKS)[FIRST_STEM:])
 def ours(kind): return [b for b in BLOCKS if (b in STEMS) == (kind == STEM)]            # the blocks that this kind of mushroom block stands for
 def block(name, odd): return f"minecraft:{STEM if name in STEMS else TYPES[odd]}[{','.join(f'{k}={v}' for k, v in STATE[name].items())}]"
 def write(path, text): path.parent.mkdir(parents=True, exist_ok=True); path.write_text(text, encoding="utf-8", newline="\n")

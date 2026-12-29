@@ -1,0 +1,1 @@
+{"textures": {"own": "slf:block/town/r_disc", "white": "slf:block/town/r_white", "particle": "slf:block/town/r_disc"}, "elements": [{"from": [0.0, 0.0, 7.8], "to": [16.0, 16.0, 8.4], "faces": {"north": {"texture": "#own", "uv": [0, 0, 16, 16]}, "south": {"texture": "#own", "uv": [0, 0, 16, 16]}}}]}

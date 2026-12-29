@@ -45,6 +45,8 @@ execute as @e[tag=slf.mud_digger] at @s run function slf:mob/boss/mud_digger/sec
 execute as @e[type=minecraft:marker,tag=slf.upper_gate] at @s run function slf:town/upper/watch
 # The Prismatic Forest Grotto: the way into the Hidden Garden
 execute as @e[type=minecraft:marker,tag=slf.moon_door] at @s run function slf:town/moon_door/second
+# The magic doors between Secondil and Rabituza
+execute as @e[type=minecraft:marker,tag=slf.magic_door] at @s run function slf:town/magic_door/second
 # The Diremarsh's marked places (slf:spot/*)
 execute as @e[type=minecraft:marker,tag=slf.spot] at @s run function slf:spot/second
 # (a Lycagon or Wethermon from before their 3D bodies gets one)

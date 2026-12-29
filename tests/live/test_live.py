@@ -1620,6 +1620,33 @@ class MoonDoor(Base):
         self.stand(-3); self.assertEqual(self.door(), "air", "locked in")
 
 
+class MagicDoor(Base):
+    """Secondil's back alley and the inn in Rabituza (slf:town/magic_door): through the one, out of the other, and not straight back."""
+    A, B = (6000, 250, 9400), (6400, 240, 9400); floor = False
+
+    def setUp(self):
+        super().setUp(); S.cmd(f"gamemode creative {S.player}"); S.cmd("tag @a remove slf.rabituza_guest")
+        for (x, y, z), key, yaw in ((self.A, "secondil", 180), (self.B, "rabituza", -90)):
+            S.cmd(f"tp {S.player} {x + 6} {y} {z}"); S.cmd(f"forceload add {x - 8} {z - 8} {x + 8} {z + 8}"); S.wait_ticks(60); self.assertIn("filled", S.cmd(f"fill {x - 8} {y - 1} {z - 8} {x + 8} {y - 1} {z + 8} stone"))
+            S.cmd(f"execute as {S.player} positioned {x + 0.5} {y} {z + 0.5} rotated {yaw} 0 run function slf:town/magic_door/set {{id:\"{key}\"}}")
+        S.cmd("forceload remove all"); S.wait_ticks(5)
+
+    def tearDown(self):
+        S.cmd("function slf:town/magic_door/unlock")
+        for x, y, z in (self.A, self.B): S.cmd(f"forceload add {x - 8} {z - 8} {x + 8} {z + 8}"); S.wait_ticks(40); S.cmd("function slf:town/magic_door/remove"); S.cmd(f"fill {x - 8} {y - 1} {z - 8} {x + 8} {y - 1} {z + 8} air")
+        S.cmd("tag @a remove slf.rabituza_guest"); S.cmd("forceload remove all"); super().tearDown()
+
+    def step(self, at): x, y, z = at; S.cmd(f"tp {S.player} {x + 0.5} {y} {z + 0.5} 0 0"); S.wait_ticks(70); return [float(v) for v in re.findall(r"(-?[0-9.]+)d", S.cmd(f"data get entity {S.player} Pos"))]
+
+    def test_there_and_back(self):
+        x, y, z = self.B; at = self.step(self.A); self.assertAlmostEqual(at[0], x + 2.5, delta=0.3); self.assertAlmostEqual(at[1], y, delta=0.1); self.assertAlmostEqual(at[2], z + 0.5, delta=0.3)
+        x, y, z = self.A; at = self.step(self.B); self.assertAlmostEqual(at[0], x + 0.5, delta=0.3); self.assertAlmostEqual(at[2], z - 1.5, delta=0.3)
+
+    def test_for_invited_guests_only(self):
+        S.cmd("function slf:town/magic_door/lock"); self.assertAlmostEqual(self.step(self.A)[0], self.A[0] + 0.5, delta=0.3); S.cmd(f"tag {S.player} add slf.rabituza_guest"); self.assertAlmostEqual(self.step(self.A)[0], self.B[0] + 2.5, delta=0.3)
+        S.cmd("tag @a remove slf.rabituza_guest"); self.assertAlmostEqual(self.step(self.B)[0], self.A[0] + 0.5, delta=0.3, msg="a guest is locked in")
+
+
 class DiremarshPlaces(Base):
     """With places set (slf:spot/set) the marsh's quests happen there, and only once the player comes."""
     AT = (6000, 250, 7000)

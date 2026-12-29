@@ -84,9 +84,12 @@ What V9 asks for. Compass directions follow the map: V9's part 6.6 has Firstia n
   tall black iron street lamps. An inn (the first stop, near the bridge side), Garren's armour shop, a weapon shop with
   a blacksmith, a bar, a florist, a western gate towards the marsh. On the hilltop in the middle a **castle**, seen from
   everywhere, closed for now. The long main street ends at the white inn on its own terrace; beside it lie the market square
-  with its pale tower and a back alley with a dead end, where the magic door to Rabituza is to be.
+  with its pale tower and a back alley with a dead end, where the magic door to Rabituza is.
   After the anime: a wall of tan brick, gates with two square towers and red-and-gold cloths, cream half-timbered and brick houses under
   orange roofs, black iron lamps, and over every shop a sign of light. The castle on top is this project's own.
+- **Rabituza**, the rabbits' kingdom, through that door only. After the anime: a round town in the forest, a straight avenue to a pale ring wall, behind it the giant tree with
+  Vysache's palace, white towers shaped like rabbits, red barrel roofs and round windows, the inn where the door comes out, the Vorpal Colosseum in its hill. Where it lies is not
+  on the owner's map; it stands far out in the southern sea. The door is open to everyone for now; in the series one is invited (a quest could give the tag `slf.rabituza_guest`).
 - **The Diremarsh Waste** (levels 14–22), as in the series: a wasteland of rock and mud. Level brown mud and murky pools between
   banks of pale rock, and horns of rock that curve up like the fins of sharks. Accents: reeds taller than a player round the
   pools, twisted dead trees, purple algae. Low fog and a pale grey sky (biome `slf:diremarsh`). Mud slows you; rock, logs and planks

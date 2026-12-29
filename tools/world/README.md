@@ -43,7 +43,7 @@ Inside the walls of Firstia, Secondil and Thirdrema no monsters appear: `build.p
   the places; the first three are marked for the quests with `slf:spot/set`.
 - **Secondil:** `secondil.py`. Everything is counted from the town's middle and turned for its four sides: `EDGES` (terraces), `RINGS` (streets), `KNOWN` (the inn, bar,
   shops), `ROWS` (the other houses fill up by themselves), `STALLS`, `FOLK`. Its castle is closed for now.
-  The main street runs straight up to the white inn (`INN`; the stairs go round it), with the market square (`SQUARE`, `TOWER`) beside it and a back alley that ends at a blank wall, where the magic door to Rabituza is to be
+  The main street runs straight up to the white inn (`INN`; the stairs go round it), with the market square (`SQUARE`, `TOWER`) beside it and a back alley that ends at a blank wall with the magic door to Rabituza
   (`main_street`). What stands in the shops and in the inn: `shops.py` (`ROOMS`, `inn`, `tower`).
   Its fronts are the `t_s_` looks of `townhouse.py` (`GROUND`: ground floors that differ, `SHOPS`: the boards and signs of light); the models come from `tools/gen_town.py`.
 - **Thirdrema:** `thirdrema.py`. Everything is counted from the front wall inwards (`u`) and from the main street to the south (`v`): `EDGES` and `LEVELS` (terraces), `KNOWN` (inn, shops),
@@ -55,6 +55,10 @@ Inside the walls of Firstia, Secondil and Thirdrema no monsters appear: `build.p
   and dresses it square by square, `small` hangs mushrooms and flowers (item displays). Two biomes lie under the ground only (`slf:grotto`, `slf:hidden_garden`; `under` in `build.py`). The land there is `NORTH` in `build.py`.
   The Hidden Garden: `GARDEN`, `FIELD` (its ground), `crags`, `night` (tree, sky, moon). Its sky is painted (`night_sky` in `../gen_town.py`), its flower is the look of the torchflower, which never grows by itself.
   `passage` leads there from `DOOR`, the glowing wall in hall "f" that `slf:town/moon_door` opens. `python -m unittest tests.test_world.Grotto` walks all of it.
+- **Rabituza:** `rabituza.py`, a round town in a piece of its own (`AREA`), far out in the southern sea: it is not on the owner's map, and only the magic doors lead there. Everything is counted from the town's middle:
+  `LANES` (the streets; the houses along them fill up by themselves, `plan`), `TOWERS` (the rabbit towers), `TREE` and `WALL` (the giant tree on its rise, the ring wall), `ARENA` (the Vorpal Colosseum: built, no fights
+  yet), `INN`, `DOOR_IN` (where one arrives), `FIXED` (who stands where). The palace is read from `../gen_palace.py`, block by block. Barrel roofs, round windows, towers and the magic door are models: `../rabituza_models.py`.
+  `python -m unittest tests.test_world.Rabituza` walks to every house, up the palace and into the stands.
 - **Between the towns:** `wilds.py`: the rope bridge, the snake's ground, signposts, camps, goblin huts, the spring.
 - **How a house looks:** `houses.py`, for Thirdrema's fronts `townhouse.py` (`STYLES`: wall, posts, beams, windows); doors, lamps, signs, awnings and flower crates: `../gen_town.py`; trees and rocks: `trees.py`; ground, water, heights: `land.py`.
 
@@ -62,7 +66,7 @@ Inside the walls of Firstia, Secondil and Thirdrema no monsters appear: `build.p
 
 `land.py` turns the plan into heights and biomes, for any piece, always the same. `build.py` lays the ground, then the town, then woods and grass, in
 memory. `anvil.py` writes that as region files. `pack.py` lets the real server load every chunk once (light, fences joining up), places the townsfolk
-and the marks (`slf:area/set/firstia`, `slf:area/set/secondil`, `slf:area/set/thirdrema`, `slf:town/upper/set`, `slf:town/moon_door/set`, `slf:wanderer/set_firstia_inn`, `slf:wanderer/set_forest`), and zips the world.
+and the marks (`slf:area/set/firstia`, `slf:area/set/secondil`, `slf:area/set/thirdrema`, `slf:area/set/rabituza`, `slf:area/set/vorpal_colosseum`, `slf:town/upper/set`, `slf:town/moon_door/set`, `slf:town/magic_door/set`, `slf:wanderer/set_firstia_inn`, `slf:wanderer/set_forest`), and zips the world.
 
 - Heights: water at y 62, Firstia's ground at 71. Around a piece built alone lies flat grass at y 70.
 - Biomes are vanilla ones (`forest`, `dark_forest`...), because the pack's monsters and bosses look for those; the marsh has the pack's own `slf:diremarsh`.

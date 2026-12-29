@@ -1,0 +1,1 @@
+{"textures": {"own": "slf:block/town/r_lattice", "particle": "slf:block/town/r_lattice"}, "elements": [{"from": [0.0, -4.0, 7.76], "to": [16.0, 20.0, 8.24], "faces": {"north": {"texture": "#own", "uv": [0, 0, 10.6, 16]}, "south": {"texture": "#own", "uv": [0, 0, 10.6, 16]}}}]}

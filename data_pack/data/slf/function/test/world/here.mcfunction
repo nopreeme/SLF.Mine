@@ -527,6 +527,46 @@ execute positioned ~-7 ~1 ~98 run function slf:block/set/street_bricks
 execute positioned ~-7 ~2 ~98 run function slf:block/set/street_bricks
 execute positioned ~-7 ~3 ~98 run function slf:block/set/street_bricks
 summon minecraft:text_display ~-8 ~0.19999999999999996 ~97.2 {Tags:["slf.world_part"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.8f,0.8f,0.8f]},text:{text:"Street Bricks",color:"#E6F4FF"}}
+execute positioned ~-13 ~1 ~98 run function slf:block/set/tan_flagstones
+execute positioned ~-13 ~2 ~98 run function slf:block/set/tan_flagstones
+execute positioned ~-13 ~3 ~98 run function slf:block/set/tan_flagstones
+execute positioned ~-12 ~1 ~98 run function slf:block/set/tan_flagstones
+execute positioned ~-12 ~2 ~98 run function slf:block/set/tan_flagstones
+execute positioned ~-12 ~3 ~98 run function slf:block/set/tan_flagstones
+execute positioned ~-11 ~1 ~98 run function slf:block/set/tan_flagstones
+execute positioned ~-11 ~2 ~98 run function slf:block/set/tan_flagstones
+execute positioned ~-11 ~3 ~98 run function slf:block/set/tan_flagstones
+summon minecraft:text_display ~-12 ~0.19999999999999996 ~97.2 {Tags:["slf.world_part"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.8f,0.8f,0.8f]},text:{text:"Tan Flagstones",color:"#E6F4FF"}}
+execute positioned ~-17 ~1 ~98 run function slf:block/set/grey_house_bricks
+execute positioned ~-17 ~2 ~98 run function slf:block/set/grey_house_bricks
+execute positioned ~-17 ~3 ~98 run function slf:block/set/grey_house_bricks
+execute positioned ~-16 ~1 ~98 run function slf:block/set/grey_house_bricks
+execute positioned ~-16 ~2 ~98 run function slf:block/set/grey_house_bricks
+execute positioned ~-16 ~3 ~98 run function slf:block/set/grey_house_bricks
+execute positioned ~-15 ~1 ~98 run function slf:block/set/grey_house_bricks
+execute positioned ~-15 ~2 ~98 run function slf:block/set/grey_house_bricks
+execute positioned ~-15 ~3 ~98 run function slf:block/set/grey_house_bricks
+summon minecraft:text_display ~-16 ~0.19999999999999996 ~97.2 {Tags:["slf.world_part"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.8f,0.8f,0.8f]},text:{text:"Grey House Bricks",color:"#E6F4FF"}}
+execute positioned ~11 ~1 ~98 run function slf:block/set/dark_boards
+execute positioned ~11 ~2 ~98 run function slf:block/set/dark_boards
+execute positioned ~11 ~3 ~98 run function slf:block/set/dark_boards
+execute positioned ~12 ~1 ~98 run function slf:block/set/dark_boards
+execute positioned ~12 ~2 ~98 run function slf:block/set/dark_boards
+execute positioned ~12 ~3 ~98 run function slf:block/set/dark_boards
+execute positioned ~13 ~1 ~98 run function slf:block/set/dark_boards
+execute positioned ~13 ~2 ~98 run function slf:block/set/dark_boards
+execute positioned ~13 ~3 ~98 run function slf:block/set/dark_boards
+summon minecraft:text_display ~12 ~0.19999999999999996 ~97.2 {Tags:["slf.world_part"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.8f,0.8f,0.8f]},text:{text:"Dark Boards",color:"#E6F4FF"}}
+execute positioned ~7 ~1 ~98 run function slf:block/set/warm_paving
+execute positioned ~7 ~2 ~98 run function slf:block/set/warm_paving
+execute positioned ~7 ~3 ~98 run function slf:block/set/warm_paving
+execute positioned ~8 ~1 ~98 run function slf:block/set/warm_paving
+execute positioned ~8 ~2 ~98 run function slf:block/set/warm_paving
+execute positioned ~8 ~3 ~98 run function slf:block/set/warm_paving
+execute positioned ~9 ~1 ~98 run function slf:block/set/warm_paving
+execute positioned ~9 ~2 ~98 run function slf:block/set/warm_paving
+execute positioned ~9 ~3 ~98 run function slf:block/set/warm_paving
+summon minecraft:text_display ~8 ~0.19999999999999996 ~97.2 {Tags:["slf.world_part"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.8f,0.8f,0.8f]},text:{text:"Warm Paving",color:"#E6F4FF"}}
 # Signs in the plaza that take you there
 setblock ~2 ~-1 ~-3 minecraft:sea_lantern
 setblock ~2 ~ ~-3 minecraft:dark_oak_sign[rotation=0]{front_text:{messages:[{text:"Go to",color:"light_purple",bold:true,click_event:{action:"run_command",command:"execute at @n[type=minecraft:marker,tag=slf.world] run tp @s ~0 ~0 ~-40 180 0"}},{text:"The palace",color:"light_purple",bold:false},{text:"its door",color:"light_purple",bold:false},{text:""}],has_glowing_text:true},is_waxed:true}

@@ -20,6 +20,8 @@ class TestBlocks(unittest.TestCase):
     def test_every_block_has_a_state_of_its_own(self):
         self.assertEqual(len({(b in G.STEMS, *s.values()) for b, s in G.STATE.items()}), len(G.BLOCKS))
         for b, s in G.STATE.items():                    # a huge mushroom has pores below, and never the cap on two sides across from each other, so these can't grow anywhere
+            if b in G.STEMS: self.assertNotEqual([s[k] for k in G.SIDES], ["true"] * 4 + ["false"] * 2, b)                 # (a stem grows only so: bark all round, pores above and below)
+            if b in G.STEMS and s["up"] == "true": self.assertEqual((s["down"], [s[k] for k in G.SIDES[:4]].count("false")), ("false", 1), b); continue
             self.assertEqual(s["up"], "false", b); self.assertTrue(s["down"] == "true" or s["west"] == s["east"] == "true" or s["north"] == s["south"] == "true", b)
 
     def test_ordinary_mushroom_blocks_look_as_in_the_game(self):

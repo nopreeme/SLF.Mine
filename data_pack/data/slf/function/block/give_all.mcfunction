@@ -38,3 +38,7 @@ function slf:block/give/cream_post
 function slf:block/give/rose_post
 function slf:block/give/cream_braces
 function slf:block/give/street_bricks
+function slf:block/give/tan_flagstones
+function slf:block/give/grey_house_bricks
+function slf:block/give/dark_boards
+function slf:block/give/warm_paving

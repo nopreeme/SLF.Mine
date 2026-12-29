@@ -83,5 +83,8 @@
   "block.minecraft.waxed_copper_grate": "Small Lattice Window",
   "block.minecraft.waxed_weathered_copper_door": "Weathered Door",
   "block.minecraft.waxed_oxidized_copper_grate": "Tan Town Bricks",
-  "block.minecraft.torchflower": "Red Spider Lily"
+  "block.minecraft.torchflower": "Red Spider Lily",
+  "block.minecraft.waxed_oxidized_cut_copper": "Red Tiles",
+  "block.minecraft.waxed_oxidized_cut_copper_stairs": "Red Tile Stairs",
+  "block.minecraft.waxed_oxidized_cut_copper_slab": "Red Tile Slab"
 }
