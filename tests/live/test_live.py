@@ -1722,6 +1722,34 @@ class Secondil(Base):
         for item, name in ((27, "Mire Straight Sword"), (28, "Bog Spear"), (29, "Mudclod Stone Hammer")): self.assertIn(f"Done: {name}.", self.buy(item))
         self.assertEqual(S.score("slf.mahni"), 640); self.assertFalse(self.has('*[minecraft:item_model="slf:stone_lump"]')); self.assertFalse(self.has("minecraft:book")); S.cmd("kill @e[tag=slf.npc]")
 
+    def test_bilac_makes_gear_and_ascends_daggers(self):
+        """Her smithy opens once her quest is done. Marsh Daggers have to be Version 3, raised by the forgemaster."""
+        give = lambda n, c=1: [S.as_player(f"function slf:give/{n}") for _ in range(c)]; model = lambda n: self.has(f'*[minecraft:item_model="slf:{n}"]')
+        self.place("bilac"); self.set("slf.mahni", 5000); self.set("slf.q.horn", 0)
+        self.assertEqual(self.shop("bilac")[1], []); self.set("slf.q.horn", 2)
+        text, buttons = self.shop("bilac"); self.assertIn("0/2", text); self.assertIn("Gear from the Deep", buttons); self.assertEqual([b for b in buttons if "Make" in b or "Ascend" in b], [])
+        give("silver_ore", 17); give("gray_ore", 6); give("rabbit_neckband", 2); give("mud_digger_tooth", 2); give("digger_hide"); give("ravenous_fang"); give("python_white_hair", 2); give("lycagons_fang"); give("marshcoffin_fossil", 2)
+        for item, name in ((30, "Vorpal Sledge"), (31, "Giant-Killing Skewer"), (32, "Super Cat-Teaser Lv.100"), (34, "Darkhelm Spear Zanbaralia")): self.assertIn(f"Done: {name}.", self.buy(item))
+        self.assertEqual(S.score("slf.mahni"), 3600); self.assertFalse(model("mud_digger_tooth")); self.assertFalse(model("lycagons_fang"))
+        # two daggers, but one is only Version 2: nothing is taken
+        S.cmd(f"clear {S.player}"); S.as_player("function slf:give/marsh_dagger"); give("silver_ore", 10); give("gray_ore", 22); give("marshcoffin_fossil"); S.cmd("kill @e[tag=slf.npc]"); self.place("forgemaster")
+        self.assertIn("Version 2", self.buy(17)); self.assertIn("Version 3", self.buy(17)); S.cmd(f"item replace entity {S.player} container.9 from entity {S.player} container.0"); S.cmd(f"item replace entity {S.player} container.0 from entity {S.player} container.1")
+        S.cmd(f"item replace entity {S.player} container.1 with minecraft:air"); self.assertIn("Version 2", self.buy(17)); S.cmd("kill @e[tag=slf.npc]"); self.place("bilac")
+        self.assertIn("1/2", self.shop("bilac")[0]); self.assertIn("don't have everything", self.buy(33)); self.assertTrue(model("marsh_dagger"))
+        S.cmd(f"item replace entity {S.player} container.0 from entity {S.player} container.9"); self.assertIn("Ascend: Two Ducusram", self.shop("bilac")[1]); self.assertIn("Done: Two Ducusram.", self.buy(33))
+        self.assertTrue(model("ducusram")); self.assertFalse(model("marsh_dagger"))
+        # from the deep sea
+        S.cmd(f"clear {S.player}"); self.set("slf.mahni", 3000); give("silver_ore", 15); give("flamehair_fin", 8); give("mirror_bone", 2)
+        for item, name in ((35, "Blue Predator"), (36, "Dis Pater"), (37, "Lacedaemon Helm"), (38, "Lacedaemon Girdle")): self.assertIn(f"Done: {name}.", self.buy(item))
+        self.assertEqual(S.score("slf.mahni"), 550); self.assertFalse(self.has("minecraft:paper")); S.cmd("kill @e[tag=slf.npc]"); self.assertIn("too far", self.buy(35))
+
+    def test_new_drops_and_starting_gear(self):
+        """What Bilac works with comes from the Colossi, a Rust Saber from a goblin now and then, and a Mercenary starts with Twinblades."""
+        loot = lambda table: S.as_player(f"loot give @s loot slf:{table}"); model = lambda n: self.has(f'*[minecraft:item_model="slf:{n}"]')
+        loot("ctarnidd_drops"); loot("boss/lycagon"); self.assertTrue(all(model(n) for n in ("flamehair_fin", "mirror_bone", "lycagons_fang")))
+        S.cmd(f"clear {S.player}"); S.as_player("function slf:admin/reset_player"); S.wait_ticks(2); S.as_player("function slf:class/grant/mercenary"); held = S.cmd(f"data get entity {S.player} Inventory")
+        self.assertEqual(held.count("Mercenary Twinblade"), 2, held); self.assertNotIn("minecraft:shield", held)
+
     def test_marsh_dagger_spares_itself_after_a_critical_hit(self):
         wear = lambda: int((re.search(r": (\d+)$", S.cmd(f'data get entity {S.player} SelectedItem.components."minecraft:damage"').strip()) or [0, 0])[1])
         S.as_player("function slf:give/marsh_dagger"); S.cmd(f'item modify entity {S.player} weapon.mainhand {{function:"minecraft:set_components",components:{{"minecraft:damage":50}}}}')

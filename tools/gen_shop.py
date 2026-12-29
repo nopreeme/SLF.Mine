@@ -75,6 +75,11 @@ def show_item(give: str) -> dict:
     return {"action": "show_item", "id": m.group(1), "count": 1, "components": Raw(comps)}
 
 
+def show_material(give: str) -> dict:
+    name, _, version = give.partition("@")
+    return {"action": "show_text", "value": f"{gen_weapons.WEAPONS[name]['name']} (Version {version})"} if version else show_item(name)
+
+
 class Fonts:
     """The pictures and letters the windows need."""
     def __init__(self, folder: str = "shop"):
@@ -203,8 +208,8 @@ def row(f: Fonts, item: dict, icon_width: dict, full: int | str, price: int | st
     at = art.TEXT_X; f.counts |= bool(needs)
     for give, n in (needs or {}).items():                                  # a small picture of each material, and how many of them they have
         tex = picture_of(give); ch, step = f.glyph(tex, f"{tex}.png", 11, talk.ASCENT - 2, icon_width[tex, 11]); w = 12 * len(str(n)) + 6
-        lines[2].to(at); tip = {"hover_event": show_item(give)}; lines[2].out.append({"text": ch, "font": "slf:shop/art", "color": WHITE, **tip}); lines[2].at += step
-        lines[2].mc(f"$(h{key}_{give})/{n}", lines[2].at + 2, f"$(c{key}_{give})", w, font=f"slf:{f.folder}/count", **tip); at = lines[2].at + 9
+        lines[2].to(at); tip = {"hover_event": show_material(give)}; lines[2].out.append({"text": ch, "font": "slf:shop/art", "color": WHITE, **tip}); lines[2].at += step
+        lines[2].mc(f"$(h{key}_{slug(give)})/{n}", lines[2].at + 2, f"$(c{key}_{slug(give)})", w, font=f"slf:{f.folder}/count", **tip); at = lines[2].at + 9
     x = art.RIGHT - art.BUTTON[0]; word = item["word"] if "word" in item else "Repair" if item.get("repair") else "Make" if needs else "Buy"; wx = x + (art.BUTTON[0] - talk.width(word)) / 2
     if price is not None:
         press = {"click_event": {"action": "run_command", "command": f"trigger slf.shop set {item['id']}"}} if can_buy else {}
@@ -235,14 +240,18 @@ def icon_widths(cfg: dict) -> dict:
 
 @lru_cache(maxsize=None)
 def material(give: str) -> str:
-    """The item a material is, for clear: what it is and how it looks, from its give command."""
-    line = next(l for l in (GIVE / f"{give}.mcfunction").read_text(encoding="utf-8").splitlines() if l.startswith("give @s "))
-    return re.match(r"give @s (minecraft:[a-z_]+)", line)[1] + "[" + re.search(r'minecraft:(?:item_model="slf:[a-z_]+"|custom_model_data=\{strings:\["slf\.[a-z_]+"\]\})', line)[0] + "]"
+    """The item a material is, for clear: what it is and how it looks, from its give command. "marsh_dagger@3": raised to Version 3."""
+    give, _, version = give.partition("@"); line = next(l for l in (GIVE / f"{give}.mcfunction").read_text(encoding="utf-8").splitlines() if l.startswith("give @s "))
+    raised = f",minecraft:custom_data~{{slf:{{version:{version}}}}}" if version else ""
+    return re.match(r"give @s (minecraft:[a-z_]+)", line)[1] + "[" + re.search(r'minecraft:(?:item_model="slf:[a-z_]+"|custom_model_data=\{strings:\["slf\.[a-z_]+"\]\})', line)[0] + raised + "]"
 
 
 def picture_of(give: str) -> str:
-    """The material's own picture: it has the name of its model."""
-    return "slf:item/" + re.search(r'slf[:.]([a-z_]+)"', material(give))[1]
+    """The material's own picture: it has the name of its model (a weapon's is its icon)."""
+    name = re.search(r'slf[:.]([a-z_]+)"', material(give))[1]; return f"slf:item/{name}" + "_icon" * (RP / "textures" / "item" / f"{name}_icon.png").exists()
+
+
+def slug(give: str) -> str: return give.replace("@", "_v")
 
 
 @lru_cache(maxsize=None)
@@ -287,8 +296,8 @@ def files(cfg: dict) -> dict[Path, bytes]:
             fn(f"count/{n}", f"# {note} Sets #can slf.tmp to 1 if the player has everything it takes, and notes for the window how much of it that is.", "scoreboard players set #can slf.tmp 1",
                *(l for give, k in stuff.items() for l in (
                    f"execute store result score #have slf.tmp run clear @s {material(give)} 0", f"execute if score #have slf.tmp matches {k}.. run scoreboard players set #have slf.tmp {k}",
-                   f"execute store result storage slf:shop v.h{n}_{give} int 1 run scoreboard players get #have slf.tmp", f'data modify storage slf:shop v.c{n}_{give} set value "{GREEN}"',
-                   f'execute if score #have slf.tmp matches ..{k - 1} run data modify storage slf:shop v.c{n}_{give} set value "{RED}"', f"execute if score #have slf.tmp matches ..{k - 1} run scoreboard players set #can slf.tmp 0")),
+                   f"execute store result storage slf:shop v.h{n}_{slug(give)} int 1 run scoreboard players get #have slf.tmp", f'data modify storage slf:shop v.c{n}_{slug(give)} set value "{GREEN}"',
+                   f'execute if score #have slf.tmp matches ..{k - 1} run data modify storage slf:shop v.c{n}_{slug(give)} set value "{RED}"', f"execute if score #have slf.tmp matches ..{k - 1} run scoreboard players set #can slf.tmp 0")),
                f'data modify storage slf:shop v.p{n} set value "{GOLD}"', f'execute unless score @s slf.mahni matches {price}.. run data modify storage slf:shop v.p{n} set value "{RED}"',
                f"execute unless score @s slf.mahni matches {price}.. run scoreboard players set #can slf.tmp 0", f"scoreboard players operation #can_{n} slf.tmp = #can slf.tmp")
             before.append(f"function slf:shop/count/{n}")

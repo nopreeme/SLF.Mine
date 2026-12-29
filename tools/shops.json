@@ -67,6 +67,27 @@
         {"id": 28, "name": "Bog Spear", "text": "A real spear, and its mud slows.", "price": 120, "needs": {"gray_ore": 3, "stone": 2, "mud_frog_skin": 2}, "give": "bog_spear", "icon": ["model:bog_spear"]},
         {"id": 29, "name": "Mudclod Stone Hammer", "text": "Slow, heavy, and its mud slows.", "price": 130, "needs": {"gray_ore": 2, "stone": 8, "mud_frog_skin": 1}, "give": "mudclod_hammer", "icon": ["model:mudclod_hammer"]}
       ]
+    },
+    "bilac": {
+      "id": 8, "npc": "Bilac", "color": "#FF8A38", "title": "Rabituza Smithy", "tab": "Smithy", "greeting": "Put it on the anvil. Let's see what it wants to be.",
+      "needs": "scores={slf.q.horn=2..}",
+      "items": [
+        {"id": 30, "name": "Vorpal Sledge", "text": "As heavy as the rabbit that swings it.", "price": 250, "needs": {"rabbit_neckband": 2, "gray_ore": 6, "silver_ore": 3}, "give": "vorpal_sledge", "icon": ["model:vorpal_sledge"]},
+        {"id": 31, "name": "Giant-Killing Skewer", "text": "Made only from things bigger than you.", "price": 300, "needs": {"mud_digger_tooth": 2, "digger_hide": 1, "ravenous_fang": 1}, "give": "giant_killing_skewer", "icon": ["model:giant_killing_skewer"]},
+        {"id": 32, "name": "Super Cat-Teaser Lv.100", "text": "Don't ask. Just don't show it to a cat.", "price": 250, "needs": {"python_white_hair": 2, "silver_ore": 2}, "give": "super_cat_teaser", "icon": ["model:super_cat_teaser"]},
+        {"id": 33, "name": "Two Ducusram", "text": "Two Version 3 Marsh Daggers, ascended.", "word": "Ascend", "price": 500, "needs": {"marsh_dagger@3": 2, "silver_ore": 6}, "give": "ducusram", "icon": ["model:ducusram"]},
+        {"id": 34, "name": "Darkhelm Spear Zanbaralia", "text": "Black as the fang in its head.", "price": 600, "needs": {"lycagons_fang": 1, "silver_ore": 6, "marshcoffin_fossil": 2}, "give": "zanbaralia", "icon": ["model:zanbaralia"]}
+      ]
+    },
+    "bilac_sea": {
+      "id": 9, "at": "bilac", "npc": "Bilac", "color": "#FF8A38", "title": "Gear from the Deep", "tab": "Deep Sea", "greeting": "Bring me somethin' from the bottom of the sea.",
+      "needs": "scores={slf.q.horn=2..}",
+      "items": [
+        {"id": 35, "name": "Blue Predator", "text": "To hunt what lives in the water.", "price": 600, "needs": {"flamehair_fin": 3, "silver_ore": 4}, "give": "blue_predator", "icon": ["model:blue_predator"]},
+        {"id": 36, "name": "Dis Pater", "text": "A mirror shield, cut from a skull.", "price": 900, "needs": {"mirror_bone": 2, "silver_ore": 4}, "give": "dis_pater", "icon": ["model:dis_pater"]},
+        {"id": 37, "name": "Lacedaemon Helm", "text": "A visored helmet from the deep.", "price": 450, "needs": {"flamehair_fin": 2, "silver_ore": 3}, "give": "helm_lacedaemon", "icon": ["slf:item/helm_lacedaemon"]},
+        {"id": 38, "name": "Lacedaemon Girdle", "text": "Plates on a belt. It gives you health.", "price": 500, "needs": {"flamehair_fin": 3, "silver_ore": 4}, "give": "belt_lacedaemon", "icon": ["slf:item/belt_lacedaemon"]}
+      ]
     }
   }
 }

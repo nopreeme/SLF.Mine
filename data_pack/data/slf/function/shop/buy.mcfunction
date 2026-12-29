@@ -41,3 +41,14 @@ execute if score #item slf.tmp matches 23 run return run function slf:shop/item/
 execute if score #item slf.tmp matches 27 run return run function slf:shop/item/27
 execute if score #item slf.tmp matches 28 run return run function slf:shop/item/28
 execute if score #item slf.tmp matches 29 run return run function slf:shop/item/29
+execute if score #item slf.tmp matches 108 run return run function slf:shop/visit/bilac
+execute if score #item slf.tmp matches 30 run return run function slf:shop/item/30
+execute if score #item slf.tmp matches 31 run return run function slf:shop/item/31
+execute if score #item slf.tmp matches 32 run return run function slf:shop/item/32
+execute if score #item slf.tmp matches 33 run return run function slf:shop/item/33
+execute if score #item slf.tmp matches 34 run return run function slf:shop/item/34
+execute if score #item slf.tmp matches 109 run return run function slf:shop/visit/bilac_sea
+execute if score #item slf.tmp matches 35 run return run function slf:shop/item/35
+execute if score #item slf.tmp matches 36 run return run function slf:shop/item/36
+execute if score #item slf.tmp matches 37 run return run function slf:shop/item/37
+execute if score #item slf.tmp matches 38 run return run function slf:shop/item/38

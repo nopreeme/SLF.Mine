@@ -166,7 +166,16 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   from ore. What they share is the Fossil Rod's one known trait: hard hits, short life. The three mud weapons have only
   Japanese names there; Mire Straight Sword, Bog Spear and Mudclod Stone Hammer are our translations. Their look, their material (Stone
   from the veins, Mud Frog Skin) and what they share, mud that slows what they hit, are ours. So is the look of the Stone Staff,
-  Stone Shield and Iron Spear. Ascending Marsh Daggers into Ducusram is Bilac's work, later.
+  Stone Shield and Iron Spear. Ascending Marsh Daggers into Ducusram is Bilac's work.
+- **Where weapons come from** follows the series where it says so. Bilac's smithy opens after the quest: Blue Predator, Dis Pater and the Lacedaemon
+  pieces from sea monsters, Ducusram from Version 3 Marsh Daggers, the Giant-Killing Skewer only from monsters bigger than a player. Mercenaries begin
+  with the Mercenary Twinblades (so those are Common) in place of an Iron Sword and Wood Shield. Ours: every recipe's numbers; that Bilac makes the Vorpal Sledge, the Super Cat-Teaser and
+  Zanbaralia (the last from Lycagon's Fang); Rust Sabers from goblins. The Flamehair Fin (Arctus Regalecus) and the Mirror Bone (Atlanticus Lepnorca) are the series'
+  own; Ctarnidd drops them, because it summons both monsters in its fight, until they exist themselves.
+- **Still only by command** (14 weapons). In the series they need: Togetsu a Quad Beetle Shell and Vorpal Choppers, forged by Vysache; Whalelore Togetsu, a Golden
+  Scorpion's stinger and a scale of Atlanticus Lepnorca; the Empire Bee Twin an Empire Bee Queen; General Dullahan's Decapitator the General, and Bilac reforges
+  it into the Flame General's; Gilta Brille Crystal Scorpions. The Crescent Blade waits for a shop in another town. Open: Wethermon's Blade, Antinomy,
+  Caledfwlch and the Slaughter Bringer (in the series a one-handed magic sword, ours is a polearm).
 - **The Diremarsh's look**: mud, pools and curved horns of rock as in the anime; mist, dead trees, reeds and purple algae from V9.
   Its sky is pale grey by day, in a biome of its own (`slf:diremarsh`). Sunset stays orange: the game has no setting for that in a biome.
   Whatever asks "is this the marsh?" asks for the tag `#slf:area/diremarsh`, never for a biome by name.
@@ -188,7 +197,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 | Work | Branch |
 |---|---|
-| Shop windows, Garren's shop, the Solo Killer's Trophy, the ore veins, the pickaxes, the status window and the marsh's sky (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
+| Bilac's smithy and sources for the command-only weapons | `claude/dreamy-babbage-3s5lpa` |
 | World map: plan of the continent, then Firstia and the forest's edge | `claude/map-building` |
 
 ## Working together

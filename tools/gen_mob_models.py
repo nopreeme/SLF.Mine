@@ -69,6 +69,34 @@ def draw_fang(px):
             if 0 <= x < 16: px[x, y] = ((90, 70, 60) if y < 3 else (236, 230, 210) if x < cx else (200, 192, 170)) + (255,)
 
 
+def draw_fin(px):
+    """Arctus Regalecus Flamehair Fin: rays of red membrane like burning hair, on a strip of silver-blue scales."""
+    R, RD, RL, O, S, SD = (206, 44, 48), (138, 22, 40), (238, 92, 60), (255, 170, 84), (150, 190, 214), (78, 112, 150)
+    tops = (9, 6, 7, 3, 5, 1, 3, 1, 4, 2, 6, 5, 9)
+    for i, top in enumerate(tops):
+        for y in range(top, 13 - (i in (0, 12))): px[i + 1, y] = (O if y == top else RL if y == top + 1 else RD if i % 2 else R) + (255,)
+    for x in range(2, 13): px[x, 12] = (S if x % 3 else SD) + (255,); px[x, 13] = SD + (255,)
+
+
+def draw_mirror_bone(px):
+    """Mirror Bone: a pale plate of skull, polished like a mirror on its face, with a chipped edge."""
+    B, BD, BL, M, MD, G = (222, 220, 206), (150, 146, 142), (246, 244, 234), (120, 178, 214), (58, 92, 150), (232, 250, 255)
+    rows = {1: (6, 9), 2: (4, 11), 3: (3, 12), 4: (2, 13), 5: (2, 13), 6: (2, 13), 7: (2, 13), 8: (3, 13), 9: (3, 12), 10: (4, 12), 11: (5, 11), 12: (5, 9), 13: (6, 8)}
+    for y, (a, b) in rows.items():
+        for x in range(a, b + 1):
+            edge = x in (a, b) or y in (1, 13) or not (rows.get(y - 1, (99, 0))[0] <= x <= rows.get(y - 1, (99, 0))[1]) or not (rows.get(y + 1, (99, 0))[0] <= x <= rows.get(y + 1, (99, 0))[1])
+            inner = a + 2 <= x <= b - 2 and 3 <= y <= 11
+            px[x, y] = ((BL if x + y < 11 else BD) if edge else (G if (x + y) in (11, 12) else M if x + y < 16 else MD) if inner else B) + (255,)
+
+
+def draw_black_fang(px):
+    """Lycagon's Fang: a curved black fang, violet light along its edge and in its root."""
+    for y in range(1, 15):
+        w_ = max(0, (16 - y) // 4); cx = 5 + (y * y) // 34
+        for x in range(cx - w_, cx + w_ + 1):
+            if 0 <= x < 16: px[x, y] = ((112, 60, 190) if y < 3 else (176, 112, 255) if x == cx - w_ else (62, 48, 92) if x < cx else (26, 20, 42)) + (255,)
+
+
 def draw_neckband(px):
     """Rabbit Neckband (兎の首巻布): a red cloth scarf, looped, with a hanging tail."""
     RED, DARK, LIGHT = (178, 34, 40), (120, 20, 26), (214, 70, 70)
@@ -357,6 +385,7 @@ def main():
     models = {"devourers_scale": item_icon("devourers_scale", draw_scale), "python_white_hair": item_icon("python_white_hair", draw_hair),
               "mud_digger_tooth": item_icon("mud_digger_tooth", draw_tooth), "digger_hide": item_icon("digger_hide", draw_hide),
               "ravenous_fang": item_icon("ravenous_fang", draw_fang), "rabbit_neckband": item_icon("rabbit_neckband", draw_neckband),
+              "flamehair_fin": item_icon("flamehair_fin", draw_fin), "mirror_bone": item_icon("mirror_bone", draw_mirror_bone), "lycagons_fang": item_icon("lycagons_fang", draw_black_fang),
               "mahni_purse": item_icon("mahni_purse", draw_purse), "wild_herb": item_icon("wild_herb", draw_herb), "beef_package": item_icon("beef_package", draw_package), "antidote_bundle": item_icon("antidote_bundle", draw_antidote_bundle), "tomic_journal": item_icon("tomic_journal", draw_journal), "plated_vambraces": item_icon("plated_vambraces", draw_vambraces), "sealed_letter": item_icon("sealed_letter", draw_letter),
               "tome_of_truth_tombguard": item_icon("tome_of_truth_tombguard", draw_tome_tombguard), "tome_of_truth_abyss": item_icon("tome_of_truth_abyss", draw_tome_abyss),
               "inventoria_key": item_icon("inventoria_key", draw_inventoria_key), "ether_reactor": item_icon("ether_reactor", draw_ether_reactor),

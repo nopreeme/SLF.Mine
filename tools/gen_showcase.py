@@ -35,7 +35,7 @@ TAG = "slf.showcase"
 HALF = 24                    # the plaza is (2*HALF+1) blocks square
 HEIGHT = 15                  # air cleared above the floor
 ITEM_COLS, ITEM_STEP = 16, 3
-ITEM_ROWS_Z = (-23, -20.5, -18, -15.5, -13, -10.5, -8, -5.5)
+ITEM_ROWS_Z = tuple(-23 + round(2.2 * i, 1) for i in range(9))
 
 # SLF's own monsters: (label, spawn function, level for #spawn_lv or None for its usual range)
 SLF_MOBS = [("Goblin", "goblin", None), ("Redcap Goblin", "red_hat_goblin", None), ("Orc", "orc", None),

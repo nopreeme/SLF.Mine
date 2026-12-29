@@ -10,8 +10,7 @@ tag @s add slf.skill.manbufu
 tag @s add slf.skill.duelism
 tag @s add slf.skill.overheat
 tag @s add slf.skill.ignition
-function slf:give/iron_sword
-function slf:give/wood_shield
+function slf:give/mercenary_twin_blades_v1
 function slf:give/chainmail_chestplate
 function slf:give/leather_pants
 function slf:give/leather_boots

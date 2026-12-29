@@ -287,7 +287,7 @@ creature types). Each shows its level in its name.
 
 | Monster | Where it appears | Level | Notable drops |
 |---|---|---|---|
-| **Goblin** | Forests and taiga, above ground: two in five wild zombies | 3–10 | Goblin Hand Axe 25%, Mahni Purse 30% |
+| **Goblin** | Forests and taiga, above ground: two in five wild zombies | 3–10 | Goblin Hand Axe 25%, Rust Saber 5%, Mahni Purse 30% |
 | **Orc** | The Rampant Forest between Firstia and Secondil (forests and taiga): one in twenty wild zombies, always leading two goblins | 10–14 | 1–2 Mahni Purses |
 | **Vorpal Bunny** | Forests and taiga, rare: one in three wild rabbits, one in twenty wild zombies | 8–30 | **Vorpal Choppers 5%**, Rabbit Neckband 12% |
 | **Redcap Goblin** | Swamps (the Diremarsh), **night only**: half of the wild zombies; gone at dawn | 14–22 | Redcap Iron Axe 20%, Red Hood 5%, 1–2 Mahni Purses |
@@ -366,8 +366,8 @@ Ctarnidd (a beam) and Siegwurm (fireballs) still fight like the mob they are bui
 
 | Colossus | Appears | Player level | Level | Body | Drops (from the series) |
 |---|---|---|---|---|---|
-| **Ctarnidd of the Abyss** | Swimming in a deep ocean | 40+ | 110 | 3D: a black, masked figure growing out of a pale octopus, with glowing glyphs | Tome of Truth: Abyss Edition and Abyssal Warning Bell (everyone who fought); one of Ctarnidd's eight grails each (planned) |
-| **Lycagon the Nightslayer** | Open sky at night | 50+ | 115 | 3D: a black wolf with a burning violet back, always hunting | Lycagon's Fang |
+| **Ctarnidd of the Abyss** | Swimming in a deep ocean | 40+ | 110 | 3D: a black, masked figure growing out of a pale octopus, with glowing glyphs | Tome of Truth: Abyss Edition and Abyssal Warning Bell (everyone who fought); 3–5 Flamehair Fins and 1–2 Mirror Bones for [Bilac](#bilacs-smithy), every time; one of Ctarnidd's eight grails each (planned) |
+| **Lycagon the Nightslayer** | Open sky at night | 50+ | 115 | 3D: a black wolf with a burning violet back, always hunting | Lycagon's Fang, every time |
 | **Siegwurm the Sky Ruler** | Open sky above y=150 | 55+ | 120 | 3D: a golden dragon with four wings and six horns, one of them broken | — |
 | **Wethermon the Tombguard** | The Nether | 60+ | 125 | 3D: a horned, armoured swordsman | Tome of Truth: The Tombguard and the Inventoria Key (everyone who fought); the Seiten Skillbook, the Non-Standard Ether Reactor and the Brooch of Faraway Prayer |
 
@@ -448,7 +448,7 @@ coordinates.
 |---|---|---|---|
 | Every Magician Needs a Book | Emul | Bring a book, 8 lapis lazuli and 16 carrots | 120 EXP, 2 Basic Health Potions, 40 Mahni, and Emul's spell: jump high and run fast for 3 minutes |
 | Someone Stronger | Vysache | Defeat a monster at least 20 levels above you: a Vorpal Soul win | 300 EXP, 10 stat points, Vorpal Choppers, 100 Mahni |
-| What It Wants to Be | Bilac | Bring a Mud Digger Tooth, a Digger Hide (one Mud Digger has both) and 8 iron ingots | 300 EXP, Battlehorn Helm "4A" |
+| What It Wants to Be | Bilac | Bring a Mud Digger Tooth, a Digger Hide (one Mud Digger has both) and 8 iron ingots | 300 EXP, Battlehorn Helm "4A", and [Bilac's smithy](#bilacs-smithy) |
 
 ### Garren's questline
 
@@ -518,6 +518,28 @@ Secondil's blacksmith makes things too, in two more tabs of his window: the **Fo
   mends the weapon, and keeps its enchantments
 - **Marsh Dagger:** for ten seconds after a critical hit it wears half as fast
 - Only ore from the veins counts, not raw iron from elsewhere
+
+
+### Bilac's smithy
+
+Once *What It Wants to Be* is done, Bilac in Rabituza works for you: talk to them and the window opens. Two tabs:
+
+| Smithy | Takes | Mahni |
+|---|---|---|
+| **Vorpal Sledge** | 2 Rabbit Neckbands, 6 Gray Ore, 3 Silver Ore | 250 |
+| **Giant-Killing Skewer** | 2 Mud Digger Teeth, a Digger Hide, a Ravenous Fang: only things bigger than you, as in the series | 300 |
+| **Super Cat-Teaser Lv.100** | 2 Python White Hair, 2 Silver Ore | 250 |
+| Two **Ducusram** | 2 Marsh Daggers **raised to Version 3** by the forgemaster, 6 Silver Ore | 500 |
+| **Darkhelm Spear Zanbaralia** | Lycagon's Fang, 6 Silver Ore, 2 Marshcoffin Fossils | 600 |
+
+| Deep Sea | Takes | Mahni |
+|---|---|---|
+| **Blue Predator** | 3 Flamehair Fins, 4 Silver Ore | 600 |
+| **Dis Pater** | 2 Mirror Bones, 4 Silver Ore | 900 |
+| **Lacedaemon Helm** | 2 Flamehair Fins, 3 Silver Ore | 450 |
+| **Lacedaemon Girdle** | 3 Flamehair Fins, 4 Silver Ore | 500 |
+
+Flamehair Fins and Mirror Bones come from Ctarnidd, Lycagon's Fang from Lycagon: every win gives them again.
 
 ## The Diremarsh
 
@@ -597,8 +619,8 @@ frame, a badge and a name colour. Under the badge it says **damage**, **speed** 
 
 | Rarity | Weapons |
 |---|---|
-| **Common** | Wooden Sword, Stone Sword, Stone Axe, Iron Sword, Iron Dagger, Iron Spear, Iron Hammer, Wood Staff, Stone Staff, Fossil Rod, Wood Shield, Stone Shield, Rust Saber, Goblin Hand Axe |
-| **Uncommon** | Marsh Daggers, Fossil Nail Dagger, Fossil Tail Sword, Fossil Spine Spear, Mire Straight Sword, Bog Spear, Mudclod Stone Hammer, Mercenary Twinblades, Redcap Iron Axe, Crescent Blade; the Reinforced and Silver Pickaxes |
+| **Common** | Wooden Sword, Stone Sword, Stone Axe, Iron Sword, Iron Dagger, Iron Spear, Iron Hammer, Wood Staff, Stone Staff, Fossil Rod, Wood Shield, Stone Shield, Mercenary Twinblades, Rust Saber, Goblin Hand Axe |
+| **Uncommon** | Marsh Daggers, Fossil Nail Dagger, Fossil Tail Sword, Fossil Spine Spear, Mire Straight Sword, Bog Spear, Mudclod Stone Hammer, Redcap Iron Axe, Crescent Blade; the Reinforced and Silver Pickaxes |
 | **Rare** | Vorpal Choppers, Ravenous Serpent Spear, Super Cat-Teaser, Vorpal Sledge, Giant-Killing Skewer; the Marshcoffin Pickaxe |
 | **Epic** | Togetsu, Ducusram, Empire Bee Twin, General Dullahan's Decapitator, Blue Predator, Slaughter Bringer, Zanbaralia |
 | **Legendary** | Whalelore, Gilta Brille, Dis Pater, Flame General's Decapitator |
@@ -844,5 +866,5 @@ Described in the design or the lore, but not built yet:
 - **Shop armour from the series:** the Mercenary's Helm (傭兵の兜), the Snakeskin set (蛇革) and the Hard Chain set,
   and the Stone Shield
 - **Crescent Blade** (formerly Bilac's Crescent Blade) sold in a shop in another town
-- Survival sources for the 22 items marked in the catalogue
+- Survival sources for the items marked in the catalogue (14 of the weapons: most wait for a monster of their own)
 - Balance: every number in the pack is a first pass

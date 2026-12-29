@@ -153,13 +153,15 @@ def chance_in(loot, key):
 FOUND = {"tomic_journal": "Found at Tomic's dig site (The Missing Miner)", "sigil_banner": "Left at the Redcap camp (Red Hoods in the Reeds)"}
 
 
-SHOP = {"lysa": "Lysa (florist)", "bartender": "the Bartender", "garren": "Garren (armour shop)", "forgemaster": "Secondil's forgemaster"}
+SHOP = {"lysa": "Lysa (florist)", "bartender": "the Bartender", "garren": "Garren (armour shop)", "forgemaster": "Secondil's forgemaster", "bilac": "Bilac (Rabituza)"}
 SHOP_ITEMS = {str(i["id"]): (SHOP[s.get("at", k)], i) for k, s in json.loads((ROOT / "tools" / "shops.json").read_text(encoding="utf-8"))["shops"].items() for i in s["items"]}
 
 
 def in_words(needs):
     names = {"gray_ore": ("Gray Ore", "Gray Ore"), "silver_ore": ("Silver Ore", "Silver Ore"), "marshcoffin_fossil": ("Marshcoffin Fossil", "Marshcoffin Fossils"),
-             "stone": ("Stone", "Stone"), "mud_frog_skin": ("Mud Frog Skin", "Mud Frog Skins")}
+             "stone": ("Stone", "Stone"), "mud_frog_skin": ("Mud Frog Skin", "Mud Frog Skins"), "rabbit_neckband": ("Rabbit Neckband", "Rabbit Neckbands"),
+             "marsh_dagger@3": ("Marsh Dagger (Version 3)", "Marsh Daggers (Version 3)"), **{g: (gen_items.ITEMS[g]["name"], {"python_white_hair": "Python White Hair", "mud_digger_tooth": "Mud Digger Teeth"}.get(g, gen_items.ITEMS[g]["name"] + "s")) for g in needs
+             if g in ("mud_digger_tooth", "digger_hide", "ravenous_fang", "python_white_hair", "lycagons_fang", "flamehair_fin", "mirror_bone")}}
     return ", ".join(f"{n} {names[g][n > 1]}" for g, n in needs.items())
 
 
@@ -205,9 +207,6 @@ def sources(item, give=None):
         elif rel.startswith("function/class/grant/"): out.append(f"Starting gear: {stem.replace('_', ' ').title()}")
         elif rel.startswith("function/mob/body/"): out.append(f"Carried by {MOBS[{'redcap': 'red_hat_goblin'}.get(stem, stem)]}")
         elif rel.startswith("function/mob/"): out.append(f"Carried by {MOBS.get(f.parent.name, f.parent.name.replace('_', ' '))}")
-        elif rel.startswith("advancement/"):
-            title = LANG.get(f"advancements.slf.{stem}.title")
-            if title: out.append(f"Advancement: {title}")
         elif rel.startswith("function/skills/learn/"): out.append("Teaches its skill when picked up")
         elif rel.startswith("function/quest/garren/"): out.append(f"Used in {QUESTS.get(stem, stem)}")
     if item["key"] in ("slf.mud_frog_skin",): out.append("Used in Splitblade Set (Garren)")
