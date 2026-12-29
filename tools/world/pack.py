@@ -75,4 +75,8 @@ def people(S, piece):
         for _, x, y, z in ore[n:n + 100]: S.cmd(f"forceload add {x} {z}")
         for kind, x, y, z in ore[n:n + 100]: wait(S, x, z, x, z) if (x, z) == (ore[n][1], ore[n][3]) else None; S.cmd(f"execute if loaded {x} {y} {z} positioned {x} {y} {z} run function slf:ore/place/{kind}")
         S.wait_ticks(20); print("veins:", S.cmd("execute if entity @e[tag=slf.vein]"), "of", len(piece.veins)); S.cmd("forceload remove all")
+    has = lambda f: (M.ROOT / f"data_pack/data/slf/function/{f}.mcfunction").exists()                       # (what the pack does not have is left out)
+    for k, (x, y, z, _) in piece.marks.items():
+        if k.startswith("lair_") and has("mob/camp/place"): S.cmd(f"forceload add {x - 16} {z - 16} {x + 16} {z + 16}"); wait(S, x - 16, z - 16, x + 16, z + 16); S.cmd(f"execute positioned {x + 0.5} {y} {z + 0.5} run function slf:mob/camp/place"); S.wait_ticks(10); S.cmd("forceload remove all"); print("goblin camp:", k)
+    if has("alpha/start"): S.cmd("function slf:alpha/start"); print("alpha: started")
     print("people:", len(piece.people), "marks:", S.cmd("data get storage slf:world")); S.cmd("forceload remove all")

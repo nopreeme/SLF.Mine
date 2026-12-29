@@ -185,6 +185,14 @@ class SlantingRocks(unittest.TestCase):
             q = K.Rock(k, *v); u, w = np.meshgrid(np.linspace(0, q.long, 40), np.linspace(-1, 1, 9)); x, z = q.place(u, w * (q.wide(u) + 3)); F = self.land.fields(x, z)
             self.assertGreater(float(F["road"].min()), 10, k); self.assertLess(float(F["mountain"].max()), 1, k); self.assertGreater(min(float(np.hypot(x - a, z - b).min()) for a, b in others), 25, k)
 
+    def test_the_goblins_have_room_in_their_lairs(self):
+        for i, (x, z) in enumerate(wilds.LAIRS):
+            p = build.Piece(self.land, (x // 16 * 16 - 48, z // 16 * 16 - 48, x // 16 * 16 + 64, z // 16 * 16 + 64)); p.make(); X, Y, Z, _ = p.marks[f"lair_{i + 1}"]
+            for a in range(-2, 3):
+                for b in range(-2, 3):
+                    self.assertNotIn(p.c.get(X + a, Y - 1, Z + b), ("air",), i)
+                    for h in (0, 1): self.assertIn(p.c.get(X + a, Y + h, Z + b).split("[")[0], OPEN, i)
+
     def test_one_can_climb_them_and_the_cave_looks_out(self):
         for k, v in K.ROCKS.items():
             if not v[-1]: continue
