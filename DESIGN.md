@@ -204,7 +204,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 | Work | Branch |
 |---|---|
-| Bilac's smithy and sources for the command-only weapons | `claude/dreamy-babbage-3s5lpa` |
+| Shop windows, Garren's shop, the Solo Killer's Trophy, the ore veins, the pickaxes, the status window and the marsh's sky (built; not in `Dev` yet) | `claude/dreamy-babbage-3s5lpa` |
 | World map: plan of the continent, then Firstia and the forest's edge | `claude/map-building` |
 
 ## Working together
