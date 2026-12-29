@@ -7,7 +7,7 @@ file by hand; re-run the tool after changing an item. Weapons and armour are lis
 the way the game's tooltip does, plus enchantments and other modifiers. Items without a custom icon use the vanilla
 item's look.
 
-**30 items are not obtainable in survival yet**: they exist in the packs but no monster, quest or shop gives
+**29 items are not obtainable in survival yet**: they exist in the packs but no monster, quest or shop gives
 them. They're marked in the tables below.
 
 \* the project's own: not from Shangri-La Frontier (quest rewards, shop goods and gear made for this pack).
@@ -56,7 +56,7 @@ them. They're marked in the tables below.
 | <img src="resource_pack/assets/slf/textures/item/ducusram_icon.png" width="32" alt=""> | **Ducusram** | diamond sword | **Epic**, damage 8, speed 2.6 | What Marsh Daggers become. One for each hand. | Made by Bilac (Rabituza) from 2 Marsh Daggers (Version 3), 6 Silver Ore and 500 Mahni | `/function slf:give/ducusram` |
 | <img src="resource_pack/assets/slf/textures/item/empire_bee_estoc_icon.png" width="32" alt=""> | **Empire Bee Twin: Estoc** | diamond sword | **Epic**, damage 8, speed 2.6 | The long right blade, thin as a sting. | *Not obtainable in survival yet* (give command only) | `/function slf:give/empire_bee_estoc` |
 | <img src="resource_pack/assets/slf/textures/item/empire_bee_maingauche_icon.png" width="32" alt=""> | **Empire Bee Twin: Main-Gauche** | diamond sword | **Epic**, damage 8, speed 2.6 | The short left blade, made to parry. | *Not obtainable in survival yet* (give command only) | `/function slf:give/empire_bee_maingauche` |
-| <img src="resource_pack/assets/slf/textures/item/dullahan_decapitator_icon.png" width="32" alt=""> | **General Dullahan's Decapitator** | iron sword | **Epic**, damage 15, speed 1 | What General Dullahan leaves behind: worn, but still heavy. | *Not obtainable in survival yet* (give command only) | `/function slf:give/dullahan_decapitator` |
+| <img src="resource_pack/assets/slf/textures/item/dullahan_decapitator_icon.png" width="32" alt=""> | **General Dullahan's Decapitator** | iron sword | **Epic**, damage 15, speed 1 | What General Dullahan leaves behind: worn, but still heavy. | Drop: General Dullahan (player kills, 50%) | `/function slf:give/dullahan_decapitator` |
 | <img src="resource_pack/assets/slf/textures/item/slaughter_bringer_icon.png" width="32" alt=""> | **Slaughter Bringer** | stick | **Epic**, damage 13, speed 1.2 | A polearm for a crowd of enemies. | *Not obtainable in survival yet* (give command only) | `/function slf:give/slaughter_bringer` |
 | <img src="resource_pack/assets/slf/textures/item/togetsu_waning_icon.png" width="32" alt=""> | **Togetsu: Waning** | iron sword | **Epic**, damage 8, speed 2.4 | Rabbit Moon - Waning. The black left blade, forged by Vysache. / *Evolves into Whalelore* | *Not obtainable in survival yet* (give command only) | `/function slf:give/togetsu_waning` |
 | <img src="resource_pack/assets/slf/textures/item/togetsu_waxing_icon.png" width="32" alt=""> | **Togetsu: Waxing** | iron sword | **Epic**, damage 8, speed 2.4 | Rabbit Moon - Waxing. The white right blade, forged by Vysache. / *Evolves into Whalelore* | *Not obtainable in survival yet* (give command only) | `/function slf:give/togetsu_waxing` |
@@ -181,4 +181,4 @@ them. They're marked in the tables below.
 
 | | Item | Base | Stats | Description | Where it comes from | Give command |
 |---|---|---|---|---|---|---|
-| <img src="resource_pack/assets/slf/textures/item/mahni_purse.png" width="32" alt=""> | **Mahni Purse** | paper | **Common** | 10 Mahni. Added to your purse / when you pick it up. | Drop: Empire Bee Hunter (player kills, 30%)<br>Drop: Empire Bee Queen (player kills)<br>Drop: Goblin (player kills, 30%)<br>Drop: Ground Sheep (1-2, player kills)<br>Drop: the Mud Digger (area boss) (10-15, player kills)<br>Drop: Orc (1-2, player kills)<br>Drop: Quad Beetle (3-5, player kills)<br>Drop: the Ravenous Snake (area boss) (5-8, player kills)<br>Drop: Redcap Goblin (1-2, player kills) | `/function slf:give/mahni_purse` |
+| <img src="resource_pack/assets/slf/textures/item/mahni_purse.png" width="32" alt=""> | **Mahni Purse** | paper | **Common** | 10 Mahni. Added to your purse / when you pick it up. | Drop: Empire Bee Hunter (player kills, 30%)<br>Drop: Empire Bee Queen (player kills)<br>Drop: General Dullahan (player kills)<br>Drop: Goblin (player kills, 30%)<br>Drop: Ground Sheep (1-2, player kills)<br>Drop: the Mud Digger (area boss) (10-15, player kills)<br>Drop: Orc (1-2, player kills)<br>Drop: Quad Beetle (3-5, player kills)<br>Drop: the Ravenous Snake (area boss) (5-8, player kills)<br>Drop: Redcap Goblin (1-2, player kills) | `/function slf:give/mahni_purse` |

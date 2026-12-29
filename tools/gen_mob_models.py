@@ -381,6 +381,7 @@ BONES = ("_body", "_head", "_arm", "_arm_m", "_leg", "_leg_m")                  
 POSES = {"goblin": BONES, "red_hat_goblin": BONES, "orc": BONES, "vorpal_bunny": ("", "_leap"), "mud_frog": ("", "_leap"),
          "ground_sheep": ("_body", "_head", "_jaw", "_fore", "_fore_m", "_hind", "_hind_m"),
          "empire_bee": ("_body", "_wing", "_wing_m"), "empire_bee_worker": ("_body", "_wing", "_wing_m"), "empire_bee_queen": ("_body", "_abd", "_head", "_wing", "_wing_m", "_legs"),
+         "general_dullahan": ("_body", "_neck", "_knight", "_arm", "_arm_m", "_tail", "_fore", "_fore_m", "_hind", "_hind_m"),
          "quad_beetle": ("_body", "_head", "_pin", "_pin_m", "_case", "_case_m", "_legs", "_legs_m"),
          # the bosses, in parts too (mob/boss/ravenous_snake, mud_digger)
          "ravenous_snake_head": ("_neck", "_head", "_jaw", "_tongue", "_fang", "_lfang"), "ravenous_snake_body": ("",),

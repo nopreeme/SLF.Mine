@@ -179,5 +179,7 @@ scoreboard objectives add slf.shell dummy
 scoreboard objectives add slf.bee dummy
 scoreboard objectives add slf.call dummy
 scoreboard objectives add slf.brood dummy
+# Where General Dullahan is in its charge (mob/general_dullahan/tick)
+scoreboard objectives add slf.ride dummy
 
 tellraw @a[gamemode=creative] {"text":"[SLF] Shangri-La Frontier pack loaded.","color":"gold"}

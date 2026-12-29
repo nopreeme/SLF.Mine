@@ -2,6 +2,7 @@
 #   Rampant Forest (forests and taiga above y=55): 8 in 20 become Goblins, 1 in 20 an Orc leading two more goblins,
 #   1 in 20 is replaced by a rare Vorpal Bunny
 #   Prismatic Forest Grotto (lush caves): 1 in 5 is replaced by a Quad Beetle or a swarm of Empire Bees (mob/grotto)
+#   Canyon of the Ancient Souls (badlands, until the map has it), at night only: 1 in 30 is replaced by General Dullahan
 #   Diremarsh (swamps above y=55), at night only: 1 in 2 become Redcap Goblins
 # Named, baby, AI-less zombies and zombies elsewhere stay zombies.
 tag @s add slf.seen
@@ -13,6 +14,9 @@ execute if score #roll slf.tmp matches 1 if biome ~ ~ ~ #slf:grotto_mobs run ret
 execute unless entity @s[y=55,dy=400] run return 0
 execute store result score #roll slf.tmp run random value 1..20
 execute if predicate slf:night if biome ~ ~ ~ #slf:area/diremarsh if score #roll slf.tmp matches 1..10 run return run function slf:mob/red_hat_goblin/convert
+execute store result score #rare slf.tmp run random value 1..30
+execute if score #dullahan slf.tmp matches 1.. run scoreboard players operation #rare slf.tmp = #dullahan slf.tmp
+execute if score #rare slf.tmp matches 1 if predicate slf:night if predicate slf:sky if biome ~ ~ ~ #slf:canyon_mobs run return run function slf:mob/general_dullahan/replace
 execute unless biome ~ ~ ~ #minecraft:is_forest unless biome ~ ~ ~ #minecraft:is_taiga run return 0
 execute if score #roll slf.tmp matches 1 run return run function slf:mob/vorpal_bunny/replace_zombie
 execute if score #roll slf.tmp matches 2..9 run return run function slf:mob/goblin/convert

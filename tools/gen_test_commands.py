@@ -195,6 +195,7 @@ def main():
                              run("[Bee Worker]", "yellow", "/function slf:test/mob/empire_bee_worker", "An Empire Bee Worker (random level 18-22): peaceful until it is hit"),
                              run("[Bee Hunter]", "yellow", "/function slf:test/mob/empire_bee_hunter", "An Empire Bee Hunter (random level 20-25)"),
                              run("[Bee Queen]", "gold", "/function slf:test/mob/empire_bee_queen", "An Empire Bee Queen (random level 33-36): she commands every Empire Bee near her and calls Hunters"),
+                             run("[General Dullahan]", "light_purple", "/function slf:test/mob/general_dullahan", "General Dullahan (random level 42-48): duck when it charges"),
                              run("[Clear mobs]", "dark_gray", "/function slf:test/mob/clear", "Removes SLF mobs within 32 blocks")]))
     menu.append(row("Bosses", [run(f"[{name}]", color, f"/function slf:test/mob/boss_{bid}", f"{full}, level {lv}, six blocks ahead") for bid, name, full, color, lv in BOSSES] +
                        [run("[Night]", "dark_blue", "/function slf:test/time_night", "Midnight of a full moon (Lycagon comes out at night)"),
@@ -267,9 +268,9 @@ def main():
     write("test/time_night.mcfunction", [GENERATED, "time set 18000", "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T("Midnight, full moon.", "yellow")])])
     write("test/time_day.mcfunction", [GENERATED, "time set 1000", "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T("Morning.", "yellow")])])
     for gid, name in (("goblin", "Goblin"), ("red_hat_goblin", "Redcap Goblin"), ("orc", "Orc"), ("mud_frog", "Mud Frog"), ("ground_sheep", "Ground Sheep"), ("quad_beetle", "Quad Beetle"),
-                      ("empire_bee_worker", "Empire Bee Worker"), ("empire_bee_hunter", "Empire Bee Hunter"), ("empire_bee_queen", "Empire Bee Queen")):
+                      ("empire_bee_worker", "Empire Bee Worker"), ("empire_bee_hunter", "Empire Bee Hunter"), ("empire_bee_queen", "Empire Bee Queen"), ("general_dullahan", "General Dullahan")):
         write(f"test/mob/{gid}.mcfunction", [GENERATED, f"execute positioned ^ ^ ^3 run function slf:mob/{gid}/spawn",
-              "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T(f"{'An' if name[0] in 'AEIO' else 'A'} {name} appears.", "yellow")])])
+              "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T(f"{'' if gid == 'general_dullahan' else 'An ' if name[0] in 'AEIO' else 'A '}{name} appears.", "yellow")])])
     write("test/mob/clear.mcfunction", [GENERATED, "execute store result score #n slf.tmp run kill @e[tag=slf.mob,distance=..32]",
           "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T("SLF mobs removed: ", "yellow"), {"score": {"name": "#n", "objective": "slf.tmp"}, "color": "yellow"}])])
     write("test/karma.mcfunction", [GENERATED, "scoreboard players set @s slf.karma 100", "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T("Karma 100. A Bounty Hunter is on the way.", "yellow")])])

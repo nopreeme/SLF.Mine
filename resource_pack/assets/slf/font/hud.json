@@ -241,6 +241,15 @@
     },
     {
       "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_ducked.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue119"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "slf:font/hud/icon_star.png",
       "height": 9,
       "ascent": 8,

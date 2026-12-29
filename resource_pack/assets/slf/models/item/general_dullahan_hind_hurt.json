@@ -1,0 +1,7 @@
+{
+ "parent": "slf:item/general_dullahan_hind",
+ "textures": {
+  "0": "slf:item/general_dullahan_hurt",
+  "particle": "slf:item/general_dullahan_hurt"
+ }
+}

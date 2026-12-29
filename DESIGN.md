@@ -172,9 +172,9 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   with the Mercenary Twinblades (so those are Common) in place of an Iron Sword and Wood Shield. Ours: every recipe's numbers; that Bilac makes the Vorpal Sledge, the Super Cat-Teaser and
   Zanbaralia (the last from Lycagon's Fang); Rust Sabers from goblins. The Flamehair Fin (Arctus Regalecus) and the Mirror Bone (Atlanticus Lepnorca) are the series'
   own; Ctarnidd drops them, because it summons both monsters in its fight, until they exist themselves.
-- **Still only by command** (14 weapons). In the series they need: Togetsu a Quad Beetle Shell and Vorpal Choppers, forged by Vysache; Whalelore Togetsu, a Golden
-  Scorpion's stinger and a scale of Atlanticus Lepnorca; the Empire Bee Twin an Empire Bee Queen; General Dullahan's Decapitator the General, and Bilac reforges
-  it into the Flame General's; Gilta Brille Crystal Scorpions. The Crescent Blade waits for a shop in another town. Open: Wethermon's Blade, Antinomy and
+- **Still only by command** (13 weapons). In the series they need: Togetsu a Quad Beetle Shell and Vorpal Choppers, forged by Vysache; Whalelore Togetsu, a Golden
+  Scorpion's stinger and a scale of Atlanticus Lepnorca; the Empire Bee Twin an Empire Bee Queen; and Bilac reforges General Dullahan's
+  Decapitator into the Flame General's; Gilta Brille Crystal Scorpions. The Crescent Blade waits for a shop in another town. Open: Wethermon's Blade, Antinomy and
   Caledfwlch.
 - **The Slaughter Bringer becomes a sword**, the black one-handed magic sword of the series; what we have now is a polearm. Decided, not built: new work on
   weapons and gear waits for the owner's reference library.
@@ -197,6 +197,10 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   says that parts of a Queen went into the Empire Bee Twin; its recipe waits for the reference library). The web novel's other bees (General, Chancellor, Knights, Guards,
   Princess) are not made: no pictures. Inside each is a real bee, so it flies and stings by itself; `mob/empire_bee` keeps it angry, alive and out of beehives.
   `mob/grotto` decides what comes in a cave monster's place.
+- **General Dullahan** is the rare monster of the Canyon of the Ancient Souls, between Fourfolkshire and Eighthold. Known from the series: headless knight, headless
+  horse, both in armour; a canyon full of undead in violet mist, where holy water helps; it drops its great sword, the Decapitator, which does more to a neck. Ours: the
+  level (42–48), the numbers, and that its charge cuts at neck height, so that ducking saves you. Until the map has the canyon it lives in the badlands
+  (`tags/worldgen/biome/canyon_mobs`); a biome called `slf:canyon` gets it by itself. The canyon's other monsters, the Wyvern Zombie and the Humming Lich, are still to do.
 - **The Solo Killer's Trophy** is won once per player. "Alone" means nobody else hit the Mud Digger and it hit nobody else;
   bystanders don't count. The title stands before the player's name.
 
