@@ -2,6 +2,7 @@
 execute as @a at @s as @e[type=minecraft:rabbit,tag=!slf.seen,distance=..64] at @s run function slf:mob/rabbit_seen
 # Wild swamp frogs near players are Mud Frogs (mob/frog_seen).
 execute as @a at @s as @e[type=minecraft:frog,tag=!slf.seen,distance=..64] at @s run function slf:mob/frog_seen
+# (hoglins of the biome slf:grotto are Quad Beetles and Empire Bees)
 # Ground Sheep: what the marsh's own biome spawns as hoglins, and some of the wild sheep of the swamps (mob/hoglin_seen, sheep_seen)
 execute as @a at @s as @e[type=minecraft:hoglin,tag=!slf.seen,distance=..64] at @s run function slf:mob/hoglin_seen
 execute as @a at @s as @e[type=minecraft:sheep,tag=!slf.seen,distance=..64] at @s run function slf:mob/sheep_seen
@@ -25,6 +26,8 @@ tag @e[tag=slf.orc,tag=!slf.flash_mob] add slf.flash_mob
 tag @e[tag=slf.vorpal_bunny,tag=slf.bodied,tag=!slf.flash_mob] add slf.flash_mob
 tag @e[tag=slf.mud_frog,tag=slf.bodied,tag=!slf.flash_mob] add slf.flash_mob
 tag @e[tag=slf.ground_sheep,tag=!slf.flash_mob] add slf.flash_mob
+tag @e[tag=slf.quad_beetle,tag=!slf.flash_mob] add slf.flash_mob
+execute as @e[type=minecraft:bee,tag=slf.empire_bee] at @s run function slf:mob/empire_bee/leave
 tag @e[tag=slf.snake,tag=!slf.flash_mob] add slf.flash_mob
 tag @e[tag=slf.mud_digger,tag=!slf.flash_mob] add slf.flash_mob
 tag @e[tag=slf.boss_lycagon,tag=!slf.flash_mob] add slf.flash_mob

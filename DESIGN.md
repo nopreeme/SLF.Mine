@@ -189,9 +189,9 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   with the Mercenary Twinblades (so those are Common) in place of an Iron Sword and Wood Shield. Ours: every recipe's numbers; that Bilac makes the Vorpal Sledge, the Super Cat-Teaser and
   Zanbaralia (the last from Lycagon's Fang); Rust Sabers from goblins. The Flamehair Fin (Arctus Regalecus) and the Mirror Bone (Atlanticus Lepnorca) are the series'
   own; Ctarnidd drops them, because it summons both monsters in its fight, until they exist themselves.
-- **Still only by command** (14 weapons). In the series they need: Togetsu a Quad Beetle Shell and Vorpal Choppers, forged by Vysache; Whalelore Togetsu, a Golden
-  Scorpion's stinger and a scale of Atlanticus Lepnorca; the Empire Bee Twin an Empire Bee Queen; General Dullahan's Decapitator the General, and Bilac reforges
-  it into the Flame General's; Gilta Brille Crystal Scorpions. The Crescent Blade waits for a shop in another town. Open: Wethermon's Blade, Antinomy and
+- **Still only by command** (13 weapons). In the series they need: Togetsu a Quad Beetle Shell and Vorpal Choppers, forged by Vysache; Whalelore Togetsu, a Golden
+  Scorpion's stinger and a scale of Atlanticus Lepnorca; the Empire Bee Twin an Empire Bee Queen; and Bilac reforges General Dullahan's
+  Decapitator into the Flame General's; Gilta Brille Crystal Scorpions. The Crescent Blade waits for a shop in another town. Open: Wethermon's Blade, Antinomy and
   Caledfwlch.
 - **The Slaughter Bringer becomes a sword**, the black one-handed magic sword of the series; what we have now is a polearm. Decided, not built: new work on
   weapons and gear waits for the owner's reference library.
@@ -203,6 +203,25 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   Ours: the levels (14–20), the numbers, the wind-up that shows a charge is coming, and that its wool is armour it loses when it stops. The biome
   spawns them as hoglins, by day too, and `spawn_costs` keeps them about 5 to a player's surroundings. It drops wool,
   meat and money; whether its horns should become a material is open. Bandit Vultures, also listed for the marsh, have no picture yet.
+- **The Quad Beetle** lives in the Prismatic Forest Grotto. Known from the series: over 5 metres long, navy with yellow eyes, four horns; it flies straight ahead
+  spinning like a drill, through monsters and terrain; its shell takes many blows to crack, and then it is open; it drops horn, mandible, shell and elytron.
+  Ours: the levels (26–32), the numbers, that a wall cracks the shell, that it never breaks blocks (players' buildings), and the soft back under the wing cases, which
+  no picture shows. It is a hoglin inside. A biome that should have it, or Empire Bees, spawns hoglins (`mob/grotto`): `slf:grotto` needs them in its `spawners` (with `spawn_costs`, as `slf:diremarsh`
+  has them). Togetsu needs its shell; that recipe waits for the reference library.
+- **Empire Bees** live in the same Grotto. Known from the series: Workers collect, Hunters attack; weak alone, dangerous as a swarm; a Queen, much bigger, with orange
+  stripes, red eyes and leafy feelers, makes them attack together, and when she dies they scatter; the stinger has no venom; the drops Pollen Hair, Stinger and Mandible.
+  Ours: levels and numbers, the pollen balls on a Worker's legs (to tell it from a Hunter), that the Queen calls Hunters three times, and the Queen Stinger (the series only
+  says that parts of a Queen went into the Empire Bee Twin; its recipe waits for the reference library). The web novel's other bees (General, Chancellor, Knights, Guards,
+  Princess) are not made: no pictures. Inside each is a real bee, so it flies and stings by itself; `mob/empire_bee` keeps it angry, alive and out of beehives.
+  `mob/grotto` decides what comes in a cave monster's place.
+- **General Dullahan** is the rare monster of the Canyon of the Ancient Souls, between Fourfolkshire and Eighthold. Known from the series: headless knight, headless
+  horse, both in armour; a canyon full of undead in violet mist, where holy water helps; it drops its great sword, the Decapitator, which does more to a neck. Ours: the
+  level (42–48), the numbers, and that its charge cuts at neck height, so that ducking saves you. Until the map has the canyon it lives in the badlands
+  (`tags/worldgen/biome/canyon_mobs`); a biome called `slf:canyon` gets it by itself. The canyon's other monsters, the Wyvern Zombie and the Humming Lich, are still to do.
+- **Crystal Scorpions** live on the Crystal Nest Cliff. Known from the series: giants of pure white crystal without eyes, well over level 100; hidden among the crystals, they
+  attack from ambush, in swarms, with charges, claws and sting; they drop Carapace, Pincer, Leg and Claw, and more rarely the Stinger. Ours: the numbers, how they look hidden, and that
+  the sting gets stuck in the ground. Until the map has the cliff they live on the ice spikes (`tags/worldgen/biome/crystal_mobs`); a biome called `slf:crystal_nest_cliff` gets them by
+  itself. Gilta Brille, which is made from these pieces, waits for the owner's reference library.
 - **The Solo Killer's Trophy** is won once per player. "Alone" means nobody else hit the Mud Digger and it hit nobody else;
   bystanders don't count. The title stands before the player's name.
 

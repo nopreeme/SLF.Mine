@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:ice_spikes",
+    {
+      "id": "slf:crystal_nest_cliff",
+      "required": false
+    }
+  ]
+}

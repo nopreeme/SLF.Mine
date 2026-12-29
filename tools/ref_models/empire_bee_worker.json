@@ -1,0 +1,37 @@
+{
+ "extends": "empire_bee.json",
+ "name": "empire_bee_worker",
+ "source": "Empire Bee Anime.png; the balls of pollen on its legs are ours, as on real bees, to tell it from a Hunter",
+ "drop": [
+  "sting"
+ ],
+ "palettes": {
+  "pol": [
+   "#a8641c",
+   "#d08a28",
+   "#eeb03c",
+   "#f8d070"
+  ]
+ },
+ "add": [
+  {
+   "name": "pollen",
+   "pal": "pol",
+   "blob": [
+    12.7,
+    6.6,
+    4.4
+   ],
+   "r": [
+    1.9,
+    2.3,
+    1.9
+   ],
+   "step": 2.0,
+   "soft": 0,
+   "mirror": true,
+   "fur": 0.15,
+   "base": 0.6
+  }
+ ]
+}

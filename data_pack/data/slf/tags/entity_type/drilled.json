@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#minecraft:undead",
+    "#minecraft:arthropod",
+    "minecraft:creeper",
+    "minecraft:hoglin",
+    "minecraft:sheep",
+    "minecraft:cow",
+    "minecraft:pig",
+    "minecraft:chicken"
+  ]
+}

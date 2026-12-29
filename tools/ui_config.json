@@ -75,7 +75,8 @@
         "color": "#7CE07C",
         "parts": ["Mud! Find solid ground"],
         "reserve": "Mud! Find solid ground"
-      }
+      },
+      "ducked": {"_about": "General Dullahan's blade went over the player's head", "icon": "none", "color": "#C89BFF", "parts": ["Ducked!"], "reserve": "Ducked!"}
     }
   },
 

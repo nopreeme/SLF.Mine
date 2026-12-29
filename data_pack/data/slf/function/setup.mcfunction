@@ -172,5 +172,16 @@ scoreboard objectives add slf.pose dummy
 scoreboard objectives add slf.frame dummy
 # Where a Ground Sheep is in its charge (mob/ground_sheep/tick)
 scoreboard objectives add slf.sheep dummy
+# Where a Quad Beetle is in its flight, and how many blows its shell still takes (mob/quad_beetle/tick)
+scoreboard objectives add slf.beetle dummy
+scoreboard objectives add slf.shell dummy
+# Empire Bees: ticks until one looks for prey again; a Queen's command and how often she can still call new Hunters
+scoreboard objectives add slf.bee dummy
+scoreboard objectives add slf.call dummy
+scoreboard objectives add slf.brood dummy
+# Where General Dullahan is in its charge (mob/general_dullahan/tick)
+scoreboard objectives add slf.ride dummy
+# Which special attack a Crystal Scorpion is in (mob/crystal_scorpion/tick)
+scoreboard objectives add slf.scorp dummy
 
 tellraw @a[gamemode=creative] {"text":"[SLF] Shangri-La Frontier pack loaded.","color":"gold"}
