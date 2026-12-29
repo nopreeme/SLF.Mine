@@ -1797,7 +1797,7 @@ class AlphaWorld(Base):
     def test_arriving_in_thirdrema_ends_it_once(self):
         self.grant("swordsman"); self.addCleanup(S.cmd, "kill @e[type=minecraft:marker,tag=slf.area.thirdrema]"); S.as_player("function slf:area/set/thirdrema"); S.wait_cycle(); S.wait_cycle(); S.wait_cycle()
         self.assertIn("failed", S.cmd("execute if entity @a[tag=slf.alpha_done]"), "it ended in an ordinary world"); S.cmd("function slf:alpha/start"); S.wait_cycle(); S.wait_cycle(); S.wait_cycle()
-        self.assertIn("passed", S.cmd("execute if entity @a[tag=slf.alpha_done]")); self.assertEqual(int(re.search(r"has (-?\d+)", S.cmd("scoreboard players get #exp_rate slf.exp_seen"))[1]), 15)
+        self.assertIn("passed", S.cmd("execute if entity @a[tag=slf.alpha_done]")); self.assertEqual(int(re.search(r"has (-?\d+)", S.cmd("scoreboard players get #exp_rate slf.exp_seen"))[1]), 1, "the alpha has an EXP rate of its own")
 
 
 

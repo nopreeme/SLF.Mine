@@ -48,7 +48,7 @@ When you die you keep your levels and your items. Bosses come back 15 seconds la
 
 ## What is different in the alpha
 
-- **All EXP counts 15 times**, so quests and a normal amount of fighting get you to the level each place asks for. Change it with `/function slf:admin/exp_rate {n:15}`.
+- **EXP is at its normal pace** (it counts once). An admin can speed a world up with `/function slf:admin/exp_rate {n:2}` or more.
 - **Only our monsters.** No zombies, skeletons or creepers. The forest at night is full of goblins. Undo it with `/function slf:admin/own_monsters {on:0}`.
 
 ## Known gaps
