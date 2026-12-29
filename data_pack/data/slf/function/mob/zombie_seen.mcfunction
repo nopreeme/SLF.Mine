@@ -1,5 +1,6 @@
 # Runs once per wild zombie near a player (mob/tick), at the zombie. Design doc V9:
 #   Rampant Forest (forests and taiga above y=55): 8 in 20 become Goblins, 1 in 20 an Orc leading two more goblins,
+#   3 in 20 make way for an Almiraj,
 #   1 in 20 is replaced by a rare Vorpal Bunny
 #   Prismatic Forest Grotto (lush caves): 1 in 5 is replaced by a Quad Beetle or a swarm of Empire Bees (mob/grotto)
 #   Canyon of the Ancient Souls (badlands, until the map has it), at night only: 1 in 30 is replaced by General Dullahan,
@@ -28,4 +29,5 @@ execute if score #roll slf.tmp matches 1..4 if biome ~ ~ ~ #slf:crystal_mobs run
 execute unless biome ~ ~ ~ #minecraft:is_forest unless biome ~ ~ ~ #minecraft:is_taiga run return 0
 execute if score #roll slf.tmp matches 1 run return run function slf:mob/vorpal_bunny/replace_zombie
 execute if score #roll slf.tmp matches 2..9 run return run function slf:mob/goblin/convert
-execute if score #roll slf.tmp matches 10 run function slf:mob/orc/convert
+execute if score #roll slf.tmp matches 10 run return run function slf:mob/orc/convert
+execute if score #roll slf.tmp matches 11..13 run function slf:mob/almiraj/replace

@@ -12,12 +12,12 @@ scoreboard players operation #since slf.tmp -= @s slf.area_time
 execute if score #a slf.tmp = @s slf.area_last if score #since slf.tmp matches 0..1200 run return 0
 scoreboard players operation @s slf.area_last = #a slf.tmp
 scoreboard players operation @s slf.area_time = #now slf.tmp
-execute if score #a slf.tmp matches 1 run return run function slf:area/banner/vorpal_colosseum
-execute if score #a slf.tmp matches 2 run return run function slf:area/banner/rabituza
-execute if score #a slf.tmp matches 3 run return run function slf:area/banner/firstia
-execute if score #a slf.tmp matches 4 run return run function slf:area/banner/secondil
-execute if score #a slf.tmp matches 5 run return run function slf:area/banner/thirdrema
-execute if score #a slf.tmp matches 6 run return run function slf:area/banner/rampant_forest
-execute if score #a slf.tmp matches 7 run return run function slf:area/banner/diremarsh
-execute if score #a slf.tmp matches 8 run return run function slf:area/banner/grotto
-execute if score #a slf.tmp matches 9 run return run function slf:area/banner/hidden_garden
+execute if score #a slf.tmp matches 1 run return run function slf:area/banner/firstia
+execute if score #a slf.tmp matches 2 run return run function slf:area/banner/secondil
+execute if score #a slf.tmp matches 3 run return run function slf:area/banner/thirdrema
+execute if score #a slf.tmp matches 4 run return run function slf:area/banner/rampant_forest
+execute if score #a slf.tmp matches 5 run return run function slf:area/banner/diremarsh
+execute if score #a slf.tmp matches 6 run return run function slf:area/banner/grotto
+execute if score #a slf.tmp matches 7 run return run function slf:area/banner/hidden_garden
+execute if score #a slf.tmp matches 8 run return run function slf:area/banner/rabituza
+execute if score #a slf.tmp matches 9 run return run function slf:area/banner/vorpal_colosseum

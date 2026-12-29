@@ -9,6 +9,27 @@
           "type": "minecraft:model",
           "model": "slf:item/chest_splitblade"
         }
+      },
+      {
+        "when": "slf.leather_tunic",
+        "model": {
+          "type": "minecraft:model",
+          "model": "slf:item/leather_tunic"
+        }
+      },
+      {
+        "when": "slf.guard_cloak",
+        "model": {
+          "type": "minecraft:model",
+          "model": "slf:item/guard_cloak"
+        }
+      },
+      {
+        "when": "slf.beginner_leather_chestplate",
+        "model": {
+          "type": "minecraft:model",
+          "model": "slf:item/beginner_leather_chestplate"
+        }
       }
     ],
     "fallback": {

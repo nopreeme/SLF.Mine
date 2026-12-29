@@ -313,6 +313,33 @@
     },
     {
       "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_horn_stuck.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue121"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_war_cry.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue122"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_camp_beaten.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue123"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "slf:font/hud/icon_star.png",
       "height": 9,
       "ascent": 8,

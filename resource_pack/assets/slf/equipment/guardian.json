@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "slf:guardian"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "slf:guardian"
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/handheld",
+ "textures": {
+  "layer0": "slf:item/thirdrema_guard_spear_icon"
+ }
+}

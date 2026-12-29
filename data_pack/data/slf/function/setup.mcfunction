@@ -6,6 +6,9 @@ scoreboard objectives add slf.choose_class trigger
 scoreboard objectives add slf.focus_choose trigger
 scoreboard objectives add slf.level dummy
 scoreboard objectives add slf.exp dummy
+# How many times all EXP counts (admin/exp_rate): #exp_rate, 1 unless an admin sets it. slf.exp_seen: a player's EXP when it was last looked at
+scoreboard objectives add slf.exp_seen dummy
+execute unless score #exp_rate slf.exp_seen matches 1.. run scoreboard players set #exp_rate slf.exp_seen 1
 scoreboard objectives add slf.sp_points dummy
 scoreboard objectives add slf.boss_kills dummy
 
@@ -173,6 +176,14 @@ scoreboard objectives add slf.marsh_n dummy
 scoreboard objectives add slf.hurt dummy
 scoreboard objectives add slf.pose dummy
 scoreboard objectives add slf.frame dummy
+# Where a Goblin Chief is in its war cry (mob/goblin_chief/tick), who has been told about it, and the goblin camps (mob/camp)
+scoreboard objectives add slf.cry dummy
+scoreboard objectives add slf.cry_told dummy
+scoreboard objectives add slf.camp dummy
+scoreboard objectives add slf.camp_t dummy
+# Where an Almiraj is in its charge (mob/almiraj/tick), and who has been told about its horn
+scoreboard objectives add slf.alm dummy
+scoreboard objectives add slf.alm_told dummy
 # Where a Ground Sheep is in its charge (mob/ground_sheep/tick)
 scoreboard objectives add slf.sheep dummy
 # Where a Quad Beetle is in its flight, and how many blows its shell still takes (mob/quad_beetle/tick)

@@ -16,6 +16,20 @@
           "type": "minecraft:model",
           "model": "slf:item/boots_secondil_guard"
         }
+      },
+      {
+        "when": "slf.boots_thirdrema_guard",
+        "model": {
+          "type": "minecraft:model",
+          "model": "slf:item/boots_thirdrema_guard"
+        }
+      },
+      {
+        "when": "slf.basic_iron_boots",
+        "model": {
+          "type": "minecraft:model",
+          "model": "slf:item/basic_iron_boots"
+        }
       }
     ],
     "fallback": {

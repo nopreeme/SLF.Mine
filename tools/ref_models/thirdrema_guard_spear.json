@@ -1,0 +1,4 @@
+{
+ "extends": "thirdrema_spear.json", "name": "thirdrema_guard_spear", "source": "The spear of Thirdrema's gate guards (thirdrema_spear.json), held the way a player holds one",
+ "pose": "spear", "first": 0.56, "size": null, "unit": null, "grip": [0, 60]
+}

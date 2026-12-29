@@ -190,6 +190,8 @@ def main():
                              run("[Redcap Goblin]", "red", "/function slf:test/mob/red_hat_goblin", "A Redcap Goblin (random level 14-22) three blocks ahead; hit it and it calls for help"),
                              run("[Orc]", "dark_green", "/function slf:test/mob/orc", "An Orc (random level 10-14) with its two-goblin scouting party"),
                              run("[Mud Frog]", "dark_aqua", "/function slf:test/mob/mud_frog", "A Mud Frog (random level 14-18): swords barely hurt it"),
+                             run("[Goblin Chief]", "gold", "/function slf:test/mob/goblin_chief", "A Goblin Chief (random level 10-13): hit it while it draws breath and it cannot cry"),
+                             run("[Almiraj]", "yellow", "/function slf:test/mob/almiraj", "An Almiraj (random level 3-9): sidestep its charge and its horn gets stuck in the next tree"),
                              run("[Ground Sheep]", "light_purple", "/function slf:test/mob/ground_sheep", "A Ground Sheep (random level 14-20): it charges, and is open to attack when it stops"),
                              run("[Quad Beetle]", "blue", "/function slf:test/mob/quad_beetle", "A Quad Beetle (random level 26-32): break its shell, or let it fly into a wall"),
                              run("[Bee Worker]", "yellow", "/function slf:test/mob/empire_bee_worker", "An Empire Bee Worker (random level 18-22): peaceful until it is hit"),
@@ -269,7 +271,7 @@ def main():
               "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T(f"{full} appears.", "yellow")])])
     write("test/time_night.mcfunction", [GENERATED, "time set 18000", "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T("Midnight, full moon.", "yellow")])])
     write("test/time_day.mcfunction", [GENERATED, "time set 1000", "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T("Morning.", "yellow")])])
-    for gid, name in (("goblin", "Goblin"), ("red_hat_goblin", "Redcap Goblin"), ("orc", "Orc"), ("mud_frog", "Mud Frog"), ("ground_sheep", "Ground Sheep"), ("quad_beetle", "Quad Beetle"),
+    for gid, name in (("almiraj", "Almiraj"), ("goblin", "Goblin"), ("goblin_chief", "Goblin Chief"), ("red_hat_goblin", "Redcap Goblin"), ("orc", "Orc"), ("mud_frog", "Mud Frog"), ("ground_sheep", "Ground Sheep"), ("quad_beetle", "Quad Beetle"),
                       ("empire_bee_worker", "Empire Bee Worker"), ("empire_bee_hunter", "Empire Bee Hunter"), ("empire_bee_queen", "Empire Bee Queen"), ("general_dullahan", "General Dullahan"), ("wyvern_zombie", "Wyvern Zombie"), ("crystal_scorpion", "Crystal Scorpion"), ("golden_scorpion", "Golden Scorpion")):
         write(f"test/mob/{gid}.mcfunction", [GENERATED, f"execute positioned ^ ^ ^3 run function slf:mob/{gid}/spawn",
               "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T(f"{'' if gid == 'general_dullahan' else 'An ' if name[0] in 'AEIO' else 'A '}{name} appears.", "yellow")])])

@@ -27,6 +27,8 @@ execute if entity @e[tag=slf.strike,limit=1] run function slf:mob/boss/strike/ti
 execute if entity @e[tag=slf.mob_body,limit=1] run function slf:mob/body/tick
 execute as @e[tag=slf.flash_mob] run function slf:mob/flash/check
 execute as @e[type=minecraft:hoglin,tag=slf.ground_sheep] at @s if entity @a[distance=..48] run function slf:mob/ground_sheep/tick
+execute as @e[type=minecraft:hoglin,tag=slf.almiraj] at @s if entity @a[distance=..48] run function slf:mob/almiraj/tick
+execute as @e[type=minecraft:zombie,tag=slf.goblin_chief] at @s if entity @a[distance=..48] run function slf:mob/goblin_chief/tick
 execute as @e[type=minecraft:hoglin,tag=slf.quad_beetle] at @s if entity @a[distance=..48] run function slf:mob/quad_beetle/tick
 execute as @e[type=minecraft:zombie,tag=slf.general_dullahan] at @s if entity @a[distance=..48] run function slf:mob/general_dullahan/tick
 execute as @e[type=minecraft:zombie,tag=slf.wyvern_zombie] at @s if entity @a[distance=..48] run function slf:mob/wyvern_zombie/tick

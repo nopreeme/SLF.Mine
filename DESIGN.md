@@ -114,6 +114,8 @@ What the manga's own "Strategy Forum" pages (volumes 7 and 14, sent by the owner
 - **Thirdrema** is the big city, on a mountain like a wedding cake with three tiers: the castle tier for the nobility, the upper
   tier for high-level players, the lower tier for commoners. Alert guards at the gates stop whoever looks odd. They look as in the
   anime (`npc/place/thirdrema_guard`; the generic `town_guard` in teal is for the other towns); what they say is ours.
+  Players can wear their armour (`thirdrema_guard`): a pointed helmet over a rust hood, white shoulder plates, a long rust skirt, and carry
+  their spear. Ours: the front of the boots.
 - **The Iron Ruin of the Divinity** joins Thirdrema to Sixenveldt: a ruin of the Age of Divinity, dark walls with lines like
   circuits, floating blocks of metal, more ruined the deeper you go.
 - **Tearlight Lake** is hidden there: a deep blue underground lake with light drifting over it like snow. The Livestide Lake Serpent
@@ -134,6 +136,10 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 - Names follow the official English ones: Emul, Vysache, Rabituza, Bilac. "Wethermon" stays.
 - NPCs talk in the box at the bottom of the screen; money is Mahni.
+- Worn looks: the Battlehorn Helm "4A" follows episode 17 (one long and one short horn, a curved pair at the sides, a beak between red eyes); its back is ours.
+  The Guard Issue Cloak is Halvor's teal cloak and hangs down the back. Basic Iron follows a tiny plate wearer in the street of Eleventar in the anime (not named there); the Red Hood is the
+  Redcap Goblin's own. The Guardian's Great, leather and chainmail pieces, the Beginner Leather Chestplate, the Basic Armor Piece and the Lacedaemon pieces are
+  our own design: we found no picture of them. Lacedaemon is an old Greek helmet in the Arctus Regalecus's silver, with its burning fins as the crest.
 - Models follow STYLE.md. Armour isn't made with Meshy. The owner will polish armour and icon textures by hand later.
 - Thirdrema and the Diremarsh lie west of Secondil.
 - **Map scale: 8 blocks to a unit** of `world_map.json`. The continent is about 18,000 x 11,000 blocks; Firstia to Secondil
@@ -229,6 +235,13 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   attack from ambush, in swarms, with charges, claws and sting; they drop Carapace, Pincer, Leg and Claw, and more rarely the Stinger. Ours: the numbers, how they look hidden, and that
   the sting gets stuck in the ground. Until the map has the cliff they live on the ice spikes (`tags/worldgen/biome/crystal_mobs`); a biome called `slf:crystal_nest_cliff` gets them by
   itself. Gilta Brille, which is made from these pieces, waits for the owner's reference library.
+- **Goblin camps** (`mob/camp`) and the **Goblin Chief** are ours; the series has goblins, but no chief. They give the Rampant Forest a fight to choose besides the snake.
+  The map marks the places (`LAIRS` in `tools/world/wilds.py`).
+- **Pace of levels.** At the pack's own pace the road to Thirdrema takes far too long for a test: 12,850 EXP to level 10 and 5,000 a level from there, against 5 to 12 EXP a kill.
+  The alpha world therefore counts all EXP 15 times (`slf:alpha/start`), which gives about level 10 at the snake and about 20 at the Mud Digger with the quests and some fighting.
+  The curve itself is unchanged: how fast it should be in the end is still open.
+- **The Almiraj** is a common monster of the Rampant Forest: web novel chapters 5 to 7 name it ("a rabbit that has grown a horn") and its meat, nothing else, and the series
+  never drew it. Its look follows the legend it is named for (al-mi'raj, in a manuscript from 1565); the charge and the stuck horn are ours.
 - **Wyvern Zombies** are the common undead of the same canyon. Known from the series: small undead dragons; that is all, no attacks and no drops are named. Ours: the
   numbers, the pounce with the curse, and that they fall to a heap of bones and stand up once more unless the heap is smashed or struck with holy power.
 - **The Humming Lich** is the area boss of the same canyon and the source of its miasma. Known from the series: a sorceress with a grudge, now a singing skeleton; blows

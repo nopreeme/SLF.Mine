@@ -288,6 +288,8 @@ creature types). Each shows its level in its name.
 | Monster | Where it appears | Level | Notable drops |
 |---|---|---|---|
 | **Goblin** | Forests and taiga, above ground: two in five wild zombies | 3–10 | Goblin Hand Axe 25%, Rust Saber 5%, Mahni Purse 30% |
+| **Almiraj** | The Rampant Forest (forests and taiga): half of the wild rabbits and three in twenty wild zombies make way for one | 3–9 | 1–2 Almiraj Meat; 35% a Mahni Purse |
+| **Goblin Chief** | The goblin camps of the Rampant Forest | 10–13 | 2–3 Mahni Purses; 1–3 leather; 40% Goblin Hand Axe |
 | **Orc** | The Rampant Forest between Firstia and Secondil (forests and taiga): one in twenty wild zombies, always leading two goblins | 10–14 | 1–2 Mahni Purses |
 | **Vorpal Bunny** | Forests and taiga, rare: one in three wild rabbits, one in twenty wild zombies | 8–30 | **Vorpal Choppers 5%**, Rabbit Neckband 12% |
 | **Redcap Goblin** | Swamps (the Diremarsh), **night only**: half of the wild zombies; gone at dawn | 14–22 | Redcap Iron Axe 20%, Red Hood 5%, 1–2 Mahni Purses |
@@ -303,6 +305,12 @@ creature types). Each shows its level in its name.
 | **Golden Scorpion** | Rare: 1 in 30 zombies of the ice spikes (and of `slf:crystal_nest_cliff` once the map has it) at night, under the open sky; one at a time, gone at dawn | 115–120 | Gleaming Crystal Stinger (cut it off, or 25%), Reaping Crystal Claw 60%, Darkening Crystal Shell 60%, Whipping Crystal Tail 50%, Crystal Lifecore 20%, 20–30 Mahni Purses |
 
 - **Goblin** — small and quick: big ragged ears, red eyes, a tunic, bandaged feet and a stone axe. It walks, winds up, chops and falls over in one smooth movement
+- **Almiraj** — a golden, speckled rabbit with one long black horn. It lowers the horn (the warning), then runs 10 blocks straight ahead: its attack + 3. Step aside in
+  front of a tree or a wall and the horn gets **stuck for 3 seconds**: strike then. Its meat can be cooked
+- **Goblin Chief** — leads a **goblin camp**: a beast's skull on its brow, a fur mantle, an axe twice as big. It bends over and draws breath, then cries: every goblin
+  around it is faster and stronger for 8 seconds. Hit it while it draws breath and there is no cry. Counts as a goblin for *Clearing the Outskirts*
+- **Goblin camps** — two huts, a fire and a chest, at three places in the Rampant Forest. A chief and four goblins (levels 5–8) come out when you get near. The chest opens when the
+  last of them is down: 3–5 Mahni Purses, 2 Basic Health Potions, bread, iron, sometimes a Goblin Hand Axe. After 20 minutes with nobody near, the camp is full again
 - **Orc** — big and slow, hits hard: a brown pig-headed brute with tusks, a wooden club and a tattered loincloth. Orcs roam the Rampant Forest, each leading two goblins
 - **Vorpal Bunny** — an upright grey rabbit with a red scarf (a full 3D body). Fast, armoured and hostile. Its rare
   drop, the **Vorpal Choppers**, are the red twinblades. Beating a high-level one early is the classic way to earn Vorpal Soul
@@ -674,7 +682,7 @@ frame, a badge and a name colour. Under the badge it says **damage**, **speed** 
 
 | Rarity | Weapons |
 |---|---|
-| **Common** | Wooden Sword, Stone Sword, Stone Axe, Iron Sword, Iron Dagger, Iron Spear, Iron Hammer, Wood Staff, Stone Staff, Fossil Rod, Wood Shield, Stone Shield, Mercenary Twinblades, Rust Saber, Goblin Hand Axe |
+| **Common** | Wooden Sword, Stone Sword, Stone Axe, Iron Sword, Iron Dagger, Iron Spear, Thirdrema Guard Spear, Iron Hammer, Wood Staff, Stone Staff, Fossil Rod, Wood Shield, Stone Shield, Mercenary Twinblades, Rust Saber, Goblin Hand Axe |
 | **Uncommon** | Marsh Daggers, Fossil Nail Dagger, Fossil Tail Sword, Fossil Spine Spear, Mire Straight Sword, Bog Spear, Mudclod Stone Hammer, Redcap Iron Axe, Crescent Blade; the Reinforced and Silver Pickaxes |
 | **Rare** | Vorpal Choppers, Ravenous Serpent Spear, Super Cat-Teaser, Vorpal Sledge, Giant-Killing Skewer; the Marshcoffin Pickaxe |
 | **Epic** | Togetsu, Ducusram, Empire Bee Twin, General Dullahan's Decapitator, Blue Predator, Slaughter Bringer, Zanbaralia |
@@ -686,7 +694,7 @@ protects better. A whole set of plain iron gives 15 armour; the Guardian's Great
 
 | Rarity | Armour |
 |---|---|
-| **Common** | Starting leather and chainmail, Beginner Leather Chestplate, Basic Armor Piece, Garren's Basic Iron, Secondil Guard set |
+| **Common** | Starting leather and chainmail, Beginner Leather Chestplate, Basic Armor Piece, Garren's Basic Iron, Secondil Guard set, Thirdrema Guard set |
 | **Uncommon** | Splitblade set (13 armour), Guard Issue Cloak, Red Hood |
 | **Rare** | Battlehorn Helm "4A" (+2 health), Guardian's Great set, Garren's Plated Vambraces |
 | **Epic** | Lacedaemon Helm and Girdle (+6 health) |
@@ -742,6 +750,11 @@ get the new bodies by themselves.
 | `/function slf:altar/remove` | Retires the altar; a new one rises when someone needs it |
 | `/function slf:admin/reset_player` | Wipes your own SLF progress |
 | `/function slf:setup` | Re-registers the scoreboards (safe at any time) |
+
+**Goblin camps:** `/function slf:mob/camp/place` where you stand (level ground, 5 by 5 blocks free) puts the chest and the goblins; `/function slf:mob/camp/remove` takes the nearest one away.
+
+**How fast players level:** `/function slf:admin/exp_rate {n:15}` makes all EXP in this world, from kills and quests alike, count 15 times. 1 is the pack's own pace.
+`/function slf:alpha/start` is that and the closing message of the alpha, for whoever first reaches Thirdrema.
 
 ### Spawning and giving
 
