@@ -34,12 +34,12 @@ def resources():
     return b.getvalue()
 
 
-def level(raw, name=NAME):
-    """level.dat for singleplayer: its name, commands allowed, creative."""
+def level(raw, name=NAME, mode=1):
+    """level.dat for singleplayer: its name, commands allowed, the game mode (1: creative, 0: survival)."""
     d = gzip.decompress(raw); s = lambda t: len(t.encode()).to_bytes(2, "big") + t.encode()
     d, n = re.subn(re.escape(b"\x08" + s("LevelName") + s("world")), lambda _: b"\x08" + s("LevelName") + s(name), d); assert n == 1, "LevelName"
     d, n = re.subn(re.escape(b"\x01" + s("allowCommands")) + b".", lambda _: b"\x01" + s("allowCommands") + b"\x01", d, flags=re.S); assert n == 1, "allowCommands"
-    d, n = re.subn(re.escape(b"\x03" + s("GameType")) + b"....", lambda _: b"\x03" + s("GameType") + b"\0\0\0\x01", d, flags=re.S); assert n == 1, "GameType"
+    d, n = re.subn(re.escape(b"\x03" + s("GameType")) + b"....", lambda _: b"\x03" + s("GameType") + mode.to_bytes(4, "big"), d, flags=re.S); assert n == 1, "GameType"
     return gzip.compress(d, 9, mtime=0)
 
 

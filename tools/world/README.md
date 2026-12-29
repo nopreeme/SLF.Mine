@@ -24,6 +24,7 @@ after the maps shown in the anime: change a number in `plan.json` and run it aga
    somewhere players can download it and name the address in `resource-pack=` in `server.properties`.
 3. Keep `view-distance` and `simulation-distance` at 8 or more (10 is the default): the pack knows a town by a mark in its middle, which has to be loaded at the edge too.
 4. Newcomers start at the inn's side of Firstia's square, in the server's `gamemode` (keep `survival`).
+   In singleplayer the world opens in survival too, with commands allowed: in creative the Ravenous Snake, the goblin camps and the Mud Digger stay away.
 
 Set in the world: natural mobs, day and weather on (the pack's monsters come from natural mobs), items kept on death, creepers break nothing. Change them with `/gamerule`.
 Inside the walls of Firstia, Secondil and Thirdrema no monsters appear: `build.py` (`safe`) puts a faint, invisible light wherever one could stand. They can still walk in through an open gate.

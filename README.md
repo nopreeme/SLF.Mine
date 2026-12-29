@@ -477,7 +477,7 @@ portrait: **jump** goes on (or accepts a quest), **sneak** says no or leaves, an
 Walking away, being hurt or opening the menu ends the talk. A quest you didn't take leaves a line in chat with an
 **[Accept]** button, and **[Quests]** in the menu
 shows your progress. Each player gets their own camp or search site for quests that need one; chat gives its
-coordinates.
+coordinates. The raiders of *The Missing Herd* camp on open ground outside Firstia's walls.
 
 ### Firstia — side quests
 

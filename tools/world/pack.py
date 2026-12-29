@@ -24,7 +24,7 @@ def world(piece, out, keep=None):
             for g in RULES:
                 a = S.cmd("gamerule minecraft:" + g); assert "now set to" in a or "already" in a.lower() or g.split()[1] in a, a
             y = L.TOWN + 1; sx, sz = (-8, 14) if piece.people else ((x0 + x1) // 2, (z0 + z1) // 2)
-            for q in ("time set noon", "weather clear", "defaultgamemode creative", f"gamemode creative {S.player}", f"tp {S.player} 0.5 {y + 40} 0.5"): S.cmd(q)
+            for q in ("time set noon", "weather clear", "defaultgamemode survival", f"gamemode creative {S.player}", f"tp {S.player} 0.5 {y + 40} 0.5"): S.cmd(q)
             for x0, z0, x1, z1 in piece.boxes:                 # every chunk once, 256 at a time
                 for x, z in ((x, z) for x in range(x0, x1, 256) for z in range(z0, z1, 256)): q = f"{x} {z} {min(x + 255, x1 - 1)} {min(z + 255, z1 - 1)}"; S.cmd("forceload add " + q); wait(S, x, z, min(x + 255, x1 - 1), min(z + 255, z1 - 1)); S.cmd("forceload remove " + q)
             if piece.people or piece.marks or piece.displays: people(S, piece)
@@ -33,7 +33,7 @@ def world(piece, out, keep=None):
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
             for f in sorted(w.rglob("*")):
                 n = f.relative_to(w).as_posix()
-                if f.is_file() and not skip.search(n): z.writestr(f"{NAME}/{n}", M.level(f.read_bytes(), NAME) if n == "level.dat" else f.read_bytes())
+                if f.is_file() and not skip.search(n): z.writestr(f"{NAME}/{n}", M.level(f.read_bytes(), NAME, 0) if n == "level.dat" else f.read_bytes())
             z.writestr(f"{NAME}/resourcepacks/resources.zip", M.resources())
         if keep: shutil.rmtree(keep, ignore_errors=True); shutil.copytree(w, keep)
     finally: H.PROPERTIES = old; shutil.rmtree(w, ignore_errors=True)

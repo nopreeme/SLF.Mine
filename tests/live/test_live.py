@@ -1767,6 +1767,22 @@ class Almiraj(Base):
         S.wait_cycle(); S.wait_ticks(5); self.assertTrue(self.has("tag=slf.almiraj")); S.cmd("kill @e[tag=slf.test]")
 
 
+class HerdCamp(Base):
+    """The Missing Herd: the raiders camp on open ground outside Firstia's walls, whatever direction chance gives."""
+    AT = (7000, 100, 7000); floor = False
+
+    def test_never_in_town_or_on_a_roof(self):
+        x, y, z = self.AT; self.addCleanup(S.cmd, "forceload remove all"); S.cmd(f"forceload add {x - 64} {z - 64} {x + 64} {z + 64}"); S.wait_ticks(80); S.cmd(f"tp {S.player} {x} {y} {z}")
+        for a, b in ((-50, -1), (0, 50)): self.assertIn("illed", S.cmd(f"fill {x + a} {y - 1} {z - 50} {x + b} {y - 1} {z - 1} grass_block") + S.cmd(f"fill {x + a} {y - 1} {z} {x + b} {y - 1} {z + 50} grass_block"))
+        S.cmd(f"fill {x - 50} {y} {z + 10} {x + 50} {y} {z + 50} stone_bricks"); S.cmd(f"summon marker {x - 100} {y} {z} {{Tags:[\"slf.area\",\"slf.area.firstia\",\"slf.test\"]}}"); S.cmd(f"summon marker {x} {y} {z} {{Tags:[\"slf.npc.farmer\",\"slf.test\"]}}"); S.cmd(f"forceload add {x - 101} {z}"); S.wait_ticks(20)
+        for _ in range(12):
+            S.as_player("function slf:quest/start/herd"); p = [float(v) for v in re.findall(r"(-?[\d.]+)d", S.cmd("data get entity @e[tag=slf.npc.daughter,limit=1] Pos"))]; self.assertEqual(round(p[1]), y, "on a roof"); self.assertGreater(math.dist(p, (x - 99.5, y, z + .5)), 93, "inside the walls"); self.assertLess(p[2], z + 10)
+            for t in ("slf.npc.daughter", "slf.herd", "slf.raider", "slf.mob"): S.cmd(f"kill @e[tag={t}]")
+            S.cmd("kill @e[tag=slf.npc]"); S.wait_ticks(2)
+        S.cmd("kill @e[tag=slf.test]"); S.as_player("scoreboard players set @s slf.q.herd 0")
+        for q in ((-50, -1, -50, -1), (0, 50, -50, -1), (-50, -1, 0, 50), (0, 50, 0, 50)): S.cmd(f"fill {x + q[0]} {y - 1} {z + q[2]} {x + q[1]} {y} {z + q[3]} air")
+
+
 class AlphaWorld(Base):
     """The EXP rate of a world, and the end of the alpha."""
     def tearDown(self):
@@ -1946,7 +1962,7 @@ class HummingLich(Base):
         S.wait_ticks(20); before = self.life(self.IT); S.as_player("tag @s add slf.was_priest"); S.cmd(f"damage @e[tag=slf.ls_axe,limit=1] 30 minecraft:player_attack by {S.player}"); S.wait_ticks(4); self.assertTrue(24 < before - self.life(self.IT) < 31, "it didn't feel it")
         S.wait_ticks(14); S.cmd(f"damage @e[tag=slf.ls_axe,limit=1] 200 minecraft:player_attack by {S.player}"); S.wait_ticks(30); self.assertIn("Count: 5", S.cmd("execute if entity @e[tag=slf.lich_shade]")); self.assertTrue(55 < before - self.life(self.IT) < 62, before - self.life(self.IT))
         # the last blow against any of them ends all of them, and counts for whoever struck it
-        S.cmd("kill @e[type=item]"); exp = S.score("slf.exp", S.player) or 0; S.cmd(f"data modify entity {self.IT} Health set value 5f"); S.wait_ticks(10); S.cmd(f"damage @e[tag=slf.ls_sword,limit=1] 20 minecraft:player_attack by {S.player}"); S.wait_ticks(4)
+        S.cmd("kill @e[type=item]"); self.set("slf.level", 50); self.set("slf.exp", 0); exp = 0; S.cmd(f"data modify entity {self.IT} Health set value 5f"); S.wait_ticks(10); S.cmd(f"damage @e[tag=slf.ls_sword,limit=1] 20 minecraft:player_attack by {S.player}"); S.wait_ticks(4)
         self.assertIn("passed", S.cmd('execute if entity @e[type=item,nbt={Item:{components:{"minecraft:item_model":"slf:grudge_bone_shard"}}}]'))
         self.assertFalse(self.has("tag=slf.lich_shade")); self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.lich_part"), 5)); self.assertGreaterEqual((S.score("slf.exp", S.player) or 0) - exp, 1400)
 
