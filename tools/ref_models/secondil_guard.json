@@ -12,10 +12,10 @@
   {"name": "dome", "pal": "steel", "blob": [8, 12.4, 7.9], "r": [5.1, 2.9, 5.2], "step": 0.7, "power": 2.5, "ring": 3, "base": 0.5, "light": 0.35},
   {"name": "ridge", "pal": "steel", "plate": [[2.3, 11.6], [2.7, 13.4], [4.0, 14.9], [6.0, 15.9], [8, 16.1], [10.0, 15.9], [12.0, 14.9], [13.3, 13.4], [13.7, 11.6]], "axis": "x", "at": 8, "d": 0.8, "cell": 0.5, "base": 0.72},
   {"name": "band", "pal": "brow", "box": [2.7, 10.3, 2.5, 13.3, 12.1, 13.5], "base": 0.55},
-  {"name": "neck", "pal": "steel", "box": [3.2, 6.4, 2.6, 12.8, 10.4, 3.8], "base": 0.42},
-  {"name": "neckrim", "pal": "edge", "box": [3.0, 5.8, 2.4, 13.0, 6.6, 3.9], "base": 0.45},
+  {"name": "neck", "pal": "steel", "box": [3.2, 4.4, 2.6, 12.8, 10.4, 3.8], "base": 0.42},
+  {"name": "neckrim", "pal": "edge", "box": [3.0, 3.6, 2.4, 13.0, 4.6, 3.9], "base": 0.45},
   {"name": "flap", "pal": "steel", "box": [12.1, 4.0, 6.6, 13.0, 10.4, 12.0], "base": 0.5, "mirror": true},
-  {"name": "side", "pal": "steel", "box": [12.1, 6.4, 3.4, 12.8, 10.4, 6.8], "base": 0.36, "mirror": true},
+  {"name": "side", "pal": "steel", "box": [12.1, 4.4, 3.4, 12.8, 10.4, 6.8], "base": 0.36, "mirror": true},
   {"name": "tip", "pal": "edge", "box": [12.0, 2.9, 6.4, 13.2, 4.2, 12.2], "base": 0.6, "mirror": true}
  ]},
  "layers": {
