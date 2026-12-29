@@ -24,6 +24,7 @@ execute if entity @e[tag=slf.siegwurm_part,limit=1] run function slf:mob/boss/si
 execute if entity @e[tag=slf.strike,limit=1] run function slf:mob/boss/strike/tick
 execute if entity @e[tag=slf.mob_body,limit=1] run function slf:mob/body/tick
 execute as @e[tag=slf.flash_mob] run function slf:mob/flash/check
+execute as @e[type=minecraft:hoglin,tag=slf.ground_sheep] at @s if entity @a[distance=..48] run function slf:mob/ground_sheep/tick
 execute if entity @e[tag=slf.fx,limit=1] run function slf:fx/tick
 
 # --- Class selection ---

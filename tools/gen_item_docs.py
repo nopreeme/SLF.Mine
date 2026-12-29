@@ -22,7 +22,7 @@ LANG = json.loads((RP / "slf" / "lang" / "en_us.json").read_text(encoding="utf-8
 OUT = ROOT / "ITEMS.md"
 
 # ------------------------------------------------------------------ names for the places an item comes from
-MOBS = {"vorpal_bunny": "Vorpal Bunny", "goblin": "Goblin", "red_hat_goblin": "Redcap Goblin", "orc": "Orc", "mud_frog": "Mud Frog",
+MOBS = {"vorpal_bunny": "Vorpal Bunny", "goblin": "Goblin", "red_hat_goblin": "Redcap Goblin", "orc": "Orc", "mud_frog": "Mud Frog", "ground_sheep": "Ground Sheep",
         "ravenous_snake": "the Ravenous Snake (area boss)", "mud_digger": "the Mud Digger (area boss)", "lycagon": "Lycagon the Nightslayer (boss)",
         "gray": "Gray Ore vein", "silver": "Silver Ore vein", "fossil": "Marshcoffin Fossil vein",
         "wethermon": "Wethermon the Tombguard (boss)", "wezaemon": "Wethermon the Tombguard (boss)",

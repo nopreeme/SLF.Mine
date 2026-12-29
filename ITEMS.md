@@ -174,4 +174,4 @@ them. They're marked in the tables below.
 
 | | Item | Base | Stats | Description | Where it comes from | Give command |
 |---|---|---|---|---|---|---|
-| <img src="resource_pack/assets/slf/textures/item/mahni_purse.png" width="32" alt=""> | **Mahni Purse** | paper | **Common** | 10 Mahni. Added to your purse / when you pick it up. | Drop: Goblin (player kills, 30%)<br>Drop: the Mud Digger (area boss) (10-15, player kills)<br>Drop: Orc (1-2, player kills)<br>Drop: the Ravenous Snake (area boss) (5-8, player kills)<br>Drop: Redcap Goblin (1-2, player kills) | `/function slf:give/mahni_purse` |
+| <img src="resource_pack/assets/slf/textures/item/mahni_purse.png" width="32" alt=""> | **Mahni Purse** | paper | **Common** | 10 Mahni. Added to your purse / when you pick it up. | Drop: Goblin (player kills, 30%)<br>Drop: Ground Sheep (1-2, player kills)<br>Drop: the Mud Digger (area boss) (10-15, player kills)<br>Drop: Orc (1-2, player kills)<br>Drop: the Ravenous Snake (area boss) (5-8, player kills)<br>Drop: Redcap Goblin (1-2, player kills) | `/function slf:give/mahni_purse` |

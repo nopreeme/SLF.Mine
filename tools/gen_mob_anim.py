@@ -23,7 +23,9 @@ sys.path.insert(0, str(ROOT / ".claude" / "skills" / "minecraft-model" / "script
 import refmodel, rig as R
 
 OUT = ROOT / "data_pack" / "data" / "slf" / "function" / "mob" / "rig"
-MOBS = {"goblin": {"scale": 0.8, "y": -0.81}, "red_hat_goblin": {"scale": 0.84, "y": -0.79}, "orc": {"scale": 1.4, "y": -1.82}}
+MOBS = {"goblin": {"scale": 0.8, "y": -0.81}, "red_hat_goblin": {"scale": 0.84, "y": -0.79}, "orc": {"scale": 1.4, "y": -1.82},
+        # reach: how near its prey is when it swings; moves: more animations, each played while the mob has that tag; cry: what is heard when it dies
+        "ground_sheep": {"scale": 1.4, "y": -1.242, "reach": 3.6, "moves": {"paw": "slf.gs_paw", "charge": "slf.gs_charge", "skid": "slf.gs_skid"}, "cry": "minecraft:entity.goat.screaming.death"}}
 # y: from where a rider sits down to the middle of the model (feet on the ground)
 # part: the tag of all of a boss's parts (mob/flash); tags: more tags; run: what else happens at a tick of an animation
 BOSSES = {"mud_digger": {"scale": 2.1, "y": 1.05, "z": -1.3, "part": "slf.digger_part", "run": {("dive", 12): "slf:mob/boss/mud_digger/slam", ("attack", 12): "slf:mob/boss/mud_digger/snap"}},
@@ -69,15 +71,15 @@ def files(mob, cfg):
 execute on vehicle rotated as @s on passengers run rotate @s ~ 0
 scoreboard players set #do slf.pose 0
 execute on vehicle if predicate slf:walking run scoreboard players set #do slf.pose 1
-execute on vehicle at @s on target if entity @s[distance=..3] run scoreboard players set #do slf.pose 2
+execute on vehicle at @s on target if entity @s[distance=..{cfg.get("reach", 3)}] run scoreboard players set #do slf.pose 2
 execute if score @s slf.pose matches 2 if score @s slf.frame matches 1..{n - 1} run scoreboard players set #do slf.pose 2
-scoreboard players set #dead slf.pose 0
+''' + "".join(f"execute on vehicle if entity @s[tag={t}] run scoreboard players set #do slf.pose {i}\n" for i, t in enumerate(cfg.get("moves", {}).values(), 4)) + f'''scoreboard players set #dead slf.pose 0
 execute on vehicle store result score #dead slf.pose run data get entity @s DeathTime
 execute if score #dead slf.pose matches 1.. run scoreboard players set #do slf.pose 3
 execute unless score @s slf.pose = #do slf.pose run scoreboard players set @s slf.frame 0
 scoreboard players operation @s slf.pose = #do slf.pose
 execute if score @s slf.pose matches 2 unless score @s slf.frame matches {hit}..{hit + 2} on vehicle run function {fn}/hit
-''' + "".join(f"execute if score @s slf.pose matches {i} run return run function {fn}/{a}\n" for i, a in enumerate(STATES))
+''' + "".join(f"execute if score @s slf.pose matches {i} run return run function {fn}/{a}\n" for i, a in enumerate((*STATES, *cfg.get("moves", ()))))
     out["hit"] = head + f'''# Runs as the mob in a fight, out of step with its swing: if its blow has just landed (it is the one that hurt its target, less than
 # 3 ticks ago), the weapon comes down now. Its next blow is a second later, as long as a swing: from then on they match.
 scoreboard players set #hurt slf.pose 0
@@ -90,11 +92,12 @@ tag @s remove slf.hitter
 execute if score #mine slf.pose matches 0 run return 0
 execute on passengers if entity @s[tag=slf.rig] run scoreboard players set @s slf.frame {hit}
 '''
-    for a in STATES:
+    for a in (*STATES, *cfg.get("moves", ())):
         an = rig["anims"][a]; assert all(k % 2 == 0 for s in R.steps(an) for k in s), a
         out[a] = head + "".join(f"execute if score @s slf.frame matches {k} on vehicle on passengers run function {fn}/{a}/{k}\n" for k, _ in R.steps(an)) + "scoreboard players add @s slf.frame 2\n" \
-            + ("" if a == "death" else f"execute if score @s slf.frame matches {an['len']}.. run scoreboard players set @s slf.frame 0\n")
+            + ("" if a in ("death", "skid") else f"execute if score @s slf.frame matches {an['len']}.. run scoreboard players set @s slf.frame 0\n")
         if a == "death": out[a] = out[a].replace(head, head + "# Red while it dies, like any mob (mob/flash only sees living ones)\n" + "".join(f"execute if score @s slf.frame matches 0 on vehicle on passengers if entity @s[tag={t}] run item modify entity @s contents slf:mob/hurt_on\n" for t in ("slf.mob_body", "slf.mob_bone")))
+        if a == "death" and "cry" in cfg: out[a] += f"execute if score @s slf.frame matches 2 at @s run playsound {cfg['cry']} hostile @a ~ ~ ~ 1 0.8\n"
         for k, to in R.steps(an):
             now = R.pose(rig, a, to)
             out[f"{a}/{k}"] = head + "".join(f"execute if entity @s[tag=slf.bone_{b}] run return run data merge entity @s {{start_interpolation:0,interpolation_duration:{to - k},transformation:{{{place(now[b], cfg)}}}}}\n" for b in bones)

@@ -179,6 +179,11 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 - **The Diremarsh's look**: mud, pools and curved horns of rock as in the anime; mist, dead trees, reeds and purple algae from V9.
   Its sky is pale grey by day, in a biome of its own (`slf:diremarsh`). Sunset stays orange: the game has no setting for that in a biome.
   Whatever asks "is this the marsh?" asks for the tag `#slf:area/diremarsh`, never for a biome by name.
+- **The Ground Sheep** is the ram of the marsh's high ground. The series never names it; the wiki's picture file calls it "Ground Sheep", so that is
+  its name here. Known from the series: how it looks, common by day, very fast, shrill, and that Sunraku strikes the moment it stops to turn.
+  Ours: the levels (14–20), the numbers, the wind-up that shows a charge is coming, and that its wool is armour it loses when it stops. The biome
+  spawns them as hoglins, by day too, and `spawn_costs` keeps them about 5 to a player's surroundings. It drops wool,
+  meat and money; whether its horns should become a material is open. Bandit Vultures, also listed for the marsh, have no picture yet.
 - **The Solo Killer's Trophy** is won once per player. "Alone" means nobody else hit the Mud Digger and it hit nobody else;
   bystanders don't count. The title stands before the player's name.
 

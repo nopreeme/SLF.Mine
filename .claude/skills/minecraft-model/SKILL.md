@@ -16,7 +16,7 @@ then look at it in the real client.** Never place boxes by eye from memory.
 | Weapon or tool, seen flat in the art | `refmodel.py` | `marsh_dagger.json`, `gilta_brille.json` (traced, shared colours); `togetsu.json` (colours taken from the art itself) |
 | Weapon seen at an angle, in a manga panel, or never drawn | `refmodel.py` | `iron_sword.json`, `slaughter_bringer.json`, `giant_killing_skewer.json` (drawn straight on the pixel grid) |
 | Shield | `refmodel.py` | `wood_shield.json` (`"pose": "shield"`, a 28 pixel circle) |
-| Mob, creature, anything rounded | `mobmodel.py` | `vorpal_bunny.json`, `mud_frog.json`; on two legs with a weapon, moving smoothly: `goblin.json`, `orc.json` (heavy and slow); a variant of another mob: `red_hat_goblin.json` (`extends`); on four legs with a big mouth: `mud_digger.json`; a snake or anything long, in parts that follow each other: `ravenous_snake_head.json`, `_body`, `_tail` |
+| Mob, creature, anything rounded | `mobmodel.py` | `vorpal_bunny.json`, `mud_frog.json`; on two legs with a weapon, moving smoothly: `goblin.json`, `orc.json` (heavy and slow); a variant of another mob: `red_hat_goblin.json` (`extends`); on four legs with a big mouth: `mud_digger.json`, `ground_sheep.json` (small enough to ride its mob); a snake or anything long, in parts that follow each other: `ravenous_snake_head.json`, `_body`, `_tail` |
 | Worn armour | `armorpaint.py` | `splitblade.json` |
 | Person (NPC): skin, loose clothes, 3D hair, beard or hat | `skinpaint.py` | `elder` or `person(...)` in `tools/npc_looks.py` |
 

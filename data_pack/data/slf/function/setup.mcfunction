@@ -170,5 +170,7 @@ scoreboard objectives add slf.marsh_n dummy
 scoreboard objectives add slf.hurt dummy
 scoreboard objectives add slf.pose dummy
 scoreboard objectives add slf.frame dummy
+# Where a Ground Sheep is in its charge (mob/ground_sheep/tick)
+scoreboard objectives add slf.sheep dummy
 
 tellraw @a[gamemode=creative] {"text":"[SLF] Shangri-La Frontier pack loaded.","color":"gold"}

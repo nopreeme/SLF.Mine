@@ -132,6 +132,12 @@
     "maxCount": 4,
     "minCount": 4,
     "weight": 30
+   },
+   {
+    "type": "minecraft:hoglin",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 60
    }
   ],
   "underground_water_creature": [
@@ -145,7 +151,12 @@
   "water_ambient": [],
   "water_creature": []
  },
- "spawn_costs": {},
+ "spawn_costs": {
+  "minecraft:hoglin": {
+   "charge": 1.0,
+   "energy_budget": 0.1
+  }
+ },
  "carvers": [],
  "features": []
 }

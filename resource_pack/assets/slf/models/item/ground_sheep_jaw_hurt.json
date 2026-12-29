@@ -1,0 +1,7 @@
+{
+ "parent": "slf:item/ground_sheep_jaw",
+ "textures": {
+  "0": "slf:item/ground_sheep_hurt",
+  "particle": "slf:item/ground_sheep_hurt"
+ }
+}
