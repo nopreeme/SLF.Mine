@@ -1,0 +1,26 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": "head",
+    "model": {
+     "type": "minecraft:model",
+     "model": "slf:item/secondil_guard_mask_3d"
+    }
+   },
+   {
+    "when": "gui",
+    "model": {
+     "type": "minecraft:model",
+     "model": "slf:item/mask_secondil_guard"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "slf:item/mask_secondil_guard"
+  }
+ }
+}

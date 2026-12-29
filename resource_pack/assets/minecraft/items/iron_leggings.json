@@ -9,6 +9,13 @@
           "type": "minecraft:model",
           "model": "slf:item/legs_guardian"
         }
+      },
+      {
+        "when": "slf.pants_secondil_guard",
+        "model": {
+          "type": "minecraft:model",
+          "model": "slf:item/pants_secondil_guard"
+        }
       }
     ],
     "fallback": {

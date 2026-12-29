@@ -106,6 +106,8 @@ What the manga's own "Strategy Forum" pages (volumes 7 and 14, sent by the owner
 - **Firstia** is a bit rustic and full of stalls for the waves of new players, so high-level players draw attention there.
 - **Secondil** is the outpost for crossing the marsh: inns, weapons and items for sale. You dig for ore in the Diremarsh and the
   **forgemaster**, an old man with a beard behind a counter, makes and "raises" weapons from it.
+  Its **guards** wear what the anime shows: a round grey-green helmet with ear flaps, smooth plate, white cloth under the belt
+  (`secondil_guard`). Ours: the front of the legs and boots, their words and their spear. Other towns keep the teal `town_guard`.
 - **Thirdrema** is the big city, on a mountain like a wedding cake with three tiers: the castle tier for the nobility, the upper
   tier for high-level players, the lower tier for commoners. Alert guards at the gates stop whoever looks odd.
 - **The Iron Ruin of the Divinity** joins Thirdrema to Sixenveldt: a ruin of the Age of Divinity, dark walls with lines like
