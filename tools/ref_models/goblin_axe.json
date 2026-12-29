@@ -1,6 +1,6 @@
 {
  "name": "goblin_axe", "source": "Goblin anime design.png (Shangri-La Frontier wiki), the stone axe in its hand",
- "texture": "slf:item/goblin_axe_in_hand", "up": [-0.2, 0.98], "texels": 34, "grip": [232, 540], "edge": "up",
+ "texture": "slf:item/goblin_axe_in_hand", "up": [-0.2, 0.98], "texels": 34, "grip": [258, 420],
  "palettes": {
   "stone": ["#3a3d42", "#565a60", "#757a80", "#979ca1", "#bcc1c4", "#dde0e0"], "wood": ["#241a14", "#3d2c20", "#594231", "#755a45"],
   "wrap": ["#5d554c", "#837a6e", "#a59b8d", "#c4baaa"], "rope": ["#46351f", "#6f5838", "#957a52", "#b99b70"]
