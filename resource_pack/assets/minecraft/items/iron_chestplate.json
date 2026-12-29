@@ -16,6 +16,20 @@
           "type": "minecraft:model",
           "model": "slf:item/chest_secondil_guard"
         }
+      },
+      {
+        "when": "slf.chest_thirdrema_guard",
+        "model": {
+          "type": "minecraft:model",
+          "model": "slf:item/chest_thirdrema_guard"
+        }
+      },
+      {
+        "when": "slf.basic_iron_chestplate",
+        "model": {
+          "type": "minecraft:model",
+          "model": "slf:item/basic_iron_chestplate"
+        }
       }
     ],
     "fallback": {

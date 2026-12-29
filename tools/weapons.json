@@ -13,6 +13,7 @@
  "iron_dagger":     {"name": "Iron Dagger", "rarity": "common", "base": "iron_sword", "damage": 4, "speed": 2.4, "version": 1, "lore": ["A short dagger made of iron."]},
  "iron_hammer":     {"name": "Iron Hammer", "rarity": "common", "base": "stick", "damage": 8, "speed": 0.8, "wear": 300, "version": 1, "lore": ["A large mallet hammer made of iron."]},
  "iron_spear":      {"name": "Iron Spear", "rarity": "common", "base": "iron_spear", "damage": 3, "speed": 1.05, "version": 1, "lore": ["A spear made of iron. Jab, or hold and charge."]},
+ "thirdrema_guard_spear": {"name": "Thirdrema Guard Spear", "rarity": "common", "base": "iron_spear", "damage": 3, "speed": 1.05, "version": 1, "lore": ["The gate guards of Thirdrema carry these. Jab, or hold and charge."]},
  "stone_staff":     {"name": "Stone Staff", "rarity": "common", "base": "stick", "damage": 5, "speed": 1.2, "wear": 200, "version": 1, "lore": ["A staff made of stone."]},
  "stone_shield":    {"name": "Stone Shield", "rarity": "common", "base": "shield", "wear": 500, "lore": ["A round shield made of stone. Heavy, but it lasts."]},
  "wooden_sword":    {"name": "Wooden Sword", "rarity": "common", "base": "wooden_sword", "damage": 4, "speed": 1.6, "wear": 80, "lore": ["A practice sword. Everyone starts somewhere."]},

@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "slf:guard_cloak"
+   }
+  ],
+  "wings": [
+   {
+    "texture": "slf:guard_cloak"
+   }
+  ]
+ }
+}

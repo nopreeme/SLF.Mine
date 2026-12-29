@@ -53,7 +53,7 @@ BOSSES = [("Ravenous Snake", "boss_ravenous_snake"), ("Mud Digger", "boss_mud_di
 
 # Armour stands: title, and how the names of its pieces begin. A new set needs a line here (the generator stops without it).
 SLOTS = {"helmet": "head", "chestplate": "chest", "leggings": "legs", "boots": "feet"}
-SETS = [("Leather", ("Leather ",)), ("Beginner Leather", ("Beginner Leather",)), ("Chainmail", ("Chainmail",)), ("Basic Armor Piece", ("Basic Armor",)), ("Basic Iron", ("Basic Iron",)), ("Guard Issue", ("Guard Issue",)), ("Secondil Guard", ("Secondil Guard",)), ("Battlehorn", ("Battlehorn",)), ("Lacedaemon", ("Lacedaemon",)), ("Guardian", ("Guardian",)), ("Splitblade", ("Splitblade",)), ("Red Hood", ("Red Hood",))]
+SETS = [("Leather", ("Leather ",)), ("Beginner Leather", ("Beginner Leather",)), ("Chainmail", ("Chainmail",)), ("Basic Armor Piece", ("Basic Armor",)), ("Basic Iron", ("Basic Iron",)), ("Guard Issue", ("Guard Issue",)), ("Secondil Guard", ("Secondil Guard",)), ("Thirdrema Guard", ("Thirdrema Guard",)), ("Battlehorn", ("Battlehorn",)), ("Lacedaemon", ("Lacedaemon",)), ("Guardian", ("Guardian",)), ("Splitblade", ("Splitblade",)), ("Red Hood", ("Red Hood",))]
 STAND_X, STAND_Z = (31, 35), tuple(range(-20, 21, 4))           # rows from front to back, places in a row
 
 

@@ -682,7 +682,7 @@ frame, a badge and a name colour. Under the badge it says **damage**, **speed** 
 
 | Rarity | Weapons |
 |---|---|
-| **Common** | Wooden Sword, Stone Sword, Stone Axe, Iron Sword, Iron Dagger, Iron Spear, Iron Hammer, Wood Staff, Stone Staff, Fossil Rod, Wood Shield, Stone Shield, Mercenary Twinblades, Rust Saber, Goblin Hand Axe |
+| **Common** | Wooden Sword, Stone Sword, Stone Axe, Iron Sword, Iron Dagger, Iron Spear, Thirdrema Guard Spear, Iron Hammer, Wood Staff, Stone Staff, Fossil Rod, Wood Shield, Stone Shield, Mercenary Twinblades, Rust Saber, Goblin Hand Axe |
 | **Uncommon** | Marsh Daggers, Fossil Nail Dagger, Fossil Tail Sword, Fossil Spine Spear, Mire Straight Sword, Bog Spear, Mudclod Stone Hammer, Redcap Iron Axe, Crescent Blade; the Reinforced and Silver Pickaxes |
 | **Rare** | Vorpal Choppers, Ravenous Serpent Spear, Super Cat-Teaser, Vorpal Sledge, Giant-Killing Skewer; the Marshcoffin Pickaxe |
 | **Epic** | Togetsu, Ducusram, Empire Bee Twin, General Dullahan's Decapitator, Blue Predator, Slaughter Bringer, Zanbaralia |
@@ -694,7 +694,7 @@ protects better. A whole set of plain iron gives 15 armour; the Guardian's Great
 
 | Rarity | Armour |
 |---|---|
-| **Common** | Starting leather and chainmail, Beginner Leather Chestplate, Basic Armor Piece, Garren's Basic Iron, Secondil Guard set |
+| **Common** | Starting leather and chainmail, Beginner Leather Chestplate, Basic Armor Piece, Garren's Basic Iron, Secondil Guard set, Thirdrema Guard set |
 | **Uncommon** | Splitblade set (13 armour), Guard Issue Cloak, Red Hood |
 | **Rare** | Battlehorn Helm "4A" (+2 health), Guardian's Great set, Garren's Plated Vambraces |
 | **Epic** | Lacedaemon Helm and Girdle (+6 health) |

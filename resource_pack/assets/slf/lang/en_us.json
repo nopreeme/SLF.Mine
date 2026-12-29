@@ -94,5 +94,22 @@
   "block.minecraft.oxidized_copper_grate": "Timber Framing, Brace",
   "block.minecraft.waxed_oxidized_cut_copper": "Red Tiles",
   "block.minecraft.waxed_oxidized_cut_copper_stairs": "Red Tile Stairs",
-  "block.minecraft.waxed_oxidized_cut_copper_slab": "Red Tile Slab"
+  "block.minecraft.waxed_oxidized_cut_copper_slab": "Red Tile Slab",
+  "item.slf.chainmail_chestplate": "Chainmail Chestplate",
+  "item.slf.basic_armor_piece": "Basic Armor Piece",
+  "item.slf.boots_thirdrema_guard": "Thirdrema Guard Boots",
+  "item.slf.basic_iron_boots": "Basic Iron Boots",
+  "item.slf.chest_thirdrema_guard": "Thirdrema Guard Chestplate",
+  "item.slf.basic_iron_chestplate": "Basic Iron Chestplate",
+  "item.slf.mask_thirdrema_guard": "Thirdrema Guard Helmet",
+  "item.slf.basic_iron_helmet": "Basic Iron Helmet",
+  "item.slf.pants_thirdrema_guard": "Thirdrema Guard Leggings",
+  "item.slf.basic_iron_leggings": "Basic Iron Leggings",
+  "item.slf.leather_boots": "Leather Boots",
+  "item.slf.leather_tunic": "Leather Tunic",
+  "item.slf.guard_cloak": "Guard Issue Cloak",
+  "item.slf.beginner_leather_chestplate": "Beginner Leather Chestplate",
+  "item.slf.leather_cap": "Leather Cap",
+  "item.slf.red_hood": "Red Hood",
+  "item.slf.leather_pants": "Leather Pants"
 }

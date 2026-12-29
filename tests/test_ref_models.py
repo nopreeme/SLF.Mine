@@ -14,6 +14,7 @@ except ImportError:
 
 
 MOBS = ("vorpal_bunny", "mud_frog", "goblin", "goblin_chief", "red_hat_goblin", "orc", "almiraj", "ground_sheep", "quad_beetle", "general_dullahan", "wyvern_zombie", "crystal_scorpion", "golden_scorpion", "empire_bee", "empire_bee_worker", "empire_bee_queen", "ravenous_snake_head", "ravenous_snake_body", "ravenous_snake_tail", "mud_digger", "humming_lich", "humming_lich_shade", "lycagon", "wethermon", "ctarnidd", "siegwurm")
+ARMOUR, LAYERS = ("splitblade", "secondil_guard", "thirdrema_guard", "guardian", "leather", "battlehorn", "guard_cloak", "chainmail", "beginner_leather", "basic_armor", "basic_iron", "red_hood", "lacedaemon"), ("humanoid", "humanoid_leggings", "wings")
 WEAPONS = sorted(p.stem.removesuffix("_icon") for p in BAKED.glob("*_icon.png"))   # only weapons have an icon there
 BOSSES = ("ravenous_snake", "mud_digger", "humming_lich_", "lycagon", "wethermon", "ctarnidd", "siegwurm")                  # only one of each exists at a time, so it may cost more
 
@@ -53,10 +54,11 @@ class RefModels(unittest.TestCase):
 
     def test_armour_matches_its_spec(self):
         import armorpaint
-        for name in ("splitblade", "secondil_guard"):
+        for name in ARMOUR:
             spec = json.loads((SPECS / f"{name}.json").read_text())
-            for im, layer in zip(armorpaint.build(spec), ("humanoid", "humanoid_leggings")):
-                self.assertTrue(same(im, Image.open(BAKED / f"{name}_{layer}.png")), f"{name} {layer}: bake again")
+            for piece, im in armorpaint.icons(spec).items(): self.assertTrue(same(im, Image.open(BAKED / f"{piece}_{name}.png")), f"{name} {piece}: bake again")
+            for im, layer in zip(armorpaint.build(spec), LAYERS):
+                if (BAKED / f"{name}_{layer}.png").exists(): self.assertTrue(same(im, Image.open(BAKED / f"{name}_{layer}.png")), f"{name} {layer}: bake again")
 
 
     def test_movement_matches_its_spec(self):
@@ -95,7 +97,7 @@ class InThePack(unittest.TestCase):
         import sys; sys.path.insert(0, str(ROOT / "tools")); import gen_weapon_models as W; rp = ROOT / "resource_pack/assets/slf/textures"; made = {art: n for n, art in {**W.CMD, **W.ITEMS}.items()}
         for baked, used in (*((n, rp / f"item/{n}.png") for n in MOBS), ("nimbus_fist", rp / "item/fx/nimbus_fist.png"), ("goblin_axe", rp / "item/goblin_axe_in_hand.png"),
                             ("ravenous_serpent_spear", rp / "item/ravenous_serpent_spear_in_hand.png"),
-                            *((f"{s}_{layer}", rp / f"entity/equipment/{layer}/{s}.png") for s in ("splitblade", "secondil_guard") for layer in ("humanoid", "humanoid_leggings")),
+                            *((f"{s}_{layer}", rp / f"entity/equipment/{layer}/{s}.png") for s in ARMOUR for layer in LAYERS if (BAKED / f"{s}_{layer}.png").exists()),
                             *((n, rp / "item" / f"{made.get(n, n)}.png") for n in WEAPONS if n not in ("goblin_axe", "ravenous_serpent_spear"))):
             self.assertTrue(same(Image.open(BAKED / f"{baked}.png"), Image.open(used)), f"{baked}: run its generator")
 

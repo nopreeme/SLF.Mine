@@ -6,15 +6,55 @@
       {
         "when": "slf.helm_battlehorn",
         "model": {
-          "type": "minecraft:model",
-          "model": "slf:item/helm_battlehorn"
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": "head",
+              "model": {
+                "type": "minecraft:model",
+                "model": "slf:item/battlehorn_mask_3d"
+              }
+            },
+            {
+              "when": "gui",
+              "model": {
+                "type": "minecraft:model",
+                "model": "slf:item/helm_battlehorn"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "slf:item/helm_battlehorn"
+          }
         }
       },
       {
         "when": "slf.helm_guardian",
         "model": {
-          "type": "minecraft:model",
-          "model": "slf:item/helm_guardian"
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": "head",
+              "model": {
+                "type": "minecraft:model",
+                "model": "slf:item/guardian_mask_3d"
+              }
+            },
+            {
+              "when": "gui",
+              "model": {
+                "type": "minecraft:model",
+                "model": "slf:item/helm_guardian"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "slf:item/helm_guardian"
+          }
         }
       },
       {
@@ -41,6 +81,60 @@
           "fallback": {
             "type": "minecraft:model",
             "model": "slf:item/mask_secondil_guard"
+          }
+        }
+      },
+      {
+        "when": "slf.mask_thirdrema_guard",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": "head",
+              "model": {
+                "type": "minecraft:model",
+                "model": "slf:item/thirdrema_guard_mask_3d"
+              }
+            },
+            {
+              "when": "gui",
+              "model": {
+                "type": "minecraft:model",
+                "model": "slf:item/mask_thirdrema_guard"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "slf:item/mask_thirdrema_guard"
+          }
+        }
+      },
+      {
+        "when": "slf.basic_iron_helmet",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": "head",
+              "model": {
+                "type": "minecraft:model",
+                "model": "slf:item/basic_iron_mask_3d"
+              }
+            },
+            {
+              "when": "gui",
+              "model": {
+                "type": "minecraft:model",
+                "model": "slf:item/basic_iron_helmet"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "slf:item/basic_iron_helmet"
           }
         }
       }

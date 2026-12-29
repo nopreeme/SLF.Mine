@@ -9,6 +9,13 @@
           "type": "minecraft:model",
           "model": "slf:item/boots_splitblade"
         }
+      },
+      {
+        "when": "slf.leather_boots",
+        "model": {
+          "type": "minecraft:model",
+          "model": "slf:item/leather_boots"
+        }
       }
     ],
     "fallback": {

@@ -161,6 +161,11 @@
             {
               "function": "minecraft:set_components",
               "components": {
+                "minecraft:custom_model_data": {
+                  "strings": [
+                    "slf.red_hood"
+                  ]
+                },
                 "minecraft:item_name": {
                   "text": "Red Hood",
                   "color": "#6BE585",
@@ -239,11 +244,13 @@
                   }
                 ],
                 "minecraft:max_damage": 200,
-                "minecraft:dyed_color": 11546150,
+                "minecraft:equippable": {
+                  "slot": "head",
+                  "equip_sound": "minecraft:item.armor.equip_leather"
+                },
                 "minecraft:tooltip_display": {
                   "hidden_components": [
-                    "minecraft:attribute_modifiers",
-                    "minecraft:dyed_color"
+                    "minecraft:attribute_modifiers"
                   ]
                 },
                 "minecraft:custom_data": {
