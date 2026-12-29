@@ -1366,11 +1366,11 @@ class EmpireBees(Base):
         self.assertEqual(made, [2, 2, 2, 0, 0])
 
     def test_where_they_come_from(self):
-        """In the Grotto a swarm comes instead of a cave monster, now and then with its Queen; never many swarms at once. With no one near they go."""
+        """In the Grotto a swarm comes instead of a cave monster, now and then with its Queen; one swarm at a time. With no one near they go."""
         self.clear(); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:lush_caves"); S.cmd("scoreboard players set #grotto slf.tmp 2"); S.cmd("scoreboard players set #queen slf.bee 1")
         for n in ("#grotto slf.tmp", "#queen slf.bee"): self.addCleanup(S.cmd, f"scoreboard players reset {n}")
         for _ in range(3): S.as_player('summon minecraft:hoglin ~ ~ ~4 {NoAI:1b,Tags:["slf.test"]}')
-        self.assertTrue(self.wait_for(lambda: self.count("type=minecraft:hoglin") == 0, 6)); self.assertEqual([self.count(f"tag=slf.empire_bee_{k}") for k in ("queen", "worker", "hunter")], [1, 2, 6])
+        self.assertTrue(self.wait_for(lambda: self.count("type=minecraft:hoglin") == 0, 6)); self.assertEqual([self.count(f"tag=slf.empire_bee_{k}") for k in ("queen", "worker", "hunter")], [1, 1, 3])
         self.assertFalse(self.has("tag=slf.quad_beetle")); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:plains"); S.cmd("tag @e[tag=slf.empire_bee] add slf.stay")
         S.as_player("execute positioned ~ ~ ~90 run forceload add ~ ~"); S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24); S.as_player("execute positioned ~ ~ ~90 run function slf:mob/empire_bee_worker/spawn")
         self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.empire_bee_worker"), 5), "it stays for ever"); S.as_player("execute positioned ~ ~ ~90 run forceload remove ~ ~")

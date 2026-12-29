@@ -294,7 +294,7 @@ creature types). Each shows its level in its name.
 | **Mud Frog** | Swamps: every frog | 14–18 | Mud Frog Skin 50% |
 | **Ground Sheep** | The Diremarsh's high, dry ground, day and night: they spawn in `slf:diremarsh`; in swamps one in three wild sheep | 14–20 | 1–3 White Wool, 1–2 Mutton, 1–2 Mahni Purses |
 | **Quad Beetle** | The Prismatic Forest Grotto: 1 in 5 zombies of lush caves and all hoglins of the biome `slf:grotto` give way to a Quad Beetle or a swarm of Empire Bees. A beetle comes where it has room and no other is within 24 blocks | 26–32 | Quad Beetle Shell 60%, Horn 40%, Mandible 40%, Elytron 40%, 3–5 Mahni Purses |
-| **Empire Bee Worker** | One in every swarm of Empire Bees (see the Quad Beetle) | 18–22 | Empire Bee Pollen Hair 50% |
+| **Empire Bee Worker** | One in every swarm of Empire Bees (see the Quad Beetle); a new swarm comes only where fewer than four bees are within 48 blocks | 18–22 | Empire Bee Pollen Hair 50% |
 | **Empire Bee Hunter** | Two or three in every swarm | 20–25 | Empire Bee Stinger 30%, Mandible 30%, Mahni Purse 30% |
 | **Empire Bee Queen** | One swarm in ten | 33–36 | Empire Bee Queen Stinger, 1–2 Empire Bee Stingers, 8–12 Mahni Purses |
 | **General Dullahan** | Rare: 1 in 30 zombies of the badlands at night, under the open sky (and of the biome `slf:canyon`, the Canyon of the Ancient Souls, once the map has it); one at a time, gone at dawn | 42–48 | General Dullahan's Decapitator 50%, 12–20 Mahni Purses |

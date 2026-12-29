@@ -213,7 +213,8 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   Ours: levels and numbers, the pollen balls on a Worker's legs (to tell it from a Hunter), that the Queen calls Hunters three times, and the Queen Stinger (the series only
   says that parts of a Queen went into the Empire Bee Twin; its recipe waits for the reference library). The web novel's other bees (General, Chancellor, Knights, Guards,
   Princess) are not made: no pictures. Inside each is a real bee, so it flies and stings by itself; `mob/empire_bee` keeps it angry, alive and out of beehives.
-  `mob/grotto` decides what comes in a cave monster's place.
+  `mob/grotto` decides what comes in a cave monster's place. One swarm at a time (none where four bees are within 48 blocks): measured in the built
+  cavern, two swarms at once killed a beginner in iron armour in 4 to 5 seconds.
 - **General Dullahan** is the rare monster of the Canyon of the Ancient Souls, between Fourfolkshire and Eighthold. Known from the series: headless knight, headless
   horse, both in armour; a canyon full of undead in violet mist, where holy water helps; it drops its great sword, the Decapitator, which does more to a neck. Ours: the
   level (42–48), the numbers, and that its charge cuts at neck height, so that ducking saves you. Until the map has the canyon it lives in the badlands
