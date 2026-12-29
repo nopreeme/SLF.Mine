@@ -16,6 +16,13 @@
           "type": "minecraft:model",
           "model": "slf:item/pants_secondil_guard"
         }
+      },
+      {
+        "when": "slf.pants_thirdrema_guard",
+        "model": {
+          "type": "minecraft:model",
+          "model": "slf:item/pants_thirdrema_guard"
+        }
       }
     ],
     "fallback": {

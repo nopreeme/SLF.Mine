@@ -16,6 +16,13 @@
           "type": "minecraft:model",
           "model": "slf:item/chest_secondil_guard"
         }
+      },
+      {
+        "when": "slf.chest_thirdrema_guard",
+        "model": {
+          "type": "minecraft:model",
+          "model": "slf:item/chest_thirdrema_guard"
+        }
       }
     ],
     "fallback": {

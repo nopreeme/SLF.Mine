@@ -10,7 +10,7 @@ How worn armour works in 26.2
   - assets/slf/textures/entity/equipment/<layer>/<set>.png: the player skin layout, 64x32 or any multiple of it
     (Splitblade is 256x128, four texels to a skin pixel)
   - the item gets minecraft:equippable={slot:"chest",asset_id:"slf:<set>"} (give commands, loot, quest rewards)
-  - a set whose spec has a "helmet" (secondil_guard) gets such a 3D one from helmet_3d()
+  - a set whose spec has a "helmet" (secondil_guard, thirdrema_guard) gets such a 3D one from helmet_3d()
   - a helmet WITHOUT asset_id is drawn as its item model on the head instead: that is how the 3D masks work. The
     item definition switches on display_context, so the inventory still shows the flat icon.
 
@@ -74,8 +74,8 @@ def helmet_3d(name):
     wj(os.path.join(RP, "items", f"{name}_mask_3d.json"), {"model": d}); return d
 
 
-def secondil_guard():
-    n = "secondil_guard"
+def guard_set(n, title):
+    """An iron set whose spec, tools/ref_models/<n>.json, has a "helmet": a guard's armour."""
     for layer in ("humanoid", "humanoid_leggings"): save(baked(f"{n}_{layer}"), "textures", "entity", "equipment", layer, f"{n}.png")
     wj(os.path.join(RP, "equipment", f"{n}.json"), {"layers": {layer: [{"texture": f"slf:{n}"}] for layer in ("humanoid", "humanoid_leggings")}})
     helmet = helmet_3d(n)
@@ -83,7 +83,7 @@ def secondil_guard():
         t = f"slf:item/{piece}_{n}"; flat = {"type": "minecraft:model", "model": t}; save(baked(f"{piece}_{n}"), "textures", "item", f"{piece}_{n}.png")
         wj(os.path.join(RP, "models", "item", f"{piece}_{n}.json"), {"parent": "minecraft:item/generated", "textures": {"layer0": t}})
         set_model(f"iron_{base}", f"slf.{piece}_{n}", helmet if piece == "mask" else flat)
-    print("Secondil guard: equipment, worn textures, 3D helmet, icons")
+    print(f"{title}: equipment, worn textures, 3D helmet, icons")
 
 
 def main():
@@ -93,7 +93,8 @@ def main():
     for piece in ("mask", "chest", "pants", "boots"): save(baked(f"{piece}_splitblade"), "textures", "item", f"{piece}_splitblade.png")
     set_case("leather_helmet", "slf.mask_splitblade", {"type": "minecraft:model", "model": "slf:item/mask_splitblade"})
     print("Splitblade: equipment, worn textures, icons")
-    secondil_guard()
+    guard_set("secondil_guard", "Secondil guard")
+    guard_set("thirdrema_guard", "Thirdrema guard")
 
 if __name__ == "__main__":
     main()

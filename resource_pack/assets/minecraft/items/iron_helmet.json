@@ -43,6 +43,33 @@
             "model": "slf:item/mask_secondil_guard"
           }
         }
+      },
+      {
+        "when": "slf.mask_thirdrema_guard",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": "head",
+              "model": {
+                "type": "minecraft:model",
+                "model": "slf:item/thirdrema_guard_mask_3d"
+              }
+            },
+            {
+              "when": "gui",
+              "model": {
+                "type": "minecraft:model",
+                "model": "slf:item/mask_thirdrema_guard"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "slf:item/mask_thirdrema_guard"
+          }
+        }
       }
     ],
     "fallback": {

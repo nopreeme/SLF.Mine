@@ -110,6 +110,8 @@ What the manga's own "Strategy Forum" pages (volumes 7 and 14, sent by the owner
   (`secondil_guard`). Ours: the front of the legs and boots, their words and their spear. Other towns keep the teal `town_guard`.
 - **Thirdrema** is the big city, on a mountain like a wedding cake with three tiers: the castle tier for the nobility, the upper
   tier for high-level players, the lower tier for commoners. Alert guards at the gates stop whoever looks odd.
+  Players can wear their armour (`thirdrema_guard`, after the anime): a pointed helmet over a rust hood, white shoulder plates, a
+  long rust skirt. Ours: the front of the boots.
 - **The Iron Ruin of the Divinity** joins Thirdrema to Sixenveldt: a ruin of the Age of Divinity, dark walls with lines like
   circuits, floating blocks of metal, more ruined the deeper you go.
 - **Tearlight Lake** is hidden there: a deep blue underground lake with light drifting over it like snow. The Livestide Lake Serpent

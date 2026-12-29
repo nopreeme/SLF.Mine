@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "slf:thirdrema_guard"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "slf:thirdrema_guard"
+   }
+  ]
+ }
+}

@@ -5,6 +5,7 @@
 Coordinates are skin pixels. Each box's four sides are one strip that wraps round the body: x = 0 is the middle of the
 front, positive toward the wearer's LEFT (the viewer's right), so a shape can run from the front round to the back;
 y = 0 is the top edge. `top` shapes use x the same way and y from the back edge to the front edge.
+"icon_point": [widths] puts a point on the helmet's icon, row by row.
 For arms and legs draw the wearer's RIGHT limb: x < 0 is its outer side. The game mirrors it for the left.
 """
 from __future__ import annotations
@@ -132,7 +133,12 @@ def icons(spec):
         return Image.fromarray(a, "RGBA")
     H, L = "humanoid", "humanoid_leggings"; f = front(H, "head", 3); body, arm = front(H, "body", 2), front(H, "arm", 2); mir = lambda i: i.transpose(Image.FLIP_LEFT_RIGHT)
     hip, leg, boot = front(L, "body", 3), front(L, "leg", 3), front(H, "leg", 3); arm = cut(arm, {(0, 0): 3})
-    return {"mask": finish([(cut(f, {(0, 0): 5, (1, 0): 5, (0, 1): 4, (1, 1): 4}), 0, 0)]),
+    mask = cut(f, {(0, 0): 5, (1, 0): 5, (0, 1): 4, (1, 1): 4}); point = spec.get("icon_point", [])
+    if point:                                              # a pointed helmet: rows of these widths go on top, the last one is the tip
+        a = np.array(mask); up = np.repeat(np.array(f)[:1], len(point), 0)
+        for y, w in enumerate(reversed(point)): up[y, np.abs(np.arange(24) - 11.5) > w / 2] = 0
+        mask = Image.fromarray(np.concatenate([up, a]), "RGBA")
+    return {"mask": finish([(mask, 0, 0)]),
             "chest": finish([(body, 7, 0), (arm, 0, 1), (mir(arm), 22, 1)]),
             "pants": finish([(hip, 0, 0), (leg, -1, 36), (mir(leg), 13, 36)]), "boots": finish([(boot, 0, 0), (mir(boot), 15, 0)])}
 

@@ -35,7 +35,7 @@ STREET = [("town_gate", 0, 30, 0), ("town_wall", -10, 30, 0), ("town_wall", 10, 
 ARMOUR_Z, WALL_Z, SOUTH = 91, 98, 104
 SLOTS = {"helmet": "head", "chestplate": "chest", "leggings": "legs", "boots": "feet"}
 # title: words in the names of its pieces (a stand each)
-SETS = [("Leather", ("Leather ",)), ("Beginner Leather", ("Beginner Leather",)), ("Chainmail", ("Chainmail",)), ("Basic Armor Piece", ("Basic Armor",)), ("Basic Iron", ("Basic Iron",)), ("Guard Issue", ("Guard Issue",)), ("Secondil Guard", ("Secondil Guard",)), ("Battlehorn", ("Battlehorn",)), ("Lacedaemon", ("Lacedaemon",)), ("Guardian", ("Guardian",)), ("Splitblade", ("Splitblade",)), ("Red Hood", ("Red Hood",))]
+SETS = [("Leather", ("Leather ",)), ("Beginner Leather", ("Beginner Leather",)), ("Chainmail", ("Chainmail",)), ("Basic Armor Piece", ("Basic Armor",)), ("Basic Iron", ("Basic Iron",)), ("Guard Issue", ("Guard Issue",)), ("Secondil Guard", ("Secondil Guard",)), ("Thirdrema Guard", ("Thirdrema Guard",)), ("Battlehorn", ("Battlehorn",)), ("Lacedaemon", ("Lacedaemon",)), ("Guardian", ("Guardian",)), ("Splitblade", ("Splitblade",)), ("Red Hood", ("Red Hood",))]
 # sign: where it takes you (from the middle of the plaza: x, y, z, yaw)
 TOUR = [("The palace", "its door", (0, 0, -40, 180)), ("The palace", "Vysache's hall", (-6, 48, -96, 180)), ("The palace", "Bilac's smithy", (-10, 58, -105, -90)), ("The street", "all buildings", (0, 0, 27, 0)), ("Armour", "and blocks", (0, 0, 87, 0))]
 

@@ -660,7 +660,7 @@ protects better. A whole set of plain iron gives 15 armour; the Guardian's Great
 
 | Rarity | Armour |
 |---|---|
-| **Common** | Starting leather and chainmail, Beginner Leather Chestplate, Basic Armor Piece, Garren's Basic Iron, Secondil Guard set |
+| **Common** | Starting leather and chainmail, Beginner Leather Chestplate, Basic Armor Piece, Garren's Basic Iron, Secondil Guard set, Thirdrema Guard set |
 | **Uncommon** | Splitblade set (13 armour), Guard Issue Cloak, Red Hood |
 | **Rare** | Battlehorn Helm "4A" (+2 health), Guardian's Great set, Garren's Plated Vambraces |
 | **Epic** | Lacedaemon Helm and Girdle (+6 health) |
