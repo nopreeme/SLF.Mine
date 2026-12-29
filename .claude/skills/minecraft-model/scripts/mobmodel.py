@@ -9,7 +9,8 @@ left, the viewer's right when it faces you. Parts:
   {"plate": [[a, b], ...], "axis": "z", "at": 8, "d": 1, "cell": 0.6}   an outline with thickness; axis z: (x, y), axis x: (z, y), axis y: (x, z)
   {"box": [x0, y0, z0, x1, y1, z1]}
   {"rows": [[z, half_x, half_y, cx, cy], ...], "along": "z"}     the same as a limb, but lying down: a fish, a muzzle, a tail
-  {"tube": [[z, y, half_x, half_y], ...]}                        a bent body (a snake's neck), one straight link per pair of points
+  {"tube": [[z, y, half_x, half_y], ...]}                        a bent body (a snake's neck), one straight link per pair of points;
+                                                                 a fifth number moves it sideways (a horn that bends outwards)
 A plate with "flat": true has no edges (two faces in all: teeth, thin hair); "rim": [width, amount] shades it along its outline;
 "whole": true drops loose cubes at thin tips.
 "ring": 3 makes a blob, limb or tube rounder. "scales": {"pal", "edge", "period", "size"} paints snake skin: diamond scales on
@@ -61,7 +62,7 @@ def links(p):
         (z, y), n, q = (T[i, :2] + T[i + 1, :2]) / 2, ln[i], {k: v for k, v in p.items() if k != "tube"}; g = f"{p['name']}{i}"
         more = [T[i + (j > 0), 3] * math.tan(math.radians(min(80, abs(ang[i] - ang[i + j])) / 2)) * 0.8 if 0 <= i + j < len(d) else 0 for j in (-1, 1)]
         odd = 0.05 * (i % 2)                               # links overlap at a bend: never in the same plane
-        q.update(name=g, group=g, along="z", lit=True, s0=round(s - (z - n / 2), 3), rows=[[round(float(v), 3) for v in (z + e, T[j, 2] + odd, T[j, 3] + odd, p.get("x", 8), y)] for e, j in ((-n / 2 - more[0], i), (n / 2 + more[1], i + 1))])
+        q.update(name=g, group=g, along="z", lit=True, s0=round(s - (z - n / 2), 3), rows=[[round(float(v), 3) for v in (z + e, T[j, 2] + odd, T[j, 3] + odd, T[j, 4] if T.shape[1] > 4 else p.get("x", 8), y)] for e, j in ((-n / 2 - more[0], i), (n / 2 + more[1], i + 1))])
         groups[g] = {"axis": "x", "angle": round(-ang[i], 2) or 0.1, "pivot": [p.get("x", 8), round(y, 3), round(z, 3)]}; out.append(q); s += n
     return out, groups
 
@@ -129,7 +130,7 @@ def solids(p):
         c, r = np.array(p["blob"], float), np.array(p["r"], float); e = p.get("power", 2.3); n = max(2, round(2 * r[1] / p.get("step", 1.2))); rows = []
         for i in range(n):
             t = abs((i + 0.5) / n * 2 - 1); k = (1 - t ** e) ** (1 / e); a = c[1] - r[1] + 2 * r[1] * i / n; rows.append((a, a + 2 * r[1] / n, r[0] * k, r[2] * k))
-        bs = [((c[0] - x * fx, a, c[2] - z * fz), (c[0] + x * fx, b, c[2] + z * fz)) for a, b, x, z in rows for fx, fz in (ring if p.get("ring") else ((1, 1 - soft), (1 - soft, 1)))]
+        bs = [((c[0] - x * fx, a, c[2] - z * fz), (c[0] + x * fx, b, c[2] + z * fz)) for a, b, x, z in rows for fx, fz in ring]
         return bs, lambda P, nf: (P - c) / r ** 2
     if "rows" in p:
         R = np.array(sorted(p["rows"]), float)

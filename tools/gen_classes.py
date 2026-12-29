@@ -28,7 +28,7 @@ JOBS = [
      ["function slf:give/stone_axe", "function slf:give/chainmail_chestplate", "function slf:give/leather_pants", "function slf:give/leather_boots"], False),
     ("brawler", 20, "Brawler", "闘士", "dark_red", None, [], ["dual_impact", "crash_upper", "knuckle_rush"], LEATHER, False),
     ("mercenary", 30, "Mercenary", "傭兵", "dark_green", None, [], ["manbufu", "duelism", "overheat", "ignition"],
-     ["function slf:give/iron_sword", "function slf:give/wood_shield", "function slf:give/chainmail_chestplate", "function slf:give/leather_pants",
+     ["function slf:give/mercenary_twin_blades_v1", "function slf:give/chainmail_chestplate", "function slf:give/leather_pants",
       "function slf:give/leather_boots"], False),
     ("thief", 3, "Thief", "盗賊", "dark_green", None, [], ["dirty_sword", "assassin_pierce", "big_tantrum"],
      ["function slf:give/stone_sword"] + LEATHER + ["function slf:give/short_bow", "function slf:give/arrows"], False),

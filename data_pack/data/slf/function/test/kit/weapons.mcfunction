@@ -15,8 +15,8 @@ function slf:give/wood_shield
 function slf:give/rust_saber
 function slf:give/goblin_hand_axe
 function slf:give/garrens_pickaxe
-function slf:give/marsh_dagger
 function slf:give/mercenary_twin_blades_v1
+function slf:give/marsh_dagger
 function slf:give/fossil_nail_dagger
 function slf:give/fossil_tail_sword
 function slf:give/fossil_spine_spear

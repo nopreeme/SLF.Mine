@@ -166,10 +166,26 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   from ore. What they share is the Fossil Rod's one known trait: hard hits, short life. The three mud weapons have only
   Japanese names there; Mire Straight Sword, Bog Spear and Mudclod Stone Hammer are our translations. Their look, their material (Stone
   from the veins, Mud Frog Skin) and what they share, mud that slows what they hit, are ours. So is the look of the Stone Staff,
-  Stone Shield and Iron Spear. Ascending Marsh Daggers into Ducusram is Bilac's work, later.
+  Stone Shield and Iron Spear. Ascending Marsh Daggers into Ducusram is Bilac's work.
+- **Where weapons come from** follows the series where it says so. Bilac's smithy opens after the quest: Blue Predator, Dis Pater and the Lacedaemon
+  pieces from sea monsters, Ducusram from Version 3 Marsh Daggers, the Giant-Killing Skewer only from monsters bigger than a player. Mercenaries begin
+  with the Mercenary Twinblades (so those are Common) in place of an Iron Sword and Wood Shield. Ours: every recipe's numbers; that Bilac makes the Vorpal Sledge, the Super Cat-Teaser and
+  Zanbaralia (the last from Lycagon's Fang); Rust Sabers from goblins. The Flamehair Fin (Arctus Regalecus) and the Mirror Bone (Atlanticus Lepnorca) are the series'
+  own; Ctarnidd drops them, because it summons both monsters in its fight, until they exist themselves.
+- **Still only by command** (14 weapons). In the series they need: Togetsu a Quad Beetle Shell and Vorpal Choppers, forged by Vysache; Whalelore Togetsu, a Golden
+  Scorpion's stinger and a scale of Atlanticus Lepnorca; the Empire Bee Twin an Empire Bee Queen; General Dullahan's Decapitator the General, and Bilac reforges
+  it into the Flame General's; Gilta Brille Crystal Scorpions. The Crescent Blade waits for a shop in another town. Open: Wethermon's Blade, Antinomy and
+  Caledfwlch.
+- **The Slaughter Bringer becomes a sword**, the black one-handed magic sword of the series; what we have now is a polearm. Decided, not built: new work on
+  weapons and gear waits for the owner's reference library.
 - **The Diremarsh's look**: mud, pools and curved horns of rock as in the anime; mist, dead trees, reeds and purple algae from V9.
   Its sky is pale grey by day, in a biome of its own (`slf:diremarsh`). Sunset stays orange: the game has no setting for that in a biome.
   Whatever asks "is this the marsh?" asks for the tag `#slf:area/diremarsh`, never for a biome by name.
+- **The Ground Sheep** is the ram of the marsh's high ground. The series never names it; the wiki's picture file calls it "Ground Sheep", so that is
+  its name here. Known from the series: how it looks, common by day, very fast, shrill, and that Sunraku strikes the moment it stops to turn.
+  Ours: the levels (14–20), the numbers, the wind-up that shows a charge is coming, and that its wool is armour it loses when it stops. The biome
+  spawns them as hoglins, by day too, and `spawn_costs` keeps them about 5 to a player's surroundings. It drops wool,
+  meat and money; whether its horns should become a material is open. Bandit Vultures, also listed for the marsh, have no picture yet.
 - **The Solo Killer's Trophy** is won once per player. "Alone" means nobody else hit the Mud Digger and it hit nobody else;
   bystanders don't count. The title stands before the player's name.
 

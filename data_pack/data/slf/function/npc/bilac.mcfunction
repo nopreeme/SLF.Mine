@@ -10,3 +10,4 @@ execute if score #line slf.timer matches 3 run function slf:dialog/say/bilac_3
 execute if score #line slf.timer matches 4 run function slf:dialog/say/bilac_4
 execute if score #line slf.timer matches 5 run function slf:dialog/say/bilac_5
 execute if score #line slf.timer matches 6 run function slf:dialog/say/bilac_6
+function slf:dialog/note/shop_bilac

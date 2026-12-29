@@ -33,6 +33,7 @@ SIZE = {"emul": (0.53, 0.9, 1.0, 1.12), "bilac": (0.62, 1.0, 1.15, 1.32), "vysac
 SMOKE = {"vysache": (-3.0, 20.2, 15.8)}                        # his pipe
 WAVE = ((1, (35, 0, 128), 5), (4, (35, 0, 100), 3), (6, (35, 0, 140), 3), (8, (35, 0, 100), 3), (10, (35, 0, 140), 3), (12, (35, 0, 100), 3), (14, (0, 0, 0), 8))     # step (2 ticks each), the arm's angles, ticks to get there
 SWING = ((1, (-125, 0, 0), 8), (5, (-20, 0, 0), 3), (8, (-120, 0, 0), 6), (12, (-20, 0, 0), 3), (16, (0, 0, 0), 8)); RING = (6, 13)      # Bilac shows her mallet: two blows in the air before her, each with the ring of an anvil
+SHOP = ("bilac",)                                             # opens a shop when the talk is over (tools/shops.json)
 ARMS = {"emul": WAVE, "bilac": SWING}
 
 
@@ -77,6 +78,7 @@ def functions():
               f"execute if entity @p[distance=..16] facing entity @p[distance=..16] feet run function slf:npc/body/{who}\nexecute unless entity @p[distance=..16] run function slf:npc/body/{who}\nfunction slf:npc/upkeep\n")
         T = [f"# {name}: one of these lines at random" + (", once their quest is done." if who in QUEST else "."), f"execute store result score #line slf.timer run random value 1..{len(lines)}"]
         T += [f"execute if score #line slf.timer matches {i} run function slf:dialog/say/{who}_{i}" for i in range(1, len(lines) + 1)]
+        if who in SHOP: T.append(f"function slf:dialog/note/shop_{who}")
         if who in QUEST: key, last = QUEST[who]; T.insert(1, f"execute unless score @s slf.q.{key} matches {last + 1}.. run return run function slf:quest/folk/{who}")
         if who in ARMS: T[1:1] = ["# (the arm moves again)", "execute as @e[tag=slf.talking] on passengers if entity @s[tag=slf.npc_arm] run scoreboard players set @s slf.timer 0"]
         write(FN / f"{who}.mcfunction", GEN + "\n".join(T) + "\n")

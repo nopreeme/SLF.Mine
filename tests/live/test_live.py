@@ -1193,6 +1193,63 @@ class OrcsAndFrogs(Base):
         S.wait_cycle(); S.wait_ticks(5)
         self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.test,tag=slf.mud_frog]"), "frogs outside swamps became Mud Frogs")
 
+class GroundSheep(Base):
+    """The horned ram of the Diremarsh's high ground: it charges, and is open to attack when it stops."""
+    RAM = "@e[tag=slf.ground_sheep,limit=1]"
+
+    def life(self, who): return float(re.search(r"([\d.]+)f", S.cmd(f"data get entity {who} Health")).group(1))
+    def has(self, sel): return "passed" in S.cmd(f"execute if entity @e[{sel}]")
+
+    def tearDown(self):
+        S.cmd("kill @e[tag=slf.mob]"); S.cmd(f"effect clear {S.player}"); S.cmd(f"effect give {S.player} instant_health 1 10"); S.cmd(f"gamemode creative {S.player}")
+
+    def spawn(self, away=8):
+        S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24); S.platform(); S.as_player("tp @s ~ ~ ~ 0 0"); S.cmd("scoreboard players set #spawn_lv slf.mob_level 16")
+        S.as_player(f"execute positioned ~ ~ ~{away} run function slf:mob/ground_sheep/spawn"); S.wait_ticks(2)
+
+    def test_stats_and_body(self):
+        S.cmd(f"gamemode creative {S.player}"); self.spawn()
+        self.assertIn("Ground Sheep Lv.16", S.cmd(f"data get entity {self.RAM} CustomName"))
+        for stat, n in (("max_health", 38.0), ("attack_damage", 7.0), ("armor", 10.0)): self.assertIn(f"is {n}", S.cmd(f"attribute {self.RAM} minecraft:{stat} base get"))
+        self.assertIn("Count: 7", S.cmd('execute if entity @e[type=minecraft:item_display,predicate=slf:has_vehicle,tag=!slf.boss]'))
+        self.assertIn("slf:ground_sheep_drops", S.cmd(f"data get entity {self.RAM} DeathLootTable"))
+
+    def test_charges_and_is_open_when_it_stops(self):
+        """Whoever steps aside after the scream isn't hit; whoever stays is hit harder than by its horns alone, and thrown."""
+        for leave in (True, False):
+            with self.subTest(leave=leave):
+                S.cmd(f"effect clear {S.player}"); S.cmd(f"effect give {S.player} instant_health 1 10"); self.spawn(); S.cmd(f"gamemode survival {S.player}")
+                self.assertTrue(self.wait_for(lambda: self.has("tag=slf.gs_paw"), 8), "no warning"); before = self.life(S.player)
+                self.assertTrue(self.wait_for(lambda: S.score("slf.sheep", self.RAM) >= 15, 4))
+                if leave: S.as_player("tp @s ~4 ~ ~")
+                self.assertTrue(self.wait_for(lambda: self.has("tag=slf.gs_skid"), 4), "it never stops"); hurt = before - self.life(S.player)
+                if leave: self.assertEqual(hurt, 0)
+                else: self.assertGreaterEqual(hurt, 10)                 # 7 + 4 (a little may have healed)
+                self.assertIn("is 0.0", S.cmd(f"attribute {self.RAM} minecraft:armor base get"))
+                S.cmd(f"gamemode creative {S.player}"); self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.gs_skid"), 5))
+                self.assertIn("is 10.0", S.cmd(f"attribute {self.RAM} minecraft:armor base get")); self.assertNotIn("1b", S.cmd(f"data get entity {self.RAM} NoAI"))
+                self.assertFalse(self.has("tag=slf.gs_struck") or self.has("tag=slf.gs_thrown") or "passed" in S.cmd(f"execute if entity {S.player}[tag=slf.gs_struck]"))
+
+    def test_a_wall_ends_the_charge(self):
+        self.spawn(); S.as_player("fill ~-4 ~ ~4 ~4 ~3 ~4 minecraft:stone"); S.cmd(f"gamemode survival {S.player}")
+        S.cmd(f"data merge entity {self.RAM} {{NoAI:1b}}"); S.cmd(f"execute as {self.RAM} at @s facing entity {S.player} feet run rotate @s ~ 0")
+        S.cmd(f"tag {self.RAM} add slf.gs_charge"); S.cmd(f"scoreboard players set {self.RAM} slf.sheep 20")
+        self.assertTrue(self.wait_for(lambda: self.has("tag=slf.gs_skid"), 3)); self.assertIn("passed", S.as_player("execute positioned ~ ~ ~4 if entity @e[tag=slf.ground_sheep,distance=..4.5]"), "it went through the wall")
+        S.as_player("fill ~-4 ~ ~4 ~4 ~3 ~4 minecraft:air")
+
+    def test_where_they_come_from(self):
+        """In the marsh hoglins on dry ground become Ground Sheep and those in the mud go; one wild sheep in three does. Elsewhere nothing changes."""
+        S.cmd(f"gamemode creative {S.player}"); S.platform(); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:swamp"); S.as_player("setblock ~3 ~-1 ~3 minecraft:mud")
+        S.as_player('summon minecraft:hoglin ~-3 ~ ~3 {NoAI:1b,Tags:["slf.test","dry"]}'); S.as_player('summon minecraft:hoglin ~3 ~ ~3 {NoAI:1b,Tags:["slf.test","mud"]}')
+        for _ in range(24): S.as_player('summon minecraft:sheep ~ ~ ~-3 {NoAI:1b,Tags:["slf.test"]}')
+        S.as_player('summon minecraft:sheep ~ ~ ~-4 {NoAI:1b,Tags:["slf.test","named"],CustomName:"Dolly"}'); S.wait_cycle(); S.wait_ticks(25)
+        self.assertTrue(self.has("tag=dry,tag=slf.ground_sheep")); self.assertFalse(self.has("tag=mud"), "it stands in the mud"); self.assertTrue(self.has("tag=named,type=minecraft:sheep"))
+        left = int(re.search(r"Count: (\d+)", S.cmd("execute if entity @e[type=minecraft:sheep,tag=slf.test]"))[1]); rams = int(re.search(r"Count: (\d+)", S.cmd("execute if entity @e[tag=slf.ground_sheep]"))[1])
+        self.assertEqual(left + rams, 26); self.assertGreater(rams, 1); self.assertGreater(left, 1)
+        S.cmd("kill @e[tag=slf.test]"); S.cmd("kill @e[tag=slf.mob]"); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:plains"); S.wait_ticks(24)
+        for _ in range(12): S.as_player('summon minecraft:sheep ~ ~ ~-3 {NoAI:1b,Tags:["slf.test"]}')
+        S.wait_cycle(); S.wait_ticks(5); self.assertFalse(self.has("tag=slf.ground_sheep")); S.cmd("kill @e[tag=slf.test]"); S.as_player("setblock ~3 ~-1 ~3 minecraft:stone"); S.cmd("kill @e[type=minecraft:item]")
+
 class RavenousSnake(Base):
     """The Rampant Forest area boss: an invisible ravager hitbox with a 3D head and a body chain that follows it."""
     SNAKE = "@e[tag=slf.snake,limit=1]"
@@ -1722,6 +1779,34 @@ class Secondil(Base):
         for item, name in ((27, "Mire Straight Sword"), (28, "Bog Spear"), (29, "Mudclod Stone Hammer")): self.assertIn(f"Done: {name}.", self.buy(item))
         self.assertEqual(S.score("slf.mahni"), 640); self.assertFalse(self.has('*[minecraft:item_model="slf:stone_lump"]')); self.assertFalse(self.has("minecraft:book")); S.cmd("kill @e[tag=slf.npc]")
 
+    def test_bilac_makes_gear_and_ascends_daggers(self):
+        """Her smithy opens once her quest is done. Marsh Daggers have to be Version 3, raised by the forgemaster."""
+        give = lambda n, c=1: [S.as_player(f"function slf:give/{n}") for _ in range(c)]; model = lambda n: self.has(f'*[minecraft:item_model="slf:{n}"]')
+        self.place("bilac"); self.set("slf.mahni", 5000); self.set("slf.q.horn", 0)
+        self.assertEqual(self.shop("bilac")[1], []); self.set("slf.q.horn", 2)
+        text, buttons = self.shop("bilac"); self.assertIn("0/2", text); self.assertIn("Gear from the Deep", buttons); self.assertEqual([b for b in buttons if "Make" in b or "Ascend" in b], [])
+        give("silver_ore", 17); give("gray_ore", 6); give("rabbit_neckband", 2); give("mud_digger_tooth", 2); give("digger_hide"); give("ravenous_fang"); give("python_white_hair", 2); give("lycagons_fang"); give("marshcoffin_fossil", 2)
+        for item, name in ((30, "Vorpal Sledge"), (31, "Giant-Killing Skewer"), (32, "Super Cat-Teaser Lv.100"), (34, "Darkhelm Spear Zanbaralia")): self.assertIn(f"Done: {name}.", self.buy(item))
+        self.assertEqual(S.score("slf.mahni"), 3600); self.assertFalse(model("mud_digger_tooth")); self.assertFalse(model("lycagons_fang"))
+        # two daggers, but one is only Version 2: nothing is taken
+        S.cmd(f"clear {S.player}"); S.as_player("function slf:give/marsh_dagger"); give("silver_ore", 10); give("gray_ore", 22); give("marshcoffin_fossil"); S.cmd("kill @e[tag=slf.npc]"); self.place("forgemaster")
+        self.assertIn("Version 2", self.buy(17)); self.assertIn("Version 3", self.buy(17)); S.cmd(f"item replace entity {S.player} container.9 from entity {S.player} container.0"); S.cmd(f"item replace entity {S.player} container.0 from entity {S.player} container.1")
+        S.cmd(f"item replace entity {S.player} container.1 with minecraft:air"); self.assertIn("Version 2", self.buy(17)); S.cmd("kill @e[tag=slf.npc]"); self.place("bilac")
+        self.assertIn("1/2", self.shop("bilac")[0]); self.assertIn("don't have everything", self.buy(33)); self.assertTrue(model("marsh_dagger"))
+        S.cmd(f"item replace entity {S.player} container.0 from entity {S.player} container.9"); self.assertIn("Ascend: Two Ducusram", self.shop("bilac")[1]); self.assertIn("Done: Two Ducusram.", self.buy(33))
+        self.assertTrue(model("ducusram")); self.assertFalse(model("marsh_dagger"))
+        # from the deep sea
+        S.cmd(f"clear {S.player}"); self.set("slf.mahni", 3000); give("silver_ore", 15); give("flamehair_fin", 8); give("mirror_bone", 2)
+        for item, name in ((35, "Blue Predator"), (36, "Dis Pater"), (37, "Lacedaemon Helm"), (38, "Lacedaemon Girdle")): self.assertIn(f"Done: {name}.", self.buy(item))
+        self.assertEqual(S.score("slf.mahni"), 550); self.assertFalse(self.has("minecraft:paper")); S.cmd("kill @e[tag=slf.npc]"); self.assertIn("too far", self.buy(35))
+
+    def test_new_drops_and_starting_gear(self):
+        """What Bilac works with comes from the Colossi, a Rust Saber from a goblin now and then, and a Mercenary starts with Twinblades."""
+        loot = lambda table: S.as_player(f"loot give @s loot slf:{table}"); model = lambda n: self.has(f'*[minecraft:item_model="slf:{n}"]')
+        loot("ctarnidd_drops"); loot("boss/lycagon"); self.assertTrue(all(model(n) for n in ("flamehair_fin", "mirror_bone", "lycagons_fang")))
+        S.cmd(f"clear {S.player}"); S.as_player("function slf:admin/reset_player"); S.wait_ticks(2); S.as_player("function slf:class/grant/mercenary"); held = S.cmd(f"data get entity {S.player} Inventory")
+        self.assertEqual(held.count("Mercenary Twinblade"), 2, held); self.assertNotIn("minecraft:shield", held)
+
     def test_marsh_dagger_spares_itself_after_a_critical_hit(self):
         wear = lambda: int((re.search(r": (\d+)$", S.cmd(f'data get entity {S.player} SelectedItem.components."minecraft:damage"').strip()) or [0, 0])[1])
         S.as_player("function slf:give/marsh_dagger"); S.cmd(f'item modify entity {S.player} weapon.mainhand {{function:"minecraft:set_components",components:{{"minecraft:damage":50}}}}')
@@ -1852,7 +1937,7 @@ class TestWorld(Base):
         S.cmd(f"tp {S.player} {x}.5 {Y} {z}.5 0 0"); S.wait_ticks(20); S.as_player("function slf:test/world/build")
         done = lambda: S.score("slf.timer", "#palace_want") == 0             # (the palace is out of sight from here)
         self.assertTrue(self.wait_for(done, 90), "never finished"); self.assertEqual(self.count("tag=slf.world,tag=!slf.world_new"), 1); self.assertIn("No force loaded", S.cmd("forceload query"))
-        want = dict(goblin=3, red_hat_goblin=1, orc=1, vorpal_bunny=2, mud_frog=1)                     # (the Orc brings two goblins)
+        want = dict(goblin=3, red_hat_goblin=1, orc=1, vorpal_bunny=2, mud_frog=1, ground_sheep=1)                     # (the Orc brings two goblins)
         self.assertEqual({k: self.count(f"tag=slf.showcase_mob,tag=slf.{k}") for k in want}, want); self.assertEqual({k: self.count(f"tag=slf.showcase_mob,type=minecraft:{k}") for _, k in W.show.TIER_MOBS} | {"zombie": 1}, {k: 1 for _, k in W.show.TIER_MOBS})
         S.as_player("function slf:test/world/build"); self.assertEqual(self.count("tag=slf.world"), 1, "a second one on top of the first")
         for a, b, (dx, dy, dz, yaw) in W.TOUR:                    # room to stand, and a floor within a block or two
