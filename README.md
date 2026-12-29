@@ -58,7 +58,7 @@ Worlds using the packs open normally: nothing here uses world generation, so Min
 
 ```
 Join the world
-  └─ Choose an origin: Average Joe, or Wanderer (hard mode)
+  └─ A white room. Choose an origin: Average Joe, or Wanderer (hard mode)
        └─ Choose a class → you get your class and its starting skills
             └─ Right-click the Status Crystal (always in hotbar slot 9): your status window
                  │  class, level, EXP, health, mana, stats, points and Mahni, with buttons:
@@ -74,10 +74,28 @@ moved or lost: whatever you put in slot 9 drops at your feet and the crystal goe
 
 The **Quest Journal** sits in slot 8 the same way. Right-click it for your quests: each active one with its current
 step and counts, the ones you've finished below. The quest you're on shows on the right of the screen (the newest one
-you took, or the one you pick in the journal); Hide tracker turns it off. A status line above the hotbar shows your level, EXP, mana, focus progress,
+you took, or the one you pick in the journal); Hide tracker turns it off. [Marks and a compass](#finding-your-way) show where to go. A status line above the hotbar shows your level, EXP, mana, focus progress,
 unspent points and Mahni; you can switch it off from the menu.
 
 Kill monsters for EXP. Each level gives **5 stat points** (10 above level 99). Talk to NPCs by right-clicking them.
+
+The white room is part of the [world map](tools/world/README.md), under Firstia. The choice comes up in a window there (sneak opens it again), and you leave when origin and class are chosen. In a
+world without the room the same choice stands in chat.
+
+### Finding your way
+
+**Marks** float over people who have something for you. Everyone sees their own:
+
+| Mark | Meaning |
+|---|---|
+| **!** | has a quest for you |
+| **?** | is waiting for you: bring it, or tell them |
+| grey **?** | you have their quest and aren't done yet |
+
+Gold is the main story, blue a side quest, purple a unique quest.
+
+The **compass** at the top of the screen shows north, east, south and west, houses for the towns, and a diamond in the direction of your tracked quest with its name and the distance below. An arrow at
+the edge means: turn that way. With no quest on, it leads to whoever has the next one of the main story. `/function slf:guide/toggle` (admin) turns yours off and on.
 
 ---
 
@@ -193,7 +211,7 @@ gain 1 attack damage every 12 levels. The Monk's art is to call colours onto the
 | **Red Impact** | Monk | 10 | Fire round both fists: +2 attack damage and +4 armour for 20 s |
 | **Black** | Monk | 10 | +5 attack damage for 6 s. A punch within a second of calling it gets +5 more |
 | **Flame Crimson** | Monk | – | Red and Black together: +7 attack damage, +4 armour for 10 s, and it sets the enemy alight |
-| **Dark Overstrike** | Monk Soldier | 30 | +16 attack damage for one punch within 8 s, and 6 damage to everything close by. It costs a lot of STM and leaves you slow and weak for 4 s |
+| **Dark Overstrike** | Monk Soldier | 30 | +16 attack damage for one punch within 8 s, and 6 damage to everything close by. It costs 50 stamina and leaves you slow and weak for 4 s |
 | **Daybreak** | Warrior Monk | 20 | +3 attack damage for 10 s. Punch an arrow or another shot just as it reaches you, and it flies back at whoever sent it |
 | **Baby Blue Smash** | Warrior Monk | 25 | A leaping finisher: you jump higher, and one punch within 8 s gets +6 attack damage, or +16 if you land it from the air |
 
@@ -216,13 +234,18 @@ gain 1 attack damage every 12 levels. The Monk's art is to call colours onto the
 | SLF monsters | + the monster's level |
 | SLF area bosses and bosses | + level, + 300 to 2,400 (see below) |
 
+The curve is fitted to what the road from Firstia to Thirdrema pays: about level 5 after the farmer, 8 after the Guard Captain, 10 at the snake, 14 in Secondil, 18 at the Mud
+Digger, 20 in Thirdrema. `tests/test_balance.py` walks that road by the numbers in the pack and fails when a change breaks it.
+
 Forest monsters (Goblin, Orc, Vorpal Bunny) give a quarter of their EXP once you reach level 12. EXP beyond what a
 level needs carries over.
 
 | Level | EXP to the next |
 |---|---|
-| 1 → 10 | 100, 200, 350, 550, 850, 1,300, 2,000, 3,000, 4,500 |
-| 10 → 99 | 5,000 each |
+| 1 → 10 | 30, 45, 60, 75, 90, 110, 130, 150, 170 |
+| 10 → 20 | 200, and 60 more each time (740 at 19) |
+| 20 → 40 | 800, and 210 more each time (4,790 at 39) |
+| 40 → 99 | 5,000 each |
 | 99 | The level cap: **99 Extend** (below) |
 
 ### Stat points
@@ -246,13 +269,25 @@ them and **Reset** forgets the plan. Point at a stat to see what it does. Effect
 |---|---|
 | HP | +½ heart of max health per 2 points (up to +20 hearts) |
 | MP | Mana pool of 20 + 2 per point; regenerates 1 + MP/10 per second |
-| STR | Strength I at 10, II at 20 |
+| STR | +0.3 attack damage per point (up to +6) |
 | DEX | Attack speed +0.4 at 5, +0.8 at 10, +1.2 at 20 |
 | AGI | Speed I at 5, II at 10, III at 20 |
 | TEC | −1% skill threshold per point (up to −50%) |
-| VIT | Absorption I at 5, II at 10, III at 20, IV at 30 |
-| STM | Saturation at 5, Haste I at 10 |
+| VIT | A shield of 4 / 8 / 12 / 16 health at 5 / 10 / 20 / 30, back 6 seconds after the last hit |
+| STM | +5 stamina per point (100 to begin with); Haste I at 10 |
 | LUC | Luck 1/2/3/4 at 10/20/40/60. At 1 heart or less, a LUC% chance to hold on (heal and resist); at 50+ this always happens — **clench** (食いしばり). Once every 100 seconds |
+
+### Stamina, food and rest
+
+Nobody gets hungry. The gold bar is **stamina**:
+
+- **Sprinting** uses it (a full bar lasts 20 seconds); a second after you stop it comes back, all of it in 5 seconds
+- **Dash:** press sneak while sprinting. A burst of speed for 25 stamina, for getting out of a ring or past a charge. Everyone has it
+- At zero you are **out of breath** and can't sprint until a quarter of the bar is back
+- **Food is a boost.** A snack (bread, fruit, cookies) gives 40 stamina and 4 health; a meal (cooked meat, stew) gives 40 stamina and 8 health, and stamina comes back twice as fast for
+  3 minutes (the bar turns green)
+- **Health** comes back slowly by itself, from 6 seconds after the last hit: about 50 seconds for all of it
+- **Rest at an inn.** In the common room of every town's inn health, stamina and mana fill up in a few seconds and poison goes, as long as nothing has hit you for 5 seconds
 
 ### 99 Extend and the Altar of Awakening
 
@@ -285,7 +320,8 @@ falls for "boring" fights such as grinding or ganging up in a full party. The pa
 ## Monsters
 
 SLF monsters are vanilla creatures given a level, stats, a look and their own drops (a data pack cannot add new
-creature types). Each shows its level in its name.
+creature types). Each shows its level in its name, and a level can be felt: a Goblin of level 3 has 22 health
+and 2 attack, one of level 10 has 50 and 6. On the world map monsters are stronger the farther they are from a town.
 
 | Monster | Where it appears | Level | Notable drops |
 |---|---|---|---|
@@ -311,8 +347,8 @@ creature types). Each shows its level in its name.
   front of a tree or a wall and the horn gets **stuck for 3 seconds**: strike then. Its meat can be cooked
 - **Goblin Chief** — leads a **goblin camp**: a beast's skull on its brow, a fur mantle, an axe twice as big. It bends over and draws breath, then cries: every goblin
   around it is faster and stronger for 8 seconds. Hit it while it draws breath and there is no cry. Counts as a goblin for *Clearing the Outskirts*
-- **Goblin camps** — two huts, a fire and a chest, at three places in the Rampant Forest. A chief and four goblins (levels 5–8) come out when you get near. The chest opens when the
-  last of them is down: 3–5 Mahni Purses, 2 Basic Health Potions, bread, iron, sometimes a Goblin Hand Axe. After 20 minutes with nobody near, the camp is full again
+- **Goblin camps** — two huts, a fire and a chest, at three places in the Rampant Forest. A chief and four goblins (levels 5–8) come out when you get near. When the last of them is
+  down everyone there gets 60 EXP and the chest opens: 3–5 Mahni Purses, 2 Basic Health Potions, bread, iron, sometimes a Goblin Hand Axe. After 20 minutes with nobody near, the camp is full again
 - **Orc** — big and slow, hits hard: a brown pig-headed brute with tusks, a wooden club and a tattered loincloth. Orcs roam the Rampant Forest, each leading two goblins
 - **Vorpal Bunny** — an upright grey rabbit with a red scarf (a full 3D body). Fast, armoured and hostile. Its rare
   drop, the **Vorpal Choppers**, are the red twinblades. Beating a high-level one early is the classic way to earn Vorpal Soul
@@ -359,7 +395,7 @@ A giant snake built from 3D models: it rears up on a pale banded belly, with a s
 white hair and two locks tied with red beads. Its long body slithers after the head. Up close it rears back, unfolds its
 fangs and strikes. When it dies it rolls over and bursts into light.
 
-- Level 15, 150 health, bite 6. Recommended: level 10, a party of three
+- Level 15, bite 6. 240 health for one player and 130 more for each further one within 64 blocks. Recommended: level 10
 - Every 5 seconds a purple ring appears around its tail; about a second later the white tuft opens like a flower and fills the ring with
   **poison**. It lasts 30 seconds — it is still on you after the fight
 - **It guards the bridge to Secondil.** On the world map it waits in a clearing before the bridge, comes out when someone walks in, and does not leave it. With nobody
@@ -375,7 +411,7 @@ fangs and strikes. When it dies it rolls over and bursts into light.
 A chimera with a shark's head, fins and tail, a mole's body on long webbed legs, and catfish whiskers. It snaps its jaws
 at anyone close, and while it is dug in little more than its dorsal fin shows above the mud: watch where it goes.
 
-- Level 25, 400 health, bite 9. A party of 3–4 is strongly recommended
+- Level 25, bite 9. 400 health for one player and 220 more for each further one within 64 blocks. Recommended: level 18
 - **Dives and bursts:** 8 seconds above ground, then it dives (it cannot be hurt underground) and its fin comes
   after its target. A red ring shows where it will come up; when it is full, a second later, it bursts out and rams everyone still in the
   ring. Alone, you are always the target
@@ -746,6 +782,8 @@ get the new bodies by themselves.
 | `/function slf:mob/boss/ravenous_snake/lair/set_gate` | The bridge it guards begins where you stand; look across it |
 | `/function slf:town/upper/set` | The gate of Thirdrema's Upper Tier is where you stand, the tier to the west of it: players below level 30 are sent back; `town/upper/remove` ends it |
 | `/function slf:town/magic_door/set {id:"secondil"}` | Marks where a magic door is (your back to its wall); the other end is `{id:"rabituza"}`. The world map has both. `slf:town/magic_door/lock`: only players with the tag `slf.rabituza_guest` get in; `unlock`: everyone, as at first |
+| `/function slf:town/inn/set` | One rests within 8 blocks of where you stand (`town/inn/remove` undoes it) |
+| `/function slf:spot/set {id:"start"}` | Newcomers choose their origin and class where you stand. Keep that chunk loaded |
 | `/function slf:area/set/<town>` | Marks the town's centre for its area banner (`firstia`, `secondil`, `thirdrema`, `rabituza`, `vorpal_colosseum`); `slf:area/remove/<town>` undoes it. That one chunk stays loaded |
 | `/function slf:area/banner/<area>` | Shows you an area's banner, to check how it looks |
 | `/function slf:altar/place` | Builds the Altar of Awakening four blocks south of you (otherwise it rises on its own) |
@@ -921,6 +959,8 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_spirit_fist.py` | Spirit Fist: the colours, their numbers, flames and window, and Monks without weapons (`slf:fist/*`) |
 | `tools/gen_shop.py` | The shops: their windows, prices and buying, from `tools/shops.json` (`slf:shop/*`) |
 | `tools/gen_dialogs.py` | The talk box: everything NPCs say and offer, from `tools/dialogs.json`, with portraits (`slf:dialog/*`, `slf:talk/*`) |
+| `tools/gen_guide.py` | The marks over quest givers and the compass (`slf:guide/*`). A new quest needs a line in its `NPCS` and `TARGETS`. Run it after `gen_ui.py` |
+| `tools/gen_start.py` | The white room's windows and flow (`slf:start/*`) |
 | `tools/gen_menu.py` | The status window, the Status Crystal in slot 9 and the Quick Actions launcher (`slf:menu/window`, `slf:menu/crystal/*`) |
 | `tools/gen_showcase.py` | The showcase plaza (`slf:test/showcase/*`): every item, monster, boss, person and armour set |
 | `tools/gen_test_world.py` | The full test world (`slf:test/world/*`): run it again after adding buildings, blocks, armour or items |
@@ -934,7 +974,7 @@ python -m unittest discover tests
 ```
 
 These read files only and take seconds. `tests/live/` starts a real 26.2 server, logs a real player in and plays
-through the pack (183 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
+through the pack (about 300 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
 
 ---
 

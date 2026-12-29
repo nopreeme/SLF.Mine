@@ -237,10 +237,17 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   itself. Gilta Brille, which is made from these pieces, waits for the owner's reference library.
 - **Goblin camps** (`mob/camp`) and the **Goblin Chief** are ours; the series has goblins, but no chief. They give the Rampant Forest a fight to choose besides the snake.
   The map marks the places (`LAIRS` in `tools/world/wilds.py`).
-- **Pace of levels.** It takes 12,850 EXP to level 10 and 5,000 a level from there, against 5 to 12 EXP a kill.
-  By the numbers the quests alone give about level 3 at the snake and 7 in Thirdrema. The alpha world first counted all EXP 15 times to cover that; the owner
-  wants the normal pace, to judge how it really feels, so `slf:alpha/start` sets the rate to 1.
-  The curve itself is unchanged: how fast it should be in the end is still open.
+- **Pace of levels.** EXP counts once: the owner turned down a multiplier and wants the early game itself balanced. So the curve was fitted to what the road pays (level 10 at the snake, 18 at the
+  Mud Digger, 20 in Thirdrema), instead of the 12,850 EXP it once took to level 10. A level can be felt in monsters (Goblin: 10 + 4 health a level), and they are stronger the farther they are from
+  a town (`mob/by_distance`). Measured with a test player who stands still and never dodges: he beats single monsters of about his level with some health left, and gets the snake (level 10) and the
+  Mud Digger (level 18) below half before he falls. Whoever moves out of the rings should win. Bosses grow with the number of players near them. `tests/test_balance.py` keeps the numbers together.
+- **Stamina instead of hunger** (the owner's idea): nobody gets hungry, stamina is for sprinting and dashing and comes back, food is a boost. Underneath, the food level is held at a value where the
+  game neither heals nor starves. STR and VIT no longer use potion effects, so every point counts.
+- **Inns** are for quick recovery in any town (the owner's wish).
+- **Marks and compass:** gold main story, blue side quests, purple unique quests, grey not done yet. A mark is a particle that only one player gets, so everybody on a server sees their own. The compass is
+  that player's own boss bar.
+- **The white room:** newcomers choose origin and class in an all-white place before they see the world (the owner's wish).
+- **One-edged blades** bend away from their sharp side: the tip lies towards the back. In a spec +x is sharp, so the tip belongs at a smaller x. The anime's own drawing wins where there is one.
 - **Only our own monsters** (the owner's decision): zombies, skeletons, creepers and the rest of the game's monsters aren't from Shangri-La Frontier. In the alpha world they turn into ours or go
   (`slf:admin/own_monsters`, `mob/own/seen`). The number is per stretch of land and not per server, and dense on purpose: the forest is huge. A monster's attack is what its level says; what it
   holds is invisible and adds nothing.
@@ -265,6 +272,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 - **Map:** names and contents of the outer lands (fog until then); the exact shape of forest, marsh,
   rivers and mountains in the first region (now a proposal after the anime's maps).
+- A minimap: the game can't draw a live one without mods. Possible are a drawn map page with an arrow for the player, or a real map in the hand.
 - How clenching behaves; the five generic skill books; automatic skills for the newer jobs; whether the Splitblade mask
   can be worn.
 

@@ -31,7 +31,7 @@
      "bold": true
     },
     {
-     "text": "You start in Firstia, a safe town with people who guide you.\nThe usual way to play.\n\n",
+     "text": "You start in Firstia, a safe town.\nIts people have quests for you.\n\n",
      "color": "#C8D4E0"
     },
     {
@@ -40,7 +40,7 @@
      "bold": true
     },
     {
-     "text": "Hard mode. You wake alone in the forest: no town, no quests.\nIf you die before you reach Secondil, it was all a dream.",
+     "text": "Hard mode: alone in the forest.\nDie before Secondil, and it was all a dream.",
      "color": "#C8D4E0"
     }
    ]

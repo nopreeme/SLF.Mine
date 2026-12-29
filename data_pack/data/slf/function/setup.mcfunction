@@ -233,3 +233,6 @@ scoreboard objectives add slf.dmg_abs minecraft.custom:minecraft.damage_absorbed
 tellraw @a[gamemode=creative] {"text":"[SLF] Shangri-La Frontier pack loaded.","color":"gold"}
 # An alpha world made before admin/own_monsters existed gets it now
 execute if score #alpha slf.exp_seen matches 1 unless score #own slf.mob_level matches -2147483648..2147483647 run scoreboard players set #own slf.mob_level 1
+# An alpha world made while EXP still counted 15 times goes back to the normal pace, once (an admin can still set admin/exp_rate afterwards)
+execute if score #alpha slf.exp_seen matches 1 unless score #pace slf.exp_seen matches 1 run scoreboard players set #exp_rate slf.exp_seen 1
+scoreboard players set #pace slf.exp_seen 1

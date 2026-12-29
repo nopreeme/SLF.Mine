@@ -31,7 +31,7 @@ def gear(grant):
 
 
 def main():
-    dump("origin", window("Who were you?", [msg(t("Average Joe\n", "#6BE585", bold=True), t("You start in Firstia, a safe town with people who guide you.\nThe usual way to play.\n\n"), t("Wanderer\n", "#FF5A5A", bold=True), t("Hard mode. You wake alone in the forest: no town, no quests.\nIf you die before you reach Secondil, it was all a dream."))],
+    dump("origin", window("Who were you?", [msg(t("Average Joe\n", "#6BE585", bold=True), t("You start in Firstia, a safe town.\nIts people have quests for you.\n\n"), t("Wanderer\n", "#FF5A5A", bold=True), t("Hard mode: alone in the forest.\nDie before Secondil, and it was all a dream."))],
          [button("Average Joe", "#6BE585", "Start in Firstia", "trigger slf.origin set 1"), button("Wanderer", "#FF5A5A", "Read what it means first", "trigger slf.origin set 2")]))
     dump("warning", window("The Wanderer", [msg(t("+ Luck: more critical hits and better drops\n", "#6BE585"), t("- Defence: every hit hurts more, for good\n\n", "#FF5A5A"), t("You start somewhere in the Rampant Forest. No town, no quests, no map. Firstia turns away strangers from the wilds.\n\n"),
          t("The Dream Penalty\n", "#FF5A5A", bold=True), t("Die before you have slept at Secondil's inn, and you wake in Firstia. Your levels, items, Mahni and stats were only a dream."))],

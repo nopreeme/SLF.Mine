@@ -30,7 +30,7 @@ class Road(unittest.TestCase):
         ("the Elder", lambda: pays("quest/turn_in/awaken"), (2, 3)),
         ("the herd", lambda: kills(3, 3) + pays("quest/turn_in/herd") + pays("quest/turn_in/serpent"), (4, 6)),
         ("the Guard Captain", lambda: kills(9, 5) + kills(2, 11) + pays("quest/turn_in/outskirts") + pays("quest/turn_in/brute"), (7, 9)),
-        ("two goblin camps and twelve goblins on the way", lambda: kills(8, 6) + kills(2, 9) + kills(12, 7), (9, 11)),
+        ("two goblin camps and twelve goblins on the way", lambda: kills(8, 6) + kills(2, 9) + 2 * pays("mob/camp/beaten") + kills(12, 7), (9, 11)),
         ("the snake, and the beef", lambda: pays("mob/area_boss_kill") + 17 + pays("quest/turn_in/guardian") + pays("quest/turn_in/delivery"), (12, 14)),
         ("Secondil", lambda: sum(pays(q) for q in ("quest/slept", "quest/turn_in/antidote", "quest/turn_in/watch", "quest/turn_in/bar")), (13, 15)),
         ("Garren's quests", lambda: sum(pays(q) for q in ("quest/garren/pickaxe_check", "quest/garren/splitblade_check", "quest/turn_in/miner", "quest/turn_in/reeds")) + kills(4, 16) + kills(7, 17), (16, 18)),
