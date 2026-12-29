@@ -277,7 +277,7 @@ class Thirdrema(unittest.TestCase):
 
     def test_the_marsh_road_leads_to_every_door_and_exit_but_not_into_the_castle(self):
         T = self.T; been = self.walk(self.p, self.out); P = T.plots(); self.assertGreater(len(P), 200)
-        for q in P: k = {"e": (-2, 0), "w": (2, 0), "s": (0, 2)}[q[2]]; self.assertTrue(self.reaches(been, *map(round, T.at(q[0] + k[0], q[1] + k[1]))), q)
+        for q in P: k = {"e": (-2, 0), "w": (2, 0), "s": (0, 2), "n": (0, -2)}[q[2]]; self.assertTrue(self.reaches(been, *map(round, T.at(q[0] + k[0], q[1] + k[1]))), q)
         for name, (u, v, way, _) in T.GATES.items(): x, z = T.at(u, v); a, b = {"s": (0, 6), "n": (0, -6), "e": (6, 0)}[way]; self.assertTrue(self.reaches(been, x + a, z + b), name)
         u, v = self.at(been); self.assertFalse(((u > 290) & (T.depth(u, v) > 3)).any(), "the castle is open")
 

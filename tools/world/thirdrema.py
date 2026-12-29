@@ -10,6 +10,7 @@ import numpy as np
 from . import castle, houses as B, trees as T
 from .canvas import Frame
 from .land import line_distance, noise, rnd, smooth
+from .townhouse import prop
 
 GX, GZ = -2436, 267                                            # the great gate, where the marsh road arrives; the owner's spot for the city (plan.json) is in the middle of it
 MID = (GX - 165, GZ)
@@ -42,14 +43,17 @@ def depth(u, v):
 
 
 # ---- which house stands where: (q of the door, v, way, width, depth, floors, look, more, name)
-KNOWN = [(9.6, 25, "e", 15, 11, 3, "t_red", dict(rooms="inn", sign=["INN"], gable_front=False), "inn"), (9.6, -23, "e", 11, 9, 2, "t_ochre", dict(rooms="shop", sign=["MAPS"]), "maps"), (9.6, 42, "e", 9, 9, 2, "t_cream", dict(rooms="alchemist", sign=["PHARMACISTS'", "GUILD"]), "pharmacy"),
+KNOWN = [(12, -8, "s", 7, 9, 3, "t_arch", dict(gable_front=False, chimney=False), "arch house"), (24, -8, "s", 15, 9, 3, "t_tan", dict(rooms="bar", sign=["TAVERN"], gable_front=False), "tavern"),          # the main street of the anime: on the right
+         (42, -8, "s", 7, 9, 3, "t_awning", dict(rooms="shop", sign=["SWEETS"], gable_front=True, chimney=False), "sweets"), (50, -8, "s", 7, 9, 3, "t_gable", dict(gable_front=True, chimney=False), "tan gable"), (84, -8, "s", 11, 9, 3, "t_sage", dict(rooms="shop", sign=["TAILOR"], gable_front=False), "tailor"),
+         (14, 8, "n", 11, 9, 3, "t_cream", dict(gable_front=False), "timber 1"), (26, 8, "n", 11, 9, 3, "t_dark", dict(gable_front=False), "timber 2"), (45, 8, "n", 13, 9, 4, "t_grey", dict(gable_front=False), "tall grey"), (84, 8, "n", 11, 9, 3, "t_red", dict(gable_front=False), "braces"),          # and on the left
+         (9.6, 25, "e", 15, 11, 3, "t_red", dict(rooms="inn", sign=["INN"], gable_front=False), "inn"), (9.6, -23, "e", 11, 9, 2, "t_ochre", dict(rooms="shop", sign=["MAPS"]), "maps"), (9.6, 42, "e", 9, 9, 2, "t_cream", dict(rooms="alchemist", sign=["PHARMACISTS'", "GUILD"]), "pharmacy"),
          (9.6, -36, "e", 11, 9, 2, "t_stone", dict(rooms="guard", sign=["GUARD"], gable_front=False), "guard"), (31, 87, "w", 13, 11, 2, "t_stone", dict(rooms="bar", sign=["The Serpent's", "Apple"], gable_front=False), "serpent"),
          (68, 14, "e", 11, 9, 3, "t_blue", dict(rooms="weapons", sign=["WEAPONS"]), "weapons"), (68, -14, "e", 11, 9, 3, "t_red", dict(rooms="armour", sign=["ARMOUR"]), "armour"), (68, 27, "e", 9, 9, 2, "t_cream", dict(rooms="florist", sign=["FLORIST"]), "florist"),
          (93.5, -121, "s", 11, 9, 3, "t_cream", dict(gable_front=False, chimney=False), "end house"), (122, 15, "e", 13, 11, 3, "t_cream", dict(rooms="hall", sign=["ADVENTURERS'", "HALL"], gable_front=False), "hall"), (122, -14, "e", 11, 9, 2, "t_ochre", dict(rooms="bar", sign=["CAFE"]), "cafe"),
          (176, 20, "e", 13, 11, 4, "t_white", dict(rooms="inn", sign=["GRAND INN"], gable_front=False), "grand"), (176, -20, "e", 11, 9, 3, "t_whiteblue", dict(rooms="shop", sign=["JEWELLER"]), "jeweller")]
 
 
-def lot(q, v, way, w, d): u = round(q + float(bow(v))); h = w // 2; return (u, v - h, u + d - 1, v + h) if way == "e" else (u - d + 1, v - h, u, v + h) if way == "w" else (u - h, v - d + 1, u + h, v)          # the ground a house covers: (u0, v0, u1, v1)
+def lot(q, v, way, w, d): u = round(q + float(bow(v))); h = w // 2; return (u, v - h, u + d - 1, v + h) if way == "e" else (u - d + 1, v - h, u, v + h) if way == "w" else (u - h, v, u + h, v + d - 1) if way == "n" else (u - h, v - d + 1, u + h, v)          # the ground a house covers: (u0, v0, u1, v1)
 
 
 def plots():
@@ -79,10 +83,10 @@ plots.done = None
 
 # who stands about: (npc, q, v, looks)
 FOLK = [("town_guard", -19, -9, "e"), ("town_guard", -19, 9, "e"), ("town_guard", 12, -4, "e"), ("town_guard", 163.4, -7, "e"), ("town_guard", 163.4, 7, "e"), ("town_guard", 258, -7, "e"), ("town_guard", 258, 7, "e"), ("town_guard", 180, 3, "w"),
-        ("merchant", 14, -13, "s"), ("merchant", 14, 13, "n"), ("merchant", 21, -13, "s"), ("merchant", 21, 13, "n"), ("merchant", 65, 40, "e"), ("merchant", 65, -40, "e"), ("townsman", 5, 30, "n"), ("townswoman", 6, -30, "s"), ("adventurer", 17, 2, "e"), ("adventurer", 18, -3, "s"), ("adventurer", 35, 40, "n"),
+        ("merchant", 33, -13, "w"), ("merchant", 33, 13, "w"), ("merchant", 55, -11, "s"), ("merchant", 55, 11, "n"), ("merchant", 65, 40, "e"), ("merchant", 65, -40, "e"), ("townsman", 5, 30, "n"), ("townswoman", 6, -30, "s"), ("adventurer", 17, 2, "e"), ("adventurer", 18, -3, "s"), ("adventurer", 35, 40, "n"),
         ("child", 35, -26, "w"), ("child", 36, -24, "e"), ("townswoman", 34, -60, "s"), ("adventurer", 35, 84, "s"), ("townsman", 63, 20, "s"), ("townswoman", 62, -20, "n"), ("adventurer", 62, 5, "e"), ("townsman", 93, 30, "n"), ("townswoman", 94, -34, "s"), ("child", 92, 52, "w"), ("townsman", 93, -80, "s"),
         ("adventurer", 117, 12, "w"), ("adventurer", 116, -9, "s"), ("townswoman", 117, 50, "n"), ("townsman", 147, -30, "n"), ("adventurer", 147, 100, "s"), ("adventurer", 147, -100, "n"), ("townswoman", 171, 30, "n"), ("adventurer", 171, -34, "s"), ("adventurer", 200, 14, "w"), ("townsman", 221, -20, "s"), ("adventurer", 221, 24, "n")]
-INDOORS = {"inn": [("townswoman", 4, -7, "s")], "maps": [("merchant", 1, -6, "s")], "serpent": [("merchant", 1, -8, "s"), ("adventurer", -1, -4, "s")], "pharmacy": [("townswoman", 1, -6, "s")], "guard": [("town_guard", 2, -2, "s")], "jeweller": [("merchant", 1, -6, "s")]}
+INDOORS = {"tavern": [("merchant", 1, -6, "s")], "sweets": [("townswoman", 1, -6, "s")], "tailor": [("merchant", 1, -6, "s")], "inn": [("townswoman", 4, -7, "s")], "maps": [("merchant", 1, -6, "s")], "serpent": [("merchant", 1, -8, "s"), ("adventurer", -1, -4, "s")], "pharmacy": [("townswoman", 1, -6, "s")], "guard": [("town_guard", 2, -2, "s")], "jeweller": [("merchant", 1, -6, "s")]}
 
 
 def ground_at(q): return FRONT if q < -8.5 else int(LEVELS[0]) if q < 0 else int(level(q))
@@ -149,7 +153,7 @@ def town_wall(c, r):
     X, Z = np.meshgrid(np.arange(GX - 156, GX + 9), np.arange(GZ - 150, GZ + 151)); u, v = local(X, Z); best = np.full(X.shape, 1e9); arc = np.zeros(X.shape); run = 0.0
     for a, b in zip(WALL, WALL[1:]):
         n = math.dist(a, b); t = np.clip(((u - a[0]) * (b[0] - a[0]) + (v - a[1]) * (b[1] - a[1])) / n ** 2, 0, 1); e = np.hypot(u - a[0] - t * (b[0] - a[0]), v - a[1] - t * (b[1] - a[1])); near = e < best; best[near] = e[near]; arc[near] = (run + t * n)[near]; run += n
-    out = depth(u, v) < 0
+    out = depth(u, v) < 0; shafts = set()
     for k, i in zip(*np.nonzero(best < 5.7)):
         x, z, d, far = int(X[k, i]), int(Z[k, i]), float(best[k, i]), bool(out[k, i]); s = float(arc[k, i]) % 22 - 11; pier = abs(s) < 1.6
         if d < 2.7:
@@ -163,11 +167,22 @@ def town_wall(c, r):
             if pier: put(c, x, FRONT + 3, TOP - 3, z, r, SANDY); [c.set(x, y, z, "smooth_quartz") for y in (FRONT + 3, 106, 108, 109)]; c.set(x, 107, z, "slf:dentil_moulding")
         elif far and d < 4.7:
             if pier:
-                for y in range(FRONT - 8, TOP + 1): c.set(x, y, z, shaft(y) if abs(s) > 0.5 or shaft(y) in ("smooth_quartz", "slf:dentil_moulding") else "slf:city_wall_bricks")
+                shafts.add((x, z)); [c.set(x, y, z, shaft(y) if abs(s) > 0.5 or shaft(y) in ("smooth_quartz", "slf:dentil_moulding") else "slf:city_wall_bricks") for y in range(FRONT - 8, TOP + 1)]
             elif abs(s) < 2.6: [c.set(x, y, z, "smooth_quartz") for y in range(FRONT - 8, FRONT + 3)]; [c.set(x, y, z, "smooth_quartz_slab[type=top]") for y in (108, TOP)]
             else: c.set(x, TOP, z, "smooth_quartz_slab[type=top]"); c.set(x, 108, z, "smooth_quartz_slab[type=top]")
         elif far and abs(s) < 2.6: c.fill(x, FRONT - 8, z, x, FRONT + 1, z, "smooth_quartz"); [c.set(x, y, z, "smooth_quartz_slab[type=top]") for y in (108, TOP)]
-    for a in WALL[1:-1]: corner(c, *at(*a), r)
+    for a in WALL[1:-1]: corner(c, *at(*a), r); x, z = at(*a); shafts |= {(x + i, z + k) for i in range(-5, 6) for k in range(-5, 6) if max(abs(i), abs(k)) == 5 and min(abs(i), abs(k)) in (3, 4)}; c.shafts = shafts
+
+
+def columns(c, places):
+    """The columns of the gate and the wall are round: a model for each shaft in place of its blocks."""
+    for x, z in sorted(places):
+        y = FRONT - 8
+        while y < TOP + 40:
+            n = 0
+            while c.get(x, y + n, z) == "quartz_pillar[axis=y]": n += 1
+            if n > 1: c.fill(x, y, z, x, y + n - 1, z, "air"); c.props.append((x + 0.5, y + n / 2, z + 0.5, f'{{Tags:["slf.world_part"],view_range:4f,item:{{id:"minecraft:stick",count:1,components:{{"minecraft:item_model":"slf:town/column"}}}},transformation:{{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[1f,{n}f,1f]}}}}', "item_display"))
+            y += n + 1
 
 
 def corner(c, x, z, r):
@@ -223,12 +238,13 @@ def great_gate(c, r):
             if ring(x, y, w, w + 1.25): f.set(x, y, 5, Q); f.set(x, y, 6, Q) if y > 10 else None
             elif not arch(x, y, w, high): f.set(x, y, 5, "chiseled_quartz_block" if y < 16 else Q)
         for y in range(8, high + 1):                           # its inner edge, rounded off
-            for z in (6, 5, -5):
+            for z in (-5,):                                    # (in front a model does it: gate_ring)
                 if arch(x, y, w, high) and not arch(x, y + 1, w, high) and x and not arch(x + (1 if x > 0 else -1), y, w, high): f.set(x, y, z, f"smooth_quartz_stairs[facing={'east' if x > 0 else 'west'},half=top]")
         f.set(x, 17, 6, Q); f.set(x, 18, 5, "slf:carved_frieze" if x % 2 else "quartz_pillar[axis=y]"); f.set(x, 19, 5, "slf:carved_capital" if not x % 2 else Q); f.set(x, 18, 6, "smooth_quartz_slab[type=bottom]")
         f.set(x, 20, 6, D); f.set(x, 21, 6, Q); f.set(x, 21, 7, "smooth_quartz_stairs[facing=north,half=top]"); f.set(x, 22, 6, "smooth_quartz_slab[type=bottom]")
         for y in range(22, 27): f.set(x, y, 5, "air" if abs(x) < 5 and 22 < y < 26 else Q); f.set(x, y, 4, Q if abs(x) < 5 and 22 < y < 26 else Q)
         f.set(x, 26, 6, D); f.set(x, 27, 6, Q); f.set(x, 27, 7, "smooth_quartz_stairs[facing=north,half=top]")
+    columns(c, {f.at(x, 0, 7)[::2] for x in (-10, -6, 6, 10)}); prop(f, 0, 10.5, 7, "gate_ring", 4.0)
     f.set(0, 14, 7, "smooth_quartz_stairs[facing=north,half=top]"); f.fill(0, 15, 7, 0, 16, 7, "chiseled_quartz_block"); f.set(0, 17, 7, "smooth_quartz_slab[type=bottom]")       # the keystone
     for x in range(-11, 12):
         for z in range(-5, 8): f.set(x, 28, z, "smooth_quartz_slab[type=bottom]") if f.get(x, 27, z) != "air" else None
@@ -303,7 +319,7 @@ def _xz(u, v, y): x, z = at(u, v); return x, y, z
 def build(p):
     c = p.c; r = random.Random(33); terraces(c, r); town_wall(c, r)
     for i, (u, v, way, w, d, n, look, more, name) in enumerate(plots()): B.cottage(Frame(c, *_xz(u, v, int(level(u - float(bow(v)))) + 1), TURN[way]), w, d, n, look, seed=i + 900, **more)
-    great_gate(c, r); castle.castle(c, r)
+    great_gate(c, r); columns(c, c.shafts); castle.castle(c, r)
     small_gate(Frame(c, *_xz(EDGES[2] + 3, 0, LEVELS[3] + 1), 3), 4, 9, r, 10, 3, 14, castle.CLEAN, words=("UPPER TIER", f"level {PASS}", "and above"))
     p.marks["upper"] = (*_xz(EDGES[2] + 3, 0, LEVELS[3] + 1), 90)
     for name, (u, v, way, words) in GATES.items():
@@ -315,7 +331,7 @@ def build(p):
     green(p, r); thicket(p, r); p.displays += c.props
 
 
-STALLS = [(14, -12, "s", "red", ("melon", "pumpkin", "hay_block[axis=y]"), ["PRODUCE"]), (14, 12, "n", "orange", ("cake", "dried_kelp_block", "cake"), ["BREAD"]), (21, -12, "s", "blue", ("decorated_pot[facing=south]", "candle[candles=3]", "lantern"), ["WARES"]), (21, 12, "n", "green", ("potted_fern", "brown_mushroom", "potted_red_mushroom"), ["HERBS"])]
+STALLS = [(34, -13, "w", "red", ("melon", "pumpkin", "hay_block[axis=y]"), ["PRODUCE"]), (34, 13, "w", "orange", ("cake", "dried_kelp_block", "cake"), ["BREAD"]), (55, -10, "s", "blue", ("decorated_pot[facing=south]", "candle[candles=3]", "lantern"), ["WARES"]), (55, 10, "n", "green", ("potted_fern", "brown_mushroom", "potted_red_mushroom"), ["HERBS"])]
 
 
 def green(p, r):

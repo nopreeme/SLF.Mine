@@ -18,11 +18,14 @@ STYLES.update({                                                # its main street
     "t_s_lamp": ("slf:grey_town_stone", None, "dark_oak_planks", "oak", DARK, None), "t_s_fruit": ("slf:cream_plaster", "slf:cream_post", "slf:cream_braces", "oak", None, None), "t_s_clothes": ("slf:white_town_bricks", None, "smooth_sandstone", "white", "polished_andesite", None), "t_s_tool": ("slf:cream_plaster", "slf:cream_post", "slf:cream_beam", "oak", None, None),
     "t_s_bakery": ("slf:cream_plaster", DARK, "slf:ochre_beam", "white", DARK, None), "t_s_potion": ("slf:sage_plaster", None, "slf:sage_beam", "oak", DARK, None), "t_s_maps": (TAN, None, "slf:cream_braces", "oak", DARK, None), "t_s_smith": ("slf:ochre_plaster", DARK, "slf:ochre_beam", "white", DARK, None), "t_s_crimson": ("red_terracotta", DARK, "slf:rose_beam", "white", DARK, None)})
 JETTY = {"t_s_lamp", "t_s_fruit", "t_s_tool", "t_s_bakery", "t_s_potion", "t_s_maps", "t_s_smith"}                                       # the upper floors stand out over the walkway
-MAIN = JETTY | {"t_s_clothes"}; AWNING = {"t_s_fruit": "cream", "t_s_bakery": "red", "t_s_maps": "green"}; PLAIN_SIGNS = {"LAMPS": "lamp", "FRUITS": "apple", "TAILOR": "shirt", "TOOL SHOP": "item", "BAKERY": "bread"}
-GROUND = {"t_s_lamp": ("slf:grey_town_stone", None, "dark_oak_planks"), "t_s_fruit": ("dark_oak_planks", DARK, "slf:cream_braces"), "t_s_tool": ("waxed_copper_block", None, "dark_oak_planks"), "t_s_potion": ("spruce_planks", DARK, "dark_oak_planks"), "t_s_maps": ("spruce_planks", None, "slf:cream_braces"), "t_s_bar": ("mangrove_planks", DARK, "dark_oak_planks"), "t_s_florist": ("bricks", None, "slf:cream_beam")}                    # where the ground floor differs
+MAIN = JETTY | {"t_s_clothes"}; AWNING = {"t_s_fruit": "cream", "t_s_bakery": "red", "t_s_maps": "green", "t_tan": "teal", "t_awning": "violet"}; PLAIN_SIGNS = {"LAMPS": "lamp", "FRUITS": "apple", "TAILOR": "shirt", "TOOL SHOP": "item", "BAKERY": "bread"}
+STYLES.update({                                                # Thirdrema's main street, on the right as in the anime: grey stone with an arch, tan brick with cream pilasters, a narrow cream house, a narrow tan one
+    "t_arch": ("slf:grey_town_stone", None, "smooth_stone", "white", None, None), "t_tan": (TAN, None, "smooth_sandstone", "white", "smooth_sandstone", None), "t_awning": ("slf:cream_plaster", None, "slf:cream_plaster", "oak", None, "slf:white_town_bricks"),
+    "t_gable": ("slf:ochre_plaster", "slf:ochre_plaster", "slf:ochre_beam", "oak", DARK, None), "t_dark": ("slf:cream_plaster", DARK, "dark_oak_planks", "white", None, "slf:grey_town_stone")})
+GROUND = {"t_tan": ("dark_oak_planks", None, "smooth_sandstone"), "t_s_lamp": ("slf:grey_town_stone", None, "dark_oak_planks"), "t_s_fruit": ("dark_oak_planks", DARK, "slf:cream_braces"), "t_s_tool": ("waxed_copper_block", None, "dark_oak_planks"), "t_s_potion": ("spruce_planks", DARK, "dark_oak_planks"), "t_s_maps": ("spruce_planks", None, "slf:cream_braces"), "t_s_bar": ("mangrove_planks", DARK, "dark_oak_planks"), "t_s_florist": ("bricks", None, "slf:cream_beam")}                    # where the ground floor differs
 SHOPS = {"BAR": ("bar", "yellow", "酒場", "Bar", "#ffe23a"), "FLORIST": ("flower", "magenta", "花屋", "Florist", "#ff9cf4"), "ARMOUR": ("check", "orange", "防具屋", "Armor Shop", "#ffc890"), "WEAPONS": ("sword", "green", "武器屋", "Weapon Shop", "#9cffc0"),
          "INN": ("bed", "blue", "宿屋", "Inn", "#b4dcff"), "REMEDIES": ("potion", "green", "薬屋", "Remedies", "#9cffc0"), "MAPS": ("map", "magenta", "地図屋", "Map Shop", "#ff9cf4"), "MARSH": ("map", "magenta", "道具屋", "Item Shop", "#ff9cf4")}      # board, colour, and the words of the sign of light over it
-ICON = {"INN": "bed", "GRAND INN": "bed", "MAPS": "map", "PHARMACISTS'": "potion", "GUARD": "shield", "The Serpent's": "apple", "WEAPONS": "sword", "ARMOUR": "helmet", "FLORIST": "flower", "CAFE": "cup", "JEWELLER": "gem", "ADVENTURERS'": "notice"}
+ICON = {"TAVERN": "cup", "SWEETS": "bread", "TAILOR": "shirt", "INN": "bed", "GRAND INN": "bed", "MAPS": "map", "PHARMACISTS'": "potion", "GUARD": "shield", "The Serpent's": "apple", "WEAPONS": "sword", "ARMOUR": "helmet", "FLORIST": "flower", "CAFE": "cup", "JEWELLER": "gem", "ADVENTURERS'": "notice"}
 APART = {3: (0,), 4: (-2, 2), 5: (-3, 0, 3), 6: (-4, 0, 4), 7: (-5, 0, 5)}          # windows with a shutter on each side, by half the width
 
 
@@ -66,7 +69,7 @@ def dress(f, w, d, floors, look, gable_front, door, rooms, sign, seed, top, tile
             for t in (-1, 0, 1): f.set(x + t, top + 3, -1, f"{win}_high" if t == 0 else wall)
             for z in (0, -1, -2): f.set(x - 1, top + 4, z, f"{wood}_stairs[facing=east]"); f.set(x, top + 4, z, whole); f.set(x + 1, top + 4, z, f"{wood}_stairs[facing=west]"); f.set(x, top + 5, z, f"{wood}_slab[type=bottom]")
     # ---- along the street
-    s = 1 if r.random() < 0.5 else -1; g.set(door + s, 2, 1, "light[level=13,waterlogged=false]"); prop(g, door + s * (2 if look == "t_s_lamp" else 1), 2 if look != "t_s_lamp" else 1, 1, "wall_lamp", 1.1, True)
+    s = 1 if r.random() < 0.5 else -1; g.set(door + s, 2, 1, "light[level=13,waterlogged=false]"); prop(g, door + s * (2 if look in ("t_s_lamp", "t_arch") else 1), 2 if look not in ("t_s_lamp", "t_arch") else 1, 1, "wall_lamp", 1.1, True)
     shop = SHOPS.get(sign[0]) if sign and look.startswith("t_s_") else None
     if shop:
         from . import weathered                                # (which itself needs prop)
@@ -78,7 +81,9 @@ def dress(f, w, d, floors, look, gable_front, door, rooms, sign, seed, top, tile
     free = [t for t in range(-h, h + 1) if abs(t - door) > 1]; seen = [t for t in cols if t in free]
     if look == "t_s_crimson":                                  # window frames of dark teal
         for n in range(floors): [prop(f, t, 4 * n + 1, 1, "teal_window") for t in cols if n or abs(t - door) > 1]
-    if look == "t_s_lamp": prop(g, door, 0, 1, "stone_arch", 2.0)
+    if look in ("t_s_lamp", "t_arch"): prop(g, door, 0, 1, "stone_arch", 2.0)
+    if look == "t_tan":                                        # cream pilasters from the shop front to the eaves
+        for t in (-h + 4, h - 4): f.fill(t, 4, 0, t, 4 * floors - 1, 0, "smooth_sandstone")
     if look == "t_s_clothes": [prop(f, t, 0, 1, "bay_window", 2.0) for t in cols if t > door + 1][:1] or prop(f, door + 2, 0, 1, "bay_window", 2.0)
     if sign and rooms not in ("hall", "guard") and (look not in STYLES or look in AWNING or look not in MAIN) or r.random() < 0.06 and look not in MAIN:
         cloth = AWNING.get(look) or r.choice(("red", "red", "green"))
@@ -94,5 +99,5 @@ def dress(f, w, d, floors, look, gable_front, door, rooms, sign, seed, top, tile
         if t in seen and x < 0.38: f.set(t, 0, 1, "barrier"); prop(f, t, 0, 1, r.choice(("planter", "planter", "planter_white")))
         elif x > 0.9: f.set(t, 0, 1, "barrel[facing=up]")
     for n in range(1, floors):
-        if r.random() < 0.28:
+        if r.random() < 0.28 or look == "t_awning":
             for t in cols: prop(f, t, 4 * n, 1, "window_box")
