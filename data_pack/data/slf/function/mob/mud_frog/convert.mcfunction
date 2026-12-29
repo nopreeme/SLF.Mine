@@ -9,9 +9,11 @@ tag @s add slf.mob
 tag @s add slf.mud_frog
 tag @s add slf.seen
 attribute @s minecraft:scale base set 1.6
-# Health 6 + level (20-24); a frog's own attack (10) only matters to slimes, so it is left alone
+# Health 10 + 3 a level (52-64); a frog's own attack (10) only matters to slimes, so it is left alone
 scoreboard players operation #hp slf.tmp = @s slf.mob_level
-scoreboard players add #hp slf.tmp 6
+scoreboard players set #k slf.tmp 3
+scoreboard players operation #hp slf.tmp *= #k slf.tmp
+scoreboard players add #hp slf.tmp 10
 execute store result storage slf:mob hp int 1 run scoreboard players get #hp slf.tmp
 scoreboard players operation #atk slf.tmp = @s slf.mob_level
 scoreboard players set #d slf.tmp 1000

@@ -6,6 +6,9 @@
 tag @s add slf.seen
 execute if data entity @s CustomName run return 0
 execute if data entity @s {PersistenceRequired:1b} run return 0
+# the mounts of the game's zombie horsemen: the rider gets off (and is dealt with by itself), the mount goes unless somebody tamed it
+execute if entity @s[type=#slf:wild_mounts] if data entity @s {Tame:1b} run return 0
+execute if entity @s[type=#slf:wild_mounts] on passengers run ride @s dismount
 execute unless entity @s[type=minecraft:zombie] run return run function slf:mob/own/gone
 execute if data entity @s {IsBaby:1b} run return run function slf:mob/own/gone
 execute unless predicate {condition:"minecraft:random_chance",chance:0.33} run return run function slf:mob/own/gone

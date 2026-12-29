@@ -5,7 +5,8 @@
 #   burst comes up right beneath a player and launches them high enough for the fall to kill.
 execute unless entity @a[gamemode=!creative,gamemode=!spectator,distance=..32] run return 0
 execute unless entity @s[tag=slf.phase2] store result score #hp slf.tmp run data get entity @s Health
-execute unless entity @s[tag=slf.phase2] if score #hp slf.tmp matches ..79 run function slf:mob/boss/mud_digger/phase2
+execute unless entity @s[tag=slf.phase2] store result score #fifth slf.tmp run attribute @s minecraft:max_health get 0.2
+execute unless entity @s[tag=slf.phase2] if score #hp slf.tmp < #fifth slf.tmp run function slf:mob/boss/mud_digger/phase2
 scoreboard players add @s slf.timer 1
 execute if score @s slf.timer matches 8 run function slf:mob/boss/mud_digger/dive
 execute if score @s slf.timer matches 9 run function slf:mob/boss/mud_digger/stalk

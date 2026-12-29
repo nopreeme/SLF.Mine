@@ -51,6 +51,7 @@
       "goblins": {"_about": "Goblin kills for the Guard Captain", "icon": "sword", "color": "#FFD648", "parts": ["Goblins ", {"score": "slf.q.goblins"}, "/5"], "reserve": "Goblins 9/5"},
       "cows": {"_about": "Cows brought home (The Missing Herd)", "icon": "points", "color": "#FFD648", "parts": ["Cows home ", {"score": "slf.notice_v"}, "/3"], "reserve": "Cows home 9/3"},
       "watch": {"_about": "The Night Watch timer", "icon": "clock", "color": "#7FE8FF", "parts": ["On watch ", {"score": "slf.q.watch_t"}, "/45 s"], "reserve": "On watch 45/45 s"},
+      "resting": {"_about": "Recovering in an inn (town/inn)", "icon": "none", "color": "#8CF0A0", "parts": ["Resting at the inn"], "reserve": "Resting at the inn"},
       "watch_away": {"_about": "Too far from Guard Halvor", "icon": "clock", "color": "#7FE8FF", "parts": ["Stay near Guard Halvor"], "reserve": "Stay near Guard Halvor"},
       "fist_red": {"_about": "Spirit Fist called: Red", "icon": "none", "color": "#FF7A3C", "parts": ["Red Impact"], "reserve": "Red Impact"},
       "fist_black": {"_about": "Spirit Fist called: Black", "icon": "none", "color": "#B9A6DE", "parts": ["Black"], "reserve": "Black"},

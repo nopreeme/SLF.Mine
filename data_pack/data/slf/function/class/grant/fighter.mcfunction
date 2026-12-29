@@ -13,5 +13,10 @@ function slf:give/stone_axe
 function slf:give/chainmail_chestplate
 function slf:give/leather_pants
 function slf:give/leather_boots
+function slf:give/bread
+function slf:give/bread
+function slf:give/bread
+function slf:give/bread
+function slf:give/bread
 tellraw @s {"text":"You have become a Fighter.","color":"red","bold":true}
 function slf:class/select_cleanup

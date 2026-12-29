@@ -157,11 +157,10 @@ execute if entity @s[tag=slf.qa.letter] if score @s slf.q_track matches 15 run d
 execute if entity @s[tag=slf.qa.letter] unless score @s slf.q_track matches 15 run data modify storage slf:menu q.actions append value {label:{text:"A Brother's Letter",color:"white"},tooltip:{text:"Show this quest on the tracker"},width:148,action:{type:"minecraft:run_command",command:"trigger slf.quest_ui set 115"}}
 execute if score @s slf.q.awaken matches 1 run data modify storage slf:menu q.lines append value {text:"\nA Pioneer's Awakening",color:"#FFD24A"}
 execute if score @s slf.q.awaken matches 1 run data modify storage slf:menu q.lines append value {text:"\n  ",color:"white"}
-execute if score @s slf.q.awaken matches 1 run data modify storage slf:menu q.lines append value {text:"speak with the Local Alchemist",color:"#D6E2EE"}
+execute if score @s slf.q.awaken matches 1 run data modify storage slf:menu q.lines append value {text:"speak with the Local Alchemist, at her sign on the west road",color:"#D6E2EE"}
 execute if score @s slf.q.awaken matches 1 run scoreboard players add #n slf.tmp 1
-execute if score @s slf.q.awaken matches 2 run data modify storage slf:menu q.lines append value {text:"\nA Pioneer's Awakening",color:"#FFD24A"}
-execute if score @s slf.q.awaken matches 2 run data modify storage slf:menu q.lines append value {text:"\n  ",color:"white"}
-execute if score @s slf.q.awaken matches 2 run data modify storage slf:menu q.lines append value {text:"bring 5 Wild Herbs to the Town Elder",color:"#D6E2EE"}
+execute if score @s slf.q.awaken matches 2 store result storage slf:menu q.v0 int 1 run scoreboard players get @s slf.q.herbs
+execute if score @s slf.q.awaken matches 2 run function slf:menu/quests/step/awaken_1 with storage slf:menu q
 execute if score @s slf.q.awaken matches 2 run scoreboard players add #n slf.tmp 1
 execute if score @s slf.q.awaken matches 3 run data modify storage slf:menu q.done append value {text:"\n✔ A Pioneer's Awakening",color:"#6A7480"}
 execute if score @s slf.q.awaken matches 3 run scoreboard players add #d slf.tmp 1

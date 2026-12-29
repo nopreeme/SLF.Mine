@@ -208,6 +208,17 @@ scoreboard objectives add slf.hp_was dummy
 scoreboard objectives add slf.gold dummy
 scoreboard objectives add slf.gold_hp dummy
 scoreboard objectives add slf.moon dummy
+# Wild Herbs carried, for the quest tracker
+scoreboard objectives add slf.q.herbs dummy
+# Resting at an inn: seconds since the last hit, from -5
+scoreboard objectives add slf.inn_calm dummy
+# STR as damage (stats/apply_str), the bites of STM, the shield of VIT (stats/shield)
+scoreboard objectives add slf.str_was dummy
+scoreboard objectives add slf.stm_t dummy
+scoreboard objectives add slf.shield dummy
+scoreboard objectives add slf.calm dummy
+scoreboard objectives add slf.hurt minecraft.custom:minecraft.damage_taken
+scoreboard objectives add slf.hurt_abs minecraft.custom:minecraft.damage_absorbed
 
 tellraw @a[gamemode=creative] {"text":"[SLF] Shangri-La Frontier pack loaded.","color":"gold"}
 # An alpha world made before admin/own_monsters existed gets it now

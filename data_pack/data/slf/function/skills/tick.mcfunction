@@ -2,6 +2,9 @@
 execute as @a[tag=!slf.joined] run function slf:player/first_join
 execute as @a[scores={slf.leave=1..}] run function slf:player/rejoin
 execute as @a[scores={slf.deaths=1..}] run function slf:mask/on_death
+# everybody knows every recipe, or "New Recipe(s) Unlocked!" keeps covering the quest tracker
+execute as @a[tag=!slf.recipes] run recipe give @s *
+tag @a[tag=!slf.recipes] add slf.recipes
 
 # --- Menu trigger: /trigger slf.menu (works for players without OP) ---
 execute as @a[scores={slf.menu=1..}] run function slf:menu/dispatch
@@ -148,6 +151,7 @@ execute if score #timer slf.timer matches 20.. run function slf:skills/sp_tick
 execute if score #timer slf.timer matches 20.. run function slf:skills/exp_tick
 execute if score #timer slf.timer matches 20.. run function slf:skills/passives
 execute if score #timer slf.timer matches 20.. run function slf:mask/karma_tick
+execute if score #timer slf.timer matches 20.. at @e[type=minecraft:marker,tag=slf.inn] run function slf:town/inn/second
 execute if score #timer slf.timer matches 20.. run function slf:stats/apply
 execute if score #timer slf.timer matches 20.. as @a[tag=slf.class_chosen] run function slf:stats/apply_derived
 execute if score #timer slf.timer matches 20.. as @a if score @s slf.stat.lck matches 1.. run function slf:stats/lck_check
@@ -157,5 +161,6 @@ execute if score #timer slf.timer matches 20.. run function slf:altar/tick
 # (`tag=`: whatever has no tag at all, so nothing of ours)
 execute if score #own slf.mob_level matches 1 as @a at @s as @e[type=#slf:wild_monsters,tag=,distance=..128] at @s run function slf:mob/own/seen
 execute if score #timer slf.timer matches 20.. run function slf:mob/tick
+execute if score #timer slf.timer matches 20.. as @a[scores={slf.q.awaken=2}] store result score @s slf.q.herbs run clear @s minecraft:paper[minecraft:item_model="slf:wild_herb"] 0
 execute if score #timer slf.timer matches 20.. as @a run function slf:ui/second
 execute if score #timer slf.timer matches 20.. run scoreboard players set #timer slf.timer 0

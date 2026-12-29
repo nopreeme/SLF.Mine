@@ -10,13 +10,15 @@ tag @s add slf.mob
 tag @s add slf.vorpal_bunny
 tag @s add slf.forest_mob
 tag @s add slf.seen
-# Stats from level: health 6 + level (14-36), attack 2 + level/6 (3-7)
+# Stats from level: health 10 + 2 a level (26-70), attack 2 + 1/4 a level (4-9)
 scoreboard players operation #hp slf.tmp = @s slf.mob_level
-scoreboard players add #hp slf.tmp 6
+scoreboard players set #k slf.tmp 2
+scoreboard players operation #hp slf.tmp *= #k slf.tmp
+scoreboard players add #hp slf.tmp 10
 execute store result storage slf:mob hp int 1 run scoreboard players get #hp slf.tmp
 scoreboard players operation #atk slf.tmp = @s slf.mob_level
-scoreboard players set #6 slf.tmp 6
-scoreboard players operation #atk slf.tmp /= #6 slf.tmp
+scoreboard players set #k slf.tmp 4
+scoreboard players operation #atk slf.tmp /= #k slf.tmp
 scoreboard players add #atk slf.tmp 2
 execute store result storage slf:mob atk int 1 run scoreboard players get #atk slf.tmp
 execute store result storage slf:mob lv int 1 run scoreboard players get @s slf.mob_level

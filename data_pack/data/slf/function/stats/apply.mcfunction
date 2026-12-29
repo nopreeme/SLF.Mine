@@ -1,25 +1,26 @@
 # Runs every 20t — translates stat scores into Minecraft effect equivalents
 # Effects use short duration (3) so they expire if stats are removed; refreshed each cycle
 
+# Back from death: the game has dropped what the points of HP and STR gave, so it is set again
+execute as @e[type=minecraft:player,tag=slf.stats_lost] run function slf:stats/restore
+
 # AGI -> Speed: 5 AGI = Speed I, 10 = Speed II, 20 = Speed III
 execute as @a if score @s slf.stat.agi matches 5..9 run effect give @s minecraft:speed 3 0 true
 execute as @a if score @s slf.stat.agi matches 10..19 run effect give @s minecraft:speed 3 1 true
 execute as @a if score @s slf.stat.agi matches 20.. run effect give @s minecraft:speed 3 2 true
 
-# STM -> Haste / Saturation: 5 STM = Saturation I; 10+ = Haste I
-execute as @a if score @s slf.stat.stm matches 5.. run effect give @s minecraft:saturation 3 0 true
+# STM -> food comes back by itself: every 5 s at 5 STM, 3 s at 10, 2 s at 20. 10+ also gives Haste I
+scoreboard players add @a slf.stm_t 1
+execute as @a if score @s slf.stat.stm matches 5..9 if score @s slf.stm_t matches 5.. run function slf:stats/eat
+execute as @a if score @s slf.stat.stm matches 10..19 if score @s slf.stm_t matches 3.. run function slf:stats/eat
+execute as @a if score @s slf.stat.stm matches 20.. if score @s slf.stm_t matches 2.. run function slf:stats/eat
 execute as @a if score @s slf.stat.stm matches 10.. run effect give @s minecraft:haste 3 0 true
 
-# VIT -> Max HP: each 5 VIT = 1 extra heart (max hearts handled via Health attribute)
-# Approximation via absorption as a stand-in until attribute commands are wired in
-execute as @a if score @s slf.stat.vit matches 5..9 run effect give @s minecraft:absorption 3 0 true
-execute as @a if score @s slf.stat.vit matches 10..19 run effect give @s minecraft:absorption 3 1 true
-execute as @a if score @s slf.stat.vit matches 20..29 run effect give @s minecraft:absorption 3 2 true
-execute as @a if score @s slf.stat.vit matches 30.. run effect give @s minecraft:absorption 3 3 true
+# VIT -> a shield (absorption) of 4 / 8 / 12 / 16 health at 5 / 10 / 20 / 30, back 6 seconds after the last hit
+execute as @a run function slf:stats/shield
 
-# STR -> raw Strength effect (stacks with skill-granted strength, fine since effects merge)
-execute as @a if score @s slf.stat.str matches 10..19 run effect give @s minecraft:strength 3 0 true
-execute as @a if score @s slf.stat.str matches 20.. run effect give @s minecraft:strength 3 1 true
+# STR -> +0.3 attack damage a point, up to +6 at 20
+execute as @a unless score @s slf.str_was = @s slf.stat.str run function slf:stats/apply_str
 
 # DEX -> attack speed: remove stale modifier then re-add at correct tier
 execute as @a run attribute @s minecraft:attack_speed modifier remove slf:dex_speed
