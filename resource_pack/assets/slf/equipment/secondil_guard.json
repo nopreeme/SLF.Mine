@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "slf:secondil_guard"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "slf:secondil_guard"
+   }
+  ]
+ }
+}

@@ -53,9 +53,10 @@ class RefModels(unittest.TestCase):
 
     def test_armour_matches_its_spec(self):
         import armorpaint
-        spec = json.loads((SPECS / "splitblade.json").read_text())
-        for im, layer in zip(armorpaint.build(spec), ("humanoid", "humanoid_leggings")):
-            self.assertTrue(same(im, Image.open(BAKED / f"splitblade_{layer}.png")), f"{layer}: bake again")
+        for name in ("splitblade", "secondil_guard"):
+            spec = json.loads((SPECS / f"{name}.json").read_text())
+            for im, layer in zip(armorpaint.build(spec), ("humanoid", "humanoid_leggings")):
+                self.assertTrue(same(im, Image.open(BAKED / f"{name}_{layer}.png")), f"{name} {layer}: bake again")
 
 
     def test_movement_matches_its_spec(self):
@@ -89,7 +90,7 @@ class InThePack(unittest.TestCase):
         import sys; sys.path.insert(0, str(ROOT / "tools")); import gen_weapon_models as W; rp = ROOT / "resource_pack/assets/slf/textures"; made = {art: n for n, art in {**W.CMD, **W.ITEMS}.items()}
         for baked, used in (*((n, rp / f"item/{n}.png") for n in MOBS), ("nimbus_fist", rp / "item/fx/nimbus_fist.png"), ("goblin_axe", rp / "item/goblin_axe_in_hand.png"),
                             ("ravenous_serpent_spear", rp / "item/ravenous_serpent_spear_in_hand.png"),
-                            ("splitblade_humanoid", rp / "entity/equipment/humanoid/splitblade.png"),
+                            *((f"{s}_{layer}", rp / f"entity/equipment/{layer}/{s}.png") for s in ("splitblade", "secondil_guard") for layer in ("humanoid", "humanoid_leggings")),
                             *((n, rp / "item" / f"{made.get(n, n)}.png") for n in WEAPONS if n not in ("goblin_axe", "ravenous_serpent_spear"))):
             self.assertTrue(same(Image.open(BAKED / f"{baked}.png"), Image.open(used)), f"{baked}: run its generator")
 

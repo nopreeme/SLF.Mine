@@ -9,6 +9,13 @@
           "type": "minecraft:model",
           "model": "slf:item/chest_guardian"
         }
+      },
+      {
+        "when": "slf.chest_secondil_guard",
+        "model": {
+          "type": "minecraft:model",
+          "model": "slf:item/chest_secondil_guard"
+        }
       }
     ],
     "fallback": {

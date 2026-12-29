@@ -9,6 +9,13 @@
           "type": "minecraft:model",
           "model": "slf:item/boots_guardian"
         }
+      },
+      {
+        "when": "slf.boots_secondil_guard",
+        "model": {
+          "type": "minecraft:model",
+          "model": "slf:item/boots_secondil_guard"
+        }
       }
     ],
     "fallback": {

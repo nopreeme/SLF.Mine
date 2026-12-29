@@ -83,5 +83,9 @@
   "block.minecraft.waxed_copper_grate": "Small Lattice Window",
   "block.minecraft.waxed_weathered_copper_door": "Weathered Door",
   "block.minecraft.waxed_oxidized_copper_grate": "Tan Town Bricks",
-  "block.minecraft.torchflower": "Red Spider Lily"
+  "block.minecraft.torchflower": "Red Spider Lily",
+  "item.slf.boots_secondil_guard": "Secondil Guard Boots",
+  "item.slf.chest_secondil_guard": "Secondil Guard Chestplate",
+  "item.slf.mask_secondil_guard": "Secondil Guard Helmet",
+  "item.slf.pants_secondil_guard": "Secondil Guard Leggings"
 }
