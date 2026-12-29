@@ -450,7 +450,7 @@ ITEMS = {
     "seiten_memory":            ("book", (215, 0.20, 0.56), (200, 0.50, 0.80), (190, 0.5, 1.0), "memory"),
     # ---- materials
     "mud_frog_skin":            ("skin",    (74, 0.46, 0.50), (34, 0.50, 0.40), (0, 0, 1)),
-    "quad_beetle_shell":        ("shell",   (150, 0.62, 0.44), (175, 0.55, 0.78), (0, 0, 1)),
+    "quad_beetle_shell":        ("shell",   (214, 0.84, 0.62), (204, 0.55, 0.88), (0, 0, 1)),
     "gleaming_crystal_stinger": ("stinger", (186, 0.50, 0.94), GOLD, (180, 0.15, 1.0)),
 }
 

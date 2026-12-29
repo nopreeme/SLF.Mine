@@ -718,7 +718,7 @@ class TestSuite(Base):
         return [S.cmd(f'data get entity {S.player} Inventory[{{Slot:{n}b}}].components."minecraft:item_name"') for n in range(36)]
 
     def test_every_kit_gives_every_item_with_a_real_name(self):
-        for kit in ("weapons", "great_weapons", "armor", "skill_books", "materials", "supplies"):
+        for kit in ("weapons", "great_weapons", "armor", "skill_books", "materials", "trophies", "supplies"):
             with self.subTest(kit):
                 text = open(os.path.join(REPO, "data_pack", "data", "slf", "function", "test", "kit", f"{kit}.mcfunction"), encoding="utf-8").read()
                 expected = sum({**gen_weapons.WEAPONS, **gen_items.ITEMS}.get(n, {}).get("count", 1) for n in re.findall(r"function slf:give/([a-z0-9_]+)", text))
@@ -922,6 +922,7 @@ class Bosses(Base):
         self.assertIn("passed", S.cmd("execute if entity @e[tag=slf.boss_lycagon]"))
         self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.boss_new]"))
         self.assertTrue(any("has appeared" in c for c in S.bot.chat_since(mark)), S.bot.chat_since(mark))
+        S.cmd("gamerule random_tick_speed 0"); self.addCleanup(S.cmd, "gamerule random_tick_speed 3")      # or decaying leaves drop sticks
         S.wait_cycle(); S.cmd("kill @e[type=minecraft:item]"); S.cmd("time set 1000"); S.wait_cycle(); S.wait_ticks(5)
         self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.boss_lycagon]"), "Lycagon stayed after dawn")
         self.assertIn("failed", S.cmd('execute if entity @e[type=minecraft:item,distance=..64]'), "Lycagon dropped loot when it left: " + S.cmd("execute as @e[type=minecraft:item,distance=..64] run data get entity @s"))
@@ -1211,7 +1212,7 @@ class GroundSheep(Base):
         S.cmd(f"gamemode creative {S.player}"); self.spawn()
         self.assertIn("Ground Sheep Lv.16", S.cmd(f"data get entity {self.RAM} CustomName"))
         for stat, n in (("max_health", 38.0), ("attack_damage", 7.0), ("armor", 10.0)): self.assertIn(f"is {n}", S.cmd(f"attribute {self.RAM} minecraft:{stat} base get"))
-        self.assertIn("Count: 7", S.cmd('execute if entity @e[type=minecraft:item_display,predicate=slf:has_vehicle,tag=!slf.boss]'))
+        self.assertIn("Count: 7", S.cmd('execute if entity @e[type=minecraft:item_display,predicate=slf:has_vehicle,tag=!slf.boss,tag=!slf.npc_part]'))
         self.assertIn("slf:ground_sheep_drops", S.cmd(f"data get entity {self.RAM} DeathLootTable"))
 
     def test_charges_and_is_open_when_it_stops(self):
@@ -1249,6 +1250,223 @@ class GroundSheep(Base):
         S.cmd("kill @e[tag=slf.test]"); S.cmd("kill @e[tag=slf.mob]"); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:plains"); S.wait_ticks(24)
         for _ in range(12): S.as_player('summon minecraft:sheep ~ ~ ~-3 {NoAI:1b,Tags:["slf.test"]}')
         S.wait_cycle(); S.wait_ticks(5); self.assertFalse(self.has("tag=slf.ground_sheep")); S.cmd("kill @e[tag=slf.test]"); S.as_player("setblock ~3 ~-1 ~3 minecraft:stone"); S.cmd("kill @e[type=minecraft:item]")
+
+class QuadBeetle(Base):
+    """The giant beetle of the Prismatic Forest Grotto: its shell has to break first, by blows or by a wall it flies into."""
+    BUG = "@e[tag=slf.quad_beetle,limit=1]"
+    life, has = GroundSheep.life, GroundSheep.has
+
+    def tearDown(self): GroundSheep.tearDown(self)
+
+    def spawn(self, away=9):
+        S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24); S.platform(); S.as_player("tp @s ~ ~ ~ 0 0"); S.cmd("scoreboard players set #spawn_lv slf.mob_level 28")
+        S.as_player(f"execute positioned ~ ~ ~{away} run function slf:mob/quad_beetle/spawn"); S.wait_ticks(2)
+
+    def armour(self): return float(re.search(r"is ([\d.]+)", S.cmd(f"attribute {self.BUG} minecraft:armor base get"))[1])
+    def parts(self): return int(re.search(r"Count: (\d+)", S.as_player("execute if entity @e[type=minecraft:item_display,predicate=slf:has_vehicle,tag=!slf.boss,tag=!slf.npc_part,distance=..24]"))[1])
+
+    def fly(self):
+        """Sends it straight at the player, as if it had just finished its warning."""
+        S.cmd(f"data merge entity {self.BUG} {{NoAI:1b}}"); S.cmd(f"execute as {self.BUG} at @s facing entity {S.player} feet run rotate @s ~ 0")
+        S.cmd(f"tag {self.BUG} add slf.qb_drill"); S.cmd(f"scoreboard players set {self.BUG} slf.beetle 24")
+
+    def test_stats_and_body(self):
+        S.cmd(f"gamemode creative {S.player}"); self.spawn(); self.assertIn("Quad Beetle Lv.28", S.cmd(f"data get entity {self.BUG} CustomName"))
+        for stat, n in (("max_health", 78.0), ("attack_damage", 11.0), ("armor", 20.0)): self.assertIn(f"is {n}", S.cmd(f"attribute {self.BUG} minecraft:{stat} base get"))
+        self.assertEqual(self.parts(), 8); self.assertIn("slf:quad_beetle_drops", S.cmd(f"data get entity {self.BUG} DeathLootTable"))
+
+    def test_the_shell_breaks_at_the_eighth_blow(self):
+        S.cmd(f"gamemode creative {S.player}"); self.spawn(); S.cmd(f"scoreboard players set {self.BUG} slf.beetle -32000"); S.cmd(f"data merge entity {self.BUG} {{NoAI:1b}}"); lost = []
+        for n in range(1, 10):
+            before = self.life(self.BUG); S.cmd(f"damage {self.BUG} 6 minecraft:player_attack by {S.player}"); S.wait_ticks(12)
+            self.assertEqual(S.score("slf.shell", self.BUG), max(0, 8 - n)); self.assertEqual(self.armour(), 20 if n < 8 else 0); lost.append(before - self.life(self.BUG))
+        self.assertLess(max(lost[:8]), 2); self.assertAlmostEqual(lost[8], 6, 1); self.assertEqual(self.parts(), 6)
+
+    def test_the_drill(self):
+        """It warns first; who stays in its way is hit hard, once, and so is a monster. Without a wall it lands unhurt."""
+        self.spawn(); S.cmd(f"gamemode survival {S.player}"); self.assertTrue(self.wait_for(lambda: self.has("tag=slf.qb_lift"), 8), "no warning"); S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24)
+        self.spawn(6); S.cmd(f"effect give {S.player} instant_health 1 10"); S.wait_ticks(2); S.as_player('summon minecraft:zombie ~ ~ ~3.5 {NoAI:1b,Silent:1b,Tags:["slf.test","slf.seen"],equipment:{head:{id:"minecraft:stone_button",count:1}}}')
+        before = self.life(S.player); self.fly(); self.assertTrue(self.wait_for(lambda: self.life(S.player) < before, 3)); hurt = before - self.life(S.player); self.assertGreaterEqual(hurt, 15)                        # 11 + 5 (a little may have healed)
+        S.cmd(f"gamemode creative {S.player}"); self.assertFalse(self.has("tag=slf.test") and self.life("@e[tag=slf.test,limit=1]") > 10, "the zombie is unhurt")
+        self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.qb_drill"), 4)); self.assertEqual((S.score("slf.shell", self.BUG), self.armour()), (8, 20)); self.assertNotIn("1b", S.cmd(f"data get entity {self.BUG} NoAI"))
+        self.assertFalse(self.has("tag=slf.qb_struck") or "passed" in S.cmd(f"execute if entity {S.player}[tag=slf.qb_struck]")); S.cmd("kill @e[tag=slf.test]")
+
+    def test_a_wall_cracks_it(self):
+        """Two walls and the shell is gone; it lies stunned without its armour in between."""
+        S.cmd(f"gamemode creative {S.player}"); self.spawn(); S.as_player("fill ~-5 ~ ~3 ~5 ~5 ~3 minecraft:stone")
+        for left in (4, 0):
+            self.fly(); self.assertTrue(self.wait_for(lambda: self.has("tag=slf.qb_stun"), 4)); self.assertEqual((S.score("slf.shell", self.BUG), self.armour()), (left, 0))
+            self.assertIn("passed", S.as_player("execute positioned ~ ~ ~8 if entity @e[tag=slf.quad_beetle,distance=..5]"), "it went through the wall")
+            self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.qb_stun"), 6)); self.assertEqual(self.armour(), 20 if left else 0); S.cmd(f"execute as {self.BUG} at @s run tp @s ~ ~ ~2"); S.wait_ticks(2)
+        self.assertEqual(self.parts(), 6); S.as_player("fill ~-5 ~ ~3 ~5 ~5 ~3 minecraft:air")
+
+    def test_where_they_come_from(self):
+        """Lush caves: some zombies are replaced where a beetle fits, none where it doesn't; so are the Grotto's hoglins, one at a time."""
+        S.cmd("scoreboard players set #grotto slf.tmp 1"); self.addCleanup(S.cmd, "scoreboard players reset #grotto slf.tmp")                 # beetles, not bees
+        S.cmd(f"gamemode creative {S.player}"); S.platform(); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:lush_caves"); zombie = '{Silent:1b,PersistenceRequired:1b,Tags:["slf.test"],equipment:{head:{id:"minecraft:stone_button",count:1}}}'
+        S.as_player("fill ~-7 ~2 ~-7 ~7 ~2 ~7 minecraft:stone")                                                                # a ceiling two blocks up
+        for _ in range(24): S.as_player(f"summon minecraft:zombie ~ ~ ~4 {zombie}")
+        S.wait_cycle(); S.wait_ticks(25); self.assertFalse(self.has("tag=slf.quad_beetle"), "no room for it here"); S.cmd("kill @e[tag=slf.test]"); S.as_player("fill ~-7 ~2 ~-7 ~7 ~2 ~7 minecraft:air"); S.wait_ticks(24)
+        for _ in range(40): S.as_player(f"summon minecraft:zombie ~ ~ ~4 {zombie}")
+        self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.test,tag=!slf.seen"), 4)); self.assertIn("Count: 1", S.cmd("execute if entity @e[tag=slf.quad_beetle]")); S.cmd("kill @e[tag=slf.test]"); S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24)
+        for x in (-4, 4): S.as_player(f'summon minecraft:hoglin ~{x} ~ ~4 {{NoAI:1b,Tags:["slf.test"]}}')
+        self.assertTrue(self.wait_for(lambda: "Count: 1" in S.cmd("execute if entity @e[type=minecraft:hoglin]"), 5)); self.assertTrue(self.has("tag=slf.quad_beetle"))
+        S.cmd("kill @e[tag=slf.test]"); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:plains"); S.cmd("kill @e[type=minecraft:item]")
+
+class EmpireBees(Base):
+    """Workers are peaceful, Hunters are not, and a Queen makes them fight as one until she dies."""
+    QUEEN, HUNTER, WORKER = (f"@e[tag=slf.empire_bee_{k},limit=1]" for k in ("queen", "hunter", "worker")); life, has = GroundSheep.life, GroundSheep.has
+
+    def tearDown(self): GroundSheep.tearDown(self)
+
+    def count(self, sel): return int((re.search(r"Count: (\d+)", S.cmd(f"execute if entity @e[{sel}]")) or [0, 0])[1])
+
+    def spawn(self, *kinds, lv=None, away=5):
+        for k in kinds:
+            if lv: S.cmd(f"scoreboard players set #spawn_lv slf.mob_level {lv}")
+            S.as_player(f"execute positioned ~ ~1 ~{away} run function slf:mob/empire_bee_{k}/spawn")
+        S.wait_ticks(2)
+
+    def clear(self): S.cmd(f"gamemode creative {S.player}"); S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24); S.platform(); S.as_player("tp @s ~ ~ ~ 0 0"); S.cmd(f"effect give {S.player} instant_health 1 10")
+
+    def test_stats_and_bodies(self):
+        self.clear()
+        for k, name, lv, hp, atk, parts in (("worker", "Worker", 20, 20, 5, 3), ("hunter", "Hunter", 24, 26, 6, 3), ("queen", "Queen", 35, 130, 12, 6)):
+            self.spawn(k, lv=lv); bee = f"@e[tag=slf.empire_bee_{k},limit=1]"; self.assertIn(f"Empire Bee {name} Lv.{lv}", S.cmd(f"data get entity {bee} CustomName"))
+            self.assertIn(f"is {float(hp)}", S.cmd(f"attribute {bee} minecraft:max_health base get")); self.assertIn(f"is {float(atk)}", S.cmd(f"attribute {bee} minecraft:attack_damage base get"))
+            self.assertEqual(self.life(bee), hp); self.assertIn(f"slf:empire_bee_{k}_drops", S.cmd(f"data get entity {bee} DeathLootTable")); self.assertEqual(self.count("type=minecraft:item_display,predicate=slf:has_vehicle,tag=!slf.boss,tag=!slf.npc_part"), parts)
+            S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24)
+
+    def test_a_hunter_stings_again_and_again_without_venom(self):
+        self.clear(); self.spawn("hunter"); S.cmd(f"gamemode survival {S.player}"); stings, venom, before = 0, 0, self.life(S.player)
+        for _ in range(60):
+            S.wait_ticks(4); now = self.life(S.player); stings += now < before - 2; venom += "poison" in S.cmd(f"data get entity {S.player} active_effects") and (S.wait_ticks(2) or "poison" in S.cmd(f"data get entity {S.player} active_effects"))   # (the pack takes it away a tick later)
+            if now < 12: S.cmd(f"effect give {S.player} instant_health 1 10")
+            before = self.life(S.player)
+            if stings >= 2: break
+        self.assertGreaterEqual(stings, 2, "a real bee stings only once"); self.assertEqual(venom, 0); self.assertTrue(self.has("tag=slf.empire_bee_hunter")); self.assertIn("0b", S.cmd(f"data get entity {self.HUNTER} HasStung"))
+
+    def test_a_worker_only_fights_back(self):
+        self.clear(); self.spawn("worker", away=3); S.cmd(f"gamemode survival {S.player}"); S.wait_ticks(60); self.assertEqual(self.life(S.player), 20); self.assertIn("-1L", S.cmd(f"data get entity {self.WORKER} anger_end_time"))
+        S.cmd(f"damage {self.WORKER} 1 minecraft:player_attack by {S.player}"); S.wait_ticks(3); self.assertNotIn("-1L", S.cmd(f"data get entity {self.WORKER} anger_end_time"))
+
+    def test_the_queens_command(self):
+        """She calls two Hunters and the whole swarm hunts; when she dies it falls apart, and no one hunts any more."""
+        self.clear(); self.spawn("queen", "worker", away=7); S.cmd(f"gamemode survival {S.player}"); S.cmd(f"effect give {S.player} resistance 60 4 true")
+        self.assertTrue(self.wait_for(lambda: self.has("tag=slf.eb_call"), 6)); self.assertTrue(self.wait_for(lambda: self.count("tag=slf.eb_swarm") == 3, 4)); self.assertEqual(self.count("tag=slf.empire_bee"), 4)
+        self.assertEqual(S.score("slf.brood", self.QUEEN), 2); self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.eb_call"), 4)); self.assertLess(S.score("slf.call", self.QUEEN), -150)
+        self.assertTrue(self.wait_for(lambda: "-1L" not in S.cmd(f"data get entity {self.WORKER} anger_end_time"), 3), "the Worker doesn't obey")
+        S.cmd(f"gamemode creative {S.player}"); S.cmd(f"kill {self.QUEEN}"); self.assertTrue(self.wait_for(lambda: self.count("tag=slf.eb_lost") == 3, 4)); self.assertFalse(self.has("tag=slf.eb_swarm"))
+        S.cmd(f"gamemode survival {S.player}"); S.wait_ticks(40)
+        for kind in ("hunter", "worker"): self.assertIn("-1L", S.cmd(f"data get entity @e[tag=slf.empire_bee_{kind},limit=1] anger_end_time"))
+
+    def test_she_calls_only_three_times_for_hunters(self):
+        self.clear(); self.spawn("queen"); made = []
+        for _ in range(5): S.cmd(f"execute as {self.QUEEN} at @s run function slf:mob/empire_bee_queen/shriek"); S.wait_ticks(2); made.append(self.count("tag=slf.empire_bee_hunter")); S.cmd("kill @e[tag=slf.empire_bee_hunter]")
+        self.assertEqual(made, [2, 2, 2, 0, 0])
+
+    def test_where_they_come_from(self):
+        """In the Grotto a swarm comes instead of a cave monster, now and then with its Queen; never many swarms at once. With no one near they go."""
+        self.clear(); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:lush_caves"); S.cmd("scoreboard players set #grotto slf.tmp 2"); S.cmd("scoreboard players set #queen slf.bee 1")
+        for n in ("#grotto slf.tmp", "#queen slf.bee"): self.addCleanup(S.cmd, f"scoreboard players reset {n}")
+        for _ in range(3): S.as_player('summon minecraft:hoglin ~ ~ ~4 {NoAI:1b,Tags:["slf.test"]}')
+        self.assertTrue(self.wait_for(lambda: self.count("type=minecraft:hoglin") == 0, 6)); self.assertEqual([self.count(f"tag=slf.empire_bee_{k}") for k in ("queen", "worker", "hunter")], [1, 2, 6])
+        self.assertFalse(self.has("tag=slf.quad_beetle")); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:plains"); S.cmd("tag @e[tag=slf.empire_bee] add slf.stay")
+        S.as_player("execute positioned ~ ~ ~90 run forceload add ~ ~"); S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24); S.as_player("execute positioned ~ ~ ~90 run function slf:mob/empire_bee_worker/spawn")
+        self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.empire_bee_worker"), 5), "it stays for ever"); S.as_player("execute positioned ~ ~ ~90 run forceload remove ~ ~")
+
+class GeneralDullahan(Base):
+    """The headless knight: its charge cuts at the height of a neck, so ducking saves you; after it, its armour doesn't count."""
+    HIM = "@e[tag=slf.general_dullahan,limit=1]"; life, has = GroundSheep.life, GroundSheep.has
+
+    def tearDown(self): S.bot.press(); GroundSheep.tearDown(self)
+
+    def spawn(self, away=7):
+        S.cmd(f"gamemode creative {S.player}"); S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24); S.platform(); S.as_player("tp @s ~ ~ ~ 0 0"); S.cmd(f"effect clear {S.player}"); S.cmd(f"effect give {S.player} instant_health 1 10"); S.cmd("scoreboard players set #spawn_lv slf.mob_level 44")
+        S.as_player(f"execute positioned ~ ~ ~{away} run function slf:mob/general_dullahan/spawn"); S.cmd(f"tag {self.HIM} remove slf.night_mob"); S.wait_ticks(2)
+
+    def armour(self): return float(re.search(r"is ([\d.]+)", S.cmd(f"attribute {self.HIM} minecraft:armor base get"))[1])
+
+    def ride(self):
+        """Sends it straight at the player, as if it had just finished its warning."""
+        S.cmd(f"data merge entity {self.HIM} {{NoAI:1b}}"); S.cmd(f"execute as {self.HIM} at @s facing entity {S.player} feet run rotate @s ~ 0"); S.cmd(f"tag {self.HIM} add slf.gd_charge"); S.cmd(f"scoreboard players set {self.HIM} slf.ride 28")
+
+    def test_stats_and_body(self):
+        self.spawn(); self.assertIn("General Dullahan Lv.44", S.cmd(f"data get entity {self.HIM} CustomName"))
+        for stat, n in (("max_health", 188.0), ("attack_damage", 15.0), ("armor", 14.0)): self.assertIn(f"is {n}", S.cmd(f"attribute {self.HIM} minecraft:{stat} base get"))
+        self.assertIn("Count: 10", S.as_player("execute if entity @e[type=minecraft:item_display,predicate=slf:has_vehicle,tag=!slf.boss,tag=!slf.npc_part,distance=..24]")); self.assertIn("slf:general_dullahan_drops", S.cmd(f"data get entity {self.HIM} DeathLootTable"))
+
+    def test_it_warns_before_it_charges(self):
+        self.spawn(); S.cmd(f"gamemode survival {S.player}"); S.cmd(f"effect give {S.player} resistance 30 4 true"); self.assertTrue(self.wait_for(lambda: self.has("tag=slf.gd_rear"), 8)); self.assertFalse(self.has("tag=slf.gd_charge"))
+        self.assertTrue(self.wait_for(lambda: self.has("tag=slf.gd_charge"), 4))
+
+    def test_who_stands_is_cut_and_who_ducks_is_missed(self):
+        for duck in (False, True):
+            self.spawn(); S.cmd(f"gamemode survival {S.player}"); S.cmd(f"effect give {S.player} health_boost 30 9 true"); S.cmd(f"effect give {S.player} instant_health 1 10"); S.bot.press(sneak=duck); S.wait_ticks(4); before = self.life(S.player); S.cmd(f"scoreboard players set {S.player} slf.notice 0"); S.cmd(f"tag {S.player} add slf.gd_met"); self.ride()             # (met: by one that died in mid-charge)
+            self.assertTrue(self.wait_for(lambda: self.has("tag=slf.gd_skid"), 5)); lost = before - self.life(S.player); S.bot.press(); S.cmd(f"gamemode creative {S.player}")
+            if duck: self.assertLess(lost, 1, "the blade hit someone who ducked"); self.assertGreater(S.score("slf.notice"), 0, "nothing says it missed")
+            else: self.assertGreaterEqual(lost, 23)                                                               # 15 + 10 (a little may have healed)
+            self.assertEqual(self.armour(), 0); self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.gd_skid"), 5)); self.assertEqual(self.armour(), 14); self.assertNotIn("1b", S.cmd(f"data get entity {self.HIM} NoAI"))
+            self.assertNotIn("passed", S.cmd(f"execute if entity {S.player}[tag=slf.gd_met]"))
+
+    def test_where_it_comes_from(self):
+        """Badlands, by night and under the open sky, one at a time; it leaves at dawn."""
+        self.spawn(); S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:badlands"); S.cmd("scoreboard players set #dullahan slf.tmp 1"); self.addCleanup(S.cmd, "scoreboard players reset #dullahan slf.tmp"); self.addCleanup(S.cmd, "time set 6000")
+        S.cmd("time set 6000"); z = '{Silent:1b,PersistenceRequired:1b,Tags:["slf.test"],equipment:{head:{id:"minecraft:stone_button",count:1}}}'; S.as_player(f"summon minecraft:zombie ~ ~ ~4 {z}")
+        self.assertTrue(self.wait_for(lambda: self.has("tag=slf.test,tag=slf.seen"), 5)); self.assertFalse(self.has("tag=slf.general_dullahan"), "by day"); S.cmd("kill @e[tag=slf.test]"); S.cmd("time set 18000"); S.wait_ticks(24)
+        for x in (-3, 3): S.as_player(f"summon minecraft:zombie ~{x} ~ ~4 {z}")
+        self.assertTrue(self.wait_for(lambda: self.has("tag=slf.general_dullahan"), 5)); S.wait_ticks(25); self.assertIn("Count: 1", S.cmd("execute if entity @e[tag=slf.general_dullahan]")); self.assertIn("Count: 1", S.cmd("execute if entity @e[type=minecraft:zombie,tag=slf.test]"))
+        S.cmd("time set 1000"); self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.general_dullahan"), 5), "it stays by day"); S.cmd("kill @e[tag=slf.test]"); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:plains")
+
+class CrystalScorpion(Base):
+    """The Crystal Scorpion: hidden until someone comes near, then a charge or its sting, which gets stuck in the ground."""
+    IT = "@e[tag=slf.crystal_scorpion,limit=1]"; tearDown, life, has = GroundSheep.tearDown, GroundSheep.life, GroundSheep.has
+
+    def spawn(self, away=7, how="spawn"):
+        S.cmd(f"gamemode creative {S.player}"); S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24); S.platform(); S.as_player("tp @s ~ ~ ~ 0 0"); S.cmd(f"effect clear {S.player}"); S.cmd("scoreboard players set #spawn_lv slf.mob_level 105")
+        S.as_player(f"execute positioned ~ ~ ~{away} run function slf:mob/crystal_scorpion/{how}"); S.wait_ticks(2)
+
+    def ready_player(self): S.cmd(f"gamemode survival {S.player}"); S.cmd(f"effect give {S.player} health_boost 30 19 true"); S.cmd(f"effect give {S.player} instant_health 1 10"); S.wait_ticks(4); return self.life(S.player)
+
+    def armour(self): return float(re.search(r"is ([\d.]+)", S.cmd(f"attribute {self.IT} minecraft:armor base get"))[1])
+
+    def test_stats_and_body(self):
+        self.spawn(); self.assertIn("Crystal Scorpion Lv.105", S.cmd(f"data get entity {self.IT} CustomName"))
+        for stat, n in (("max_health", 235.0), ("attack_damage", 21.0), ("armor", 18.0)): self.assertIn(f"is {n}", S.cmd(f"attribute {self.IT} minecraft:{stat} base get"))
+        self.assertIn("Count: 7", S.as_player("execute if entity @e[type=minecraft:item_display,predicate=slf:has_vehicle,tag=!slf.boss,tag=!slf.npc_part,distance=..24]")); self.assertIn("slf:crystal_scorpion_drops", S.cmd(f"data get entity {self.IT} DeathLootTable"))
+
+    def test_hidden_ones_wake_together(self):
+        """Without a name and without moving, until someone is within 6 blocks; a blow wakes them too."""
+        for blow in (False, True):
+            self.spawn(7, "ambush"); S.as_player("execute positioned ~5 ~ ~7 run function slf:mob/crystal_scorpion/ambush"); S.cmd(f"gamemode survival {S.player}"); S.cmd(f"effect give {S.player} resistance 30 4 true"); S.wait_ticks(10)
+            self.assertIn("Count: 2", S.cmd("execute if entity @e[tag=slf.cs_sleep]")); self.assertNotIn("1b", S.cmd(f"data get entity {self.IT} CustomNameVisible"))
+            S.cmd(f"damage {self.IT} 1 minecraft:player_attack by {S.player}" if blow else f"execute at {S.player} run tp {S.player} ~ ~ ~2"); self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.cs_sleep"), 3), blow)
+            self.assertIn("1b", S.cmd(f"data get entity {self.IT} CustomNameVisible")); self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.cs_wake"), 3))
+
+    def test_the_charge(self):
+        self.spawn(); before = self.ready_player(); S.cmd(f"data merge entity {self.IT} {{NoAI:1b}}"); S.cmd(f"tag {self.IT} add slf.cs_brace"); S.cmd(f"scoreboard players set {self.IT} slf.scorp 1")
+        self.assertTrue(self.wait_for(lambda: self.has("tag=slf.cs_charge"), 4)); self.assertTrue(self.wait_for(lambda: before - self.life(S.player) >= 25, 3)); self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.cs_charge"), 4)); self.assertNotIn("1b", S.cmd(f"data get entity {self.IT} NoAI"))
+
+    def test_the_sting_hits_who_stays_and_gets_stuck(self):
+        for leave in (False, True):
+            self.spawn(2.6); before = self.ready_player(); S.cmd(f"data merge entity {self.IT} {{NoAI:1b}}"); S.cmd(f"tag {self.IT} add slf.cs_stab"); S.cmd(f"scoreboard players set {self.IT} slf.scorp 100")
+            if leave: self.assertTrue(self.wait_for(lambda: self.has("tag=slf.fx_scorpion_warn"), 3)); S.as_player("tp @s ~-5 ~ ~")
+            self.assertTrue(self.wait_for(lambda: self.armour() == 0, 4)); lost = before - self.life(S.player)
+            self.assertLess(lost, 1, "it hit someone who had left") if leave else self.assertGreaterEqual(lost, 30)                # 21 + 12
+            self.assertIn("1b", S.cmd(f"data get entity {self.IT} NoAI")); S.cmd(f"gamemode creative {S.player}"); self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.cs_stab"), 4)); self.assertEqual(self.armour(), 18)
+
+    def test_where_they_come_from(self):
+        """On the ice spikes, two or three together and hidden; not where some are already."""
+        self.spawn(); S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:ice_spikes"); self.addCleanup(S.as_player, "fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:plains")
+        S.as_player('summon minecraft:zombie ~-1 ~ ~1 {Silent:1b,NoAI:1b,Tags:["slf.seen","slf.test"]}'); S.cmd("execute as @e[tag=slf.test] at @s run function slf:mob/crystal_scorpion/replace"); S.wait_ticks(4)
+        self.assertRegex(S.cmd("execute if entity @e[tag=slf.cs_sleep]"), "Count: [23]"); self.assertFalse(self.has("tag=slf.test,nbt={DeathTime:0s}"))
+        S.as_player('summon minecraft:zombie ~-1 ~ ~-5 {Silent:1b,NoAI:1b,Tags:["slf.seen","slf.test2"]}'); S.cmd("execute as @e[tag=slf.test2] at @s run function slf:mob/crystal_scorpion/replace"); self.assertTrue(self.has("tag=slf.test2")); S.cmd("kill @e[tag=slf.test2]")
+        S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24)
+        for _ in range(40):                                                                                       # one zombie in five makes way
+            S.as_player('summon minecraft:zombie ~-1 ~ ~1 {Silent:1b,Tags:["slf.test"],equipment:{head:{id:"minecraft:stone_button",count:1}}}'); S.wait_ticks(12)
+            if self.has("tag=slf.cs_sleep"): break
+            S.cmd("tp @e[tag=slf.test] ~ -400 ~"); S.cmd("kill @e[tag=slf.test]")
+        else: self.fail("no scorpions on the ice spikes")
 
 class RavenousSnake(Base):
     """The Rampant Forest area boss: an invisible ravager hitbox with a 3D head and a body chain that follows it."""
@@ -1937,7 +2155,7 @@ class TestWorld(Base):
         S.cmd(f"tp {S.player} {x}.5 {Y} {z}.5 0 0"); S.wait_ticks(20); S.as_player("function slf:test/world/build")
         done = lambda: S.score("slf.timer", "#palace_want") == 0             # (the palace is out of sight from here)
         self.assertTrue(self.wait_for(done, 90), "never finished"); self.assertEqual(self.count("tag=slf.world,tag=!slf.world_new"), 1); self.assertIn("No force loaded", S.cmd("forceload query"))
-        want = dict(goblin=3, red_hat_goblin=1, orc=1, vorpal_bunny=2, mud_frog=1, ground_sheep=1)                     # (the Orc brings two goblins)
+        want = dict(goblin=3, red_hat_goblin=1, orc=1, vorpal_bunny=2, mud_frog=1, ground_sheep=1, quad_beetle=1, empire_bee_worker=1, empire_bee_hunter=1, empire_bee_queen=1, general_dullahan=1, crystal_scorpion=1)                     # (the Orc brings two goblins)
         self.assertEqual({k: self.count(f"tag=slf.showcase_mob,tag=slf.{k}") for k in want}, want); self.assertEqual({k: self.count(f"tag=slf.showcase_mob,type=minecraft:{k}") for _, k in W.show.TIER_MOBS} | {"zombie": 1}, {k: 1 for _, k in W.show.TIER_MOBS})
         S.as_player("function slf:test/world/build"); self.assertEqual(self.count("tag=slf.world"), 1, "a second one on top of the first")
         for a, b, (dx, dy, dz, yaw) in W.TOUR:                    # room to stand, and a floor within a block or two
