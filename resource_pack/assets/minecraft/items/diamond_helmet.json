@@ -6,8 +6,28 @@
       {
         "when": "slf.helm_lacedaemon",
         "model": {
-          "type": "minecraft:model",
-          "model": "slf:item/helm_lacedaemon"
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": "head",
+              "model": {
+                "type": "minecraft:model",
+                "model": "slf:item/lacedaemon_mask_3d"
+              }
+            },
+            {
+              "when": "gui",
+              "model": {
+                "type": "minecraft:model",
+                "model": "slf:item/helm_lacedaemon"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "slf:item/helm_lacedaemon"
+          }
         }
       }
     ],

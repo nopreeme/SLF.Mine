@@ -5,7 +5,7 @@
 Coordinates are skin pixels. Each box's four sides are one strip that wraps round the body: x = 0 is the middle of the
 front, positive toward the wearer's LEFT (the viewer's right), so a shape can run from the front round to the back;
 y = 0 is the top edge. `top` shapes use x the same way and y from the back edge to the front edge.
-"pieces" lists the pieces of a set that isn't whole; "icon_3d" draws the helmet's icon from its 3D model;
+"pieces" lists the pieces of a set that isn't whole; "rings": true turns a shape into chain mail. "icon_3d" draws the helmet's icon from its 3D model;
 "icon_point": [widths] puts a point on the helmet's icon, row by row.
 A cloak that hangs down the back is a "wings" layer with the box "wing": the game draws it on the elytra's two flat boxes, crossed at
 the shoulders. Draw the LEFT half: its outside is x = 7 (the outer edge) to 17, the inside x = -5 to 5. The middle of the back runs from
@@ -56,6 +56,7 @@ def region(shapes, light, pals, W, H, ox, res, w, d, sides=True):
         m = shape_mask(q, W, H, ox, res)
         if q.get("pal") is None: idx[m] = -1; continue     # a cut-out: skin shows
         idx[m] = i; lev[m] = q.get("level", 0)
+        if q.get("rings"): lev[m] += np.where(ys % 2 == 1, -0.16, np.where((xs + ys) % 4 < 2, 0.1, -0.04))[m]    # chain mail
     P = np.pad(idx, 1, mode="edge"); z = np.array([q.get("ink", 0.0) for q in shapes] + [0.0])
     if sides: P[1:-1, 0], P[1:-1, -1] = idx[:, -1], idx[:, 0]
     out = np.zeros((H, W, 4), np.uint8)
@@ -131,6 +132,7 @@ def front_of(helmet, pals):
                 if x0 <= x < x1 and z > far[yy, xx]:
                     c = t[int(np.clip(v0 + (v1 - v0) * (y1 - y) / (y1 - y0), 0, tex.height - 1)), int(np.clip(u0 + (u1 - u0) * (x - x0) / (x1 - x0), 0, tex.width - 1))]
                     if c[3]: out[yy, xx] = c; far[yy, xx] = z
+    out[(far < 5.2) & (far > -99), :3] = out[(far < 5.2) & (far > -99), :3] * 0.4            # the inside of the back, seen through the opening
     return Image.fromarray(out, "RGBA")
 
 

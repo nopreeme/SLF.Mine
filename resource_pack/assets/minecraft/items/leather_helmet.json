@@ -36,6 +36,33 @@
             "model": "slf:item/leather_cap"
           }
         }
+      },
+      {
+        "when": "slf.red_hood",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": "head",
+              "model": {
+                "type": "minecraft:model",
+                "model": "slf:item/red_hood_mask_3d"
+              }
+            },
+            {
+              "when": "gui",
+              "model": {
+                "type": "minecraft:model",
+                "model": "slf:item/red_hood"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "slf:item/red_hood"
+          }
+        }
       }
     ],
     "fallback": {

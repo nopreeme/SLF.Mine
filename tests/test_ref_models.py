@@ -14,7 +14,7 @@ except ImportError:
 
 
 MOBS = ("vorpal_bunny", "mud_frog", "goblin", "red_hat_goblin", "orc", "ground_sheep", "quad_beetle", "general_dullahan", "crystal_scorpion", "empire_bee", "empire_bee_worker", "empire_bee_queen", "ravenous_snake_head", "ravenous_snake_body", "ravenous_snake_tail", "mud_digger", "lycagon", "wethermon", "ctarnidd", "siegwurm")
-ARMOUR, LAYERS = ("splitblade", "secondil_guard", "thirdrema_guard", "guardian", "leather", "battlehorn", "guard_cloak"), ("humanoid", "humanoid_leggings", "wings")
+ARMOUR, LAYERS = ("splitblade", "secondil_guard", "thirdrema_guard", "guardian", "leather", "battlehorn", "guard_cloak", "chainmail", "beginner_leather", "basic_armor", "basic_iron", "red_hood", "lacedaemon"), ("humanoid", "humanoid_leggings", "wings")
 WEAPONS = sorted(p.stem.removesuffix("_icon") for p in BAKED.glob("*_icon.png"))   # only weapons have an icon there
 BOSSES = ("ravenous_snake", "mud_digger", "lycagon", "wethermon", "ctarnidd", "siegwurm")                  # only one of each exists at a time, so it may cost more
 

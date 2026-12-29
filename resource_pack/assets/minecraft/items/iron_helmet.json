@@ -110,6 +110,33 @@
             "model": "slf:item/mask_thirdrema_guard"
           }
         }
+      },
+      {
+        "when": "slf.basic_iron_helmet",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": "head",
+              "model": {
+                "type": "minecraft:model",
+                "model": "slf:item/basic_iron_mask_3d"
+              }
+            },
+            {
+              "when": "gui",
+              "model": {
+                "type": "minecraft:model",
+                "model": "slf:item/basic_iron_helmet"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "slf:item/basic_iron_helmet"
+          }
+        }
       }
     ],
     "fallback": {

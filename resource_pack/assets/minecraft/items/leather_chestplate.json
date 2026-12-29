@@ -23,6 +23,13 @@
           "type": "minecraft:model",
           "model": "slf:item/guard_cloak"
         }
+      },
+      {
+        "when": "slf.beginner_leather_chestplate",
+        "model": {
+          "type": "minecraft:model",
+          "model": "slf:item/beginner_leather_chestplate"
+        }
       }
     ],
     "fallback": {

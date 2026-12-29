@@ -133,7 +133,9 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 - Names follow the official English ones: Emul, Vysache, Rabituza, Bilac. "Wethermon" stays.
 - NPCs talk in the box at the bottom of the screen; money is Mahni.
 - Worn looks: the Battlehorn Helm "4A" follows episode 17 (one long and one short horn, a curved pair at the sides, a beak between red eyes); its back is ours.
-  The Guard Issue Cloak is Halvor's teal cloak and hangs down the back. The Guardian's Great set and the leather set are our own design: no picture of them exists.
+  The Guard Issue Cloak is Halvor's teal cloak and hangs down the back. Basic Iron follows a tiny plate wearer in the street of Eleventar in the anime (not named there); the Red Hood is the
+  Redcap Goblin's own. The Guardian's Great, leather and chainmail pieces, the Beginner Leather Chestplate, the Basic Armor Piece and the Lacedaemon pieces are
+  our own design: we found no picture of them. Lacedaemon is an old Greek helmet in the Arctus Regalecus's silver, with its burning fins as the crest.
 - Models follow STYLE.md. Armour isn't made with Meshy. The owner will polish armour and icon textures by hand later.
 - Thirdrema and the Diremarsh lie west of Secondil.
 - **Map scale: 8 blocks to a unit** of `world_map.json`. The continent is about 18,000 x 11,000 blocks; Firstia to Secondil

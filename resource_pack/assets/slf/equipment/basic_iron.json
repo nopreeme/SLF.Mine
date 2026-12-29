@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "slf:basic_iron"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "slf:basic_iron"
+   }
+  ]
+ }
+}

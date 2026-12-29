@@ -81,6 +81,12 @@ SETS = {                                                       # spec: {piece: (
     "guardian": {"mask": ("helm_guardian", "iron_helmet"), "chest": ("chest_guardian", "iron_chestplate"), "pants": ("legs_guardian", "iron_leggings"), "boots": ("boots_guardian", "iron_boots")},
     "leather": {"mask": ("leather_cap", "leather_helmet"), "chest": ("leather_tunic", "leather_chestplate"), "pants": ("leather_pants", "leather_leggings"), "boots": ("leather_boots", "leather_boots")},
     "battlehorn": {"mask": ("helm_battlehorn", "iron_helmet")},
+    "chainmail": {"chest": ("chainmail_chestplate", "chainmail_chestplate")},
+    "beginner_leather": {"chest": ("beginner_leather_chestplate", "leather_chestplate")},
+    "basic_armor": {"chest": ("basic_armor_piece", "chainmail_chestplate")},
+    "basic_iron": {p: (f"basic_iron_{b}", f"iron_{b}") for p, b in PIECES.items()},
+    "red_hood": {"mask": ("red_hood", "leather_helmet")},
+    "lacedaemon": {"mask": ("helm_lacedaemon", "diamond_helmet"), "pants": ("belt_lacedaemon", "diamond_leggings")},
     "guard_cloak": {"chest": ("guard_cloak", "leather_chestplate")},
 }
 

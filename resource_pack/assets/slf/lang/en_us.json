@@ -96,5 +96,13 @@
   "item.slf.leather_tunic": "Leather Tunic",
   "item.slf.guard_cloak": "Guard Issue Cloak",
   "item.slf.leather_cap": "Leather Cap",
-  "item.slf.leather_pants": "Leather Pants"
+  "item.slf.leather_pants": "Leather Pants",
+  "item.slf.chainmail_chestplate": "Chainmail Chestplate",
+  "item.slf.basic_armor_piece": "Basic Armor Piece",
+  "item.slf.basic_iron_boots": "Basic Iron Boots",
+  "item.slf.basic_iron_chestplate": "Basic Iron Chestplate",
+  "item.slf.basic_iron_helmet": "Basic Iron Helmet",
+  "item.slf.basic_iron_leggings": "Basic Iron Leggings",
+  "item.slf.beginner_leather_chestplate": "Beginner Leather Chestplate",
+  "item.slf.red_hood": "Red Hood"
 }

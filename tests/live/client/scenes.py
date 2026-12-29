@@ -176,7 +176,10 @@ ARMOUR_SETS = {"splitblade": {"head": "mask_splitblade", "chest": "chest_splitbl
                                    "feet": "boots_thirdrema_guard"},
                "guardian": {"head": "helm_guardian", "chest": "chest_guardian", "legs": "legs_guardian", "feet": "boots_guardian"},
                "leather": {"head": "leather_cap", "chest": "leather_tunic", "legs": "leather_pants", "feet": "leather_boots"},
-               "battlehorn": {"head": "helm_battlehorn"}, "guard_cloak": {"chest": "guard_cloak"}}   # worn armour sets (tools/gen_armor.py): slot -> give function
+               "battlehorn": {"head": "helm_battlehorn"}, "guard_cloak": {"chest": "guard_cloak"},
+               "chainmail": {"chest": "chainmail_chestplate"}, "beginner_leather": {"chest": "beginner_leather_chestplate"}, "basic_armor": {"chest": "basic_armor_piece"},
+               "basic_iron": {"head": "basic_iron_helmet", "chest": "basic_iron_chestplate", "legs": "basic_iron_leggings", "feet": "basic_iron_boots"},
+               "red_hood": {"head": "red_hood"}, "lacedaemon": {"head": "helm_lacedaemon", "legs": "belt_lacedaemon"}}   # worn armour sets (tools/gen_armor.py): slot -> give function
 
 
 def _give_spec(name: str) -> str:
