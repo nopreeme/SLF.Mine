@@ -9,7 +9,7 @@ from . import land as L, trees as T, wilds
 from .canvas import Frame
 from .land import noise
 
-ARENA, FLOOR = (-2290, 246), 40                                # the Mud Digger's canyon: its middle, and how far the mud reaches
+ARENA, FLOOR, LONG = (-2290, 246), 40, (64, 26)                 # the Mud Digger's canyon: its middle, the value of canyon() at the foot of its cliffs, and half its length and width
 DIG = (-1596, 330)                                             # Tomic's dig site, in the eastern reach
 CAMP = (-1462, 268)                                            # the Redcaps' camp in the reeds, at Secondil's western edge
 POOLS = [(-1748, 420), (-1890, 96), (-2104, 520)]              # deep pools, purple with algae
@@ -51,10 +51,15 @@ def stone(p, gx, gz, y, pick):
     ids = np.array([p.c.id(n) for n, _ in STONE]); at = np.cumsum([w for _, w in STONE]); v = 0.5 + 0.42 * noise(gx * 0.5 + gz * 0.3, y * 1.4 + gx * 0.35, 6, 213) + 0.3 * pick * 0.6 + 0.1 * (L.rnd(gx + 31 * y, gz, 214) - 0.5); return ids[np.searchsorted(at, np.clip(v, 0, 0.999) * at[-1], side="right")]
 
 
+def canyon(x, z):
+    """The Mud Digger's canyon, long and narrowing to a gap at both ends: how far a spot lies from its middle line, where FLOOR is the foot of the cliffs."""
+    x, z = np.asarray(x, float) - ARENA[0], np.asarray(z, float) - ARENA[1]; a, b = np.abs(-0.986 * x + 0.169 * z), np.abs(0.169 * x + 0.986 * z); return FLOOR + np.maximum(b - (LONG[1] - 15 * np.clip(a / LONG[0], 0, 1) ** 2), a - LONG[0])
+
+
 def shape(p):
     h, F = p.F["height"], p.F; d = lambda s: np.hypot(p.gx - s[0], p.gz - s[1])
-    if p.near(*ARENA, 110):                                    # a round of mud between cliffs, open where the track comes in and goes out
-        q = d(ARENA) + 5 * noise(p.gx, p.gz, 16, 220, 2); gap = L.smooth((F["road"] - 7 - 3 * noise(p.gx, p.gz, 9, 221)) / 6); wall = (17 + 9 * noise(p.gx, p.gz, 21, 222, 2) + 4 * noise(p.gx, p.gz, 7, 223)) * L.smooth((q - FLOOR) / 7) * (1 - L.smooth((q - FLOOR - 22) / 20)); t = L.smooth((FLOOR + 40 - q) / 22)
+    if p.near(*ARENA, 110):                                    # a river of mud between high cliffs that fold like curtains, open where the track comes in and goes out
+        q = canyon(p.gx, p.gz); q = q + 2.5 * noise(p.gx, p.gz, 16, 220, 2) - 7 * np.maximum(0, 0.35 - np.abs(noise(p.gx, p.gz, 11, 226))) * L.smooth((FLOOR + 14 - q) / 8); gap = L.smooth((F["road"] - 7 - 3 * noise(p.gx, p.gz, 9, 221)) / 6); wall = (33 + 8 * noise(p.gx, p.gz, 21, 222, 2) + 5 * noise(p.gx, p.gz, 7, 223)) * (0.35 * L.smooth((q - FLOOR) / 4) + 0.65 * L.smooth((q - FLOOR - 4) / 6)) * (1 - L.smooth((q - FLOOR - 22) / 20)); t = L.smooth((FLOOR + 40 - q) / 22)
         h[:] = h * (1 - t) + (L.WATER + np.maximum(wall, 0) * gap) * t; h[q < FLOOR - 1] = L.WATER; F["bank"][:] = np.where(q < FLOOR, -0.1, np.where((t > 0.3) & (gap > 0.2), np.maximum(F["bank"], 0.3), F["bank"])); F["wet"][q < FLOOR + 30] = 1; F["biome"][q < FLOOR + 30] = L.MARSH
     if p.near(*DIG, 60):                                       # level rock, and the hillock the adit goes into
         t = L.smooth((26 - d(DIG)) / 9); h[:] = h * (1 - t) + (L.WATER + 3) * t; q = np.hypot((p.gx - DIG[0]) / 1.35, p.gz - DIG[1] + 19) + 2 * noise(p.gx, p.gz, 7, 224); h[:] = np.where(q < 13, np.maximum(h, L.WATER + 3 + 12 * L.smooth((13 - q) / 9)), h); F["bank"][d(DIG) < 30] = 0.3
@@ -76,10 +81,10 @@ def ground(p):
 
 def track(p):
     """The boardwalk where the track crosses mud: planks on the mud, with pieces missing where one has to wade."""
-    c, F, h = p.c, p.F, p.h; on = (F["biome"] == L.MARSH) & (F["road"] < 1.7) & (h == L.WATER) & (np.hypot(p.gx - ARENA[0], p.gz - ARENA[1]) > FLOOR + 4); gone = noise(p.gx, p.gz, 17, 240, 2) > 0.16; k, i = np.nonzero(on & ~gone); s = L.rnd(p.gx, p.gz, 241)
+    c, F, h = p.c, p.F, p.h; on = (F["biome"] == L.MARSH) & (F["road"] < 1.7) & (h == L.WATER) & (canyon(p.gx, p.gz) > FLOOR + 4); gone = noise(p.gx, p.gz, 17, 240, 2) > 0.16; k, i = np.nonzero(on & ~gone); s = L.rnd(p.gx, p.gz, 241)
     for a, b in zip(k, i):
         if s[a, b] < 0.93: c.a[L.WATER + 1 - c.LOW, a, b] = c.id(("spruce_slab" if s[a, b] < 0.6 else "dark_oak_slab" if s[a, b] < 0.8 else "oak_slab") + "[type=bottom,waterlogged=false]")
-    edge = (F["biome"] == L.MARSH) & (F["road"] > 1.9) & (F["road"] < 2.9) & (h == L.WATER) & ~gone & (s > 0.93) & (np.hypot(p.gx - ARENA[0], p.gz - ARENA[1]) > FLOOR + 4)
+    edge = (F["biome"] == L.MARSH) & (F["road"] > 1.9) & (F["road"] < 2.9) & (h == L.WATER) & ~gone & (s > 0.93) & (canyon(p.gx, p.gz) > FLOOR + 4)
     for a, b in zip(*np.nonzero(edge)): c.fill(int(p.gx[a, b]), L.WATER, int(p.gz[a, b]), int(p.gx[a, b]), L.WATER + 1 + (s[a, b] > 0.97), int(p.gz[a, b]), "stripped_spruce_log[axis=y]")
 
 
@@ -91,7 +96,7 @@ def plants(p):
     for a, b in zip(k, i):
         y = L.WATER + 1 - c.LOW
         if c.a[y - 1, a, b] in (I("mud"), I("soul_soil")) and not c.a[y:y + 4, a, b].any(): c.a[y:y + 2 + int(s[a, b] * 4.8), a, b] = I("sugar_cane[age=0]")
-    over = lambda q: c.a[h + q - c.LOW, *np.indices(h.shape)]; top = over(0); bare = wet & (over(1) == 0) & (over(2) == 0) & p.plain; soil = bare & np.isin(top, [I("grass_block[snowy=false]"), I("moss_block"), I("coarse_dirt")]); low = bare & (h == L.WATER) & np.isin(top, [I("mud"), I("soul_soil")]) & (F["road"] > 3.5) & (np.hypot(p.gx - ARENA[0], p.gz - ARENA[1]) > FLOOR)
+    over = lambda q: c.a[h + q - c.LOW, *np.indices(h.shape)]; top = over(0); bare = wet & (over(1) == 0) & (over(2) == 0) & p.plain; soil = bare & np.isin(top, [I("grass_block[snowy=false]"), I("moss_block"), I("coarse_dirt")]); low = bare & (h == L.WATER) & np.isin(top, [I("mud"), I("soul_soil")]) & (F["road"] > 3.5) & (canyon(p.gx, p.gz) > FLOOR)
     for where, name in ((soil & (s > 0.95), "short_dry_grass"), (soil & (s > 0.90) & (s <= 0.95), "short_grass"), (soil & (s > 0.84) & (s <= 0.90), "bush"), (soil & (s > 0.82) & (s <= 0.84), "firefly_bush"), (soil & (s < 0.3), "short_grass"), (low & (clump > 0.25) & (s > 0.90), "short_grass"), (low & (s > 0.997), "brown_mushroom")): a, b = np.nonzero(where & (over(1) == 0)); c.a[h[a, b] + 1 - c.LOW, a, b] = I(name)
     tall = low & (clump > 0.3) & (s > 0.62) & (s < 0.82) & (over(1) == 0); a, b = np.nonzero(tall)
     for q, half in ((1, "lower"), (2, "upper")): c.a[h[a, b] + q - c.LOW, a, b] = I(f"tall_grass[half={half}]")
@@ -128,11 +133,16 @@ def dead(c, x, y, z, r):
 
 def cliffs(p):
     """Green on the canyon's walls, and rocks to stand on in its mud."""
-    c, (x, z) = p.c, ARENA; r = random.Random(5)
-    for i, (a, q, w) in enumerate(((0.55, 17, 3.4), (1.5, 26, 4.2), (2.5, 19, 3.0), (3.75, 24, 4.0), (4.6, 15, 3.2), (5.6, 27, 3.6), (0.0, 32, 2.4), (3.1, 6, 2.6))): horn(p, x + round(q * math.cos(a)), z + round(q * math.sin(a)), w, 5 + 2 * (i % 3), a + 0.6)
-    for _ in range(150):
-        a, q = r.uniform(0, 6.283), r.uniform(FLOOR + 1, FLOOR + 22); X, Z = x + round(q * math.cos(a)), z + round(q * math.sin(a)); s, e = r.uniform(1.2, 2.2), r.randrange(1 << 30)
-        if p.holds(X - 3, Z - 3) and p.holds(X + 3, Z + 3) and p.F["road"][p.ix(X, Z)[::-1]] > 11: T.blob(c, X, int(p.h[p.ix(X, Z)[::-1]]) + 1, Z, s, 1.1, "azalea_leaves" if e % 3 else "oak_leaves", e)
+    c, (x, z) = p.c, ARENA; r = random.Random(5); spot = lambda a, b: (x + round(-0.986 * a + 0.169 * b), z + round(0.169 * a + 0.986 * b)); wide = lambda a: LONG[1] - 15 * (a / LONG[0]) ** 2
+    for i, (a, s, w) in enumerate(((-48, 1, 2.6), (-30, -1, 3.4), (-14, 1, 3.8), (4, -1, 3.0), (20, 1, 3.4), (34, -1, 3.2), (50, 1, 2.4), (10, 1, 2.6))): X, Z = spot(a, s * (wide(a) - 4)); horn(p, X, Z, w, 4 + 2 * (i % 3), a + 0.6)
+    for a, b in ((-44, -2), (-24, 4), (8, -5), (30, 6), (-6, 9), (44, -3)):            # low rocks to climb on in the open mud, set into it
+        X, Z = spot(a, b); rock = "andesite" if a % 4 else "stone"; T.blob(c, X, L.WATER + 1, Z, 1.8, 0.8, rock, a + 90)
+        for u in range(-3, 4):
+            for v in range(-3, 4):
+                if math.hypot(u, v) < 2.5 + 0.8 * L.rnd(X + u, Z + v, 227): c.set(X + u, L.WATER, Z + v, rock)
+    for _ in range(420):                                       # bushes and moss on every ledge
+        a, q = r.uniform(-LONG[0], LONG[0]), r.uniform(0, 17); X, Z = spot(a, (wide(a) + q) * r.choice((-1, 1))); s, e = r.uniform(1.1, 2.2), r.randrange(1 << 30)
+        if p.holds(X - 3, Z - 3) and p.holds(X + 3, Z + 3) and p.F["road"][p.ix(X, Z)[::-1]] > 11: T.blob(c, X, int(p.h[p.ix(X, Z)[::-1]]) + (1 if e % 4 else 0), Z, s, 1.1, ("moss_block", "azalea_leaves", "oak_leaves", "azalea_leaves", "moss_block")[e % 5], e)
 
 
 def dig(p):

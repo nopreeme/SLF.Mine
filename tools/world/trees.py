@@ -10,7 +10,7 @@ def blob(c, x, y, z, rx, ry, leaf, seed):
     n = math.ceil(max(rx, ry)) + 1; X0, X1, Y0, Y1, Z0, Z1 = max(x - n, c.x0), min(x + n + 1, c.x1), max(y - n, c.LOW), min(y + n + 1, c.LOW + c.TALL), max(z - n, c.z0), min(z + n + 1, c.z1)
     if X0 >= X1 or Z0 >= Z1 or Y0 >= Y1: return
     gy, gz, gx = np.mgrid[Y0:Y1, Z0:Z1, X0:X1]; v = c.a[Y0 - c.LOW:Y1 - c.LOW, Z0 - c.z0:Z1 - c.z0, X0 - c.x0:X1 - c.x0]
-    rag = np.random.default_rng(seed).random(gx.shape) * 0.32; v[(((gx - x) / rx) ** 2 + ((gy - y) / ry) ** 2 + ((gz - z) / rx) ** 2 + rag < 1.08) & (v == 0)] = c.id(f"{leaf}[persistent=true,distance=7]")
+    rag = np.random.default_rng(seed).random(gx.shape) * 0.32; v[(((gx - x) / rx) ** 2 + ((gy - y) / ry) ** 2 + ((gz - z) / rx) ** 2 + rag < 1.08) & (v == 0)] = c.id(f"{leaf}[persistent=true,distance=7]" if leaf.endswith("leaves") else leaf)
 
 
 def wood(c, x, y, z, s):

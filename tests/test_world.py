@@ -190,10 +190,10 @@ class Diremarsh(unittest.TestCase):
     def test_the_canyon_is_open_only_where_the_track_runs(self):
         p = self.west; x, y, z, _ = p.marks["digger"]; been = self.walk(p, (x, y, z)); road = [(round(a), round(b)) for a, b in p.land.roads["Marsh track"] if -2420 < a < -2125]
         for a, b in road: self.assertTrue(self.reaches(been, a, b), f"the track breaks off at {a} {b}")
-        q = np.hypot(p.gx - x, p.gz - z); shut = self.walk(p, (x, y, z), (q > M.FLOOR + 3) & (p.F["road"] < 14)); self.assertLess(max(np.hypot(a - x, b - z) for a, b in shut), M.FLOOR + 16, "a way out over the cliffs")
+        q = M.canyon(p.gx, p.gz); shut = self.walk(p, (x, y, z), (q > M.FLOOR + 3) & (p.F["road"] < 14)); self.assertLess(max(float(M.canyon(a, b)) for a, b in shut), M.FLOOR + 16, "a way out over the cliffs")
 
     def test_mud_to_wade_in_and_rock_to_stand_on(self):
-        p = self.west; x, _, z, _ = p.marks["digger"]; r = M.FLOOR - 6; names = [p.c.names[p.c.a[L.WATER - p.c.LOW, b - p.box[1], a - p.box[0]]][10:].split("[")[0] for a in range(x - r, x + r) for b in range(z - r, z + r) if np.hypot(a - x, b - z) < r]
+        p = self.west; x, _, z, _ = p.marks["digger"]; r = 70; names = [p.c.names[p.c.a[L.WATER - p.c.LOW, b - p.box[1], a - p.box[0]]][10:].split("[")[0] for a in range(x - r, x + r) for b in range(z - r, z + r) if M.canyon(a, b) < M.FLOOR - 5]
         mud = sum(n in ("mud", "soul_soil") for n in names) / len(names); self.assertGreater(mud, 0.75); self.assertGreater(sum(n in self.FREE for n in names), 60, "nothing in the canyon frees anyone from the mud")
 
     def test_veins_lie_in_rock_with_air_over_them(self):
