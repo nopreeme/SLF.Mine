@@ -79,7 +79,7 @@
                     "italic": false,
                     "extra": [
                       {
-                        "text": "",
+                        "text": "",
                         "font": "slf:rarity",
                         "color": "white"
                       },
@@ -161,19 +161,97 @@
             {
               "function": "minecraft:set_components",
               "components": {
-                "minecraft:dyed_color": 11546150,
                 "minecraft:item_name": {
                   "text": "Red Hood",
-                  "color": "red",
+                  "color": "#6BE585",
                   "italic": false
                 },
                 "minecraft:lore": [
                   {
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "",
+                    "italic": false,
+                    "extra": [
+                      {
+                        "text": "",
+                        "font": "slf:rarity",
+                        "color": "white"
+                      },
+                      {
+                        "text": " Armour: ",
+                        "color": "#AAAAAA"
+                      },
+                      {
+                        "text": "+2",
+                        "color": "#AAC8E6"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "",
+                    "italic": false,
+                    "extra": [
+                      {
+                        "text": "",
+                        "font": "slf:rarity",
+                        "color": "white"
+                      },
+                      {
+                        "text": " Durability: ",
+                        "color": "#AAAAAA"
+                      },
+                      {
+                        "text": "200",
+                        "color": "#C8CDDC"
+                      }
+                    ]
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
                     "text": "Taken from a Redcap Goblin.",
-                    "color": "gray",
-                    "italic": true
+                    "color": "#AAAAAA",
+                    "italic": false
                   }
-                ]
+                ],
+                "minecraft:tooltip_style": "slf:uncommon",
+                "minecraft:attribute_modifiers": [
+                  {
+                    "type": "minecraft:armor",
+                    "id": "minecraft:armor.helmet",
+                    "amount": 2,
+                    "operation": "add_value",
+                    "slot": "head"
+                  }
+                ],
+                "minecraft:max_damage": 200,
+                "minecraft:dyed_color": 11546150,
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:attribute_modifiers",
+                    "minecraft:dyed_color"
+                  ]
+                },
+                "minecraft:custom_data": {
+                  "slf": {
+                    "armor": "red_hood",
+                    "rarity": "uncommon"
+                  }
+                }
               }
             }
           ]
@@ -210,16 +288,42 @@
                 "minecraft:item_model": "slf:mahni_purse",
                 "minecraft:item_name": {
                   "text": "Mahni Purse",
-                  "color": "gold",
+                  "color": "#E4E8F0",
                   "italic": false
                 },
                 "minecraft:lore": [
                   {
-                    "text": "10 Mahni. Added to your purse when you pick it up.",
-                    "color": "gray",
-                    "italic": true
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Effect:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "10 Mahni. Added to your purse",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "when you pick it up.",
+                    "color": "#AAAAAA",
+                    "italic": false
                   }
-                ]
+                ],
+                "minecraft:tooltip_style": "slf:common",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "mahni_purse",
+                    "rarity": "common"
+                  }
+                }
               }
             }
           ]

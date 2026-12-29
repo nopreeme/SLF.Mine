@@ -1,0 +1,22 @@
+{
+ "name": "short_bow",
+ "source": "A starting weapon; no art of it exists. The project's own design: a short wooden bow with leather round the grip, at rest.",
+ "pose": "bow",
+ "first": 0.62,
+ "grip": [0, 20],
+ "palettes": {"wood": "@wood", "dark": "@blacksteel", "wrap": "@leather", "string": ["#5f5b50", "#8f8a7b", "#b9b4a4", "#d8d4c6", "#f1eee4"]},
+ "parts": [
+  {"name": "string_up", "pal": "string", "poly": [[6.08, 1.8], [6.08, 20.01], [7.13, 20.01], [7.13, 1.8]], "depth": {"type": "flat", "d": 0.5}, "paint": "shade", "base": 0.6, "thin": 0.3, "light": 0.2},
+  {"name": "string_low", "pal": "string", "poly": [[7.13, 38.2], [7.13, 19.99], [6.08, 19.99], [6.08, 38.2]], "depth": {"type": "flat", "d": 0.5}, "paint": "shade", "base": 0.6, "thin": 0.3, "light": 0.2},
+  {"name": "limbs", "pal": "wood", "poly": [[5.78, 0.97], [4.51, 2.68], [3.33, 4.4], [2.26, 6.13], [1.3, 7.88], [0.46, 9.64], [-0.26, 11.43], [-0.84, 13.23], [-1.27, 15.08], [-1.5, 16.88], [-1.5, 23.12], [-1.27, 24.92], [-0.84, 26.77], [-0.26, 28.57], [0.46, 30.36], [1.3, 32.12], [2.26, 33.87], [3.33, 35.6], [4.51, 37.32], [5.78, 39.03], [7.02, 38.17], [5.9, 36.41], [4.91, 34.67], [4.03, 32.93], [3.27, 31.21], [2.64, 29.51], [2.13, 27.83], [1.76, 26.17], [1.54, 24.55], [1.5, 22.88], [1.5, 17.12], [1.54, 15.45], [1.76, 13.83], [2.13, 12.17], [2.64, 10.49], [3.27, 8.79], [4.03, 7.07], [4.91, 5.33], [5.9, 3.59], [7.02, 1.83]], "depth": {"type": "bevel", "lo": 0.75, "hi": 1.5, "width": 1}, "paint": "shade", "base": 0.62, "light": 0.6},
+  {"name": "grip", "pal": "wrap", "poly": [[-1.5, 16], [1.5, 16], [1.5, 24], [-1.5, 24]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.6},
+  {"name": "nock_up", "pal": "dark", "poly": [[5.2, 0.4], [7.8, 0.4], [7.8, 2.6], [5.2, 2.6]], "depth": {"type": "flat", "d": 1.5}, "paint": "shade", "base": 0.5},
+  {"name": "nock_low", "pal": "dark", "poly": [[5.2, 37.4], [7.8, 37.4], [7.8, 39.6], [5.2, 39.6]], "depth": {"type": "flat", "d": 1.5}, "paint": "shade", "base": 0.5}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "wrap", "every": 2, "slant": 0.5}
+ ],
+ "strokes": [
+  
+ ]
+}

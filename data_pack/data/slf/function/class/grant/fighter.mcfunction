@@ -9,7 +9,7 @@ scoreboard players set @s slf.level 1
 tag @s add slf.skill.megaton_swing
 tag @s add slf.skill.rigid_strength
 tag @s add slf.skill.front_position
-give @s minecraft:stone_axe
+function slf:give/stone_axe
 function slf:give/chainmail_chestplate
 function slf:give/leather_pants
 function slf:give/leather_boots

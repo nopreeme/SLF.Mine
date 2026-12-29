@@ -33,13 +33,13 @@ def wear(name): return WEAPONS[name].get("wear", RARITIES[WEAPONS[name]["rarity"
 
 
 STATS = {"damage": ("sword", "Damage", "#FF5555"), "speed": ("lightning", "Speed", "#FFFF55"), "armor": ("shield", "Armour", "#AAC8E6"), "toughness": ("gem", "Toughness", "#50DCE6"),
-         "knockback": ("star", "Knockback resistance", "#FFD746"), "wear": ("anvil", "Durability", "#C8CDDC")}
+         "knockback": ("star", "Knockback resistance", "#FFD746"), "health": ("heart", "Health", "#FF7D8C"), "heal": ("heart", "Restores", "#FF7D8C"), "food": ("drumstick", "Stamina", "#F0B464"), "wear": ("anvil", "Durability", "#C8CDDC")}
 
 
 def lines(item, stats):
-    """The text under an item's name: its badge, its numbers ({stat: text}), then Effect and Information. For weapons and armor."""
+    """The text under an item's name: its badge, its numbers ({stat: text}), then Effect and Information. For everything the pack hands out."""
     text = lambda t, color: {"text": t, "color": color, "italic": False}
-    out = [{"text": BADGE[item["rarity"]], "font": "slf:rarity", "color": "white", "italic": False}, {"text": ""}]
+    out = [{"text": BADGE[item["rarity"]], "font": "slf:rarity", "color": "white", "italic": False}] + [{"text": ""}] * bool(stats)
     for stat, value in stats.items():
         icon, label, color = STATS[stat]
         out.append({"text": "", "italic": False, "extra": [{"text": ICON[icon], "font": "slf:rarity", "color": "white"}, {"text": f" {label}: ", "color": LABEL}, {"text": value, "color": color}]})

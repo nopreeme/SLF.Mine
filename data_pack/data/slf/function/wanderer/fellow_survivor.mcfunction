@@ -9,6 +9,6 @@ tag @s add slf.fellow_survivor
 tag @s add slf.garren_customer
 scoreboard players add @s slf.exp 150
 scoreboard players add @s slf.mahni 75
-give @s minecraft:mushroom_stew[minecraft:item_name={text:"Garren's Full Meal",color:"gold",italic:false},minecraft:consumable={consume_seconds:1.6f,animation:"eat",sound:"minecraft:entity.generic.eat",has_consume_particles:true,on_consume_effects:[{type:"minecraft:apply_effects",effects:[{id:"minecraft:instant_health",amplifier:2,duration:1},{id:"minecraft:saturation",amplifier:4,duration:1}]}]}] 1
+function slf:give/garrens_full_meal
 function slf:dialog/done/fellow_survivor
 playsound minecraft:entity.player.levelup player @s ~ ~ ~ 0.6 1.4

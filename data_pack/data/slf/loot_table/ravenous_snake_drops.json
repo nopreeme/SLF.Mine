@@ -14,16 +14,42 @@
                 "minecraft:item_model": "slf:ravenous_fang",
                 "minecraft:item_name": {
                   "text": "Ravenous Fang",
-                  "color": "gold",
+                  "color": "#55AAFF",
                   "italic": false
                 },
                 "minecraft:lore": [
                   {
-                    "text": "The Ravenous Snake's fang. It never fails to drop.",
-                    "color": "gray",
-                    "italic": true
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "The Ravenous Snake's fang.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "It never fails to drop.",
+                    "color": "#AAAAAA",
+                    "italic": false
                   }
-                ]
+                ],
+                "minecraft:tooltip_style": "slf:rare",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "ravenous_fang",
+                    "rarity": "rare"
+                  }
+                }
               }
             }
           ]
@@ -47,16 +73,42 @@
                 "minecraft:item_model": "slf:devourers_scale",
                 "minecraft:item_name": {
                   "text": "Devourer's Scale",
-                  "color": "gold",
+                  "color": "#55AAFF",
                   "italic": false
                 },
                 "minecraft:lore": [
                   {
-                    "text": "A square piece of hardened scale from the Ravenous Snake.",
-                    "color": "gray",
-                    "italic": true
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "A square piece of hardened scale",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "from the Ravenous Snake.",
+                    "color": "#AAAAAA",
+                    "italic": false
                   }
-                ]
+                ],
+                "minecraft:tooltip_style": "slf:rare",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "devourers_scale",
+                    "rarity": "rare"
+                  }
+                }
               }
             }
           ]
@@ -85,16 +137,42 @@
                 "minecraft:item_model": "slf:python_white_hair",
                 "minecraft:item_name": {
                   "text": "Python White Hair",
-                  "color": "gold",
+                  "color": "#55AAFF",
                   "italic": false
                 },
                 "minecraft:lore": [
                   {
-                    "text": "A lock of white hair from the Ravenous Snake's mane.",
-                    "color": "gray",
-                    "italic": true
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "A lock of white hair from",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "the Ravenous Snake's mane.",
+                    "color": "#AAAAAA",
+                    "italic": false
                   }
-                ]
+                ],
+                "minecraft:tooltip_style": "slf:rare",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "python_white_hair",
+                    "rarity": "rare"
+                  }
+                }
               }
             }
           ]
@@ -118,16 +196,42 @@
                 "minecraft:item_model": "slf:mahni_purse",
                 "minecraft:item_name": {
                   "text": "Mahni Purse",
-                  "color": "gold",
+                  "color": "#E4E8F0",
                   "italic": false
                 },
                 "minecraft:lore": [
                   {
-                    "text": "10 Mahni. Added to your purse when you pick it up.",
-                    "color": "gray",
-                    "italic": true
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Effect:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "10 Mahni. Added to your purse",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "when you pick it up.",
+                    "color": "#AAAAAA",
+                    "italic": false
                   }
-                ]
+                ],
+                "minecraft:tooltip_style": "slf:common",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "mahni_purse",
+                    "rarity": "common"
+                  }
+                }
               }
             }
           ]

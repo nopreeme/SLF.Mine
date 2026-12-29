@@ -213,7 +213,8 @@ def held(T, s, rot, at, turn, grip, size):
 
 def display(spec, b):
     """All display poses. pose "handheld" (swords, axes, daggers; `size` relative to a vanilla handheld item, or [third, first person]) or "spear"
-    (`size` = [third, first person] scale; the vanilla spear pose, so its own jab and charge animations fit)."""
+    (`size` = [third, first person] scale; the vanilla spear pose, so its own jab and charge animations fit) or "bow" (drawn upright, the arrow
+    pointing to -x and the string on the +x side, held where the vanilla bow is; one spec for each stage of the draw)."""
     f = lambda r, t, s: {"rotation": [round(v, 3) for v in r], "translation": [round(float(v), 3) for v in t], "scale": [round(s, 4)] * 3}
     P = np.array([q for e in b["elements"] for q in (e["from"], e["to"])], float); lo, hi = P.min(0), P.max(0); mid = (lo + hi) / 2; big = (hi - lo).max(); g = b["grip"]
     cen = lambda r, s, lift=0: f(r, -s * (R(r) @ (mid - C)) + [0, lift, 0], s); out = {}
@@ -221,6 +222,10 @@ def display(spec, b):
         for ctx, T, s, rot, size in (("thirdperson", [0, 2, 2], [1.7, 1.7, .85], [5, 270, -40], spec["size"][0]), ("firstperson", [3.13, 2, .13], [1.36, 1.36, .68], [-20, 90, -35], spec["size"][1])):
             r, t = held(T, s, rot, [9.63, 6.37, 8], 45, g, size); off = t - T
             out[ctx + "_righthand"] = f(r, t, size); out[ctx + "_lefthand"] = f([r[0], -r[1], -r[2]], [T[0] - off[0], t[1], t[2]], size)
+    elif spec.get("pose") == "bow":
+        for ctx, T, s, right, left, size in (("thirdperson", [-1, -2, 2.5], .9, [-80, 260, -40], [-80, 280, -40], spec["size"][0]), ("firstperson", [1.13, 3.2, 1.13], .68, [0, -90, 25], [0, -90, 25], spec["size"][1])):
+            for side, rot, m in (("righthand", right, 1), ("lefthand", left, -1)):          # the game turns a left hand's x, yaw and roll round
+                r, t = held([T[0] * m, T[1], T[2]], [s] * 3, rot, [5.9, 9.8, 8], -45, g, size); out[f"{ctx}_{side}"] = f([r[0], r[1] * m, r[2] * m], [t[0] * m, t[1], t[2]], size)
     else:
         for ctx, T, s, rot, tilt, yaw in (("thirdperson", [0, 4, .5], .85, [0, -90, 55], 0, 0), ("firstperson", [1.13, 3.2, 1.13], .68, [0, -90, 25], 12, 10)):
             z = spec["size"]; size = s * (z if isinstance(z, (int, float)) else z[ctx == "firstperson"]); r = [rot[0], rot[1] + yaw, rot[2] - 45 + tilt]
@@ -266,7 +271,7 @@ def load(path):
         s["parts"] = parts; s["strokes"] = [t for k in s.get("strokes", []) for t in ([k, {**k, "pts": flip(k["pts"])}] if k.pop("mirror", False) else [k])]
         s["grid"] = "texels" not in s; s.setdefault("up", [0, -1]); s["pixel"] = PIXEL; fr = Frame(s)
         if s["grid"]: s["texels"] = fr.H
-        s["unit"] = u = round(min(1, 47 / max(fr.W, fr.H)), 4); hand = 1 if s.get("pose") in ("spear", "shield") else 0.85     # 0.85: vanilla's handheld scale
+        s["unit"] = u = round(min(1, 47 / max(fr.W, fr.H)), 4); hand = 1 if s.get("pose") in ("spear", "shield", "bow") else 0.85     # 0.85: vanilla's handheld scale
         s["size"] = [round(16 / PIXEL / 0.9375 / hand / u, 4), round(16 / PIXEL / 0.9375 / hand / u * s.get("first", 0.8), 4)]                     # 0.9375: a player's own scale
     return s
 

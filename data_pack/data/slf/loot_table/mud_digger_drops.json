@@ -18,16 +18,37 @@
                 "minecraft:item_model": "slf:mud_digger_tooth",
                 "minecraft:item_name": {
                   "text": "Mud Digger Tooth",
-                  "color": "dark_green",
+                  "color": "#55AAFF",
                   "italic": false
                 },
                 "minecraft:lore": [
                   {
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
                     "text": "Crafting material for piercing weapons.",
-                    "color": "gray",
-                    "italic": true
+                    "color": "#AAAAAA",
+                    "italic": false
                   }
-                ]
+                ],
+                "minecraft:tooltip_style": "slf:rare",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "mud_digger_tooth",
+                    "rarity": "rare"
+                  }
+                }
               }
             }
           ]
@@ -51,16 +72,42 @@
                 "minecraft:item_model": "slf:digger_hide",
                 "minecraft:item_name": {
                   "text": "Digger Hide",
-                  "color": "dark_green",
+                  "color": "#55AAFF",
                   "italic": false
                 },
                 "minecraft:lore": [
                   {
-                    "text": "Crafting material for armour that resists knockback.",
-                    "color": "gray",
-                    "italic": true
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "Crafting material for armour",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "that resists knockback.",
+                    "color": "#AAAAAA",
+                    "italic": false
                   }
-                ]
+                ],
+                "minecraft:tooltip_style": "slf:rare",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "digger_hide",
+                    "rarity": "rare"
+                  }
+                }
               }
             }
           ]
@@ -84,16 +131,42 @@
                 "minecraft:item_model": "slf:mahni_purse",
                 "minecraft:item_name": {
                   "text": "Mahni Purse",
-                  "color": "gold",
+                  "color": "#E4E8F0",
                   "italic": false
                 },
                 "minecraft:lore": [
                   {
-                    "text": "10 Mahni. Added to your purse when you pick it up.",
-                    "color": "gray",
-                    "italic": true
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Effect:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "10 Mahni. Added to your purse",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "when you pick it up.",
+                    "color": "#AAAAAA",
+                    "italic": false
                   }
-                ]
+                ],
+                "minecraft:tooltip_style": "slf:common",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "mahni_purse",
+                    "rarity": "common"
+                  }
+                }
               }
             }
           ]

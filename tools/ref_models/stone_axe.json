@@ -1,0 +1,20 @@
+{
+ "name": "stone_axe",
+ "source": "A starting weapon; no art of it exists. The project's own design: a heavy chipped head in a split haft, bound with reeds.",
+ "first": 0.66,
+ "grip": [0, 38],
+ "palettes": {"reed": ["#2c302b", "#4c5030", "#76773a", "#a8a04e", "#dacf7c"], "stone": ["#3a3b53", "#5c6179", "#858c9f", "#b0b6c0", "#e2e4e4"], "wood": "@wood", "wrap": "@leather"},
+ "parts": [
+  {"name": "haft", "pal": "wood", "poly": [[-1.6, 2], [1.6, 2], [1.4, 20], [1.7, 34], [1.4, 46], [1.9, 52], [-1.7, 52], [-1.4, 40], [-1.6, 24]], "depth": {"type": "round", "d": 1.5, "axis": [[0, 2], [0, 52]]}, "paint": "shade", "base": 0.6},
+  {"name": "head", "pal": "stone", "poly": [[-4.4, 6.4], [1.6, 5], [7, 2.6], [11, 0.8], [12.6, 5], [13, 10.4], [11.8, 16], [7, 14.6], [1.6, 13.4], [-4.4, 12.6]], "depth": {"type": "bevel", "lo": 0.75, "hi": 2.5, "width": 3.4}, "paint": "shade", "base": 0.68, "light": 0.65, "thin": 0.3},
+  {"name": "lash", "pal": "reed", "poly": [[-2.6, 3.6], [2.6, 3.6], [2.6, 15.6], [-2.6, 15.6]], "depth": {"type": "flat", "d": 2.75}, "paint": "shade", "base": 0.6, "light": 0.4},
+  {"name": "grip", "pal": "wrap", "poly": [[-1.7, 32], [1.7, 32], [1.7, 44], [-1.7, 44]], "depth": {"type": "round", "d": 1.75, "axis": [[0, 32], [0, 44]]}, "paint": "shade", "base": 0.62}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["lash"], "pal": "reed", "every": 3, "slant": 0.5},
+  {"type": "wrap", "on": ["grip"], "pal": "wrap", "every": 3, "slant": 0.5}
+ ],
+ "strokes": [
+  {"pts": [[8.6, 3.6], [7.4, 8.4], [8.8, 13]], "pal": "stone", "shade": 1, "w": 0.5, "on": ["head"]}
+ ]
+}

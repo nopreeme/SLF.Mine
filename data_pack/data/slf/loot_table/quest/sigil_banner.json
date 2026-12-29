@@ -11,6 +11,38 @@
             {
               "function": "minecraft:set_components",
               "components": {
+                "minecraft:item_name": {
+                  "text": "Unknown Sigil Banner",
+                  "color": "#6BE585",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "A heraldic mark nobody",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "in Secondil recognises.",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  }
+                ],
+                "minecraft:tooltip_style": "slf:uncommon",
                 "minecraft:banner_patterns": [
                   {
                     "pattern": "minecraft:rhombus",
@@ -25,18 +57,17 @@
                     "color": "red"
                   }
                 ],
-                "minecraft:item_name": {
-                  "text": "Unknown Sigil Banner",
-                  "color": "dark_red",
-                  "italic": false
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:banner_patterns"
+                  ]
                 },
-                "minecraft:lore": [
-                  {
-                    "text": "A heraldic mark nobody in Secondil recognises.",
-                    "color": "gray",
-                    "italic": true
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "sigil_banner",
+                    "rarity": "uncommon"
                   }
-                ]
+                }
               }
             }
           ]

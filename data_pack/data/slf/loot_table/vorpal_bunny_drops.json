@@ -100,7 +100,7 @@
                     "italic": false,
                     "extra": [
                       {
-                        "text": "",
+                        "text": "",
                         "font": "slf:rarity",
                         "color": "white"
                       },
@@ -189,16 +189,42 @@
                 "minecraft:item_model": "slf:rabbit_neckband",
                 "minecraft:item_name": {
                   "text": "Rabbit Neckband",
-                  "color": "red",
+                  "color": "#E4E8F0",
                   "italic": false
                 },
                 "minecraft:lore": [
                   {
-                    "text": "A red cloth scarf, the kind every Vorpal Bunny wears.",
-                    "color": "gray",
-                    "italic": true
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "A red cloth scarf, the kind",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "every Vorpal Bunny wears.",
+                    "color": "#AAAAAA",
+                    "italic": false
                   }
-                ]
+                ],
+                "minecraft:tooltip_style": "slf:common",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "rabbit_neckband",
+                    "rarity": "common"
+                  }
+                }
               }
             }
           ]

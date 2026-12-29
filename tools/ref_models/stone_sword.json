@@ -1,0 +1,20 @@
+{
+ "name": "stone_sword",
+ "source": "A starting weapon; no art of it exists. The project's own design: a blade chipped from one stone, notched at the edge, lashed into a wooden grip with reeds.",
+ "first": 0.68,
+ "grip": [0, 36],
+ "palettes": {"reed": ["#2c302b", "#4c5030", "#76773a", "#a8a04e", "#dacf7c"], "stone": ["#3a3b53", "#5c6179", "#858c9f", "#b0b6c0", "#e2e4e4"], "wood": "@wood"},
+ "parts": [
+  {"name": "grip", "pal": "wood", "poly": [[-1.5, 30], [1.5, 30], [1.5, 43], [-1.5, 43]], "depth": {"type": "round", "d": 1.5, "axis": [[0, 30], [0, 43]]}, "paint": "shade", "base": 0.55},
+  {"name": "blade", "pal": "stone", "poly": [[-0.6, 0], [1.6, 2], [3, 6], [2.6, 10], [3.6, 13], [3.4, 20], [2.8, 22], [3.6, 25], [3.4, 31], [-3.4, 31], [-3.6, 24], [-3, 19], [-3.6, 15], [-3.2, 7], [-2, 3]], "depth": {"type": "bevel", "lo": 0.5, "hi": 1.5, "width": 1.5}, "paint": "shade", "base": 0.68, "light": 0.7, "thin": 0.35},
+  {"name": "guard", "pal": "wood", "poly": [[-6, 30], [6, 30], [6.4, 33], [-6.4, 33]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.5},
+  {"name": "lash", "pal": "reed", "poly": [[-2.4, 28.6], [2.4, 28.6], [2.4, 34.4], [-2.4, 34.4]], "depth": {"type": "flat", "d": 2.1}, "paint": "shade", "base": 0.62},
+  {"name": "pommel", "pal": "stone", "poly": [[-2, 42], [2, 42], [2.2, 44.6], [0, 46], [-2.2, 44.6]], "depth": {"type": "flat", "d": 1.9}, "paint": "shade", "base": 0.55}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["lash"], "pal": "reed", "every": 2, "slant": 0.5}
+ ],
+ "strokes": [
+  {"pts": [[0, 5], [-0.6, 14], [0.6, 20]], "pal": "stone", "shade": 1, "w": 0.5, "on": ["blade"]}
+ ]
+}

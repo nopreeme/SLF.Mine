@@ -597,23 +597,27 @@ frame, a badge and a name colour. Under the badge it says **damage**, **speed** 
 
 | Rarity | Weapons |
 |---|---|
-| **Common** | Iron Sword, Iron Dagger, Iron Spear, Iron Hammer, Wood Staff, Stone Staff, Fossil Rod, Wood Shield, Stone Shield, Rust Saber, Goblin Hand Axe |
+| **Common** | Wooden Sword, Stone Sword, Stone Axe, Iron Sword, Iron Dagger, Iron Spear, Iron Hammer, Wood Staff, Stone Staff, Fossil Rod, Wood Shield, Stone Shield, Rust Saber, Goblin Hand Axe |
 | **Uncommon** | Marsh Daggers, Fossil Nail Dagger, Fossil Tail Sword, Fossil Spine Spear, Mire Straight Sword, Bog Spear, Mudclod Stone Hammer, Mercenary Twinblades, Redcap Iron Axe, Crescent Blade; the Reinforced and Silver Pickaxes |
 | **Rare** | Vorpal Choppers, Ravenous Serpent Spear, Super Cat-Teaser, Vorpal Sledge, Giant-Killing Skewer; the Marshcoffin Pickaxe |
 | **Epic** | Togetsu, Ducusram, Empire Bee Twin, General Dullahan's Decapitator, Blue Predator, Slaughter Bringer, Zanbaralia |
 | **Legendary** | Whalelore, Gilta Brille, Dis Pater, Flame General's Decapitator |
 | **Unique** | Wethermon's Blade, Antinomy, Holy Spear Caledfwlch. Only for gear tied to the Colossi and for what the series itself calls a unique weapon |
 
-Armour has rarities and the same tooltip, with **armour**, **toughness** and **durability**:
+Armour has rarities and the same tooltip, with **armour**, **toughness**, **knockback resistance**, **health** and **durability**. Rarer armour
+protects better. A whole set of plain iron gives 15 armour; the Guardian's Great set gives 19, with 4 toughness and 20% knockback resistance.
 
 | Rarity | Armour |
 |---|---|
 | **Common** | Starting leather and chainmail, Beginner Leather Chestplate, Basic Armor Piece, Garren's Basic Iron |
-| **Uncommon** | Splitblade set, Guard Issue Cloak |
-| **Rare** | Battlehorn Helm "4A", Guardian's Great set, Garren's Plated Vambraces |
-| **Epic** | Lacedaemon Helm and Girdle |
+| **Uncommon** | Splitblade set (13 armour), Guard Issue Cloak, Red Hood |
+| **Rare** | Battlehorn Helm "4A" (+2 health), Guardian's Great set, Garren's Plated Vambraces |
+| **Epic** | Lacedaemon Helm and Girdle (+6 health) |
 
-All numbers are in two lists, `tools/weapons.json` and `tools/armor.json`; run `tools/gen_weapons.py` or `tools/gen_armor_items.py` after changing one.
+Everything else has the tooltip too: materials, food, skill books, quest items, trophies, building blocks, the Status Crystal and the Quest Journal.
+
+All of it is in three lists: `tools/weapons.json`, `tools/armor.json` and `tools/items.json`. After changing one, run `tools/gen_weapons.py`,
+`tools/gen_armor_items.py` or `tools/gen_items.py`, then the generators named at the top of `tools/gen_weapons.py`.
 
 **[STYLE.md](STYLE.md)** is the style guide: pixel size, colours, movement and effects for anything new.
 
@@ -786,6 +790,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_mob_anim.py` | Smooth mob movement (`mob/rig`), from the `"rig"` part of a mob's file in `tools/ref_models`. Goblins, Redcaps, orcs, the Mud Digger, the Ravenous Snake, Lycagon, Wethermon, Ctarnidd and Siegwurm |
 | `tools/gen_effects.py` | Attack effects (`slf:fx/*`): warning rings, cracks, shock waves, splashes, poison pools, lightning, wind, claws |
 | `tools/gen_weapons.py` | The weapons from `tools/weapons.json`: rarity, damage, speed, wear and text (`slf:give/*`, drops), and the rarity frames |
+| `tools/gen_armor_items.py`, `tools/gen_items.py` | The armour from `tools/armor.json`, and everything else from `tools/items.json`: numbers, text and tooltip (`slf:give/*`, drops) |
 | `tools/gen_weapon_models.py` | How those weapons look: 3D in the hand, an icon in the inventory |
 | `tools/ref_models/*.json` | Every weapon, mob and armour set drawn for the packs, from reference art where there is any. Baked by the `minecraft-model` skill (`.claude/skills/minecraft-model/SKILL.md`) into `tools/ref_models/baked`, where the generators above and below pick them up |
 | `tools/gen_skill_passives.py` | Skill bonuses and `SKILL_EFFECTS.md` |

@@ -34,7 +34,7 @@ def tearDownModule():
 
 T1 = {"Swordsman": 1, "Fighter": 2, "Thief": 3, "Priest": 4, "Monk": 5, "Magician": 6, "Brawler": 20, "Mercenary": 30}
 # evolution id -> (grant chain to become eligible, required level), from the class table (tools/gen_classes.py)
-sys.path.insert(0, os.path.join(REPO, "tools")); import gen_armor_items, gen_classes, gen_weapons
+sys.path.insert(0, os.path.join(REPO, "tools")); import gen_armor_items, gen_classes, gen_items, gen_weapons
 _JOB = {j[0]: j for j in gen_classes.JOBS}
 def _chain(key): return (_chain(_JOB[key][6][0]) if _JOB[key][6] else []) + [key]
 EVOLUTIONS = {j[1]: (_chain(j[6][0]), j[5]) for j in gen_classes.JOBS if j[5] is not None}
@@ -709,18 +709,19 @@ class Altar(Base):
 class TestSuite(Base):
     """The operator test tools (/function slf:test/menu) work in game."""
     def count_slf_items(self):
-        out = S.cmd(f"execute if items entity {S.player} container.* *[minecraft:custom_model_data|minecraft:custom_data~{{slf:{{}}}}]")   # weapons: gen_weapons.py
-        m = re.search(r"Count: (\d+)", out); return int(m.group(1)) if m else 0
+        """Without the crystal and the journal, which everybody has."""
+        n = lambda what: int((re.search(r"Count: (\d+)", S.cmd(f"execute if items entity {S.player} container.* *[{what}]")) or [0, 0])[1])
+        return n("minecraft:custom_model_data|minecraft:custom_data~{slf:{}}") - n("minecraft:custom_data~{slf_crystal:true}") - n("minecraft:custom_data~{slf_journal:true}")
 
     def item_names(self):
         """Each slot read separately: one reply over RCON is cut off at about 4 KB."""
         return [S.cmd(f'data get entity {S.player} Inventory[{{Slot:{n}b}}].components."minecraft:item_name"') for n in range(36)]
 
     def test_every_kit_gives_every_item_with_a_real_name(self):
-        for kit in ("weapons", "great_weapons", "armor", "skill_books", "materials"):
+        for kit in ("weapons", "great_weapons", "armor", "skill_books", "materials", "supplies"):
             with self.subTest(kit):
                 text = open(os.path.join(REPO, "data_pack", "data", "slf", "function", "test", "kit", f"{kit}.mcfunction"), encoding="utf-8").read()
-                expected = sum(gen_weapons.WEAPONS.get(n, {}).get("count", 1) for n in re.findall(r"function slf:give/([a-z0-9_]+)", text))
+                expected = sum({**gen_weapons.WEAPONS, **gen_items.ITEMS}.get(n, {}).get("count", 1) for n in re.findall(r"function slf:give/([a-z0-9_]+)", text))
                 learn = os.path.join(REPO, "data_pack", "data", "slf", "function", "skills", "learn")
                 consumed = {f[:-11]: n for n in re.findall(r"function slf:give/([a-z0-9_]+)", text) for f in os.listdir(learn)
                             if f'"slf.{n}"' in open(os.path.join(learn, f), encoding="utf-8").read()}   # books that teach on first pickup
@@ -2526,6 +2527,25 @@ class Weapons(Base):
             self.assertIn("passed", S.cmd(f'execute if items entity {S.player} {slot} minecraft:{a["base"]}[minecraft:tooltip_style="slf:{a["rarity"]}",minecraft:custom_data~{{slf:{{armor:"{name}"}}}}]'), name)
             self.assertAlmostEqual(S.attribute("armor"), bare + a["armor"], places=3, msg=name)
         S.cmd(f"clear {S.player}")
+
+    def test_every_other_item_is_ours_too(self):
+        """tools/items.json: each can be had with its frame and text, and what a class starts with has it as well."""
+        S.as_player("function slf:admin/reset_player"); S.wait_cycle()
+        for name, i in gen_items.ITEMS.items():
+            if "function" in i or name == "mahni_purse": continue                                        # the compass needs an altar, the purse is emptied at once
+            self.held(name)
+            self.assertIn(f"Count: {i.get('count', 1)}", S.cmd(f'execute if items entity {S.player} container.* minecraft:{i["base"]}[minecraft:tooltip_style="slf:{i["rarity"]}",minecraft:custom_data~{{slf:{{item:"{name}"}}}}]'), name)
+        S.as_player("function slf:admin/reset_player")
+        for job in [j[0] for j in gen_classes.JOBS[:8]]:
+            S.cmd(f"clear {S.player}"); S.as_player("function slf:admin/reset_player"); S.wait_ticks(2); S.as_player(f"function slf:class/grant/{job}"); S.wait_cycle()
+            everything = S.cmd(f"execute if items entity {S.player} container.* *"); framed = S.cmd(f"execute if items entity {S.player} container.* *[minecraft:tooltip_style]")
+            self.assertIn("Count:", everything, job); self.assertEqual(everything, framed, f"{job} starts with a plain item")
+        S.as_player("function slf:admin/reset_player"); S.cmd(f"clear {S.player}")
+
+    def test_armour_can_give_health(self):
+        S.as_player("function slf:admin/reset_player"); S.cmd(f"clear {S.player}"); S.wait_cycle(); bare = S.attribute("max_health")
+        self.held("belt_lacedaemon"); S.cmd(f"item replace entity {S.player} armor.legs from entity {S.player} weapon.mainhand"); S.cmd(f"clear {S.player} minecraft:air"); S.wait_ticks(3)
+        self.assertAlmostEqual(S.attribute("max_health"), bare + gen_armor_items.ARMOR["belt_lacedaemon"]["health"], places=3); S.cmd(f"clear {S.player}")
 
     def test_mud_slows(self):
         """The three mud weapons (enchantment slf:mire): Slowness for 3 seconds, but not for a boss."""

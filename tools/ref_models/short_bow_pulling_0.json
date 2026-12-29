@@ -1,0 +1,26 @@
+{
+ "name": "short_bow_pulling_0",
+ "source": "A starting weapon; no art of it exists. The project's own design: a short wooden bow with leather round the grip, an arrow on the string.",
+ "pose": "bow",
+ "first": 0.62,
+ "grip": [0, 20],
+ "palettes": {"iron": "@iron", "wood": "@wood", "dark": "@blacksteel", "wrap": "@leather", "string": ["#5f5b50", "#8f8a7b", "#b9b4a4", "#d8d4c6", "#f1eee4"], "feather": ["#4a4f63", "#7d859c", "#aab2c4", "#d0d6e0", "#f2f5f8"]},
+ "parts": [
+  {"name": "string_up", "pal": "string", "poly": [[6.68, 2.26], [8.68, 20.07], [9.72, 19.95], [7.72, 2.14]], "depth": {"type": "flat", "d": 0.5}, "paint": "shade", "base": 0.6, "thin": 0.3, "light": 0.2},
+  {"name": "string_low", "pal": "string", "poly": [[7.72, 37.86], [9.72, 20.05], [8.68, 19.93], [6.68, 37.74]], "depth": {"type": "flat", "d": 0.5}, "paint": "shade", "base": 0.6, "thin": 0.3, "light": 0.2},
+  {"name": "limbs", "pal": "wood", "poly": [[6.41, 1.34], [5.03, 2.99], [3.75, 4.67], [2.58, 6.36], [1.54, 8.06], [0.62, 9.78], [-0.16, 11.52], [-0.79, 13.29], [-1.25, 15.1], [-1.49, 16.87], [-1.49, 23.13], [-1.25, 24.9], [-0.79, 26.71], [-0.16, 28.48], [0.62, 30.22], [1.54, 31.94], [2.58, 33.64], [3.75, 35.33], [5.03, 37.01], [6.41, 38.66], [7.59, 37.74], [6.37, 36.02], [5.27, 34.31], [4.3, 32.62], [3.46, 30.95], [2.76, 29.29], [2.2, 27.65], [1.79, 26.04], [1.55, 24.48], [1.49, 22.87], [1.49, 17.13], [1.55, 15.52], [1.79, 13.96], [2.2, 12.35], [2.76, 10.71], [3.46, 9.05], [4.3, 7.38], [5.27, 5.69], [6.37, 3.98], [7.59, 2.26]], "depth": {"type": "bevel", "lo": 0.75, "hi": 1.5, "width": 1}, "paint": "shade", "base": 0.62, "light": 0.6},
+  {"name": "shaft", "pal": "wood", "poly": [[-15.8, 19.5], [9.8, 19.5], [9.8, 20.5], [-15.8, 20.5]], "depth": {"type": "flat", "d": 1}, "paint": "shade", "base": 0.8, "light": 0.2},
+  {"name": "head", "pal": "iron", "poly": [[-19.3, 19.6], [-16.4, 18.4], [-15.2, 18.4], [-15.2, 21.6], [-16.4, 21.6], [-19.3, 20.4]], "depth": {"type": "flat", "d": 1.25}, "paint": "shade", "base": 0.75, "thin": 0.3},
+  {"name": "fletch", "pal": "feather", "poly": [[4.2, 19.5], [5.2, 18.4], [8.6, 18.4], [8.6, 19.5]], "depth": {"type": "flat", "d": 0.75}, "paint": "shade", "base": 0.7},
+  {"name": "fletch_low", "pal": "feather", "poly": [[4.2, 20.5], [5.2, 21.6], [8.6, 21.6], [8.6, 20.5]], "depth": {"type": "flat", "d": 0.75}, "paint": "shade", "base": 0.55},
+  {"name": "grip", "pal": "wrap", "poly": [[-1.5, 16], [1.5, 16], [1.5, 24], [-1.5, 24]], "depth": {"type": "flat", "d": 1.75}, "paint": "shade", "base": 0.6},
+  {"name": "nock_up", "pal": "dark", "poly": [[5.8, 0.8], [8.4, 0.8], [8.4, 3.0], [5.8, 3.0]], "depth": {"type": "flat", "d": 1.5}, "paint": "shade", "base": 0.5},
+  {"name": "nock_low", "pal": "dark", "poly": [[5.8, 37.0], [8.4, 37.0], [8.4, 39.2], [5.8, 39.2]], "depth": {"type": "flat", "d": 1.5}, "paint": "shade", "base": 0.5}
+ ],
+ "patterns": [
+  {"type": "wrap", "on": ["grip"], "pal": "wrap", "every": 2, "slant": 0.5}
+ ],
+ "strokes": [
+  
+ ]
+}

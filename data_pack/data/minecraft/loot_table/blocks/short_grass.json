@@ -65,16 +65,42 @@
                 "minecraft:item_model": "slf:wild_herb",
                 "minecraft:item_name": {
                   "text": "Wild Herb",
-                  "color": "green",
+                  "color": "#E4E8F0",
                   "italic": false
                 },
                 "minecraft:lore": [
                   {
-                    "text": "A medicinal herb from the grass outside Firstia.",
-                    "color": "gray",
-                    "italic": true
+                    "text": "",
+                    "font": "slf:rarity",
+                    "color": "white",
+                    "italic": false
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Information:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "A medicinal herb from the grass",
+                    "color": "#AAAAAA",
+                    "italic": false
+                  },
+                  {
+                    "text": "outside Firstia.",
+                    "color": "#AAAAAA",
+                    "italic": false
                   }
-                ]
+                ],
+                "minecraft:tooltip_style": "slf:common",
+                "minecraft:custom_data": {
+                  "slf": {
+                    "item": "wild_herb",
+                    "rarity": "common"
+                  }
+                }
               }
             }
           ]
