@@ -38,6 +38,8 @@ all vanilla — no mods — and built from the project's [design document](DESIG
 
 ## Installation
 
+**Just want to play?** [ALPHA.md](ALPHA.md) is the guide to Alpha 1: how to start the world, and the road from Firstia to Thirdrema.
+
 The packs are for **Minecraft Java 26.2** only (they do not load on 1.21.x). Both main packs must be active together.
 
 | Pack | Copy this folder | To |
