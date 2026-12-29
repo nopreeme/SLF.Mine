@@ -82,4 +82,7 @@ and the marks (`slf:area/set/firstia`, `slf:area/set/secondil`, `slf:area/set/th
 - The gorge under the bridge runs from the mountains to the sea, so the bridge is the only way to walk to Secondil. A ladder south of the bridge leads whoever falls back up on
   the forest's side. The Ravenous Snake waits on a round of bare dirt before the bridge, as in the series
   (`SNAKE` in `wilds.py` is how wide it is) and lets nobody across who has not beaten it: `slf:mob/boss/ravenous_snake/lair/set` and `set_gate` mark both.
+- `places.py` is what the pack is told about a finished world, in a build and in `repack` alike: the inns where one rests (`slf:town/inn/set`), and the white room for newcomers,
+  21 x 21 and 9 high, deep under Firstia's well. The room's spot is `spot.start` in the storage `slf:world`, one stands at 0.5 -40 0.5.
+- Lanterns stand along the forest road (`LAMPS` in `wilds.py`: how far apart).
 - Not done yet: everything beyond Thirdrema.

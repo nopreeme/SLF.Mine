@@ -13,6 +13,19 @@ CAMPS = [(-438, 172), (-776, 250)]                             # a traveller's f
 LAIRS = [(-640, 330), (-310, -30), (-930, 60)]                 # the goblins' huts, away from it
 SPRING = (-352, 96); SNAKE, DIRT = 24, 18                                # the snake's clearing, and the round of bare dirt in it (radius)
 
+LAMPS = 26                                                     # blocks between two lanterns along the forest road
+
+
+def lamps(land):
+    """Lantern posts along the forest road, now on this side of it, now on that: (x, z, dx, dz towards the road). None in the towns, in the snake's clearing, on the bridge or before a sign."""
+    if hasattr(land, "lamps"): return land.lamps
+    P = np.array(land.roads["Forest road"], float); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; (sx, sz), b = spots(land); s = land.places["secondil"]; out = []
+    for i, q in enumerate(np.arange(0, d[-1], LAMPS)):
+        x, z = np.interp(q, d, P[:, 0]), np.interp(q, d, P[:, 1]); a, e = np.interp(q + 2, d, P[:, 0]) - np.interp(q - 2, d, P[:, 0]), np.interp(q + 2, d, P[:, 1]) - np.interp(q - 2, d, P[:, 1]); n = np.hypot(a, e) or 1; k = 1 if i % 2 else -1; nx, nz = -e / n * k, a / n * k; X, Z = round(x + 5 * nx), round(z + 5 * nz); far = lambda u, v, r: np.hypot(X - u, Z - v) > r
+        if X > -124 or not far(sx, sz, SNAKE + 6) or abs(X - b[0]) < 44 or not far(*s, 130) or not all(far(u, v, 8) for u, v, *_ in SIGNS) or not all(far(u, v, 14) for u, v in CAMPS) or not far(*SPRING, 14): continue
+        out.append((X, Z, *((-int(np.sign(nx)), 0) if abs(nx) > abs(nz) else (0, -int(np.sign(nz))))))
+    land.lamps = out; return out
+
 
 def spots(land): b = land.places["bridge"]; return (b[0] + 44, b[1]), b
 
@@ -38,6 +51,8 @@ def ground(p):
     for x, z in CAMPS + LAIRS:
         if p.near(x, z, 30): q = hyp(x, z); p.free &= q > 11; p.paint(np.s_[:], q < 6, (("coarse_dirt", 60), ("dirt_path", 25), ("rooted_dirt", 15)), 85)
     if p.near(*SPRING, 30): p.free &= hyp(*SPRING) > 10
+    for x, z, *_ in lamps(p.land):
+        if p.near(x, z, 6): p.free &= np.hypot(p.gx - x, p.gz - z) > 2.5
     if p.near(b[0], b[1], 60): p.free &= ~((np.abs(p.gz - b[1]) < 9) & (np.abs(p.gx - b[0]) < 48))
 
 
@@ -48,6 +63,8 @@ def build(p):
     if p.near(sx, sz, -44): p.marks["snake"] = (sx, 91, sz, 90)
     for x, z, way, words in SIGNS:
         if p.near(x, z, -3): sign(p, x, z, way, words)
+    for x, z, a, e in lamps(land):
+        if p.near(x, z, -3): y = y0(x, z); c.set(x, y - 1, z, "cobblestone"); c.set(x, y, z, "cobblestone_wall"); c.fill(x, y + 1, z, x, y + 3, z, "spruce_fence"); c.set(x + a, y + 3, z + e, "spruce_fence"); c.set(x + a, y + 2, z + e, "lantern[hanging=true]")
     for i, (x, z) in enumerate(CAMPS):
         if p.near(x, z, -16): camp(Frame(c, x, y0(x, z), z, i), r)
     for i, (x, z) in enumerate(LAIRS):

@@ -173,6 +173,26 @@ class TestSecondil(unittest.TestCase):
 
 
 @unittest.skipIf(np is None, "needs numpy and Pillow")
+@unittest.skipIf(np is None, "needs numpy")
+class Places(unittest.TestCase):
+    def test_one_can_rest_in_every_town(self):
+        """The marks stand on the floor of a room, with a roof over them, and reach the inn's own beds but hardly the street."""
+        from world import places
+        at = places.inns(); self.assertTrue(all(at.values())); self.assertEqual({t: len(v) for t, v in at.items()}, dict(firstia=2, secondil=2, thirdrema=4, rabituza=2)); land_ = L.Land()
+        for t, m in (("firstia", F), ("secondil", D)):
+            x0, z0, x1, z1 = m.BOX; p = build.Piece(land_, (x0 // 16 * 16 - 16, z0 // 16 * 16 - 16, x1 // 16 * 16 + 32, z1 // 16 * 16 + 32)); p.make()
+            for x, y, z in at[t]: self.assertRegex(p.c.get(x, y - 1, z), "planks|stone|slab|cobble", (t, x, z)); self.assertTrue(any("planks" in p.c.get(x, y + h, z) or "_log" in p.c.get(x, y + h, z) for h in range(2, 6)), (t, x, z))
+
+    def test_the_white_room_is_deep_in_the_rock(self):
+        from world import places
+        x, y, z = places.START; self.assertLess(y + places.HIGH, 40); self.assertGreater(y, -62); self.assertLess(places.HALF, 16); self.assertGreater(L.TOWN + 1 - y, 80 + 8 + 8, "Firstia's banner would show in it")
+
+    def test_lanterns_stand_beside_the_forest_road(self):
+        land_ = L.Land(); posts = wilds.lamps(land_); self.assertGreater(len(posts), 24); road = np.array(land_.roads["Forest road"], float)
+        a, b = road[:-1], road[1:]; ab = b - a; ab[(ab == 0).all(1)] = 1e-9
+        for x, z, dx, dz in posts: q = np.array((x, z), float); s = np.clip(((q - a) * ab).sum(1) / (ab * ab).sum(1), 0, 1)[:, None]; d = np.hypot(*(a + s * ab - q).T).min(); self.assertTrue(3.5 < d < 7, (x, z, d)); self.assertEqual(abs(dx) + abs(dz), 1)
+
+
 class Packing(unittest.TestCase):
     def test_the_whole_pack_goes_into_the_world(self):
         """Players' own things stay out of the zip, but the pack has folders called stats too."""
