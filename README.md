@@ -11,7 +11,7 @@ all vanilla — no mods — and built from the project's [design document](DESIG
 - **Classes** that evolve: 8 starting classes and 43 jobs from the series, with an evolution menu
 - **Skills learned through play**: focus one, then earn it by attacking, sprinting, jumping or taking hits
 - **9 stats**, levels 1–99, and levels 100–150 after the **Altar of Awakening**
-- **Monsters** with levels and their own drops: Goblin, Redcap Goblin, Orc, Mud Frog, Ground Sheep, Quad Beetle, Empire Bees and their Queen, General Dullahan, Crystal Scorpions, Vorpal Bunny
+- **Monsters** with levels and their own drops: Goblin, Redcap Goblin, Orc, Mud Frog, Ground Sheep, Quad Beetle, Empire Bees and their Queen, General Dullahan, Crystal Scorpions, the Golden Scorpion, Vorpal Bunny
 - **Two area bosses** with 3D bodies (the Ravenous Snake, the Mud Digger)
 - **The Seven Colossi**: four are in the pack with boss bars (Wethermon, Lycagon, Ctarnidd, Siegwurm); three are
   planned
@@ -299,6 +299,7 @@ creature types). Each shows its level in its name.
 | **Empire Bee Queen** | One swarm in ten | 33–36 | Empire Bee Queen Stinger, 1–2 Empire Bee Stingers, 8–12 Mahni Purses |
 | **General Dullahan** | Rare: 1 in 30 zombies of the badlands at night, under the open sky (and of the biome `slf:canyon`, the Canyon of the Ancient Souls, once the map has it); one at a time, gone at dawn | 42–48 | General Dullahan's Decapitator 50%, 12–20 Mahni Purses |
 | **Crystal Scorpion** | Ice spikes (and the biome `slf:crystal_nest_cliff` once the map has it): 1 in 5 zombies makes way for two or three, lying hidden | 101–110 | Crystal Scorpion's Carapace 50%, Crystal Leg 50%, Crystal Claw 40%, Crystal Pincer 35%, Crystal Scorpion's Stinger 8%, 6–10 Mahni Purses |
+| **Golden Scorpion** | Rare: 1 in 30 zombies of the ice spikes (and of `slf:crystal_nest_cliff` once the map has it) at night, under the open sky; one at a time, gone at dawn | 115–120 | Gleaming Crystal Stinger (cut it off, or 25%), Reaping Crystal Claw 60%, Darkening Crystal Shell 60%, Whipping Crystal Tail 50%, Crystal Lifecore 20%, 20–30 Mahni Purses |
 
 - **Goblin** — small and quick: big ragged ears, red eyes, a tunic, bandaged feet and a stone axe. It walks, winds up, chops and falls over in one smooth movement
 - **Orc** — big and slow, hits hard: a brown pig-headed brute with tusks, a wooden club and a tattered loincloth. Orcs roam the Rampant Forest, each leading two goblins
@@ -324,6 +325,10 @@ creature types). Each shows its level in its name.
 - **Crystal Scorpion** — a giant of white crystal without eyes. Folded up it looks like a heap of crystal, with no name over it; only now and then it glints. Come
   within 6 blocks, or hit it, and it springs up with all the others within 16 blocks. From afar it raises its claws and charges 16 blocks straight ahead (attack + 6). From near it
   draws back its sting: a ring shows where it will land (attack + 12). Then the sting is stuck in the ground for 1.5 seconds, and its armour doesn't count: strike
+- **Golden Scorpion** — the rare hunter of its own kind: bigger, faster and with a thinner shell, and it glows in the dark. It charges further than a Crystal Scorpion and sprays
+  **poison**: one shot at your feet from afar (attack + 6), a wide spray from near. A green ring shows where; whoever is hit is poisoned and loses 5% of the durability of every
+  piece of armour. Below half its health it lifts its claws and **drinks the moonlight**, 8 health every half second: any blow ends that for 20 seconds. **Cut off its stinger**: 60 damage
+  while it is stuck in the ground (all its stings count together), and it drops at once. Then it can neither sting nor spray
 
 Like vanilla mobs, they all flash red when hurt, 3D heads and bodies included; so do the Ravenous Snake and the Mud
 Digger below.
@@ -640,7 +645,7 @@ The **Wanderer** is hard mode — the path Sunraku chose — and cannot be undon
 
 **[ITEMS.md](ITEMS.md)** lists every item with its icon, stats, description, where it comes from (drop
 chances, quest rewards, shop prices) and its give command. It is generated from the packs, so it is always current.
-It also marks the 34 items that nothing in survival gives yet.
+It also marks the 28 items that nothing in survival gives yet.
 
 Every weapon has a 3D model in the hand and a drawn icon in the inventory, and one of six **rarities**, which gives its tooltip a
 frame, a badge and a name colour. Under the badge it says **damage**, **speed** and **durability**, then what the weapon does besides
@@ -720,7 +725,7 @@ get the new bodies by themselves.
 ```
 /function slf:mob/<mob>/spawn          goblin, red_hat_goblin (Redcap), orc, mud_frog, ground_sheep, quad_beetle,
                                        empire_bee_worker, empire_bee_hunter, empire_bee_queen, general_dullahan, crystal_scorpion,
-                                       vorpal_bunny
+                                       golden_scorpion, vorpal_bunny
 /function slf:mob/boss/<boss>/spawn    ravenous_snake, mud_digger, lycagon, ctarnidd,
                                        siegwurm, wethermon
 /function slf:give/<item>              any item (tab completion lists them)
@@ -853,7 +858,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_test_commands.py` | Give commands, kits, class setups and the test menu |
 | `tools/gen_item_docs.py` | `ITEMS.md` |
 | `tools/gen_mob_models.py` | Mob bodies and heads, and the newer item icons |
-| `tools/gen_mob_anim.py` | Smooth mob movement (`mob/rig`), from the `"rig"` part of a mob's file in `tools/ref_models`. Goblins, Redcaps, orcs, Ground Sheep, Quad Beetles, Empire Bees, General Dullahan, Crystal Scorpions, the Mud Digger, the Ravenous Snake, Lycagon, Wethermon, Ctarnidd and Siegwurm |
+| `tools/gen_mob_anim.py` | Smooth mob movement (`mob/rig`), from the `"rig"` part of a mob's file in `tools/ref_models`. Goblins, Redcaps, orcs, Ground Sheep, Quad Beetles, Empire Bees, General Dullahan, Crystal Scorpions, the Golden Scorpion, the Mud Digger, the Ravenous Snake, Lycagon, Wethermon, Ctarnidd and Siegwurm |
 | `tools/gen_effects.py` | Attack effects (`slf:fx/*`): warning rings, cracks, shock waves, splashes, poison pools, lightning, wind, claws |
 | `tools/gen_weapons.py` | The weapons from `tools/weapons.json`: rarity, damage, speed, wear and text (`slf:give/*`, drops), and the rarity frames |
 | `tools/gen_armor_items.py`, `tools/gen_items.py` | The armour from `tools/armor.json`, and everything else from `tools/items.json`: numbers, text and tooltip (`slf:give/*`, drops) |

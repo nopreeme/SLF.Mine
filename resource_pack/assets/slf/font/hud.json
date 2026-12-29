@@ -250,6 +250,24 @@
     },
     {
       "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_stinger_off.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue11a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_moonlight.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue11b"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "slf:font/hud/icon_star.png",
       "height": 9,
       "ascent": 8,

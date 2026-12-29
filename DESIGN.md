@@ -190,7 +190,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   Zanbaralia (the last from Lycagon's Fang); Rust Sabers from goblins. The Flamehair Fin (Arctus Regalecus) and the Mirror Bone (Atlanticus Lepnorca) are the series'
   own; Ctarnidd drops them, because it summons both monsters in its fight, until they exist themselves.
 - **Still only by command** (13 weapons). In the series they need: Togetsu a Quad Beetle Shell and Vorpal Choppers, forged by Vysache; Whalelore Togetsu, a Golden
-  Scorpion's stinger and a scale of Atlanticus Lepnorca; the Empire Bee Twin an Empire Bee Queen; and Bilac reforges General Dullahan's
+  Scorpion's stinger (the Gleaming Crystal Stinger, which now exists) and a scale of Atlanticus Lepnorca; the Empire Bee Twin an Empire Bee Queen; and Bilac reforges General Dullahan's
   Decapitator into the Flame General's; Gilta Brille Crystal Scorpions. The Crescent Blade waits for a shop in another town. Open: Wethermon's Blade, Antinomy and
   Caledfwlch.
 - **The Slaughter Bringer becomes a sword**, the black one-handed magic sword of the series; what we have now is a polearm. Decided, not built: new work on
@@ -223,6 +223,10 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   attack from ambush, in swarms, with charges, claws and sting; they drop Carapace, Pincer, Leg and Claw, and more rarely the Stinger. Ours: the numbers, how they look hidden, and that
   the sting gets stuck in the ground. Until the map has the cliff they live on the ice spikes (`tags/worldgen/biome/crystal_mobs`); a biome called `slf:crystal_nest_cliff` gets them by
   itself. Gilta Brille, which is made from these pieces, waits for the owner's reference library.
+- **The Golden Scorpion** is the rare one among them. Known from the series: a night hunter of its own kind, bigger, faster and smarter, with a weaker shell; it sprays an erosive
+  poison, focused or wide; it heals in the moonlight on a high place, standing still, until it is attacked; Sunraku cuts off its stinger; its five drops. Ours: the numbers, the 60
+  damage for the stinger, that the poison wears down armour, and that it heals wherever it sees the sky. Not made: that Crystal Scorpions fight it, and that its claws break off too.
+  It took over the old placeholder of the Gleaming Crystal Stinger. It lives where they do (`crystal_mobs`), at night.
 - **The Solo Killer's Trophy** is won once per player. "Alone" means nobody else hit the Mud Digger and it hit nobody else;
   bystanders don't count. The title stands before the player's name.
 

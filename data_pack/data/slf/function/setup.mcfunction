@@ -183,5 +183,9 @@ scoreboard objectives add slf.brood dummy
 scoreboard objectives add slf.ride dummy
 # Which special attack a Crystal Scorpion is in (mob/crystal_scorpion/tick)
 scoreboard objectives add slf.scorp dummy
+# A Golden Scorpion: what its stuck stinger can still take, its health a tick ago, ticks until it may heal again
+scoreboard objectives add slf.gold dummy
+scoreboard objectives add slf.gold_hp dummy
+scoreboard objectives add slf.moon dummy
 
 tellraw @a[gamemode=creative] {"text":"[SLF] Shangri-La Frontier pack loaded.","color":"gold"}

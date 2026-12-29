@@ -1468,6 +1468,55 @@ class CrystalScorpion(Base):
             S.cmd("tp @e[tag=slf.test] ~ -400 ~"); S.cmd("kill @e[tag=slf.test]")
         else: self.fail("no scorpions on the ice spikes")
 
+class GoldenScorpion(Base):
+    """The rare night hunter: poison that eats armour, a rest in the moonlight that a blow ends, and a stinger that can be cut off."""
+    IT = "@e[tag=slf.golden_scorpion,limit=1]"; tearDown, life, has, ready_player, armour = GroundSheep.tearDown, GroundSheep.life, GroundSheep.has, CrystalScorpion.ready_player, CrystalScorpion.armour
+
+    def spawn(self, away=7):
+        S.cmd(f"gamemode creative {S.player}"); S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24); S.platform(); S.as_player("tp @s ~ ~ ~ 0 0"); S.cmd(f"effect clear {S.player}"); S.cmd("scoreboard players set #spawn_lv slf.mob_level 115")
+        S.as_player(f"execute positioned ~ ~ ~{away} run function slf:mob/golden_scorpion/spawn"); S.cmd(f"tag {self.IT} remove slf.night_mob"); S.wait_ticks(2)
+
+    def start(self, at, *tags):
+        S.cmd(f"data merge entity {self.IT} {{NoAI:1b}}")
+        for t in tags: S.cmd(f"tag {self.IT} add {t}")
+        S.cmd(f"scoreboard players set {self.IT} slf.scorp {at}")
+
+    def test_stats_and_body(self):
+        self.spawn(); self.assertIn("Golden Scorpion Lv.115", S.cmd(f"data get entity {self.IT} CustomName"))
+        for stat, n in (("max_health", 430.0), ("attack_damage", 23.0), ("armor", 12.0)): self.assertIn(f"is {n}", S.cmd(f"attribute {self.IT} minecraft:{stat} base get"))
+        self.assertIn("Count: 7", S.as_player("execute if entity @e[type=minecraft:item_display,predicate=slf:has_vehicle,tag=!slf.boss,tag=!slf.npc_part,distance=..24]"))
+
+    def test_the_poison_hits_who_stays_and_eats_armour(self):
+        for tags, leave in ((("slf.gs_spray",), False), (("slf.gs_spray", "slf.gs_wide"), False), (("slf.gs_spray",), True)):
+            self.spawn(5 if len(tags) > 1 else 7); before = self.ready_player(); S.cmd(f"item replace entity {S.player} armor.chest with minecraft:leather_chestplate"); self.addCleanup(S.cmd, f"item replace entity {S.player} armor.chest with air"); self.start(200, *tags)
+            if leave: self.assertTrue(self.wait_for(lambda: self.has("tag=slf.fx_acid_shot_warn"), 3)); S.as_player("tp @s ~-6 ~ ~")
+            self.assertTrue(self.wait_for(lambda: self.has("tag=slf.fx_acid_wide" if len(tags) > 1 else "tag=slf.fx_acid_shot"), 4)); S.wait_ticks(2); lost = before - self.life(S.player); worn = S.cmd(f"data get entity {S.player} equipment.chest"); S.cmd(f"gamemode creative {S.player}")
+            self.assertLess(lost, 1, "it hit someone who had left") if leave else self.assertGreaterEqual(lost, 15, tags); self.assertEqual("minecraft:damage" in worn, not leave, worn)
+            self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.gs_spray"), 4)); self.assertNotIn("1b", S.cmd(f"data get entity {self.IT} NoAI"))
+
+    def test_the_stinger_can_be_cut_off(self):
+        """Only blows while it is stuck count; then it is gone for good: no part, no poison, and it isn't dropped twice."""
+        self.spawn(3.4); S.cmd("kill @e[type=item]"); S.cmd(f"damage {self.IT} 80 minecraft:generic"); self.start(100, "slf.cs_stab"); self.assertTrue(self.wait_for(lambda: self.armour() == 0, 4)); S.cmd(f"damage {self.IT} 40 minecraft:generic"); S.wait_ticks(3)
+        self.assertFalse(self.has("tag=slf.gs_broken"), "it broke too early"); S.wait_ticks(8); S.cmd(f"damage {self.IT} 40 minecraft:generic"); self.assertTrue(self.wait_for(lambda: self.has("tag=slf.gs_broken"), 2)); S.wait_ticks(2)
+        self.assertFalse(self.has("tag=slf.bone_sting,predicate=slf:has_vehicle")); self.assertIn("gleaming_crystal_stinger", S.cmd("execute as @e[type=item] run data get entity @s Item")); self.assertEqual(self.armour(), 12); self.assertIn("broken", S.cmd(f"data get entity {self.IT} DeathLootTable"))
+
+    def test_it_heals_in_the_moonlight_until_someone_hits_it(self):
+        S.cmd("time set 18000"); self.addCleanup(S.cmd, "time set 1000"); hp = lambda: float(re.search(r"([\d.]+)f", S.cmd(f"data get entity {self.IT} Health"))[1])
+        self.spawn(); S.cmd(f"data modify entity {self.IT} Health set value 300f"); S.cmd(f"scoreboard players set {self.IT} slf.scorp 0"); S.wait_ticks(4); self.assertFalse(self.has("tag=slf.gs_bask"), "it is hardly hurt")
+        S.cmd(f"data modify entity {self.IT} Health set value 100f"); S.cmd(f"scoreboard players set {self.IT} slf.scorp 0"); self.assertTrue(self.wait_for(lambda: self.has("tag=slf.gs_bask"), 3)); S.wait_ticks(44); self.assertGreater(hp(), 125)
+        S.cmd(f"damage {self.IT} 1 minecraft:generic"); self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.gs_bask"), 2)); now = hp(); S.cmd(f"scoreboard players set {self.IT} slf.scorp 0"); S.wait_ticks(20); self.assertLessEqual(hp(), now, "it heals again at once")
+        S.cmd("time set 6000"); S.cmd(f"scoreboard players set {self.IT} slf.moon 0"); S.cmd(f"scoreboard players set {self.IT} slf.scorp 0"); S.wait_ticks(4); self.assertFalse(self.has("tag=slf.gs_bask"), "there is no moon by day")
+
+    def test_where_it_comes_from(self):
+        """On the ice spikes at night under the open sky, one at a time, gone at dawn; what it leaves behind."""
+        self.spawn(); S.cmd("kill @e[tag=slf.mob]"); S.wait_ticks(24); S.as_player("fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:ice_spikes"); S.cmd("scoreboard players set #golden slf.tmp 1"); S.cmd("time set 18000")
+        for c in ("scoreboard players reset #golden slf.tmp", "time set 1000"): self.addCleanup(S.cmd, c)
+        self.addCleanup(S.as_player, "fillbiome ~-8 190 ~-8 ~8 210 ~8 minecraft:plains")
+        for n in range(2): S.as_player('summon minecraft:zombie ~-1 ~ ~1 {Silent:1b,IsBaby:0b,Tags:["slf.test"]}'); S.wait_ticks(24); self.assertIn("Count: 1", S.cmd("execute if entity @e[tag=slf.golden_scorpion]")); S.cmd("tp @e[tag=slf.test] ~ -400 ~"); S.cmd("kill @e[tag=slf.test]")
+        S.wait_ticks(24); S.cmd("time set 1000"); self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.golden_scorpion"), 6), "it stays by day")
+        S.cmd("kill @e[type=item]"); self.spawn()
+        for t in ("golden_scorpion_drops", "golden_scorpion_broken_drops"): self.assertNotRegex(S.as_player(f"loot spawn ~ ~ ~3 kill {self.IT}" if t == "golden_scorpion_drops" else f"loot spawn ~ ~ ~3 loot slf:golden_scorpion_stinger"), "(?i)unknown|error|incorrect")
+
 class RavenousSnake(Base):
     """The Rampant Forest area boss: an invisible ravager hitbox with a 3D head and a body chain that follows it."""
     SNAKE = "@e[tag=slf.snake,limit=1]"
@@ -2266,7 +2315,7 @@ class TestWorld(Base):
         S.cmd(f"tp {S.player} {x}.5 {Y} {z}.5 0 0"); S.wait_ticks(20); S.as_player("function slf:test/world/build")
         done = lambda: S.score("slf.timer", "#palace_want") == 0             # (the palace is out of sight from here)
         self.assertTrue(self.wait_for(done, 90), "never finished"); self.assertEqual(self.count("tag=slf.world,tag=!slf.world_new"), 1); self.assertIn("No force loaded", S.cmd("forceload query"))
-        want = dict(goblin=3, red_hat_goblin=1, orc=1, vorpal_bunny=2, mud_frog=1, ground_sheep=1, quad_beetle=1, empire_bee_worker=1, empire_bee_hunter=1, empire_bee_queen=1, general_dullahan=1, crystal_scorpion=1)                     # (the Orc brings two goblins)
+        want = dict(goblin=3, red_hat_goblin=1, orc=1, vorpal_bunny=2, mud_frog=1, ground_sheep=1, quad_beetle=1, empire_bee_worker=1, empire_bee_hunter=1, empire_bee_queen=1, general_dullahan=1, crystal_scorpion=1, golden_scorpion=1)                     # (the Orc brings two goblins)
         self.assertEqual({k: self.count(f"tag=slf.showcase_mob,tag=slf.{k}") for k in want}, want); self.assertEqual({k: self.count(f"tag=slf.showcase_mob,type=minecraft:{k}") for _, k in W.show.TIER_MOBS} | {"zombie": 1}, {k: 1 for _, k in W.show.TIER_MOBS})
         S.as_player("function slf:test/world/build"); self.assertEqual(self.count("tag=slf.world"), 1, "a second one on top of the first")
         for a, b, (dx, dy, dz, yaw) in W.TOUR:                    # room to stand, and a floor within a block or two

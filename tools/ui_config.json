@@ -76,7 +76,9 @@
         "parts": ["Mud! Find solid ground"],
         "reserve": "Mud! Find solid ground"
       },
-      "ducked": {"_about": "General Dullahan's blade went over the player's head", "icon": "none", "color": "#C89BFF", "parts": ["Ducked!"], "reserve": "Ducked!"}
+      "ducked": {"_about": "General Dullahan's blade went over the player's head", "icon": "none", "color": "#C89BFF", "parts": ["Ducked!"], "reserve": "Ducked!"},
+      "stinger_off": {"_about": "A Golden Scorpion's stinger was cut off", "icon": "none", "color": "#FFD24A", "parts": ["The stinger breaks off!"], "reserve": "The stinger breaks off!"},
+      "moonlight": {"_about": "A Golden Scorpion heals in the moonlight", "icon": "none", "color": "#FFD24A", "parts": ["It drinks the moonlight. Hit it!"], "reserve": "It drinks the moonlight. Hit it!"}
     }
   },
 
