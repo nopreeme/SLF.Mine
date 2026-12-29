@@ -247,3 +247,6 @@ attribute @s minecraft:luck base set 0
 
 tellraw @s {"text":"[SLF] Player state reset.","color":"gray"}
 function slf:marsh/free
+scoreboard players reset @s slf.holy
+scoreboard players reset @s slf.hex
+attribute @s minecraft:max_health modifier remove slf:hex

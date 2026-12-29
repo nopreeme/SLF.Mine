@@ -32,15 +32,13 @@ class TestTestWorld(unittest.TestCase):
     def test_everything_is_in_it(self):
         self.assertEqual({b for b, *_ in W.STREET}, set(gen_buildings.BUILDINGS))
         for b in gen_blocks.BLOCKS: self.assertEqual(self.here.count(f"slf:block/set/{b}\n"), 9, b)
-        worn = [spec for parts in W.armour().values() for _, spec in parts]; self.assertTrue(all(W.armour().values()), "an empty stand")
-        for spec in worn: self.assertIn(f"with {spec}\n", self.here)
-        for slots in W.armour().values(): self.assertEqual(len(slots), len({s for s, _ in slots}), "two pieces for one slot")
+        for slots in W.show.armour().values(): self.assertEqual(len(slots), len({s for s, _ in slots}), "two pieces for one slot")
         self.assertIn("function slf:test/showcase/here\n", self.here); self.assertIn("slf:build/palace/at", self.files[W.OUT / "start.mcfunction"])
 
     def test_nothing_stands_in_anything_else(self):
         g = ground(); half = gen_showcase.HALF
         for a, p in g.items():
-            self.assertGreater(p[1], half, f"{a} stands in the plaza"); self.assertLess(p[3], W.ARMOUR_Z - 2, f"{a} stands among the armour")
+            self.assertGreater(p[1], half, f"{a} stands in the plaza"); self.assertLess(p[3], W.WALL_Z - 2, f"{a} stands in the wall of blocks")
             for b, q in g.items():
                 if a < b: self.assertFalse(p[0] <= q[2] and q[0] <= p[2] and p[1] <= q[3] and q[1] <= p[3], f"{a} and {b} overlap")
         gen_palace.plan(); self.assertLess(W.PALACE - gen_palace.LO[2] + 1, -half, "the palace's ground reaches the plaza")

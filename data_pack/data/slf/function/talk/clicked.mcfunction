@@ -4,26 +4,26 @@ tag @e[tag=slf.talking] remove slf.talking
 scoreboard players operation #click slf.talk = @s slf.talk_click
 scoreboard players set @s slf.talk_click 6
 execute if score #click slf.talk matches 1.. run return 0
-execute if score @s slf.talk matches 188 run return 0
-execute if score @s slf.talk matches 191 run return 0
-execute if score @s slf.talk matches 194 run return 0
-execute if score @s slf.talk matches 195 run return 0
-execute if score @s slf.talk matches 197 run return 0
 execute if score @s slf.talk matches 199 run return 0
-execute if score @s slf.talk matches 201 run return 0
-execute if score @s slf.talk matches 203 run return 0
+execute if score @s slf.talk matches 202 run return 0
+execute if score @s slf.talk matches 205 run return 0
 execute if score @s slf.talk matches 206 run return 0
 execute if score @s slf.talk matches 208 run return 0
 execute if score @s slf.talk matches 210 run return 0
 execute if score @s slf.talk matches 212 run return 0
 execute if score @s slf.talk matches 214 run return 0
-execute if score @s slf.talk matches 216 run return 0
-execute if score @s slf.talk matches 218 run return 0
-execute if score @s slf.talk matches 220 run return 0
-execute if score @s slf.talk matches 222 run return 0
+execute if score @s slf.talk matches 217 run return 0
+execute if score @s slf.talk matches 219 run return 0
+execute if score @s slf.talk matches 221 run return 0
+execute if score @s slf.talk matches 223 run return 0
 execute if score @s slf.talk matches 225 run return 0
-execute if score @s slf.talk matches 226 run return 0
 execute if score @s slf.talk matches 227 run return 0
 execute if score @s slf.talk matches 229 run return 0
-execute if score @s slf.talk matches 230 run return 0
+execute if score @s slf.talk matches 231 run return 0
+execute if score @s slf.talk matches 233 run return 0
+execute if score @s slf.talk matches 236 run return 0
+execute if score @s slf.talk matches 237 run return 0
+execute if score @s slf.talk matches 238 run return 0
+execute if score @s slf.talk matches 240 run return 0
+execute if score @s slf.talk matches 241 run return 0
 function slf:talk/jump

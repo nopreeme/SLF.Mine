@@ -7,6 +7,7 @@ $execute on passengers if entity @s[tag=slf.mob_bone] run item modify entity @s 
 # The bosses: their parts follow them.
 $execute if entity @s[tag=slf.snake] run item modify entity @e[tag=slf.snake_part] contents slf:mob/$(modifier)
 $execute if entity @s[tag=slf.mud_digger] run item modify entity @e[tag=slf.digger_part] contents slf:mob/$(modifier)
+$execute if entity @s[tag=slf.humming_lich] run item modify entity @e[tag=slf.lich_part] contents slf:mob/$(modifier)
 $execute if entity @s[tag=slf.boss_lycagon] run item modify entity @e[tag=slf.lycagon_part] contents slf:mob/$(modifier)
 $execute if entity @s[tag=slf.boss_wethermon] run item modify entity @e[tag=slf.wethermon_part] contents slf:mob/$(modifier)
 $execute if entity @s[tag=slf.boss_ctarnidd] run item modify entity @e[tag=slf.ctarnidd_part] contents slf:mob/$(modifier)

@@ -11,8 +11,8 @@ all vanilla — no mods — and built from the project's [design document](DESIG
 - **Classes** that evolve: 8 starting classes and 43 jobs from the series, with an evolution menu
 - **Skills learned through play**: focus one, then earn it by attacking, sprinting, jumping or taking hits
 - **9 stats**, levels 1–99, and levels 100–150 after the **Altar of Awakening**
-- **Monsters** with levels and their own drops: Goblin, Redcap Goblin, Orc, Mud Frog, Ground Sheep, Quad Beetle, Empire Bees and their Queen, General Dullahan, Crystal Scorpions, Vorpal Bunny
-- **Two area bosses** with 3D bodies (the Ravenous Snake, the Mud Digger)
+- **Monsters** with levels and their own drops: Goblin, Redcap Goblin, Orc, Mud Frog, Ground Sheep, Quad Beetle, Empire Bees and their Queen, General Dullahan, Wyvern Zombies, Crystal Scorpions, the Golden Scorpion, Vorpal Bunny
+- **Three area bosses** with 3D bodies (the Ravenous Snake, the Mud Digger, the Humming Lich)
 - **The Seven Colossi**: four are in the pack with boss bars (Wethermon, Lycagon, Ctarnidd, Siegwurm); three are
   planned
 - **Quests and NPCs** for Firstia and Secondil, Garren's questline, and a quest log
@@ -294,11 +294,13 @@ creature types). Each shows its level in its name.
 | **Mud Frog** | Swamps: every frog | 14–18 | Mud Frog Skin 50% |
 | **Ground Sheep** | The Diremarsh's high, dry ground, day and night: they spawn in `slf:diremarsh`; in swamps one in three wild sheep | 14–20 | 1–3 White Wool, 1–2 Mutton, 1–2 Mahni Purses |
 | **Quad Beetle** | The Prismatic Forest Grotto: 1 in 5 zombies of lush caves and all hoglins of the biome `slf:grotto` give way to a Quad Beetle or a swarm of Empire Bees. A beetle comes where it has room and no other is within 24 blocks | 26–32 | Quad Beetle Shell 60%, Horn 40%, Mandible 40%, Elytron 40%, 3–5 Mahni Purses |
-| **Empire Bee Worker** | One in every swarm of Empire Bees (see the Quad Beetle) | 18–22 | Empire Bee Pollen Hair 50% |
+| **Empire Bee Worker** | One in every swarm of Empire Bees (see the Quad Beetle); a new swarm comes only where fewer than four bees are within 48 blocks | 18–22 | Empire Bee Pollen Hair 50% |
 | **Empire Bee Hunter** | Two or three in every swarm | 20–25 | Empire Bee Stinger 30%, Mandible 30%, Mahni Purse 30% |
 | **Empire Bee Queen** | One swarm in ten | 33–36 | Empire Bee Queen Stinger, 1–2 Empire Bee Stingers, 8–12 Mahni Purses |
 | **General Dullahan** | Rare: 1 in 30 zombies of the badlands at night, under the open sky (and of the biome `slf:canyon`, the Canyon of the Ancient Souls, once the map has it); one at a time, gone at dawn | 42–48 | General Dullahan's Decapitator 50%, 12–20 Mahni Purses |
+| **Wyvern Zombie** | 3 in 10 zombies of the badlands at night, under the open sky (and of `slf:canyon` once the map has it); gone at dawn | 40–46 | 2–5 bones, 2–4 Mahni Purses |
 | **Crystal Scorpion** | Ice spikes (and the biome `slf:crystal_nest_cliff` once the map has it): 1 in 5 zombies makes way for two or three, lying hidden | 101–110 | Crystal Scorpion's Carapace 50%, Crystal Leg 50%, Crystal Claw 40%, Crystal Pincer 35%, Crystal Scorpion's Stinger 8%, 6–10 Mahni Purses |
+| **Golden Scorpion** | Rare: 1 in 30 zombies of the ice spikes (and of `slf:crystal_nest_cliff` once the map has it) at night, under the open sky; one at a time, gone at dawn | 115–120 | Gleaming Crystal Stinger (cut it off, or 25%), Reaping Crystal Claw 60%, Darkening Crystal Shell 60%, Whipping Crystal Tail 50%, Crystal Lifecore 20%, 20–30 Mahni Purses |
 
 - **Goblin** — small and quick: big ragged ears, red eyes, a tunic, bandaged feet and a stone axe. It walks, winds up, chops and falls over in one smooth movement
 - **Orc** — big and slow, hits hard: a brown pig-headed brute with tusks, a wooden club and a tattered loincloth. Orcs roam the Rampant Forest, each leading two goblins
@@ -321,9 +323,16 @@ creature types). Each shows its level in its name.
 - **General Dullahan** — the headless knight on a headless horse, in violet mist. When the horse rears, a charge follows: 19 blocks straight ahead,
   with the blade at the height of a neck, for its attack + 10. **Duck (sneak) and it goes over your head.** Then the horse has to pull up, and for 1.5
   seconds its armour doesn't count. It is undead: healing potions hurt it, and Smite works
+- **Wyvern Zombie** — a small dragon of nothing but bones. When it crouches, a pounce follows: a ring shows where it lands, 22 ticks later. Whoever is still
+  in it takes its attack + 4 and the curse of the miasma (a quarter less health for 15 seconds; Holy Water keeps it off). At a third of its health it
+  **falls to a heap of bones** and stands up again after 4 seconds with 60% of its health, once. Smash the heap before that; a holy blow scatters it at once
 - **Crystal Scorpion** — a giant of white crystal without eyes. Folded up it looks like a heap of crystal, with no name over it; only now and then it glints. Come
   within 6 blocks, or hit it, and it springs up with all the others within 16 blocks. From afar it raises its claws and charges 16 blocks straight ahead (attack + 6). From near it
   draws back its sting: a ring shows where it will land (attack + 12). Then the sting is stuck in the ground for 1.5 seconds, and its armour doesn't count: strike
+- **Golden Scorpion** — the rare hunter of its own kind: bigger, faster and with a thinner shell, and it glows in the dark. It charges further than a Crystal Scorpion and sprays
+  **poison**: one shot at your feet from afar (attack + 6), a wide spray from near. A green ring shows where; whoever is hit is poisoned and loses 5% of the durability of every
+  piece of armour. Below half its health it lifts its claws and **drinks the moonlight**, 8 health every half second: any blow ends that for 20 seconds. **Cut off its stinger**: 60 damage
+  while it is stuck in the ground (all its stings count together), and it drops at once. Then it can neither sting nor spray
 
 Like vanilla mobs, they all flash red when hurt, 3D heads and bodies included; so do the Ravenous Snake and the Mud
 Digger below.
@@ -370,6 +379,23 @@ at anyone close, and while it is dug in little more than its dorsal fin shows ab
   the title **[Solo Killer]** before your name. Alone means that nobody else hit it and it hit nobody else
 
 ---
+
+### The Humming Lich — the Canyon of the Ancient Souls
+
+A skeleton with wild black hair in a ragged dark red robe, floating, with a staff of broken bones. It hums, and it can be heard long before it can be seen.
+
+- Level 50, 600 health, staff 12. Recommended: level 45, and something **holy**
+- **Only holy power hurts it.** Any other blow or arrow does a fifth of its damage; magic does all of it. Holy are: Priests, Clerics, Holy Knights and
+  Paladins, a weapon with Smite, the Holy Spear Caledfwlch, and whoever has drunk **Holy Water** (Lysa sells it, 40 Mahni): for 3 minutes your blows are holy
+- **The curse:** whatever its miasma touches has a quarter less health for 15 seconds, hits weaker and walks slower. The same holy powers (not the weapons)
+  keep it off, and Holy Water lifts it
+- **The Grudge:** rings under every player and in three more places; 18 ticks later miasma bursts out of them (9 damage). Keep moving
+- **The Song:** two seconds of singing in a ring of 7 blocks. Whoever is still inside at the end takes 8 damage and the curse
+- **At half its health it splits into seven.** Six more bodies rise, with a sword, a spear, an axe, a bow, a scythe and a hammer (60 health, 7 damage). They all
+  share one health: what one of them loses, the Lich loses too. When it sings they all sing, each in a ring of 3.6 blocks. The one with the bow stands still and
+  sends the Grudge after you. The original is the brighter one with the staff
+- It appears under the open sky in the badlands (and in the biome `slf:canyon` once the map has it) near players of level 35–65, 2% a minute
+- Reward: its level in EXP + 1,500. Drops 2–4 **Grudge Bone Shards** and 20–30 Mahni Purses
 
 ## The Seven Colossi
 
@@ -640,7 +666,7 @@ The **Wanderer** is hard mode — the path Sunraku chose — and cannot be undon
 
 **[ITEMS.md](ITEMS.md)** lists every item with its icon, stats, description, where it comes from (drop
 chances, quest rewards, shop prices) and its give command. It is generated from the packs, so it is always current.
-It also marks the 34 items that nothing in survival gives yet.
+It also marks the 28 items that nothing in survival gives yet.
 
 Every weapon has a 3D model in the hand and a drawn icon in the inventory, and one of six **rarities**, which gives its tooltip a
 frame, a badge and a name colour. Under the badge it says **damage**, **speed** and **durability**, then what the weapon does besides
@@ -660,7 +686,7 @@ protects better. A whole set of plain iron gives 15 armour; the Guardian's Great
 
 | Rarity | Armour |
 |---|---|
-| **Common** | Starting leather and chainmail, Beginner Leather Chestplate, Basic Armor Piece, Garren's Basic Iron |
+| **Common** | Starting leather and chainmail, Beginner Leather Chestplate, Basic Armor Piece, Garren's Basic Iron, Secondil Guard set |
 | **Uncommon** | Splitblade set (13 armour), Guard Issue Cloak, Red Hood |
 | **Rare** | Battlehorn Helm "4A" (+2 health), Guardian's Great set, Garren's Plated Vambraces |
 | **Epic** | Lacedaemon Helm and Girdle (+6 health) |
@@ -692,7 +718,8 @@ facing you:
 |---|---|
 | Firstia | `elder`, `alchemist`, `guard_captain`, `farmer` |
 | Secondil | `marrow`, `lysa`, `halvor`, `borric`, `bartender`, `garren`, `forgemaster` |
-| Any town (no quest, a few words when clicked, several looks each) | `townsman`, `townswoman`, `town_guard`, `merchant`, `adventurer`, `child` |
+| Any town (no quest, a few words when clicked, several looks each) | `townsman`, `townswoman`, `town_guard`, `secondil_guard`, `merchant`, `adventurer`, `child` |
+| Thirdrema (no quest) | `thirdrema_guard` (two looks, after the anime; stands to attention, so it doesn't turn to you) |
 | Rabituza (no quest yet) | `emul`, `vysache` (seated, needs 3 blocks of room), `bilac` (the smith, swings her mallet), `rabbit` (four looks) |
 
 Everyone has a body of their own and turns to whoever comes close. Worlds where they were placed as villagers
@@ -721,7 +748,7 @@ get the new bodies by themselves.
 ```
 /function slf:mob/<mob>/spawn          goblin, red_hat_goblin (Redcap), orc, mud_frog, ground_sheep, quad_beetle,
                                        empire_bee_worker, empire_bee_hunter, empire_bee_queen, general_dullahan, crystal_scorpion,
-                                       vorpal_bunny
+                                       golden_scorpion, vorpal_bunny
 /function slf:mob/boss/<boss>/spawn    ravenous_snake, mud_digger, lycagon, ctarnidd,
                                        siegwurm, wethermon
 /function slf:give/<item>              any item (tab completion lists them)
@@ -792,17 +819,18 @@ The ground is loaded while it is being built, so the view distance doesn't matte
 
 ### The showcase
 
-`/function slf:test/showcase` builds a 49 x 49 plaza where you stand (it asks first, because it clears the area: use a
+`/function slf:test/showcase` builds a 62 x 49 plaza where you stand (it asks first, because it clears the area: use a
 flat test world). Every item floats on a display with its name, SLF's monsters and one mob per card shade stand still
-for you to hit, all ten quest givers stand ready to talk, and signs hand out kits and summon the area bosses.
+for you to hit, everyone from the towns stands ready to talk, signs hand out kits and summon the area bosses, and the
+east wing has **every armour set on an armour stand**.
 `/function slf:test/showcase/mobs` puts the monsters back after a fight; `/function slf:test/showcase/remove` takes
-the displays, mobs and NPCs away. New items, monsters and NPCs appear after `python tools/gen_showcase.py`.
+the displays, mobs and NPCs away. New items, monsters and NPCs appear after `python tools/gen_showcase.py`
+(a new armour set also needs a line in its `SETS`; it stops and says so).
 
 ### The full test world
 
-`/function slf:test/world` puts everything in one place: the showcase in the middle, the palace on its giant tree to the
-north, and to the south a street with all the ready-made buildings, every armour set on a stand and a wall of the
-building blocks. Purple signs in the plaza take you around. It asks first (it needs about 120 x 250 blocks: use a flat
+`/function slf:test/world` puts everything in one place: the showcase (with the armour stands) in the middle, the palace on its giant
+tree to the north, and to the south a street with all the ready-made buildings and a wall of the building blocks. Purple signs in the plaza take you around. It asks first (it needs about 120 x 250 blocks: use a flat
 world) and takes a few seconds; `/function slf:test/world/remove` takes it away again.
 
 There is also a ready-made world for `.minecraft/saves`, with the data packs and resource packs inside, so nothing else
@@ -856,7 +884,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_test_commands.py` | Give commands, kits, class setups and the test menu |
 | `tools/gen_item_docs.py` | `ITEMS.md` |
 | `tools/gen_mob_models.py` | Mob bodies and heads, and the newer item icons |
-| `tools/gen_mob_anim.py` | Smooth mob movement (`mob/rig`), from the `"rig"` part of a mob's file in `tools/ref_models`. Goblins, Redcaps, orcs, Ground Sheep, Quad Beetles, Empire Bees, General Dullahan, Crystal Scorpions, the Mud Digger, the Ravenous Snake, Lycagon, Wethermon, Ctarnidd and Siegwurm |
+| `tools/gen_mob_anim.py` | Smooth mob movement (`mob/rig`), from the `"rig"` part of a mob's file in `tools/ref_models`. Goblins, Redcaps, orcs, Ground Sheep, Quad Beetles, Empire Bees, General Dullahan, Wyvern Zombies, Crystal Scorpions, the Golden Scorpion, the Mud Digger, the Ravenous Snake, Lycagon, Wethermon, Ctarnidd and Siegwurm |
 | `tools/gen_effects.py` | Attack effects (`slf:fx/*`): warning rings, cracks, shock waves, splashes, poison pools, lightning, wind, claws |
 | `tools/gen_weapons.py` | The weapons from `tools/weapons.json`: rarity, damage, speed, wear and text (`slf:give/*`, drops), and the rarity frames |
 | `tools/gen_armor_items.py`, `tools/gen_items.py` | The armour from `tools/armor.json`, and everything else from `tools/items.json`: numbers, text and tooltip (`slf:give/*`, drops) |
@@ -875,7 +903,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_shop.py` | The shops: their windows, prices and buying, from `tools/shops.json` (`slf:shop/*`) |
 | `tools/gen_dialogs.py` | The talk box: everything NPCs say and offer, from `tools/dialogs.json`, with portraits (`slf:dialog/*`, `slf:talk/*`) |
 | `tools/gen_menu.py` | The status window, the Status Crystal in slot 9 and the Quick Actions launcher (`slf:menu/window`, `slf:menu/crystal/*`) |
-| `tools/gen_showcase.py` | The showcase plaza (`slf:test/showcase/*`): every item, monster, boss and person |
+| `tools/gen_showcase.py` | The showcase plaza (`slf:test/showcase/*`): every item, monster, boss, person and armour set |
 | `tools/gen_test_world.py` | The full test world (`slf:test/world/*`): run it again after adding buildings, blocks, armour or items |
 | `tools/make_test_world.py` | That world as a zip for singleplayer, with the packs inside |
 | `tools/gen_armor.py` | Worn armour: equipment assets, worn textures and icons, from the finished art in `tools/ref_models/baked`. New armour also needs `gen_showcase.py` re-run; `tools/render_armor_preview.py <set> out.png` draws a player wearing a set |

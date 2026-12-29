@@ -1,0 +1,41 @@
+{
+  "criteria": {
+    "lich": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "nbt": "{Tags:[\"slf.humming_lich\"]}"
+            }
+          }
+        ]
+      }
+    },
+    "shade": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "nbt": "{Tags:[\"slf.lich_shade\"]}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "lich",
+      "shade"
+    ]
+  ],
+  "rewards": {
+    "function": "slf:mob/boss/humming_lich/struck"
+  }
+}

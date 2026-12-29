@@ -76,7 +76,14 @@
         "parts": ["Mud! Find solid ground"],
         "reserve": "Mud! Find solid ground"
       },
-      "ducked": {"_about": "General Dullahan's blade went over the player's head", "icon": "none", "color": "#C89BFF", "parts": ["Ducked!"], "reserve": "Ducked!"}
+      "ducked": {"_about": "General Dullahan's blade went over the player's head", "icon": "none", "color": "#C89BFF", "parts": ["Ducked!"], "reserve": "Ducked!"},
+      "stinger_off": {"_about": "A Golden Scorpion's stinger was cut off", "icon": "none", "color": "#FFD24A", "parts": ["The stinger breaks off!"], "reserve": "The stinger breaks off!"},
+      "moonlight": {"_about": "A Golden Scorpion heals in the moonlight", "icon": "none", "color": "#FFD24A", "parts": ["It drinks the moonlight. Hit it!"], "reserve": "It drinks the moonlight. Hit it!"},
+      "needs_holy": {"_about": "A blow without holy power at the Humming Lich", "icon": "none", "color": "#C88CFF", "parts": ["Only holy power hurts it!"], "reserve": "Only holy power hurts it!"},
+      "cursed": {"_about": "The curse of the miasma (holy/curse)", "icon": "none", "color": "#C88CFF", "parts": ["Cursed! A quarter less health"], "reserve": "Cursed! A quarter less health"},
+      "blessed": {"_about": "Holy Water was drunk", "icon": "none", "color": "#FFE99A", "parts": ["Blessed. Your blows are holy"], "reserve": "Blessed. Your blows are holy"},
+      "holy_over": {"_about": "Holy Water wears off", "icon": "none", "color": "#B8B8C8", "parts": ["The blessing fades"], "reserve": "The blessing fades"},
+      "bones": {"_about": "A Wyvern Zombie fell to a heap and will stand again", "icon": "none", "color": "#C88CFF", "parts": ["The bones still move. Smash them!"], "reserve": "The bones still move. Smash them!"}
     }
   },
 
@@ -176,6 +183,7 @@
   "bosses": {
     "_about": "Every boss with an intro card and a defeated banner. The key is the boss's id (its slf.boss_<id> tag and slf:<id> boss bar); name and level must match its init function (tests check). Add the next Colossi here.",
     "ravenous_snake": {"type": "area_boss", "name": "Ravenous Snake", "epithet": "Rampant Forest Guardian", "level": 15},
+    "humming_lich": {"type": "area_boss", "name": "Humming Lich", "epithet": "Voice of the Miasma", "level": 50},
     "mud_digger": {"type": "area_boss", "name": "Mud Digger", "epithet": "The Solo Killer", "level": 25},
     "ctarnidd": {"type": "colossus", "name": "Ctarnidd", "epithet": "of the Abyss", "level": 110},
     "lycagon": {"type": "colossus", "name": "Lycagon", "epithet": "the Nightslayer", "level": 115},
