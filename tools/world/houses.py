@@ -7,12 +7,11 @@ from . import townhouse, weathered
 
 WOODS = {                                                      # wall boards, posts and beams, roof, ground floor
     "brown": ("spruce_planks", "dark_oak_log", "dark_oak", "spruce_planks"), "shingle": ("spruce_planks", "stripped_dark_oak_log", "spruce", "spruce_planks"), "light": ("oak_planks", "spruce_log", "dark_oak", "oak_planks"),
-    "plaster": ("slf:cream_plaster", "dark_oak_log", "spruce", "slf:cream_plaster"), "stonefoot": ("spruce_planks", "dark_oak_log", "dark_oak", "stone_bricks"), "plasterfoot": ("slf:cream_plaster", "spruce_log", "dark_oak", "stone_bricks"), "stone": ("stone_bricks", "dark_oak_log", "dark_oak", "stone_bricks"),
-    # Secondil: brick below, timbered above
-    "brick": ("bricks", "stripped_spruce_log", "deepslate_tile", "stone_bricks"), "brick2": ("bricks", "dark_oak_log", "dark_oak", "bricks"), "bricktimber": ("slf:warm_plaster", "dark_oak_log", "brick", "bricks"), "timber": ("slf:cream_plaster", "dark_oak_log", "brick", "stone_bricks"),
-    "greytimber": ("slf:cream_plaster", "stripped_dark_oak_log", "deepslate_tile", "slf:grey_town_stone"), "stonetimber": ("slf:warm_plaster", "spruce_log", "deepslate_tile", "stone_bricks")}
+    "plaster": ("slf:cream_plaster", "dark_oak_log", "spruce", "slf:cream_plaster"), "stonefoot": ("spruce_planks", "dark_oak_log", "dark_oak", "stone_bricks"), "plasterfoot": ("slf:cream_plaster", "spruce_log", "dark_oak", "stone_bricks"), "stone": ("stone_bricks", "dark_oak_log", "dark_oak", "stone_bricks")}
 for _look, _tiles in (("cream", "t_orange"), ("red", "t_orange"), ("rose", "t_orange"), ("maroon", "t_red"), ("sage", "t_orange"), ("ochre", "t_orange"), ("grey", "t_orange"), ("stone", "t_red"), ("blue", "t_blue"), ("white", "waxed_cut_copper"), ("whiteblue", "t_blue"), ("teal", "waxed_cut_copper"), ("gold", "t_orange"), ("silver", "waxed_cut_copper"), ("blush", "t_orange")):
     _wall = townhouse.STYLES[f"t_{_look}"][0]; WOODS[f"t_{_look}"] = (_wall, "stripped_dark_oak_log", _tiles, _wall)                     # Thirdrema: the fronts are townhouse.py's
+for _look, _tiles in (("half", "t_orange"), ("tan", "t_orange"), ("red", "t_orange"), ("ochre", "t_red"), ("rose", "t_orange"), ("bar", "t_orange"), ("florist", "t_orange"), ("armour", "deepslate_tile")):
+    _wall = townhouse.STYLES[f"t_s_{_look}"][0]; WOODS[f"t_s_{_look}"] = (_wall, "stripped_dark_oak_log", _tiles, _wall)               # Secondil
 TILES = {"orange": ("slf:orange_roof_tiles", "acacia"), "red": ("slf:red_roof_tiles", "mangrove"), "blue": ("lapis_block", "deepslate_tile"),
          "t_orange": ("waxed_exposed_cut_copper",) * 2, "t_blue": ("waxed_weathered_cut_copper",) * 2, "t_red": ("slf:red_roof_tiles", "mangrove")}            # roofs of whole blocks, and the slabs that go with them
 WOODS.update(weathered.LOOKS)                                  # Firstia: weathered boards
@@ -102,7 +101,7 @@ def cottage(f, w, d, floors=1, look="brown", gable_front=True, seed=0, sign=None
         for y in range(0, 4 * (floors - 1)): f.set(-h + 1, y, b + 1, "ladder[facing=south]")
     for n in range(floors): f.set(0, 4 * n + 2, b // 2, "lantern[hanging=true]")
     furnish(f, h, b, floors, rooms, r)
-    if sign and not old: f.set(door - 2 if door - 2 > -h else door + 2, 1 if city else 2, 1, "spruce_wall_hanging_sign[facing=east]", ["", *sign])
+    if sign and not old and not (look.startswith("t_s_") and sign[0] in townhouse.SHOPS): f.set(door - 2 if door - 2 > -h else door + 2, 1 if city else 2, 1, "spruce_wall_hanging_sign[facing=east]", ["", *sign])
     return peak + 1 if chimney else top + h + 2
 
 

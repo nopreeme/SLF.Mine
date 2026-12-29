@@ -7,7 +7,7 @@ import math, random
 
 import numpy as np
 
-from . import houses as B, trees as T
+from . import houses as B, trees as T, weathered as W
 from .canvas import Frame
 from .land import noise
 
@@ -18,15 +18,15 @@ WALL = 101; HIGH = 8; STAIR = 3                                # the town wall; 
 BOX = (MID[0] - 112, MID[1] - 112, MID[0] + 111, MID[1] + 111)                                                             # (at most 256 chunks: what the game loads at once)
 RINGS = ((79.5, 3.2), (46.5, 2.7))                             # the streets round the hill
 SIDES = "eswn"; TURN = {"s": 0, "w": 1, "n": 2, "e": 3}; BACK = {"e": "w", "w": "e", "n": "s", "s": "n"}
-LOOKS = ("brick", "brick", "bricktimber", "bricktimber", "timber", "greytimber", "brick2", "stonetimber")
+LOOKS = tuple(f"t_s_{q}" for q in ("half", "half", "half", "tan", "tan", "red", "ochre", "rose"))
 # side, row (see ROWS), how far along it, width, depth, floors, look, then what else houses.cottage takes. The rest of a row fills up by itself.
-KNOWN = [("e", "low in", 17, 15, 11, 3, "bricktimber", dict(rooms="inn", sign=["INN"], gable_front=False)), ("e", "low in", -17, 13, 11, 2, "brick", dict(rooms="bar", sign=["BAR"], gable_front=False)),
-         ("e", "low out", -20, 11, 9, 2, "timber", dict(rooms="alchemist", sign=["REMEDIES"])), ("e", "low out", 20, 9, 9, 2, "stonetimber", dict(rooms="florist", sign=["FLORIST"])),
-         ("e", "high in", -18, 11, 9, 2, "brick2", dict(rooms="armour", sign=["ARMOUR"])), ("e", "high in", 18, 11, 9, 2, "stonetimber", dict(rooms="weapons", sign=["WEAPONS"])),
-         ("w", "low out", -16, 11, 9, 2, "greytimber", dict(rooms="guard", sign=["GUARD"], gable_front=False)), ("w", "low out", 16, 9, 9, 2, "brick", dict(rooms="shop", sign=["MARSH", "OUTFITTER"]))]
+KNOWN = [("e", "low in", 17, 15, 11, 3, "t_s_half", dict(rooms="inn", sign=["INN"], gable_front=False)), ("e", "low in", -17, 13, 11, 3, "t_s_bar", dict(rooms="bar", sign=["BAR"], gable_front=False)),
+         ("e", "low out", -20, 11, 9, 3, "t_s_tan", dict(rooms="alchemist", sign=["REMEDIES"])), ("e", "low out", 20, 9, 9, 2, "t_s_florist", dict(rooms="florist", sign=["FLORIST"])),
+         ("e", "high in", -18, 11, 9, 2, "t_s_armour", dict(rooms="armour", sign=["ARMOUR"])), ("e", "high in", 18, 11, 9, 3, "t_s_tan", dict(rooms="weapons", sign=["WEAPONS"])),
+         ("w", "low out", -16, 11, 9, 2, "t_s_tan", dict(rooms="guard", sign=["GUARD"], gable_front=False)), ("w", "low out", 16, 9, 9, 2, "t_s_rose", dict(rooms="shop", sign=["MARSH", "OUTFITTER"]))]
 ROWS = {"low in": (75, False, 41, 8), "low out": (84, True, 58, 13), "high in": (42, False, 25, 11), "high out": (51, True, 34, 12)}     # name: front wall at, looks inwards, reaches to, free in the middle
-STALLS = [(87, -8, "s", "red", ("melon", "pumpkin", "hay_block[axis=y]"), ["PRODUCE"]), (87, 8, "n", "green", ("potted_fern", "brown_mushroom", "potted_red_mushroom"), ["HERBS"]), (93, -8, "s", "orange", ("cake", "dried_kelp_block", "cake"), ["BREAD"]), (93, 8, "n", "blue", ("decorated_pot[facing=south]", "candle[candles=3]", "lantern"), ["POTIONS"]),
-          (54, -8, "s", "purple", ("amethyst_cluster[facing=up]", "gold_block", "candle[candles=2]"), ["JEWELLERY"]), (54, 8, "n", "yellow", ("lectern[facing=south]", "bookshelf", "candle[candles=4]"), ["BOOKS"]), (-87, -7, "s", "green", ("lantern", "barrel[facing=up]", "lantern"), ["LAMPS"]), (-87, 7, "n", "red", ("dried_kelp_block", "barrel[facing=up]", "cake"), ["RATIONS"])]
+STALLS = [(87, -8, "s", "red", ("melon", "pumpkin", "hay_block[axis=y]"), ["PRODUCE"]), (87, 8, "n", "red", ("potted_fern", "brown_mushroom", "potted_red_mushroom"), ["HERBS"]), (93, -8, "s", "orange", ("cake", "dried_kelp_block", "cake"), ["BREAD"]), (93, 8, "n", "orange", ("decorated_pot[facing=south]", "candle[candles=3]", "lantern"), ["POTIONS"]),
+          (54, -8, "s", "purple", ("amethyst_cluster[facing=up]", "gold_block", "candle[candles=2]"), ["JEWELLERY"]), (54, 8, "n", "yellow", ("lectern[facing=south]", "bookshelf", "candle[candles=4]"), ["BOOKS"]), (-87, -7, "s", "orange", ("lantern", "barrel[facing=up]", "lantern"), ["LAMPS"]), (-87, 7, "n", "red", ("dried_kelp_block", "barrel[facing=up]", "cake"), ["RATIONS"])]
 FOLK = [("town_guard", 106, -6, "e"), ("town_guard", 106, 6, "e"), ("town_guard", -106, -6, "w"), ("halvor", -96, 6, "w"), ("town_guard", 34, -5, "e"), ("town_guard", 34, 5, "e"), ("lysa", 82, -20, "w"), ("townswoman", 82, 20, "w"),
         ("merchant", 87, -9, "s"), ("merchant", 87, 9, "n"), ("merchant", 93, -9, "s"), ("merchant", 93, 9, "n"), ("merchant", 54, -9, "s"), ("merchant", 54, 9, "n"), ("merchant", -87, -8, "s"), ("merchant", -87, 8, "n"),
         ("townsman", 78, 5, "n"), ("townswoman", 78, 2, "s"), ("adventurer", 82, -2, "w"), ("adventurer", 48, -6, "s"), ("child", 50, 5, "w"), ("child", 48, 6, "e"), ("townswoman", 2, 78, "e"), ("townsman", 4, -79, "w"), ("adventurer", -79, -3, "n"), ("town_guard", -47, 2, "w"), ("townsman", -46, -12, "s"), ("townswoman", 3, 47, "w"), ("merchant", -4, -47, "e")]
@@ -53,7 +53,7 @@ def plots():
                     while a + w <= reach + 5 and any(sign * a - (w - 1 if sign < 0 else 0) <= q + 2 and p - 2 <= sign * a + (w - 1 if sign > 0 else 0) for p, q in taken): a += 1
                     if a + w > reach + 5: break
                     c = sign * (a + w // 2); taken.append((c - w // 2, c + w // 2)); t = a + w
-                    L.append((*spot(row, s, c), w, 9, r.choice((2, 2, 3) if row == "low in" else (2, 2, 2, 3)), r.choice(LOOKS), dict(gable_front=r.random() < 0.65), (s, row, c)))
+                    L.append((*spot(row, s, c), w, 9, r.choice((2, 3, 3) if row == "low in" else (2, 2, 3)), r.choice(LOOKS), dict(gable_front=r.random() < 0.65), (s, row, c)))
     return L
 
 
@@ -69,7 +69,7 @@ def shape(p):
     u, v = p.gx - MID[0], p.gz - MID[1]; d = out(u, v); s = d < WALL + 6; p.F["height"][s] = level(d)[s]; p.F["mountain"][s] = 0
 
 
-SETTS = (("slf:grey_setts", 62), ("stone_bricks", 14), ("andesite", 14), ("cobblestone", 10))
+SETTS = (("slf:street_bricks", 1),)
 
 
 def ground(p):
@@ -81,12 +81,14 @@ def ground(p):
     p.paint(s, street & (d < WALL + 8), SETTS, 42, 3)
 
 
-def keep(p): u, v = p.gx - MID[0], p.gz - MID[1]; p.free &= out(u, v) > WALL + 8                                                    # (no wild trees in town)
+def keep(p): u, v = p.gx - MID[0], p.gz - MID[1]; p.free &= (out(u, v) > WALL + 8) & ~((np.abs(v) < 24) & (u > 0) & (u < WALL + 42))                                                    # (no wild trees in town)
 def safe(p): return within(p.gx, p.gz) > -2
 
 
 def build(p):
-    c = p.c; r = random.Random(8); X = lambda u, v: (MID[0] + u, MID[1] + v)
+    c = p.c; r = random.Random(8); X = lambda u, v: (MID[0] + u, MID[1] + v); steps = set()
+    for u, v, way, *_ in plots():                              # before a door nothing may stand
+        a, b = {"s": (0, 1), "n": (0, -1), "e": (1, 0), "w": (-1, 0)}[way]; steps |= {(u + a * i + b * q, v + b * i + a * q) for i in range(1, 4) for q in (-1, 0, 1)}
     terraces(c, r); town_wall(c, r)
     for i, (u, v, way, w, d, n, look, more, _) in enumerate(plots()): x, z = X(u, v); B.cottage(Frame(c, x, int(level(out(u, v))) + 1, z, TURN[way]), w, d, n, look, seed=i + 400, **{"door": 0, **more})
     for i, (u, v, way, colour, goods, sign) in enumerate(STALLS): x, z = X(u, v); B.stall(Frame(c, x, int(level(out(u, v))) + 1, z, TURN[way]), colour, goods, i + 50, sign)
@@ -95,7 +97,7 @@ def build(p):
         for ra, ts in ((82, (-46, -30, 30, 46)), (75.9, (-52, 52)), (49.7, (-20, 20)), (43, (-29, 29))):
             for t in ts:
                 u, v = turned(s, round(ra), t); x, z = X(u, v); y = int(level(out(u, v))) + 1
-                if c.get(x, y, z) == "air" and c.get(x, y + 1, z) == "air": street_lamp(Frame(c, x, y, z))
+                if (u, v) not in steps and c.get(x, y, z) == "air" and c.get(x, y + 1, z) == "air": street_lamp(Frame(c, x, y, z))
     for u, v in ((97, -5), (97, 5), (84, -5), (84, 5), (72, -5), (72, 5), (40, -5), (40, 5), (57, -5), (57, 5), (-97, -5), (-84, -5), (-84, 5), (-72, -5), (-72, 5), (-57, -5), (-57, 5), (-40, -5), (-40, 5), (112, -6), (112, 6), (-112, -6), (-112, 6)): x, z = X(u, v); street_lamp(Frame(c, x, int(level(out(u, v))) + 1, z))
     for a in (1, 3, 5, 7):                                     # gardens in the corners between the rows
         for q, many in ((88, 5), (68, 4), (53, 4), (38, 3)):
@@ -106,7 +108,10 @@ def build(p):
         for q in (91, 57):
             k = q / float(out(math.cos(w), math.sin(w))); x, z = X(round(k * math.cos(w)), round(k * math.sin(w))); y = int(level(q)) + 1
             for e in (-1, 0, 1): c.set(x + e, y, z + 2, "spruce_stairs[facing=south]") if c.get(x + e, y, z + 2) == "air" else None
-    x, z = X(90, 3); B.cart(Frame(c, x, BASE + 1, z, 1))
+    x, z = X(90, 3); B.cart(Frame(c, x, BASE + 1, z, 1)); x, z = X(72, -8); signpost(Frame(c, x, BASE + 1, z, TURN["e"]))
+    for v, far in ((-13, 119), (14, 121), (-19, 126), (20, 129)):                       # the great trees on both sides of the road to the gate
+        x, z = X(far, v); i, k = p.ix(x, z); T.broad(c, x, int(p.h[k, i]) + 1, z, r, 1)
+    p.displays += c.props
 
 
 def terraces(c, r):
@@ -120,7 +125,7 @@ def terraces(c, r):
                 x, z = MID[0] + u, MID[1] + v; edge = d > e - 0.75
                 if d >= e or edge:
                     for y in range(low - 2, low + STEP + 1): c.set(x, y, z, B.pick(r, TOWN_STONE))
-                    c.set(x, low + STEP, z, "stone_bricks"); c.set(x, low + STEP + 1, z, "stone_brick_wall")
+                    c.set(x, low + STEP, z, BAND); c.set(x, low + STEP + 1, z, "sandstone_wall")
         for s in SIDES:
             if n == 1 and s in "sn": continue
             for t in range(-STAIR - 1, STAIR + 2):
@@ -131,11 +136,12 @@ def terraces(c, r):
                     if i < 0: c.set(x, low + STEP, z, "stone_bricks")
                     else:
                         for q in range(low - 1, y + 1): c.set(x, q, z, B.pick(r, TOWN_STONE))
-                    if abs(t) > STAIR: c.set(x, y + 1, z, "stone_brick_wall") if i % 7 or i < 0 else (c.set(x, y + 1, z, "chiseled_stone_bricks"), c.set(x, y + 2, z, "lantern[hanging=false]"))
-                    elif i >= 0: c.set(x, y + 1, z, f"stone_brick_stairs[facing={ {'e': 'west', 'w': 'east', 's': 'north', 'n': 'south'}[s]}]")
+                    if abs(t) > STAIR: c.set(x, y + 1, z, "sandstone_wall") if i % 7 or i < 0 else (c.set(x, y + 1, z, BAND), c.set(x, y + 2, z, "lantern[hanging=false]"))
+                    elif i >= 0: c.set(x, y + 1, z, f"sandstone_stairs[facing={ {'e': 'west', 'w': 'east', 's': 'north', 'n': 'south'}[s]}]")
 
 
-TOWN_STONE = (("slf:grey_town_stone", 60), ("stone_bricks", 24), ("andesite", 8), ("cracked_stone_bricks", 5), ("mossy_stone_bricks", 3))
+TAN = "waxed_oxidized_copper_grate"                          # tan bricks (tools/gen_town.py)
+TOWN_STONE = ((TAN, 1),); BAND = "smooth_sandstone"
 CASTLE = (("slf:grey_town_stone", 74), ("stone_bricks", 20), ("polished_andesite", 6))
 
 
@@ -147,12 +153,13 @@ def town_wall(c, r):
             if not -2.4 < q < 1.6: continue
             x, z = MID[0] + u, MID[1] + v
             for y in range(BASE - 8, top): c.set(x, y, z, B.pick(r, TOWN_STONE))
-            c.set(x, top, z, "stone_bricks")
-            if q > 0.55: c.set(x, top + 1, z, "stone_bricks"); c.set(x, top + 2, z, "stone_bricks") if (u + v if abs(abs(u) - abs(v)) > 34 else u) % 4 < 2 else None
+            if q > 0.55: c.fill(x, BASE - 2, z, x, BASE + 2, z, BAND)
+            c.set(x, top, z, "slf:street_bricks")
+            if q > 0.55: c.set(x, top + 1, z, TAN); c.set(x, top + 2, z, TAN) if (u + v if abs(abs(u) - abs(v)) > 34 else u) % 4 < 2 else None
     for s in SIDES:
         for t in ((-52, 52) if s in "sn" else (-46, 46)):
-            u, v = turned(s, (WALL ** 4 - t ** 4) ** 0.25, t); round_tower(c, MID[0] + round(u), BASE + 1, MID[1] + round(v), 5, 13, r, inside=s)
-    for a in (45, 135, 225, 315): k = WALL / float(out(math.cos(math.radians(a)), math.sin(math.radians(a)))); round_tower(c, MID[0] + round(k * math.cos(math.radians(a))), BASE + 1, MID[1] + round(k * math.sin(math.radians(a))), 6, 15, r, inside="w" if math.cos(math.radians(a)) > 0 else "e")
+            u, v = turned(s, (WALL ** 4 - t ** 4) ** 0.25, t); square_tower(c, MID[0] + round(u), BASE + 1, MID[1] + round(v), 4, 13, inside=True)
+    for a in (45, 135, 225, 315): k = WALL / float(out(math.cos(math.radians(a)), math.sin(math.radians(a)))); square_tower(c, MID[0] + round(k * math.cos(math.radians(a))), BASE + 1, MID[1] + round(k * math.sin(math.radians(a))), 5, 15, inside=True)
     for s in "ew": gatehouse(c, s, r)
 
 
@@ -184,20 +191,44 @@ def round_tower(c, x, y, z, r0, high, r, inside=None, stone=TOWN_STONE, roof="de
         c.set(x, y + high - 1, z, "lantern[hanging=true]")
 
 
+def square_tower(c, x, y, z, n, high, inside=False, foot=9):
+    """A square tower of tan brick: a plain band at the foot, narrow windows, a top that stands out a little, three teeth to a side. `inside`: open to the wall's walk."""
+    for a in range(-n - 1, n + 2):
+        for b in range(-n - 1, n + 2):
+            e = max(abs(a), abs(b)); m = min(abs(a), abs(b))
+            if e <= n:
+                for h in range(-foot, high + 1): c.set(x + a, y + h, z + b, "air" if e < n and HIGH - 1 <= h < high else BAND if e == n and h in (0, 1, high - 5) else TAN)
+            elif m <= n:
+                c.set(x + a, y + high - 2, z + b, "sandstone_wall") if m % 2 == 0 and m < n else None; c.set(x + a, y + high - 1, z + b, TAN); c.set(x + a, y + high, z + b, TAN)
+            else: c.fill(x + a, y + high - 1, z + b, x + a, y + high, z + b, TAN)
+            if e == n + 1 and m != 2: c.fill(x + a, y + high + 1, z + b, x + a, y + high + 2, z + b, TAN)
+    for a, b in ((n, 0), (-n, 0), (0, n), (0, -n)):
+        c.fill(x + a, y + high - 4, z + b, x + a, y + high - 3, z + b, "brown_stained_glass_pane")
+        for h in (3, 4, 5): c.set(x + a, y + h, z + b, "gray_stained_glass")
+    if inside:
+        for a in range(-n - 1, n + 2):
+            for b in range(-n - 1, n + 2):
+                if max(abs(a), abs(b)) >= n and abs(float(out(x + a - MID[0], z + b - MID[1])) - WALL + 0.9) < 1.1: c.fill(x + a, y + HIGH, z + b, x + a, y + HIGH + 1, z + b, "air")
+    c.set(x, y + high - 1, z, "lantern[hanging=true]")
+
+
 def gatehouse(c, side, r):
-    """An arch between two round towers; its portcullis is up, its doors stand open."""
-    f = Frame(c, MID[0] + (WALL if side == "e" else -WALL), BASE + 1, MID[1], TURN[side]); high = HIGH + 4                                  # (+z: out of the town)
-    for s in (-1, 1): x, y, z = f.at(8 * s, 0, 0); round_tower(c, x, y, z, 5, high + 4, r, flag="blue_wool")
-    for x in range(-5, 6):
-        for z in range(-3, 4):
-            for y in range(-3, high + 1):
-                way = abs(x) <= 3 and 0 <= y < 6 - (abs(x) == 3); f.set(x, y, z, "air" if way else ("slf:grey_setts" if y == -1 and abs(x) <= 3 else B.pick(r, TOWN_STONE)))
-            if abs(z) == 3 and x % 2 == 0: f.set(x, high + 1, z, "stone_bricks")
-    for x in (-3, 3): f.set(x, 5, 3, f"stone_brick_stairs[facing={'west' if x < 0 else 'east'},half=top]"); f.set(x, 5, -3, f"stone_brick_stairs[facing={'west' if x < 0 else 'east'},half=top]")
-    for x in range(-2, 3): f.set(x, 5, 1, "iron_bars")
-    for x in (-3, 3): f.fill(x, 4, 1, x, 4, 1, "iron_bars"); f.set(x, 3, 4, "wall_torch[facing=south]"); f.set(x, 3, -4, "wall_torch[facing=north]"); f.set(x, 3, 3, "stone_bricks")
-    f.set(0, 8, 4, "dark_oak_wall_sign[facing=south]", ["", "SECONDIL", "The Crafted", "City"]); f.set(-2, 10, 4, "blue_wall_banner[facing=south]"); f.set(2, 10, 4, "blue_wall_banner[facing=south]"); f.set(0, 5, -1, "lantern[hanging=true]")
-    if side == "w": f.set(0, 8, -4, "dark_oak_wall_sign[facing=north]", ["", "To the", "Diremarsh Waste", "Mind the mud"])
+    """The gate as the anime shows it: two square towers, before the middle two broad piers with long red cloths, a flat door with a frame of pale stone."""
+    f = Frame(c, MID[0] + (WALL if side == "e" else -WALL), BASE + 1, MID[1], TURN[side])                                  # (+z: out of the town)
+    for s in (-1, 1): x, y, z = f.at(10 * s, 0, 0); square_tower(c, x, y, z, 3, 20)
+    for x in range(-6, 7):
+        pier = abs(x) > 3; front, high = (3, 15) if pier else (2, 13)
+        for z in range(-3, front + 1):
+            for y in range(-3, high + 1): f.set(x, y, z, "slf:street_bricks" if y == -1 and abs(x) <= 2 else BAND if pier and z == front and y in (0, 1, high - 1) else TAN)
+            if z in (-3, front): f.set(x, high + 1, z, TAN); f.set(x, high + 2, z, TAN) if abs(x) not in (2, 5) else None
+    f.fill(-3, 0, 3, 3, 6, 3, BAND); f.fill(-4, 7, 3, 4, 7, 3, "sandstone_stairs[facing=north,half=top]"); f.fill(-3, 0, -4, -3, 6, -4, BAND); f.fill(3, 0, -4, 3, 6, -4, BAND); f.fill(-3, 6, -4, 3, 6, -4, BAND)
+    f.fill(-2, 0, -4, 2, 5, 4, "air"); f.fill(-2, -1, 3, 2, -1, 4, "slf:street_bricks")
+    for z in (-2, 1): f.set(0, 5, z, "lantern[hanging=true]")
+    b = f.sub(0, 0, 0, 2)
+    for x in (-5, 5): W.model(b, x, 10.6, -4, "gate_banner", 2.4)
+    W.model(b, 0, 10.2, -3, "gate_crest", 1.0); W.model(f, 0, 9.6, -4, "gate_crest", 1.0)
+    f.set(-4, 2, 4, "dark_oak_wall_sign[facing=south]", ["", "SECONDIL", "The Crafted", "City"])
+    if side == "w": f.set(4, 2, -4, "dark_oak_wall_sign[facing=north]", ["", "To the", "Diremarsh Waste", "Mind the mud"])
     g = Frame(c, *f.at(6, 0, -7), f.k)                           # stairs up to the walk, along the inside of the wall
     for i in range(HIGH):
         g.fill(5 + i, 0, 1, 5 + i, i, 2, "stone_bricks"); [g.set(5 + i, i, q, "stone_brick_stairs[facing=east]") for q in (1, 2)]; g.fill(5 + i, i + 1, 1, 5 + i, i + 3, 2, "air")
@@ -240,9 +271,14 @@ def castle(c, r):
 
 
 def street_lamp(f):
-    """The tall stone street lamps."""
-    f.set(0, 0, 0, "chiseled_stone_bricks"); f.fill(0, 1, 0, 0, 4, 0, "stone_brick_wall"); f.set(0, 5, 0, "polished_andesite"); f.set(0, 6, 0, "lantern[hanging=false]")
-    for x in (-1, 1): f.set(x, 5, 0, f"stone_brick_stairs[facing={'east' if x < 0 else 'west'},half=top]"); f.set(x, 4, 0, "lantern[hanging=true]")
+    """Tall lamps of black iron."""
+    f.fill(0, 0, 0, 0, 2, 0, "barrier"); f.set(0, 4, 0, "light[level=14,waterlogged=false]"); W.model(f, 0, 2.4, 0, "street_lamp", 1.7)
+
+
+def signpost(f):
+    """The board that names the two shopping streets."""
+    f.fill(0, 0, 0, 0, 2, 0, "barrier"); W.model(f.sub(0, 0, 0, 2), 0, 2.1, 0, "signpost", 1.8)
+    for x, colour, words, under, ink in ((-1, "green", "武器屋通り", "Weapon Shop Avenue", "#9cffc0"), (1, "magenta", "道具屋通り", "Item Shop Avenue", "#ff9cf4")): W.shop_light(f, x, 2.8, 0, 0.36, 0, colour, words, under, ink, 1.26, 1.42)
 
 
 def fountain(f):

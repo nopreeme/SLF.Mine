@@ -10,6 +10,13 @@ STYLES = {                                                     # wall, post betw
     "t_grey": ("slf:grey_plaster", None, "slf:grey_beam", "white", DARK, None), "t_stone": ("slf:city_wall_bricks", None, "smooth_quartz", "white", "slf:city_wall_bricks", None), "t_blue": ("slf:sage_plaster", None, "slf:sage_beam", "oak", DARK, "slf:white_town_bricks"),
     "t_white": ("smooth_quartz", None, "slf:dentil_moulding", "white", QUARTZ, "slf:white_town_bricks"), "t_whiteblue": ("slf:white_town_bricks", None, "slf:dentil_moulding", "white", QUARTZ, "slf:pale_paving"), "t_teal": ("slf:cream_plaster", None, "smooth_quartz", "white", QUARTZ, "slf:white_town_bricks"),
     "t_gold": ("slf:ochre_plaster", None, "smooth_quartz", "white", QUARTZ, "slf:white_town_bricks"), "t_silver": ("slf:grey_plaster", None, "smooth_quartz", "white", QUARTZ, "slf:white_town_bricks"), "t_blush": ("slf:rose_plaster", None, "slf:dentil_moulding", "white", QUARTZ, "slf:white_town_bricks")}
+TAN = "waxed_oxidized_copper_grate"                          # tan bricks (tools/gen_town.py)
+STYLES.update({                                                # Secondil: half-timber with cross braces, tan and red brick
+    "t_s_half": ("slf:cream_plaster", "slf:cream_post", "slf:cream_braces", "white", None, TAN), "t_s_tan": (TAN, None, "slf:cream_braces", "white", DARK, None), "t_s_red": ("bricks", None, "slf:cream_beam", "white", DARK, TAN), "t_s_ochre": ("slf:ochre_plaster", None, "slf:ochre_beam", "oak", DARK, TAN),
+    "t_s_rose": ("slf:rose_plaster", "slf:rose_post", "slf:rose_beam", "oak", None, TAN), "t_s_bar": ("slf:cream_plaster", "slf:cream_post", "slf:cream_braces", "white", None, None), "t_s_florist": ("slf:cream_plaster", "slf:cream_post", "slf:cream_braces", "oak", None, None), "t_s_armour": ("slf:ochre_plaster", DARK, "slf:ochre_beam", "white", DARK, None)})
+GROUND = {"t_s_bar": ("mangrove_planks", DARK, "dark_oak_planks"), "t_s_florist": ("bricks", None, "slf:cream_beam")}                    # where the ground floor differs
+SHOPS = {"BAR": ("bar", "yellow", "酒場", "Bar", "#ffe23a"), "FLORIST": ("flower", "magenta", "花屋", "Florist", "#ff9cf4"), "ARMOUR": ("check", "orange", "防具屋", "Armor Shop", "#ffc890"), "WEAPONS": ("sword", "green", "武器屋", "Weapon Shop", "#9cffc0"),
+         "INN": ("bed", "blue", "宿屋", "Inn", "#b4dcff"), "REMEDIES": ("potion", "green", "薬屋", "Remedies", "#9cffc0"), "MARSH": ("map", "magenta", "道具屋", "Item Shop", "#ff9cf4")}      # board, colour, and the words of the sign of light over it
 ICON = {"INN": "bed", "GRAND INN": "bed", "MAPS": "map", "PHARMACISTS'": "potion", "GUARD": "shield", "The Serpent's": "apple", "WEAPONS": "sword", "ARMOUR": "helmet", "FLORIST": "flower", "CAFE": "cup", "JEWELLER": "gem", "ADVENTURERS'": "notice"}
 APART = {3: (0,), 4: (-2, 2), 5: (-3, 0, 3), 6: (-4, 0, 4), 7: (-5, 0, 5)}          # windows with a shutter on each side, by half the width
 
@@ -22,12 +29,12 @@ def prop(f, x, y, z, name, scale=1.0, glow=False):
 
 def dress(f, w, d, floors, look, gable_front, door, rooms, sign, seed, top, tiles):
     r = random.Random(seed + 77); wall, post, beam, win, corner, low = STYLES[look]; h, b, q = w // 2, 1 - d, d // 2; win = f"slf:{win}_window"; plain = look[2:] in ("white", "whiteblue", "teal", "gold", "silver", "blush")
-    shut = ("green" if look == "t_ochre" else r.choice(("green", "plum", "plum"))) if not post and not plain and r.random() < 0.45 else None; cols = APART[h] if shut and h in APART else tuple(range(-h + 1, h, 2))
+    shut = ("green" if look == "t_ochre" else r.choice(("green", "plum", "plum"))) if not post and not plain and r.random() < 0.45 else None; shut = "green" if look == "t_s_florist" else shut; upper = wall, post, beam; cols = APART[h] if shut and h in APART else tuple(range(-h + 1, h, 2))
     walls = ((h, cols, lambda t, y: (t, y, 0)), (h, tuple(t for t in range(-h + 2, h - 1, 4)), lambda t, y: (t, y, b)), (q, (-2, 2) if q > 3 else (0,), lambda t, y: (h, y, t - q)), (q, (-2, 2) if q > 3 else (0,), lambda t, y: (-h, y, t - q)))
     for i, (n, windows, at) in enumerate(walls):
         if plain and i: windows = tuple(range(-n + 1 + n % 2, n, 2))          # the grand houses have windows all round
         for y in range(4 * floors):
-            row, ground = y % 4, y < 4
+            row, ground = y % 4, y < 4; wall, post, beam = GROUND.get(look, upper) if ground else upper
             for t in range(-n, n + 1):
                 by_door = i == 0 and ground and abs(t - door) <= 1
                 if abs(t) == n and (corner or post) and (at(t, y)[0] < 0 or corner != DARK): s = corner or (beam if row == 3 else post)                       # (dark posts: one to a house, as houses stand side by side)
@@ -53,7 +60,13 @@ def dress(f, w, d, floors, look, gable_front, door, rooms, sign, seed, top, tile
             for z in (0, -1, -2): f.set(x - 1, top + 4, z, f"{wood}_stairs[facing=east]"); f.set(x, top + 4, z, whole); f.set(x + 1, top + 4, z, f"{wood}_stairs[facing=west]"); f.set(x, top + 5, z, f"{wood}_slab[type=bottom]")
     # ---- along the street
     s = 1 if r.random() < 0.5 else -1; f.set(door + s, 2, 1, "light[level=13,waterlogged=false]"); prop(f, door + s, 2, 1, "wall_lamp", 1.1, True)
-    icon = ICON.get(sign[0]) if sign else r.choice(("petal", "notice", "cup", "bed")) if r.random() < 0.09 else None
+    shop = SHOPS.get(sign[0]) if sign and look.startswith("t_s_") else None
+    if shop:
+        from . import weathered                                # (which itself needs prop)
+        prop(f, door, 3, 1, f"sign_{shop[0]}", 1.25)
+        if look == "t_s_armour": weathered.shop_light(f, door, 7.1, 0, 0.62, 0, *shop[1:], 1.9)
+        else: [weathered.shop_light(f, door, 5.15, 0, 1.75, q, *shop[1:]) for q in (1, 3)]
+    icon = None if shop else ICON.get(sign[0]) if sign else r.choice(("petal", "notice", "cup", "bed")) if r.random() < 0.09 else None
     if icon: prop(f, door - 2 * s if abs(door - 2 * s) < h else door, 4, 1, f"sign_{icon}", 1.3)
     free = [t for t in range(-h, h + 1) if abs(t - door) > 1]; seen = [t for t in cols if t in free]
     if sign and rooms not in ("hall", "guard") or r.random() < 0.06:

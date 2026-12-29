@@ -81,9 +81,11 @@ What V9 asks for. Compass directions follow the map: V9's part 6.6 has Firstia n
   dangerous animals further in. Wanderers start somewhere inside. No quest givers. The only way out is the **bridge** to
   Secondil, held by the Ravenous Snake: it waits in a small clearing, a round of bare dirt, before the bridge, and nobody crosses before beating it.
 - **Secondil**, the Crafted City: far more developed, wood and brick on a rising slope, cobbled main streets with stalls,
-  tall stone street lamps at night. An inn (the first stop, near the bridge side), Garren's armour shop, a weapon shop with
+  tall black iron street lamps. An inn (the first stop, near the bridge side), Garren's armour shop, a weapon shop with
   a blacksmith, a bar, a florist, a western gate towards the marsh. On the hilltop in the middle a **castle**, seen from
   everywhere, closed for now.
+  After the anime: a wall of tan brick, gates with two square towers and red-and-gold cloths, cream half-timbered and brick houses under
+  orange roofs, black iron lamps, and over every shop a sign of light. The castle on top is this project's own.
 - **The Diremarsh Waste** (levels 14–22), as in the series: a wasteland of rock and mud. Level brown mud and murky pools between
   banks of pale rock, and horns of rock that curve up like the fins of sharks. Accents: reeds taller than a player round the
   pools, twisted dead trees, purple algae. Low fog and a pale grey sky (biome `slf:diremarsh`). Mud slows you; rock, logs and planks

@@ -123,7 +123,7 @@ def rabbit(p, wood):
 def ends(wood): return np.concatenate([beam(wood, 0, 8, "y", i) for i in range(4)], 1)
 
 
-SAND = pal("#8d8263", "#b3a884", "#cbc09a", "#ddd4ae", "#ece4c4"); MARBLE = pal("#8d8a94", "#bdb9be", "#dfdcdb", "#eeebe8", "#fbf9f5")
+TOWN_TAN = pal("#a88468", "#c9a484", "#deba98", "#ebcdae", "#f6e0c6"); SAND = pal("#8d8263", "#b3a884", "#cbc09a", "#ddd4ae", "#ece4c4"); MARBLE = pal("#8d8a94", "#bdb9be", "#dfdcdb", "#eeebe8", "#fbf9f5")
 
 
 def small_bricks(p, seed=1):

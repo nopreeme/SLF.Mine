@@ -95,6 +95,11 @@ def light_sign(f, x, y, z, colour, words, scale, ink):
     """A sign of light that hangs in the air and is read from inside the frame's back (-z)."""
     model(f, x, y, z, f"holo_{colour}", scale); a, b, c = f.at(x, 0, z); g = f.sub(0, 0, 0, 2); s = f"{scale * 0.95:.4f}f"; q = f.at(x, 0, z - 1); dx, dz = q[0] - a, q[2] - c
     f.c.props.append((a + 0.5 + dx * 0.05, b + y - 0.13 * scale, c + 0.5 + dz * 0.05, f'{{Tags:["slf.world_part"],view_range:4f,Rotation:[{g.yaw()}f,0f],text:{{text:"{words}",color:"{ink}",bold:true}},line_width:400,background:0,shadow:0b,brightness:{{sky:15,block:15}},transformation:{{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[{s},{s},{s}]}}}}', "text_display"))
+def shop_light(f, x, y, z, off, turn, colour, words, under, ink, scale=1.4, size=2.3):
+    """A shop's sign of light, `off` blocks out of the block at x, z, read by whoever stands on the side that `turn` names (0: before the house)."""
+    a, b, c = f.at(x, 0, z); q = f.at(x, 0, z + 1); px, pz = a + 0.5 + (q[0] - a) * off, c + 0.5 + (q[2] - c) * off; g = f.sub(x, 0, z, (turn + 2) % 4); e = g.at(0, 0, -1); dx, dz = e[0] - a, e[2] - c; f.c.props.append((px + dx * 0.02, b + y, pz + dz * 0.02, show(f"glow_{colour}", scale, g), "item_display")); yaw = f.sub(x, 0, z, turn).yaw()
+    for text, s, down in ((words, size * scale / 1.4, 0.13), (under, min(0.86, 13 / len(under)) * scale / 1.4, 0.35)):
+        v = f"{s:.4f}f"; f.c.props.append((px + dx * 0.05, b + y - down * scale, pz + dz * 0.05, f'{{Tags:["slf.world_part"],view_range:3f,Rotation:[{yaw}f,0f],text:{{text:"{text}",color:"{ink}",bold:{"true" if s > 1 else "false"}}},line_width:400,background:0,shadow:0b,brightness:{{sky:15,block:15}},transformation:{{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[{v},{v},{v}]}}}}', "text_display"))
 def put(f, x, y, z, what, scale=1.0, solid=True): f.set(x, y, z, "barrier") if solid else None; prop(f, x, y, z, what, scale)
 
 

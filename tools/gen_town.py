@@ -25,15 +25,16 @@ ROOFS = {"waxed_exposed_cut_copper": ("orange_tiles", "Orange Tile", A.ORANGE), 
 ROCKS = {"waxed_exposed_copper": ("tan_cliff", "Tan Cliff Rock", A.pal("#7d6a58", "#9b8671", "#b5a189", "#c8b69d", "#d8c9b2")), "waxed_weathered_copper": ("pale_cliff", "Pale Cliff Rock", A.pal("#6b7378", "#879094", "#a0a9ab", "#b6bebd", "#cbd1ce"))}
 BLOOMS = {"waxed_oxidized_copper": ("violet_bark", "Violet Blossom Bark", ("#7a4be0", "#5a32c0", "#9a6cf0", "#4a58d8")), "waxed_chiseled_copper": ("teal_bark", "Teal Blossom Bark", ("#2fd0c0", "#1fa8a8", "#58e8c8", "#3a9ae0")),
           "waxed_exposed_chiseled_copper": ("pink_bark", "Pink Blossom Bark", ("#f0508c", "#e83a5a", "#ff86b4", "#d0409c")), "waxed_weathered_chiseled_copper": ("gold_bark", "Golden Blossom Bark", ("#f4d23c", "#f0a030", "#c8e040", "#ffe880"))}          # the Prismatic Forest Grotto
-WOOD = {"waxed_copper_block": ("clapboard", "Weathered Clapboard", lambda i: A.clapboard(A.WEATHERED, i)), "waxed_copper_bulb": ("upright_boards", "Weathered Boards", lambda i: A.upright_boards(A.WEATHERED, i)), "waxed_oxidized_copper_bulb": ("trodden_earth", "Trodden Earth", lambda i: A.trodden(A.SANDY, i)),
+WOOD = {"waxed_oxidized_copper_grate": ("tan_bricks", "Tan Town Bricks", lambda i: A.small_bricks(A.TOWN_TAN, i + 60)), "waxed_copper_block": ("clapboard", "Weathered Clapboard", lambda i: A.clapboard(A.WEATHERED, i)), "waxed_copper_bulb": ("upright_boards", "Weathered Boards", lambda i: A.upright_boards(A.WEATHERED, i)), "waxed_oxidized_copper_bulb": ("trodden_earth", "Trodden Earth", lambda i: A.trodden(A.SANDY, i)),
         "waxed_exposed_copper_bulb": ("lattice_low", "Lattice Window, Lower Half", lambda i: A.lattice(A.WEATHERED, 0)), "waxed_weathered_copper_bulb": ("lattice_high", "Lattice Window, Upper Half", lambda i: A.lattice(A.WEATHERED, 1)), "waxed_copper_grate": ("lattice_small", "Small Lattice Window", lambda i: A.lattice(A.WEATHERED, 2))}          # Firstia; all full blocks
-LETTERS = {"I": "###|.#.|.#.|.#.|###", "T": "###|.#.|.#.|.#.|.#.", "E": "###|#..|##.|#..|###", "M": "#...#|##.##|#.#.#|#...#|#...#", "X": "#.#|#.#|.#.|#.#|#.#", "F": "###|#..|##.|#..|#..", "R": "##.|#.#|##.|#.#|#.#", "S": "###|#..|###|..#|###", "A": "###|#.#|###|#.#|#.#"}
+LETTERS = {"I": "###|.#.|.#.|.#.|###", "B": "##.|#.#|##.|#.#|##.", "T": "###|.#.|.#.|.#.|.#.", "E": "###|#..|##.|#..|###", "M": "#...#|##.##|#.#.#|#...#|#...#", "X": "#.#|#.#|.#.|#.#|#.#", "F": "###|#..|##.|#..|#..", "R": "##.|#.#|##.|#.#|#.#", "S": "###|#..|###|..#|###", "A": "###|#.#|###|#.#|#.#"}
 GATEWOOD = A.pal("#5e4830", "#7e6343", "#9b7d57", "#b3956c", "#cbb189"); ROPE = A.pal("#7a684a", "#9d8a66", "#bba983", "#d3c4a0", "#e8dcc0")
 CAP = A.pal("#a8648e", "#cf86ae", "#eaa8c8", "#f8c8dc", "#ffe6f0")
 IRON = A.pal("#15161b", "#24262d", "#363a43", "#4d525d", "#6a707c"); LAMP = A.pal("#9ab4b8", "#bcd6d6", "#d9ecea", "#f0faf6", "#ffffff"); CRATE = A.pal("#33230f", "#4c3619", "#694c26", "#866336", "#a17c49"); LEAF = A.pal("#1d4a2a", "#2c6a3a", "#3d8a4a", "#58a85c", "#83c874")
 RIM = A.pal("#6f6a62", "#8b867c", "#a5a095", "#bdb8ac", "#d2cdc0"); CLOTH = {"red": A.pal("#7a2230", "#9c3040", "#bd4553", "#d46a70", "#e59290"), "green": A.pal("#1f4a38", "#2d6a4f", "#418a69", "#64a987", "#92c8aa")}
 INK = {".": None, "k": "#33343c", "r": "#a83238", "g": "#3a8a58", "b": "#3f6ea8", "y": "#d9a93c", "w": "#8a94a4", "n": "#7a5230", "p": "#8a5bb0"}
 ICONS = {                                                      # eleven dots a side
+    "check": "rrrrrbbbbbb|rrrrrbbbbbb|rrrrrbbbbbb|rrrrrbbbbbb|rrrrrbbbbbb|bbbbbrrrrrr|bbbbbrrrrrr|bbbbbrrrrrr|bbbbbrrrrrr|bbbbbrrrrrr|bbbbbrrrrrr",
     "petal": "rrr.....www|rrrrr.wwwww|rrrrr.wwwww|.rrrr.wwww.|.rrrr.wwww.|...........|.wwww.rrrr.|.wwww.rrrr.|wwwww.rrrrr|wwwww.rrrrr|www.....rrr",
     "bed": "...........|...........|n..........|n..........|nwww.......|nwwwrrrrrr.|nrrrrrrrrrn|nrrrrrrrrrn|nnnnnnnnnnn|n.........n|n.........n",
     "map": "nnn.....nnn|nyynnnnnyyn|nyyyyyyyyyn|nyygyyyyryn|nyggyyyyyyn|nygyyybbyyn|nyyyybbbyyn|nyyyyybyyyn|nyyyyyyyyyn|nyynnnnnyyn|nnn.....nnn",
@@ -256,10 +257,28 @@ def gate_board(word):
     return rgba(A.paint(GATEWOOD, k))
 
 
-def holo(c):
+def holo(c, high=16):
     """A sign of light: a bright rim, and lines across a dark pane one can see through. 64 by 64, the top 16 rows are used."""
-    y, x = np.mgrid[0:64, 0:64]; q = np.minimum(np.minimum(x, 63 - x), np.minimum(y, 15 - y)); p = np.array([[int(h[i:i + 2], 16) for i in (1, 3, 5)] for h in c]); out = np.zeros((64, 64, 4), np.uint8); out[..., :3] = np.where((y % 2)[..., None], p[0], p[0] * 0.75); out[..., 3] = 170
-    out[q == 0] = (*p[1], 110); out[q == 1] = (*p[2], 255); out[q == 2] = (*p[1], 255); out[((x < 2) | (x > 61)) & ((y < 2) | (y > 13))] = 0; out[16:] = 0; return Image.fromarray(out, "RGBA")
+    y, x = np.mgrid[0:64, 0:64]; q = np.minimum(np.minimum(x, 63 - x), np.minimum(y, high - 1 - y)); p = np.array([[int(h[i:i + 2], 16) for i in (1, 3, 5)] for h in c]); out = np.zeros((64, 64, 4), np.uint8); out[..., :3] = np.where((y % 2)[..., None], p[0], p[0] * 0.75); out[..., 3] = 170
+    out[q == 0] = (*p[1], 110); out[q == 1] = (*p[2], 255); out[q == 2] = (*p[1], 255); out[((x < 2) | (x > 61)) & ((y < 2) | (y > high - 3))] = 0; out[high:] = 0; return Image.fromarray(out, "RGBA")
+
+
+def banner():
+    """The red and gold cloths on Secondil's gates (the left 24 dots of 128), and beside them the panel over the door."""
+    y, x = np.mgrid[0:128, 0:128]; k = np.full((128, 128), 1.6) + 0.25 * np.sin(x * 1.6); ring = lambda a, b, r: np.abs(np.hypot(x - a, y - b) - r) < 1.1
+    gold = (x < 2) | ((x > 21) & (x < 24)) | (y < 2) | ((y > 109) & (y < 112)) | (y > 117)
+    for i in range(9): gold |= ring(11.5, 11 + 11 * i, 6.4) & (x < 24)
+    crest = (x >= 32) & (y < 32); gold = np.where(crest, (x < 35) | (x > 60) | (y < 3) | (y > 28) | ring(43, 11, 5) | ring(52, 11, 5) | ring(43, 20, 5) | ring(52, 20, 5), gold); red = A.paint(A.pal("#6e1a1a", "#8e2822", "#a8382c", "#c04c38", "#d86c50"), k); red[gold] = A.paint(A.pal("#8a5c1c", "#b48228", "#d8a83c", "#ecc860", "#f8e498"), 2.4 + 0.8 * np.sin(x * 0.9 + y * 0.7))[gold]
+    return rgba(red, (y < 118) | crest | ((x % 4 < 2) & (y < 122)))
+
+
+def hang_bar():
+    out = np.array(gate_board("I"))[:32, 32:64].copy(); y, x = np.mgrid[0:32, 0:32]; out[..., :3] = A.paint(GATEWOOD, 1.9 + 0.5 * np.sin(y * 1.7 + np.sin(x / 6)) - ((x < 1) | (x > 30) | (y < 1) | (y > 16)) * 1.2)
+    for i, c in enumerate("BAR"):
+        for j, row in enumerate(LETTERS[c].split("|")):
+            for q, d in enumerate(row):
+                if d == "#": out[4 + 2 * j:6 + 2 * j, 5 + 8 * i + 2 * q:7 + 8 * i + 2 * q, :3] = (52, 38, 26)
+    return Image.fromarray(out, "RGBA")
 
 
 def big(k, parts): return [{**e, "from": [round(8 + v * 16 / k, 4) for v in e["from"]], "to": [round(8 + v * 16 / k, 4) for v in e["to"]], **({"rotation": {**e["rotation"], "origin": [round(8 + v * 16 / k, 4) for v in e["rotation"]["origin"]]}} if "rotation" in e else {})} for e in parts]      # places in blocks from the middle
@@ -279,6 +298,17 @@ MODELS["town_gate"] = ({"log": "gate_log", "board": "gate_exit", "back": "gate_n
     + [part((-3.7, 0.62, -0.2), (3.7, 2.02, 0.2), "back", {"south": (0, 0, 16, 3), "north": (0, 0, 16, 3), "up": (0, 0, 16, 0.3), "down": (0, 2.7, 16, 3)}, "south up down"), part((-3.7, 0.62, -0.2), (3.7, 2.02, 0.2), "board", (0, 0, 16, 3), "north")]
     + [part((x - 0.7, y, -0.7), (x + 0.7, y + 0.13, 0.7), "rope", (0, 0, 16, 2), "north east south west up down", {"origin": [x, y, 0], "axis": "z", "angle": a}) for x in (-4, 4) for y, a in ((0.45, 8), (0.8, -14), (1.15, 6), (1.3, 17), (1.75, -10), (2.1, 5))]))
 MODELS["palisade"] = ({"log": "gate_stake"}, big(3.0, [part((-2.5 + 0.5 * i + 0.03, -2, -0.09), (-2.5 + 0.5 * i + 0.44, -2 + float(h), 0.09), "log", (0, 0, 8, 16)) for i, h in enumerate(_r.uniform(3.3, 4.1, 10))] + [part((-2.5, y, z), (2.5, y + 0.28, z + 0.1), "log", (0, 0, 16, 2)) for y in (-1.2, 0.6) for z in (-0.19, 0.09)]))
+HOLO = {"green": ("#0c4a34", "#3fe0a0", "#d8ffee"), "yellow": ("#3c3a0a", "#ff7a1a", "#ffc070"), "orange": ("#5a2408", "#ff6a1a", "#ffd0a0"), "magenta": ("#6e0a62", "#f040e0", "#ffd0ff"), "blue": ("#0a2c5a", "#3a90ff", "#d4eaff")}
+for _c in HOLO: MODELS[f"glow_{_c}"] = ({"pane": f"glow_{_c}"}, [{"from": [-4, 2, 8], "to": [20, 14, 8], "light_emission": 15, "shade": False, "faces": {"north": {"texture": "#pane", "uv": [0, 0, 16, 8]}}}])      # over a shop's door
+_ends = lambda n, d: {"north": (0, 0, n, d), "south": (0, 0, n, d), "up": (0, 0, n, 1), "down": (0, 0, n, 1), "east": (0, 0, 1, d), "west": (0, 0, 1, d)}
+MODELS["street_lamp"] = ({"iron": "lamp_iron", "glass": "lamp_glass"}, big(1.7, [part((-a, y0, -a), (a, y1, a), "iron") for a, y0, y1 in ((0.24, -2.4, -2.05), (0.17, -2.05, -1.5), (0.07, -1.5, 1.2), (0.13, -0.3, -0.16), (0.12, 0.75, 0.87), (0.2, 1.2, 1.28), (0.31, 1.92, 2.0), (0.2, 2.0, 2.14), (0.06, 2.14, 2.42))] + [part((-0.42, 0.95, -0.04), (0.42, 1.03, 0.04), "iron")]
+    + [part((-0.24, 1.28, -0.24), (0.24, 1.92, 0.24), "glass", faces="north east south west")] + [part((x - 0.03, 1.28, z - 0.03), (x + 0.03, 1.92, z + 0.03), "iron") for x in (-0.25, 0.25) for z in (-0.25, 0.25)]))
+for _e in MODELS["street_lamp"][1]:
+    if _e["faces"]["north"]["texture"] == "#glass": _e["light_emission"] = 14
+MODELS["gate_banner"] = ({"cloth": "banner"}, big(2.4, [part((-0.6, -3, -0.05), (0.6, 3, 0.05), "cloth", {"north": (0, 0, 3, 15), "south": (0, 0, 3, 15), "up": (0, 0, 3, 0.2), "down": (0, 14.8, 3, 15), "east": (0, 0, 0.2, 15), "west": (0, 0, 0.2, 15)})]))
+MODELS["gate_crest"] = ({"cloth": "banner"}, big(1.0, [part((-0.8, -0.8, -0.05), (0.8, 0.8, 0.05), "cloth", {"north": (4, 0, 8, 4), "south": (4, 0, 8, 4), "up": (4, 0, 8, 0.2), "down": (4, 0, 8, 0.2), "east": (4, 0, 4.2, 4), "west": (4, 0, 4.2, 4)})]))
+MODELS["sign_bar"] = ({"iron": "lamp_iron", "board": "hang_bar"}, [box((7.5, 14.2, 0), (8.5, 15.2, 16), "iron"), box((7.6, 11.5, 3), (8.4, 14.2, 3.6), "iron"), box((7.6, 11.5, 12.4), (8.4, 14.2, 13), "iron"), box((7.3, 3, 0.8), (8.7, 11.5, 15.2), "board", {"east": [0, 0, 16, 9], "west": [0, 0, 16, 9], **{s: [0, 0, 1, 9] for s in ("north", "south")}, "up": [0, 0, 16, 1], "down": [0, 0, 16, 1]})])
+MODELS["signpost"] = ({"log": "gate_stake", "board": "gate_plank"}, big(1.8, [part((-0.14, -2.1, -0.02), (0.14, 1.75, 0.26), "log"), part((-0.14, -0.55, -0.3), (0.14, 1.75, -0.16), "log", (0, 0, 4, 16))] + [part((a, y, -0.16), (b, y + 0.36, -0.02), "board", _ends(16, 2)) for y, a, b in ((1.15, -2.3, 2.45), (0.79, -2.42, 2.36), (0.43, -2.36, 2.25), (0.07, -2.05, 1.95), (-0.29, -1.2, 0.9))]))
 for _c in ("green",): MODELS[f"holo_{_c}"] = ({"pane": f"holo_{_c}"}, [{"from": [-14, 2, 8], "to": [30, 13, 8], "light_emission": 15, "shade": False, "faces": {s: {"texture": "#pane", "uv": [0, 0, 16, 4]} for s in ("north",)}}])      # (seen from the front only)
 
 
@@ -291,7 +321,7 @@ def main():
     oval = np.array(written(N, N, 0)); oval[:, :, :3] = (222, 214, 190); oval[np.hypot((x - 15.5) / 15.5, (y - 15.5) / 11) > 1] = 0; oval[(np.hypot((x - 15.5) / 15.5, (y - 15.5) / 11) > 0.84) & (oval[..., 3] > 0), :3] = (92, 80, 60); oval[14:16, 9:23, :3] = oval[18, 11:20, :3] = (110, 96, 74); items = np.zeros((64, 64, 4), np.uint8); items[:20] = np.array(written(64, 20, 0, "ITEM"))
     own = {"clay": rgba(A.paint(A.pal("#4a5260", "#626c7c", "#7b8696", "#959fac", "#b4bcc6"), 3.4 - x / 12 + 0.4 * np.sin(y * 0.8))), "fruit_red": fruit(("#6a1418", "#94222a", "#bc3a3c", "#dc625a", "#f09a88"), 1), "fruit_gold": fruit(("#7a5a14", "#a8821e", "#d0a834", "#e8c858", "#f6e498"), 2), "notice_big": written(N, N, 5, None, True), "notice_small": written(N, N, 6), "sign_oval": Image.fromarray(oval, "RGBA"), "sign_item": Image.fromarray(items, "RGBA")}
     own |= {"shingles": rgba(A.shingles(A.SHINGLE)), "trim_wood": rgba(A.paint(A.WEATHERED, 1.7 + 0.5 * np.sin(y * 1.3) + 0.4 * ((x * 3 + y * 7) % 13 < 2)))}
-    grain = 2 + 0.7 * np.sin(x * 1.1 + 0.8 * np.sin(y / 5)) + 0.4 * ((x * 5 + y) % 19 < 2); own |= {"gate_log": rgba(A.paint(GATEWOOD, grain)), "gate_stake": rgba(A.paint(GATEWOOD, grain - 0.3)), "rope": rgba(A.paint(ROPE, 2 + 1.4 * np.sin((x + y) * 1.57))), "gate_exit": gate_board("EXIT"), "gate_name": gate_board("FIRSTIA"), "holo_green": holo(("#0c4a34", "#3fe0a0", "#d8ffee"))}
+    grain = 2 + 0.7 * np.sin(x * 1.1 + 0.8 * np.sin(y / 5)) + 0.4 * ((x * 5 + y) % 19 < 2); own |= {"gate_log": rgba(A.paint(GATEWOOD, grain)), "gate_stake": rgba(A.paint(GATEWOOD, grain - 0.3)), "rope": rgba(A.paint(ROPE, 2 + 1.4 * np.sin((x + y) * 1.57))), "gate_exit": gate_board("EXIT"), "gate_name": gate_board("FIRSTIA"), "holo_green": holo(HOLO["green"]), "banner": banner(), "hang_bar": hang_bar(), "gate_plank": rgba(A.paint(GATEWOOD, 2.2 + 0.6 * np.sin(y * 1.4 + 1.5 * np.sin(x / 5)) - (y % 4 == 3) * 0.7)), **{f"glow_{c}": holo(q, 32) for c, q in HOLO.items()}}
     art = {**own, "lamp_iron": rgba(A.paint(IRON, 2 + 0.8 * np.sin(x * 1.7 + y))), "lamp_glass": rgba(lamp), "crate": rgba(np.transpose(planks(CRATE, 7), (1, 0, 2))), "greens_violet": greens(("#7a5ad0", "#9a7ae8", "#5a48b0"), 1), "greens_white": greens(("#f4f4ee", "#f0d860", "#ffffff"), 2), "greens_red": greens(("#e05038", "#f0c040", "#e88030", "#f4e070"), 3),
            **{f"awning_{c}": awning(p) for c, p in CLOTH.items()}, **{f"scallop_{c}": scallop(p) for c, p in CLOTH.items()}, **{f"sign_{i}": board(i) for i in ICONS}, "moon": moon(), "heart": rgba(A.paint(A.pal("#c08a18", "#e0b030", "#f4d058", "#fce890", "#fffbd0"), 1.5 + (x * 7 + y * 5) % 3)), **{f"shelf_{c}": rgba(A.paint(A.pal(*q), 4 - 3 * np.hypot(x - 15.5, y - 15.5) / 21 - 0.5 * ((x * 5 + y * 3) % 11 < 2))) for c, q in (("pink", ("#b0609c", "#d484b8", "#eca6cc", "#f8c6dc", "#fde4ee")), ("pale", ("#b89488", "#d8b8a8", "#ecd4c4", "#f8e8dc", "#fffaf2")))}, "shelf_rim": rgba(A.paint(A.pal("#c8a0b4", "#dcbccc", "#ecd6e0", "#f6e8ee", "#ffffff"), 2.0 + (np.arctan2(y - 15.5, x - 15.5) * 9 % 2 < 1))), **{f"petal_{c}": rgba(A.paint(p, 4 - 3.4 * np.hypot(x - 15.5, y - 15.5) / 21 - 0.7 * (np.abs((x - 15.5) * 0.7) % 5 < 1))) for c, p in PETALS.items()}}
     for name, im in art.items(): save_png(im, T / f"{name}.png")

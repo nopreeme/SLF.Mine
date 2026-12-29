@@ -43,6 +43,7 @@ Inside the walls of Firstia, Secondil and Thirdrema no monsters appear: `build.p
   the places; the first three are marked for the quests with `slf:spot/set`.
 - **Secondil:** `secondil.py`. Everything is counted from the town's middle and turned for its four sides: `EDGES` (terraces), `RINGS` (streets), `KNOWN` (the inn, bar,
   shops), `ROWS` (the other houses fill up by themselves), `STALLS`, `FOLK`. Its castle is closed for now.
+  Its fronts are the `t_s_` looks of `townhouse.py` (`GROUND`: ground floors that differ, `SHOPS`: the boards and signs of light); the models come from `tools/gen_town.py`.
 - **Thirdrema:** `thirdrema.py`. Everything is counted from the front wall inwards (`u`) and from the main street to the south (`v`): `EDGES` and `LEVELS` (terraces), `KNOWN` (inn, shops),
   `GATES` (the exits to the Iron Ruin, the Grotto and the Crater Lake: built, but shut until those lands exist), `PASS` (the level for the Upper Tier; the same number stands in
   `slf:town/upper/watch`). The gate, the wall and the three tiers follow the anime; the street plan is our own. Each exit is on the side its road leaves by on the owner's map (`../world_map.json`; a test
