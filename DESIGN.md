@@ -219,11 +219,13 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 - **General Dullahan** is the rare monster of the Canyon of the Ancient Souls, between Fourfolkshire and Eighthold. Known from the series: headless knight, headless
   horse, both in armour; a canyon full of undead in violet mist, where holy water helps; it drops its great sword, the Decapitator, which does more to a neck. Ours: the
   level (42–48), the numbers, and that its charge cuts at neck height, so that ducking saves you. Until the map has the canyon it lives in the badlands
-  (`tags/worldgen/biome/canyon_mobs`); a biome called `slf:canyon` gets it by itself. The canyon's other monster, the Wyvern Zombie, is still to do.
+  (`tags/worldgen/biome/canyon_mobs`); a biome called `slf:canyon` gets it by itself. The canyon's monsters are now complete.
 - **Crystal Scorpions** live on the Crystal Nest Cliff. Known from the series: giants of pure white crystal without eyes, well over level 100; hidden among the crystals, they
   attack from ambush, in swarms, with charges, claws and sting; they drop Carapace, Pincer, Leg and Claw, and more rarely the Stinger. Ours: the numbers, how they look hidden, and that
   the sting gets stuck in the ground. Until the map has the cliff they live on the ice spikes (`tags/worldgen/biome/crystal_mobs`); a biome called `slf:crystal_nest_cliff` gets them by
   itself. Gilta Brille, which is made from these pieces, waits for the owner's reference library.
+- **Wyvern Zombies** are the common undead of the same canyon. Known from the series: small undead dragons; that is all, no attacks and no drops are named. Ours: the
+  numbers, the pounce with the curse, and that they fall to a heap of bones and stand up once more unless the heap is smashed or struck with holy power.
 - **The Humming Lich** is the area boss of the same canyon and the source of its miasma. Known from the series: a sorceress with a grudge, now a singing skeleton; blows
   that are not holy don't hurt it; its miasma hurts and curses (a part of your health and stats is gone); it splits into seven bodies with swords, spears, bows and axes that
   share one health and can be picked off one by one; low strength for its place; it drops Grudge Bone Shards, for magic that works with curses. Ours: the numbers; a fifth of

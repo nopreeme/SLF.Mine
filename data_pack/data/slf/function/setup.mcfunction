@@ -184,6 +184,9 @@ scoreboard objectives add slf.call dummy
 scoreboard objectives add slf.brood dummy
 # Where General Dullahan is in its charge (mob/general_dullahan/tick)
 scoreboard objectives add slf.ride dummy
+# Where a Wyvern Zombie is in its pounce or its heap (mob/wyvern_zombie/tick), and which landing spot is its own
+scoreboard objectives add slf.wyv dummy
+scoreboard objectives add slf.wyv_id dummy
 # Which special attack a Crystal Scorpion is in (mob/crystal_scorpion/tick)
 scoreboard objectives add slf.scorp dummy
 # Holy Water and the curse of the miasma: seconds left (holy/second). The Humming Lich's bodies: ten times their health a tick ago

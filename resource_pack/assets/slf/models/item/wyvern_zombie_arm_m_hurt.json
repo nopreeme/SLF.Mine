@@ -1,0 +1,7 @@
+{
+ "parent": "slf:item/wyvern_zombie_arm_m",
+ "textures": {
+  "0": "slf:item/wyvern_zombie_hurt",
+  "particle": "slf:item/wyvern_zombie_hurt"
+ }
+}

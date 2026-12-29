@@ -419,6 +419,7 @@ POSES = {"goblin": BONES, "red_hat_goblin": BONES, "orc": BONES, "vorpal_bunny":
          "empire_bee": ("_body", "_wing", "_wing_m"), "empire_bee_worker": ("_body", "_wing", "_wing_m"), "empire_bee_queen": ("_body", "_abd", "_head", "_wing", "_wing_m", "_legs"),
          "golden_scorpion": ("_body", "_tail", "_sting", "_claw", "_claw_m", "_legs", "_legs_m"),
          "crystal_scorpion": ("_body", "_tail", "_sting", "_claw", "_claw_m", "_legs", "_legs_m"),
+         "wyvern_zombie": ("_body", "_head", "_tail", "_arm", "_arm_m", "_leg", "_leg_m"),
          "general_dullahan": ("_body", "_neck", "_knight", "_arm", "_arm_m", "_tail", "_fore", "_fore_m", "_hind", "_hind_m"),
          "quad_beetle": ("_body", "_head", "_pin", "_pin_m", "_case", "_case_m", "_legs", "_legs_m"),
          # the bosses, in parts too (mob/boss/ravenous_snake, mud_digger)

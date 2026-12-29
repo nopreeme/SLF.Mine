@@ -2,7 +2,8 @@
 #   Rampant Forest (forests and taiga above y=55): 8 in 20 become Goblins, 1 in 20 an Orc leading two more goblins,
 #   1 in 20 is replaced by a rare Vorpal Bunny
 #   Prismatic Forest Grotto (lush caves): 1 in 5 is replaced by a Quad Beetle or a swarm of Empire Bees (mob/grotto)
-#   Canyon of the Ancient Souls (badlands, until the map has it), at night only: 1 in 30 is replaced by General Dullahan
+#   Canyon of the Ancient Souls (badlands, until the map has it), at night only: 1 in 30 is replaced by General Dullahan,
+#   3 in 10 by a Wyvern Zombie
 #   Crystal Nest Cliff (ice spikes, until the map has it): 1 in 5 makes way for Crystal Scorpions lying in wait;
 #   at night 1 in 30 is replaced by a Golden Scorpion
 #   Diremarsh (swamps above y=55), at night only: 1 in 2 become Redcap Goblins
@@ -19,6 +20,8 @@ execute if predicate slf:night if biome ~ ~ ~ #slf:area/diremarsh if score #roll
 execute store result score #rare slf.tmp run random value 1..30
 execute if score #dullahan slf.tmp matches 1.. run scoreboard players operation #rare slf.tmp = #dullahan slf.tmp
 execute if score #rare slf.tmp matches 1 if predicate slf:night if predicate slf:sky if biome ~ ~ ~ #slf:canyon_mobs run return run function slf:mob/general_dullahan/replace
+execute if score #wyvern slf.tmp matches 1.. run scoreboard players operation #roll slf.tmp = #wyvern slf.tmp
+execute if score #roll slf.tmp matches 1..6 if predicate slf:night if predicate slf:sky if biome ~ ~ ~ #slf:canyon_mobs run return run function slf:mob/wyvern_zombie/replace
 execute if score #golden slf.tmp matches 1.. run scoreboard players operation #rare slf.tmp = #golden slf.tmp
 execute if score #rare slf.tmp matches 1 if predicate slf:night if predicate slf:sky if biome ~ ~ ~ #slf:crystal_mobs run return run function slf:mob/golden_scorpion/replace
 execute if score #roll slf.tmp matches 1..4 if biome ~ ~ ~ #slf:crystal_mobs run return run function slf:mob/crystal_scorpion/replace

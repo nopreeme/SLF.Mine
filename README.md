@@ -11,7 +11,7 @@ all vanilla — no mods — and built from the project's [design document](DESIG
 - **Classes** that evolve: 8 starting classes and 43 jobs from the series, with an evolution menu
 - **Skills learned through play**: focus one, then earn it by attacking, sprinting, jumping or taking hits
 - **9 stats**, levels 1–99, and levels 100–150 after the **Altar of Awakening**
-- **Monsters** with levels and their own drops: Goblin, Redcap Goblin, Orc, Mud Frog, Ground Sheep, Quad Beetle, Empire Bees and their Queen, General Dullahan, Crystal Scorpions, the Golden Scorpion, Vorpal Bunny
+- **Monsters** with levels and their own drops: Goblin, Redcap Goblin, Orc, Mud Frog, Ground Sheep, Quad Beetle, Empire Bees and their Queen, General Dullahan, Wyvern Zombies, Crystal Scorpions, the Golden Scorpion, Vorpal Bunny
 - **Three area bosses** with 3D bodies (the Ravenous Snake, the Mud Digger, the Humming Lich)
 - **The Seven Colossi**: four are in the pack with boss bars (Wethermon, Lycagon, Ctarnidd, Siegwurm); three are
   planned
@@ -298,6 +298,7 @@ creature types). Each shows its level in its name.
 | **Empire Bee Hunter** | Two or three in every swarm | 20–25 | Empire Bee Stinger 30%, Mandible 30%, Mahni Purse 30% |
 | **Empire Bee Queen** | One swarm in ten | 33–36 | Empire Bee Queen Stinger, 1–2 Empire Bee Stingers, 8–12 Mahni Purses |
 | **General Dullahan** | Rare: 1 in 30 zombies of the badlands at night, under the open sky (and of the biome `slf:canyon`, the Canyon of the Ancient Souls, once the map has it); one at a time, gone at dawn | 42–48 | General Dullahan's Decapitator 50%, 12–20 Mahni Purses |
+| **Wyvern Zombie** | 3 in 10 zombies of the badlands at night, under the open sky (and of `slf:canyon` once the map has it); gone at dawn | 40–46 | 2–5 bones, 2–4 Mahni Purses |
 | **Crystal Scorpion** | Ice spikes (and the biome `slf:crystal_nest_cliff` once the map has it): 1 in 5 zombies makes way for two or three, lying hidden | 101–110 | Crystal Scorpion's Carapace 50%, Crystal Leg 50%, Crystal Claw 40%, Crystal Pincer 35%, Crystal Scorpion's Stinger 8%, 6–10 Mahni Purses |
 | **Golden Scorpion** | Rare: 1 in 30 zombies of the ice spikes (and of `slf:crystal_nest_cliff` once the map has it) at night, under the open sky; one at a time, gone at dawn | 115–120 | Gleaming Crystal Stinger (cut it off, or 25%), Reaping Crystal Claw 60%, Darkening Crystal Shell 60%, Whipping Crystal Tail 50%, Crystal Lifecore 20%, 20–30 Mahni Purses |
 
@@ -322,6 +323,9 @@ creature types). Each shows its level in its name.
 - **General Dullahan** — the headless knight on a headless horse, in violet mist. When the horse rears, a charge follows: 19 blocks straight ahead,
   with the blade at the height of a neck, for its attack + 10. **Duck (sneak) and it goes over your head.** Then the horse has to pull up, and for 1.5
   seconds its armour doesn't count. It is undead: healing potions hurt it, and Smite works
+- **Wyvern Zombie** — a small dragon of nothing but bones. When it crouches, a pounce follows: a ring shows where it lands, 22 ticks later. Whoever is still
+  in it takes its attack + 4 and the curse of the miasma (a quarter less health for 15 seconds; Holy Water keeps it off). At a third of its health it
+  **falls to a heap of bones** and stands up again after 4 seconds with 60% of its health, once. Smash the heap before that; a holy blow scatters it at once
 - **Crystal Scorpion** — a giant of white crystal without eyes. Folded up it looks like a heap of crystal, with no name over it; only now and then it glints. Come
   within 6 blocks, or hit it, and it springs up with all the others within 16 blocks. From afar it raises its claws and charges 16 blocks straight ahead (attack + 6). From near it
   draws back its sting: a ring shows where it will land (attack + 12). Then the sting is stuck in the ground for 1.5 seconds, and its armour doesn't count: strike
@@ -877,7 +881,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_test_commands.py` | Give commands, kits, class setups and the test menu |
 | `tools/gen_item_docs.py` | `ITEMS.md` |
 | `tools/gen_mob_models.py` | Mob bodies and heads, and the newer item icons |
-| `tools/gen_mob_anim.py` | Smooth mob movement (`mob/rig`), from the `"rig"` part of a mob's file in `tools/ref_models`. Goblins, Redcaps, orcs, Ground Sheep, Quad Beetles, Empire Bees, General Dullahan, Crystal Scorpions, the Golden Scorpion, the Mud Digger, the Ravenous Snake, Lycagon, Wethermon, Ctarnidd and Siegwurm |
+| `tools/gen_mob_anim.py` | Smooth mob movement (`mob/rig`), from the `"rig"` part of a mob's file in `tools/ref_models`. Goblins, Redcaps, orcs, Ground Sheep, Quad Beetles, Empire Bees, General Dullahan, Wyvern Zombies, Crystal Scorpions, the Golden Scorpion, the Mud Digger, the Ravenous Snake, Lycagon, Wethermon, Ctarnidd and Siegwurm |
 | `tools/gen_effects.py` | Attack effects (`slf:fx/*`): warning rings, cracks, shock waves, splashes, poison pools, lightning, wind, claws |
 | `tools/gen_weapons.py` | The weapons from `tools/weapons.json`: rarity, damage, speed, wear and text (`slf:give/*`, drops), and the rarity frames |
 | `tools/gen_armor_items.py`, `tools/gen_items.py` | The armour from `tools/armor.json`, and everything else from `tools/items.json`: numbers, text and tooltip (`slf:give/*`, drops) |

@@ -282,6 +282,8 @@ EFFECTS = {
     # the Humming Lich: the Grudge under your feet, its Song, and the song of its other bodies
     "lich_grudge_warn": warning(1.9, 18, "hex_warn", "hex_fill"), "lich_grudge": burst("hex", 1.6, crack=False), "lich_song_warn": warning(7, 40, "hex_warn", "hex_fill"), "lich_song": burst("hex", 5.0, crack=False, deep=1.3),
     "lich_echo_warn": warning(3.6, 40, "hex_warn", "hex_fill"), "lich_echo": burst("hex", 2.7, crack=False, deep=0.8),
+    # a Wyvern Zombie's pounce
+    "wyvern_warn": warning(2.2, 22, "hex_warn", "hex_fill"), "wyvern_land": burst("hex", 1.6, crack=True),
     # the Golden Scorpion's poison: one shot, or a wide spray
     "acid_shot_warn": warning(2.2, 14, "acid_warn", "acid_fill"), "acid_shot": burst("acid", 1.7, crack=False, deep=0.8) + [("puddle_acid", 0.04, [(0, 0, .3, 0), (1, 4, 2.2, 10), (6, 50, 2.2, 25), (58, 8, .05, 30)], 67, True)],
     "acid_wide_warn": warning(3.6, 14, "acid_warn", "acid_fill"), "acid_wide": burst("acid", 2.8, crack=False, deep=0.6) + [("puddle_acid", 0.04, [(0, 0, .3, 0), (1, 4, 3.6, 10), (6, 50, 3.6, 25), (58, 8, .05, 30)], 67, True)],

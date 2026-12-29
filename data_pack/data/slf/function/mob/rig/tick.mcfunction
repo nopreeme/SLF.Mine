@@ -8,6 +8,7 @@ execute if entity @s[tag=slf.body_quad_beetle] run return run function slf:mob/r
 execute if entity @s[tag=slf.body_golden_scorpion] run return run function slf:mob/rig/golden_scorpion/tick
 execute if entity @s[tag=slf.body_humming_lich_shade] run return run function slf:mob/rig/humming_lich_shade/tick
 execute if entity @s[tag=slf.body_crystal_scorpion] run return run function slf:mob/rig/crystal_scorpion/tick
+execute if entity @s[tag=slf.body_wyvern_zombie] run return run function slf:mob/rig/wyvern_zombie/tick
 execute if entity @s[tag=slf.body_general_dullahan] run return run function slf:mob/rig/general_dullahan/tick
 execute if entity @s[tag=slf.body_empire_bee] run return run function slf:mob/rig/empire_bee/tick
 execute if entity @s[tag=slf.body_empire_bee_worker] run return run function slf:mob/rig/empire_bee_worker/tick

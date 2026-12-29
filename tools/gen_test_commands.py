@@ -270,7 +270,7 @@ def main():
     write("test/time_night.mcfunction", [GENERATED, "time set 18000", "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T("Midnight, full moon.", "yellow")])])
     write("test/time_day.mcfunction", [GENERATED, "time set 1000", "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T("Morning.", "yellow")])])
     for gid, name in (("goblin", "Goblin"), ("red_hat_goblin", "Redcap Goblin"), ("orc", "Orc"), ("mud_frog", "Mud Frog"), ("ground_sheep", "Ground Sheep"), ("quad_beetle", "Quad Beetle"),
-                      ("empire_bee_worker", "Empire Bee Worker"), ("empire_bee_hunter", "Empire Bee Hunter"), ("empire_bee_queen", "Empire Bee Queen"), ("general_dullahan", "General Dullahan"), ("crystal_scorpion", "Crystal Scorpion"), ("golden_scorpion", "Golden Scorpion")):
+                      ("empire_bee_worker", "Empire Bee Worker"), ("empire_bee_hunter", "Empire Bee Hunter"), ("empire_bee_queen", "Empire Bee Queen"), ("general_dullahan", "General Dullahan"), ("wyvern_zombie", "Wyvern Zombie"), ("crystal_scorpion", "Crystal Scorpion"), ("golden_scorpion", "Golden Scorpion")):
         write(f"test/mob/{gid}.mcfunction", [GENERATED, f"execute positioned ^ ^ ^3 run function slf:mob/{gid}/spawn",
               "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T(f"{'' if gid == 'general_dullahan' else 'An ' if name[0] in 'AEIO' else 'A '}{name} appears.", "yellow")])])
     write("test/mob/clear.mcfunction", [GENERATED, "execute store result score #n slf.tmp run kill @e[tag=slf.mob,distance=..32]",
