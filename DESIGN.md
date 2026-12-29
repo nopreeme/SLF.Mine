@@ -109,7 +109,8 @@ What the manga's own "Strategy Forum" pages (volumes 7 and 14, sent by the owner
   Its **guards** wear what the anime shows: a round grey-green helmet with ear flaps, smooth plate, white cloth under the belt
   (`secondil_guard`). Ours: the front of the legs and boots, their words and their spear. Other towns keep the teal `town_guard`.
 - **Thirdrema** is the big city, on a mountain like a wedding cake with three tiers: the castle tier for the nobility, the upper
-  tier for high-level players, the lower tier for commoners. Alert guards at the gates stop whoever looks odd.
+  tier for high-level players, the lower tier for commoners. Alert guards at the gates stop whoever looks odd. They look as in the
+  anime (`npc/place/thirdrema_guard`; the generic `town_guard` in teal is for the other towns); what they say is ours.
 - **The Iron Ruin of the Divinity** joins Thirdrema to Sixenveldt: a ruin of the Age of Divinity, dark walls with lines like
   circuits, floating blocks of metal, more ruined the deeper you go.
 - **Tearlight Lake** is hidden there: a deep blue underground lake with light drifting over it like snow. The Livestide Lake Serpent
@@ -123,7 +124,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 - **The sigil** on the Redcaps' banner: nobody in Secondil knows it. Garren thinks somebody in Thirdrema might.
 - **The humming** in the marsh's deep pools (Tomic's journal, Old Borric): it leads to the Humming Lich in the Canyon of
-  Ancient Souls.
+  Ancient Souls (built: it hums the same tune before it is seen).
 - **Who teaches the Redcaps** to forge iron, plan and call for help: the trail leads west.
 
 ## Decided
@@ -192,7 +193,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   Zanbaralia (the last from Lycagon's Fang); Rust Sabers from goblins. The Flamehair Fin (Arctus Regalecus) and the Mirror Bone (Atlanticus Lepnorca) are the series'
   own; Ctarnidd drops them, because it summons both monsters in its fight, until they exist themselves.
 - **Still only by command** (13 weapons). In the series they need: Togetsu a Quad Beetle Shell and Vorpal Choppers, forged by Vysache; Whalelore Togetsu, a Golden
-  Scorpion's stinger and a scale of Atlanticus Lepnorca; the Empire Bee Twin an Empire Bee Queen; and Bilac reforges General Dullahan's
+  Scorpion's stinger (the Gleaming Crystal Stinger, which now exists) and a scale of Atlanticus Lepnorca; the Empire Bee Twin an Empire Bee Queen; and Bilac reforges General Dullahan's
   Decapitator into the Flame General's; Gilta Brille Crystal Scorpions. The Crescent Blade waits for a shop in another town. Open: Wethermon's Blade, Antinomy and
   Caledfwlch.
 - **The Slaughter Bringer becomes a sword**, the black one-handed magic sword of the series; what we have now is a polearm. Decided, not built: new work on
@@ -215,15 +216,28 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   Ours: levels and numbers, the pollen balls on a Worker's legs (to tell it from a Hunter), that the Queen calls Hunters three times, and the Queen Stinger (the series only
   says that parts of a Queen went into the Empire Bee Twin; its recipe waits for the reference library). The web novel's other bees (General, Chancellor, Knights, Guards,
   Princess) are not made: no pictures. Inside each is a real bee, so it flies and stings by itself; `mob/empire_bee` keeps it angry, alive and out of beehives.
-  `mob/grotto` decides what comes in a cave monster's place.
+  `mob/grotto` decides what comes in a cave monster's place. One swarm at a time (none where four bees are within 48 blocks): measured in the built
+  cavern, two swarms at once killed a beginner in iron armour in 4 to 5 seconds.
 - **General Dullahan** is the rare monster of the Canyon of the Ancient Souls, between Fourfolkshire and Eighthold. Known from the series: headless knight, headless
   horse, both in armour; a canyon full of undead in violet mist, where holy water helps; it drops its great sword, the Decapitator, which does more to a neck. Ours: the
   level (42–48), the numbers, and that its charge cuts at neck height, so that ducking saves you. Until the map has the canyon it lives in the badlands
-  (`tags/worldgen/biome/canyon_mobs`); a biome called `slf:canyon` gets it by itself. The canyon's other monsters, the Wyvern Zombie and the Humming Lich, are still to do.
+  (`tags/worldgen/biome/canyon_mobs`); a biome called `slf:canyon` gets it by itself. The canyon's monsters are now complete.
 - **Crystal Scorpions** live on the Crystal Nest Cliff. Known from the series: giants of pure white crystal without eyes, well over level 100; hidden among the crystals, they
   attack from ambush, in swarms, with charges, claws and sting; they drop Carapace, Pincer, Leg and Claw, and more rarely the Stinger. Ours: the numbers, how they look hidden, and that
   the sting gets stuck in the ground. Until the map has the cliff they live on the ice spikes (`tags/worldgen/biome/crystal_mobs`); a biome called `slf:crystal_nest_cliff` gets them by
   itself. Gilta Brille, which is made from these pieces, waits for the owner's reference library.
+- **Wyvern Zombies** are the common undead of the same canyon. Known from the series: small undead dragons; that is all, no attacks and no drops are named. Ours: the
+  numbers, the pounce with the curse, and that they fall to a heap of bones and stand up once more unless the heap is smashed or struck with holy power.
+- **The Humming Lich** is the area boss of the same canyon and the source of its miasma. Known from the series: a sorceress with a grudge, now a singing skeleton; blows
+  that are not holy don't hurt it; its miasma hurts and curses (a part of your health and stats is gone); it splits into seven bodies with swords, spears, bows and axes that
+  share one health and can be picked off one by one; low strength for its place; it drops Grudge Bone Shards, for magic that works with curses. Ours: the numbers; a fifth of
+  the damage instead of none, so that nobody is stuck; who counts as holy (`holy/blow`, and the same list in the enchantment `miasma_body`); that Lysa sells Holy Water
+  until there is a church; its scythe and hammer; the staff of bones comes from the manga's Strategy Forum. Not made: the miasma over the whole canyon (the map's fog), and
+  one head that breathes fire (web novel only). `holy/curse` and `holy/ward` are there for every other undead that should curse.
+- **The Golden Scorpion** is the rare one among them. Known from the series: a night hunter of its own kind, bigger, faster and smarter, with a weaker shell; it sprays an erosive
+  poison, focused or wide; it heals in the moonlight on a high place, standing still, until it is attacked; Sunraku cuts off its stinger; its five drops. Ours: the numbers, the 60
+  damage for the stinger, that the poison wears down armour, and that it heals wherever it sees the sky. Not made: that Crystal Scorpions fight it, and that its claws break off too.
+  It took over the old placeholder of the Gleaming Crystal Stinger. It lives where they do (`crystal_mobs`), at night.
 - **The Solo Killer's Trophy** is won once per player. "Alone" means nobody else hit the Mud Digger and it hit nobody else;
   bystanders don't count. The title stands before the player's name.
 

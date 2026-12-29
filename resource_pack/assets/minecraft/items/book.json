@@ -11,13 +11,6 @@
         }
       },
       {
-        "when": "slf.gleaming_crystal_stinger",
-        "model": {
-          "type": "minecraft:model",
-          "model": "slf:item/gleaming_crystal_stinger"
-        }
-      },
-      {
         "when": "slf.mud_frog_skin",
         "model": {
           "type": "minecraft:model",

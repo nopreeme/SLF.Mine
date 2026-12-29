@@ -125,7 +125,7 @@ draw_bee_queen_stinger = draw_rows(["..............k.", ".............klk", "...
 CRYSTAL = {"k": (22, 44, 84), "d": (58, 108, 172), "m": (110, 166, 218), "l": (176, 216, 246), "h": (228, 244, 255), "w": (255, 255, 255)}
 
 
-def draw_facets(*facets):
+def draw_facets(*facets, pal=None):
     def draw(px):
         on = {}
         for shade, *pts in facets:
@@ -137,8 +137,8 @@ def draw_facets(*facets):
                     if c: on[x, y] = shade
         for (x, y) in list(on):
             for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-                if q not in on and 0 <= q[0] < 16 and 0 <= q[1] < 16: px[q] = CRYSTAL["k"] + (255,)
-        for q, shade in on.items(): px[q] = CRYSTAL[shade] + (255,)
+                if q not in on and 0 <= q[0] < 16 and 0 <= q[1] < 16: px[q] = (pal or CRYSTAL)["k"] + (255,)
+        for q, shade in on.items(): px[q] = (pal or CRYSTAL)[shade] + (255,)
     return draw
 
 
@@ -147,6 +147,16 @@ draw_crystal_pincer = draw_facets(("l", (4, 15), (2, 8), (5, 3), (12, 1), (8, 5)
 draw_crystal_leg = draw_facets(("m", (4, 7), (13, 3), (14, 6), (6, 10)), ("l", (4, 7), (13, 3), (13, 4.4), (5, 8.4)), ("l", (2, 15), (3, 7), (7, 8), (5, 12)), ("h", (2.4, 14), (3, 7), (5, 8), (4, 11)), ("w", (3, 8), (2, 1), (4, 3), (6.4, 7.6)), ("m", (4.4, 7.8), (3.6, 3), (6.4, 7.6)))
 draw_crystal_claw = draw_facets(("l", (3, 2), (8, 1), (12, 5), (13, 9), (10, 15), (9, 10), (7, 7)), ("h", (4, 2.4), (8, 1.6), (11, 5), (10, 8), (7, 4.6)), ("d", (3, 2), (7, 7), (9, 10), (10, 15), (10, 9), (8, 5)), ("w", (6, 2), (8, 2), (9, 4), (8, 4)))
 draw_crystal_stinger = draw_facets(("m", (14, 2), (13, 7), (8, 11), (2, 15), (7, 7), (9, 3)), ("l", (14, 2), (9, 3), (7, 7), (2, 15), (8, 9)), ("h", (12, 3), (9, 4), (7.6, 7), (5, 11), (9, 7)), ("w", (12, 3), (10, 3.6), (9, 6)), ("d", (13, 7), (8, 11), (2, 15), (9, 9)), ("l", (6, 2), (10, 3), (8, 5.4)), ("m", (15, 9), (12.6, 6), (11, 8.6)))
+# Golden Scorpion: the same in amber
+AMBER = {"k": (62, 20, 4), "d": (150, 62, 6), "m": (208, 118, 12), "l": (244, 184, 32), "h": (255, 226, 104), "w": (255, 251, 226)}
+draw_gleaming_crystal_stinger = draw_facets(("l", (2, 3), (6, 1), (11, 3), (9, 8), (4, 8)), ("m", (4, 8), (9, 8), (13, 14), (8, 11)), ("h", (6, 1), (11, 3), (12, 8), (14, 15), (9, 8)), ("d", (3, 5), (6, 6), (7, 10), (4, 8)), ("w", (6, 2), (9, 3), (8, 5), (6, 4)), ("d", (9, 9), (12, 12), (10, 12)), pal=AMBER)
+draw_reaping_crystal_claw = draw_facets(("l", (1, 14), (1, 8), (4, 3), (10, 1), (15, 3), (9, 5), (6, 9), (4, 14)), ("m", (4, 14), (6, 9), (9, 5), (15, 3), (10, 7), (7, 12)), ("h", (2, 8), (5, 3.6), (10, 1.6), (6, 5), (3, 10)), ("d", (3, 11), (5, 9), (5, 13)), ("m", (8, 15), (9, 11), (14, 8), (12, 13)), ("w", (5, 4), (8, 2), (7, 4)), pal=AMBER)
+draw_darkening_crystal_shell = draw_facets(("l", (1, 5), (8, 1), (8, 9), (3, 11)), ("m", (8, 1), (15, 5), (13, 11), (8, 9)), ("d", (3, 11), (8, 9), (13, 11), (8, 15)), ("h", (2, 5.4), (8, 2), (8, 4.6), (3, 8)), ("d", (10, 4), (13, 6), (11, 9)), ("w", (5, 4.4), (8, 2.6), (7, 5)), ("m", (3, 11), (8, 9), (8, 15)), pal=AMBER)
+draw_whipping_crystal_tail = draw_facets(("l", (1, 15), (2, 10), (6, 10), (5, 14)), ("m", (4, 10), (3, 6), (7, 5), (8, 9)), ("l", (6, 6), (7, 2), (11, 2), (10, 6)), ("m", (10, 5), (11, 1), (15, 3), (13, 7)), ("h", (2, 14), (2.6, 10.6), (4, 10.6), (3.4, 14)), ("h", (7, 5), (7.6, 2.6), (9.4, 2.6), (9, 5)), ("d", (5, 9), (5, 6), (7, 7)), ("w", (12, 2), (14, 3), (12.4, 4)), pal=AMBER)
+draw_crystal_lifecore = draw_facets(("m", (8, 1), (13, 5), (13, 11), (8, 15), (3, 11), (3, 5)), ("l", (8, 1), (13, 5), (8, 8), (3, 5)), ("d", (3, 11), (8, 8), (13, 11), (8, 15)), ("h", (8, 4), (11, 7), (8, 12), (5, 7)), ("w", (8, 5.4), (9.6, 7.4), (8, 10), (6.4, 7.4)), pal=AMBER)
+# The Humming Lich's: a splinter of bone with the miasma still in its cracks
+GRUDGE = {"k": (34, 20, 44), "d": (120, 104, 120), "m": (178, 166, 168), "l": (222, 214, 206), "h": (250, 246, 234), "w": (188, 92, 236)}
+draw_grudge_bone_shard = draw_facets(("l", (2, 15), (3, 9), (8, 3), (14, 1), (10, 7), (6, 13)), ("m", (6, 13), (10, 7), (14, 1), (13, 6), (9, 12)), ("h", (3, 13), (4, 9), (9, 4), (12, 2.4), (7, 8)), ("d", (9, 12), (13, 6), (14, 9), (11, 13)), ("w", (5, 12), (7, 8), (8, 8.6), (6.4, 11)), ("w", (8.6, 6.6), (11, 4), (10, 7)), pal=GRUDGE)
 # Mandible: a crescent with a tooth inside
 draw_mandible = draw_rows(["................", "......kkkk......", "....kkhhlmkk....", "...khhllmmmdk...", "..khlmmmmkkkk...", "..khlmmkk.......", ".khlmmk.........", ".khlmdkkk.......", ".khlmmmdk.......", ".khlmmdk........", ".kklmmdk........", "..klmmddk.......", "..kkmmmddkk.....", "...kkmmmdddkk...", "....kkkmmddkkk..", ".......kkkkk...."])
 # Elytron: a clear wing with dark veins
@@ -407,12 +417,16 @@ BONES = ("_body", "_head", "_arm", "_arm_m", "_leg", "_leg_m")                  
 POSES = {"goblin": BONES, "red_hat_goblin": BONES, "orc": BONES, "vorpal_bunny": ("", "_leap"), "mud_frog": ("", "_leap"),
          "ground_sheep": ("_body", "_head", "_jaw", "_fore", "_fore_m", "_hind", "_hind_m"),
          "empire_bee": ("_body", "_wing", "_wing_m"), "empire_bee_worker": ("_body", "_wing", "_wing_m"), "empire_bee_queen": ("_body", "_abd", "_head", "_wing", "_wing_m", "_legs"),
+         "golden_scorpion": ("_body", "_tail", "_sting", "_claw", "_claw_m", "_legs", "_legs_m"),
          "crystal_scorpion": ("_body", "_tail", "_sting", "_claw", "_claw_m", "_legs", "_legs_m"),
+         "wyvern_zombie": ("_body", "_head", "_tail", "_arm", "_arm_m", "_leg", "_leg_m"),
          "general_dullahan": ("_body", "_neck", "_knight", "_arm", "_arm_m", "_tail", "_fore", "_fore_m", "_hind", "_hind_m"),
          "quad_beetle": ("_body", "_head", "_pin", "_pin_m", "_case", "_case_m", "_legs", "_legs_m"),
          # the bosses, in parts too (mob/boss/ravenous_snake, mud_digger)
          "ravenous_snake_head": ("_neck", "_head", "_jaw", "_tongue", "_fang", "_lfang"), "ravenous_snake_body": ("",),
          "ravenous_snake_tail": ("_tail", "_t1", "_t2", "_t2_m", "_t3", "_t3_m", "_fan", "_fan_m"),
+         "humming_lich": ("_body", "_skirt", "_hem", "_head", "_hair", "_arm", "_arm_m"),
+         "humming_lich_shade": ("_body", "_head", "_arm", "_arm_m", "_sword", "_spear", "_axe", "_bow", "_scythe", "_hammer"),
          "mud_digger": ("_body", "_head", "_jaw", "_fore", "_fore_m", "_hind", "_hind_m", "_tail"),
          # the Colossi (mob/boss/lycagon, wethermon)
          "lycagon": ("_body", "_aura", "_head", "_eyes", "_jaw", "_fore", "_fore_m", "_wrist", "_wrist_m", "_hind", "_hind_m", "_foot", "_foot_m", "_tail", "_tip", "_pool"),
@@ -448,6 +462,8 @@ def main():
               "ravenous_fang": item_icon("ravenous_fang", draw_fang), "rabbit_neckband": item_icon("rabbit_neckband", draw_neckband),
               "flamehair_fin": item_icon("flamehair_fin", draw_fin), "mirror_bone": item_icon("mirror_bone", draw_mirror_bone), "lycagons_fang": item_icon("lycagons_fang", draw_black_fang),
               "empire_bee_pollen_hair": item_icon("empire_bee_pollen_hair", draw_bee_pollen_hair), "empire_bee_stinger": item_icon("empire_bee_stinger", draw_bee_stinger), "empire_bee_mandible": item_icon("empire_bee_mandible", draw_bee_mandible), "empire_bee_queen_stinger": item_icon("empire_bee_queen_stinger", draw_bee_queen_stinger),
+              "grudge_bone_shard": item_icon("grudge_bone_shard", draw_grudge_bone_shard),
+              "gleaming_crystal_stinger": item_icon("gleaming_crystal_stinger", draw_gleaming_crystal_stinger), "reaping_crystal_claw": item_icon("reaping_crystal_claw", draw_reaping_crystal_claw), "darkening_crystal_shell": item_icon("darkening_crystal_shell", draw_darkening_crystal_shell), "whipping_crystal_tail": item_icon("whipping_crystal_tail", draw_whipping_crystal_tail), "crystal_lifecore": item_icon("crystal_lifecore", draw_crystal_lifecore),
               "crystal_scorpion_carapace": item_icon("crystal_scorpion_carapace", draw_crystal_carapace), "crystal_pincer": item_icon("crystal_pincer", draw_crystal_pincer), "crystal_leg": item_icon("crystal_leg", draw_crystal_leg), "crystal_claw": item_icon("crystal_claw", draw_crystal_claw), "crystal_scorpion_stinger": item_icon("crystal_scorpion_stinger", draw_crystal_stinger),
               "quad_beetle_horn": item_icon("quad_beetle_horn", draw_beetle_horn), "quad_beetle_mandible": item_icon("quad_beetle_mandible", draw_mandible), "quad_beetle_elytron": item_icon("quad_beetle_elytron", draw_elytron),
               "mahni_purse": item_icon("mahni_purse", draw_purse), "wild_herb": item_icon("wild_herb", draw_herb), "beef_package": item_icon("beef_package", draw_package), "antidote_bundle": item_icon("antidote_bundle", draw_antidote_bundle), "tomic_journal": item_icon("tomic_journal", draw_journal), "plated_vambraces": item_icon("plated_vambraces", draw_vambraces), "sealed_letter": item_icon("sealed_letter", draw_letter),

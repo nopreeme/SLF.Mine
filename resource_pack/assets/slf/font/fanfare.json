@@ -1442,7 +1442,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/defeated_mud_digger_0.png",
+      "file": "slf:font/fanfare/defeated_humming_lich_0.png",
       "height": 76,
       "ascent": 76,
       "chars": [
@@ -1451,7 +1451,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/defeated_mud_digger_1.png",
+      "file": "slf:font/fanfare/defeated_humming_lich_1.png",
       "height": 76,
       "ascent": 76,
       "chars": [
@@ -1460,7 +1460,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/intro_mud_digger_0.png",
+      "file": "slf:font/fanfare/intro_humming_lich_0.png",
       "height": 76,
       "ascent": 76,
       "chars": [
@@ -1469,7 +1469,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/intro_mud_digger_1.png",
+      "file": "slf:font/fanfare/intro_humming_lich_1.png",
       "height": 76,
       "ascent": 76,
       "chars": [
@@ -1478,7 +1478,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/defeated_ctarnidd_0.png",
+      "file": "slf:font/fanfare/defeated_mud_digger_0.png",
       "height": 76,
       "ascent": 76,
       "chars": [
@@ -1487,7 +1487,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/defeated_ctarnidd_1.png",
+      "file": "slf:font/fanfare/defeated_mud_digger_1.png",
       "height": 76,
       "ascent": 76,
       "chars": [
@@ -1496,7 +1496,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/intro_ctarnidd_0.png",
+      "file": "slf:font/fanfare/intro_mud_digger_0.png",
       "height": 76,
       "ascent": 76,
       "chars": [
@@ -1505,7 +1505,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/intro_ctarnidd_1.png",
+      "file": "slf:font/fanfare/intro_mud_digger_1.png",
       "height": 76,
       "ascent": 76,
       "chars": [
@@ -1514,7 +1514,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/defeated_lycagon_0.png",
+      "file": "slf:font/fanfare/defeated_ctarnidd_0.png",
       "height": 76,
       "ascent": 76,
       "chars": [
@@ -1523,7 +1523,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/defeated_lycagon_1.png",
+      "file": "slf:font/fanfare/defeated_ctarnidd_1.png",
       "height": 76,
       "ascent": 76,
       "chars": [
@@ -1532,7 +1532,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/intro_lycagon_0.png",
+      "file": "slf:font/fanfare/intro_ctarnidd_0.png",
       "height": 76,
       "ascent": 76,
       "chars": [
@@ -1541,7 +1541,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/intro_lycagon_1.png",
+      "file": "slf:font/fanfare/intro_ctarnidd_1.png",
       "height": 76,
       "ascent": 76,
       "chars": [
@@ -1550,7 +1550,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/defeated_siegwurm_0.png",
+      "file": "slf:font/fanfare/defeated_lycagon_0.png",
       "height": 76,
       "ascent": 76,
       "chars": [
@@ -1559,7 +1559,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/defeated_siegwurm_1.png",
+      "file": "slf:font/fanfare/defeated_lycagon_1.png",
       "height": 76,
       "ascent": 76,
       "chars": [
@@ -1568,7 +1568,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/intro_siegwurm_0.png",
+      "file": "slf:font/fanfare/intro_lycagon_0.png",
       "height": 76,
       "ascent": 76,
       "chars": [
@@ -1577,7 +1577,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/intro_siegwurm_1.png",
+      "file": "slf:font/fanfare/intro_lycagon_1.png",
       "height": 76,
       "ascent": 76,
       "chars": [
@@ -1586,7 +1586,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/defeated_wethermon_0.png",
+      "file": "slf:font/fanfare/defeated_siegwurm_0.png",
       "height": 76,
       "ascent": 76,
       "chars": [
@@ -1595,7 +1595,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/defeated_wethermon_1.png",
+      "file": "slf:font/fanfare/defeated_siegwurm_1.png",
       "height": 76,
       "ascent": 76,
       "chars": [
@@ -1604,7 +1604,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/intro_wethermon_0.png",
+      "file": "slf:font/fanfare/intro_siegwurm_0.png",
       "height": 76,
       "ascent": 76,
       "chars": [
@@ -1613,11 +1613,47 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/intro_wethermon_1.png",
+      "file": "slf:font/fanfare/intro_siegwurm_1.png",
       "height": 76,
       "ascent": 76,
       "chars": [
         "\ue6b3"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/defeated_wethermon_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6b4"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/defeated_wethermon_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6b5"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/intro_wethermon_0.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6b6"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/fanfare/intro_wethermon_1.png",
+      "height": 76,
+      "ascent": 76,
+      "chars": [
+        "\ue6b7"
       ]
     },
     {

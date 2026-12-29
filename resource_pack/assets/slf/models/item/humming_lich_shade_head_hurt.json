@@ -1,0 +1,7 @@
+{
+ "parent": "slf:item/humming_lich_shade_head",
+ "textures": {
+  "0": "slf:item/humming_lich_shade_hurt",
+  "particle": "slf:item/humming_lich_shade_hurt"
+ }
+}

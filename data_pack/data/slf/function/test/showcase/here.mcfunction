@@ -13,6 +13,12 @@ fill ~-24 ~ ~-24 ~24 ~7 ~24 minecraft:air
 fill ~-24 ~8 ~-24 ~24 ~15 ~24 minecraft:air
 fill ~-24 ~-1 ~-24 ~24 ~-1 ~24 minecraft:polished_blackstone
 fill ~-24 ~-2 ~-24 ~24 ~-2 ~24 minecraft:stone
+fill ~25 ~ ~-24 ~37 ~15 ~24 minecraft:air
+fill ~25 ~-1 ~-24 ~37 ~-1 ~24 minecraft:polished_blackstone
+fill ~25 ~-2 ~-24 ~37 ~-2 ~24 minecraft:stone
+fill ~25 ~-1 ~-24 ~37 ~-1 ~-24 minecraft:sea_lantern
+fill ~25 ~-1 ~24 ~37 ~-1 ~24 minecraft:sea_lantern
+fill ~37 ~-1 ~-24 ~37 ~-1 ~24 minecraft:sea_lantern
 fill ~-24 ~-1 ~-24 ~-24 ~-1 ~24 minecraft:light_blue_stained_glass
 fill ~-24 ~-1 ~-24 ~24 ~-1 ~-24 minecraft:light_blue_stained_glass
 fill ~-18 ~-1 ~-24 ~-18 ~-1 ~24 minecraft:light_blue_stained_glass
@@ -39,9 +45,11 @@ fill ~24 ~-1 ~-24 ~24 ~-1 ~24 minecraft:sea_lantern
 summon minecraft:text_display ~0 ~4.2 ~-23.5 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[2.0f,2.0f,2.0f]},text:{text:"ITEMS",color:"#BEF5FF",bold:true}}
 summon minecraft:text_display ~-12 ~3.2 ~4.5 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[1.6f,1.6f,1.6f]},text:{text:"MOBS",color:"#FF4A66",bold:true}}
 summon minecraft:text_display ~12 ~3.2 ~4.5 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[1.6f,1.6f,1.6f]},text:{text:"PEOPLE",color:"#FFD24A",bold:true}}
+summon minecraft:text_display ~26.5 ~4.2 ~0 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[2.0f,2.0f,2.0f]},text:{text:"ARMOUR",color:"#8FE4FF",bold:true}}
 summon minecraft:text_display ~0 ~2.6 ~0 {Tags:["slf.showcase"],billboard:"center",background:-1073080790,shadow:false,brightness:{block:15,sky:15},line_width:160,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[1.0f,1.0f,1.0f]},text:{text:"SLF.Mine showcase",color:"#BEF5FF",bold:true}}
 function slf:test/showcase/items
+function slf:test/showcase/armour
 function slf:test/showcase/signs
 function slf:test/showcase/npcs
 function slf:test/showcase/mobs_here
-tellraw @s ["",{"text":"[SLF Test] ","color":"gold"},{"text":"Showcase built: items to the north, mobs to the south-west, people to the south-east. Signs run the tests (operators).","color":"yellow"}]
+tellraw @s ["",{"text":"[SLF Test] ","color":"gold"},{"text":"Showcase built: items to the north, mobs to the south-west, people to the south-east, armour to the east. Signs run the tests (operators).","color":"yellow"}]
