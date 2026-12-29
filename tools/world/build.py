@@ -5,7 +5,7 @@ import random
 import numpy as np
 from PIL import Image
 
-from . import anvil, firstia, grotto, land as L, marsh, rabituza, secondil, thirdrema, trees as T, wilds
+from . import anvil, firstia, grotto, land as L, marsh, rabituza, rocks, secondil, thirdrema, trees as T, wilds
 import gen_blocks
 from .canvas import Canvas
 
@@ -37,7 +37,7 @@ class Piece:
         for t in towns: t.ground(self); t.keep(self)
         wilds.ground(self); marsh.ground(self)
         for t in towns: t.build(self); self.people += t.people(self)
-        wilds.build(self); marsh.build(self); self.woods(); self.grow(); grotto.build(self)
+        wilds.build(self); marsh.build(self); rocks.build(self); self.woods(); self.grow(); grotto.build(self)
         for t in towns: self.safe(t.safe(self))
 
     def safe(self, where):

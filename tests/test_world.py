@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 try: import numpy as np
 except ImportError: np = None
-if np is not None: from world import anvil, build, firstia as F, land as L, marsh as M, rabituza as R, secondil as D, weathered, wilds  # noqa: E402
+if np is not None: from world import anvil, build, firstia as F, land as L, marsh as M, rabituza as R, rocks as K, secondil as D, weathered, wilds  # noqa: E402
 if np is not None: from world.canvas import Frame  # noqa: E402
 
 OPEN = ("air", "light", "short_grass", "tall_grass", "poppy", "dandelion", "cornflower", "oxeye_daisy", "azure_bluet", "allium", "fern", "leaf_litter")
@@ -170,6 +170,39 @@ class TestSecondil(unittest.TestCase):
         """The world is built in tiles: where two overlap, both have to hold the same."""
         x = build.CUTS[-1]; land = L.Land(); world = (-1552, -416, 704, 608); a, b = (build.Piece(land, box, world) for box in ((x - 112, 96, x + 48, 256), (x - 48, 96, x + 112, 256))); a.make(); b.make(); n = np.array
         A = n(a.c.names, object)[a.c.a[:, 32:-32, 112 - 4:112 + 4]]; B = n(b.c.names, object)[b.c.a[:, 32:-32, 48 - 4:48 + 4]]; self.assertEqual(int((A != B).sum()), 0)
+
+
+@unittest.skipIf(np is None, "needs numpy and Pillow")
+class SlantingRocks(unittest.TestCase):
+    """The great rocks of the Rampant Forest."""
+    land = None
+
+    def setUp(self): type(self).land = self.land or L.Land()
+
+    def test_they_keep_clear_of_the_road_and_the_places_in_the_forest(self):
+        others = [*wilds.CAMPS, *wilds.LAIRS, wilds.SPRING, *(s[:2] for s in wilds.SIGNS), wilds.spots(self.land)[0]]
+        for k, v in K.ROCKS.items():
+            q = K.Rock(k, *v); u, w = np.meshgrid(np.linspace(0, q.long, 40), np.linspace(-1, 1, 9)); x, z = q.place(u, w * (q.wide(u) + 3)); F = self.land.fields(x, z)
+            self.assertGreater(float(F["road"].min()), 10, k); self.assertLess(float(F["mountain"].max()), 1, k); self.assertGreater(min(float(np.hypot(x - a, z - b).min()) for a, b in others), 25, k)
+
+    def test_one_can_climb_them_and_the_cave_looks_out(self):
+        for k, v in K.ROCKS.items():
+            if not v[-1]: continue
+            q = K.Rock(k, *v); x0, z0, x1, z1 = q.box; p = build.Piece(self.land, (int(x0) // 16 * 16 - 48, int(z0) // 16 * 16 - 48, int(x1) // 16 * 16 + 64, int(z1) // 16 * 16 + 64)); p.make(); c = p.c
+            free = lambda x, y, z: c.get(x, y, z).split("[")[0] in OPEN + ("fern", "large_fern", "tall_grass", "short_grass", "moss_carpet", "leaf_litter", *K.T_FLOWERS)
+            x, y, z, _ = p.marks[k]; goals = {(x, y, z)} | ({p.marks["rock_cave"][:3]} if k == K.CAVE[0] else set()); self.assertGreater(y, 100); a, b = map(round, q.place(-12, 0))
+            for r in range(12):                                # the nearest open spot in the trees before its low end
+                s = next(((i, int(p.h[p.ix(i, j)[::-1]]) + 1, j) for i in range(a - r, a + r + 1) for j in range(b - r, b + r + 1) if all(free(i, int(p.h[p.ix(i, j)[::-1]]) + 1 + e, j) for e in (0, 1))), None)
+                if s: break
+            seen, todo = {s}, [s]
+            while todo and not goals <= seen:
+                i, h, j = todo.pop()
+                for d, e in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    for g in (h + 1, h, h - 1, h - 2):
+                        n = (i + d, g, j + e)
+                        if n in seen or not c.inside(*n) or not free(*n) or not free(n[0], g + 1, n[2]) or free(n[0], g - 1, n[2]) or (g > h and not free(i, h + 2, j)): continue
+                        seen.add(n); todo.append(n)
+            self.assertLessEqual(goals, seen, k)
 
 
 @unittest.skipIf(np is None, "needs numpy")

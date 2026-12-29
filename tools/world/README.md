@@ -39,6 +39,7 @@ Inside the walls of Firstia, Secondil and Thirdrema no monsters appear: `build.p
   model a house, made by `../gen_town.py` from the list of houses: **run it after changing a house's size.**
 - **Firstia's yards:** `yards` fills the room between the houses with gardens, fields, wood yards and trees (`weathered.yard`, `flank`) and `paths` treads a way to each door, so a new house in `HOUSES` needs nothing more. Boards Lane and the training yard are left out.
 - **Windows:** `glass.window(f, x, y, z, out)` sets a tinted pane two blocks high into a wall; use it where a room lies behind, and the painted ones (`weathered.pair`) in dormers and gables.
+- **The slanting rocks** of the Rampant Forest: `ROCKS` in `rocks.py` (low end, bow, height, half width). The cave in `rock_3` looks out at `rock_1`, as in the anime's first episode. Marked with `slf:spot/set` for whatever is to wait there: `rock_1` to `rock_4` (level ground near the point), `rock_cave`, and the goblins' `lair_1` to `lair_3`.
 - **Firstia's wall:** `WALLS` in `firstia.py`: `simple` (a tall wooden palisade, gates of huge logs with the EXIT board, as in the anime) or `castle` (high, with towers and gatehouses; `walls.py`).
 - **The Diremarsh:** `marsh.py`, and in `land.py` the mud, pools and banks (`F["bank"]` above 0 is rock). `horns()` lists every horn of rock, `veins()` every ore vein
   (its kind and block); the veins themselves are the pack's (`slf:ore/place/<kind>`), and a pack without them gets a map without. `ARENA` (its outline: `canyon`), `DIG`, `CAMP` and `POOLS` are

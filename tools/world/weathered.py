@@ -23,7 +23,7 @@ def timbers(f, h, b, floors, top):
                 if not (face or x in (-h, h)): continue
                 if beam: s = "oxidized_chiseled_copper"
                 elif x in (-h, h) and face: s = "oxidized_copper"
-                else: s = ("oxidized_copper", "oxidized_copper", "oxidized_copper_bulb[lit=false,powered=false]")[2 * (u % 4 == 2)]
+                else: s = ("oxidized_copper", "oxidized_copper", "oxidized_copper_grate[waterlogged=false]")[2 * (u % 4 == 2)]
                 f.set(x, n, z, s)
 
 
