@@ -237,8 +237,9 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   itself. Gilta Brille, which is made from these pieces, waits for the owner's reference library.
 - **Goblin camps** (`mob/camp`) and the **Goblin Chief** are ours; the series has goblins, but no chief. They give the Rampant Forest a fight to choose besides the snake.
   The map marks the places (`LAIRS` in `tools/world/wilds.py`).
-- **Pace of levels.** At the pack's own pace the road to Thirdrema takes far too long for a test: 12,850 EXP to level 10 and 5,000 a level from there, against 5 to 12 EXP a kill.
-  The alpha world therefore counts all EXP 15 times (`slf:alpha/start`), which gives about level 10 at the snake and about 20 at the Mud Digger with the quests and some fighting.
+- **Pace of levels.** It takes 12,850 EXP to level 10 and 5,000 a level from there, against 5 to 12 EXP a kill.
+  By the numbers the quests alone give about level 3 at the snake and 7 in Thirdrema. The alpha world first counted all EXP 15 times to cover that; the owner
+  wants the normal pace, to judge how it really feels, so `slf:alpha/start` sets the rate to 1.
   The curve itself is unchanged: how fast it should be in the end is still open.
 - **Only our own monsters** (the owner's decision): zombies, skeletons, creepers and the rest of the game's monsters aren't from Shangri-La Frontier. In the alpha world they turn into ours or go
   (`slf:admin/own_monsters`, `mob/own/seen`). The number is per stretch of land and not per server, and dense on purpose: the forest is huge. A monster's attack is what its level says; what it

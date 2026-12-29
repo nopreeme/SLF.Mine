@@ -760,7 +760,7 @@ turn into what lives in the area (Goblins, Orcs, Almiraj and Vorpal Bunnies in t
 33 goblins within 110 blocks of a player in the forest at night, for each player; towns stay free of them. Named monsters and those you placed stay. `{on:0}` turns it off, which is how a world starts.
 
 **How fast players level:** `/function slf:admin/exp_rate {n:15}` makes all EXP in this world, from kills and quests alike, count 15 times. 1 is the pack's own pace.
-`/function slf:alpha/start` is both of these and the closing message of the alpha, for whoever first reaches Thirdrema.
+`/function slf:alpha/start` is only our own monsters, EXP at the pack's own pace, and the closing message of the alpha, for whoever first reaches Thirdrema.
 
 ### Spawning and giving
 
