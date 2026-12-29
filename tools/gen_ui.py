@@ -741,6 +741,8 @@ def area_files(cfg: dict) -> dict[Path, bytes]:
     out[AREA_FN / "which.mcfunction"] = _fn(which)
     out[AREA_FN / "tick.mcfunction"] = _fn([
         f"# Every {a['check_every']} ticks (slf:ui/tick).",
+        "# A town's centre stays loaded, or the town isn't known until somebody stands deep inside it (a server with a view distance of 8 or 10)",
+        "execute as @e[type=minecraft:marker,tag=slf.area] at @s run forceload add ~ ~",
         "execute as @a[gamemode=!spectator] at @s run function slf:area/check"])
     cooldown = a["cooldown_seconds"] * 20
     show = [f"execute if score #a slf.tmp matches {i} run return run function slf:area/banner/{key}"
@@ -775,11 +777,13 @@ def area_files(cfg: dict) -> dict[Path, bytes]:
             out[AREA_FN / "set" / f"{b.key}.mcfunction"] = _fn([
                 f"# Admin: marks where you stand as the centre of {name}. Its banner shows within {r} blocks.",
                 f"# Run it near the old spot to move it: markers in unloaded chunks can't be removed.",
+                f"execute as @e[type=minecraft:marker,tag=slf.area.{b.key}] at @s run forceload remove ~ ~",
                 f"kill @e[type=minecraft:marker,tag=slf.area.{b.key}]",
                 f'summon minecraft:marker ~ ~ ~ {{Tags:["slf.area","slf.area.{b.key}"]}}',
                 f'tellraw @s {{"text":"{name} is here: its banner shows within {r} blocks.","color":"gold"}}'])
             out[AREA_FN / "remove" / f"{b.key}.mcfunction"] = _fn([
                 f"# Admin: removes {name}'s centre (run it near the town, so its marker is loaded).",
+                f"execute as @e[type=minecraft:marker,tag=slf.area.{b.key}] at @s run forceload remove ~ ~",
                 f"kill @e[type=minecraft:marker,tag=slf.area.{b.key}]",
                 f'tellraw @s {{"text":"{name} no longer has a banner.","color":"gold"}}'])
     return out

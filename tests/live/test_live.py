@@ -2951,6 +2951,10 @@ class AreaBanners(Base):
 
     def area(self): S.wait_ticks(14); return S.score("slf.area")
 
+    def test_a_towns_centre_stays_loaded(self):
+        S.as_player("function slf:area/set/secondil"); S.wait_ticks(15); self.assertIn("is marked for force loading", S.cmd(f"execute at {S.player} run forceload query ~ ~"))
+        S.as_player("function slf:area/remove/secondil"); S.wait_ticks(15); self.assertNotIn("is marked", S.cmd(f"execute at {S.player} run forceload query ~ ~"))
+
     def test_town_banner_shows_once_and_releases(self):
         S.platform(); S.as_player("fillbiome ~-12 190 ~-12 ~12 210 ~12 minecraft:plains")
         x, _, z = [int(float(v)) for v in re.findall(r"(-?[\d.]+)d", S.cmd(f"data get entity {S.player} Pos"))]

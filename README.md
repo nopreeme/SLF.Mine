@@ -744,7 +744,7 @@ get the new bodies by themselves.
 | `/function slf:mob/boss/ravenous_snake/lair/set_gate` | The bridge it guards begins where you stand; look across it |
 | `/function slf:town/upper/set` | The gate of Thirdrema's Upper Tier is where you stand, the tier to the west of it: players below level 30 are sent back; `town/upper/remove` ends it |
 | `/function slf:town/magic_door/set {id:"secondil"}` | Marks where a magic door is (your back to its wall); the other end is `{id:"rabituza"}`. The world map has both. `slf:town/magic_door/lock`: only players with the tag `slf.rabituza_guest` get in; `unlock`: everyone, as at first |
-| `/function slf:area/set/<town>` | Marks the town's centre for its area banner (`firstia`, `secondil`, `thirdrema`, `rabituza`, `vorpal_colosseum`); `slf:area/remove/<town>` undoes it |
+| `/function slf:area/set/<town>` | Marks the town's centre for its area banner (`firstia`, `secondil`, `thirdrema`, `rabituza`, `vorpal_colosseum`); `slf:area/remove/<town>` undoes it. That one chunk stays loaded |
 | `/function slf:area/banner/<area>` | Shows you an area's banner, to check how it looks |
 | `/function slf:altar/place` | Builds the Altar of Awakening four blocks south of you (otherwise it rises on its own) |
 | `/function slf:altar/remove` | Retires the altar; a new one rises when someone needs it |
