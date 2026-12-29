@@ -330,7 +330,7 @@ def arena(p):
         g.fill(0, 10, -7, 0, 10, 2, "acacia_slab[type=bottom]"); show(g, 0, 6, -2.5 + 0.1, "r_gate_roof", 4.6, sky=True)
         if way == "w": g.fill(-2, 0, -7, 2, 4, -7, "air")          # (the gate at the east side, which looks west: raised, the way in)
         else: g.fill(-2, 0, 0, 2, 5, 0, "barrier")
-        for x in (-1.25, 1.25): show(g, x, 3 + (5.2 if way == "w" else 0), 0.3 if way != "w" else -3.2, "r_portcullis", 4) if x < 0 else None
+        show(g, 0, 3 + (5.2 if way == "w" else 0), 0.3 if way != "w" else -3.2, "r_portcullis", 4)
     for u in range(ARENA[0] + 35, ARENA[0] + BOWL + 4):        # the passage under the stands to the avenue
         x = MID[0] + u
         for b in range(-3, 4):
