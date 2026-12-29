@@ -18,16 +18,20 @@ STREETS = [([(-79, 0), (-45, 1), (-14, 0), (14, 0), (46, -1), (79, 0)], 4.2), ([
 PLAZA = 15.5
 HOUSES = [
     # the main street, north side, then south side
-    (-68, -7, "s", 9, 9, 2, "w_foot", dict(rooms="guard", sign=["GUARD"], gable_front=False)), (-49, -6, "s", 9, 9, 1, "w_boards", dict()), (-37, -7, "s", 9, 11, 2, "w_foot", dict(rooms="alchemist", sign=["ALCHEMIST"])), (-25, -6, "s", 9, 9, 1, "w_clap", dict(gable_front=False)),
-    (25, -7, "s", 9, 9, 2, "w_clap", dict()), (37, -7, "s", 11, 9, 1, "w_clap", dict(gable_front=False, rooms="shop", sign=["WEAPONS"])), (50, -8, "s", 9, 11, 2, "w_boards", dict()), (70, -7, "s", 7, 7, 1, "w_boards", dict()),
-    (-69, 7, "n", 9, 9, 1, "w_clap", dict(gable_front=False)), (-49, 8, "n", 9, 11, 2, "w_boards", dict()), (-37, 7, "n", 9, 9, 1, "w_clap", dict()), (-25, 8, "n", 9, 9, 2, "w_boards", dict(gable_front=False)),
-    (26, 7, "n", 9, 11, 2, "w_boards", dict(rooms="shop", sign=["ARMOUR"])), (53, 6, "n", 7, 9, 1, "w_clap", dict()), (70, 7, "n", 7, 7, 1, "w_clap", dict()),
+    (-68, -7, "s", 9, 9, 2, "w_foot", dict(rooms="guard", sign=["GUARD"], gable_front=False)), (-49, -6, "s", 9, 9, 1, "w_boards", dict()), (-37, -7, "s", 9, 11, 2, "w_timber", dict(rooms="alchemist", sign=["ALCHEMIST"])), (-25, -6, "s", 9, 9, 1, "w_clap", dict(gable_front=False)),
+    (25, -7, "s", 9, 9, 2, "w_timber", dict()), (37, -7, "s", 11, 9, 1, "w_clap", dict(gable_front=False, rooms="shop", sign=["WEAPONS"])), (50, -8, "s", 9, 11, 2, "w_boards", dict()), (70, -7, "s", 7, 7, 1, "w_boards", dict()),
+    (-69, 7, "n", 9, 9, 1, "w_clap", dict(gable_front=False)), (-49, 8, "n", 9, 11, 2, "w_timber", dict()), (-37, 7, "n", 9, 9, 1, "w_clap", dict()), (-25, 8, "n", 9, 9, 2, "w_boards", dict(gable_front=False)),
+    (26, 7, "n", 9, 11, 2, "w_timber", dict(rooms="shop", sign=["ARMOUR"])), (53, 6, "n", 7, 9, 1, "w_clap", dict()), (70, 7, "n", 7, 7, 1, "w_clap", dict()),
     # round the square
-    (-14, -20, "s", 15, 13, 2, "w_foot", dict(rooms="inn", sign=["INN"], gable_front=False)), (14, -20, "s", 15, 13, 2, "w_foot", dict(rooms="hall", sign=["TOWN HALL"])), (-13, 20, "n", 13, 11, 2, "w_boards", dict(rooms="shop", sign=["BOOKS"])), (13, 20, "n", 13, 11, 1, "w_foot", dict(rooms="shop", sign=["TUTORIAL"], gable_front=False)),
+    (-14, -20, "s", 15, 13, 2, "w_foot", dict(rooms="inn", sign=["INN"], gable_front=False, side=[-2, -8])), (14, -20, "s", 15, 13, 2, "w_timber", dict(rooms="hall", sign=["TOWN HALL"])), (-13, 20, "n", 13, 11, 2, "w_boards", dict(rooms="shop", sign=["BOOKS"])), (13, 20, "n", 13, 11, 1, "w_foot", dict(rooms="shop", sign=["TUTORIAL"], gable_front=False)),
     # the lanes along the wall
-    (29, -36, "n", 9, 9, 1, "w_boards", dict()), (20, -53, "s", 9, 7, 1, "w_clap", dict(gable_front=False)), (38, -50, "s", 9, 9, 2, "w_foot", dict()),
+    (29, -36, "n", 9, 9, 1, "w_boards", dict()), (20, -53, "s", 9, 7, 1, "w_clap", dict(gable_front=False)), (38, -50, "s", 9, 9, 2, "w_timber", dict()),
     (67, -22, "w", 9, 7, 1, "w_clap", dict(gable_front=False)), (67, 20, "w", 9, 7, 1, "w_boards", dict(gable_front=False)), (-26, 38, "s", 9, 9, 1, "w_boards", dict()), (30, 38, "s", 9, 9, 1, "w_clap", dict()), (-20, 51, "n", 9, 9, 1, "w_boards", dict()), (24, 53, "n", 9, 9, 1, "w_clap", dict()), (-44, 50, "n", 9, 7, 1, "w_clap", dict(gable_front=False)),
     (-67, -23, "e", 9, 7, 1, "w_clap", dict(gable_front=False)), (-67, 23, "e", 9, 7, 1, "w_boards", dict(gable_front=False)),
+    # between them, so that the lanes are streets
+    (11, -53, "s", 7, 7, 1, "w_boards", dict()), (29, -54, "s", 7, 9, 2, "w_boards", dict()), (50, -43, "s", 9, 9, 2, "w_boards", dict(gable_front=False)), (48, -28, "n", 9, 7, 1, "w_clap", dict(gable_front=False)),
+    (66, 31, "w", 7, 7, 1, "w_clap", dict()), (50, 42, "n", 9, 7, 1, "w_boards", dict(gable_front=False)), (37, 53, "n", 9, 7, 2, "w_timber", dict(gable_front=False)), (14, 52, "n", 7, 9, 2, "w_clap", dict()), (46, 31, "s", 9, 7, 1, "w_boards", dict(gable_front=False)), (17, 39, "s", 9, 7, 1, "w_boards", dict(gable_front=False)),
+    (-32, 52, "n", 9, 9, 2, "w_timber", dict()), (-54, 42, "n", 7, 7, 1, "w_boards", dict()), (-46, 29, "s", 9, 7, 1, "w_clap", dict(gable_front=False)), (-13, 39, "s", 7, 7, 1, "w_clap", dict()), (-52, -24, "w", 9, 7, 2, "w_boards", dict(gable_front=False)),
     # Boards Lane, as the anime shows it from the flat stone at LANE, looking west; on the left ...
     (-12, -39, "n", 7, 5, 1, "w_clap", dict(gable_front=False, door=-2, front=[1], side=[], dormers=[0, 2], shut=[1], arch=True, low=1, chimney=False, rooms="nook", porch=False, out=False)),
     (-21, -39, "n", 9, 5, 2, "w_boards", dict(gable_front=False, low=1, front=[-3, 3], side=[], dormers=[], shut=[], chimney=False, rooms="loft", porch=False, out=False, lamp=-1)),
@@ -132,8 +136,58 @@ def field(p, x0, z0, x1, z1, crop):
     m = Frame(c, (x0 + x1) // 2, int(p.h[p.ix((x0 + x1) // 2, (z0 + z1) // 2)[::-1]]) + 1, z0 + 9 + 2 * ((z1 - z0) > 25)); B.scarecrow(m); c.set(*m.at(0, -1, 0), "coarse_dirt")
 
 
+def street(x, z):
+    """How far from the edge of the nearest street (negative: on it), and from the square."""
+    return np.minimum(np.min([line_distance(x, z, pts) - w for pts, w in STREETS], 0), np.hypot(x, z) - PLAZA)
+
+
+def paths(p):
+    """A trodden path from each door to its street."""
+    for x, z, way, w, d, floors, look, more in HOUSES:
+        if more.get("out") is False: continue          # (Boards Lane stays as the anime has it)
+        a, _, b = Frame(None, x, 0, z, TURN[way]).at(more.get("door", 0), 0, 1); dx, dz = {"s": (0, 1), "n": (0, -1), "e": (1, 0), "w": (-1, 0)}[way]
+        for t in range(16):
+            u, v = a + dx * t, b + dz * t
+            if float(street(np.array(float(u)), np.array(float(v)))) < 0: break
+            for s in ((0, 0), (dz, dx)): (i, k) = p.ix(u + s[0], v + s[1]); p.c.set(u + s[0], Y - 1, v + s[1], W.EARTH if (u + v) % 7 else "coarse_dirt"); p.free[k, i] = p.plain[k, i] = False
+
+
+def yards(p):
+    """Gardens and yards behind and beside the houses, wherever there is room; and things against the bare walls."""
+    c = p.c; X, Z = np.meshgrid(np.arange(-84, 85), np.arange(-76, 77)); room = (within(X.astype(float), Z.astype(float)) > 4) & (street(X.astype(float), Z.astype(float)) > 1.2)
+    def box(a, b, e, g): return np.s_[max(b, -76) + 76:g + 77, max(a, -84) + 84:e + 85]
+    for l in lots(): room[box(*map(int, l))] = False
+    room[box(-38, -66, 6, -34)] = False; room[box(-11, 43, 11, 57)] = False                # Boards Lane is as the anime has it; the training yard
+    for who, x, z, _ in PEOPLE: room[box(x - 2, z - 2, x + 2, z + 2)] = False
+    for x, z, way, w, d, _, _, more in HOUSES:                 # the way to each door
+        q = Frame(None, x, 0, z, TURN[way]); a, b = q.at(more.get("door", 0) - 1, 0, 1), q.at(more.get("door", 0) + 1, 0, 9); room[box(min(a[0], b[0]), min(a[2], b[2]), max(a[0], b[0]), max(a[2], b[2]))] = False
+    for x in range(-84, 85):
+        for z in range(-76, 77):
+            if c.get(x, Y, z).split("[")[0] not in ("air", "short_grass", "fern", "tall_grass", "poppy", "dandelion"): room[z + 76, x + 84] = False
+    n = 0; r = random.Random(77); kinds = ("crops", "flowers", "wash", "wood", "crops", "flowers")
+    for i, (x, z, way, w, d, floors, look, more) in enumerate(HOUSES):
+        if more.get("out") is False: continue
+        f = Frame(c, x, Y, z, TURN[way]); h, b = w // 2, 1 - d
+        def fits(x0, z0, x1, z1): a, e = f.at(x0, 0, z0), f.at(x1, 0, z1); s = box(min(a[0], e[0]), min(a[2], e[2]), max(a[0], e[0]), max(a[2], e[2])); return s if room[s].all() else None
+        for house, gate, spot in (("s", "e", lambda k: (-h, b - 1 - k, h, b - 1)), ("w", "s", lambda k: (h + 1, b, h + 1 + k, -1)), ("e", "s", lambda k: (-h - 1 - k, b, -h - 1, -1))):
+            for k in range(9, 2, -1):
+                s = fits(*spot(k))
+                if s is not None:
+                    room[s] = False; W.yard(f, *spot(k), house, gate, kinds[n % len(kinds)], r); n += 1; break
+            else:
+                if house == "s": continue
+                s = fits(h + 1, b + 1, h + 1, b + 3) if house == "w" else fits(-h - 1, b + 1, -h - 1, b + 3)
+                if s is not None: room[s] = False; W.flank(f, h + 1 if house == "w" else -h - 1, "east" if house == "w" else "west", b + 1, b + 3, ("shed", "ivy", "goods")[n % 3]); n += 1
+    todo = np.argwhere(room); r.shuffle(todo := todo.tolist()); used = []
+    for k, i in todo:                                          # trees and bushes on what is left
+        x, z = i - 84, k - 76; e = room[max(k - 2, 0):k + 3, max(i - 2, 0):i + 3]
+        if e.size < 25 or not e.all() or any(abs(x - a) + abs(z - b) < 9 for a, b in used): continue
+        used.append((x, z)); v = r.random(); T.broad(c, x, Y, z, r, 0) if v < 0.45 else T.pine(c, x, Y, z, r) if v < 0.7 else T.bush(c, x, Y, z, r)
+    return n, len(used)
+
+
 def build(p):
-    c = p.c; getattr(walls, WALLS)(p, WALL, GATES, within)
+    c = p.c; paths(p); getattr(walls, WALLS)(p, WALL, GATES, within)
     for i, (x, z, way, w, d, floors, look, more) in enumerate(HOUSES + FARM): a, k = p.ix(x, z); B.cottage(Frame(c, x, int(p.h[k, a]) + 1, z, TURN[way]), w, d, floors, look, seed=i + 5, **{"door": 0, **more})
     for i, (x, z, way, colour, goods, sign) in enumerate(STALLS): B.stall(Frame(c, x, Y, z, TURN[way]), colour, goods, i, sign)
     B.well(Frame(c, 0, Y, 0)); B.chapel(Frame(c, 0, Y, -49)); B.smithy(Frame(c, 43, Y, 11, 2)); B.windmill(Frame(c, MILL[0], int(p.h[p.ix(*MILL)[::-1]]) + 1, MILL[1]))
@@ -147,7 +201,5 @@ def build(p):
     for x in range(-9, 10): c.set(x, Y, 54, "spruce_fence")
     for x in (-9, 9): c.fill(x, Y, 47, x, Y, 54, "spruce_fence")
     for x, z in ((-7, 48), (7, 48)): c.set(x, Y, z, "spruce_fence"); c.set(x, Y + 1, z, "hay_block[axis=y]"); c.set(x, Y + 2, z, "carved_pumpkin[facing=north]")
-    for x, z in ((15, -41), (-46, 34), (46, 32), (-47, -24), (48, -29), (-16, 36), (17, 38), (-66, 38), (66, 36), (-38, 28), (38, 25)):  # trees in the yards
-        i, k = p.ix(x, z)
-        if p.free[k, i]: T.broad(c, x, Y, z, r, 0) if r.random() < 0.7 else T.pine(c, x, Y, z, r)
+    yards(p)
     p.displays += c.props

@@ -232,6 +232,19 @@ def lattice(wall, row):
     out[(x == bars[0]) | (x == bars[1])] = MUNTIN[3]; side = np.minimum(np.minimum(x, 31 - x), np.minimum(Y, end - 1 - Y))
     out[side == 5] = MUNTIN[1]; out[side == 4] = MUNTIN[4]; out[side == 3] = MUNTIN[2]; m = side < 3; out[m] = paint(wall, np.where(side == 0, 0, np.where(side == 2, 1, 2.6)))[m]; return out
 
+LIME = pal("#a99f86", "#c4baa0", "#d8cfb6", "#e3dbc4", "#ece6d2"); TIMBER = pal("#31271e", "#44372a", "#574738", "#6b5947", "#7f6b56")
+
+
+def framed(kind, s=1):
+    """Aged plaster with thin dark timbers: "post" on both edges, "beam" along the bottom, "brace" a slanting one between posts."""
+    x, y = grid(); out = plaster(LIME, s + 3); r = np.random.default_rng(s); grain = r.random((N, N)) < 0.12
+    def wood(m, v): k = 2.0 + (v == 0) * 1.4 - (v >= 6) * 1.6 - grain * 0.8; out[m] = paint(TIMBER, k)[m]
+    if kind == "brace": v = np.floor(x * 0.72 + y * 0.72 - 19.5); wood((v >= 0) & (v < 7), v)
+    if kind in ("post", "brace"): wood(x < 5, x + (x == 4) * 6); wood(x > 26, x - 27 + (x == 31) * 6)
+    if kind == "beam": wood(y > 22, (y - 23) * 0.75); wood(y < 3, y * 3.0)
+    return out
+
+
 SHINGLE = pal("#303a34", "#404c45", "#515e55", "#647166", "#7b877b")
 
 

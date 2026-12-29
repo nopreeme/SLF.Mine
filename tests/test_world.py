@@ -52,6 +52,18 @@ class TestWorld(unittest.TestCase):
                     for t in F.WALL: self.assertGreater(np.hypot(x - t[0], z - t[1]), 5.7, f"{a} stands in the tower {t}")
         for f in F.FIELDS: self.assertTrue(all(apart(f, a) for a in lots), f"a house in the field {f}")
 
+    def test_windows_let_light_in_and_yards_can_be_entered(self):
+        """Every pane has its other half, open air outside and no wall right behind it; and the fenced yards have gates."""
+        import glass
+        c = self.p.c; A = c.a; names = [n[10:] for n in c.names]; panes = {i: n for i, n in enumerate(names) if n.startswith("iron_door[")}; n = 0
+        self.assertEqual({v for v in panes.values()} - {glass.state(l, o, h) for l in glass.LOOKS for o in glass.WAYS for h in glass.HALVES}, set())
+        for y, k, i in np.argwhere(np.isin(A, list(panes))):
+            x, y, z = int(i) + c.x0, int(y) + c.LOW, int(k) + c.z0; s = c.get(x, y, z)
+            if "half=lower" not in s: continue
+            n += 1; self.assertEqual(c.get(x, y + 1, z), s.replace("lower", "upper")); out = next(o for o in glass.WAYS if glass.state("lattice", o, "lower") == s); dx, dz = {"south": (0, 1), "north": (0, -1), "east": (1, 0), "west": (-1, 0)}[out]
+            self.assertIn(c.get(x + dx, y + 1, z + dz).split("[")[0], ("air", "light"), (x, y, z)); self.assertNotEqual(c.get(x - dx, y + 1, z - dz).split("[")[0], "spruce_planks", (x, y, z))
+        self.assertGreater(n, 250); self.assertGreater(sum(int((A == i).sum()) for i, v in enumerate(names) if v.startswith("spruce_fence_gate")), 30)
+
     def test_the_wall_is_closed(self):
         """Walking along the ground, the gates are the only way out (the insides of the towers reach 5 blocks past the wall)."""
         c = self.p.c; walk = lambda x, z: all(c.get(x, F.Y + i, z).split("[")[0] in OPEN for i in (0, 1))

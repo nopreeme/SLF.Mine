@@ -747,6 +747,7 @@ Blue Tiles, both with stairs and slab; exposed copper is Tan Cliff Rock, weather
 Waxed oxidized cut copper (with stairs and slab) is Rabituza's Red Tile.
 For the Grotto: oxidized copper and the plain, exposed and weathered chiseled ones are blossom bark (violet, teal, pink, golden), oxidized chiseled is Pink Mushroom Cap,
 the exposed and weathered grates are Red and Pale Cleft Light.
+Windows one can look through are iron doors in a state that never comes up by itself (open without power: `tools/glass.py`); real iron doors keep their look. The unwaxed oxidized copper block, chiseled copper and bulb are Timber Framing (posts, beam, brace).
 For Firstia: the plain copper block is Weathered Clapboard, the plain grate a Small Lattice Window; the bulbs are Weathered Boards (plain), the halves of a Lattice Window
 (exposed below, weathered above) and Trodden Earth (oxidized); the weathered door is the Weathered Door.
 

@@ -17,6 +17,7 @@ TOOLS = Path(__file__).resolve().parent; ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 import block_art as A  # noqa: E402
 from png_out import save_png  # noqa: E402
+import glass  # noqa: E402
 import rabituza_models as R  # noqa: E402
 from world import firstia, weathered  # noqa: E402
 
@@ -27,7 +28,8 @@ ROCKS = {"waxed_exposed_copper": ("tan_cliff", "Tan Cliff Rock", A.pal("#7d6a58"
 BLOOMS = {"waxed_oxidized_copper": ("violet_bark", "Violet Blossom Bark", ("#7a4be0", "#5a32c0", "#9a6cf0", "#4a58d8")), "waxed_chiseled_copper": ("teal_bark", "Teal Blossom Bark", ("#2fd0c0", "#1fa8a8", "#58e8c8", "#3a9ae0")),
           "waxed_exposed_chiseled_copper": ("pink_bark", "Pink Blossom Bark", ("#f0508c", "#e83a5a", "#ff86b4", "#d0409c")), "waxed_weathered_chiseled_copper": ("gold_bark", "Golden Blossom Bark", ("#f4d23c", "#f0a030", "#c8e040", "#ffe880"))}          # the Prismatic Forest Grotto
 WOOD = {"waxed_oxidized_copper_grate": ("tan_bricks", "Tan Town Bricks", lambda i: A.small_bricks(A.TOWN_TAN, i + 60)), "waxed_copper_block": ("clapboard", "Weathered Clapboard", lambda i: A.clapboard(A.WEATHERED, i)), "waxed_copper_bulb": ("upright_boards", "Weathered Boards", lambda i: A.upright_boards(A.WEATHERED, i)), "waxed_oxidized_copper_bulb": ("trodden_earth", "Trodden Earth", lambda i: A.trodden(A.SANDY, i)),
-        "waxed_exposed_copper_bulb": ("lattice_low", "Lattice Window, Lower Half", lambda i: A.lattice(A.WEATHERED, 0)), "waxed_weathered_copper_bulb": ("lattice_high", "Lattice Window, Upper Half", lambda i: A.lattice(A.WEATHERED, 1)), "waxed_copper_grate": ("lattice_small", "Small Lattice Window", lambda i: A.lattice(A.WEATHERED, 2))}          # Firstia; all full blocks
+        "waxed_exposed_copper_bulb": ("lattice_low", "Lattice Window, Lower Half", lambda i: A.lattice(A.WEATHERED, 0)), "waxed_weathered_copper_bulb": ("lattice_high", "Lattice Window, Upper Half", lambda i: A.lattice(A.WEATHERED, 1)), "waxed_copper_grate": ("lattice_small", "Small Lattice Window", lambda i: A.lattice(A.WEATHERED, 2)),
+        **{f"oxidized_{b}": (f"framed_{k}", f"Timber Framing, {w}", lambda i, k=k: A.framed(k, i)) for b, k, w in (("copper", "post", "Posts"), ("chiseled_copper", "beam", "Beam"), ("copper_bulb", "brace", "Brace"))}}          # Firstia; all full blocks
 LETTERS = {"I": "###|.#.|.#.|.#.|###", "B": "##.|#.#|##.|#.#|##.", "T": "###|.#.|.#.|.#.|.#.", "E": "###|#..|##.|#..|###", "M": "#...#|##.##|#.#.#|#...#|#...#", "X": "#.#|#.#|.#.|#.#|#.#", "F": "###|#..|##.|#..|#..", "R": "##.|#.#|##.|#.#|#.#", "S": "###|#..|###|..#|###", "A": "###|#.#|###|#.#|#.#"}
 GATEWOOD = A.pal("#6a4726", "#8c6238", "#ab7e4b", "#c49a62", "#dcb981"); ROPE = A.pal("#7a684a", "#9d8a66", "#bba983", "#d3c4a0", "#e8dcc0")
 CAP = A.pal("#a8648e", "#cf86ae", "#eaa8c8", "#f8c8dc", "#ffe6f0")
@@ -453,6 +455,9 @@ def main():
             {"from": [0, 11 + i, 0], "to": [16, 11 + i, 16], "shade": False, "light_emission": 9, "faces": face("#top", "up", "down")}]})
     states("torchflower", {"": [{"model": f"slf:block/town/spider_lily_{i}", "y": 90 * a} for i in range(2) for a in range(2)]}); names["torchflower"] = "Red Spider Lily"
     dump(RP / "slf" / "models" / "item" / "town" / "spider_lily.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "slf:block/town/spider_lily_0"}}); dump(RP / "minecraft" / "items" / "torchflower.json", {"model": {"type": "minecraft:model", "model": "slf:item/town/spider_lily"}})
+    for look in glass.LOOKS:                                   # windows one can look through (tools/glass.py)
+        for h in glass.HALVES: save_png(Image.fromarray(glass.picture(look, h == "upper"), "RGBA"), T / f"glass_{look}_{h}.png"); dump(B / f"glass_{look}_{h}.json", {"textures": {"all": f"slf:block/town/glass_{look}_{h}", "particle": f"slf:block/town/glass_{look}_{h}"}, "elements": glass.model(h == "upper")})
+    states("iron_door", glass.blockstate()["variants"])
     L = RP / "slf" / "lang" / "en_us.json"; words = json.loads(L.read_text(encoding="utf-8")); new = {**words, **{f"block.minecraft.{d}": n for d, (_, n) in DOORS.items()}, **{f"block.minecraft.{b}": n for b, n in names.items()}}
     if new != words: L.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     dump(RP / "slf" / "font" / "magic_door.json", {"providers": [{"type": "bitmap", "file": "slf:block/town/r_door.png", "height": 132, "ascent": 129, "chars": ["\ue000"]}]})          # the magic door as a letter: 3.3 blocks high in a text_display

@@ -3,11 +3,28 @@ houses.cottage builds the house, this dresses it (local coordinates as there: th
 from __future__ import annotations
 import random
 
+import glass
+
 from .townhouse import prop
 
 CLAP, BOARDS, LOW, HIGH, SMALL, EARTH = "waxed_copper_block", "waxed_copper_bulb[lit=false,powered=false]", "waxed_exposed_copper_bulb[lit=false,powered=false]", "waxed_weathered_copper_bulb[lit=false,powered=false]", "waxed_copper_grate[waterlogged=false]", "waxed_oxidized_copper_bulb[lit=false,powered=false]"
-LOOKS = {"w_clap": (CLAP, "dark_oak_log", "tuff_brick", CLAP), "w_boards": (BOARDS, "dark_oak_log", "tuff_brick", BOARDS), "w_foot": (CLAP, "dark_oak_log", "tuff_brick", "stone_bricks")}
+LOOKS = {"w_clap": (CLAP, "dark_oak_log", "tuff_brick", CLAP), "w_boards": (BOARDS, "dark_oak_log", "tuff_brick", BOARDS), "w_foot": (CLAP, "dark_oak_log", "tuff_brick", "stone_bricks"),
+         "w_timber": ("slf:cream_plaster", "dark_oak_log", "tuff_brick", CLAP)}            # as in the manga: plaster between dark timbers over a floor of boards
 WHOLE = "tuff_bricks"
+
+
+def timbers(f, h, b, floors, top):
+    """Posts, beams and braces round the upper floor (round all of a low house)."""
+    for n in range(3 if floors > 1 else 0, top + 1):
+        beam = n in (3 if floors > 1 else 0, top)
+        for x in range(-h, h + 1):
+            for z in range(b, 1):
+                face = z in (b, 0); u, end = (x, h) if face else (z - b, -b)
+                if not (face or x in (-h, h)): continue
+                if beam: s = "oxidized_chiseled_copper"
+                elif x in (-h, h) and face: s = "oxidized_copper"
+                else: s = ("oxidized_copper", "oxidized_copper", "oxidized_copper_bulb[lit=false,powered=false]")[2 * (u % 4 == 2)]
+                f.set(x, n, z, s)
 
 
 def pair(f, x, y, z): f.set(x, y, z, LOW); f.set(x, y + 1, z, HIGH)
@@ -45,15 +62,16 @@ def dress(f, w, d, floors, look, gable_front, door, rooms, sign, seed, top, fron
             for z in range(b, 1):
                 if n == top and not (z in (b, 0) if gable_front or barn else x in (-h, h)) and low: continue          # (there the slope begins)
                 if (x in (-h, h) or z in (b, 0)) and (s or (x in (-h, h) and z in (b, 0))): f.set(x, n, z, s or foot)
+    if look == "w_timber": timbers(f, h, b, floors, top)
     for x in front:
-        pair(f, x, 1, 0)
+        glass.window(f, x, 1, 0)
         if x in shut: shutters(f, x, 1)
     for z in side:
-        for x in (-h, h): pair(f, x, 1, z)
-    pair(f, 0, 1, b)
+        for x, out in ((-h, "west"), (h, "east")): glass.window(f, x, 1, z, out)
+    glass.window(f, 0, 1, b, "north")
     if floors > 1:
-        for x in range(-h + 1, h, 3): pair(f, x, up, 0)
-        for z in side: pair(f, -h, up, z); pair(f, h, up, z)
+        for x in range(-h + 1, h, 3): glass.window(f, x, up, 0)
+        for z in side: glass.window(f, -h, up, z, "west"); glass.window(f, h, up, z, "east")
     # ---- the gables
     if gable_front:
         for z in (0, b): f.set(0, top + 1 + attic, z, SMALL)
@@ -101,6 +119,56 @@ def shop_light(f, x, y, z, off, turn, colour, words, under, ink, scale=1.4, size
     for text, s, down in ((words, size * scale / 1.4, 0.13), (under, min(0.86, 13 / len(under)) * scale / 1.4, 0.35)):
         v = f"{s:.4f}f"; f.c.props.append((px + dx * 0.05, b + y - down * scale, pz + dz * 0.05, f'{{Tags:["slf.world_part"],view_range:3f,Rotation:[{yaw}f,0f],text:{{text:"{text}",color:"{ink}",bold:{"true" if s > 1 else "false"}}},line_width:400,background:0,shadow:0b,brightness:{{sky:15,block:15}},transformation:{{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[{v},{v},{v}]}}}}', "text_display"))
 def put(f, x, y, z, what, scale=1.0, solid=True): f.set(x, y, z, "barrier") if solid else None; prop(f, x, y, z, what, scale)
+
+
+FLOWERS = ("poppy", "dandelion", "cornflower", "oxeye_daisy", "azure_bluet", "allium", "pink_tulip", "white_tulip")
+def yard(f, x0, z0, x1, z1, house, gate, kind, r):
+    """A fenced yard. `house`: the side (n e s w) the house stands on, left open; `gate`: the side with the gate; `kind`: what is grown or done here."""
+    stone = kind == "flowers"; rail = "cobblestone_wall" if stone else "spruce_fence"
+    edges = {"n": [(x, z0) for x in range(x0, x1 + 1)], "s": [(x, z1) for x in range(x0, x1 + 1)], "w": [(x0, z) for z in range(z0, z1 + 1)], "e": [(x1, z) for z in range(z0, z1 + 1)]}
+    for side, cells in edges.items():
+        if side != house: [f.set(x, 0, z, rail) for x, z in cells]
+    x, z = edges[gate][len(edges[gate]) // 2]; f.set(x, 0, z, f"spruce_fence_gate[facing={'south' if gate in 'ns' else 'east'}]"); free = [(a, b) for a in range(x0 + (house != "w"), x1 + (house == "e")) for b in range(z0 + (house != "n"), z1 + (house == "s"))]
+    x, z = edges[gate][0]; f.set(x, 1, z, "lantern[hanging=false]"); mx, mz = (x0 + x1) // 2, (z0 + z1) // 2; gx, gz = edges[gate][len(edges[gate]) // 2]
+    near = lambda a, b: abs(a - gx) + abs(b - gz) < 2
+    if kind == "crops":
+        crop = r.choice(("wheat", "carrots", "potatoes", "beetroots"))
+        for a, b in free:
+            if near(a, b) or (a - mx) % 3 == 0: f.set(a, -1, b, "dirt_path" if (a, b) != (mx, mz) else "spruce_slab[type=top,waterlogged=true]")
+            else: f.set(a, -1, b, "farmland[moisture=7]"); f.set(a, 0, b, f"{crop}[age={r.randint(1, 3) if crop == 'beetroots' else r.randint(3, 7)}]")
+    elif kind == "flowers":
+        for a, b in free:
+            if near(a, b) or a == gx and gate in "ns" or b == gz and gate in "ew": f.set(a, -1, b, "dirt_path")
+            elif r.random() < 0.62: f.set(a, -1, b, "grass_block[snowy=false]"); f.set(a, 0, b, r.choice(FLOWERS + ("azalea", "flowering_azalea", "short_grass", "short_grass", "fern")))
+        for a, b in free[:1] + free[-1:]:
+            if not near(a, b): f.set(a, 0, b, "bee_nest[facing=south,honey_level=3]")
+    else:
+        for a, b in free:
+            if r.random() < 0.3: f.set(a, -1, b, "coarse_dirt")
+        if kind == "wood":
+            for a, b in free[:3]:
+                for y in range(2):
+                    if not near(a, b): f.set(a, y, b, "spruce_log[axis=x]" if y == 0 else "stripped_spruce_log[axis=x]")
+            a, b = free[-1]; f.set(a, 0, b, "stripped_oak_log[axis=y]") if not near(a, b) else None
+        elif x1 - x0 > 4: 
+            for a in (mx - 1, mx + 1): f.fill(a, 0, mz, a, 1, mz, "spruce_fence") if not near(a, mz) else None
+            if not near(mx - 1, mz) and not near(mx + 1, mz): prop(f, mx, 0, mz, "washing", 1.4)
+        for a, b in (free[len(free) // 2], free[-2], free[2]):
+            if not near(a, b) and f.get(a, 0, b) == "air": f.set(a, 0, b, r.choice(("barrel[facing=up]", "hay_block[axis=y]", "composter", "water_cauldron[level=3]")))
+
+
+def flank(f, x, out, z0, z1, kind):
+    """Something against a bare side wall: `x` is the row outside it, `out` where that looks, z0 to z1 its length."""
+    glazed = [z for z in range(z0, z1 + 1) if "iron_door" in f.get(x - 1 if out == "east" else x + 1, 1, z)]; kind = "goods" if glazed and kind == "shed" else kind          # nothing before a window
+    if kind == "shed":                                         # firewood under a little roof
+        for z in range(z0, z1 + 1): f.set(x, 0, z, "spruce_log[axis=x]"); f.set(x, 1, z, "spruce_log[axis=x]" if z != z1 else "stripped_oak_log[axis=x]"); f.set(x, 2, z, f"tuff_brick_stairs[facing={'west' if out == 'east' else 'east'}]")
+    elif kind == "ivy":
+        for z in range(z0, z1 + 1):
+            for y in range(4):
+                if z not in glazed and (z * 5 + y * 3) % 7 and y < 3 + z % 2: f.set(x, y, z, f"vine[{'west' if out == 'east' else 'east'}=true]")
+    else:
+        for z in range(z0, z1 + 1, 2): f.set(x, 0, z, ("barrel[facing=up]", "hay_block[axis=y]", "composter")[(z - z0) // 2 % 3])
+        if z1 - z0 > 1 and z0 not in glazed: f.set(x, 1, z0, "barrel[facing=up]")
 
 
 def furnish(f, h, b, rooms, r):
