@@ -37,7 +37,7 @@ Inside the walls of Firstia, Secondil and Thirdrema no monsters appear: `build.p
 - **The anime's street:** Boards Lane, west of the chapel. Stand on the flat stone at 2 72 -44, look west (`/tp @s 2.5 72.5 -43.5 90 -1`), field of view 40.
   `lane` in `firstia.py` places what stands along it, by distance from the stone. Its houses and all the others in town are dressed by `weathered.py`; the smooth roofs are one
   model a house, made by `../gen_town.py` from the list of houses: **run it after changing a house's size.**
-- **Firstia's wall:** `WALLS` in `firstia.py`: `simple` (low field stone, gates of log posts with the EXIT board, as in the anime) or `castle` (high, with towers and gatehouses; `walls.py`).
+- **Firstia's wall:** `WALLS` in `firstia.py`: `simple` (a tall wooden palisade, gates of huge logs with the EXIT board, as in the anime) or `castle` (high, with towers and gatehouses; `walls.py`).
 - **The Diremarsh:** `marsh.py`, and in `land.py` the mud, pools and banks (`F["bank"]` above 0 is rock). `horns()` lists every horn of rock, `veins()` every ore vein
   (its kind and block); the veins themselves are the pack's (`slf:ore/place/<kind>`), and a pack without them gets a map without. `ARENA`, `DIG`, `CAMP` and `POOLS` are
   the places; the first three are marked for the quests with `slf:spot/set`.

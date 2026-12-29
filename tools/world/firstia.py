@@ -12,7 +12,7 @@ from .land import TOWN, noise, rnd, line_distance
 
 Y = TOWN + 1                                                   # where people stand
 WALL = [(-79, -30), (-79, 30), (-56, 58), (-8, 70), (46, 62), (79, 32), (79, -28), (58, -58), (6, -72), (-52, -62)]
-GATES = (-79, 79); WALLS = "simple"                          # "simple": low and plain, gates of log posts; "castle": high, with towers and gatehouses
+GATES = (-79, 79); WALLS = "palisade"                        # "palisade": tall planks, gates of huge logs; "castle": high, with towers and gatehouses
 STREETS = [([(-79, 0), (-45, 1), (-14, 0), (14, 0), (46, -1), (79, 0)], 4.2), ([(0, -10), (1, -30), (0, -46)], 2.9), ([(0, 10), (-1, 30), (2, 44)], 2.9), ([(0, -46), (34, -44), (60, -26), (62, 0), (60, 26), (34, 47), (2, 45), (-36, 45), (-60, 26), (-60, 0), (-59, -25), (-50, -32)], 1.9),
            ([(5, -44), (-20, -44.2), (-36, -44), (-43, -39.5), (-47, -34), (-51, -31)], 3.7)]            # Boards Lane: the street of the anime's two pictures (see LANE)
 PLAZA = 15.5

@@ -9,32 +9,38 @@ from .canvas import Frame
 from .land import TOWN, line_distance
 
 Y = TOWN + 1; TOP = 9                                          # where people stand; how high the walk on the castle's wall is
-FIELDSTONE = (("cobblestone", 50), ("stone", 18), ("andesite", 14), ("mossy_cobblestone", 10), ("stone_bricks", 8))
 
 
-def simple(p, line, gates, within):
-    """A plain field stone wall, four and a half blocks high, a square pillar at every corner, and gates of two log posts."""
-    c = p.c; X, Z = np.meshgrid(np.arange(-90, 91), np.arange(-84, 83)); d = within(X, Z); r = random.Random(2)
-    for i in np.argwhere(np.abs(d) < 0.98):
-        x, z = int(X[tuple(i)]), int(Z[tuple(i)])
-        for y in range(-4, 4): c.set(x, Y + y, z, B.pick(r, FIELDSTONE))
-        c.set(x, Y + 4, z, "cobblestone_slab[type=bottom]")
-    for x, z in line:
-        for a in (-1, 0, 1):
-            for b in (-1, 0, 1): c.fill(x + a, Y - 4, z + b, x + a, Y + 5, z + b, "stone_bricks" if a and b else "cobblestone"); c.set(x + a, Y + 6, z + b, "stone_brick_slab[type=bottom]")
-        c.set(x, Y + 6, z, "stone_bricks"); c.set(x, Y + 7, z, "lantern[hanging=false]")
+class Slant:
+    """Stands in for a Frame where only the way something is turned matters: its x runs along (dx, dz)."""
+    def __init__(self, dx, dz): self.a = math.degrees(math.atan2(dz, dx))
+    def yaw(self): return round(self.a, 3)
+
+
+def palisade(p, line, gates, within):
+    """The wall of a small town, as the anime shows Firstia's: tall planks of uneven height with rails and square posts on the inside. What one sees are models, what stops one are barriers."""
+    c = p.c; X, Z = np.meshgrid(np.arange(-90, 91), np.arange(-84, 83)); d = within(X, Z); r = random.Random(2); put = lambda x, z, name, turn, up=3.5: c.props.append((x + 0.5, Y + up, z + 0.5, W.show(name, 3.0, turn), "item_display"))
+    for i in np.argwhere(np.abs(d) < 0.75): x, z = int(X[tuple(i)]), int(Z[tuple(i)]); c.fill(x, Y - 4, z, x, Y - 1, z, "coarse_dirt"); c.fill(x, Y, z, x, Y + 7, z, "barrier")
+    for (ax, az), (bx, bz) in zip(line, line[1:] + line[:1]):
+        if float(within((ax + bx) / 2 - (bz - az) * 0.01, (az + bz) / 2 + (bx - ax) * 0.01)) > 0: ax, az, bx, bz = bx, bz, ax, az      # (the model's front looks into the town)
+        L = math.dist((ax, az), (bx, bz)); ux, uz = (bx - ax) / L, (bz - az) / L; pieces = [(0.0, L)]
+        for g in gates:
+            if ax == bx == g and min(az, bz) < 0 < max(az, bz): m = abs(az); pieces = [(0.0, m - GATE), (m + GATE, L)]
+        put(ax, az, "palisade_post", Slant(ux, uz))
+        for a, b in pieces:
+            n = math.ceil((b - a) / 5 - 0.05)
+            for i in range(n): t = a + (b - a) * (i + 0.5) / n; o = 0.02 * (i % 2); put(ax + ux * t - uz * o, az + uz * t + ux * o, f"palisade_{r.randrange(3)}", Slant(ux, uz))
     for g in gates: log_gate(p, g, "Rampant Forest" if g < 0 else None)
 
 
+GATE = 5.3                                                     # from the middle of a gate to where the planks begin
 def log_gate(p, gx, way=None):
-    """The way out as the anime shows it: two thick posts bound with rope, a board between them, a plank fence to each side, and a sign of light that names what lies ahead."""
+    """The way out: two huge logs bound with rope, a board between them, and a sign of light that names what lies ahead."""
     out = 1 if gx > 0 else -1; f = Frame(p.c, gx, Y, 0, 3 if out > 0 else 1)          # (+z: out of the town)
-    f.fill(-9, 0, -2, 9, 8, 2, "air")
-    for s in (-1, 1):
-        f.fill(4 * s, -3, 0, 4 * s, -1, 0, "cobblestone"); f.fill(4 * s, 0, 0, 4 * s, 5, 0, "barrier"); f.fill(5 * s, -3, 0, 9 * s, -1, 0, "cobblestone"); f.fill(5 * s, 0, 0, 9 * s, 4, 0, "barrier"); f.fill(10 * s, -3, -1, 10 * s, 5, 1, "stone_bricks"); f.fill(10 * s, 6, -1, 10 * s, 6, 1, "stone_brick_slab[type=bottom]")
-        W.model(f, 7 * s, 2, 0, "palisade", 3.0); g = f.sub(4 * s, 2, -1, 2); g.set(0, 0, 0, "light[level=13,waterlogged=false]"); W.prop(g, 0, 0, 0, "wall_lamp", 1.1, True)
-    W.model(f, 0, 4, 0, "town_gate", 5.0 / 1.5)
-    if way: W.light_sign(f, 0, 7.75, 0, "green", f"\u2191 {way}", 1.75, "#b8ffe0")
+    f.fill(-5, 0, -2, 5, 11, 2, "air")
+    for s in (-1, 1): f.fill(4 * s, -3, -1, 5 * s, -1, 1, "coarse_dirt"); f.fill(4 * s, 0, -1, 5 * s, 9, 1, "barrier"); f.set(3 * s, 3, 0, "light[level=13,waterlogged=false]")
+    W.model(f, 0, 5, 0, "town_gate", 4.0)
+    if way: W.light_sign(f, 0, 11.2, 0, "green", f"\u2191 {way}", 2.0, "#b8ffe0")
 
 
 def castle(p, line, gates, within):
