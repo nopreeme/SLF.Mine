@@ -28,15 +28,46 @@ def world(piece, out, keep=None):
             for x0, z0, x1, z1 in piece.boxes:                 # every chunk once, 256 at a time
                 for x, z in ((x, z) for x in range(x0, x1, 256) for z in range(z0, z1, 256)): q = f"{x} {z} {min(x + 255, x1 - 1)} {min(z + 255, z1 - 1)}"; S.cmd("forceload add " + q); wait(S, x, z, min(x + 255, x1 - 1), min(z + 255, z1 - 1)); S.cmd("forceload remove " + q)
             if piece.people or piece.marks or piece.displays: people(S, piece)
-            print(S.cmd(f"setworldspawn {sx} {y} {sz} 180 0")); S.wait_ticks(20); print(S.cmd("save-all flush")); bad = [l for l in S.read_log().splitlines() if re.search(r"^\[.*(ERROR|WARN)\]", l) and not re.search(r"offline|OFFLINE|SERVER IS|username|hackers|online-mode|moved too|keep up|Ambiguity|yggdrasil", l)]; print("server log:", *(bad[:12] or ["clean"]), sep="\n  ")
-        skip = re.compile(r"session\.lock|(^|/)(playerdata|players|stats|advancements)/|_old$")
-        with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
-            for f in sorted(w.rglob("*")):
-                n = f.relative_to(w).as_posix()
-                if f.is_file() and not skip.search(n): z.writestr(f"{NAME}/{n}", M.level(f.read_bytes(), NAME, 0) if n == "level.dat" else f.read_bytes())
-            z.writestr(f"{NAME}/resourcepacks/resources.zip", M.resources())
+            print(S.cmd(f"setworldspawn {sx} {y} {sz} 180 0")); hearts(S, piece.towns); finish(S)
+        save(w, out)
         if keep: shutil.rmtree(keep, ignore_errors=True); shutil.copytree(w, keep)
     finally: H.PROPERTIES = old; shutil.rmtree(w, ignore_errors=True)
+    print(f"gen_world: {out} ({Path(out).stat().st_size / 1e6:.1f} MB)")
+
+
+def hearts(S, towns):
+    """The middle of every town stays loaded: its mark tells that one is in town, also at the gate (slf:area/tick goes on with it)."""
+    at = {t: (0, 0) if t == "firstia" else (m.HEART[0], m.HEART[2]) for t, m in dict(firstia=firstia, secondil=secondil, thirdrema=thirdrema, rabituza=rabituza).items() if t in towns}
+    for t, (x, z) in at.items(): S.cmd(f"forceload add {x} {z}"); wait(S, x, z, x, z)
+    S.wait_ticks(60); print("town centres loaded:", *(t for t in at if "passed" in S.cmd(f"execute if entity @e[type=minecraft:marker,tag=slf.area.{t}]")))
+
+
+def finish(S):
+    S.wait_ticks(20); print(S.cmd("save-all flush")); bad = [l for l in S.read_log().splitlines() if re.search(r"^\[.*(ERROR|WARN)\]", l) and not re.search(r"offline|OFFLINE|SERVER IS|username|hackers|online-mode|moved too|keep up|Ambiguity|yggdrasil", l)]; print("server log:", *(bad[:12] or ["clean"]), sep="\n  ")
+
+
+def save(w, out):
+    """The world as a zip, with both packs inside, without anybody's own things."""
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        for f in sorted(w.rglob("*")):
+            n = f.relative_to(w).as_posix()
+            if f.is_file() and not M.OWN.search(n): z.writestr(f"{NAME}/{n}", M.level(f.read_bytes(), NAME, 0) if n == "level.dat" else f.read_bytes())
+        z.writestr(f"{NAME}/resourcepacks/resources.zip", M.resources())
+
+
+def repack(old, out):
+    """A finished world with the packs as they are now, in a minute: for changes that leave the land and everything placed in it alone."""
+    H = M.harness; w = Path(os.environ["SLF_MC_SERVER_DIR"]) / "world"; shutil.rmtree(w, ignore_errors=True)
+    try:
+        with zipfile.ZipFile(old) as z:
+            for n in z.namelist():
+                to = (w / n.removeprefix(NAME + "/")).resolve(); assert n.startswith(NAME + "/") and to.is_relative_to(w.resolve()), n
+                if not n.endswith("/") and not n.startswith((f"{NAME}/datapacks/", f"{NAME}/resourcepacks/")): to.parent.mkdir(parents=True, exist_ok=True); to.write_bytes(z.read(n))
+        d = w / "level.dat"; d.write_bytes(M.level(d.read_bytes(), "world", 0, NAME))
+        with H.LiveServer({"SLF": M.ROOT / "data_pack"}, keep_world=True) as S:
+            S.cmd("defaultgamemode survival"); S.cmd("time set noon"); S.cmd("weather clear"); hearts(S, ("firstia", "secondil", "thirdrema", "rabituza")); finish(S)
+        save(w, out)
+    finally: shutil.rmtree(w, ignore_errors=True)
     print(f"gen_world: {out} ({Path(out).stat().st_size / 1e6:.1f} MB)")
 
 

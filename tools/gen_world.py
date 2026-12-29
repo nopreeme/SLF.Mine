@@ -5,6 +5,7 @@
     python tools/gen_world.py heightmap [folder]           the land as pictures WorldPainter (and others) can import: heights (16 bit), biomes
     python tools/gen_world.py map [out.png] [area]         a piece as it is built, seen from above (no game needed)
     python tools/gen_world.py world [out.zip] [area]       a piece as a world for a server or singleplayer, with the packs inside; needs the server of tests/live
+    python tools/gen_world.py repack old.zip new.zip       a finished world with the packs as they are now, in a minute (the land and what stands on it are kept)
 
 An area is x0,z0,x1,z1 in blocks (default: from the coast by Firstia to the western edge of the Diremarsh). Nothing of what this makes belongs in the repo.
 How it works and how to change the land or the town: tools/world/README.md
@@ -48,6 +49,9 @@ def main(argv):
         else:
             from world import pack
             pack.world(piece, out or Path("SLF.Mine_World.zip"))
+    elif what == "repack" and len(argv) == 3:
+        from world import pack
+        pack.repack(out, Path(argv[2]))
     else: print(__doc__); return 1
     return 0
 
