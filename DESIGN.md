@@ -174,8 +174,10 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   own; Ctarnidd drops them, because it summons both monsters in its fight, until they exist themselves.
 - **Still only by command** (14 weapons). In the series they need: Togetsu a Quad Beetle Shell and Vorpal Choppers, forged by Vysache; Whalelore Togetsu, a Golden
   Scorpion's stinger and a scale of Atlanticus Lepnorca; the Empire Bee Twin an Empire Bee Queen; General Dullahan's Decapitator the General, and Bilac reforges
-  it into the Flame General's; Gilta Brille Crystal Scorpions. The Crescent Blade waits for a shop in another town. Open: Wethermon's Blade, Antinomy,
-  Caledfwlch and the Slaughter Bringer (in the series a one-handed magic sword, ours is a polearm).
+  it into the Flame General's; Gilta Brille Crystal Scorpions. The Crescent Blade waits for a shop in another town. Open: Wethermon's Blade, Antinomy and
+  Caledfwlch.
+- **The Slaughter Bringer becomes a sword**, the black one-handed magic sword of the series; what we have now is a polearm. Decided, not built: new work on
+  weapons and gear waits for the owner's reference library.
 - **The Diremarsh's look**: mud, pools and curved horns of rock as in the anime; mist, dead trees, reeds and purple algae from V9.
   Its sky is pale grey by day, in a biome of its own (`slf:diremarsh`). Sunset stays orange: the game has no setting for that in a biome.
   Whatever asks "is this the marsh?" asks for the tag `#slf:area/diremarsh`, never for a biome by name.
