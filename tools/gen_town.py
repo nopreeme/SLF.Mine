@@ -142,6 +142,34 @@ def shelf(c):
     return ({"cap": f"shelf_{c}", "rim": "shelf_rim"}, [{**e, "light_emission": 9} for e in (box((4, 7, 0), (12, 8.6, 16), "cap", FULL), box((0, 7, 4), (16, 8.6, 12), "cap", FULL), box((1.8, 7.02, 1.8), (14.2, 8.62, 14.2), "cap", FULL), box((4, 8.6, 3), (12, 9.4, 13), "cap", FULL), box((3, 8.58, 4), (13, 9.38, 12), "cap", FULL), box((4.5, 6.2, 4.5), (11.5, 7, 11.5), "rim", FULL))])
 
 
+def night_sky(top=False):
+    """A piece of the Hidden Garden's sky: stars, and drifts of cloud that run on into the next piece at every edge."""
+    n = 128; y, x = np.mgrid[0:n, 0:n] * 2 * np.pi / n; r = np.random.default_rng(9 + top); k = np.sin(x + 1.4 * np.sin(y)) + 0.7 * np.sin(2 * x - y + 1) + 0.5 * np.sin(3 * y + x + 2 + np.sin(2 * x)); a, b, c = (np.array(q, float) for q in ((13, 17, 46), (24, 32, 74), (44, 54, 104)))
+    m = np.clip((k + 0.6) / 2.6, 0, 1)[..., None]; out = a + (b - a) * m + (c - b) * np.clip(m * 2 - 1.2, 0, 1); out = np.round(out / 4) * 4
+    for _ in range(70): i, j, v = r.integers(n), r.integers(n), r.uniform(0.35, 1); out[i, j] += (np.array((235, 240, 255)) - out[i, j]) * v
+    return Image.fromarray(np.dstack([out, np.full((n, n), 255)]).astype(np.uint8), "RGBA")
+
+
+def spider_lily(seed, above=False):
+    """A red spider lily: narrow petals that curl back, and long threads that reach out beyond them. From the side, or the ring of blooms from above."""
+    out = np.zeros((N, N, 4), np.uint8); r = np.random.default_rng(seed); red = [(120, 8, 18), (182, 16, 24), (226, 32, 34), (250, 74, 58), (255, 138, 104)]
+    def dot(x, y, c):
+        x, y = int(round(x)), int(round(y))
+        if 0 <= x < N and 0 <= y < N: out[y, x] = (*c, 255)
+    cx, cy = 15.5, 15.5 if above else 11
+    if not above:
+        for y in range(12, N): dot(15 + (y > 22), y, (62, 92, 40)); dot(16 + (y > 22), y, (88, 122, 54))
+    for i in range(15 if above else 13):                       # threads
+        a = 2 * math.pi * i / 15 if above else math.pi * (0.02 + 0.96 * i / 12); q = r.uniform(12, 15.5) if above else r.uniform(10, 14.5)
+        for t in np.linspace(0.2, 1, 24): dot(cx + math.cos(a) * q * t, cy - math.sin(a) * q * t * (1 if above else 0.8) - (0 if above else 2.5 * t * t), red[2 if t < 0.85 else 4])
+    for i in range(11 if above else 9):                        # petals
+        a = 2 * math.pi * i / 11 + 0.2 if above else math.pi * (-0.06 + 1.12 * i / 8); q = r.uniform(7.5, 10)
+        for t in np.linspace(0, 1, 26):
+            s = q * math.sin(t * 2.2) / math.sin(1.57); x, y = cx + math.cos(a) * s, cy - math.sin(a) * s * 0.85 + (0 if above else 4.5 * t ** 3)
+            for w in (0, 1): dot(x + w * abs(math.sin(a)), y + w * abs(math.cos(a)), red[min(4, max(0, int(1 + 2.6 * math.sin(t * 2.6) + w * 0.7)))])
+    return out
+
+
 def moon():
     """The moon over the Hidden Garden, seen from both sides."""
     y, x = np.mgrid[0:64, 0:64]; dark = 30 * sum(np.exp(-((x - a) ** 2 + (y - b) ** 2) / s) for a, b, s in ((20, 22, 60), (40, 30, 110), (28, 44, 80), (46, 48, 30), (34, 14, 24)))
@@ -150,7 +178,8 @@ def moon():
 
 PETALS = {"pink": A.pal("#c05088", "#e0709f", "#f49abc", "#fbc0d4", "#ffe4ec"), "magenta": A.pal("#8a1c78", "#b02c98", "#d048b4", "#e878cc", "#f8b0e4"), "orange": A.pal("#c05a18", "#e07c24", "#f49c3c", "#fcc068", "#ffe2a0")}
 MODELS = {
-    **{f"giant_flower_{c}": giant(c) for c in PETALS}, "moon": ({"moon": "moon"}, [{"from": [0, 0, 8], "to": [16, 16, 8], "shade": False, "light_emission": 15, "faces": {s: {"texture": "#moon", "uv": [0, 0, 16, 16]} for s in ("north", "south")}}]), "shelf_mushroom": shelf("pink"), "shelf_mushroom_pale": shelf("pale"),
+    **{f"giant_flower_{c}": giant(c) for c in PETALS}, "night_sky": ({"sky": "night_sky"}, [{"from": [0, 0, 8], "to": [16, 16, 8], "shade": False, "light_emission": 15, "faces": {s: {"texture": "#sky", "uv": [0, 0, 16, 16]} for s in ("north", "south")}}]),
+    "night_top": ({"sky": "night_top"}, [{"from": [0, 8, 0], "to": [16, 8, 16], "shade": False, "light_emission": 15, "faces": {"down": {"texture": "#sky", "uv": [0, 0, 16, 16]}}}]), "moon": ({"moon": "moon"}, [{"from": [0, 0, 8], "to": [16, 16, 8], "shade": False, "light_emission": 15, "faces": {s: {"texture": "#moon", "uv": [0, 0, 16, 16]} for s in ("north", "south")}}]), "shelf_mushroom": shelf("pink"), "shelf_mushroom_pale": shelf("pale"),
     "wall_lamp": ({"iron": "lamp_iron", "glass": "lamp_glass"}, [box((7, 5, 0), (9, 14, 0.8), "iron"), box((7.5, 12.4, 0.8), (8.5, 13.4, 6), "iron"), box((5.4, 10, 3.4), (10.6, 11.2, 8.6), "iron"), box((6.4, 11.2, 4.4), (9.6, 12.4, 7.6), "iron"), box((7.4, 12.4, 5.4), (8.6, 14.6, 6.6), "iron"), box((6, 4, 4), (10, 10, 8), "glass", FULL), box((5.6, 3, 3.6), (10.4, 4, 8.4), "iron"), box((7.2, 1.8, 5.2), (8.8, 3, 6.8), "iron")]),
     "planter": ({"crate": "crate", "leaf": "greens_violet"}, crate(0.5, 15.5, 0, 7, 12, "leaf")), "planter_white": ({"crate": "crate", "leaf": "greens_white"}, crate(0.5, 15.5, 0, 7, 12, "leaf")), "window_box": ({"crate": "crate", "leaf": "greens_red"}, crate(-1, 17, 9, 13, 5.5, "leaf")),
     **{f"awning_{c}": ({"cloth": f"awning_{c}", "edge": f"scallop_{c}"}, [box((0, 14.4, 0), (16, 15, 16), "cloth", FULL, slope()), box((0, 10, 15.9), (16, 14.5, 16), "edge", {"south": [0, 0, 16, 6], "north": [0, 0, 16, 6]}, slope(), "north south")]) for c in CLOTH},
@@ -364,7 +393,7 @@ def main():
     own |= {"pale_stone": rgba(A.paint(A.pal("#a59c8a", "#bdb4a2", "#d2cab8", "#e2dccc", "#f0ece0"), 2.4 + 0.5 * np.sin(x * 2.1 + y) + 0.4 * ((x * 7 + y * 3) % 11 < 2))), "copper_hood": rgba(A.paint(A.pal("#6e3620", "#8e4a2c", "#ac6240", "#c67e58", "#dc9c78"), 2.2 + 0.8 * np.sin(x * 0.8))), "cork": rgba(A.paint(A.pal("#4e2a18", "#643a22", "#7a4a2c", "#8c5a38", "#a07048"), 2 + ((x * 7 + y * 13 + x * y) % 9) / 4 - 1)), "map_art": rgba(chart), "bay_pane": rgba(bay),
             "teal_window": rgba(teal), "rug": rgba(rug), "bottles": rgba(flasks), "roll": rgba(A.paint(A.pal("#9a8a68", "#b8a884", "#d0c29e", "#e2d8b8", "#f0e8d0"), 2.4 + 1.2 * np.cos(x * 0.8))), "written_board": written(N, 32, 5)}
     art = {**own, "lamp_iron": rgba(A.paint(IRON, 2 + 0.8 * np.sin(x * 1.7 + y))), "lamp_glass": rgba(lamp), "crate": rgba(np.transpose(planks(CRATE, 7), (1, 0, 2))), "greens_violet": greens(("#7a5ad0", "#9a7ae8", "#5a48b0"), 1), "greens_white": greens(("#f4f4ee", "#f0d860", "#ffffff"), 2), "greens_red": greens(("#e05038", "#f0c040", "#e88030", "#f4e070"), 3),
-           **{f"awning_{c}": awning(p) for c, p in CLOTH.items()}, **{f"scallop_{c}": scallop(p) for c, p in CLOTH.items()}, **{f"sign_{i}": board(i) for i in ICONS}, "moon": moon(), "heart": rgba(A.paint(A.pal("#c08a18", "#e0b030", "#f4d058", "#fce890", "#fffbd0"), 1.5 + (x * 7 + y * 5) % 3)), **{f"shelf_{c}": rgba(A.paint(A.pal(*q), 4 - 3 * np.hypot(x - 15.5, y - 15.5) / 21 - 0.5 * ((x * 5 + y * 3) % 11 < 2))) for c, q in (("pink", ("#b0609c", "#d484b8", "#eca6cc", "#f8c6dc", "#fde4ee")), ("pale", ("#b89488", "#d8b8a8", "#ecd4c4", "#f8e8dc", "#fffaf2")))}, "shelf_rim": rgba(A.paint(A.pal("#c8a0b4", "#dcbccc", "#ecd6e0", "#f6e8ee", "#ffffff"), 2.0 + (np.arctan2(y - 15.5, x - 15.5) * 9 % 2 < 1))), **{f"petal_{c}": rgba(A.paint(p, 4 - 3.4 * np.hypot(x - 15.5, y - 15.5) / 21 - 0.7 * (np.abs((x - 15.5) * 0.7) % 5 < 1))) for c, p in PETALS.items()}}
+           **{f"awning_{c}": awning(p) for c, p in CLOTH.items()}, **{f"scallop_{c}": scallop(p) for c, p in CLOTH.items()}, **{f"sign_{i}": board(i) for i in ICONS}, "moon": moon(), "night_sky": night_sky(), "night_top": night_sky(True), "heart": rgba(A.paint(A.pal("#c08a18", "#e0b030", "#f4d058", "#fce890", "#fffbd0"), 1.5 + (x * 7 + y * 5) % 3)), **{f"shelf_{c}": rgba(A.paint(A.pal(*q), 4 - 3 * np.hypot(x - 15.5, y - 15.5) / 21 - 0.5 * ((x * 5 + y * 3) % 11 < 2))) for c, q in (("pink", ("#b0609c", "#d484b8", "#eca6cc", "#f8c6dc", "#fde4ee")), ("pale", ("#b89488", "#d8b8a8", "#ecd4c4", "#f8e8dc", "#fffaf2")))}, "shelf_rim": rgba(A.paint(A.pal("#c8a0b4", "#dcbccc", "#ecd6e0", "#f6e8ee", "#ffffff"), 2.0 + (np.arctan2(y - 15.5, x - 15.5) * 9 % 2 < 1))), **{f"petal_{c}": rgba(A.paint(p, 4 - 3.4 * np.hypot(x - 15.5, y - 15.5) / 21 - 0.7 * (np.abs((x - 15.5) * 0.7) % 5 < 1))) for c, p in PETALS.items()}}
     for name, im in art.items(): save_png(im, T / f"{name}.png")
     for name, (tex, els) in MODELS.items():
         dump(RP / "slf" / "models" / "town" / f"{name}.json", {"textures": {**{k: f"slf:block/town/{v}" for k, v in tex.items()}, "particle": f"slf:block/town/{next(iter(tex.values()))}"}, "elements": els}); dump(RP / "slf" / "items" / "town" / f"{name}.json", {"model": {"type": "minecraft:model", "model": f"slf:town/{name}"}})
@@ -408,6 +437,14 @@ def main():
                     turn = (90 * i + (90 if half == "top" and "right" in shape else 270 if half == "bottom" and "left" in shape else 0)) % 360
                     V[f"facing={facing},half={half},shape={shape}"] = {"model": f"{tex}_stairs" + (f"_{shape.split('_')[0]}" if shape != "straight" else ""), **({"x": 180} if half == "top" else {}), **({"y": turn} if turn else {}), **({"uvlock": True} if turn or half == "top" else {})}
         states(block + "_stairs", V); item(block + "_stairs", look + "_stairs"); names.update({block: word + "s", block + "_stairs": word + " Stairs", block + "_slab": word + " Slab"})
+    for i in range(2): save_png(Image.fromarray(spider_lily(3 + i)), T / f"spider_lily_{i}.png")          # the Hidden Garden's flower; the torchflower never grows in the wild
+    save_png(Image.fromarray(spider_lily(8, True)), T / "spider_lily_top.png"); turn = {"origin": [8, 8, 8], "axis": "y", "angle": 45, "rescale": True}; face = lambda t, *s: {q: {"texture": t, "uv": [0, 0, 16, 16]} for q in s}
+    for i in range(2):
+        dump(B / f"spider_lily_{i}.json", {"ambientocclusion": False, "textures": {"particle": f"slf:block/town/spider_lily_{i}", "side": f"slf:block/town/spider_lily_{i}", "top": "slf:block/town/spider_lily_top"}, "elements": [
+            {"from": [0.8, 0, 8], "to": [15.2, 16, 8], "rotation": turn, "shade": False, "light_emission": 9, "faces": face("#side", "north", "south")}, {"from": [8, 0, 0.8], "to": [8, 16, 15.2], "rotation": turn, "shade": False, "light_emission": 9, "faces": face("#side", "east", "west")},
+            {"from": [0, 11 + i, 0], "to": [16, 11 + i, 16], "shade": False, "light_emission": 9, "faces": face("#top", "up", "down")}]})
+    states("torchflower", {"": [{"model": f"slf:block/town/spider_lily_{i}", "y": 90 * a} for i in range(2) for a in range(2)]}); names["torchflower"] = "Red Spider Lily"
+    dump(RP / "slf" / "models" / "item" / "town" / "spider_lily.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "slf:block/town/spider_lily_0"}}); dump(RP / "minecraft" / "items" / "torchflower.json", {"model": {"type": "minecraft:model", "model": "slf:item/town/spider_lily"}})
     L = RP / "slf" / "lang" / "en_us.json"; words = json.loads(L.read_text(encoding="utf-8")); new = {**words, **{f"block.minecraft.{d}": n for d, (_, n) in DOORS.items()}, **{f"block.minecraft.{b}": n for b, n in names.items()}}
     if new != words: L.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"gen_town: {len(DOORS)} doors, {len(MODELS)} models")

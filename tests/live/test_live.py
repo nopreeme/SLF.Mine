@@ -1380,6 +1380,28 @@ class UpperTierGate(Base):
         self.set("slf.level", 5); S.as_player("function slf:town/upper/remove"); self.assertAlmostEqual(self.past(-20), -20, delta=1, msg="remove does not open it")
 
 
+class MoonDoor(Base):
+    """The way into the Hidden Garden (slf:town/moon_door): shut by day, open on a night of the full moon to whoever comes close, and never a trap."""
+    AT = (6000, 250, 9000); floor = False
+
+    def setUp(self):
+        super().setUp(); x, y, z = self.AT; S.cmd(f"gamemode creative {S.player}"); S.cmd("time set 6000"); S.cmd(f"tp {S.player} {x + 12} {y - 1} {z}"); S.cmd(f"forceload add {x - 16} {z - 16} {x + 16} {z + 16}"); S.wait_ticks(60)
+        self.assertIn("filled", S.cmd(f"fill {x - 14} {y - 2} {z - 4} {x + 14} {y - 2} {z + 4} stone")); S.cmd(f"fill {x} {y - 1} {z - 3} {x} {y + 2} {z + 3} waxed_chiseled_copper"); S.cmd(f"execute as {S.player} positioned {x + 0.5} {y} {z + 0.5} run function slf:town/moon_door/set")
+
+    def tearDown(self):
+        x, y, z = self.AT; S.cmd("kill @e[type=minecraft:marker,tag=slf.moon_door]"); S.cmd(f"fill {x - 14} {y - 2} {z - 4} {x + 14} {y + 2} {z + 4} air"); S.cmd("time set 1000"); S.cmd("forceload remove all"); super().tearDown()
+
+    def stand(self, dx): x, y, z = self.AT; S.cmd(f"tp {S.player} {x + dx + 0.5} {y - 1} {z + 0.5} 90 0"); S.wait_ticks(45)
+    def door(self): x, y, z = self.AT; return next((b for b in ("air", "moss_block", "waxed_chiseled_copper") if "passed" in S.cmd(f"execute if block {x} {y + 1} {z - 1} {b}")), "?")
+
+    def test_only_at_full_moon(self):
+        glow = "waxed_chiseled_copper"; self.stand(2); self.assertEqual(self.door(), glow, "open by day")
+        S.cmd("time set 42000"); self.stand(2); self.assertEqual(self.door(), glow, "open on the second night")
+        S.cmd("time set 18000"); self.stand(12); self.assertEqual(self.door(), "moss_block", "the moss still glows"); self.stand(2); self.assertEqual(self.door(), "air", "shut at full moon")
+        S.cmd("time set 30000"); self.stand(3); self.assertEqual(self.door(), "air", "shuts on someone"); self.stand(12); self.assertEqual(self.door(), glow, "stays open")
+        self.stand(-3); self.assertEqual(self.door(), "air", "locked in")
+
+
 class DiremarshPlaces(Base):
     """With places set (slf:spot/set) the marsh's quests happen there, and only once the player comes."""
     AT = (6000, 250, 7000)

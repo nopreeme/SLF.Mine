@@ -216,7 +216,7 @@ def cavern(z0, z1):
     from world import grotto as G
     from world.canvas import Canvas
     box = (-3632, z0 - 32, -2512, z1 + 32); c = type("Low", (Canvas,), {"TALL": 96})(box); c.a[:] = c.id("stone"); gx, gz = np.meshgrid(np.arange(box[0], box[2]), np.arange(box[1], box[3]))
-    near = lambda x, z, by: box[0] - by <= x < box[2] + by and box[1] - by <= z < box[3] + by; p = SimpleNamespace(c=c, box=box, core=(box[0], z0, box[2], z1), gx=gx, gz=gz, F={}, displays=[], near=near, holds=lambda x, z: near(x, z, 0)); G.build(p)
+    near = lambda x, z, by: box[0] - by <= x < box[2] + by and box[1] - by <= z < box[3] + by; p = SimpleNamespace(c=c, box=box, core=(box[0], z0, box[2], z1), gx=gx, gz=gz, F={}, displays=[], marks={}, near=near, holds=lambda x, z: near(x, z, 0)); G.build(p)
     kind = np.array([0 if n.split("[")[0][10:] in G.SOFT or "wall_sign" in n or "glow_lichen" in n else 1 if "water" in n and "waterlogged" not in n or "sea_pickle" in n or "lily_pad" in n else 2 for n in c.names], np.uint8); return kind[c.a[:, 32:-32]], p.displays
 
 
@@ -229,10 +229,13 @@ class Grotto(unittest.TestCase):
         cuts = (-1664, -1184, -704, -224, 144)
         with cf.ProcessPoolExecutor(3) as ex: parts = list(ex.map(cavern, cuts, cuts[1:]))
         cls.G, cls.A, cls.displays = G, np.concatenate([q[0] for q in parts], axis=1), [d for q in parts for d in q[1]]; cls.x0, cls.z0 = -3632, cuts[0]; soft, hard = cls.A == 0, cls.A == 2
-        stand = np.zeros(cls.A.shape, bool); stand[1:-1] = soft[1:-1] & soft[2:] & hard[:-2]; flat = stand.ravel(); seen = np.zeros(flat.size, bool); w = cls.A.shape[2]; layer = w * cls.A.shape[1]; at = np.array([(107 - 48) * layer + (G.GATE[1] - 6 - cls.z0) * w + G.GATE[0] - cls.x0]); cls.starts = bool(flat[at[0]]); seen[at] = True
-        steps = np.array([h * layer + k for h in (-3, -2, -1, 0, 1) for k in (1, -1, w, -w)])
+        cls.stand = np.zeros(cls.A.shape, bool); cls.stand[1:-1] = soft[1:-1] & soft[2:] & hard[:-2]; w = cls.A.shape[2]; layer = w * cls.A.shape[1]; at = (107 - 48) * layer + (G.GATE[1] - 6 - cls.z0) * w + G.GATE[0] - cls.x0; cls.starts = bool(cls.stand.ravel()[at]); cls.seen = cls.walk(np.zeros(cls.A.size, bool), at)
+
+    @classmethod
+    def walk(cls, seen, at):
+        flat = cls.stand.ravel(); w = cls.A.shape[2]; layer = w * cls.A.shape[1]; at = np.array([at]); seen[at] = True; steps = np.array([h * layer + k for h in (-3, -2, -1, 0, 1) for k in (1, -1, w, -w)])
         while at.size: q = np.unique((at[:, None] + steps).ravel()); q = q[(q >= 0) & (q < flat.size)]; at = q[flat[q] & ~seen[q]]; seen[at] = True
-        cls.seen = seen.reshape(cls.A.shape)
+        return seen.reshape(cls.A.shape)
 
     def near(self, x, z, r): return self.seen[:, z - r - self.z0:z + r + 1 - self.z0, x - r - self.x0:x + r + 1 - self.x0].any()
 
@@ -244,6 +247,12 @@ class Grotto(unittest.TestCase):
     def test_nobody_gets_out_or_into_the_garden(self):
         self.assertFalse(self.near(*self.G.GARDEN[:2], 50), "the Hidden Garden is open"); self.assertLess(np.nonzero(self.seen.any(axis=(1, 2)))[0].max() + 48, self.G.TOP + 1)
         self.assertFalse((self.seen[:, :3].any() or self.seen[:, :, :3].any() or self.seen[:, :, -3:].any()), "a way out at the side")
+
+    def test_the_moon_door_leads_into_the_garden(self):
+        """Both sides of the glowing wall: the hall reaches it, and from behind it one walks through the passage to the tree."""
+        G = self.G; x, z = G.DOOR; self.assertTrue(self.near(x + 2, z, 1), "the wall can't be reached"); self.assertFalse(self.seen[:, z - self.z0, x - 3 - self.x0].any(), "the door is open")
+        h = np.nonzero(self.stand[:, z - self.z0, x - 3 - self.x0])[0]; self.assertEqual(len(h), 1, "no passage behind the wall"); q = self.walk(np.zeros(self.A.size, bool), int(np.ravel_multi_index((h[0], z - self.z0, x - 3 - self.x0), self.A.shape)))
+        self.assertTrue(np.array_equal(np.nonzero(self.seen[:, z - self.z0, x + 1 - self.x0])[0], h), "the floor is uneven at the door"); gx, gz = G.GARDEN[:2]; self.assertGreater(q[G.FIELD + 1 - 48, gz - 40 - self.z0:gz + 41 - self.z0, gx - 40 - self.x0:gx + 41 - self.x0].sum(), 3500); self.assertLess(q.sum(), 25000)
 
     def test_it_is_filled(self): self.assertGreater(self.seen.sum(), 100000); self.assertTrue(1500 < len(self.displays) < 4500, len(self.displays))
 

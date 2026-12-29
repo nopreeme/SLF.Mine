@@ -39,10 +39,12 @@ Inside the walls of Firstia, Secondil and Thirdrema no monsters appear: `build.p
   model a house, made by `../gen_town.py` from the list of houses: **run it after changing a house's size.**
 - **Firstia's wall:** `WALLS` in `firstia.py`: `simple` (a tall wooden palisade, gates of huge logs with the EXIT board, as in the anime) or `castle` (high, with towers and gatehouses; `walls.py`).
 - **The Diremarsh:** `marsh.py`, and in `land.py` the mud, pools and banks (`F["bank"]` above 0 is rock). `horns()` lists every horn of rock, `veins()` every ore vein
-  (its kind and block); the veins themselves are the pack's (`slf:ore/place/<kind>`), and a pack without them gets a map without. `ARENA`, `DIG`, `CAMP` and `POOLS` are
+  (its kind and block); the veins themselves are the pack's (`slf:ore/place/<kind>`), and a pack without them gets a map without. `ARENA` (its outline: `canyon`), `DIG`, `CAMP` and `POOLS` are
   the places; the first three are marked for the quests with `slf:spot/set`.
 - **Secondil:** `secondil.py`. Everything is counted from the town's middle and turned for its four sides: `EDGES` (terraces), `RINGS` (streets), `KNOWN` (the inn, bar,
   shops), `ROWS` (the other houses fill up by themselves), `STALLS`, `FOLK`. Its castle is closed for now.
+  The main street runs straight up to the white inn (`INN`; the stairs go round it), with the market square (`SQUARE`, `TOWER`) beside it and a back alley that ends at a blank wall, where the magic door to Rabituza is to be
+  (`main_street`). What stands in the shops and in the inn: `shops.py` (`ROOMS`, `inn`, `tower`).
   Its fronts are the `t_s_` looks of `townhouse.py` (`GROUND`: ground floors that differ, `SHOPS`: the boards and signs of light); the models come from `tools/gen_town.py`.
 - **Thirdrema:** `thirdrema.py`. Everything is counted from the front wall inwards (`u`) and from the main street to the south (`v`): `EDGES` and `LEVELS` (terraces), `KNOWN` (inn, shops),
   `GATES` (the exits to the Iron Ruin, the Grotto and the Crater Lake: built, but shut until those lands exist), `PASS` (the level for the Upper Tier; the same number stands in
@@ -51,7 +53,8 @@ Inside the walls of Firstia, Secondil and Thirdrema no monsters appear: `build.p
 - **Prismatic Forest Grotto:** `grotto.py`, the whole way from Thirdrema's north gate to a shut gate before Fourfolkshire. It follows the road of the owner's map at **half its length** (the owner's choice: four blocks to a
   unit north of Thirdrema, eight elsewhere; `grotto.at` does the sum). `HALLS` and `AISLES` are the plan: change a line there and trunks, mushrooms, clefts and flowers follow. `shape` lays a highland over it, `carve` cuts
   and dresses it square by square, `small` hangs mushrooms and flowers (item displays). Two biomes lie under the ground only (`slf:grotto`, `slf:hidden_garden`; `under` in `build.py`). The land there is `NORTH` in `build.py`.
-  The Hidden Garden (`GARDEN`, `night`) is built but walled off: its way in at full moon is still to come. `python -m unittest tests.test_world.Grotto` walks all of it.
+  The Hidden Garden: `GARDEN`, `FIELD` (its ground), `crags`, `night` (tree, sky, moon). Its sky is painted (`night_sky` in `../gen_town.py`), its flower is the look of the torchflower, which never grows by itself.
+  `passage` leads there from `DOOR`, the glowing wall in hall "f" that `slf:town/moon_door` opens. `python -m unittest tests.test_world.Grotto` walks all of it.
 - **Between the towns:** `wilds.py`: the rope bridge, the snake's ground, signposts, camps, goblin huts, the spring.
 - **How a house looks:** `houses.py`, for Thirdrema's fronts `townhouse.py` (`STYLES`: wall, posts, beams, windows); doors, lamps, signs, awnings and flower crates: `../gen_town.py`; trees and rocks: `trees.py`; ground, water, heights: `land.py`.
 
@@ -59,7 +62,7 @@ Inside the walls of Firstia, Secondil and Thirdrema no monsters appear: `build.p
 
 `land.py` turns the plan into heights and biomes, for any piece, always the same. `build.py` lays the ground, then the town, then woods and grass, in
 memory. `anvil.py` writes that as region files. `pack.py` lets the real server load every chunk once (light, fences joining up), places the townsfolk
-and the marks (`slf:area/set/firstia`, `slf:area/set/secondil`, `slf:area/set/thirdrema`, `slf:town/upper/set`, `slf:wanderer/set_firstia_inn`, `slf:wanderer/set_forest`), and zips the world.
+and the marks (`slf:area/set/firstia`, `slf:area/set/secondil`, `slf:area/set/thirdrema`, `slf:town/upper/set`, `slf:town/moon_door/set`, `slf:wanderer/set_firstia_inn`, `slf:wanderer/set_forest`), and zips the world.
 
 - Heights: water at y 62, Firstia's ground at 71. Around a piece built alone lies flat grass at y 70.
 - Biomes are vanilla ones (`forest`, `dark_forest`...), because the pack's monsters and bosses look for those; the marsh has the pack's own `slf:diremarsh`.

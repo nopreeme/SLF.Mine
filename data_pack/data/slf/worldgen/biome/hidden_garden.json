@@ -16,7 +16,8 @@
   "minecraft:visual/ambient_particles": [
    {
     "particle": {
-     "type": "minecraft:crimson_spore"
+     "type": "minecraft:tinted_leaves",
+     "color": [0.86, 0.1, 0.12, 1.0]
     },
     "probability": 0.003
    }

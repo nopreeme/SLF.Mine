@@ -40,6 +40,8 @@ execute as @e[type=minecraft:marker,tag=slf.snake_lair,limit=1] at @s run functi
 execute as @e[tag=slf.mud_digger] at @s run function slf:mob/boss/mud_digger/second
 # Thirdrema: the guards of the Upper Tier
 execute as @e[type=minecraft:marker,tag=slf.upper_gate] at @s run function slf:town/upper/watch
+# The Prismatic Forest Grotto: the way into the Hidden Garden
+execute as @e[type=minecraft:marker,tag=slf.moon_door] at @s run function slf:town/moon_door/second
 # The Diremarsh's marked places (slf:spot/*)
 execute as @e[type=minecraft:marker,tag=slf.spot] at @s run function slf:spot/second
 # (a Lycagon or Wethermon from before their 3D bodies gets one)

@@ -1,0 +1,1 @@
+{"textures": {"sky": "slf:block/town/night_top", "particle": "slf:block/town/night_top"}, "elements": [{"from": [0, 8, 0], "to": [16, 8, 16], "shade": false, "light_emission": 15, "faces": {"down": {"texture": "#sky", "uv": [0, 0, 16, 16]}}}]}

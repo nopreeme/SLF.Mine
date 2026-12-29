@@ -25,7 +25,7 @@ AISLES = [("first", "glade", 12, [(-2619, -27), (-2632, -54), (-2690, -96)]), ("
           ("narrows", "d", 9, [(-3000, -690)]), ("d", "e", 9, [(-2905, -810)]), ("e", "bees", 9, [(-3030, -850)]), ("bees", "f", 9, [(-3190, -835)]), ("f", "ferns", 9, [(-3235, -890)]), ("ferns", "g", 9, [(-3080, -985)]), ("g", "tree", 9, [(-3080, -1110), (-3171, -1100)]),
           ("tree", "giant", 8, [(-3190, -1148), (-3130, -1195)]), ("dusk", "h", 9, [(-3355, -1240)]), ("h", "webs", 9, [(-3445, -1330)])]
 ROUND = {"tree": [(-3196, -1068), (-3240, -1158)], "pool": [(-3032, -560), (-3040, -620)]}          # halls with something in the middle: the ways end beside it
-GARDEN = (-3395, -935, 58, 56)                                 # the Hidden Garden, beside hall "f" and shut off from it; (here the owner's map has it)
+GARDEN = (-3395, -935, 60, 60); FIELD = 66; DOOR = (-3281, -800)          # the Hidden Garden, beside hall "f" (here the owner's map has it), its even ground, and its door in that hall's west wall
 POND = (-2985, -600, 21); LEVELS = [(-2607, 0, 70, 95), (-3010, -588, 66, 75), (-3490, -1520, 64, 60), (-3540, -1600, 64, 40), (-3395, -935, 65, 80)]          # places whose ground has a fixed height, and how far around
 END = (-3540, -1604)                                           # where the brick begins again, towards Fourfolkshire
 
@@ -62,7 +62,15 @@ def level(x, z):
 
 def ground(x, z, d, way, g):
     h = level(x, z) + (1.8 * noise(x, z, 21, 403, 2) + 4.5 * smooth(1 - d / 15)) * smooth((way - 3) / 7) * np.where(np.hypot(x - END[0], z - END[1]) < 16, 0, 1); h = h - 4 * smooth((POND[2] - np.hypot(x - POND[0], z - POND[1]) + 2 * noise(x, z, 9, 411)) / 6) * smooth((way - 4) / 3)
-    return np.where(g > d, 65 + 2.2 * noise(x, z, 17, 412, 2) + 6 * smooth(1 - np.hypot(x - GARDEN[0], z - GARDEN[1]) / 20) + 6 * smooth(1 - g / 12), h)
+    return np.where(g > d, FIELD + 0.5, h)
+
+
+def crags(x, z):
+    """How high the pointed crags round the Hidden Garden stand: each place belongs to the nearest of many scattered peaks."""
+    i, k = np.floor(x / 5).astype(int), np.floor(z / 5).astype(int); near, high = np.full(x.shape, 99.0), np.zeros(x.shape)
+    for a in (-1, 0, 1):
+        for b in (-1, 0, 1): u, v = i + a, k + b; px, pz = (u + L.rnd(u, v, 445)) * 5, (v + L.rnd(u, v, 446)) * 5; e = np.hypot(x - px, z - pz); m = e < near; near = np.where(m, e, near); high = np.where(m, np.clip((15 - garden(px, pz)) / 12, 0, 1.1) * 27 * (0.5 + 0.75 * L.rnd(u, v, 447)), high)
+    return np.where(high > 0, np.maximum(high - 1.9 * near, 0), 0)
 
 
 def _scatter():
@@ -135,9 +143,10 @@ def build(p):
         if p.near(x, z, 24): toadstool(c, x, z, high, wide, top(x, z))
     for i, (x, z, y, s) in enumerate([(-3128, -842, 101, 7), (-3092, -806, 104, 6), (-3084, -850, 98, 5), (-3138, -806, 106, 5)]):
         if p.near(x, z, 16): hive(c, x, y, z, s, i)
+    if p.holds(*DOOR) and p.holds(*GARDEN[:2]): passage(p, top)
     for x, z in used: small(p, x, z, N, top)
     webs(p)
-    if p.near(*GARDEN[:2], 70): night(p, top)
+    if p.near(*GARDEN[:2], 70): night(p)
     if p.holds(GATE[0] - 8, GATE[1] - 100) and p.holds(GATE[0] + 8, GATE[1]): tunnel(c, random.Random(47), top); p.F["under"][GATE[1] - 90 - p.box[1]:GATE[1] - 6 - p.box[1], GATE[0] - 6 - p.box[0]:GATE[0] + 7 - p.box[0]] = L.GROTTO
     if p.near(*END, 40): way_out(c, random.Random(48))
 
@@ -155,7 +164,7 @@ def carve(p, x0, z0, x1, z1):
     """One square of the cavern: the hollow, its trunks, skins, lights and flowers."""
     c = p.c; I = c.id; e = 9; lo, hi = 50, TOP + 9; Y, Z, X = np.mgrid[lo:hi, z0 - e:z1 + e, x0 - e:x1 + e].astype(float); x, z = X[0], Z[0]; way, d, g = lane(x, z), inside(x, z), garden(x, z); moon = g > d; d = np.maximum(d, g)
     wob = noise(X + 1.3 * Y, Z - 0.9 * Y, 19, 401, 3); fine = noise(X + 2 * Y, Z + 1.7 * Y, 6, 402, 2); base = ground(x, z, d, way, g); up = Y - base; lair = np.hypot(x + 3490, z + 1520) < 46; calm = np.where(lair, 0.45, 1.0) * np.where(np.hypot(x - END[0], z - END[1]) < 14, 0.2, 1); D = d + (7 * wob + 2 * fine) * calm; D = np.where(moon, D, np.maximum(D, 4.6 - way + 0 * Y))
-    roof = base + 47 * np.sqrt(1 - (1 - np.clip(D / 42, 0, 1)) ** 2) + 5 * wob * np.clip(D / 10, 0, 1); hollow = (D > 0) & (up > 0) & (Y < np.minimum(np.maximum(roof, np.where(way < 4, base + 7, 0)), TOP)); t = np.clip(up / 44, 0, 1.2); wood = np.zeros(hollow.shape, bool)
+    roof = base + 47 * np.sqrt(1 - (1 - np.clip(D / 42, 0, 1)) ** 2) + 5 * wob * np.clip(D / 10, 0, 1); hollow = (D > 0) & (up > 0) & (Y < np.minimum(np.maximum(roof, np.where(way < 4, base + 7, 0)), TOP)); hollow = np.where(moon, (g > 0) & (Y < TOP) & (Y > FIELD + crags(x, z)), hollow); t = np.clip(up / 44, 0, 1.2); wood = np.zeros(hollow.shape, bool)
     for a, b, thick, (la, lb) in TRUNKS:                       # each one wider at its foot and under the roof, with ridges that run into roots
         if not (x0 - 40 < a < x1 + 40 and z0 - 40 < b < z1 + 40): continue
         A, C = X - a - la * t, Z - b - lb * t; turn = np.arctan2(C, A); wide = thick * (0.74 + 1.0 * np.exp(-np.maximum(up, 0) / 5.0) * min(1, 7.5 / thick) + 1.1 * np.clip(t - 0.55, 0, 1) ** 1.6) * (1 + 0.13 * np.sin(5 * turn + a + up / 13) + 0.08 * np.sin(9 * turn - up / 9)); wood |= np.hypot(A, C) + 0.8 * fine < wide
@@ -183,15 +192,15 @@ def carve(p, x0, z0, x1, z1):
     grass = I("short_grass"); few = np.array([I(s) for s in ("allium", "pink_tulip", "orange_tulip", "red_tulip", "azure_bluet", "cornflower", "blue_orchid", "lily_of_the_valley")]); ps = np.clip((bed + 1) * 4 + 2 * (d2 - 0.5), 0, 7.99).astype(int); k8 = (d2 * 7919 % 8).astype(int); s = over & (d2 < 0.92) & (V == 0) & ~dark
     V[s] = np.where(path, grass, np.where(d2 < 0.3, few[ps], np.where(d2 < 0.56, four("pink_petals")[k8], np.where(d2 < 0.8, four("wildflowers")[k8], grass))))[s]; V[over & path & (d2 > 0.4) & ~dark] = 0; dim = over & (web > 0.6) & ~dark & (V > 0); V[dim] = np.where(d2 < 0.55, grass, np.where(d2 < 0.62, I("blue_orchid"), 0))[dim]
     wet = air & (Y <= 65) & (np.hypot(x - POND[0], z - POND[1]) < POND[2] + 9); V[wet] = I("water[level=0]"); lily = air & np.roll(wet, 1, 0) & ~wet; V[lily] = np.where(d2 < 0.13, I("lily_pad"), 0)[lily]; bottom = wet & np.roll(floor, 1, 0); V[bottom & (d2 < 0.12)] = I("sea_pickle[pickles=3,waterlogged=true]"); V[floor & np.roll(wet, -1, 0)] = np.where(dice < 0.5, I("moss_block"), I("clay"))[floor & np.roll(wet, -1, 0)]
-    # ---- the Hidden Garden: black rock, a red carpet, a sky
-    s = skin & dark; V[s] = np.where((up > 24 + 5 * wob) & (g > 3), I("black_concrete"), np.where(dice < 0.4, I("deepslate[axis=y]"), np.where(dice < 0.75, I("blackstone"), I("basalt[axis=y]"))))[s]; V[floor & dark] = np.where(dice < 0.5, I("podzol[snowy=false]"), I("grass_block[snowy=false]"))[floor & dark]; V[over & dark] = np.where(d2 < 0.62, I("crimson_roots"), np.where(d2 < 0.82, I("poppy"), np.where(d2 < 0.9, I("red_tulip"), 0)))[over & dark]; V[fuzz & dark & ~over] = 0; V[under & dark & (up > 26) & (d2 < 0.03)] = I("black_concrete"); star = air & np.roll(under, -1, 0) & dark & (up > 24) & (d2 < 0.035); V[star] = I("end_rod[facing=down]")
+    # ---- the Hidden Garden: dark crags, and an even field of red spider lilies (the look of the torchflower: tools/gen_town.py)
+    s = skin & dark; V[(s | floor) & dark] = np.where(fine > 0.25, I("tuff"), np.where(dice < 0.75, I("deepslate[axis=y]"), I("cobbled_deepslate")))[(s | floor) & dark]; V[fuzz & dark] = 0; flat = np.broadcast_to(crags(x, z) < 1, air.shape); s = floor & dark & flat & (Y == FIELD); V[s] = I("podzol[snowy=false]"); V[over & dark] = np.where(flat & (d2 < 0.93), I("torchflower"), 0)[over & dark]
     # ---- soft light everywhere, brighter low down, so that no monsters of the plain world appear
-    lit = (V == 0) & air & (Y % 5 == 0) & (X % 5 == 0) & (Z % 5 == 0); V[lit] = np.where(dark, I("light[level=13,waterlogged=false]"), np.where(up < 20, I("light[level=15,waterlogged=false]"), I("light[level=12,waterlogged=false]")))[lit]
+    lit = (V == 0) & air & (Y % 5 == 0) & (X % 5 == 0) & (Z % 5 == 0); V[lit] = np.where(dark, I("light[level=15,waterlogged=false]"), np.where(up < 20, I("light[level=15,waterlogged=false]"), I("light[level=12,waterlogged=false]")))[lit]
     s = np.s_[:, e:-e, e:-e]; W = c.a[lo - c.LOW:hi - c.LOW, z0 - c.z0:z1 - c.z0, x0 - c.x0:x1 - c.x0]; v = V[s]; W[(v == stone) & (W != 0)] = I("stone"); m = v >= 0; W[m] = v[m]; q = hollow[s].any(axis=0); U = p.F["under"][z0 - p.box[1]:z1 - p.box[1], x0 - p.box[0]:x1 - p.box[0]]; U[q] = np.where(moon[e:-e, e:-e], L.GARDEN, L.GROTTO)[q]
     c.soft = {c.ids[k] for k in c.ids if k.split("[")[0] in SOFT}
 
 
-SOFT = {"air", "light", "short_grass", "pink_petals", "wildflowers", "allium", "pink_tulip", "orange_tulip", "red_tulip", "azure_bluet", "cornflower", "blue_orchid", "lily_of_the_valley", "crimson_roots", "poppy", "end_rod", "pale_hanging_moss", "hanging_roots", "cobweb"}
+SOFT = {"air", "light", "short_grass", "pink_petals", "wildflowers", "allium", "pink_tulip", "orange_tulip", "red_tulip", "azure_bluet", "cornflower", "blue_orchid", "lily_of_the_valley", "torchflower", "pale_hanging_moss", "hanging_roots", "cobweb"}
 HARD = (VIOLET, TEAL, PINK, GOLD, "moss_block", BARK)
 
 
@@ -263,22 +272,67 @@ def webs(p):
                 if q[1] > 71 and c.get(*q).startswith(("air", "light")): c.set(*q, "cobweb")
 
 
-def night(p, top):
-    """What stands in the Hidden Garden: one huge dead tree, and the moon behind it."""
-    c = p.c; r = random.Random(62); gx, gz = GARDEN[:2]; y = 70; core = getattr(p, "core", None) or p.box
-    def limb(x, y, z, yaw, lift, w, n):
+def night(p):
+    """What stands in the Hidden Garden: one huge old tree in the middle, and behind the crags the night sky with a moon larger than any real one."""
+    c = p.c; r = random.Random(62); gx, gz = GARDEN[:2]; foot = FIELD; core = getattr(p, "core", None) or p.box; bark = lambda a, q: "oak_wood[axis=y]" if a > q else "spruce_wood[axis=y]"
+    def put(x, y, z, b):
+        if c.inside(x, y, z) and (c.get(x, y, z).split("[")[0] in SOFT or y <= foot + 1): c.set(x, y, z, b)
+    def limb(x, y, z, yaw, lift, w, n, curl, k=0):
         while n > 0:
-            for i in range(-math.ceil(w), math.ceil(w) + 1):
-                for h in range(-math.ceil(w), math.ceil(w) + 1):
-                    for k in range(-math.ceil(w), math.ceil(w) + 1):
-                        q = (round(x + i), round(y + h), round(z + k))
-                        if i * i + h * h + k * k <= w * w + 0.3 and c.get(*q).startswith(("air", "light", "crimson", "poppy", "red_tulip", "podzol", "grass")): c.set(*q, "pale_oak_wood[axis=y]")
-            x += math.cos(yaw) * math.cos(lift); z += math.sin(yaw) * math.cos(lift); y += math.sin(lift); yaw += r.uniform(-0.22, 0.26); lift += r.uniform(-0.13, 0.12); w *= 0.965; n -= 1
-            if w > 0.7 and r.random() < 0.13: limb(x, y, z, yaw + r.choice((-1, 1)) * r.uniform(0.6, 1.3), min(1.0, max(-0.2, lift - r.uniform(0.2, 0.8))), w * 0.66, n * 0.8 + 4)
-    for a in range(7): limb(gx, y + 2, gz, a * 0.9 + r.uniform(-0.2, 0.2), -0.32, 1.9, 11)
-    limb(gx, y - 1, gz, 0.4, 1.35, 4.2, 13)
-    for a in range(5): limb(gx + 1, y + 11, gz + 1, a * 1.257 + r.uniform(-0.3, 0.3), 0.75, 2.5, 24)
-    if core[0] <= gx < core[2] and core[1] <= gz - 28 < core[3]: p.displays.append((gx + 17.5, 93.0, gz - 28.5, show("moon", 22, 0).replace("item:{", "view_range:3f,item:{", 1), "item_display"))
+            e = math.ceil(w)
+            for i in range(-e, e + 1):
+                for h in range(-e, e + 1):
+                    for q in range(-e, e + 1):
+                        if i * i + h * h + q * q <= w * w + 0.3: put(round(x + i), round(y + h), round(z + q), bark(math.sin(3 * math.atan2(q, i) + (y + h) / 2.2 + k), -0.1))
+            x += math.cos(yaw) * math.cos(lift); z += math.sin(yaw) * math.cos(lift); y += math.sin(lift); yaw += curl + r.uniform(-0.16, 0.16); lift += r.uniform(-0.12, 0.12) - (0.05 if lift > 0.9 else 0); w = max(0.6, w * 0.962); n -= 1
+            if w > 0.9 and r.random() < 0.12 and curl: limb(x, y, z, yaw + r.choice((-1, 1)) * r.uniform(0.6, 1.2), min(0.9, max(-0.25, lift - r.uniform(0.1, 0.7))), w * 0.62, n * 0.7 + 5, r.uniform(-0.13, 0.13), k + 1)
+    for a in range(9): limb(gx + 6 * math.cos(a * 0.7), foot + 2, gz + 6 * math.sin(a * 0.7), a * 0.7 + r.uniform(-0.15, 0.15), -0.17, r.uniform(1.6, 2.4), r.randint(9, 15), 0)
+    for h in range(-2, 23):                                    # the trunk: ridges as deep as a man, spreading into roots
+        m = max(h, 0); w = 5.0 + 6.5 * math.exp(-m / 3.6) + 1.3 * smooth((m - 14) / 8); la, lb = 1.6 * math.sin(m / 9), 1.2 * math.sin(m / 7 + 1)
+        for i in range(-15, 16):
+            for k in range(-15, 16):
+                t = math.atan2(k - lb, i - la); e = math.sin(7 * t + m / 6.5) * 0.6 + math.sin(12 * t - m / 9) * 0.4
+                if math.hypot(i - la, k - lb) < w * (1 + 0.17 * e): put(gx + i, foot + h, gz + k, bark(e, -0.05))
+    for yaw, lift, w, n, curl in ((0.5, 0.95, 3.4, 26, 0.03), (2.4, 0.75, 3.1, 30, -0.06), (3.9, 1.1, 2.9, 24, 0.05), (5.4, 0.6, 2.7, 28, 0.07), (1.5, 1.25, 2.6, 22, -0.05)): limb(gx + 1 + 2.2 * math.cos(yaw), foot + 19, gz + 2.2 * math.sin(yaw), yaw, lift, w, n, curl)
+    if not (core[0] <= gx < core[2] and core[1] <= gz < core[3]): return
+    far = lambda model, s, turn: show(model, s, turn).replace("item:{", "view_range:4f,brightness:{sky:15,block:15},item:{", 1); R = GARDEN[2] - 2.5; w = 2 * R * math.tan(math.pi / 16) + 0.1
+    for i in range(16):
+        a = i * math.pi / 8
+        for row in (0, 1): p.displays.append((gx + 0.5 + R * math.sin(a), TOP - w * (1.5 - row) + 0.4, gz + 0.5 + R * math.cos(a), far("night_sky", w, math.degrees(a)), "item_display"))
+    for i in range(-2, 3):
+        for k in range(-2, 3): p.displays.append((gx + 0.5 + i * w, TOP - 0.6, gz + 0.5 + k * w, far("night_top", w, 0), "item_display"))
+    a = math.radians(198); p.displays.append((gx + 0.5 + 52 * math.sin(a), 104.0, gz + 0.5 + 52 * math.cos(a), far("moon", 32, 198), "item_display"))
+
+
+def passage(p, top):
+    """The way into the Hidden Garden: a wall of glowing moss in hall "f"; the middle of it (three by three) is the door of slf:town/moon_door, and behind it a passage winds through the rock."""
+    c = p.c; x0, z0 = DOOR; y0 = top(x0 + 14, z0); air = "air"
+    if y0 is None: return
+    for x in range(x0 - 3, x0 + 15):                           # an even floor up to the wall, and the wall
+        for z in range(z0 - 9, z0 + 10):
+            b = abs(z - z0) + (0.8 * L.rnd(x, z, 440) if x > x0 else 0)
+            if x > x0 and b < 6.5:
+                for y in range(y0 - 6, y0 + 1):
+                    if c.get(x, y, z).split("[")[0] in SOFT or y == y0: c.set(x, y, z, "moss_block" if L.rnd(x, z, 448) < 0.5 else "grass_block[snowy=false]")
+                for y in range(y0 + 1, y0 + 2 + round(7 * math.sqrt(1 - (b / 7) ** 2))): c.set(x, y, z, "light[level=13,waterlogged=false]" if y == y0 + 4 and x % 4 == z % 4 == 0 else air)
+            elif x <= x0:
+                for y in range(y0 - 2, y0 + 11): c.set(x, y, z, (TEAL if math.hypot(z - z0, (y - y0 - 2.5) * 0.9) < 6 + 1.6 * L.rnd(y, z, 441) and y > y0 else "moss_block") if x == x0 else "deepslate[axis=y]")
+    line = L.curve([(x0, z0), (x0 - 10, z0), (x0 - 24, z0 - 14), (x0 - 27, z0 - 38), (x0 - 48, z0 - 62), (x0 - 62, z0 - 84), (GARDEN[0] + 32, GARDEN[1] + 26)], 40); n = len(line)
+    for i, (a, b) in enumerate(line):
+        y = round(y0 + (FIELD - y0) * smooth(np.array((i - 8) / (n - 40)))) if n > 40 else y0; wide = 2.4 if i > 6 else 1.6
+        for x in range(math.floor(a) - 5, math.ceil(a) + 6):
+            for z in range(math.floor(b) - 5, math.ceil(b) + 6):
+                e = math.hypot(x - a, z - b)
+                if x >= x0 or e > 4.6 or garden(x, z) > 22: continue
+                for h in range(0, 7):
+                    e2 = math.hypot(e, max(0, h - 2.4) * 1.1) + 0.7 * L.rnd(x * 3 + y + h, z, 442); old = c.get(x, y + h, z).split("[")[0]
+                    if h == 0:
+                        if e < wide + 1 and old in ("stone", "deepslate", "air", "cobbled_deepslate", "blackstone", "tuff"): c.set(x, y, z, "podzol[snowy=false]" if L.rnd(x, z, 443) < 0.4 + 0.6 * i / n else "moss_block")
+                    elif e2 < wide + 0.5 and old not in ("light", "torchflower"): c.set(x, y + h, z, air)
+                    elif old == "stone": c.set(x, y + h, z, "deepslate[axis=y]" if L.rnd(x + h, z - h, 444) < 0.7 else "cobbled_deepslate")
+        if i % 6 == 3 and i > 4: c.set(round(a), y + 3, round(b), "light[level=11,waterlogged=false]")
+        if i > n * 0.35 and i % 2: q = (round(a + 1.6 * math.sin(i * 2.4)), round(b + 1.6 * math.cos(i * 2.4))); c.get(q[0], y, q[1]).startswith("podzol") and c.get(q[0], y + 1, q[1]) == air and c.set(q[0], y + 1, q[1], "torchflower")
+    p.marks["moon"] = (x0, y0 + 2, z0, 90)
 
 
 def way_out(c, r):

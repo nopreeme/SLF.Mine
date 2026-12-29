@@ -1,0 +1,1 @@
+{"textures": {"sky": "slf:block/town/night_sky", "particle": "slf:block/town/night_sky"}, "elements": [{"from": [0, 0, 8], "to": [16, 16, 8], "shade": false, "light_emission": 15, "faces": {"north": {"texture": "#sky", "uv": [0, 0, 16, 16]}, "south": {"texture": "#sky", "uv": [0, 0, 16, 16]}}}]}
