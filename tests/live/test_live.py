@@ -922,6 +922,7 @@ class Bosses(Base):
         self.assertIn("passed", S.cmd("execute if entity @e[tag=slf.boss_lycagon]"))
         self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.boss_new]"))
         self.assertTrue(any("has appeared" in c for c in S.bot.chat_since(mark)), S.bot.chat_since(mark))
+        S.cmd("gamerule random_tick_speed 0"); self.addCleanup(S.cmd, "gamerule random_tick_speed 3")      # or decaying leaves drop sticks
         S.wait_cycle(); S.cmd("kill @e[type=minecraft:item]"); S.cmd("time set 1000"); S.wait_cycle(); S.wait_ticks(5)
         self.assertIn("failed", S.cmd("execute if entity @e[tag=slf.boss_lycagon]"), "Lycagon stayed after dawn")
         self.assertIn("failed", S.cmd('execute if entity @e[type=minecraft:item,distance=..64]'), "Lycagon dropped loot when it left: " + S.cmd("execute as @e[type=minecraft:item,distance=..64] run data get entity @s"))
@@ -1262,7 +1263,7 @@ class QuadBeetle(Base):
         S.as_player(f"execute positioned ~ ~ ~{away} run function slf:mob/quad_beetle/spawn"); S.wait_ticks(2)
 
     def armour(self): return float(re.search(r"is ([\d.]+)", S.cmd(f"attribute {self.BUG} minecraft:armor base get"))[1])
-    def parts(self): return int(re.search(r"Count: (\d+)", S.cmd("execute if entity @e[type=minecraft:item_display,predicate=slf:has_vehicle,tag=!slf.boss,tag=!slf.npc_part]"))[1])
+    def parts(self): return int(re.search(r"Count: (\d+)", S.as_player("execute if entity @e[type=minecraft:item_display,predicate=slf:has_vehicle,tag=!slf.boss,tag=!slf.npc_part,distance=..24]"))[1])
 
     def fly(self):
         """Sends it straight at the player, as if it had just finished its warning."""
@@ -1339,7 +1340,7 @@ class EmpireBees(Base):
     def test_a_hunter_stings_again_and_again_without_venom(self):
         self.clear(); self.spawn("hunter"); S.cmd(f"gamemode survival {S.player}"); stings, venom, before = 0, 0, self.life(S.player)
         for _ in range(60):
-            S.wait_ticks(4); now = self.life(S.player); stings += now < before - 2; venom += "poison" in S.cmd(f"data get entity {S.player} active_effects")
+            S.wait_ticks(4); now = self.life(S.player); stings += now < before - 2; venom += "poison" in S.cmd(f"data get entity {S.player} active_effects") and (S.wait_ticks(2) or "poison" in S.cmd(f"data get entity {S.player} active_effects"))   # (the pack takes it away a tick later)
             if now < 12: S.cmd(f"effect give {S.player} instant_health 1 10")
             before = self.life(S.player)
             if stings >= 2: break
@@ -1393,7 +1394,7 @@ class GeneralDullahan(Base):
     def test_stats_and_body(self):
         self.spawn(); self.assertIn("General Dullahan Lv.44", S.cmd(f"data get entity {self.HIM} CustomName"))
         for stat, n in (("max_health", 188.0), ("attack_damage", 15.0), ("armor", 14.0)): self.assertIn(f"is {n}", S.cmd(f"attribute {self.HIM} minecraft:{stat} base get"))
-        self.assertIn("Count: 10", S.cmd("execute if entity @e[type=minecraft:item_display,predicate=slf:has_vehicle,tag=!slf.boss,tag=!slf.npc_part]")); self.assertIn("slf:general_dullahan_drops", S.cmd(f"data get entity {self.HIM} DeathLootTable"))
+        self.assertIn("Count: 10", S.as_player("execute if entity @e[type=minecraft:item_display,predicate=slf:has_vehicle,tag=!slf.boss,tag=!slf.npc_part,distance=..24]")); self.assertIn("slf:general_dullahan_drops", S.cmd(f"data get entity {self.HIM} DeathLootTable"))
 
     def test_it_warns_before_it_charges(self):
         self.spawn(); S.cmd(f"gamemode survival {S.player}"); S.cmd(f"effect give {S.player} resistance 30 4 true"); self.assertTrue(self.wait_for(lambda: self.has("tag=slf.gd_rear"), 8)); self.assertFalse(self.has("tag=slf.gd_charge"))
@@ -1432,7 +1433,7 @@ class CrystalScorpion(Base):
     def test_stats_and_body(self):
         self.spawn(); self.assertIn("Crystal Scorpion Lv.105", S.cmd(f"data get entity {self.IT} CustomName"))
         for stat, n in (("max_health", 235.0), ("attack_damage", 21.0), ("armor", 18.0)): self.assertIn(f"is {n}", S.cmd(f"attribute {self.IT} minecraft:{stat} base get"))
-        self.assertIn("Count: 7", S.cmd("execute if entity @e[type=minecraft:item_display,predicate=slf:has_vehicle,tag=!slf.boss,tag=!slf.npc_part]")); self.assertIn("slf:crystal_scorpion_drops", S.cmd(f"data get entity {self.IT} DeathLootTable"))
+        self.assertIn("Count: 7", S.as_player("execute if entity @e[type=minecraft:item_display,predicate=slf:has_vehicle,tag=!slf.boss,tag=!slf.npc_part,distance=..24]")); self.assertIn("slf:crystal_scorpion_drops", S.cmd(f"data get entity {self.IT} DeathLootTable"))
 
     def test_hidden_ones_wake_together(self):
         """Without a name and without moving, until someone is within 6 blocks; a blow wakes them too."""
