@@ -1740,6 +1740,23 @@ class Almiraj(Base):
         S.wait_cycle(); S.wait_ticks(5); self.assertTrue(self.has("tag=slf.almiraj")); S.cmd("kill @e[tag=slf.test]")
 
 
+class AlphaWorld(Base):
+    """The EXP rate of a world, and the end of the alpha."""
+    def tearDown(self):
+        S.cmd("function slf:admin/exp_rate {n:1}"); S.cmd("scoreboard players reset #alpha slf.exp_seen"); S.as_player("tag @s remove slf.alpha_done")
+
+    def test_exp_counts_as_often_as_the_world_says(self):
+        S.cmd("function slf:admin/exp_rate {n:15}"); self.grant("swordsman"); self.set("slf.level", 9); self.set("slf.exp", 100); self.set("slf.exp_seen", 100); S.wait_cycle(); self.assertEqual(S.score("slf.exp"), 100, "EXP from before was counted")
+        S.cmd(f"scoreboard players add {S.player} slf.exp 10"); S.wait_cycle(); S.wait_ticks(5); self.assertEqual(S.score("slf.exp"), 250); S.wait_cycle(); S.wait_cycle(); self.assertEqual(S.score("slf.exp"), 250, "it was counted again")
+        S.cmd(f"scoreboard players add {S.player} slf.exp 300"); S.wait_cycle(); S.wait_cycle(); S.wait_ticks(5); self.assertEqual((S.score("slf.level"), S.score("slf.exp")), (10, 250)); S.wait_cycle(); self.assertEqual(S.score("slf.exp"), 250)
+        S.cmd("function slf:admin/exp_rate {n:1}"); S.cmd(f"scoreboard players add {S.player} slf.exp 10"); S.wait_cycle(); S.wait_cycle(); self.assertEqual(S.score("slf.exp"), 260)
+
+    def test_arriving_in_thirdrema_ends_it_once(self):
+        self.grant("swordsman"); self.addCleanup(S.cmd, "kill @e[type=minecraft:marker,tag=slf.area.thirdrema]"); S.as_player("function slf:area/set/thirdrema"); S.wait_cycle(); S.wait_cycle(); S.wait_cycle()
+        self.assertIn("failed", S.cmd("execute if entity @a[tag=slf.alpha_done]"), "it ended in an ordinary world"); S.cmd("function slf:alpha/start"); S.wait_cycle(); S.wait_cycle(); S.wait_cycle()
+        self.assertIn("passed", S.cmd("execute if entity @a[tag=slf.alpha_done]")); self.assertEqual(int(re.search(r"has (-?\d+)", S.cmd("scoreboard players get #exp_rate slf.exp_seen"))[1]), 15)
+
+
 class WyvernZombie(Base):
     """The canyon's bone dragon: a pounce that curses, and a heap of bones that stands up again unless it is smashed or struck by something holy."""
     IT, F = "@e[tag=slf.wyvern_zombie,limit=1]", "slf:mob/wyvern_zombie/"

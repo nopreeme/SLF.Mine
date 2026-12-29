@@ -6,6 +6,9 @@ scoreboard objectives add slf.choose_class trigger
 scoreboard objectives add slf.focus_choose trigger
 scoreboard objectives add slf.level dummy
 scoreboard objectives add slf.exp dummy
+# How many times all EXP counts (admin/exp_rate): #exp_rate, 1 unless an admin sets it. slf.exp_seen: a player's EXP when it was last looked at
+scoreboard objectives add slf.exp_seen dummy
+execute unless score #exp_rate slf.exp_seen matches 1.. run scoreboard players set #exp_rate slf.exp_seen 1
 scoreboard objectives add slf.sp_points dummy
 scoreboard objectives add slf.boss_kills dummy
 
