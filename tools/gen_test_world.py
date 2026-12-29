@@ -7,18 +7,17 @@ North is up:
 
             the palace on its giant tree, its door towards you
             +----------------------------+
-            | the showcase plaza         |   tools/gen_showcase.py: items and weapons, monsters, people, signs
+            | the showcase plaza         |   tools/gen_showcase.py: items, monsters, people, armour, signs
             |  (you; signs to travel by) |
             +----------------------------+
               wall   the town gate   wall
          shop            |           house
          town house      |           round tower
                   the great rabbit
-             armour, worn by armour stands
              every building block, in a wall
 
 It loads its own ground (slf:build/palace/load and ready), so the view distance doesn't matter. tools/make_test_world.py turns it into
-a world folder that is ready to open. Run from the repo root after adding buildings, blocks or armour:   python tools/gen_test_world.py
+a world folder that is ready to open. Run from the repo root after adding buildings or blocks:   python tools/gen_test_world.py
 """
 from __future__ import annotations
 import re, sys
@@ -32,24 +31,9 @@ PALACE = -90                                                   # the trunk's mid
 # building: x, z of its front, the way you look at it
 STREET = [("town_gate", 0, 30, 0), ("town_wall", -10, 30, 0), ("town_wall", 10, 30, 0), ("town_wall", -19, 30, 0), ("town_wall", 19, 30, 0), ("rabbit_shop", -7, 44, 90), ("rabbit_house", 7, 44, -90),
           ("town_house", -7, 58, 90), ("round_tower", 7, 58, -90), ("rabbit_statue", 0, 71, 0)]
-ARMOUR_Z, WALL_Z, SOUTH = 91, 98, 104
-SLOTS = {"helmet": "head", "chestplate": "chest", "leggings": "legs", "boots": "feet"}
-# title: words in the names of its pieces (a stand each)
-SETS = [("Leather", ("Leather ",)), ("Beginner Leather", ("Beginner Leather",)), ("Chainmail", ("Chainmail",)), ("Basic Armor Piece", ("Basic Armor",)), ("Basic Iron", ("Basic Iron",)), ("Guard Issue", ("Guard Issue",)), ("Battlehorn", ("Battlehorn",)), ("Lacedaemon", ("Lacedaemon",)), ("Guardian", ("Guardian",)), ("Splitblade", ("Splitblade",)), ("Red Hood", ("Red Hood",))]
+WALL_Z, SOUTH = 98, 104
 # sign: where it takes you (from the middle of the plaza: x, y, z, yaw)
-TOUR = [("The palace", "its door", (0, 0, -40, 180)), ("The palace", "Vysache's hall", (-6, 48, -96, 180)), ("The palace", "Bilac's smithy", (-10, 58, -105, -90)), ("The street", "all buildings", (0, 0, 27, 0)), ("Armour", "and blocks", (0, 0, 87, 0))]
-
-
-def armour():
-    """{set: [(slot, item)]} for everything the packs hand out that is worn."""
-    out = {t: [] for t, _ in SETS}
-    for name, spec in show.items():
-        kind = spec.split("[")[0].rsplit("_", 1)[-1]
-        if kind not in SLOTS: continue
-        home = [t for t, words in SETS if any(name.startswith(w) for w in words)]
-        if len(home) != 1: raise SystemExit(f"gen_test_world: {name} belongs on no stand (or on two): add it to SETS")
-        out[home[0]].append((SLOTS[kind], spec))
-    return out
+TOUR = [("The palace", "its door", (0, 0, -40, 180)), ("The palace", "Vysache's hall", (-6, 48, -96, 180)), ("The palace", "Bilac's smithy", (-10, 58, -105, -90)), ("The street", "all buildings", (0, 0, 27, 0)), ("The blocks", "on their wall", (0, 0, 87, 0))]
 
 
 # the ground beyond the plaza: x, z0, z1, height
@@ -64,7 +48,7 @@ def title(x, y, z, text, color, scale=1.6): return show.label(x, y, z, {"text": 
 
 
 def build():
-    L = ["# As the middle's marker, once the ground is there.", "function slf:test/showcase/here", "# The street, from the gate to the great rabbit, the armour and the wall of blocks"]
+    L = ["# As the middle's marker, once the ground is there.", "function slf:test/showcase/here", "# The street, from the gate to the great rabbit, the wall of blocks"]
     L += clear_strips() + ["fill ~-1 ~-1 ~-49 ~1 ~-1 ~-25 minecraft:stone_bricks"]
     L += [f"fill ~-3 ~-1 ~25 ~3 ~-1 ~{WALL_Z - 1} minecraft:stone_bricks", f"fill ~-10 ~-1 ~66 ~10 ~-1 ~{WALL_Z - 1} minecraft:stone_bricks", f"fill ~-18 ~-1 ~86 ~18 ~-1 ~{WALL_Z + 1} minecraft:stone_bricks"]
     for z in (37, 51, 64):
@@ -73,10 +57,7 @@ def build():
         L += [f'execute positioned ~{x} ~ ~{z} run summon minecraft:marker ~ ~ ~ {{Tags:["slf.world_look"],Rotation:[{yaw}f,0f]}}', f'execute as @e[type=minecraft:marker,tag=slf.world_look] at @s run function slf:build/turn {{id:"{b}"}}', "kill @e[type=minecraft:marker,tag=slf.world_look]"]
     for b, x, z, yaw in STREET:
         if b != "town_wall": L.append(show.label(x + {0: 0, 90: 2.6, -90: -2.6}[yaw], 3.4, z - (3.6 if yaw == 0 else 0), (lambda n: n[0].upper() + n[1:])(re.sub("^(A|The) ", "", gen_buildings.BUILDINGS[b]().name)), scale=0.7).replace(show.TAG, TAG))
-    L += [title(0, 6.2, 26, "THE STREET", "#FFB35A"), title(0, 10, WALL_Z, "ARMOUR AND BLOCKS", "#BEF5FF", 2.2), title(0, 7, -27, "THE PALACE OF RABITUZA", "#FF6A5A", 2.2)]
-    for i, (name, parts) in enumerate(armour().items()):
-        x = (i - (len(SETS) - 1) / 2) * 5; x = int(x) if x == int(x) else x; L += [f"setblock ~{x} ~-1 ~{ARMOUR_Z} minecraft:sea_lantern", f'summon minecraft:armor_stand ~{x} ~ ~{ARMOUR_Z} {{Tags:["{TAG}","slf.world_stand"],Rotation:[180f,0f],ShowArms:1b,Invulnerable:1b,NoGravity:1b}}']
-        L += [f"item replace entity @n[tag=slf.world_stand] armor.{slot} with {spec}" for slot, spec in parts] + ["tag @e[tag=slf.world_stand] remove slf.world_stand", show.label(x, 2.35, ARMOUR_Z, name, scale=0.7).replace(show.TAG, TAG)]
+    L += [title(0, 6.2, 26, "THE STREET", "#FFB35A"), title(0, 10, WALL_Z, "BLOCKS", "#BEF5FF", 2.2), title(0, 7, -27, "THE PALACE OF RABITUZA", "#FF6A5A", 2.2)]
     names = list(gen_blocks.BLOCKS); L += [f"fill ~-16 ~ ~{WALL_Z} ~16 ~8 ~{WALL_Z} minecraft:polished_blackstone", f"fill ~-16 ~ ~{WALL_Z + 1} ~16 ~8 ~{WALL_Z + 1} minecraft:polished_blackstone"]
     for i, b in enumerate(names):
         x, y = 14 - i % 8 * 4 - (2 if i >= 8 else 0), 5 if i < 8 else 1                # (you look south: left is +x)
@@ -100,7 +81,7 @@ def files():
         OUT / "remove.mcfunction": ["# Takes the test world away again.", "execute unless entity @e[type=minecraft:marker,tag=slf.world,distance=..200] run return run " + say("No test world here: go to its plaza.", "gray"), busy, "execute at @n[type=minecraft:marker,tag=slf.world] run function slf:test/world/unbuild"],
         OUT / "unbuild.mcfunction": ["# The palace's marker is far away: without its ground it would not be found.", *ground, f"execute positioned ~ ~ ~{PALACE} run function slf:build/palace/load", "schedule function slf:test/world/gone 10t"],
         OUT / "gone.mcfunction": wait("gone") + [f"execute at @e[type=minecraft:marker,tag=slf.world,limit=1] positioned ~ ~ ~{PALACE} run function slf:build/palace/remove", "# (No palace any more: nothing else lets the ground go.)", "execute unless entity @e[tag=slf.palace_gone] run schedule function slf:build/palace/unload 1t", "execute as @e[type=minecraft:marker,tag=slf.world] at @s run function slf:test/world/clear"],
-        OUT / "clear.mcfunction": ["# As the middle's marker.", *clear, "function slf:test/showcase/remove", f"kill @e[tag={TAG}]", *[f"fill ~-24 ~ ~{a} ~24 ~{show.HEIGHT} ~{b} minecraft:air" for a, b in ((-24, 0), (1, 24))], *clear_strips(), "fill ~-24 ~-1 ~-24 ~24 ~-1 ~24 minecraft:grass_block", "fill ~-24 ~-2 ~-24 ~24 ~-2 ~24 minecraft:dirt", "kill @e[type=minecraft:item,distance=..130,nbt={Age:0s}]", "kill @s"],
+        OUT / "clear.mcfunction": ["# As the middle's marker.", *clear, "function slf:test/showcase/remove", f"kill @e[tag={TAG}]", *[f"fill ~-24 ~ ~{a} ~24 ~{show.HEIGHT} ~{b} minecraft:air" for a, b in ((-24, 0), (1, 24))], f"fill ~25 ~ ~-24 ~{show.WING} ~{show.HEIGHT} ~24 minecraft:air", *clear_strips(), f"fill ~-24 ~-1 ~-24 ~{show.WING} ~-1 ~24 minecraft:grass_block", f"fill ~-24 ~-2 ~-24 ~{show.WING} ~-2 ~24 minecraft:dirt", "kill @e[type=minecraft:item,distance=..130,nbt={Age:0s}]", "kill @s"],
     }.items()}
 
 
@@ -109,7 +90,7 @@ def main():
     for p in OUT.glob("*.mcfunction"):
         if p not in F: p.unlink()
     for p, t in F.items(): gen_blocks.write(p, t)
-    print(f"gen_test_world: {len(STREET)} buildings, {len(SETS)} armour stands, {len(gen_blocks.BLOCKS)} blocks")
+    print(f"gen_test_world: {len(STREET)} buildings, {len(gen_blocks.BLOCKS)} blocks")
 
 
 if __name__ == "__main__": main()

@@ -12,7 +12,7 @@ all vanilla — no mods — and built from the project's [design document](DESIG
 - **Skills learned through play**: focus one, then earn it by attacking, sprinting, jumping or taking hits
 - **9 stats**, levels 1–99, and levels 100–150 after the **Altar of Awakening**
 - **Monsters** with levels and their own drops: Goblin, Redcap Goblin, Orc, Mud Frog, Ground Sheep, Quad Beetle, Empire Bees and their Queen, General Dullahan, Crystal Scorpions, the Golden Scorpion, Vorpal Bunny
-- **Two area bosses** with 3D bodies (the Ravenous Snake, the Mud Digger)
+- **Three area bosses** with 3D bodies (the Ravenous Snake, the Mud Digger, the Humming Lich)
 - **The Seven Colossi**: four are in the pack with boss bars (Wethermon, Lycagon, Ctarnidd, Siegwurm); three are
   planned
 - **Quests and NPCs** for Firstia and Secondil, Garren's questline, and a quest log
@@ -376,6 +376,23 @@ at anyone close, and while it is dug in little more than its dorsal fin shows ab
 
 ---
 
+### The Humming Lich — the Canyon of the Ancient Souls
+
+A skeleton with wild black hair in a ragged dark red robe, floating, with a staff of broken bones. It hums, and it can be heard long before it can be seen.
+
+- Level 50, 600 health, staff 12. Recommended: level 45, and something **holy**
+- **Only holy power hurts it.** Any other blow or arrow does a fifth of its damage; magic does all of it. Holy are: Priests, Clerics, Holy Knights and
+  Paladins, a weapon with Smite, the Holy Spear Caledfwlch, and whoever has drunk **Holy Water** (Lysa sells it, 40 Mahni): for 3 minutes your blows are holy
+- **The curse:** whatever its miasma touches has a quarter less health for 15 seconds, hits weaker and walks slower. The same holy powers (not the weapons)
+  keep it off, and Holy Water lifts it
+- **The Grudge:** rings under every player and in three more places; 18 ticks later miasma bursts out of them (9 damage). Keep moving
+- **The Song:** two seconds of singing in a ring of 7 blocks. Whoever is still inside at the end takes 8 damage and the curse
+- **At half its health it splits into seven.** Six more bodies rise, with a sword, a spear, an axe, a bow, a scythe and a hammer (60 health, 7 damage). They all
+  share one health: what one of them loses, the Lich loses too. When it sings they all sing, each in a ring of 3.6 blocks. The one with the bow stands still and
+  sends the Grudge after you. The original is the brighter one with the staff
+- It appears under the open sky in the badlands (and in the biome `slf:canyon` once the map has it) near players of level 35–65, 2% a minute
+- Reward: its level in EXP + 1,500. Drops 2–4 **Grudge Bone Shards** and 20–30 Mahni Purses
+
 ## The Seven Colossi
 
 The seven strongest Unique Monsters in the world of Shangri-La Frontier. Four are in the pack; three are planned.
@@ -698,6 +715,7 @@ facing you:
 | Firstia | `elder`, `alchemist`, `guard_captain`, `farmer` |
 | Secondil | `marrow`, `lysa`, `halvor`, `borric`, `bartender`, `garren`, `forgemaster` |
 | Any town (no quest, a few words when clicked, several looks each) | `townsman`, `townswoman`, `town_guard`, `merchant`, `adventurer`, `child` |
+| Thirdrema (no quest) | `thirdrema_guard` (two looks, after the anime; stands to attention, so it doesn't turn to you) |
 | Rabituza (no quest yet) | `emul`, `vysache` (seated, needs 3 blocks of room), `bilac` (the smith, swings her mallet), `rabbit` (four looks) |
 
 Everyone has a body of their own and turns to whoever comes close. Worlds where they were placed as villagers
@@ -794,17 +812,18 @@ The ground is loaded while it is being built, so the view distance doesn't matte
 
 ### The showcase
 
-`/function slf:test/showcase` builds a 49 x 49 plaza where you stand (it asks first, because it clears the area: use a
+`/function slf:test/showcase` builds a 62 x 49 plaza where you stand (it asks first, because it clears the area: use a
 flat test world). Every item floats on a display with its name, SLF's monsters and one mob per card shade stand still
-for you to hit, all ten quest givers stand ready to talk, and signs hand out kits and summon the area bosses.
+for you to hit, everyone from the towns stands ready to talk, signs hand out kits and summon the area bosses, and the
+east wing has **every armour set on an armour stand**.
 `/function slf:test/showcase/mobs` puts the monsters back after a fight; `/function slf:test/showcase/remove` takes
-the displays, mobs and NPCs away. New items, monsters and NPCs appear after `python tools/gen_showcase.py`.
+the displays, mobs and NPCs away. New items, monsters and NPCs appear after `python tools/gen_showcase.py`
+(a new armour set also needs a line in its `SETS`; it stops and says so).
 
 ### The full test world
 
-`/function slf:test/world` puts everything in one place: the showcase in the middle, the palace on its giant tree to the
-north, and to the south a street with all the ready-made buildings, every armour set on a stand and a wall of the
-building blocks. Purple signs in the plaza take you around. It asks first (it needs about 120 x 250 blocks: use a flat
+`/function slf:test/world` puts everything in one place: the showcase (with the armour stands) in the middle, the palace on its giant
+tree to the north, and to the south a street with all the ready-made buildings and a wall of the building blocks. Purple signs in the plaza take you around. It asks first (it needs about 120 x 250 blocks: use a flat
 world) and takes a few seconds; `/function slf:test/world/remove` takes it away again.
 
 There is also a ready-made world for `.minecraft/saves`, with the data packs and resource packs inside, so nothing else
@@ -877,7 +896,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_shop.py` | The shops: their windows, prices and buying, from `tools/shops.json` (`slf:shop/*`) |
 | `tools/gen_dialogs.py` | The talk box: everything NPCs say and offer, from `tools/dialogs.json`, with portraits (`slf:dialog/*`, `slf:talk/*`) |
 | `tools/gen_menu.py` | The status window, the Status Crystal in slot 9 and the Quick Actions launcher (`slf:menu/window`, `slf:menu/crystal/*`) |
-| `tools/gen_showcase.py` | The showcase plaza (`slf:test/showcase/*`): every item, monster, boss and person |
+| `tools/gen_showcase.py` | The showcase plaza (`slf:test/showcase/*`): every item, monster, boss, person and armour set |
 | `tools/gen_test_world.py` | The full test world (`slf:test/world/*`): run it again after adding buildings, blocks, armour or items |
 | `tools/make_test_world.py` | That world as a zip for singleplayer, with the packs inside |
 | `tools/gen_armor.py` | Worn armour: equipment assets, worn textures and icons, from the finished art in `tools/ref_models/baked`. New armour also needs `gen_showcase.py` re-run; `tools/render_armor_preview.py <set> out.png` draws a player wearing a set |

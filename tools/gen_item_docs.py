@@ -24,7 +24,7 @@ OUT = ROOT / "ITEMS.md"
 # ------------------------------------------------------------------ names for the places an item comes from
 MOBS = {"vorpal_bunny": "Vorpal Bunny", "goblin": "Goblin", "red_hat_goblin": "Redcap Goblin", "orc": "Orc", "mud_frog": "Mud Frog", "ground_sheep": "Ground Sheep", "quad_beetle": "Quad Beetle",
         "general_dullahan": "General Dullahan", "crystal_scorpion": "Crystal Scorpion", "golden_scorpion": "Golden Scorpion", "empire_bee_worker": "Empire Bee Worker", "empire_bee_hunter": "Empire Bee Hunter", "empire_bee_queen": "Empire Bee Queen",
-        "ravenous_snake": "the Ravenous Snake (area boss)", "mud_digger": "the Mud Digger (area boss)", "lycagon": "Lycagon the Nightslayer (boss)",
+        "ravenous_snake": "the Ravenous Snake (area boss)", "mud_digger": "the Mud Digger (area boss)", "humming_lich": "the Humming Lich (area boss)", "lycagon": "Lycagon the Nightslayer (boss)",
         "gray": "Gray Ore vein", "silver": "Silver Ore vein", "fossil": "Marshcoffin Fossil vein",
         "wethermon": "Wethermon the Tombguard (boss)", "wezaemon": "Wethermon the Tombguard (boss)",
         "ctarnidd": "Ctarnidd of the Abyss (boss)", "siegwurm": "Siegwurm the Sky Ruler (boss)"}

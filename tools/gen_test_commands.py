@@ -40,7 +40,7 @@ def T(text, color=None, **kw):
     d.update(kw); return d
 def run(label, color, command, hover): return T(label, color, click_event={"action": "run_command", "command": command}, hover_event={"action": "show_text", "value": hover})
 # SLF bosses (data_pack/data/slf/function/mob/boss/<id>): id, button label, full name, colour, level
-BOSSES = [("ravenous_snake", "Ravenous Snake", "the Ravenous Snake (area boss)", "gold", 15), ("mud_digger", "Mud Digger", "the Mud Digger (area boss)", "dark_green", 25), 
+BOSSES = [("ravenous_snake", "Ravenous Snake", "the Ravenous Snake (area boss)", "gold", 15), ("mud_digger", "Mud Digger", "the Mud Digger (area boss)", "dark_green", 25), ("humming_lich", "Humming Lich", "the Humming Lich (area boss)", "dark_purple", 50),
           ("lycagon", "Lycagon", "Lycagon the Nightslayer", "dark_purple", 115),
           ("ctarnidd", "Ctarnidd", "Ctarnidd of the Abyss", "dark_blue", 110), ("siegwurm", "Siegwurm", "Siegwurm the Sky Ruler", "aqua", 120),
           ("wethermon", "Wethermon", "Wethermon the Tombguard", "dark_red", 125)]
@@ -217,7 +217,7 @@ def main():
                                  run("[Old Borric]", "gray", "/function slf:npc/place/borric", "Bar Talk: three stories"),
                                  run("[Bartender]", "yellow", "/function slf:npc/place/bartender", "Ends Bar Talk; sells ale and stew")]))
     menu.append(row("Townsfolk", [run(f"[{n}]", c, f"/function slf:npc/place/{k}", f"A {n.lower()} with something to say (one of several looks)") for k, n, c in
-                                  (("townsman", "Townsman", "gray"), ("townswoman", "Townswoman", "gray"), ("town_guard", "Town Guard", "aqua"), ("merchant", "Merchant", "yellow"), ("adventurer", "Adventurer", "green"), ("child", "Child", "yellow"))]))
+                                  (("townsman", "Townsman", "gray"), ("townswoman", "Townswoman", "gray"), ("town_guard", "Town Guard", "aqua"), ("thirdrema_guard", "Thirdrema Guard", "aqua"), ("merchant", "Merchant", "yellow"), ("adventurer", "Adventurer", "green"), ("child", "Child", "yellow"))]))
     menu.append(row("Rabituza", [run("[Emul]", "aqua", "/function slf:npc/place/emul", "The magician; she waves when you come close"), run("[Vysache]", "gold", "/function slf:npc/place/vysache", "The boss of Rabituza, seated (give him 3 blocks of room)"), run("[Bilac]", "gold", "/function slf:npc/place/bilac", "The smith, Emul's eldest sister; she swings her mallet when you come close"),
                                  run("[Rabbit]", "gray", "/function slf:npc/place/rabbit", "A resident of Rabituza (one of four looks)")]))
     menu.append(row("Blocks", [run("[All building blocks]", "white", "/function slf:block/give_all", "A stack of each: roof tiles, plaster, paving, palace boards, paper windows ...")]))

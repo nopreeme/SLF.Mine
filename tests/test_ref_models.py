@@ -13,9 +13,9 @@ except ImportError:
     numpy = None
 
 
-MOBS = ("vorpal_bunny", "mud_frog", "goblin", "red_hat_goblin", "orc", "ground_sheep", "quad_beetle", "general_dullahan", "crystal_scorpion", "golden_scorpion", "empire_bee", "empire_bee_worker", "empire_bee_queen", "ravenous_snake_head", "ravenous_snake_body", "ravenous_snake_tail", "mud_digger", "lycagon", "wethermon", "ctarnidd", "siegwurm")
+MOBS = ("vorpal_bunny", "mud_frog", "goblin", "red_hat_goblin", "orc", "ground_sheep", "quad_beetle", "general_dullahan", "crystal_scorpion", "golden_scorpion", "empire_bee", "empire_bee_worker", "empire_bee_queen", "ravenous_snake_head", "ravenous_snake_body", "ravenous_snake_tail", "mud_digger", "humming_lich", "humming_lich_shade", "lycagon", "wethermon", "ctarnidd", "siegwurm")
 WEAPONS = sorted(p.stem.removesuffix("_icon") for p in BAKED.glob("*_icon.png"))   # only weapons have an icon there
-BOSSES = ("ravenous_snake", "mud_digger", "lycagon", "wethermon", "ctarnidd", "siegwurm")                  # only one of each exists at a time, so it may cost more
+BOSSES = ("ravenous_snake", "mud_digger", "humming_lich_", "lycagon", "wethermon", "ctarnidd", "siegwurm")                  # only one of each exists at a time, so it may cost more
 
 
 def same(a, b): return a.size == b.size and a.convert("RGBA").tobytes() == b.convert("RGBA").tobytes()
@@ -80,10 +80,15 @@ class InThePack(unittest.TestCase):
             self.assertLessEqual(faces, 800 if f.stem.startswith(BOSSES) else 550 if f.stem.startswith(mobs) else 520, f.name)
 
     def test_bosses_stay_light_as_a_whole(self):
-        for mob in ("mud_digger", "ravenous_snake_head", "ravenous_snake_tail", "lycagon", "wethermon", "ctarnidd", "siegwurm"):
-            faces = lambda *names: sum(len(e["faces"]) for f in BAKED.glob(f"{mob}_*.json") if f.stem not in WEAPONS and (not names or f.stem in names) for e in json.loads(f.read_text())["elements"])
+        for mob in ("humming_lich", "mud_digger", "ravenous_snake_head", "ravenous_snake_tail", "lycagon", "wethermon", "ctarnidd", "siegwurm"):
+            faces = lambda *names: sum(len(e["faces"]) for f in BAKED.glob(f"{mob}_*.json") if f.stem not in WEAPONS and "_shade_" not in f.stem and (not names or f.stem in names) for e in json.loads(f.read_text())["elements"])
             # Ctarnidd draws its one tentacle eight times; Siegwurm is by far the biggest thing in the pack
             self.assertLessEqual(faces() + 7 * faces("ctarnidd_ten", "ctarnidd_end"), {"ctarnidd": 1250, "siegwurm": 1100}.get(mob, 850), mob)
+
+    def test_the_lichs_other_bodies_stay_light(self):
+        """Six at once, each with one of the six weapons."""
+        n = {f.stem.rsplit("shade_", 1)[1]: sum(len(e["faces"]) for e in json.loads(f.read_text())["elements"]) for f in BAKED.glob("humming_lich_shade_*.json")}; body = [n.pop(k) for k in ("body", "head", "arm", "arm_m")]
+        self.assertEqual(len(n), 6); self.assertLessEqual(sum(body) + max(n.values()), 480)
 
     def test_the_pack_has_the_baked_textures(self):
         import sys; sys.path.insert(0, str(ROOT / "tools")); import gen_weapon_models as W; rp = ROOT / "resource_pack/assets/slf/textures"; made = {art: n for n, art in {**W.CMD, **W.ITEMS}.items()}

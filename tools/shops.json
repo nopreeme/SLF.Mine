@@ -5,7 +5,8 @@
       "id": 1, "npc": "Lysa", "color": "#FF55FF", "title": "Flower Shop", "greeting": "Fresh this morning. What do you need?",
       "items": [
         {"id": 1, "name": "Antidote", "text": "Cures poison. Lysa makes them daily.", "price": 15, "give": "antidote", "icon": ["minecraft:item/honey_bottle"]},
-        {"id": 2, "name": "Basic Health Potion", "text": "Heals you at once. Every pioneer carries a few.", "price": 20, "give": "health_potion", "icon": [["minecraft:item/potion_overlay", "#F82423"], "minecraft:item/potion"]}
+        {"id": 2, "name": "Basic Health Potion", "text": "Heals you at once. Every pioneer carries a few.", "price": 20, "give": "health_potion", "icon": [["minecraft:item/potion_overlay", "#F82423"], "minecraft:item/potion"]},
+        {"id": 39, "name": "Holy Water", "text": "Three minutes of holy blows. No curse can reach you.", "price": 40, "give": "holy_water", "icon": [["minecraft:item/potion_overlay", "#FFEEAA"], "minecraft:item/potion"]}
       ]
     },
     "bartender": {

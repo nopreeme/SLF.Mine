@@ -107,7 +107,8 @@ What the manga's own "Strategy Forum" pages (volumes 7 and 14, sent by the owner
 - **Secondil** is the outpost for crossing the marsh: inns, weapons and items for sale. You dig for ore in the Diremarsh and the
   **forgemaster**, an old man with a beard behind a counter, makes and "raises" weapons from it.
 - **Thirdrema** is the big city, on a mountain like a wedding cake with three tiers: the castle tier for the nobility, the upper
-  tier for high-level players, the lower tier for commoners. Alert guards at the gates stop whoever looks odd.
+  tier for high-level players, the lower tier for commoners. Alert guards at the gates stop whoever looks odd. They look as in the
+  anime (`npc/place/thirdrema_guard`; the generic `town_guard` in teal is for the other towns); what they say is ours.
 - **The Iron Ruin of the Divinity** joins Thirdrema to Sixenveldt: a ruin of the Age of Divinity, dark walls with lines like
   circuits, floating blocks of metal, more ruined the deeper you go.
 - **Tearlight Lake** is hidden there: a deep blue underground lake with light drifting over it like snow. The Livestide Lake Serpent
@@ -121,7 +122,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 - **The sigil** on the Redcaps' banner: nobody in Secondil knows it. Garren thinks somebody in Thirdrema might.
 - **The humming** in the marsh's deep pools (Tomic's journal, Old Borric): it leads to the Humming Lich in the Canyon of
-  Ancient Souls.
+  Ancient Souls (built: it hums the same tune before it is seen).
 - **Who teaches the Redcaps** to forge iron, plan and call for help: the trail leads west.
 
 ## Decided
@@ -218,11 +219,17 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 - **General Dullahan** is the rare monster of the Canyon of the Ancient Souls, between Fourfolkshire and Eighthold. Known from the series: headless knight, headless
   horse, both in armour; a canyon full of undead in violet mist, where holy water helps; it drops its great sword, the Decapitator, which does more to a neck. Ours: the
   level (42–48), the numbers, and that its charge cuts at neck height, so that ducking saves you. Until the map has the canyon it lives in the badlands
-  (`tags/worldgen/biome/canyon_mobs`); a biome called `slf:canyon` gets it by itself. The canyon's other monsters, the Wyvern Zombie and the Humming Lich, are still to do.
+  (`tags/worldgen/biome/canyon_mobs`); a biome called `slf:canyon` gets it by itself. The canyon's other monster, the Wyvern Zombie, is still to do.
 - **Crystal Scorpions** live on the Crystal Nest Cliff. Known from the series: giants of pure white crystal without eyes, well over level 100; hidden among the crystals, they
   attack from ambush, in swarms, with charges, claws and sting; they drop Carapace, Pincer, Leg and Claw, and more rarely the Stinger. Ours: the numbers, how they look hidden, and that
   the sting gets stuck in the ground. Until the map has the cliff they live on the ice spikes (`tags/worldgen/biome/crystal_mobs`); a biome called `slf:crystal_nest_cliff` gets them by
   itself. Gilta Brille, which is made from these pieces, waits for the owner's reference library.
+- **The Humming Lich** is the area boss of the same canyon and the source of its miasma. Known from the series: a sorceress with a grudge, now a singing skeleton; blows
+  that are not holy don't hurt it; its miasma hurts and curses (a part of your health and stats is gone); it splits into seven bodies with swords, spears, bows and axes that
+  share one health and can be picked off one by one; low strength for its place; it drops Grudge Bone Shards, for magic that works with curses. Ours: the numbers; a fifth of
+  the damage instead of none, so that nobody is stuck; who counts as holy (`holy/blow`, and the same list in the enchantment `miasma_body`); that Lysa sells Holy Water
+  until there is a church; its scythe and hammer; the staff of bones comes from the manga's Strategy Forum. Not made: the miasma over the whole canyon (the map's fog), and
+  one head that breathes fire (web novel only). `holy/curse` and `holy/ward` are there for every other undead that should curse.
 - **The Golden Scorpion** is the rare one among them. Known from the series: a night hunter of its own kind, bigger, faster and smarter, with a weaker shell; it sprays an erosive
   poison, focused or wide; it heals in the moonlight on a high place, standing still, until it is attacked; Sunraku cuts off its stinger; its five drops. Ours: the numbers, the 60
   damage for the stinger, that the poison wears down armour, and that it heals wherever it sees the sky. Not made: that Crystal Scorpions fight it, and that its claws break off too.

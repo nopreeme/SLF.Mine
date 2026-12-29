@@ -23,6 +23,7 @@ PEOPLE = {"elder": ("Town Elder", "gold", ["elder"]), "guard_captain": ("Guard C
           "lysa": ("Lysa", "light_purple", ["lysa"]), "halvor": ("Guard Halvor", "aqua", ["halvor"]), "borric": ("Old Borric", "gray", ["borric"]), "bartender": ("Bartender", "yellow", ["bartender"])}
 NAMES = ("garren", "lysa", "borric", "halvor", "marrow")          # called by name: no "the"
 KEEP = {"daughter": ["# (whose quest she belongs to)", "execute as @e[type=minecraft:villager,tag=slf.npc.daughter] at @s run scoreboard players operation @n[type=minecraft:mannequin,tag=slf.npc.daughter] slf.pid = @s slf.pid"]}
+ATTENTION = ("thirdrema_guard",)                                  # they keep facing the way they were placed (npc/look): 3D shoulders and skirt
 QUEST_ONLY = ("daughter",)                                     # placed by her quest (quest/herd/camp), not by a command
 # General townsfolk: no quest, one of these lines at random. Their name only shows in chat, so the quest givers stand out.
 FOLK = {
@@ -32,6 +33,9 @@ FOLK = {
                                          "Lysa's herbs will fix a cough. They will not fix stupid, so be careful out there.", "I bake on Fridays. Come by, if you're still alive.", "Funny. Your kind never seems to stay dead."]),
     "town_guard": ("Town Guard", "aqua", ["Keep your blade sheathed inside the walls.", "Redcaps come out of the reeds after dark. Stay on the road.", "Quiet watch. I like a quiet watch.", "The Captain inspects at dawn. My boots are clean. Are yours?",
                                          "Seen something large in the marsh? Then don't go back for a second look."]),
+    # The gates of Thirdrema. In the anime they stop whoever looks odd: a bird mask, no shirt, a rabbit on the shoulder.
+    "thirdrema_guard": ("Thirdrema Guard", "aqua", ["Hang on a minute! ...No, it's nothing. The mask gave me a fright.", "Welcome to Thirdrema. Mind the stairs. There are a lot of stairs.", "The Upper Tier is for level 30 and above. I don't make the rules.",
+                                                   "You may pass. Your outfit, though... never mind. You may pass.", "Nothing on top, a bird on the head. And that's only this morning.", "The spear is heavier than it looks. So is the helmet."]),
     "merchant": ("Merchant", "yellow", ["Everything's for sale, friend, except the hat.", "The road through the Diremarsh ruined two carts and one good pair of shoes.", "Buy low, sell high, sleep with one eye open.", "A Vorpal Soul? Put it away before someone sees it!",
                                        "I'm sold out today. The caravan is late again. It's always late."]),
     "adventurer": ("Adventurer", "green", ["Dodge first, hit second. Took me forty tries to learn that.", "Watch its shoulders, not its weapon. That's when you move.", "I met a black wolf by moonlight. I still have the marks.", "There's a digger in the mud that swallows people whole. Ask me how I know.",
@@ -77,7 +81,7 @@ def nbt(who, name, colour, lname, look):
     hand = look.get("hand")
     if hand: eq.append("mainhand:" + (f'{{id:"{hand}",count:1}}' if hand.startswith("minecraft:") else item(f"slf:npc/{hand}")))
     model = ',model:"slim"' if look.get("model") == "slim" else ""; size = f',attributes:[{{id:"minecraft:scale",base:{look["scale"]}d}}]' if "scale" in look else ""
-    folk = '"slf.npc_folk",' if who in FOLK else ""
+    folk = ('"slf.npc_folk",' if who in FOLK else "") + ('"slf.npc_attention",' if who in ATTENTION else "")
     return (f'{{Tags:["slf.npc","slf.npc.{who}","slf.npc_person",{folk}"slf.npc_new"],immovable:1b,hide_description:1b,Invulnerable:1b,Silent:1b,CustomNameVisible:{0 if who in FOLK else 1}b,CustomName:{{text:"{name}",color:"{colour}"}},'
             f'profile:{{texture:"slf:entity/npc/{lname}"{model}}},equipment:{{{",".join(eq)}}}{size}}}')
 

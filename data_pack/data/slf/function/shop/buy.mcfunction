@@ -8,6 +8,7 @@ execute if score #item slf.tmp matches 100 run return run dialog clear @s
 execute if score #item slf.tmp matches 101 run return run function slf:shop/visit/lysa
 execute if score #item slf.tmp matches 1 run return run function slf:shop/item/1
 execute if score #item slf.tmp matches 2 run return run function slf:shop/item/2
+execute if score #item slf.tmp matches 39 run return run function slf:shop/item/39
 execute if score #item slf.tmp matches 102 run return run function slf:shop/visit/bartender
 execute if score #item slf.tmp matches 3 run return run function slf:shop/item/3
 execute if score #item slf.tmp matches 4 run return run function slf:shop/item/4

@@ -41,6 +41,8 @@ function slf:mob/boss/tick
 execute as @e[tag=slf.snake] at @s run function slf:mob/boss/ravenous_snake/second
 execute as @e[type=minecraft:marker,tag=slf.snake_lair,limit=1] at @s run function slf:mob/boss/ravenous_snake/lair/second
 execute as @e[tag=slf.mud_digger] at @s run function slf:mob/boss/mud_digger/second
+execute as @e[type=minecraft:husk,tag=slf.humming_lich] at @s run function slf:mob/boss/humming_lich/second
+function slf:holy/second
 # Thirdrema: the guards of the Upper Tier
 execute as @e[type=minecraft:marker,tag=slf.upper_gate] at @s run function slf:town/upper/watch
 # The Prismatic Forest Grotto: the way into the Hidden Garden

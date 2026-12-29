@@ -129,6 +129,9 @@ bossbar set slf:wethermon style notched_10
 bossbar add slf:ravenous_snake {text:"Ravenous Snake",color:"gold"}
 bossbar set slf:ravenous_snake color yellow
 bossbar set slf:ravenous_snake style notched_10
+bossbar add slf:humming_lich {text:"Humming Lich",color:"dark_purple"}
+bossbar set slf:humming_lich color purple
+bossbar set slf:humming_lich style notched_10
 bossbar add slf:mud_digger {text:"Mud Digger",color:"dark_green"}
 bossbar set slf:mud_digger color green
 bossbar set slf:mud_digger style notched_10
@@ -183,6 +186,10 @@ scoreboard objectives add slf.brood dummy
 scoreboard objectives add slf.ride dummy
 # Which special attack a Crystal Scorpion is in (mob/crystal_scorpion/tick)
 scoreboard objectives add slf.scorp dummy
+# Holy Water and the curse of the miasma: seconds left (holy/second). The Humming Lich's bodies: ten times their health a tick ago
+scoreboard objectives add slf.holy dummy
+scoreboard objectives add slf.hex dummy
+scoreboard objectives add slf.hp_was dummy
 # A Golden Scorpion: what its stuck stinger can still take, its health a tick ago, ticks until it may heal again
 scoreboard objectives add slf.gold dummy
 scoreboard objectives add slf.gold_hp dummy
