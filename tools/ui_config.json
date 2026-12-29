@@ -84,7 +84,9 @@
       "blessed": {"_about": "Holy Water was drunk", "icon": "none", "color": "#FFE99A", "parts": ["Blessed. Your blows are holy"], "reserve": "Blessed. Your blows are holy"},
       "holy_over": {"_about": "Holy Water wears off", "icon": "none", "color": "#B8B8C8", "parts": ["The blessing fades"], "reserve": "The blessing fades"},
       "bones": {"_about": "A Wyvern Zombie fell to a heap and will stand again", "icon": "none", "color": "#C88CFF", "parts": ["The bones still move. Smash them!"], "reserve": "The bones still move. Smash them!"},
-      "horn_stuck": {"_about": "An Almiraj ran into a tree or a wall (told once)", "icon": "none", "color": "#FFD98A", "parts": ["Its horn is stuck. Strike now!"], "reserve": "Its horn is stuck. Strike now!"}
+      "horn_stuck": {"_about": "An Almiraj ran into a tree or a wall (told once)", "icon": "none", "color": "#FFD98A", "parts": ["Its horn is stuck. Strike now!"], "reserve": "Its horn is stuck. Strike now!"},
+      "war_cry": {"_about": "A Goblin Chief cried (told once)", "icon": "none", "color": "#FF9A5C", "parts": ["Hit the chief before it cries!"], "reserve": "Hit the chief before it cries!"},
+      "camp_beaten": {"_about": "All goblins of a camp are down", "icon": "none", "color": "#FFD98A", "parts": ["Camp beaten! The chest is open."], "reserve": "Camp beaten! The chest is open."}
     }
   },
 

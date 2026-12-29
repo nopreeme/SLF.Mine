@@ -226,6 +226,11 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   attack from ambush, in swarms, with charges, claws and sting; they drop Carapace, Pincer, Leg and Claw, and more rarely the Stinger. Ours: the numbers, how they look hidden, and that
   the sting gets stuck in the ground. Until the map has the cliff they live on the ice spikes (`tags/worldgen/biome/crystal_mobs`); a biome called `slf:crystal_nest_cliff` gets them by
   itself. Gilta Brille, which is made from these pieces, waits for the owner's reference library.
+- **Goblin camps** (`mob/camp`) and the **Goblin Chief** are ours; the series has goblins, but no chief. They give the Rampant Forest a fight to choose besides the snake.
+  The map marks the places (`LAIRS` in `tools/world/wilds.py`).
+- **Pace of levels.** At the pack's own pace the road to Thirdrema takes far too long for a test: 12,850 EXP to level 10 and 5,000 a level from there, against 5 to 12 EXP a kill.
+  The alpha world therefore counts all EXP 15 times (`slf:alpha/start`), which gives about level 10 at the snake and about 20 at the Mud Digger with the quests and some fighting.
+  The curve itself is unchanged: how fast it should be in the end is still open.
 - **The Almiraj** is a common monster of the Rampant Forest: web novel chapters 5 to 7 name it ("a rabbit that has grown a horn") and its meat, nothing else, and the series
   never drew it. Its look follows the legend it is named for (al-mi'raj, in a manuscript from 1565); the charge and the stuck horn are ours.
 - **Wyvern Zombies** are the common undead of the same canyon. Known from the series: small undead dragons; that is all, no attacks and no drops are named. Ours: the

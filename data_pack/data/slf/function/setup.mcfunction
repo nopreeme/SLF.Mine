@@ -176,6 +176,11 @@ scoreboard objectives add slf.marsh_n dummy
 scoreboard objectives add slf.hurt dummy
 scoreboard objectives add slf.pose dummy
 scoreboard objectives add slf.frame dummy
+# Where a Goblin Chief is in its war cry (mob/goblin_chief/tick), who has been told about it, and the goblin camps (mob/camp)
+scoreboard objectives add slf.cry dummy
+scoreboard objectives add slf.cry_told dummy
+scoreboard objectives add slf.camp dummy
+scoreboard objectives add slf.camp_t dummy
 # Where an Almiraj is in its charge (mob/almiraj/tick), and who has been told about its horn
 scoreboard objectives add slf.alm dummy
 scoreboard objectives add slf.alm_told dummy

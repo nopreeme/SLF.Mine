@@ -4,6 +4,7 @@ execute if entity @s[tag=slf.body_goblin] run return run function slf:mob/rig/go
 execute if entity @s[tag=slf.body_red_hat_goblin] run return run function slf:mob/rig/red_hat_goblin/tick
 execute if entity @s[tag=slf.body_orc] run return run function slf:mob/rig/orc/tick
 execute if entity @s[tag=slf.body_almiraj] run return run function slf:mob/rig/almiraj/tick
+execute if entity @s[tag=slf.body_goblin_chief] run return run function slf:mob/rig/goblin_chief/tick
 execute if entity @s[tag=slf.body_ground_sheep] run return run function slf:mob/rig/ground_sheep/tick
 execute if entity @s[tag=slf.body_quad_beetle] run return run function slf:mob/rig/quad_beetle/tick
 execute if entity @s[tag=slf.body_golden_scorpion] run return run function slf:mob/rig/golden_scorpion/tick

@@ -41,7 +41,7 @@ ITEM_COLS, ITEM_STEP = 16, 3
 ITEM_ROWS_Z = tuple(round(-23 + 1.95 * i, 2) for i in range(10))
 
 # SLF's own monsters: (label, spawn function, level for #spawn_lv or None for its usual range)
-SLF_MOBS = [("Goblin", "goblin", None), ("Redcap Goblin", "red_hat_goblin", None), ("Orc", "orc", None),
+SLF_MOBS = [("Goblin", "goblin", None), ("Goblin Chief", "goblin_chief", None), ("Redcap Goblin", "red_hat_goblin", None), ("Orc", "orc", None),
             ("Vorpal Bunny", "vorpal_bunny", 10), ("Vorpal Bunny Lv.30", "vorpal_bunny", 30),
             ("Almiraj", "almiraj", None), ("Mud Frog", "mud_frog", None), ("Ground Sheep", "ground_sheep", None), ("Quad Beetle", "quad_beetle", None),
             ("Empire Bee Worker", "empire_bee_worker", None), ("Empire Bee Hunter", "empire_bee_hunter", None), ("Empire Bee Queen", "empire_bee_queen", None), ("General Dullahan", "general_dullahan", None), ("Wyvern Zombie", "wyvern_zombie", None), ("Crystal Scorpion", "crystal_scorpion", None), ("Golden Scorpion", "golden_scorpion", None)]
