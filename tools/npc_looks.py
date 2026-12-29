@@ -227,6 +227,11 @@ def person(skin="fair", hair_="brown", main="blue", trim="cream", legs="slate", 
 
 
 BLUE, GREEN, BROWN, GREY, VIOLET = ("#4a86c8", "#24467c"), ("#5fa052", "#2f5a34"), ("#8f5a34", "#4c2b20"), ("#7a8aa0", "#414d63"), ("#8a62c0", "#48307a")
+def worn(armour, look):
+    """The person in a whole armour set of tools/gen_armor.py, 3D helmet included, instead of loose clothes and hair."""
+    return {**{k: v for k, v in look.items() if k not in ("outfit", "head")}, "armour": armour}
+
+
 FOLK = {
     "townsman_1": lambda: person("fair", "brown", "blue", "cream", "brown", GREEN, parts=[*hair("short", "messy")], mouth="smile"),
     "townsman_2": lambda: person("tan", "black", "mustard", "slate", "slate", BROWN, parts=[*hair("short", None), *cap("legs")], clothes="vest"),
@@ -239,6 +244,7 @@ FOLK = {
     "town_guard_1": lambda: person("fair", "blond", "teal", "slate", "slate", BLUE, parts=kettle(), clothes="guard", hand="guard_spear", eyes_="stern", brows="stern"),
     "town_guard_2": lambda: person("brown", "black", "teal", "slate", "slate", BROWN, parts=[*kettle(), *beard()], clothes="guard", hand="guard_spear", eyes_="stern", brows="stern", mouth="none"),
     "town_guard_3": lambda: person("tan", "ginger", "teal", "slate", "slate", GREEN, True, parts=[*kettle(), box("back", "hair", [3.6, 2.0, 3.0, 12.4, 10.4, 4.4], 0.5, fur=0.13)], clothes="guard", hand="guard_spear", eyes_="stern", lashes=True),
+    **{f"secondil_guard_{i}": lambda a=a, k=k: worn("secondil_guard", person(*a, "cream", "slate", "slate", clothes="tunic", hand="guard_spear", eyes_="stern", brows="stern", **k)) for i, (a, k) in enumerate(((("fair", "brown"), dict(eyes=BROWN)), (("tan", "black"), dict(eyes=GREY)), (("brown", "black"), dict(eyes=BROWN, scar=True))), 1)},
     "merchant_1": lambda: person("tan", "black", "purple", "cream", "slate", BROWN, parts=[*hair("short", None), *broad_hat(), *beard()], clothes="coat", mouth="none", hand="merchant_purse"),
     "merchant_2": lambda: person("fair", "plum", "red", "mustard", "brown", VIOLET, True, parts=[*hair("bun", "swept")], clothes="coat", eyes_="round", lashes=True, mouth="smile", hand="merchant_purse"),
     "adventurer_1": lambda: person("fair", "blond", "red", "cream", "slate", BLUE, parts=[*hair("short", "messy"), *band_()], clothes="gear", hand="minecraft:iron_sword", mouth="smile"),

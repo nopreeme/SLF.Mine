@@ -31,7 +31,7 @@ class Scene:
         """A Minecraft-style cuboid. tex+uvbox (u, v, w, h, d) texture it; or colours: face -> flat colour."""
         x0, y0, z0 = lo; x1, y1, z1 = hi
         if tex is not None:
-            u, v, w, h, d = uvbox
+            u, v, w, h, d = (q * tex.width // 64 for q in uvbox)      # finer textures are a multiple of 64x32
             reg = {"top": (u + d, v, w, d), "bottom": (u + d + w, v, w, d), "right": (u, v + d, d, h), "front": (u + d, v + d, w, h),
                    "left": (u + d + w, v + d, d, h), "back": (u + 2 * d + w, v + d, w, h)}
             if mirror: reg["right"], reg["left"] = reg["left"], reg["right"]
@@ -114,10 +114,11 @@ def armour(s, name, pieces=("head", "chest", "legs", "feet")):
 
 def head_model(s, m):
     """An item model on the head: 16 model units = 10 px, centred on the head; north is the face (the model is turned
-    half round, so its north side faces where the player looks)."""
+    half round, so its north side faces where the player looks). Its "head" display can make it bigger and turn it round."""
     tex = Image.open(os.path.join(RP, "textures", m["textures"]["0"].split(":")[1] + ".png")).convert("RGBA")
     k = tex.width / 16
-    def P(x, y, z): return (-(x - 8) * 0.625, 28 + (y - 8) * 0.625, -(z - 8) * 0.625)   # turned to face the viewer
+    show = m.get("display", {}).get("head", {}); s1 = 0.625 * show.get("scale", [1])[0]; f1 = -s1 if show.get("rotation", [0, 0, 0])[1] % 360 == 180 else s1
+    def P(x, y, z): return (-(x - 8) * f1, 28 + (y - 8) * s1, -(z - 8) * f1)   # turned to face the viewer
     for e in m["elements"]:
         (x0, y0, z0), (x1, y1, z1) = e["from"], e["to"]
         # Minecraft face orientation, seen from outside: (top-left corner, u direction end, v direction end)

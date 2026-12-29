@@ -169,7 +169,9 @@ def showcase() -> None:
 
 
 ARMOUR_SETS = {"splitblade": {"head": "mask_splitblade", "chest": "chest_splitblade", "legs": "pants_splitblade",
-                              "feet": "boots_splitblade"}}   # worn armour sets (tools/gen_armor.py): slot -> give function
+                              "feet": "boots_splitblade"},
+               "secondil_guard": {"head": "mask_secondil_guard", "chest": "chest_secondil_guard", "legs": "pants_secondil_guard",
+                                  "feet": "boots_secondil_guard"}}   # worn armour sets (tools/gen_armor.py): slot -> give function
 
 
 def _give_spec(name: str) -> str:

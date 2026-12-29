@@ -41,6 +41,8 @@ FOLK = {
     "adventurer": ("Adventurer", "green", ["Dodge first, hit second. Took me forty tries to learn that.", "Watch its shoulders, not its weapon. That's when you move.", "I met a black wolf by moonlight. I still have the marks.", "There's a digger in the mud that swallows people whole. Ask me how I know.",
                                           "Level up before you head for Secondil. Trust me.", "I heard of a hunter who fights in nothing but a bird mask. Nobody's that good."]),
     "child": ("Child", "yellow", ["Are you a real pioneer? Can I hold the sword? Pleeease?", "I'm going to fight a dragon when I'm big. Or bake bread.", "I saw a bunny with a KNIFE!", "Tag! You're it!", "The Guard Captain smiled once. I saw it."]),
+    "secondil_guard": ("Secondil Guard", "aqua", ["Welcome to Secondil. Mind the stairs, there are a lot of them.", "The helmet is heavy. The hat before it was worse.", "If you want plate like mine, ask Garren. Ask nicely.",
+                                                 "West gate for the marsh, east gate for the forest. Pick the dry one.", "All quiet. I polish this every morning, you know."]),
 }
 for _k, (_n, _c, _) in FOLK.items(): PEOPLE[_k] = (_n, _c, [l for l in npc_looks.FOLK if l.rsplit("_", 1)[0] == _k])
 
@@ -78,6 +80,9 @@ def nbt(who, name, colour, lname, look):
     if "head" in look: eq.append(f"head:{item(f'slf:npc/{lname}_head')}")
     if "outfit" in look:
         for slot in ("chest", "feet"): eq.append(f"{slot}:{item('slf:nothing', f',{chr(34)}minecraft:equippable{chr(34)}:{{slot:{chr(34)}{slot}{chr(34)},asset_id:{chr(34)}slf:npc_{lname}{chr(34)}}}')}")
+    if "armour" in look:                                       # a set of tools/gen_armor.py: its 3D helmet, then the worn textures
+        worn = look["armour"]; eq.append(f"head:{item(f'slf:{worn}_mask_3d')}")
+        for slot in ("chest", "legs", "feet"): eq.append(f"{slot}:{item('slf:nothing', f',{chr(34)}minecraft:equippable{chr(34)}:{{slot:{chr(34)}{slot}{chr(34)},asset_id:{chr(34)}slf:{worn}{chr(34)}}}')}")
     hand = look.get("hand")
     if hand: eq.append("mainhand:" + (f'{{id:"{hand}",count:1}}' if hand.startswith("minecraft:") else item(f"slf:npc/{hand}")))
     model = ',model:"slim"' if look.get("model") == "slim" else ""; size = f',attributes:[{{id:"minecraft:scale",base:{look["scale"]}d}}]' if "scale" in look else ""

@@ -686,7 +686,7 @@ protects better. A whole set of plain iron gives 15 armour; the Guardian's Great
 
 | Rarity | Armour |
 |---|---|
-| **Common** | Starting leather and chainmail, Beginner Leather Chestplate, Basic Armor Piece, Garren's Basic Iron |
+| **Common** | Starting leather and chainmail, Beginner Leather Chestplate, Basic Armor Piece, Garren's Basic Iron, Secondil Guard set |
 | **Uncommon** | Splitblade set (13 armour), Guard Issue Cloak, Red Hood |
 | **Rare** | Battlehorn Helm "4A" (+2 health), Guardian's Great set, Garren's Plated Vambraces |
 | **Epic** | Lacedaemon Helm and Girdle (+6 health) |
@@ -718,7 +718,7 @@ facing you:
 |---|---|
 | Firstia | `elder`, `alchemist`, `guard_captain`, `farmer` |
 | Secondil | `marrow`, `lysa`, `halvor`, `borric`, `bartender`, `garren`, `forgemaster` |
-| Any town (no quest, a few words when clicked, several looks each) | `townsman`, `townswoman`, `town_guard`, `merchant`, `adventurer`, `child` |
+| Any town (no quest, a few words when clicked, several looks each) | `townsman`, `townswoman`, `town_guard`, `secondil_guard`, `merchant`, `adventurer`, `child` |
 | Thirdrema (no quest) | `thirdrema_guard` (two looks, after the anime; stands to attention, so it doesn't turn to you) |
 | Rabituza (no quest yet) | `emul`, `vysache` (seated, needs 3 blocks of room), `bilac` (the smith, swings her mallet), `rabbit` (four looks) |
 

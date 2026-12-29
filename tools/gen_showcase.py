@@ -38,7 +38,7 @@ HALF = 24                    # the plaza is (2*HALF+1) blocks square
 WING = 37                    # the armour wing goes on from the east edge to this x
 HEIGHT = 15                  # air cleared above the floor
 ITEM_COLS, ITEM_STEP = 16, 3
-ITEM_ROWS_Z = tuple(-23 + round(1.95 * i, 2) for i in range(10))
+ITEM_ROWS_Z = tuple(round(-23 + 1.95 * i, 2) for i in range(10))
 
 # SLF's own monsters: (label, spawn function, level for #spawn_lv or None for its usual range)
 SLF_MOBS = [("Goblin", "goblin", None), ("Redcap Goblin", "red_hat_goblin", None), ("Orc", "orc", None),
@@ -53,7 +53,7 @@ BOSSES = [("Ravenous Snake", "boss_ravenous_snake"), ("Mud Digger", "boss_mud_di
 
 # Armour stands: title, and how the names of its pieces begin. A new set needs a line here (the generator stops without it).
 SLOTS = {"helmet": "head", "chestplate": "chest", "leggings": "legs", "boots": "feet"}
-SETS = [("Leather", ("Leather ",)), ("Beginner Leather", ("Beginner Leather",)), ("Chainmail", ("Chainmail",)), ("Basic Armor Piece", ("Basic Armor",)), ("Basic Iron", ("Basic Iron",)), ("Guard Issue", ("Guard Issue",)), ("Battlehorn", ("Battlehorn",)), ("Lacedaemon", ("Lacedaemon",)), ("Guardian", ("Guardian",)), ("Splitblade", ("Splitblade",)), ("Red Hood", ("Red Hood",))]
+SETS = [("Leather", ("Leather ",)), ("Beginner Leather", ("Beginner Leather",)), ("Chainmail", ("Chainmail",)), ("Basic Armor Piece", ("Basic Armor",)), ("Basic Iron", ("Basic Iron",)), ("Guard Issue", ("Guard Issue",)), ("Secondil Guard", ("Secondil Guard",)), ("Battlehorn", ("Battlehorn",)), ("Lacedaemon", ("Lacedaemon",)), ("Guardian", ("Guardian",)), ("Splitblade", ("Splitblade",)), ("Red Hood", ("Red Hood",))]
 STAND_X, STAND_Z = (31, 35), tuple(range(-20, 21, 4))           # rows from front to back, places in a row
 
 
