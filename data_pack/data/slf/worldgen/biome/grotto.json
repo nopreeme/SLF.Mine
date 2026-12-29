@@ -35,8 +35,8 @@
    }
   }
  },
- "spawners": {},
- "spawn_costs": {},
+ "spawners": {"monster": [{"type": "minecraft:hoglin", "weight": 60, "minCount": 1, "maxCount": 1}]},
+ "spawn_costs": {"minecraft:hoglin": {"charge": 1.0, "energy_budget": 0.1}},
  "carvers": [],
  "features": []
 }
