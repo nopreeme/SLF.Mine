@@ -207,7 +207,7 @@ class TestBars(unittest.TestCase):
 
     def values(self, **kw):
         v = dict(BIG, **{"slf.notice_v": 9, "slf.q.orcs": 1, "slf.q.goblins": 1, "slf.q.watch_t": 1})
-        v.update({"slf.ui.hp": 20, "slf.ui.hp_max": 20, "slf.ui.abs": 0, "slf.ui.food": 20})
+        v.update({"slf.ui.hp": 20, "slf.ui.hp_max": 20, "slf.ui.abs": 0, "slf.stm": 100, "slf.stm_max": 100})
         v.update(kw)
         return v
 
@@ -224,9 +224,9 @@ class TestBars(unittest.TestCase):
                 self.assertEqual(covered, set(range(k)), f"{tint} {k}: fill is not {k} px without gaps")
 
     def test_bars_never_change_the_line(self):
-        cases = [self.values(), self.values(**{"slf.ui.hp": 0, "slf.ui.food": 0}),
-                 self.values(**{"slf.ui.hp": 7, "slf.ui.hp_max": 60, "slf.ui.abs": 16, "slf.ui.food": 6}),
-                 self.values(**{"slf.ui.hp": 120, "slf.ui.hp_max": 120, "slf.ui.food": 13}),
+        cases = [self.values(), self.values(**{"slf.ui.hp": 0, "slf.stm": 0}),
+                 self.values(**{"slf.ui.hp": 7, "slf.ui.hp_max": 60, "slf.ui.abs": 16, "slf.stm": 6}),
+                 self.values(**{"slf.ui.hp": 120, "slf.ui.hp_max": 120, "slf.stm": 145, "slf.stm_max": 200}),
                  self.values(**{"slf.ui.armor": 20, "slf.mana": 0, "slf.mana_max": 0}),
                  self.values(**{"slf.ui.armor": 7, "slf.mana": 3, "slf.mana_max": 9999})]
         for v in cases:

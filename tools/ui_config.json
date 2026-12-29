@@ -51,6 +51,8 @@
       "goblins": {"_about": "Goblin kills for the Guard Captain", "icon": "sword", "color": "#FFD648", "parts": ["Goblins ", {"score": "slf.q.goblins"}, "/5"], "reserve": "Goblins 9/5"},
       "cows": {"_about": "Cows brought home (The Missing Herd)", "icon": "points", "color": "#FFD648", "parts": ["Cows home ", {"score": "slf.notice_v"}, "/3"], "reserve": "Cows home 9/3"},
       "watch": {"_about": "The Night Watch timer", "icon": "clock", "color": "#7FE8FF", "parts": ["On watch ", {"score": "slf.q.watch_t"}, "/45 s"], "reserve": "On watch 45/45 s"},
+      "winded": {"_about": "No stamina left, or too little to dash", "icon": "none", "color": "#FF8A5A", "parts": ["Out of breath"], "reserve": "Out of breath"},
+      "fed": {"_about": "After a proper meal", "icon": "none", "color": "#B4F06A", "parts": ["Well fed: stamina returns faster"], "reserve": "Well fed: stamina returns faster"},
       "resting": {"_about": "Recovering in an inn (town/inn)", "icon": "none", "color": "#8CF0A0", "parts": ["Resting at the inn"], "reserve": "Resting at the inn"},
       "watch_away": {"_about": "Too far from Guard Halvor", "icon": "clock", "color": "#7FE8FF", "parts": ["Stay near Guard Halvor"], "reserve": "Stay near Guard Halvor"},
       "fist_red": {"_about": "Spirit Fist called: Red", "icon": "none", "color": "#FF7A3C", "parts": ["Red Impact"], "reserve": "Red Impact"},
@@ -92,7 +94,7 @@
   },
 
   "bars": {
-    "_about": "HP, STM and MP bars in place of the hearts, hunger and armor icons (the vanilla ones are made invisible). x: from the screen centre (the hearts row starts at -91, the hunger row at +10); y: px below the action bar's text (hearts row 33, armor row 23). STM is the hunger level: below 'sprint_below' you can't sprint. The armor value shows at x_armor, just right of STM, when you wear armor.",
+    "_about": "HP, STM and MP bars in place of the hearts, hunger and armor icons (the vanilla ones are made invisible). x: from the screen centre (the hearts row starts at -91, the hunger row at +10); y: px below the action bar's text (hearts row 33, armor row 23). STM is stamina (slf:stamina/*): once it is empty you can't sprint until 'again_at' percent are back (the mark on the bar); it is green after a meal. The armor value shows at x_armor, just right of STM, when you wear armor.",
     "enabled": true,
     "width": 81,
     "x_hp": -91,
@@ -105,7 +107,7 @@
     "edge": "#5ADCFF",
     "label_color": "#E6F4FF",
     "hp": {"label": "HP", "colors": {"hp": "#FF4678", "poisoned": "#78CD3C", "withered": "#6A5A78", "frozen": "#8CD7FF", "absorbing": "#FFCD46"}},
-    "stm": {"label": "STM", "colors": {"stm": "#FFC83C", "stm_low": "#FF6A3A", "stm_hunger": "#9CC83C"}, "sprint_below": 6},
+    "stm": {"label": "STM", "colors": {"stm": "#FFC83C", "stm_low": "#FF6A3A", "stm_fed": "#9CDC3C"}, "again_at": 25},
     "mp": {"label": "MP", "colors": {"mp": "#4C9BFF"}}
   },
 
@@ -214,7 +216,6 @@
       "nausea": {"name": "Nausea", "effect": "minecraft:nausea", "color": "#7CC86A", "text": "Your view sways and warps."},
       "weakness": {"name": "Weakness", "effect": "minecraft:weakness", "color": "#A0A0B0", "text": "Your attacks deal less damage."},
       "slowness": {"name": "Slowness", "effect": "minecraft:slowness", "max_amplifier": 99, "color": "#7A9AC8", "text": "You move more slowly."},
-      "hunger": {"name": "Hunger", "effect": "minecraft:hunger", "color": "#A8B04A", "text": "Your STM drains much faster."},
       "mining_fatigue": {"name": "Mining Fatigue", "effect": "minecraft:mining_fatigue", "unless": ["paralysis"], "color": "#C08A5A", "text": "You mine and swing much more slowly."}
     }
   },

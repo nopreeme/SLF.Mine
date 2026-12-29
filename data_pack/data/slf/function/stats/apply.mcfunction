@@ -9,15 +9,12 @@ execute as @a if score @s slf.stat.agi matches 5..9 run effect give @s minecraft
 execute as @a if score @s slf.stat.agi matches 10..19 run effect give @s minecraft:speed 3 1 true
 execute as @a if score @s slf.stat.agi matches 20.. run effect give @s minecraft:speed 3 2 true
 
-# STM -> food comes back by itself: every 5 s at 5 STM, 3 s at 10, 2 s at 20. 10+ also gives Haste I
-scoreboard players add @a slf.stm_t 1
-execute as @a if score @s slf.stat.stm matches 5..9 if score @s slf.stm_t matches 5.. run function slf:stats/eat
-execute as @a if score @s slf.stat.stm matches 10..19 if score @s slf.stm_t matches 3.. run function slf:stats/eat
-execute as @a if score @s slf.stat.stm matches 20.. if score @s slf.stm_t matches 2.. run function slf:stats/eat
+# STM -> 5 more stamina a point (stamina/second). 10+ also gives Haste I
 execute as @a if score @s slf.stat.stm matches 10.. run effect give @s minecraft:haste 3 0 true
 
 # VIT -> a shield (absorption) of 4 / 8 / 12 / 16 health at 5 / 10 / 20 / 30, back 6 seconds after the last hit
 execute as @a run function slf:stats/shield
+execute as @a[gamemode=!creative,gamemode=!spectator] run function slf:stamina/second
 
 # STR -> +0.3 attack damage a point, up to +6 at 20
 execute as @a unless score @s slf.str_was = @s slf.stat.str run function slf:stats/apply_str

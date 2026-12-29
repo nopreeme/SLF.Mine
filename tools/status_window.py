@@ -29,7 +29,7 @@ STATS = {                                          # key: (short, name, what it 
     "agi": ("AGI", "Agility", "Speed I at 5, II at 10, III at 20"),
     "tec": ("TEC", "Technique", "-1% skill threshold per point (up to -50%)"),
     "lck": ("LUC", "Luck", "Luck 1/2/3/4 at 10/20/40/60; a LUC% chance to clench at 1 heart or less (always at 50+)"),
-    "stm": ("STM", "Stamina", "Food comes back by itself at 5, faster at 10 and 20; Haste I at 10"),
+    "stm": ("STM", "Stamina", "+5 stamina a point, for sprinting and dashing; Haste I at 10"),
 }
 GRID = (("hp", "mp"), ("stm", None), ("str", "agi"), ("dex", "tec"), ("vit", "lck"))      # as in the series, with its empty place
 STEPS = (1, 5)

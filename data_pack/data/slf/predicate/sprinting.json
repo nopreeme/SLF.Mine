@@ -2,8 +2,8 @@
   "condition": "minecraft:entity_properties",
   "entity": "this",
   "predicate": {
-    "effects": {
-      "minecraft:hunger": {}
+    "flags": {
+      "is_sprinting": true
     }
   }
 }

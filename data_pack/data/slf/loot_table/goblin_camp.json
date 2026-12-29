@@ -187,10 +187,23 @@
                         "color": "#AAAAAA"
                       },
                       {
-                        "text": "+5",
+                        "text": "+40",
                         "color": "#F0B464"
                       }
                     ]
+                  },
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "Effect:",
+                    "color": "#FFAA00",
+                    "italic": false
+                  },
+                  {
+                    "text": "4 health over 5 seconds.",
+                    "color": "#AAAAAA",
+                    "italic": false
                   },
                   {
                     "text": ""
@@ -453,7 +466,7 @@
                         "color": "#AAAAAA"
                       },
                       {
-                        "text": "+3",
+                        "text": "+40",
                         "color": "#F0B464"
                       }
                     ]
@@ -467,7 +480,7 @@
                     "italic": false
                   },
                   {
-                    "text": "Cook it: it fills you more.",
+                    "text": "Cook it to make a meal of it.",
                     "color": "#AAAAAA",
                     "italic": false
                   },

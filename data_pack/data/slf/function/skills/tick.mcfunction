@@ -6,6 +6,9 @@ execute as @a[scores={slf.deaths=1..}] run function slf:mask/on_death
 execute as @a[tag=!slf.recipes] run recipe give @s *
 tag @a[tag=!slf.recipes] add slf.recipes
 
+# --- Stamina: sprinting, dashing, getting it back; nobody gets hungry ---
+execute as @a[gamemode=!creative,gamemode=!spectator] at @s run function slf:stamina/tick
+
 # --- Menu trigger: /trigger slf.menu (works for players without OP) ---
 execute as @a[scores={slf.menu=1..}] run function slf:menu/dispatch
 scoreboard players enable @a slf.menu

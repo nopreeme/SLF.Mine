@@ -316,15 +316,13 @@ class Stats(Base):
         self.grant("swordsman")
         for k, v in dict(agi=5, str=10, vit=5, stm=10, dex=5, lck=10).items(): self.set(f"slf.stat.{k}", v)
         S.wait_cycle(); fx = S.effects()
-        self.assertEqual((fx.get("speed"), fx.get("strength"), fx.get("absorption"), fx.get("haste")), (0, 0, 0, 0))
-        # saturation is an instant effect: it is only present for 3 ticks of every second, so poll for it
-        deadline = time.time() + 3; seen = False
-        while time.time() < deadline and not seen: seen = "saturation" in S.effects()
-        self.assertTrue(seen, "STM 5+ never applied saturation")
+        self.assertEqual((fx.get("speed"), fx.get("haste")), (0, 0)); self.assertAlmostEqual(S.attribute("attack_damage", "modifier value get slf:str"), 3.0, places=2)
+        self.assertTrue(self.wait_for(lambda: S.effects().get("absorption") == 0, 9), "VIT 5 never raised its shield")
         self.assertAlmostEqual(S.attribute("attack_speed", "modifier value get slf:dex_speed"), 0.4, places=2); self.assertEqual(S.attribute("luck"), 1.0)
         for k, v in dict(agi=20, str=20, vit=30, dex=20, lck=60).items(): self.set(f"slf.stat.{k}", v)
         S.cmd(f"effect clear {S.player}"); S.wait_cycle(); fx = S.effects()
-        self.assertEqual((fx.get("speed"), fx.get("strength"), fx.get("absorption")), (2, 1, 3))
+        self.assertEqual(fx.get("speed"), 2); self.assertAlmostEqual(S.attribute("attack_damage", "modifier value get slf:str"), 6.0, places=2)
+        self.assertTrue(self.wait_for(lambda: S.effects().get("absorption") == 3, 9))
         self.assertAlmostEqual(S.attribute("attack_speed", "modifier value get slf:dex_speed"), 1.2, places=2); self.assertEqual(S.attribute("luck"), 4.0)
 
     def test_hp_raises_max_health(self):
@@ -339,6 +337,50 @@ class Stats(Base):
         self.assertEqual(S.score("slf.mana_max"), 80)
         mana = S.score("slf.mana"); self.assertTrue(4 <= mana <= 16, mana)   # 4 per second at MP 30
         self.set("slf.mana", 500); S.wait_cycle(); self.assertEqual(S.score("slf.mana"), 80)
+
+
+class Stamina(Base):
+    """Stamina instead of hunger: sprinting and dashing use it, rest and food bring it back, and nobody gets hungry."""
+    def setUp(self):
+        super().setUp(); self.grant("swordsman"); S.platform(); S.bot.sprint(False); S.bot.press(); S.cmd(f"gamemode survival {S.player}"); S.cmd(f"effect give {S.player} instant_health 1 10 true"); S.wait_cycle(); S.wait_cycle(); S.wait_cycle()
+
+    def tearDown(self): S.bot.sprint(False); S.bot.press(); S.cmd(f"gamemode creative {S.player}")
+    def food(self): return int(S.cmd(f"data get entity {S.player} foodLevel").rsplit(" ", 1)[1])
+
+    def test_nobody_gets_hungry(self):
+        self.assertIn(self.food(), (7, 8)); self.assertEqual((S.score("slf.stm"), S.score("slf.stm_max")), (100, 100))
+        S.cmd(f"effect give {S.player} hunger 3 200 true"); S.wait_ticks(80); self.assertTrue(self.wait_for(lambda: self.food() == 8, 3), self.food())
+        self.set("slf.stat.stm", 10); S.wait_cycle(); self.assertEqual(S.score("slf.stm_max"), 150)
+
+    def test_sprinting_uses_it_until_out_of_breath(self):
+        now = lambda: int(re.search(r"(\d+)", S.cmd("time query gametime"))[1]); t = now()
+        S.bot.sprint(True); S.wait_ticks(40); left = S.score("slf.stm"); t = now() - t; self.assertAlmostEqual(left, 100 - t / 4, delta=4)
+        self.set("slf.stm", 2); S.wait_ticks(12); self.assertTrue(("slf.winded" in S.tags())); self.assertTrue(self.wait_for(lambda: self.food() == 6, 3), "still able to sprint")
+        S.bot.sprint(False); S.wait_ticks(25); self.assertTrue(("slf.winded" in S.tags())); self.assertTrue(self.wait_for(lambda: not ("slf.winded" in S.tags()), 4)); S.wait_ticks(4); self.assertIn(self.food(), (7, 8))
+        self.assertTrue(self.wait_for(lambda: S.score("slf.stm") == 100, 6))
+
+    def test_a_dash(self):
+        S.bot.sprint(True); S.wait_ticks(4); self.set("slf.stm", 60); S.bot.press(sneak=True); S.wait_ticks(1); self.assertIn("slf:dash", S.cmd(f"data get entity {S.player} attributes")); S.wait_ticks(10)
+        self.assertTrue(30 <= S.score("slf.stm") <= 35, S.score("slf.stm")); self.assertNotIn("slf:dash", S.cmd(f"data get entity {S.player} attributes"))
+        S.wait_ticks(10); self.assertGreaterEqual(S.score("slf.stm"), 22)                         # held down: one dash only
+        S.bot.press(); S.wait_ticks(3); self.set("slf.stm", 20); S.bot.press(sneak=True); S.wait_ticks(3); self.assertGreaterEqual(S.score("slf.stm"), 17)     # too little left
+
+    def test_food_is_a_boost(self):
+        for kind, item, fed, amount in (("snack", "bread", False, 40), ("meal", "cooked_beef", True, 40)):
+            with self.subTest(kind):
+                self.set("slf.fed", 0); self.set("slf.stm_w", 200); self.set("slf.stm", 10); S.as_player(f"advancement grant @s only slf:stamina/{kind}"); S.wait_ticks(3)
+                self.assertEqual(S.score("slf.stm"), 10 + amount); self.assertEqual(S.effects().get("regeneration"), 1); self.assertEqual((S.score("slf.fed") or 0) > 170, fed); S.cmd(f"effect clear {S.player}")
+                self.assertIn("passed", S.cmd(f"execute if items entity {S.player} weapon.mainhand #slf:{kind}") if S.cmd(f"item replace entity {S.player} weapon.mainhand with {item}") else "")
+
+    def test_health_comes_back_out_of_a_fight(self):
+        S.cmd(f"damage {S.player} 12"); S.wait_cycle(); S.wait_cycle(); self.assertLess(S.score("slf.calm"), 5); self.assertNotIn("regeneration", S.effects())
+        self.assertTrue(self.wait_for(lambda: "regeneration" in S.effects(), 8))
+
+    def test_resting_at_an_inn(self):
+        hp = lambda: float(S.cmd(f"data get entity {S.player} Health").rsplit(" ", 1)[1].rstrip("f"))
+        S.as_player("function slf:town/inn/set"); self.addCleanup(S.cmd, "kill @e[type=marker,tag=slf.inn]")
+        S.cmd(f"damage {S.player} 17"); S.wait_cycle(); S.wait_cycle(); low = hp(); self.assertLess(low, 6)
+        self.assertTrue(self.wait_for(lambda: hp() >= 20, 16), hp()); self.assertEqual(S.score("slf.mana"), S.score("slf.mana_max"))
 
 
 class Leveling(Base):

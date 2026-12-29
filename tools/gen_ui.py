@@ -25,7 +25,7 @@ pill started, so every pill sits at a fixed place and the line is always the sam
 
 How the bars work: they are part of the same action-bar text, drawn with fonts whose glyphs sit 33 px lower (in the
 hearts row) and which move the cursor back to where they started, so they never change the line's width. The fill
-for the current HP / hunger is looked up in a table (storage slf:ui fill) and copied into the line by a macro.
+for the current HP / stamina is looked up in a table (storage slf:ui fill) and copied into the line by a macro.
 
 Needs Pillow. The art code lives in tools/ui/ (vendored from MCGUI Maker).
 """
@@ -303,7 +303,7 @@ def hud_function(cfg: dict) -> str:
     lines = [HEADER,
              "# The action bar: status line, notices and the HP / STM bars. Runs as every player once per second "
              "(slf:ui/second)",
-             "# and whenever their health or hunger changes (slf:ui/tick).",
+             "# and whenever their health or stamina changes (slf:ui/tick).",
              "# Every live score is printed twice (slf:hud, then slf:hud_back) so the pills never move.",
              "# The talk box (tools/gen_dialogs.py) is drawn in the same place: it has it while somebody talks.",
              "execute if score @s slf.talk matches 1.. run return 0"]
@@ -403,7 +403,7 @@ class Bars:
                     BG_STM: bar_art.background(self.width, self.stm_tints["stm"], self.edge),
                     BG_MP: bar_art.background(self.width, self.mp_tints["mp"], self.edge)}
         self.bg_adv = glyph_advance(self.bgs[BG_HP])
-        self.sprint_x = round(self.inner * b["stm"]["sprint_below"] / 20)
+        self.sprint_x = round(self.inner * b["stm"]["again_at"] / 100)
         self.shield = status_icons.armor(styles.PRESETS[cfg["gui"]["style"]])["armor_full"]
         self.shield_adv = glyph_advance(self.shield)
 
@@ -463,7 +463,7 @@ class Bars:
         return {"text": "", "extra": [
             self._bar(BAR_ID, BG_HP, 2, b["hp"]["label"], [sc("slf.ui.hp"), "/", sc("slf.ui.hp_max")], []),
             {"text": shifts.shift(step), "font": BAR_ID},
-            self._bar(BAR_ID, BG_STM, 1, b["stm"]["label"], [sc("slf.ui.food"), "/20"], tick),
+            self._bar(BAR_ID, BG_STM, 1, b["stm"]["label"], [sc("slf.stm"), "/", sc("slf.stm_max")], tick),
             {"text": shifts.shift(-step), "font": BAR_ID},
             self._bar(BAR_TOP_ID, BG_MP, 1, b["mp"]["label"], [sc("slf.mana"), "/", sc("slf.mana_max")], []),
             self._armor()]}
@@ -527,24 +527,23 @@ def bar_files(cfg: dict) -> dict[Path, bytes]:
     inner = bars.inner
     pred = lambda effect: json_bytes({"condition": "minecraft:entity_properties", "entity": "this",  # noqa: E731
                                       "predicate": {"effects": {f"minecraft:{effect}": {}}}})
-    for effect in ("poison", "wither", "hunger"):
+    for effect in ("poison", "wither"):
         out[UI_PRED / f"{effect}.json"] = pred(effect)
     out[UI_FN / "check.mcfunction"] = _fn([
         "execute unless score @s slf.ui.hp_drawn = @s slf.ui.hp run return run function slf:player/hud",
-        "execute unless score @s slf.ui.food_drawn = @s slf.ui.food run return run function slf:player/hud",
+        "execute unless score @s slf.ui.stm_drawn = @s slf.stm run return run function slf:player/hud",
         "execute unless score @s slf.ui.mp_drawn = @s slf.mana run return run function slf:player/hud",
         "execute unless score @s slf.ui.armor_drawn = @s slf.ui.armor run return run function slf:player/hud"])
     tint_hp = [f'data modify storage slf:hud a.hpt set value "hp"']
     tint_hp += ['execute if score @s slf.ui.frozen matches 140.. run data modify storage slf:hud a.hpt set value "frozen"',
                 'execute if predicate slf:ui/wither run data modify storage slf:hud a.hpt set value "withered"',
                 'execute if predicate slf:ui/poison run data modify storage slf:hud a.hpt set value "poisoned"']
-    low = b["stm"]["sprint_below"]
     out[UI_FN / "bars.mcfunction"] = _fn([
         "# Builds this player's HP, STM and MP bars and armor value into storage slf:hud bars (used by slf:player/hud).",
-        "# Fill lengths: HP * track / max HP, (HP + absorption) * track / max HP, hunger * track / 20,",
+        "# Fill lengths: HP * track / max HP, (HP + absorption) * track / max HP, stamina * track / max stamina,",
         "# mana * track / max mana.",
         "scoreboard players operation @s slf.ui.hp_drawn = @s slf.ui.hp",
-        "scoreboard players operation @s slf.ui.food_drawn = @s slf.ui.food",
+        "scoreboard players operation @s slf.ui.stm_drawn = @s slf.stm",
         "scoreboard players operation @s slf.ui.mp_drawn = @s slf.mana",
         "scoreboard players operation @s slf.ui.armor_drawn = @s slf.ui.armor",
         "execute unless entity @s[gamemode=!creative,gamemode=!spectator] run return run data modify storage slf:hud "
@@ -552,7 +551,6 @@ def bar_files(cfg: dict) -> dict[Path, bytes]:
         "execute store result score @s slf.ui.hp_max run attribute @s minecraft:max_health get",
         "execute if score @s slf.ui.hp_max matches ..0 run scoreboard players set @s slf.ui.hp_max 1",
         f"scoreboard players set #track slf.tmp {inner}",
-        "scoreboard players set #20 slf.tmp 20",
         "scoreboard players set #hp slf.tmp 0",
         "scoreboard players operation #hp slf.tmp = @s slf.ui.hp",
         "scoreboard players operation #tot slf.tmp = #hp slf.tmp",
@@ -562,9 +560,9 @@ def bar_files(cfg: dict) -> dict[Path, bytes]:
         "scoreboard players operation #tot slf.tmp *= #track slf.tmp",
         "scoreboard players operation #tot slf.tmp /= @s slf.ui.hp_max",
         "scoreboard players set #stm slf.tmp 0",
-        "scoreboard players operation #stm slf.tmp = @s slf.ui.food",
+        "execute if score @s slf.stm_max matches 1.. run scoreboard players operation #stm slf.tmp = @s slf.stm",
         "scoreboard players operation #stm slf.tmp *= #track slf.tmp",
-        "scoreboard players operation #stm slf.tmp /= #20 slf.tmp",
+        "execute if score @s slf.stm_max matches 1.. run scoreboard players operation #stm slf.tmp /= @s slf.stm_max",
         "execute if score #hp slf.tmp matches ..-1 run scoreboard players set #hp slf.tmp 0",
         "execute if score #stm slf.tmp matches ..-1 run scoreboard players set #stm slf.tmp 0",
         f"execute if score #hp slf.tmp matches {inner + 1}.. run scoreboard players set #hp slf.tmp {inner}",
@@ -581,11 +579,11 @@ def bar_files(cfg: dict) -> dict[Path, bytes]:
         "execute store result storage slf:hud a.tot int 1 run scoreboard players get #tot slf.tmp",
         "execute store result storage slf:hud a.stm int 1 run scoreboard players get #stm slf.tmp",
         "execute store result storage slf:hud a.mp int 1 run scoreboard players get #mp slf.tmp",
-        "# Colors like the vanilla hearts: frozen, withered, poisoned; hunger is low (can't sprint) or under Hunger.",
+        "# Colors like the vanilla hearts: frozen, withered, poisoned; stamina after a meal, or winded (can't sprint).",
         *tint_hp,
         'data modify storage slf:hud a.stmt set value "stm"',
-        f'execute if score @s slf.ui.food matches ..{low} run data modify storage slf:hud a.stmt set value "stm_low"',
-        'execute if predicate slf:ui/hunger run data modify storage slf:hud a.stmt set value "stm_hunger"',
+        'execute if score @s slf.fed matches 1.. run data modify storage slf:hud a.stmt set value "stm_fed"',
+        'execute if entity @s[tag=slf.winded] run data modify storage slf:hud a.stmt set value "stm_low"',
         "data modify storage slf:hud bars set from storage slf:ui bars",
         "function slf:ui/bars_fill with storage slf:hud a",
         "# No class yet (no mana pool): no MP bar. No armor: no shield.",
@@ -611,7 +609,7 @@ def bar_files(cfg: dict) -> dict[Path, bytes]:
 def tick_function(cfg: dict) -> bytes:
     lines = []
     if cfg["bars"]["enabled"]:
-        lines += ["# Redraw the action bar of anyone whose health, hunger, mana or armor just changed.",
+        lines += ["# Redraw the action bar of anyone whose health, stamina, mana or armor just changed.",
                   "execute as @a[scores={slf.ui.hp=0..}] run function slf:ui/check",
         "# The talk box: keys and redrawing, for whoever is in a talk.",
         "execute as @a[scores={slf.talk=1..}] at @s run function slf:talk/tick"]
@@ -1694,7 +1692,7 @@ def load_function(cfg: dict) -> bytes:
                   "scoreboard objectives add slf.ui.abs dummy",
                   "scoreboard objectives add slf.ui.frozen dummy",
                   "scoreboard objectives add slf.ui.hp_drawn dummy",
-                  "scoreboard objectives add slf.ui.food_drawn dummy",
+                  "scoreboard objectives add slf.ui.stm_drawn dummy",
                   f"data modify storage slf:ui fill set value {_snbt(bars.table())}",
                   f"data modify storage slf:ui bars set value {_snbt(bars.template())}"]
     return _fn(lines)
@@ -1783,9 +1781,9 @@ def bars_component(cfg: dict, values: dict[str, int], hpt: str = "hp", stmt: str
     inner, mx = bars.inner, max(1, values["slf.ui.hp_max"])
     hp = min(inner, max(0, values["slf.ui.hp"] * inner // mx))
     tot = min(inner, max(hp, (values["slf.ui.hp"] + max(0, values.get("slf.ui.abs", 0))) * inner // mx))
-    stm = min(inner, max(0, values["slf.ui.food"] * inner // 20))
+    stm = min(inner, max(0, values["slf.stm"] * inner // values["slf.stm_max"]))
     if not stmt:
-        stmt = "stm_low" if values["slf.ui.food"] <= cfg["bars"]["stm"]["sprint_below"] else "stm"
+        stmt = "stm_low" if values["slf.stm"] * 100 < cfg["bars"]["stm"]["again_at"] * values["slf.stm_max"] else "stm"
     comp = json.loads(json.dumps(bars.template()))
     comp["extra"][0]["extra"][1]["text"] = bars.fill("absorbing", tot)
     comp["extra"][0]["extra"][2]["text"] = bars.fill(hpt, hp)
@@ -1857,10 +1855,10 @@ def preview(cfg: dict, values: dict[str, int], path: str) -> None:
         rows.append(render_action_bar(cfg, show, values, table=table))
     if cfg["bars"]["enabled"]:
         normal = states(cfg)[-1][1]
-        for extra, hpt, stmt in (({"slf.ui.hp": 12, "slf.ui.food": 5}, "poisoned", ""),
+        for extra, hpt, stmt in (({"slf.ui.hp": 12, "slf.stm": 20}, "poisoned", ""),
                                  ({"slf.ui.hp": 60, "slf.ui.hp_max": 60, "slf.ui.abs": 8}, "hp", ""),
-                                 ({"slf.ui.hp": 3, "slf.ui.food": 14}, "withered", "stm_hunger"),
-                                 ({"slf.ui.hp": 18, "slf.ui.food": 20}, "frozen", "")):
+                                 ({"slf.ui.hp": 3, "slf.stm": 70}, "withered", "stm_fed"),
+                                 ({"slf.ui.hp": 18, "slf.stm": 100}, "frozen", "")):
             rows.append(render_action_bar(cfg, normal, {**values, **extra}, hpt, stmt, table))
     rows = [r.resize((r.width * 2, r.height * 2), Image.NEAREST) for r in rows]
     if cfg["areas"]["enabled"]:
@@ -1947,7 +1945,7 @@ def render_panel(cfg: dict, name: str, hp: int, max_hp: int, tier: str = "hostil
 SAMPLE = {"slf.level": 27, "slf.exp": 1840, "slf.exp_next": 2400, "slf.mana": 64, "slf.mana_max": 120,
           "slf.sp": 350, "slf.threshold": 2000, "slf.sp_points": 5, "slf.mahni": 9000, "slf.notice_v": 30,
           "slf.q.orcs": 1, "slf.q.goblins": 3, "slf.q.watch_t": 12, "slf.ui.hp": 34, "slf.ui.hp_max": 40,
-          "slf.ui.abs": 0, "slf.ui.food": 17, "slf.ui.armor": 12}
+          "slf.ui.abs": 0, "slf.stm": 85, "slf.stm_max": 100, "slf.ui.armor": 12}
 
 
 # ---------------------------------------------------------------------------

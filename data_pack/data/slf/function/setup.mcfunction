@@ -214,11 +214,16 @@ scoreboard objectives add slf.q.herbs dummy
 scoreboard objectives add slf.inn_calm dummy
 # STR as damage (stats/apply_str), the bites of STM, the shield of VIT (stats/shield)
 scoreboard objectives add slf.str_was dummy
-scoreboard objectives add slf.stm_t dummy
+scoreboard objectives add slf.stm dummy
+scoreboard objectives add slf.stm_max dummy
+scoreboard objectives add slf.stm_w dummy
+scoreboard objectives add slf.stm_f dummy
+scoreboard objectives add slf.dash dummy
+scoreboard objectives add slf.fed dummy
 scoreboard objectives add slf.shield dummy
 scoreboard objectives add slf.calm dummy
-scoreboard objectives add slf.hurt minecraft.custom:minecraft.damage_taken
-scoreboard objectives add slf.hurt_abs minecraft.custom:minecraft.damage_absorbed
+scoreboard objectives add slf.dmg_in minecraft.custom:minecraft.damage_taken
+scoreboard objectives add slf.dmg_abs minecraft.custom:minecraft.damage_absorbed
 
 tellraw @a[gamemode=creative] {"text":"[SLF] Shangri-La Frontier pack loaded.","color":"gold"}
 # An alpha world made before admin/own_monsters existed gets it now
