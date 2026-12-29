@@ -25,9 +25,12 @@ Minecraft Java **26.2**. You start in Firstia, and the alpha ends when you walk 
 
 ## The first minutes
 
-- Pick an **origin** in chat. *Average Joe* starts in Firstia: take this one for the alpha. *Wanderer* is the hard mode, and the towns turn you away at first.
+- You begin in a white room and pick an **origin** (sneak opens the window again if you closed it). *Average Joe* starts in Firstia: take this one for the alpha. *Wanderer* is the hard mode, and the towns turn you away at first.
 - Pick a **class**, then right-click the **Status Crystal** (slot 9) for your status, stat points, quests and map.
 - Every level gives 5 stat points. **Spend them**: STR to hit harder, HP to survive.
+- **Marks:** ! has a quest, ? is waiting for you. Gold is the main story, blue a side quest, purple a unique one, grey not done yet. The **compass** at the top leads to the quest you are on.
+- **Nobody gets hungry.** The gold bar is stamina, for sprinting. **Press sneak while sprinting to dash**: that is how you get out of rings. Food is a boost.
+- **Rest in an inn** to heal in a few seconds. Outside a fight health comes back slowly by itself.
 - Right-click people to talk. Jump goes on, sneak leaves; when somebody offers a quest, click **[Accept]**.
 
 ## The road
@@ -44,15 +47,14 @@ Minecraft Java **26.2**. You start in Firstia, and the alpha ends when you walk 
 | 8 | Marsh's west edge | The **Mud Digger**. Stay out of the mud and leave the red ring before it is full |
 | 9 | Thirdrema | Walk through the gate: end of the alpha. Look around as long as you like |
 
-**Your level on the way:** at the normal pace the quests in Firstia bring you to about level 3 before the snake, and all quests and both bosses together to about level 7 in Thirdrema.
-Everything above that comes from fighting: a goblin gives its level + 2 EXP, and level 10 takes 12,850. The automatic player had 15 times the EXP, level 10 at the snake and 18 at the Mud Digger,
-so nobody has tried these fights at the levels you will have.
+**Your level on the way:** about 5 after the farmer, 8 after the Guard Captain, 10 at the snake, 14 when you leave Secondil, 18 at the Mud Digger, 20 in Thirdrema. That counts the quests, two goblin
+camps and a few dozen monsters on the way. If a fight is too hard, do the side quests (blue marks) or a camp first. Monsters are stronger the farther they are from a town.
 
 When you die you keep your levels and your items. Bosses come back 15 seconds later for anyone who still has to beat them.
 
 ## What is different in the alpha
 
-- **EXP is at its normal pace** (it counts once). An admin can speed a world up with `/function slf:admin/exp_rate {n:2}` or more.
+- **EXP is at its normal pace** (it counts once). The levels are balanced for that. An admin can still speed a world up with `/function slf:admin/exp_rate {n:2}` or more.
 - **Only our monsters.** No zombies, skeletons or creepers. The forest at night is full of goblins. Undo it with `/function slf:admin/own_monsters {on:0}`.
 
 ## Known gaps
@@ -60,4 +62,4 @@ When you die you keep your levels and your items. Bosses come back 15 seconds la
 - Thirdrema's other gates are shut, and the lands behind them don't exist yet.
 - The Vorpal Colosseum in Rabituza has no fights yet.
 - Skeletons and spiders are gone, so bones, arrows and string don't drop.
-- The quests and fights were played through by one automatic player, alone, as a swordsman; it jumped from place to place, and the way between them was checked separately, block by block. Other classes and groups weren't tested on the whole road, and nobody has judged yet whether it is fun: tell us.
+- The quests and fights were played through by one automatic player, at the normal pace of EXP, alone, as a swordsman who never dodges (he died to the snake four times); it jumped from place to place, and the way between them was checked separately, block by block. Other classes and groups weren't tested on the whole road, and nobody has judged yet whether it is fun: tell us.

@@ -208,7 +208,31 @@ scoreboard objectives add slf.hp_was dummy
 scoreboard objectives add slf.gold dummy
 scoreboard objectives add slf.gold_hp dummy
 scoreboard objectives add slf.moon dummy
+# Wild Herbs carried, for the quest tracker
+scoreboard objectives add slf.q.herbs dummy
+# The white room (start/*)
+scoreboard objectives add slf.start_t dummy
+scoreboard objectives add slf.start_x dummy
+scoreboard objectives add slf.start_y dummy
+scoreboard objectives add slf.start_z dummy
+# Resting at an inn: seconds since the last hit, from -5
+scoreboard objectives add slf.inn_calm dummy
+# STR as damage (stats/apply_str), the bites of STM, the shield of VIT (stats/shield)
+scoreboard objectives add slf.str_was dummy
+scoreboard objectives add slf.stm dummy
+scoreboard objectives add slf.stm_max dummy
+scoreboard objectives add slf.stm_w dummy
+scoreboard objectives add slf.stm_f dummy
+scoreboard objectives add slf.dash dummy
+scoreboard objectives add slf.fed dummy
+scoreboard objectives add slf.shield dummy
+scoreboard objectives add slf.calm dummy
+scoreboard objectives add slf.dmg_in minecraft.custom:minecraft.damage_taken
+scoreboard objectives add slf.dmg_abs minecraft.custom:minecraft.damage_absorbed
 
 tellraw @a[gamemode=creative] {"text":"[SLF] Shangri-La Frontier pack loaded.","color":"gold"}
 # An alpha world made before admin/own_monsters existed gets it now
 execute if score #alpha slf.exp_seen matches 1 unless score #own slf.mob_level matches -2147483648..2147483647 run scoreboard players set #own slf.mob_level 1
+# An alpha world made while EXP still counted 15 times goes back to the normal pace, once (an admin can still set admin/exp_rate afterwards)
+execute if score #alpha slf.exp_seen matches 1 unless score #pace slf.exp_seen matches 1 run scoreboard players set #exp_rate slf.exp_seen 1
+scoreboard players set #pace slf.exp_seen 1

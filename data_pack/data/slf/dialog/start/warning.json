@@ -1,0 +1,88 @@
+{
+ "type": "minecraft:multi_action",
+ "title": {
+  "text": "The Wanderer",
+  "color": "#BEF5FF"
+ },
+ "external_title": {
+  "text": "The Wanderer"
+ },
+ "body": [
+  {
+   "type": "minecraft:plain_message",
+   "width": 320,
+   "contents": [
+    "",
+    {
+     "text": "",
+     "font": "slf:window",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "minecraft:plain_message",
+   "width": 280,
+   "contents": [
+    "",
+    {
+     "text": "+ Luck: more critical hits and better drops\n",
+     "color": "#6BE585"
+    },
+    {
+     "text": "- Defence: every hit hurts more, for good\n\n",
+     "color": "#FF5A5A"
+    },
+    {
+     "text": "You start somewhere in the Rampant Forest. No town, no quests, no map. Firstia turns away strangers from the wilds.\n\n",
+     "color": "#C8D4E0"
+    },
+    {
+     "text": "The Dream Penalty\n",
+     "color": "#FF5A5A",
+     "bold": true
+    },
+    {
+     "text": "Die before you have slept at Secondil's inn, and you wake in Firstia. Your levels, items, Mahni and stats were only a dream.",
+     "color": "#C8D4E0"
+    }
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "label": {
+    "text": "I am a Wanderer",
+    "color": "#FF5A5A",
+    "bold": true
+   },
+   "tooltip": {
+    "text": "No going back"
+   },
+   "width": 135,
+   "action": {
+    "type": "minecraft:run_command",
+    "command": "trigger slf.origin set 3"
+   }
+  },
+  {
+   "label": {
+    "text": "Back",
+    "color": "#C8D4E0",
+    "bold": true
+   },
+   "tooltip": {
+    "text": "Choose again"
+   },
+   "width": 135,
+   "action": {
+    "type": "minecraft:run_command",
+    "command": "trigger slf.origin set 4"
+   }
+  }
+ ],
+ "columns": 2,
+ "can_close_with_escape": true,
+ "pause": false,
+ "after_action": "close"
+}

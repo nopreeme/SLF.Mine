@@ -12,5 +12,6 @@ tag @s add slf.skill.tanda_breathing
 function slf:give/wooden_sword
 function slf:give/leather_cap
 function slf:give/leather_tunic
+function slf:give/bread
 tellraw @s {"text":"You have become a Magician.","color":"light_purple","bold":true}
 function slf:class/select_cleanup

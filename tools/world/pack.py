@@ -28,7 +28,7 @@ def world(piece, out, keep=None):
             for x0, z0, x1, z1 in piece.boxes:                 # every chunk once, 256 at a time
                 for x, z in ((x, z) for x in range(x0, x1, 256) for z in range(z0, z1, 256)): q = f"{x} {z} {min(x + 255, x1 - 1)} {min(z + 255, z1 - 1)}"; S.cmd("forceload add " + q); wait(S, x, z, min(x + 255, x1 - 1), min(z + 255, z1 - 1)); S.cmd("forceload remove " + q)
             if piece.people or piece.marks or piece.displays: people(S, piece)
-            print(S.cmd(f"setworldspawn {sx} {y} {sz} 180 0")); hearts(S, piece.towns); told(S, piece.towns); finish(S)
+            print(S.cmd(f"setworldspawn {sx} {y} {sz} 180 0")); known(S, piece.towns); hearts(S, piece.towns); told(S, piece.towns); finish(S)
         save(w, out)
         if keep: shutil.rmtree(keep, ignore_errors=True); shutil.copytree(w, keep)
     finally: H.PROPERTIES = old; shutil.rmtree(w, ignore_errors=True)
@@ -57,6 +57,14 @@ def told(S, towns):
         for x, y, z in places.inns()[t]: near = "passed" in S.cmd(f"execute if loaded {x} {y} {z}"); S.cmd(f"forceload add {x} {z}"); wait(S, x, z, x, z); S.wait_ticks(5); S.cmd(f"execute positioned {x} {y} {z} run kill @e[type=minecraft:marker,tag=slf.inn,distance=..3]"); mark(x, y, z, "town/inn/set"); S.wait_ticks(5); print("inn:", t, S.cmd(f"execute positioned {x} {y} {z} if entity @e[type=minecraft:marker,tag=slf.inn,distance=..3]")); None if near else S.cmd(f"forceload remove {x} {z}")
 
 
+def known(S, towns):
+    """The compass (slf:guide) knows where everybody with a quest stands before a player has been there: every town is loaded once."""
+    for t in towns:
+        m = {"firstia": firstia, "secondil": secondil, "thirdrema": thirdrema, "rabituza": rabituza}[t]; X0, Z0, X1, Z1 = getattr(m, "HOMES", m.BOX)
+        for q in ((x, z, min(x + 255, X1), min(z + 255, Z1)) for x in range(X0, X1 + 1, 256) for z in range(Z0, Z1 + 1, 256)): S.cmd("forceload add " + " ".join(map(str, q))); wait(S, *q); S.wait_ticks(10); S.cmd("function slf:guide/seen"); S.cmd("forceload remove all")
+    print("compass:", *(n for n in ("elder", "guard_captain", "farmer", "alchemist", "garren", "marrow", "halvor", "emul", "secondil", "thirdrema") if "has" in S.cmd(f"scoreboard players get #{n} slf.gx")))
+
+
 def finish(S):
     S.wait_ticks(20); print(S.cmd("save-all flush")); bad = [l for l in S.read_log().splitlines() if re.search(r"^\[.*(ERROR|WARN)\]", l) and not re.search(r"offline|OFFLINE|SERVER IS|username|hackers|online-mode|moved too|keep up|Ambiguity|yggdrasil", l)]; print("server log:", *(bad[:12] or ["clean"]), sep="\n  ")
 
@@ -80,7 +88,7 @@ def repack(old, out):
                 if not n.endswith("/") and not n.startswith((f"{NAME}/datapacks/", f"{NAME}/resourcepacks/")): to.parent.mkdir(parents=True, exist_ok=True); to.write_bytes(z.read(n))
         d = w / "level.dat"; d.write_bytes(M.level(d.read_bytes(), "world", 0, NAME))
         with H.LiveServer({"SLF": M.ROOT / "data_pack"}, keep_world=True) as S:
-            S.cmd("defaultgamemode survival"); S.cmd("time set noon"); S.cmd("weather clear"); hearts(S, TOWNS); told(S, TOWNS); finish(S)
+            S.cmd("defaultgamemode survival"); S.cmd("time set noon"); S.cmd("weather clear"); known(S, TOWNS); hearts(S, TOWNS); told(S, TOWNS); finish(S)
         save(w, out)
     finally: shutil.rmtree(w, ignore_errors=True)
     print(f"gen_world: {out} ({Path(out).stat().st_size / 1e6:.1f} MB)")

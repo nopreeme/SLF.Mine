@@ -128,15 +128,15 @@ them. They're marked in the tables below.
 
 | | Item | Base | Stats | Description | Where it comes from | Give command |
 |---|---|---|---|---|---|---|
-|  | **Almiraj Meat** | rabbit | **Common** | Lean meat of a one-horned rabbit. / Cook it: it fills you more. | Drop: Almiraj (1-2)<br>Drop: goblin camp (always) | `/function slf:give/almiraj_meat` |
+|  | **Almiraj Meat** | rabbit | **Common** | Lean meat of a one-horned rabbit. / Cook it to make a meal of it. | Drop: Almiraj (1-2)<br>Drop: goblin camp (always) | `/function slf:give/almiraj_meat` |
 |  | **Antidote** \* | honey bottle | **Common** | Lysa makes them daily. / Cures poison. | Quest reward: Antidote Run<br>Shop: Lysa (florist), 15 Mahni | `/function slf:give/antidote` |
 |  | **Basic Health Potion** \* | potion | **Common**, potion: healing | Bitter, but it closes a wound. | Quest reward: A Pioneer's Awakening<br>Quest reward: Every Magician Needs a Book (Emul)<br>Shop: Lysa (florist), 20 Mahni<br>Drop: goblin camp (always) | `/function slf:give/health_potion` |
-|  | **Bread** | bread | **Common** | Plain and filling. | Starting gear: Priest<br>Drop: goblin camp (always) | `/function slf:give/bread` |
+|  | **Bread** | bread | **Common** | Plain and filling. / 4 health over 5 seconds. | Starting gear: Brawler<br>Starting gear: Fighter<br>Starting gear: Magician<br>Starting gear: Mercenary<br>Starting gear: Monk<br>Starting gear: Priest<br>Starting gear: Swordsman<br>Starting gear: Thief<br>Drop: goblin camp (always) | `/function slf:give/bread` |
 |  | **Fresh Milk Bundle** | milk bucket | **Common** | Thanks for bringing the herd home. / Takes away every effect, good or bad. | Quest reward: The Missing Herd | `/function slf:give/milk_bundle` |
-|  | **Secondil Stew** \* | mushroom stew | **Common** | What the inn serves every evening. | Quest reward: A Soft Bed at Last<br>Shop: the Bartender, 5 Mahni | `/function slf:give/stew` |
+|  | **Secondil Stew** \* | mushroom stew | **Common** | What the inn serves every evening. / 8 health over 10 seconds. / For 3 minutes stamina / returns twice as fast. | Quest reward: A Soft Bed at Last<br>Shop: the Bartender, 5 Mahni | `/function slf:give/stew` |
 |  | **Strong Ale** \* | potion | **Common**, potion: strength 60s, nausea 8s | The bartender's own barrel. / Strength for 1 minute. / The room spins for 8 seconds. | Quest reward: Bar Talk<br>Shop: the Bartender, 10 Mahni | `/function slf:give/strong_ale` |
 |  | **Fresh-Baked Bread** \* | bread | **Uncommon**, when eaten: instant health 5 | From home. / A full heal. | Quest reward: A Brother's Letter (Wanderer) | `/function slf:give/fresh_baked_bread` |
-|  | **Garren's Full Meal** \* | mushroom stew | **Uncommon**, when eaten: instant health 3, saturation 5 | Nobody goes hungry in Garren's shop. / Leaves you completely full. | Quest reward: Fellow Survivor (Wanderer) | `/function slf:give/garrens_full_meal` |
+|  | **Garren's Full Meal** \* | mushroom stew | **Uncommon**, when eaten: instant health 3, saturation 5 | Nobody goes hungry in Garren's shop. / For 3 minutes stamina / returns twice as fast. | Quest reward: Fellow Survivor (Wanderer) | `/function slf:give/garrens_full_meal` |
 |  | **Holy Water** | potion | **Uncommon**, potion:  | Blessed far away, bottled carefully. / The undead can't stand it. / For 3 minutes your blows are holy / and no curse reaches you. | Shop: Lysa (florist), 40 Mahni | `/function slf:give/holy_water` |
 
 ## Materials and trophies (42)

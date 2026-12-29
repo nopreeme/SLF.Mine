@@ -15,7 +15,7 @@ attribute @s minecraft:scale base set 0.8
 attribute @s minecraft:knockback_resistance base set 1
 attribute @s minecraft:follow_range base set 32
 attribute @s minecraft:movement_speed base set 0.3
-data modify storage slf:mob hp set value 150
+execute at @s run function slf:mob/boss/crowd {alone:240,each:130}
 data modify storage slf:mob atk set value 6
 data modify storage slf:mob lv set value 15
 data modify storage slf:mob name set value "Ravenous Snake"

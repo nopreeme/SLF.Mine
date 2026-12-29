@@ -10,5 +10,6 @@ tag @s add slf.skill.dual_impact
 tag @s add slf.skill.crash_upper
 tag @s add slf.skill.knuckle_rush
 function slf:give/armor_leather_full
+function slf:give/bread
 tellraw @s {"text":"You have become a Brawler.","color":"dark_red","bold":true}
 function slf:class/select_cleanup

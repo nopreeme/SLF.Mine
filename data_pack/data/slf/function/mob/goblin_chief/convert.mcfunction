@@ -13,14 +13,15 @@ attribute @s minecraft:scale base set 0.85
 attribute @s minecraft:movement_speed base set 0.24
 attribute @s minecraft:knockback_resistance base set 0.5
 attribute @s minecraft:spawn_reinforcements base set 0
-# Stats from level: health 25 + 2 x level (45-51), attack 2 + level/3 (5-6)
+# Stats from level: health 30 + 5 a level (80-95), attack 2 + 1/3 a level (5-6)
 scoreboard players operation #hp slf.tmp = @s slf.mob_level
-scoreboard players operation #hp slf.tmp += @s slf.mob_level
-scoreboard players add #hp slf.tmp 25
+scoreboard players set #k slf.tmp 5
+scoreboard players operation #hp slf.tmp *= #k slf.tmp
+scoreboard players add #hp slf.tmp 30
 execute store result storage slf:mob hp int 1 run scoreboard players get #hp slf.tmp
 scoreboard players operation #atk slf.tmp = @s slf.mob_level
-scoreboard players set #3 slf.tmp 3
-scoreboard players operation #atk slf.tmp /= #3 slf.tmp
+scoreboard players set #k slf.tmp 3
+scoreboard players operation #atk slf.tmp /= #k slf.tmp
 scoreboard players add #atk slf.tmp 2
 execute store result storage slf:mob atk int 1 run scoreboard players get #atk slf.tmp
 execute store result storage slf:mob lv int 1 run scoreboard players get @s slf.mob_level

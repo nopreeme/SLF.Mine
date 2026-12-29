@@ -12,5 +12,6 @@ tag @s add slf.skill.tanda_breathing
 tag @s add slf.skill.spirit_fist
 function slf:give/armor_leather_full
 function slf:fist/teach
+function slf:give/bread
 tellraw @s {"text":"You have become a Monk.","color":"dark_purple","bold":true}
 function slf:class/select_cleanup

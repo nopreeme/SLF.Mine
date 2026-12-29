@@ -1,5 +1,6 @@
 # As a camp's marker, at it, when a player comes near: a chief and four goblins.
 scoreboard players set @s slf.camp 1
+function slf:mob/by_distance {town:"firstia",lo:7,hi:12,near:220,step:130}
 execute positioned ~ ~ ~2 run function slf:mob/goblin_chief/spawn
 execute positioned ~2 ~ ~ run function slf:mob/camp/goblin
 execute positioned ~-2 ~ ~ run function slf:mob/camp/goblin
