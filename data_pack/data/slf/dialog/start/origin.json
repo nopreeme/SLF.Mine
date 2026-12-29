@@ -1,0 +1,85 @@
+{
+ "type": "minecraft:multi_action",
+ "title": {
+  "text": "Who were you?",
+  "color": "#BEF5FF"
+ },
+ "external_title": {
+  "text": "Who were you?"
+ },
+ "body": [
+  {
+   "type": "minecraft:plain_message",
+   "width": 320,
+   "contents": [
+    "",
+    {
+     "text": "",
+     "font": "slf:window",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "minecraft:plain_message",
+   "width": 280,
+   "contents": [
+    "",
+    {
+     "text": "Average Joe\n",
+     "color": "#6BE585",
+     "bold": true
+    },
+    {
+     "text": "You start in Firstia, a safe town with people who guide you.\nThe usual way to play.\n\n",
+     "color": "#C8D4E0"
+    },
+    {
+     "text": "Wanderer\n",
+     "color": "#FF5A5A",
+     "bold": true
+    },
+    {
+     "text": "Hard mode. You wake alone in the forest: no town, no quests.\nIf you die before you reach Secondil, it was all a dream.",
+     "color": "#C8D4E0"
+    }
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "label": {
+    "text": "Average Joe",
+    "color": "#6BE585",
+    "bold": true
+   },
+   "tooltip": {
+    "text": "Start in Firstia"
+   },
+   "width": 135,
+   "action": {
+    "type": "minecraft:run_command",
+    "command": "trigger slf.origin set 1"
+   }
+  },
+  {
+   "label": {
+    "text": "Wanderer",
+    "color": "#FF5A5A",
+    "bold": true
+   },
+   "tooltip": {
+    "text": "Read what it means first"
+   },
+   "width": 135,
+   "action": {
+    "type": "minecraft:run_command",
+    "command": "trigger slf.origin set 2"
+   }
+  }
+ ],
+ "columns": 2,
+ "can_close_with_escape": true,
+ "pause": false,
+ "after_action": "close"
+}

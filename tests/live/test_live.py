@@ -383,6 +383,71 @@ class Stamina(Base):
         self.assertTrue(self.wait_for(lambda: hp() >= 20, 16), hp()); self.assertEqual(S.score("slf.mana"), S.score("slf.mana_max"))
 
 
+class WhiteRoom(Base):
+    """A newcomer chooses an origin and a class in the white room (slf:start/*), then arrives in Firstia or in the forest."""
+    ROOM = (400, 200, 400)
+
+    def setUp(self):
+        super().setUp(); x, y, z = self.ROOM; S.platform(); S.as_player("tag @s remove slf.joined"); S.cmd(f"forceload add {x} {z}"); S.wait_ticks(10); S.cmd(f"fill {x - 5} {y - 1} {z - 5} {x + 5} {y - 1} {z + 5} stone")
+        S.cmd(f"data modify storage slf:world spot.start set value {{x:{x},y:{y},z:{z}}}")
+        self.at = [float(v) for v in re.findall(r"(-?[\d.]+)d", S.cmd(f"data get entity {S.player} Pos"))]
+
+    def tearDown(self):
+        S.cmd("data remove storage slf:world spot.start"); S.cmd("data remove storage slf:world forest"); S.cmd(f"tag {S.player} add slf.joined"); S.as_player("function slf:admin/reset_player"); S.cmd(f"tag {S.player} remove slf.choosing")
+        S.cmd(f"forceload remove {self.ROOM[0]} {self.ROOM[2]}"); S.cmd(f"gamemode creative {S.player}"); S.cmd(f"tp {S.player} {HOME}"); S.wait_ticks(3)
+
+    def inside(self): x, y, z = self.ROOM; return "passed" in S.cmd(f"execute positioned {x} {y} {z} if entity @a[name={S.player},distance=..12]")
+    def page(self): return self.window("function slf:start/page")
+
+    def enter(self):
+        S.as_player("function slf:player/first_join"); S.wait_ticks(4); self.assertTrue(self.inside(), "not in the white room"); self.assertIn("slf.choosing", S.tags())
+
+    def test_average_joe(self):
+        mark = S.bot.dialog_mark(); self.enter()
+        self.assertTrue(self.wait_for(lambda: any("start/origin" in n for n, _ in S.bot.dialogs_since(mark)), 8), "the window does not open by itself")
+        S.as_player("tp @s ~40 ~ ~"); S.wait_cycle(); S.wait_ticks(4); self.assertTrue(self.inside(), "one can walk out")
+        text, clicks = self.page(); self.assertIn("Average Joe", text); self.assertEqual([c for _, c in clicks], ["trigger slf.origin set 1", "trigger slf.origin set 2"])
+        text, clicks = self.window(clicks[0][1]); self.assertEqual(len(clicks), 8, clicks); self.assertIn("slf.citizen", S.tags()); self.assertTrue(self.inside())
+        S.as_player(dict(clicks)["Thief"]); S.wait_cycle(); S.wait_ticks(5)
+        self.assertNotIn("slf.choosing", S.tags()); self.assertIn("slf.was_thief", S.tags()); self.assertIn("0", S.cmd(f"data get entity {S.player} playerGameType").rsplit(" ", 1)[1])
+        now = [float(v) for v in re.findall(r"(-?[\d.]+)d", S.cmd(f"data get entity {S.player} Pos"))]; self.assertLess(abs(now[0] - self.at[0]) + abs(now[2] - self.at[2]), 1.5, (now, self.at))
+
+    def test_wanderer_reads_the_warning_first(self):
+        self.enter(); _, clicks = self.page(); text, clicks = self.window(clicks[1][1]); self.assertIn("Dream Penalty", text); self.assertNotIn("slf.wanderer", S.tags())
+        text, back = self.window(dict(clicks)["Back"]); self.assertIn("Average Joe", text)
+        S.cmd("data modify storage slf:world forest set value {x:%d,y:200,z:%d}" % (self.at[0], self.at[2])); text, clicks = self.window(dict(clicks)["I am a Wanderer"]); self.assertIn("slf.wanderer", S.tags()); self.assertTrue(self.inside(), "off before a class was chosen"); self.assertEqual(len(clicks), 8)
+        S.as_player(dict(clicks)["Fighter"]); S.wait_cycle(); S.wait_ticks(5); self.assertNotIn("slf.choosing", S.tags()); self.assertFalse(self.inside(), S.cmd(f"spreadplayers {self.at[0]} {self.at[2]} 0 64 false {S.player}"))
+
+    def test_coming_back_while_choosing(self):
+        self.enter(); S.as_player("function slf:player/rejoin"); S.wait_ticks(2); self.assertIn("slf.choosing", S.tags())
+        mark = S.bot.dialog_mark(); self.assertTrue(self.wait_for(lambda: any("start/origin" in n for n, _ in S.bot.dialogs_since(mark)), 8))
+
+
+class Guide(Base):
+    """The marks over quest givers and the compass (tools/gen_guide.py)."""
+    def setUp(self): super().setUp(); S.platform(); self.grant("swordsman")
+    def tearDown(self): S.cmd("kill @e[tag=slf.npc]"); S.cmd("data remove storage slf:world snake"); S.cmd(f"clear {S.player}")
+
+    def place(self, npc): S.as_player(f"execute positioned ~ ~ ~4 run function slf:npc/place/{npc}"); S.wait_ticks(2); S.cmd("function slf:guide/seen")
+    def mark(self, npc): return "returned 1" in S.as_player(f"function slf:guide/npc/{npc}")
+
+    def test_marks(self):
+        for npc, quests, there in (("elder", {}, True), ("elder", {"awaken": 1}, False), ("elder", {"awaken": 2}, True), ("elder", {"awaken": 3}, False), ("alchemist", {}, False), ("alchemist", {"awaken": 1}, True),
+                                   ("guard_captain", {}, True), ("guard_captain", {"outskirts": 2, "brute": 2}, False), ("guard_captain", {"outskirts": 2, "brute": 2, "serpent": 1}, True)):
+            with self.subTest(npc=npc, quests=quests):
+                for k in ("awaken", "herbs", "outskirts", "brute", "serpent", "guardian"): S.cmd(f"scoreboard players reset {S.player} slf.q.{k}")
+                for k, v in quests.items(): self.set(f"slf.q.{k}", v)
+                self.assertEqual(self.mark(npc), there)
+
+    def test_the_compass_leads_from_quest_to_quest(self):
+        self.place("elder"); self.place("alchemist"); S.wait_cycle(); S.wait_ticks(5); bar = lambda: S.cmd("bossbar get slf:guide_%d players" % S.score("slf.pid"))
+        self.assertIn(S.player, bar()); self.assertEqual((S.score("slf.g_to"), S.score("slf.g_kind")), (3, 1)); self.assertAlmostEqual(S.score("slf.g_dist"), 4, delta=2)
+        self.set("slf.q.awaken", 1); self.set("slf.q_track", 16); S.wait_cycle(); S.wait_ticks(5); self.assertEqual(S.score("slf.g_to"), 11)
+        self.set("slf.q.awaken", 2); self.set("slf.q.herbs", 0); S.wait_cycle(); S.wait_ticks(5); self.assertEqual(S.score("slf.g_to"), 0)                      # herbs grow everywhere
+        S.cmd(f'give {S.player} paper[item_model="slf:wild_herb"] 5'); S.wait_cycle(); S.wait_cycle(); self.assertEqual((S.score("slf.q.herbs"), S.score("slf.g_to")), (5, 3))
+        S.as_player("function slf:guide/toggle"); S.wait_cycle(); S.wait_ticks(3); self.assertNotIn(S.player, bar()); S.as_player("function slf:guide/toggle"); S.wait_cycle(); S.wait_ticks(3); self.assertIn(S.player, bar())
+
+
 class Leveling(Base):
     def kill(self, entity):
         S.cmd(f"gamemode survival {S.player}")
@@ -391,7 +456,7 @@ class Leveling(Base):
         self.assertIn("Applied", out)
 
     def test_kills_give_exp_by_tier(self):
-        self.grant("swordsman")
+        self.grant("swordsman"); self.set("slf.level", 50)
         for entity, exp in (("pig", 2), ("zombie", 10), ("witch", 40)):
             with self.subTest(entity):
                 self.set("slf.exp", 0); self.kill(entity); self.assertEqual(S.score("slf.exp"), exp)
@@ -400,18 +465,18 @@ class Leveling(Base):
     def test_fresh_player_levels_up_from_kills(self):
         """A player who picked a class from the menu (no admin reset) must level up: regression for the standby gate."""
         S.cmd(f"scoreboard players reset {S.player} slf.standby"); S.cmd(f"scoreboard players reset {S.player} slf.awakened")
-        self.grant("swordsman"); self.set("slf.exp", 60)
+        self.grant("swordsman"); self.set("slf.exp", 0)
         self.kill("witch"); mark = S.bot.mark(); S.wait_cycle()
         self.assertEqual(S.score("slf.level"), 2); self.assertEqual(S.score("slf.sp_points"), 5)
-        self.assertEqual(S.score("slf.exp"), 0)
+        self.assertEqual(S.score("slf.exp"), 10)
 
     def test_surplus_exp_carries_over(self):
-        self.grant("swordsman"); self.set("slf.exp", 330); S.wait_cycle(); S.wait_cycle(); S.wait_ticks(10)
+        self.grant("swordsman"); self.set("slf.exp", 105); S.wait_cycle(); S.wait_cycle(); S.wait_ticks(10)
         self.assertEqual(S.score("slf.level"), 3); self.assertEqual(S.score("slf.exp"), 30)
 
     def test_stat_points_per_level(self):
         """Series rule: 5 a level, a 50-point bonus on reaching 99."""
-        self.grant("swordsman"); self.set("slf.level", 9); self.set("slf.sp_points", 0); S.wait_cycle(); self.set("slf.exp", 4500); S.wait_cycle()
+        self.grant("swordsman"); self.set("slf.level", 9); self.set("slf.sp_points", 0); S.wait_cycle(); self.set("slf.exp", 170); S.wait_cycle()
         self.assertEqual(S.score("slf.level"), 10); self.assertEqual(S.score("slf.sp_points"), 5)
         self.set("slf.level", 98); self.set("slf.sp_points", 0); self.set("slf.exp", 5000); S.wait_cycle(); S.wait_cycle()
         self.assertEqual(S.score("slf.level"), 99); self.assertEqual(S.score("slf.sp_points"), 55)
@@ -911,7 +976,7 @@ class Bosses(Base):
     def test_boss_kill_gives_exp_soul_and_opens_the_gate(self):
         self.grant("swordsman"); self.set("slf.exp", 0); self.set("slf.vorpal_soul", 0); self.set("slf.boss_gate", 0); self.set("slf.boss_kills", 0)
         self.set("slf.sp_points", 0); S.cmd(f"tag {S.player} remove slf.ume_wethermon")
-        self.set("slf.level", 10)   # next level needs 5000 EXP, so the reward can't be spent on a level-up before it is read
+        self.set("slf.level", 40)   # (the next level needs 5000 EXP), so the reward can't be spent on a level-up before it is read
         S.as_player("function slf:test/mob/boss_wethermon"); S.wait_ticks(3); S.cmd(f"gamemode survival {S.player}")
         out = S.as_player(f"damage {self.boss('wethermon')} 100000 minecraft:player_attack by @s"); self.assertIn("Applied", out); S.wait_ticks(6)
         self.assertEqual(S.score("slf.exp"), 125 + 2 + 2400)   # its level + every kill's 2 + the boss reward; not also an elite (wither skeleton) kill
@@ -1109,17 +1174,17 @@ class Colossi(Base):
 class Goblins(Base):
     """Goblin and Redcap Goblin (design doc V9): small zombie bodies with 3D goblin heads, where and when they appear,
     level-based stats and EXP, the forest EXP falloff at level 12, Redcaps calling for help and leaving at dawn."""
-    KINDS = {"goblin": ("Goblin", 3, 10, 8, 1, 3825419), "red_hat_goblin": ("Redcap Goblin", 14, 22, 10, 2, 11546150)}  # name, min/max level, base hp, base atk, cap colour
+    KINDS = {"goblin": ("Goblin", 3, 10, 4, 2), "red_hat_goblin": ("Redcap Goblin", 14, 22, 2, 3)}  # name, min/max level, health a level (on 10), levels for one more attack (on 1)
 
     def test_stats_look_and_level(self):
-        for gid, (name, lo, hi, hp, atk, cap) in self.KINDS.items():
+        for gid, (name, lo, hi, hp, atk) in self.KINDS.items():
             with self.subTest(gid):
                 S.cmd("kill @e[tag=slf.mob]"); S.as_player(f"function slf:test/mob/{gid}"); S.wait_ticks(3)
                 sel = f"@e[tag=slf.{gid},limit=1]"
                 m = re.search(rf'"{name} Lv\.(\d+)"', S.cmd(f"data get entity {sel} CustomName")); self.assertTrue(m, gid)
                 lv = int(m.group(1)); self.assertTrue(lo <= lv <= hi, lv)
-                self.assertIn(f"is {hp + lv}.0", S.cmd(f"attribute {sel} minecraft:max_health base get"))
-                self.assertIn(f"is {atk + lv // 3}.0", S.cmd(f"attribute {sel} minecraft:attack_damage base get"))
+                self.assertIn(f"is {10 + hp * lv}.0", S.cmd(f"attribute {sel} minecraft:max_health base get"))
+                self.assertIn(f"is {1 + lv // atk}.0", S.cmd(f"attribute {sel} minecraft:attack_damage base get"))
                 self.assertIn("is 0.6", S.cmd(f"attribute {sel} minecraft:scale base get"))
                 self.assertIn(f'"slf:{gid}_body"', S.cmd(f"execute as {sel} on passengers if entity @s[tag=slf.mob_body] run data get entity @s item"))   # the 3D body
                 self.assertIn(f"slf:{gid}_drops", S.cmd(f"data get entity {sel} DeathLootTable"))
@@ -1202,7 +1267,7 @@ class OrcsAndFrogs(Base):
         S.platform(); S.cmd("scoreboard players set #spawn_lv slf.mob_level 12"); S.as_player("function slf:test/mob/orc"); S.wait_ticks(3)
         orc = "@e[tag=slf.orc,limit=1]"
         self.assertIn("Orc Lv.12", S.cmd(f"data get entity {orc} CustomName"))
-        self.assertIn("is 32.0", S.cmd(f"attribute {orc} minecraft:max_health base get"))     # 20 + level
+        self.assertIn("is 56.0", S.cmd(f"attribute {orc} minecraft:max_health base get"))     # 20 + 3 a level
         self.assertIn("is 7.0", S.cmd(f"attribute {orc} minecraft:attack_damage base get"))    # 3 + level/3
         self.assertIn("is 1.25", S.cmd(f"attribute {orc} minecraft:scale base get"))
         self.assertIn('"slf:orc_body"', S.cmd(f"execute as {orc} on passengers if entity @s[tag=slf.mob_body] run data get entity @s item"))
@@ -1212,11 +1277,11 @@ class OrcsAndFrogs(Base):
         S.platform(); S.cmd(f"gamemode survival {S.player}"); S.cmd(f"effect give {S.player} instant_health 1 10"); S.cmd(f"effect clear {S.player} slowness")
         S.cmd("scoreboard players set #spawn_lv slf.mob_level 16"); S.as_player("execute positioned ^ ^ ^2 run function slf:mob/mud_frog/spawn"); S.wait_ticks(3)
         frog = "@e[tag=slf.mud_frog,limit=1]"
-        self.assertIn("is 22.0", S.cmd(f"attribute {frog} minecraft:max_health base get"))   # 6 + level
+        self.assertIn("is 58.0", S.cmd(f"attribute {frog} minecraft:max_health base get"))   # 10 + 3 a level
         self.assertIn("is 1.6", S.cmd(f"attribute {frog} minecraft:scale base get"))
         S.cmd(f"item replace entity {S.player} weapon.mainhand with minecraft:iron_sword"); S.wait_ticks(2)
         S.as_player(f"damage {frog} 6 minecraft:player_attack by @s"); S.wait_ticks(4)
-        self.assertAlmostEqual(self.health(frog), 22 - 6 + 4, delta=0.01)                     # the mud soaks up most of a sword hit
+        self.assertAlmostEqual(self.health(frog), 58 - 6 + 4, delta=0.01)                     # the mud soaks up most of a sword hit
         self.assertIn("slowness", S.effects())                                                # and it splashed the player
         self.assertLess(float(re.search(r"([\d.]+)f", S.cmd(f"data get entity {S.player} Health")).group(1)), 20)
         S.cmd(f"item replace entity {S.player} weapon.mainhand with minecraft:mace"); S.cmd(f"data merge entity {frog} {{HurtTime:0s}}"); S.wait_ticks(12)
@@ -1570,7 +1635,7 @@ class RavenousSnake(Base):
         S.cmd(f"tag {S.player} remove slf.ume_ravenous_snake"); self.set("slf.sp_points", 0)
         S.platform(); S.as_player("function slf:test/mob/boss_ravenous_snake"); S.wait_ticks(4)
         self.assertIn("Ravenous Snake Lv.15", S.cmd(f"data get entity {self.SNAKE} CustomName"))
-        self.assertIn("is 150.0", S.cmd(f"attribute {self.SNAKE} minecraft:max_health base get"))
+        self.assertIn("is 240.0", S.cmd(f"attribute {self.SNAKE} minecraft:max_health base get"))
         self.assertIn("minecraft:invisibility", S.cmd(f"data get entity {self.SNAKE} active_effects"))
         self.assertIn("Count: 21", S.cmd("execute if entity @e[tag=slf.snake_part]"))        # head (6 parts), 7 coils, tail (8)
         S.wait_ticks(65)                                                                       # its intro card shows first
@@ -1616,7 +1681,7 @@ class RavenousSnake(Base):
     def test_its_own_poison_does_not_hurt_it(self):
         S.platform(); S.as_player("function slf:test/mob/boss_ravenous_snake"); S.wait_ticks(3); S.cmd(f"data merge entity {self.SNAKE} {{NoAI:1b}}")
         S.cmd(f"execute at {self.SNAKE} run function slf:mob/boss/ravenous_snake/pool"); S.wait_ticks(60)
-        self.assertIn("150.0f", S.cmd(f"data get entity {self.SNAKE} Health"))
+        self.assertIn("240.0f", S.cmd(f"data get entity {self.SNAKE} Health"))
 
     def test_an_old_snake_gets_the_new_body(self):
         S.platform(); S.as_player("function slf:test/mob/boss_ravenous_snake"); S.wait_ticks(3)
@@ -1625,7 +1690,7 @@ class RavenousSnake(Base):
         self.assertIn("Count: 21", S.cmd("execute if entity @e[tag=slf.snake_part]"))
 
     def test_kill_reward_drops_and_cleanup(self):
-        S.platform(); self.grant("swordsman"); self.set("slf.level", 10); self.set("slf.exp", 0); self.set("slf.boss_gate", 0)
+        S.platform(); self.grant("swordsman"); self.set("slf.level", 40); self.set("slf.exp", 0); self.set("slf.boss_gate", 0)
         S.as_player("execute positioned ^ ^ ^3 run function slf:mob/boss/ravenous_snake/spawn"); S.wait_ticks(4); S.cmd(f"gamemode survival {S.player}")
         out = S.as_player(f"damage {self.SNAKE} 100000 minecraft:player_attack by @s"); self.assertIn("Applied", out); S.wait_ticks(10)
         self.assertEqual(S.score("slf.exp"), 15 + 2 + 300)
@@ -2172,7 +2237,7 @@ class Quests(Base):
     """Firstia NPCs and side quests: offers, accepting through the trigger, progress, hand-ins and rewards."""
 
     def setUp(self):
-        super().setUp(); S.platform(); self.grant("swordsman"); S.cmd(f"clear {S.player}"); self.set("slf.level", 10)
+        super().setUp(); S.platform(); self.grant("swordsman"); S.cmd(f"clear {S.player}"); self.set("slf.level", 40)
 
     def tearDown(self):
         S.cmd("kill @e[tag=slf.npc]"); S.cmd(f"clear {S.player}"); S.cmd(f"gamemode creative {S.player}")
@@ -2304,7 +2369,7 @@ class MainQuests(Base):
     quest and the Secondil delivery to Garren."""
 
     def setUp(self):
-        super().setUp(); S.platform(); self.grant("swordsman"); S.cmd(f"clear {S.player}"); self.set("slf.level", 10)
+        super().setUp(); S.platform(); self.grant("swordsman"); S.cmd(f"clear {S.player}"); self.set("slf.level", 40)
 
     def tearDown(self):
         for tag in ("slf.npc", "slf.herd", "slf.raider", "slf.snake"): S.cmd(f"kill @e[tag={tag}]")
@@ -2385,7 +2450,7 @@ class Secondil(Base):
     """Secondil's NPCs, side quests and Mahni shops."""
 
     def setUp(self):
-        super().setUp(); S.platform(); self.grant("swordsman"); S.cmd(f"clear {S.player}"); self.set("slf.level", 10); self.set("slf.exp", 0); self.set("slf.mahni", 0)
+        super().setUp(); S.platform(); self.grant("swordsman"); S.cmd(f"clear {S.player}"); self.set("slf.level", 40); self.set("slf.exp", 0); self.set("slf.mahni", 0)
 
     def tearDown(self):
         for tag in ("slf.npc", "slf.sighting"): S.cmd(f"kill @e[tag={tag}]")
@@ -2920,7 +2985,7 @@ class Wanderer(Base):
         S.as_player("function slf:admin/reset_player")
 
     def test_first_survivor_fellow_survivor_and_the_letter(self):
-        self.grant("swordsman"); self.set("slf.level", 10)   # next level needs 5000 EXP: rewards are read before any level-up
+        self.grant("swordsman"); self.set("slf.level", 40)   # (the next level needs 5000 EXP): rewards are read before any level-up
         S.as_player("function slf:wanderer/become_wanderer"); S.wait_ticks(2)
         S.cmd(f"tp {S.player} {HOME}"); S.platform()
         S.as_player("function slf:mob/area_boss_kill"); self.assertIn("slf.slew_snake", S.tags())   # what killing the snake does

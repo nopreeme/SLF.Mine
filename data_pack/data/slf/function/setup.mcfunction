@@ -210,6 +210,11 @@ scoreboard objectives add slf.gold_hp dummy
 scoreboard objectives add slf.moon dummy
 # Wild Herbs carried, for the quest tracker
 scoreboard objectives add slf.q.herbs dummy
+# The white room (start/*)
+scoreboard objectives add slf.start_t dummy
+scoreboard objectives add slf.start_x dummy
+scoreboard objectives add slf.start_y dummy
+scoreboard objectives add slf.start_z dummy
 # Resting at an inn: seconds since the last hit, from -5
 scoreboard objectives add slf.inn_calm dummy
 # STR as damage (stats/apply_str), the bites of STM, the shield of VIT (stats/shield)

@@ -9,6 +9,9 @@ tag @a[tag=!slf.recipes] add slf.recipes
 # --- Stamina: sprinting, dashing, getting it back; nobody gets hungry ---
 execute as @a[gamemode=!creative,gamemode=!spectator] at @s run function slf:stamina/tick
 
+# --- The white room: newcomers choose an origin and a class ---
+execute as @a[tag=slf.choosing] run function slf:start/tick
+
 # --- Menu trigger: /trigger slf.menu (works for players without OP) ---
 execute as @a[scores={slf.menu=1..}] run function slf:menu/dispatch
 scoreboard players enable @a slf.menu
@@ -166,4 +169,5 @@ execute if score #own slf.mob_level matches 1 as @a at @s as @e[type=#slf:wild_m
 execute if score #timer slf.timer matches 20.. run function slf:mob/tick
 execute if score #timer slf.timer matches 20.. as @a[scores={slf.q.awaken=2}] store result score @s slf.q.herbs run clear @s minecraft:paper[minecraft:item_model="slf:wild_herb"] 0
 execute if score #timer slf.timer matches 20.. as @a run function slf:ui/second
+execute if score #timer slf.timer matches 20.. as @a[tag=slf.choosing] run function slf:start/second
 execute if score #timer slf.timer matches 20.. run scoreboard players set #timer slf.timer 0
