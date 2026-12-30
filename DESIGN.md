@@ -243,6 +243,8 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   Mud Digger (level 18) below half before he falls. Whoever moves out of the rings should win. Bosses grow with the number of players near them. `tests/test_balance.py` keeps the numbers together.
 - **Stamina instead of hunger** (the owner's idea): nobody gets hungry, stamina is for sprinting and dashing and comes back, food is a boost. Underneath, the food level is held at a value where the
   game neither heals nor starves. STR and VIT no longer use potion effects, so every point counts.
+- **No antidotes before Secondil** (the owner's decision). Lysa has the first ones; until then the snake's poison has to be avoided, or slept off at an inn. So the farmer's Fresh Milk Bundle is a
+  meal and doesn't take effects away, and nobody in Firstia offers a cure.
 - **Inns** are for quick recovery in any town (the owner's wish).
 - **Marks and compass:** gold main story, blue side quests, purple unique quests, grey not done yet. A mark is a particle that only one player gets, so everybody on a server sees their own. The compass is
   that player's own boss bar.
