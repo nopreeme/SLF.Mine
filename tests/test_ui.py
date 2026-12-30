@@ -4,7 +4,7 @@ Static checks for the Holo UI (tools/gen_ui.py + tools/ui_config.json). No Minec
   1. The generated files are up to date with the generator and its config
   2. The fonts are valid for the game (ascent <= height, sheet size = rows x height, unique characters)
   3. The backspace font (slf:hud_back) cancels exactly what slf:hud draws for every digit and '-'
-  4. Every character the status line prints exists in slf:hud, and pills never move whatever the numbers are
+  4. Every character the pills print exists in their font, pills never move whatever the numbers are, and fit under the compass
   5. Boss bars and GUI textures have the sizes the game expects
 
 Run: python -m unittest tests/test_ui.py
@@ -39,10 +39,10 @@ def image(path):
         return img
 
 
-def hud_chars():
-    """Every character slf:hud can draw -> provider."""
+def hud_chars(name="hud"):
+    """Every character this font can draw -> provider."""
     out = {}
-    for p in font("hud")["providers"]:
+    for p in font(name)["providers"]:
         chars = "".join(p["chars"]) if p["type"] == "bitmap" else "".join(p["advances"])
         for c in chars.replace("\0", ""):
             out.setdefault(c, p)
@@ -74,7 +74,7 @@ class TestUpToDate(unittest.TestCase):
 
 class TestFonts(unittest.TestCase):
     def test_bitmap_providers_are_valid(self):
-        for name in ("hud", "bar", "bar_top"):
+        for name in ("hud", "pills", "bar", "bar_top"):
             for p in font(name)["providers"]:
                 if p["type"] != "bitmap":
                     continue
@@ -86,7 +86,7 @@ class TestFonts(unittest.TestCase):
                 self.assertEqual(img.width % widths.pop(), 0, f"{p['file']}: width is not a whole number of cells")
 
     def test_no_character_is_defined_twice(self):
-        for name in ("hud", "bar", "bar_top"):
+        for name in ("hud", "pills", "bar", "bar_top"):
             seen = {}
             for p in font(name)["providers"]:
                 chars = "".join(p["chars"]) if p["type"] == "bitmap" else "".join(p["advances"])
@@ -122,13 +122,26 @@ class TestStatusLine(unittest.TestCase):
         return out
 
     def test_every_printed_character_exists(self):
-        chars = hud_chars()
-        for root in self.components():
-            for comp in root["extra"]:
+        cfg = gen_ui.load_config()
+        fonts = {f"slf:{n}": hud_chars(n) for n in ("hud", "pills")}
+        for root in self.components() + [gen_ui.pills_component(cfg, show) for _, show in gen_ui.states(cfg)]:
+            for comp in root.get("extra", []):
                 if "text" in comp:
-                    self.assertEqual(comp["font"], "slf:hud")
                     for c in comp["text"]:
-                        self.assertIn(c, chars, f"{c!r} is not in slf:hud")
+                        self.assertIn(c, fonts[comp["font"]], f"{c!r} is not in {comp['font']}")
+
+    def test_pills_fit_under_the_compass(self):
+        """The pills are the second boss bar's title: its text is 19 px below the first's (the compass, whose quest line ends 2 px into it), and
+        the next bar's title is 19 px further down. A default window is 427 px wide."""
+        cfg = gen_ui.load_config()
+        table = gen_ui.glyph_table(cfg)
+        for when, show in gen_ui.states(cfg):
+            draws = []
+            width = gen_ui.layout(table, gen_ui.pills_component(cfg, show), BIG, {}, 0, draws=draws)
+            self.assertLessEqual(width, 427, when)
+            if show:
+                self.assertGreaterEqual(min(d[2] for d in draws), 2, when)
+                self.assertLessEqual(max(d[2] + d[0].height for d in draws), 19, when)
 
     def test_lines_have_no_shadow(self):
         for root in self.components():
@@ -136,7 +149,10 @@ class TestStatusLine(unittest.TestCase):
 
     def test_states_match_the_config(self):
         cfg = gen_ui.load_config()
-        self.assertEqual(len(self.components()), len(gen_ui.states(cfg)))
+        self.assertEqual(len(self.components()), len(gen_ui.lines(cfg)))
+        pills = (FN / "ui" / "pills.mcfunction").read_text(encoding="utf-8")
+        self.assertEqual(pills.count("bossbar set slf:pills_$(id) name"), len(gen_ui.states(cfg)))
+        self.assertIn("function slf:ui/pills with storage", (FN / "ui" / "second.mcfunction").read_text(encoding="utf-8"))
         self.assertEqual(cfg["status_line"]["states"][-1]["when"], "", "the last state must be the default")
 
     def test_pills_never_move(self):
@@ -157,13 +173,12 @@ class TestStatusLine(unittest.TestCase):
         segs, _ = gen_ui.build_segments(cfg)
         big = BIG
         for state in cfg["status_line"]["states"]:
-            _, placed = gen_ui.simulate(cfg, state["show"], big)
-            pill_x = {w: x for k, w, x in placed if k == "pill"}
             for key in state["show"]:
                 s = segs[key]
-                texts = [(w, x) for k, w, x in placed if k == "text" and pill_x[key] <= x < pill_x[key] + s.width]
-                end = max(x + gen_ui.fonts.text_width(w, s.font) for w, x in texts)
-                self.assertLessEqual(end, pill_x[key] + s.width - gen_ui.PAD + 1, f"{key}: text runs past its pill")
+                _, placed = gen_ui.simulate(cfg, [key], big)
+                left = next(x for k, _w, x in placed if k == "pill")
+                end = max(x + gen_ui.fonts.text_width(w, s.font) for k, w, x in placed if k == "text")
+                self.assertLessEqual(end, left + s.width - gen_ui.PAD + 1, f"{key}: text runs past its pill")
 
 
 FN = ROOT / "data_pack" / "data" / "slf" / "function"
@@ -234,13 +249,13 @@ class TestBars(unittest.TestCase):
             self.assertEqual(gen_ui.layout(self.table, comp, v, {}, 0), 0, v)
 
     def test_bars_sit_on_the_hearts_and_hunger_rows(self):
-        """Whatever the status line shows, the HP bar starts where the hearts did and STM where the food did."""
+        """Whatever notice shows, the HP bar starts where the hearts did and STM where the food did."""
         v = self.values()
         storage = {"bars": gen_ui.bars_component(self.cfg, v)}
-        for when, show in gen_ui.states(self.cfg):
+        for when, notice in gen_ui.lines(self.cfg):
             draws = []
-            total = gen_ui.layout(self.table, gen_ui.full_line(self.cfg, show), v, storage, 0, draws=draws)
-            self.assertEqual(total, gen_ui.line_width(self.cfg, show), when)
+            total = gen_ui.layout(self.table, gen_ui.full_line(self.cfg, notice), v, storage, 0, draws=draws)
+            self.assertEqual(total, gen_ui.line_width(self.cfg, notice), when)
             x0 = -(total // 2)                                   # the game: centre - width / 2
             bg_hp, bg_stm = self.table[gen_ui.BAR_ID][gen_ui.BG_HP][1], self.table[gen_ui.BAR_ID][gen_ui.BG_STM][1]
             hp = [x0 + x for img, x, _t, _c in draws if img is bg_hp]

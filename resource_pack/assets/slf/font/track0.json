@@ -3,8 +3,8 @@
     {
       "type": "bitmap",
       "file": "slf:font/track/line0.png",
-      "height": 171,
-      "ascent": 171,
+      "height": 145,
+      "ascent": 145,
       "chars": [
         "!\"#$%&'()*+,-./0",
         "123456789:;<=>?@",

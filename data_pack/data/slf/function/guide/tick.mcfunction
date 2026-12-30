@@ -12,5 +12,5 @@ scoreboard players operation #g slf.tmp %= #20 slf.tmp
 execute if score #g slf.tmp matches 0 as @a at @s run function slf:guide/second
 scoreboard players set #5 slf.tmp 5
 scoreboard players operation #g slf.tmp %= #5 slf.tmp
-execute if score #g slf.tmp matches 1 as @a[tag=slf.g_bar,tag=!slf.guide_off] at @s if dimension minecraft:overworld run function slf:guide/bearings
-execute as @a[tag=slf.g_bar,tag=!slf.guide_off] if dimension minecraft:overworld run function slf:guide/look
+execute if score #g slf.tmp matches 1 as @a[tag=slf.g_own,tag=!slf.guide_off] at @s if dimension minecraft:overworld run function slf:guide/bearings
+execute as @a[tag=slf.g_own,tag=!slf.guide_off] if dimension minecraft:overworld run function slf:guide/look

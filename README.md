@@ -74,8 +74,9 @@ moved or lost: whatever you put in slot 9 drops at your feet and the crystal goe
 
 The **Quest Journal** sits in slot 8 the same way. Right-click it for your quests: each active one with its current
 step and counts, the ones you've finished below. The quest you're on shows on the right of the screen (the newest one
-you took, or the one you pick in the journal); Hide tracker turns it off. [Marks and a compass](#finding-your-way) show where to go. A status line above the hotbar shows your level, EXP, mana, focus progress,
-unspent points and Mahni; you can switch it off from the menu.
+you took, or the one you pick in the journal); Hide tracker turns it off. [Marks and a compass](#finding-your-way) show where to go. Under the compass at the top of the screen
+you see your level, EXP, unspent points and Mahni (focus progress instead, while you focus); you can switch these off from the menu. The HP, MP and stamina bars are just
+above the hotbar.
 
 Kill monsters for EXP. Each level gives **5 stat points** (10 above level 99). Talk to NPCs by right-clicking them.
 
@@ -950,7 +951,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/ref_models/*.json` | Every weapon, mob and armour set drawn for the packs, from reference art where there is any. Baked by the `minecraft-model` skill (`.claude/skills/minecraft-model/SKILL.md`) into `tools/ref_models/baked`, where the generators above and below pick them up |
 | `tools/gen_skill_passives.py` | Skill bonuses and `SKILL_EFFECTS.md` |
 | `tools/gen_item_textures.py` | The flat item textures (placeholders: hand-made pixel art is very welcome) |
-| `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status line (`slf:player/hud`), notices, the HP / MP / STM bars (`slf:ui/*`) area banners (`slf:area/*`), mob health panels (`slf:ui/panel/*`), the LEVEL UP / CLASS CHANGE / boss-defeated banners and boss intro cards (`slf:ui/fanfare/*`, `slf:ui/boss_intro/*`), status-effect cards (`slf:ui/status/*`), the quest tracker (`slf:ui/track/*`), damage numbers (`slf:ui/dmg/*`) |
+| `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status pills under the compass (`slf:ui/pills`), notices (`slf:player/hud`), the HP / MP / STM bars (`slf:ui/*`) area banners (`slf:area/*`), mob health panels (`slf:ui/panel/*`), the LEVEL UP / CLASS CHANGE / boss-defeated banners and boss intro cards (`slf:ui/fanfare/*`, `slf:ui/boss_intro/*`), status-effect cards (`slf:ui/status/*`), the quest tracker (`slf:ui/track/*`), damage numbers (`slf:ui/dmg/*`) |
 | `tools/gen_npcs.py` | The people: skins, clothes, hair and what they carry, `slf:npc/body/*` and `slf:npc/place/*`, and what the townsfolk say. Their looks are in `tools/npc_looks.py`; the rabbits of Rabituza are in `tools/rabbit_npcs.py` |
 | `tools/gen_blocks.py` | The building blocks (`slf:block/*`): blockstates, models, items, drops and stonecutter recipes; their textures are drawn by `tools/block_art.py` |
 | `tools/gen_town.py` | Doors, wall lamps, signs, awnings and flower crates for the house fronts of Thirdrema, roof tiles, cliff rock, the bark, mushrooms and giant flowers of the Grotto (`slf:town/*`) |

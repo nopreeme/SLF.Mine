@@ -2,7 +2,7 @@
 # Once a second, as each player: where to; and their bar, which has to be there and be theirs.
 execute unless score @s slf.pid matches 1.. run function slf:player/assign_pid
 execute store result storage slf:guide p.id int 1 run scoreboard players get @s slf.pid
-execute unless entity @s[tag=slf.g_bar] run function slf:guide/new with storage slf:guide p
-function slf:guide/bar with storage slf:guide p
+execute unless entity @s[tag=slf.g_own] run function slf:guide/new with storage slf:guide p
+function slf:guide/bars
 function slf:guide/target
 scoreboard players reset @s slf.g_yaw

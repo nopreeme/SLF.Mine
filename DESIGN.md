@@ -161,6 +161,8 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 - **The status window** looks like Sunraku's: name and level on top, the job, Mahni over a line, stats in two columns, page names
   down the left side, and gold arrows beside every number while there are points to spend. EXP and skill focus are ours.
 - **English only**: no kanji or kana in anything players see.
+- **Level, EXP, points and Mahni (or focus) are in a row under the compass** at the top of the screen (the owner's wish: beside the hotbar they looked bad, and above it the chat covered them).
+  HP, MP and stamina stay above the hotbar.
 - **Firstia's shop** is the alchemist's, at her house on the west road: health potions and a Wood Shield, for the Mahni of the first quests. She never
   sells antidotes, and no shop's stock hangs on what one player has done for the town: everybody shares it.
 - **The Iron Pickaxe** pays Basic Iron Leggings, not V9's chestplate (the owner's decision).

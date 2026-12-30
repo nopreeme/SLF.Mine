@@ -20,9 +20,10 @@
   },
 
   "status_line": {
-    "_about": "The action-bar status line (slf:player/hud). Each segment is a pill: an icon, then text and live scores. 'reserve' is the widest text the pill must fit: sized from SLF's real limits (EXP needed tops out at 5000, focus thresholds at 8000, mana stays under 10000). 'states' are checked top to bottom; the first whose condition matches is shown (players without a class or with the status line hidden get no pills, but still get the bars and notices).",
+    "_about": "The status pills under the compass: the title of a boss bar of each player's own (slf:ui/pills), side by side, 'gap' px apart. down: px from the top of a boss bar's title to the top of the pills (the compass writes the quest's name just above). A default window is 427 px wide, so keep each state narrower than that. Each segment is a pill: an icon, then text and live scores. 'reserve' is the widest text the pill must fit: sized from SLF's real limits (EXP needed tops out at 5000, focus thresholds at 8000, mana stays under 10000). 'states' are checked top to bottom; the first whose condition matches is shown (players without a class or with the status pills hidden get none, but still get the bars and notices).",
     "font": "chunky",
     "gap": 3,
+    "down": 2,
     "pill": {"pill_shape": "angled", "pill_border": "glow", "pill_fill_mode": "gradient", "pill_fill": "#0C1A30", "pill_outline": "#5ADCFF", "pill_opacity": 82, "decoration": "corner nubs"},
     "segments": {
       "level": {"icon": "star", "color": "#BEF5FF", "parts": ["Lv ", {"score": "slf.level"}], "reserve": "Lv 150"},
@@ -43,7 +44,7 @@
   },
 
   "notices": {
-    "_about": "Short messages shown in place of the status line for a few seconds. Show one with: function slf:ui/notice/<name> (set slf.notice_v first for notices that print it). English only: the pixel font has no Japanese.",
+    "_about": "Short messages shown above the bars for a few seconds. Show one with: function slf:ui/notice/<name> (set slf.notice_v first for notices that print it). English only: the pixel font has no Japanese.",
     "seconds": 3,
     "list": {
       "mahni": {"_about": "Mahni purse picked up", "icon": "coin", "color": "#FFAA00", "parts": ["+", {"score": "slf.notice_v"}, " Mahni"], "reserve": "+9999 Mahni"},
@@ -222,11 +223,11 @@
   },
 
   "quest_tracker": {
-    "_about": "The tracked quest on the right of the screen (drawn in each player's action bar, so everyone sees their own): its name and current step, with live counts. Steps come from the quest log (quest/log.mcfunction). x: the panel's left edge, in GUI pixels right of the screen centre; top: how far above the action bar its top is. Keep x + width <= 240 so it fits at GUI scale 4 on a 1080p screen.",
+    "_about": "The tracked quest on the right of the screen (drawn in each player's action bar, so everyone sees their own): its name and current step, with live counts. Steps come from the quest log (quest/log.mcfunction). x: the panel's left edge, in GUI pixels right of the screen centre; top: how far above the action bar its top is. Keep x + width <= 240 so it fits at GUI scale 4 on a 1080p screen, and top <= 160 so it starts below the pills there.",
     "enabled": true,
     "font": "plain",
     "x": 86,
-    "top": 176,
+    "top": 150,
     "width": 150,
     "pad": 6,
     "line_gap": 9,
