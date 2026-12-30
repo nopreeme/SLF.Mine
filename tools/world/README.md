@@ -6,6 +6,7 @@ continent) and [`plan.json`](plan.json) (the land of the first region). It needs
 | Command | What you get |
 |---|---|
 | `continent [out.png]` | The whole continent after the owner's map, with walking times |
+| `whole [folder] [WorldPainter]` | The whole continent as land, to look at and to judge sizes (`whole.py`): the real first region, a proposal for the rest, the outer lands blank. With the folder of WorldPainter 2.27 (Java 21) it also makes `SLF_continent.world`, with chunk lines and names as annotations |
 | `plan [out.png] [scale]` | The first region, Firstia to Thirdrema, drawn from the land itself |
 | `map [out.png] [area]` | A piece as it is built, seen from above, in seconds |
 | `world [out.zip] [area]` | A piece as a world for a server or singleplayer, with both packs inside. Needs the server of [tests/live](../../tests/live/README.md) (`SLF_JAVA`, `SLF_MC_SERVER_DIR`) |

@@ -1,0 +1,134 @@
+"""The whole continent as land to look at, after the owner's map: for WorldPainter and for judging sizes. A proposal, not the game's world: outside the first region
+(which is the real one, from land.py) heights and grounds only follow what the map and DESIGN.md say about each area. The outer lands stay blank."""
+from __future__ import annotations
+import json
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+from . import land as L
+
+STEP = 4                                                       # blocks to a dot
+TOP = 320; PER = 200                                           # heights are written as y * PER
+#          name: colour in the picture, WorldPainter's terrain, its biome (Minecraft's name), its trees
+GROUNDS = {"sea": ((44, 84, 138), "SAND", "ocean", None), "beach": ((222, 206, 156), "SAND", "beach", None), "plains": ((126, 168, 84), "GRASS", "plains", None), "forest": ((74, 124, 60), "GRASS", "forest", "Deciduous"),
+           "dark forest": ((48, 92, 52), "GRASS", "dark_forest", "Deciduous"), "marsh": ((134, 118, 92), "MUD", "swamp", None), "rock": ((132, 130, 126), "STONE", "stony_peaks", None), "canyon": ((128, 96, 134), "PURPLE_STAINED_CLAY", "badlands", None),
+           "old iron": ((92, 96, 106), "GRAVEL", "windswept_gravelly_hills", None), "barren": ((112, 98, 86), "PERMADIRT", "savanna_plateau", None), "ash": ((84, 78, 78), "BASALT", "basalt_deltas", None), "under": ((62, 54, 74), "BLACKSTONE", "soul_sand_valley", None),
+           "jade": ((52, 116, 92), "MOSS", "jungle", "Jungle"), "wind": ((146, 190, 122), "GRASS", "meadow", None), "desert": ((232, 212, 146), "DESERT", "desert", None), "myth": ((38, 104, 74), "PODZOL", "old_growth_spruce_taiga", "Pine"),
+           "cloud": ((232, 236, 244), "DEEP_SNOW", "snowy_slopes", None), "plateau": ((104, 146, 74), "GRASS", "windswept_forest", "Deciduous"), "harvest": ((196, 178, 84), "GRASS", "sunflower_plains", None), "unnamed": ((150, 152, 156), "STONE", "stony_shore", None),
+           "road": ((214, 186, 132), "GRASS_PATH", "plains", None), "town": ((226, 120, 92), "COBBLESTONE", "plains", None), "water": ((70, 128, 178), "SAND", "river", None)}
+NAMES = list(GROUNDS); WAY = {"The Rampant Forest": "forest", "Diremarsh Waste": "marsh", "Prismatic Forest Grotto": "dark forest", "Canyon of Ancient Souls": "canyon", "Ruins of Past Glories": "old iron", "Barren Darkruin": "barren", "Deathcrater Lake of Fortunes": "ash",
+    "The Great Crater of Zenith Decay": "ash", "The Indomitable Path to The Underworld": "under", "The Subterranean Labyrinth of Tragic Jade Gloom": "jade", "Iron Ruin of the Divinity": "old iron", "The Torrential River of Soaring Winds": "wind",
+    "The Great Desert Of Scorching Wastelands and Toxic Rain": "desert", "Great Mythological Forest": "myth", "The Floating Sea of Woven Clouds": "cloud", "Magnanimous Sanctuary": "plateau", "The Boardwalk of Flashing Thunder and Countless Harvests": "harvest"}
+BUILT = {"Firstia": 170, "Secondil": 202, "Thirdrema": 300}    # how wide these towns are as built; the others as wide as their circles on the map
+
+
+class Whole:
+    def __init__(self):
+        self.land = L.Land(); self.scale = self.land.scale; m = json.loads(L.MAP.read_text(encoding="utf-8")); fx, fy = m["towns"]["Firstia"]["at"]; q = self.q = lambda p: ((p[0] - fx) * self.scale, (p[1] - fy) * self.scale)
+        self.coast = [q(p) for p in m["coast"]]; self.outer = [[q(p) for p in v] for v in m["outer_lands"].values()]; T = m["towns"]; self.towns = {k: (*q(v["at"]), v["size"] * self.scale) for k, v in T.items()}
+        self.ways = {r["area"]: [q(p) for p in (T[r["from"]]["at"], *r["via"], T[r["to"]]["at"])] for r in m["roads"]}
+        P = np.array([p for o in (self.coast, *self.outer) for p in o]); a = 128 * STEP; self.x0, self.z0 = (int(v // a * a - a) for v in P.min(0)); self.x1, self.z1 = (int(v // a * a + 2 * a) for v in P.max(0)); self.W, self.H = (self.x1 - self.x0) // STEP, (self.z1 - self.z0) // STEP
+        self.main, self.limbs = self.inland([self.coast]), self.inland(self.outer)
+
+    def dot(self, p): return (p[0] - self.x0) / STEP, (p[1] - self.z0) / STEP
+
+    def inland(self, shapes):
+        """How far a dot lies from the shore, in blocks, up to about 250; below 0 in the sea."""
+        im = Image.new("L", (self.W, self.H))
+        for s in shapes: ImageDraw.Draw(im).polygon([self.dot(p) for p in s], fill=255)
+        out = np.zeros((self.H, self.W), np.float32)
+        for r in (6, 20, 60): out += (np.asarray(im.filter(ImageFilter.GaussianBlur(r)), np.float32) / 127.5 - 1) * r * STEP * 0.8
+        return out
+
+    def middle(self, area, t=0.5):
+        p = np.array(self.ways[area]); s = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; return np.interp(s[-1] * t, s, p[:, 0]), np.interp(s[-1] * t, s, p[:, 1])
+
+    def rows(self, k0, k1):
+        x, z = np.meshgrid(np.arange(self.W, dtype=np.float32) * STEP + self.x0, np.arange(k0, k1, dtype=np.float32) * STEP + self.z0); n = lambda size, seed, o=1: np.asarray(L.noise(x, z, size, seed, o), np.float32); S = L.smooth
+        main, limb = self.main[k0:k1], self.limbs[k0:k1]; shore = np.maximum(main, limb) + 14 * n(90, 301, 2); wx, wz = x + 260 * n(900, 302, 3), z + 260 * n(900, 303, 3); hills, rough, fold = n(700, 304, 4), n(120, 305, 3), 1 - np.abs(n(260, 306, 2)) * 2
+        far = {a: L.line_distance(wx, wz, p) for a, p in self.ways.items()}; road = np.min([L.line_distance(x + 22 * n(160, 307), z + 22 * n(160, 308), p) for p in self.ways.values()], axis=0)
+        ring = lambda c: np.hypot(x - c[0], z - c[1]) + 60 * n(300, 309, 2)
+        lake = ring((lambda c: (c[0], c[1] - 520))(self.middle("Deathcrater Lake of Fortunes"))); pit = ring((lambda c: (c[0], c[1] - 250))(self.middle("The Great Crater of Zenith Decay"))); mid = self.middle("Magnanimous Sanctuary"); peak = ring((mid[0], mid[1] - 420))
+        mesa = S((n(520, 310, 2) - 0.02) / 0.1); wild = 78 + 26 * hills + 5 * rough
+        h = {"forest": wild - 2, "marsh": 65 + 5 * rough + 6 * hills, "dark forest": 104 + 24 * hills + 6 * rough, "canyon": 74 + 86 * S((np.abs(n(330, 311, 3)) - 0.07) / 0.1) + 8 * rough, "old iron": 82 + 12 * hills + 12 * S((n(150, 312) - 0.35) / 0.1), "barren": 88 + 22 * hills + 9 * rough,
+             "ash": 92 + 20 * hills + 9 * rough, "under": 84 - 16 * S(fold) + 46 * S((n(300, 313, 3) - 0.1) / 0.3), "jade": 86 + 34 * mesa + 8 * rough, "wind": 80 + 30 * np.abs(hills) + 4 * rough, "desert": 74 + 14 * fold + 8 * hills, "myth": 92 + 34 * hills + 8 * rough, "cloud": 150 + 26 * hills + 10 * rough,
+             "plateau": 88 + 62 * mesa + 8 * hills, "harvest": 80 + 5 * hills + 40 * S((x - self.towns["Fifticia"][0]) / 5000)}
+        areas = list(self.ways); D = np.stack([far[a] for a in areas]); w = np.exp(-(D / 420) ** 1.5) + 1e-9; away = np.full(x.shape, np.exp(-(1150 / 420) ** 1.5), np.float32); height = (sum(w[i] * h[WAY[a]] for i, a in enumerate(areas)) + away * wild) / (w.sum(0) + away)
+        near = np.argmin(D, 0); g = np.array([NAMES.index(WAY[a]) for a in areas])[near]; g = np.where(D.min(0) > 1150 + 200 * n(200, 314), np.where(n(420, 315, 2) > 0.05, NAMES.index("forest"), NAMES.index("plains")), g)
+        def put(mask, name): g[mask] = NAMES.index(name)
+        height += np.where(lake < 900, 110 * np.exp(-((lake - 430) / 150) ** 2) - 0, 0); height = np.where(lake < 430, np.minimum(height, 52 + 150 * S((lake - 300) / 130)), height); put(lake < 760, "ash")                            # the dead volcano with a lake in it
+        height = np.where(pit < 1000, height * S((pit - 560) / 330) + (66 + 5 * rough) * (1 - S((pit - 560) / 330)) + 38 * np.exp(-((pit - 780) / 110) ** 2), height); put(pit < 860, "ash")                                          # the great crater
+        height = np.maximum(height, 262 * (1 - S((peak - 260) / 90)) + 4 * rough); put(peak < 300, "plateau")                                                                                                                       # the continent's highest plateau
+        put((height > 172) & (g != NAMES.index("cloud")) & (g != NAMES.index("plateau")), "rock"); put((g == NAMES.index("plateau")) & (np.abs(mesa - 0.5) < 0.4), "rock")
+        stream = np.abs(L.line_distance(x + 60 * n(300, 316, 2), z + 60 * n(300, 317, 2) + 190, self.ways["The Torrential River of Soaring Winds"])); height = np.where(stream < 170, height * S((stream - 26) / 140) + 55 * (1 - S((stream - 26) / 140)), height)
+        only = (limb > 0) & (main <= 0); height = np.where(only, 82 + 12 * hills + 3 * rough, height); put(only, "unnamed")
+        height = 62 + (height - 62) * S(shore / 130) + np.where(shore < 0, np.maximum(shore * 0.22, -30), 1.5 * S(shore / 12)); put((shore < 26) & (shore > -30), "beach")
+        for name, (a, b, size) in self.towns.items():                # towns: level ground, a wall as wide as the town will be
+            if name in BUILT: continue
+            r = np.hypot(x - a, z - b)
+            if r.min() > size: continue
+            i, k = np.unravel_index(np.argmin(r), r.shape); level = 84.0; t = S((r - size / 2) / 160); height = height * t + level * (1 - t); put(r < size / 2, "town"); height[(r < size / 2) & (r > size / 2 - 9)] = level + 14
+        X0, Z0, X1, Z1 = self.land.box; t = S(np.minimum.reduce([x - X0, X1 - x, z - Z0, Z1 - z]) / 500) * S((main + 60) / 60); k, i = np.nonzero(t.max(1) > 0)[0], np.nonzero(t.max(0) > 0)[0]
+        if len(k) and len(i):                                  # the first region as it is
+            s = np.s_[k[0]:k[-1] + 1, i[0]:i[-1] + 1]; F = self.land.fields(x[s], z[s]); height[s] = height[s] * (1 - t[s]) + F["height"] * t[s]; b = np.array([NAMES.index(q) for q in ("plains", "forest", "dark forest", "marsh", "rock", "water", "beach", "sea", "dark forest", "forest", "plains")])[F["biome"]]; open_ = (b == NAMES.index("plains")) & (np.maximum(np.hypot(x[s] + 1000, (z[s] - 150) * 1.6) - 1750 - 200 * n(400, 318, 2)[s], 0) > 0); g[s] = np.where((t[s] > 0.5) & ~open_, b, g[s])
+        dry = height > 62.5; put((road < 7) & dry, "road")
+        for name, wide in BUILT.items():
+            a, b, _ = self.towns[name]; r = np.hypot(x - a, z - b)
+            if r.min() < wide: put(r < wide / 2, "town"); height[(r < wide / 2) & (r > wide / 2 - 9)] += 14
+        put(~dry & (main > 40), "water"); put(~dry & (main <= 40) & (shore < -30), "sea"); return np.clip(height * PER, 0, TOP * PER).astype(np.uint16), g.astype(np.uint8)
+
+
+def work(k):
+    here = work.here = getattr(work, "here", None) or Whole(); return here.rows(k, min(k + 128, here.H))
+
+
+def make(folder):
+    """height.png (a dot is STEP blocks, y * PER), ground.png (a number a dot: NAMES) and Whole()."""
+    import concurrent.futures as cf
+    folder.mkdir(parents=True, exist_ok=True); w = Whole()
+    with cf.ProcessPoolExecutor(3) as ex: H, G = zip(*ex.map(work, range(0, w.H, 128)))
+    H, G = np.vstack(H), np.vstack(G); Image.fromarray(H).save(folder / "height.png"); Image.fromarray(G).save(folder / "ground.png"); return w, H, G
+
+
+def view(H, G):
+    """The land from above in colours, lit from the north-west."""
+    y = H.astype(np.float32) / PER; c = np.array([v[0] for v in GROUNDS.values()], np.float32)[G]; b, a = np.gradient(y); s = np.clip(1 - (a + b) * 0.075, 0.55, 1.35); sea = y < 62; s = np.where(sea, 1 - (62 - y) * 0.012, s * (0.92 + (y - 62) / 900)); return Image.fromarray(np.clip(c * s[..., None], 0, 255).astype(np.uint8))
+
+
+#        WorldPainter's colours for notes on the map (its Annotations layer; they never get into a world)
+THIN, THICK, RED, ORANGE, YELLOW, BLACK = 8, 1, 14, 2, 5, 15
+
+
+def notes(w):
+    """Lines to judge sizes by, a dot a STEP: a thin one every 16 chunks (256 blocks), a thick one every 64 (1024); how far one sees from Thirdrema at 10, 16 and 32 chunks; names."""
+    from .picture import font
+    im = Image.new("L", (w.W, w.H)); d = ImageDraw.Draw(im); d.fontmode = "1"
+    for every, colour, wide in ((256, THIN, 1), (1024, THICK, 4)):
+        for x in range(w.x0 // every * every, w.x1 + 1, every): d.line([w.dot((x, w.z0)), w.dot((x, w.z1))], fill=colour, width=wide)
+        for z in range(w.z0 // every * every, w.z1 + 1, every): d.line([w.dot((w.x0, z)), w.dot((w.x1, z))], fill=colour, width=wide)
+    x, z = w.dot(w.towns["Thirdrema"][:2])
+    for chunks, colour in ((10, RED), (16, ORANGE), (32, YELLOW)): r = chunks * 16 / STEP; d.ellipse((x - r, z - r, x + r, z + r), outline=colour, width=5)
+    for name, (a, b, size) in w.towns.items(): x, z = w.dot((a, b)); d.text((x, z - max(size / 2 / STEP, 20) - 34), name.upper(), font=font(52), fill=THICK, anchor="mm", stroke_width=6, stroke_fill=BLACK)
+    return im
+
+
+def worldpainter(folder, app, java="java"):
+    """folder/SLF_continent.world, made by WorldPainter itself (`app`: its folder)."""
+    import subprocess
+    w = Whole(); f = folder.resolve(); big = lambda im, name: im.resize((w.W * STEP, w.H * STEP), Image.NEAREST).save(f / name, compress_level=1); big(Image.open(f / "ground.png"), "ground_full.png"); big(notes(w), "notes_full.png"); q = json.dumps
+    y = Image.fromarray(np.asarray(Image.open(f / "height.png"), np.float32) / PER).resize((w.W * STEP, w.H * STEP), Image.BILINEAR); Image.fromarray(np.rint(np.asarray(y)).astype(np.uint16)).save(f / "height_full.png", compress_level=1)          # whole blocks: finer heights make the file five times as large
+    table = [[i, t, b.upper(), tree] for i, (_, t, b, tree) in enumerate(GROUNDS.values())]
+    (f / "make.js").write_text(f"""var T = Java.type('org.pepsoft.worldpainter.Terrain'), Terrains = Java.type('java.util.Arrays').asList(T.VALUES), B = Java.type('org.pepsoft.worldpainter.biomeschemes.Minecraft1_21Biomes').class, map = {q(table)}, dir = {q(str(f))};
+function biome(n) {{ return B.getField('BIOME_' + n).getInt(null); }}
+function image(n) {{ return wp.getHeightMap().fromFile(dir + '/' + n).go(); }}
+function layer(n) {{ return wp.getLayer().withName(n).go(); }}          // (WorldPainter wants one operation finished before the next begins)
+var land = image('height_full.png'), format = wp.getMapFormat().withId('org.pepsoft.anvil.1.20.5').go(), world = wp.createWorld().fromHeightMap(land).shift({w.x0}, {w.z0}).fromLevels(0, {TOP}).toLevels(0, {TOP}).withWaterLevel(62).withMapFormat(format).withLowerBuildLimit(-64).withUpperBuildLimit(320).go();
+world.setName('SLF continent'); print('land'); var ground = image('ground_full.png'), on = function() {{ return wp.applyHeightMap(ground).toWorld(world).shift({w.x0}, {w.z0}); }};
+var t = on().applyToTerrain(); map.forEach(function(m) {{ t = t.fromLevel(m[0]).toTerrain(Terrains.indexOf(T.valueOf(m[1]))); }}); t.go(); print('ground');
+var L = layer('Biomes'), b = on().applyToLayer(L); map.forEach(function(m) {{ b = b.fromLevel(m[0]).toLevel(biome(m[2])); }}); b.go(); print('biomes');
+['Deciduous', 'Pine', 'Jungle'].forEach(function(n) {{ var k = layer(n), l = on().applyToLayer(k); map.forEach(function(m) {{ if (m[3] === n) l = l.fromLevel(m[0]).toLevel(8); }}); l.go(); }}); print('trees');
+var lines = image('notes_full.png'); L = layer('Annotations'); var a = wp.applyHeightMap(lines).toWorld(world).shift({w.x0}, {w.z0}).applyToLayer(L); [{THIN}, {THICK}, {RED}, {ORANGE}, {YELLOW}, {BLACK}].forEach(function(n) {{ a = a.fromLevel(n).toLevel(n); }}); a.go(); print('notes');
+world.getDimensions().forEach(function(d) {{ d.setGridEnabled(true); d.setGridSize(16); }}); wp.saveWorld(world).toFile(dir + '/SLF_continent.world').go(); print('saved');
+""", encoding="utf-8")
+    subprocess.run([java, "-Xmx9g", "-Djava.awt.headless=true", "-classpath", f"{app}/.install4j/*:{app}/lib/*", "org.pepsoft.worldpainter.tools.ScriptingTool", str(f / "make.js")], check=True, cwd=f)

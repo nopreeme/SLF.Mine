@@ -476,4 +476,13 @@ class Thirdrema(unittest.TestCase):
         self.assertFalse([c for c in build.CUTS if B[0] < c < B[2]]); a = self.p.c.a; self.assertTrue((np.array([n.endswith("air") for n in self.p.c.names])[a[-1]]).all(), "something is cut off at the top")
 
 
+class WholeContinent(unittest.TestCase):
+    """The preview of the continent (tools/world/whole.py)."""
+    def test_every_town_stands_on_land_and_every_area_has_a_ground(self):
+        from world import whole
+        w = whole.Whole(); self.assertEqual(set(whole.WAY), set(w.ways)); self.assertLessEqual(set(whole.WAY.values()), set(whole.NAMES)); self.assertEqual(((w.x1 - w.x0) % 128, w.x0 % 128), (0, 0))
+        for name in ("Firstia", "Nineshill", "Fifticia"):
+            i, k = (int(v) for v in w.dot(w.towns[name][:2])); H, G = w.rows(k - 1, k + 2)
+            self.assertGreater(H[1, i] / whole.PER, 63, name); self.assertIn(whole.NAMES[G[1, i]], ("town", "road"), name)
+
 if __name__ == "__main__": unittest.main()

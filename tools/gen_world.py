@@ -3,6 +3,7 @@
     python tools/gen_world.py continent [out.png]          the whole continent (tools/world_map.json), with walking times
     python tools/gen_world.py plan [out.png] [scale]       the first region (tools/world/plan.json), drawn from the land itself
     python tools/gen_world.py heightmap [folder]           the land as pictures WorldPainter (and others) can import: heights (16 bit), biomes
+    python tools/gen_world.py whole [folder] [WorldPainter]  the whole continent as land to look at (a proposal, see world/whole.py): heights, grounds, a view; with WorldPainter's folder also a .world file
     python tools/gen_world.py map [out.png] [area]         a piece as it is built, seen from above (no game needed)
     python tools/gen_world.py world [out.zip] [area]       a piece as a world for a server or singleplayer, with the packs inside; needs the server of tests/live
     python tools/gen_world.py repack old.zip new.zip       a finished world with the packs as they are now, in a minute (the land and what stands on it are kept)
@@ -42,6 +43,10 @@ def main(argv):
     if what == "continent": print(picture.continent(out or Path("slf_continent.png")))
     elif what == "plan": print(picture.region(land.Land(float(argv[2]) if len(argv) > 2 else None), out or Path("slf_plan.png")))
     elif what == "heightmap": heightmap(out or Path("slf_heightmap"))
+    elif what == "whole":
+        from world import whole
+        f = out or Path("slf_whole"); _, H, G = whole.make(f); whole.view(H, G).save(f / "view.png")
+        if len(argv) > 2: whole.worldpainter(f, argv[2])
     elif what in ("map", "world"):
         from world import build
         area = tuple(int(v) for v in argv[2].split(",")) if len(argv) > 2 else build.whole(AREA); piece = build.World(area, "picture" if what == "map" else "chunks")
