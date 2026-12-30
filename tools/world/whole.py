@@ -138,7 +138,7 @@ def notes(w):
 
 
 def worldpainter(folder, app, java="java"):
-    """folder/SLF_continent.world, made by WorldPainter itself (`app`: its folder)."""
+    """folder/SLF_continent.world, made by WorldPainter itself (`app`: its folder), and SLF_continent.png: how WorldPainter shows it from above, a dot a block, without lines or names."""
     import subprocess
     w = Whole(); f = folder.resolve(); big = lambda im, name: im.resize((w.W * STEP, w.H * STEP), Image.NEAREST).save(f / name, compress_level=1); big(Image.open(f / "ground.png"), "ground_full.png"); big(notes(w), "notes_full.png"); q = json.dumps
     y = Image.fromarray(np.asarray(Image.open(f / "height.png"), np.float32) / PER).resize((w.W * STEP, w.H * STEP), Image.BILINEAR); Image.fromarray(np.rint(np.asarray(y)).astype(np.uint16)).save(f / "height_full.png", compress_level=1)          # whole blocks: finer heights make the file five times as large
@@ -154,5 +154,9 @@ var L = layer('Biomes'), b = on().applyToLayer(L); map.forEach(function(m) {{ b 
 ['Deciduous', 'Pine', 'Jungle'].forEach(function(n) {{ var k = layer(n), l = on().applyToLayer(k); map.forEach(function(m) {{ if (m[3] === n) l = l.fromLevel(m[0]).toLevel(8); }}); l.go(); }}); print('trees');
 var lines = image('notes_full.png'); L = layer('Annotations'); var a = wp.applyHeightMap(lines).toWorld(world).shift({w.x0}, {w.z0}).applyToLayer(L); [{THIN}, {THICK}, {RED}, {ORANGE}, {YELLOW}, {BLACK}].forEach(function(n) {{ a = a.fromLevel(n).toLevel(n); }}); a.go(); print('notes');
 world.getDimensions().forEach(function(d) {{ d.setGridEnabled(true); d.setGridSize(16); }}); wp.saveWorld(world).toFile(dir + '/SLF_continent.world').go(); print('saved');
+var dim = world.getDimensions().iterator().next(), R = Java.type('org.pepsoft.worldpainter.TileRenderer'), Picture = Java.type('java.awt.image.BufferedImage'), colours = Java.type('org.pepsoft.worldpainter.ColourScheme').DEFAULT;
+var r = new R(dim, colours, new (Java.type('org.pepsoft.worldpainter.biomeschemes.CustomBiomeManager'))(), 0, false, null), x0 = dim.getLowestX(), z0 = dim.getLowestY(), im = new Picture(dim.getWidth() * 128, dim.getHeight() * 128, Picture.TYPE_INT_RGB);
+r.setContourLines(false); r.setHiddenLayers(new (Java.type('java.util.HashSet'))(Java.type('java.util.Arrays').asList(layer('Annotations'), layer('Biomes')))); r.setLightOrigin(Java.type('org.pepsoft.worldpainter.TileRenderer$LightOrigin').NORTHWEST);
+dim.getTiles().forEach(function(t) {{ r.renderTile(t, im, (t.getX() - x0) * 128, (t.getY() - z0) * 128); }}); Java.type('javax.imageio.ImageIO').write(im, 'png', new (Java.type('java.io.File'))(dir + '/SLF_continent.png')); print('picture');
 """, encoding="utf-8")
     subprocess.run([java, "-Xmx9g", "-Djava.awt.headless=true", "-classpath", f"{app}/.install4j/*:{app}/lib/*", "org.pepsoft.worldpainter.tools.ScriptingTool", str(f / "make.js")], check=True, cwd=f)

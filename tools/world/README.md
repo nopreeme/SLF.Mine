@@ -6,12 +6,15 @@ continent) and [`plan.json`](plan.json) (the land of the first region). It needs
 | Command | What you get |
 |---|---|
 | `continent [out.png]` | The whole continent after the owner's map, with walking times |
-| `whole [folder] [WorldPainter]` | The whole continent as land at the size the owner chose, about 6000 x 4000 blocks (`whole.py`; 2.62 blocks to a unit of the map): the real first region, a proposal for the rest, the outer lands blank. With the folder of WorldPainter 2.27 (Java 21) it also makes `SLF_continent.world`, with chunk lines and names as annotations |
+| `whole [folder] [WorldPainter]` | The whole continent as land at the size the owner chose, about 6000 x 4000 blocks (`whole.py`; 2.62 blocks to a unit of the map): the real first region, a proposal for the rest, the outer lands blank. With the folder of WorldPainter 2.27 (Java 21) it also makes `SLF_continent.png` (the land from above, without lines or names) and `SLF_continent.world`, with chunk lines and names as annotations |
 | `plan [out.png] [scale]` | The first region, Firstia to Thirdrema, drawn from the land itself |
 | `map [out.png] [area]` | A piece as it is built, seen from above, in seconds |
 | `world [out.zip] [area]` | A piece as a world for a server or singleplayer, with both packs inside. Needs the server of [tests/live](../../tests/live/README.md) (`SLF_JAVA`, `SLF_MC_SERVER_DIR`) |
 | `repack old.zip new.zip` | A finished world with the packs as they are now, in a minute. Only when the land and what stands on it have not changed |
 | `heightmap [folder]` | Heights (16 bit) and biomes as pictures, to import into WorldPainter |
+
+**Keep the WorldPainter file current:** whenever the land changes (`plan.json`, `land.py`, `whole.py`), run `whole` with WorldPainter again and give the owner
+the new `SLF_continent.world` and `SLF_continent.png` together with the world. Both are too large for the repo.
 
 An area is `x0,z0,x1,z1` in blocks, on whole chunks (default: `-3024,-512,704,1040`, from the
 coast by Firstia through the Rampant Forest over Secondil and the Diremarsh to Thirdrema). World files, pictures and reference art do not go into the repo.
