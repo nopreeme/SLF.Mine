@@ -372,6 +372,11 @@ class Stamina(Base):
                 self.assertEqual(S.score("slf.stm"), 10 + amount); self.assertEqual(S.effects().get("regeneration"), 1); self.assertEqual((S.score("slf.fed") or 0) > 170, fed); S.cmd(f"effect clear {S.player}")
                 self.assertIn("passed", S.cmd(f"execute if items entity {S.player} weapon.mainhand #slf:{kind}") if S.cmd(f"item replace entity {S.player} weapon.mainhand with {item}") else "")
 
+    def test_the_farmers_milk_is_no_antidote(self):
+        """No cure for poison before Secondil."""
+        S.cmd(f"clear {S.player}"); S.as_player("function slf:give/milk_bundle"); S.wait_ticks(2); c = S.cmd(f"data get entity {S.player} Inventory"); self.assertIn("milk_bundle", c); self.assertNotIn("clear_all_effects", c); self.assertIn("minecraft:consumable", c)
+        for f in ("quest/turn_in/awaken", "quest/turn_in/herd", "quest/turn_in/serpent", "quest/turn_in/outskirts", "quest/turn_in/brute", "quest/turn_in/guardian"): self.assertNotIn("antidote", open(os.path.join(REPO, "data_pack", "data", "slf", "function", f + ".mcfunction"), encoding="utf-8").read(), f)
+
     def test_health_comes_back_out_of_a_fight(self):
         S.cmd(f"damage {S.player} 12"); S.wait_cycle(); S.wait_cycle(); self.assertLess(S.score("slf.calm"), 5); self.assertNotIn("regeneration", S.effects())
         self.assertTrue(self.wait_for(lambda: "regeneration" in S.effects(), 8))
