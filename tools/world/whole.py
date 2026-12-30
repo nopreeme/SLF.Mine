@@ -1,5 +1,6 @@
 """The whole continent as land to look at, after the owner's map: for WorldPainter and for judging sizes. A proposal, not the game's world: outside the first region
-(which is the real one, from land.py) heights and grounds only follow what the map and DESIGN.md say about each area. The outer lands stay blank."""
+(which is the real one, from land.py) heights and grounds only follow what the map and DESIGN.md say about each area. The outer lands stay blank.
+Where the land is known better, a picture says so: traced.png in the folder, a dot a STEP, its numbers TRACED. It is made by hand from pictures that are not ours, so it stays out of this repo."""
 from __future__ import annotations
 import json
 
@@ -17,6 +18,7 @@ GROUNDS = {"sea": ((44, 84, 138), "SAND", "ocean", None), "beach": ((222, 206, 1
            "jade": ((52, 116, 92), "MOSS", "jungle", "Jungle"), "wind": ((146, 190, 122), "GRASS", "meadow", None), "desert": ((232, 212, 146), "DESERT", "desert", None), "myth": ((38, 104, 74), "PODZOL", "old_growth_spruce_taiga", "Pine"),
            "cloud": ((232, 236, 244), "DEEP_SNOW", "snowy_slopes", None), "plateau": ((104, 146, 74), "GRASS", "windswept_forest", "Deciduous"), "harvest": ((196, 178, 84), "GRASS", "sunflower_plains", None), "unnamed": ((150, 152, 156), "STONE", "stony_shore", None),
            "road": ((214, 186, 132), "GRASS_PATH", "plains", None), "town": ((226, 120, 92), "COBBLESTONE", "plains", None), "water": ((70, 128, 178), "SAND", "river", None)}
+TRACED = {"sea": 1, "water": 2, "lowland": 3, "forest": 4, "hills": 5, "mountains": 6}           # 0: not known
 NAMES = list(GROUNDS); WAY = {"The Rampant Forest": "forest", "Diremarsh Waste": "marsh", "Prismatic Forest Grotto": "dark forest", "Canyon of Ancient Souls": "canyon", "Ruins of Past Glories": "old iron", "Barren Darkruin": "barren", "Deathcrater Lake of Fortunes": "ash",
     "The Great Crater of Zenith Decay": "ash", "The Indomitable Path to The Underworld": "under", "The Subterranean Labyrinth of Tragic Jade Gloom": "jade", "Iron Ruin of the Divinity": "old iron", "The Torrential River of Soaring Winds": "wind",
     "The Great Desert Of Scorching Wastelands and Toxic Rain": "desert", "Great Mythological Forest": "myth", "The Floating Sea of Woven Clouds": "cloud", "Magnanimous Sanctuary": "plateau", "The Boardwalk of Flashing Thunder and Countless Harvests": "harvest"}
@@ -24,19 +26,24 @@ BUILT = {"Firstia": 170, "Secondil": 202, "Thirdrema": 300}    # how wide these 
 
 
 class Whole:
-    def __init__(self):
+    def __init__(self, traced=None):
         self.land = L.Land(); self.scale = self.land.scale; m = json.loads(L.MAP.read_text(encoding="utf-8")); fx, fy = m["towns"]["Firstia"]["at"]; q = self.q = lambda p: ((p[0] - fx) * self.scale, (p[1] - fy) * self.scale)
         self.coast = [q(p) for p in m["coast"]]; self.outer = [[q(p) for p in v] for v in m["outer_lands"].values()]; T = m["towns"]; self.towns = {k: (*q(v["at"]), v["size"] * self.scale) for k, v in T.items()}
         self.ways = {r["area"]: [q(p) for p in (T[r["from"]]["at"], *r["via"], T[r["to"]]["at"])] for r in m["roads"]}
         P = np.array([p for o in (self.coast, *self.outer) for p in o]); a = 128 * STEP; self.x0, self.z0 = (int(v // a * a - a) for v in P.min(0)); self.x1, self.z1 = (int(v // a * a + 2 * a) for v in P.max(0)); self.W, self.H = (self.x1 - self.x0) // STEP, (self.z1 - self.z0) // STEP
-        self.main, self.limbs = self.inland([self.coast]), self.inland(self.outer)
+        self.traced = np.asarray(Image.open(traced)) if traced and traced.exists() else np.zeros((self.H, self.W), np.uint8); t = self.traced
+        self.main, self.limbs = self.inland([self.coast], t), self.inland(self.outer)
+        if t.any():                                            # how surely it is known (fading at its edges), and how high it lies
+            blur = lambda a, r, top=1: np.asarray(Image.fromarray(np.uint8(a * 255 / top)).filter(ImageFilter.GaussianBlur(r)), np.float32) * top / 255; self.sure = L.smooth((blur(t > 0, 50) - 0.5) / 0.4); self.limbs = np.where(t > 0, -250, self.limbs)
+            level = np.array([50, 50, 84, 76, 82, 106, 158], np.float32)[t]; self.level = 0.45 * blur(level, 9, 170) + 0.55 * blur(level, 34, 170); wet = (t == TRACED["water"]).astype(np.float32); self.wet = blur(wet, 3)
 
     def dot(self, p): return (p[0] - self.x0) / STEP, (p[1] - self.z0) / STEP
 
-    def inland(self, shapes):
+    def inland(self, shapes, traced=None):
         """How far a dot lies from the shore, in blocks, up to about 250; below 0 in the sea."""
         im = Image.new("L", (self.W, self.H))
         for s in shapes: ImageDraw.Draw(im).polygon([self.dot(p) for p in s], fill=255)
+        if traced is not None and traced.any(): im = Image.fromarray(np.where(traced > 0, np.where(traced == TRACED["sea"], 0, 255), np.asarray(im)).astype(np.uint8))
         out = np.zeros((self.H, self.W), np.float32)
         for r in (6, 20, 60): out += (np.asarray(im.filter(ImageFilter.GaussianBlur(r)), np.float32) / 127.5 - 1) * r * STEP * 0.8
         return out
@@ -57,11 +64,16 @@ class Whole:
         areas = list(self.ways); D = np.stack([far[a] for a in areas]); w = np.exp(-(D / 420) ** 1.5) + 1e-9; away = np.full(x.shape, np.exp(-(1150 / 420) ** 1.5), np.float32); height = (sum(w[i] * h[WAY[a]] for i, a in enumerate(areas)) + away * wild) / (w.sum(0) + away)
         near = np.argmin(D, 0); g = np.array([NAMES.index(WAY[a]) for a in areas])[near]; g = np.where(D.min(0) > 1150 + 200 * n(200, 314), np.where(n(420, 315, 2) > 0.05, NAMES.index("forest"), NAMES.index("plains")), g)
         def put(mask, name): g[mask] = NAMES.index(name)
-        height += np.where(lake < 900, 110 * np.exp(-((lake - 430) / 150) ** 2) - 0, 0); height = np.where(lake < 430, np.minimum(height, 52 + 150 * S((lake - 300) / 130)), height); put(lake < 760, "ash")                            # the dead volcano with a lake in it
+        height = np.where(lake < 1000, height * S((lake - 700) / 250) + (84 + 105 * np.exp(-((lake - 210) / 190) ** 2) + 4 * rough) * (1 - S((lake - 700) / 250)), height); height = np.where(lake < 190, np.minimum(height, 54 + 130 * S((lake - 120) / 80)), height)
+        moat = np.abs(lake - 690 - 30 * n(160, 319)); height = np.minimum(height, 54 + 60 * S((moat - 60) / 90) + 400 * (moat > 150)); put(lake < 620, "ash")               # the dead volcano: a small lake in its crater, a ring of water around it
         height = np.where(pit < 1000, height * S((pit - 560) / 330) + (66 + 5 * rough) * (1 - S((pit - 560) / 330)) + 38 * np.exp(-((pit - 780) / 110) ** 2), height); put(pit < 860, "ash")                                          # the great crater
         height = np.maximum(height, 262 * (1 - S((peak - 260) / 90)) + 4 * rough); put(peak < 300, "plateau")                                                                                                                       # the continent's highest plateau
         put((height > 172) & (g != NAMES.index("cloud")) & (g != NAMES.index("plateau")), "rock"); put((g == NAMES.index("plateau")) & (np.abs(mesa - 0.5) < 0.4), "rock")
         stream = np.abs(L.line_distance(x + 60 * n(300, 316, 2), z + 60 * n(300, 317, 2) + 190, self.ways["The Torrential River of Soaring Winds"])); height = np.where(stream < 170, height * S((stream - 26) / 140) + 55 * (1 - S((stream - 26) / 140)), height)
+        if self.traced.any():                                  # the land as traced
+            t, u = self.traced[k0:k1], self.sure[k0:k1]; high = self.level[k0:k1]; high = high + (high - 70) / 40 * (9 * hills + 5 * rough) + 3 * rough; height = height * (1 - u) + high * u; k = u > np.clip(0.5 + 1.3 * hills, 0.08, 0.95)
+            put(k & (t == TRACED["forest"]) & ~np.isin(g, [NAMES.index(q) for q in ("jade", "myth", "dark forest")]), "forest"); put(k & (t == TRACED["hills"]), "wind"); put(k & (t == TRACED["mountains"]) & (height > 118 + 10 * rough), "rock"); put(k & (t == TRACED["mountains"]) & (height > 172 + 12 * hills), "cloud")
+            low = k & (t == TRACED["lowland"]); put(low & (g == NAMES.index("rock")), "barren"); wet = S((self.wet[k0:k1] - 0.12) / 0.3); height = height * (1 - wet) + 56 * wet
         only = (limb > 0) & (main <= 0); height = np.where(only, 82 + 12 * hills + 3 * rough, height); put(only, "unnamed")
         height = 62 + (height - 62) * S(shore / 130) + np.where(shore < 0, np.maximum(shore * 0.22, -30), 1.5 * S(shore / 12)); put((shore < 26) & (shore > -30), "beach")
         for name, (a, b, size) in self.towns.items():                # towns: level ground, a wall as wide as the town will be
@@ -79,15 +91,15 @@ class Whole:
         put(~dry & (main > 40), "water"); put(~dry & (main <= 40) & (shore < -30), "sea"); return np.clip(height * PER, 0, TOP * PER).astype(np.uint16), g.astype(np.uint8)
 
 
-def work(k):
-    here = work.here = getattr(work, "here", None) or Whole(); return here.rows(k, min(k + 128, here.H))
+def work(k, traced):
+    here = work.here = getattr(work, "here", None) or Whole(traced); return here.rows(k, min(k + 128, here.H))
 
 
 def make(folder):
     """height.png (a dot is STEP blocks, y * PER), ground.png (a number a dot: NAMES) and Whole()."""
     import concurrent.futures as cf
-    folder.mkdir(parents=True, exist_ok=True); w = Whole()
-    with cf.ProcessPoolExecutor(3) as ex: H, G = zip(*ex.map(work, range(0, w.H, 128)))
+    folder.mkdir(parents=True, exist_ok=True); traced = folder / "traced.png"; w = Whole(traced)
+    with cf.ProcessPoolExecutor(3) as ex: H, G = zip(*ex.map(work, range(0, w.H, 128), [traced] * (w.H // 128)))
     H, G = np.vstack(H), np.vstack(G); Image.fromarray(H).save(folder / "height.png"); Image.fromarray(G).save(folder / "ground.png"); return w, H, G
 
 

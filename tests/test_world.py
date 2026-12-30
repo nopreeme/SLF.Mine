@@ -485,4 +485,13 @@ class WholeContinent(unittest.TestCase):
             i, k = (int(v) for v in w.dot(w.towns[name][:2])); H, G = w.rows(k - 1, k + 2)
             self.assertGreater(H[1, i] / whole.PER, 63, name); self.assertIn(whole.NAMES[G[1, i]], ("town", "road"), name)
 
+    def test_land_that_is_known_takes_the_place_of_the_proposal(self):
+        import tempfile
+        from pathlib import Path
+        from PIL import Image
+        from world import whole
+        w = whole.Whole(); i, k = (int(v) for v in w.dot(w.middle("Barren Darkruin"))); t = np.zeros((w.H, w.W), np.uint8); t[k - 300:k + 300, i - 300:i + 300] = whole.TRACED["mountains"]; t[k - 40:k + 40, i - 40:i + 40] = whole.TRACED["water"]; t[k - 300:k - 150, i - 300:i + 300] = whole.TRACED["sea"]
+        with tempfile.TemporaryDirectory() as d: f = Path(d) / "traced.png"; Image.fromarray(t).save(f); H = whole.Whole(f).rows(k - 220, k + 180)[0] / whole.PER
+        self.assertLess(H[220, i], 62); self.assertGreater(H[350, i], 110); self.assertLess(H[0, i], 62)
+
 if __name__ == "__main__": unittest.main()
