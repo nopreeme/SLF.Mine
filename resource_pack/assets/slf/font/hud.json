@@ -16,69 +16,6 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_level.png",
-      "height": 13,
-      "ascent": 10,
-      "chars": [
-        "\ue100"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "slf:font/hud/pill_exp.png",
-      "height": 13,
-      "ascent": 10,
-      "chars": [
-        "\ue101"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "slf:font/hud/pill_focus.png",
-      "height": 13,
-      "ascent": 10,
-      "chars": [
-        "\ue102"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "slf:font/hud/pill_points.png",
-      "height": 13,
-      "ascent": 10,
-      "chars": [
-        "\ue103"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "slf:font/hud/pill_mahni.png",
-      "height": 13,
-      "ascent": 10,
-      "chars": [
-        "\ue104"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "slf:font/hud/pill_standby.png",
-      "height": 13,
-      "ascent": 10,
-      "chars": [
-        "\ue105"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "slf:font/hud/pill_max.png",
-      "height": 13,
-      "ascent": 10,
-      "chars": [
-        "\ue106"
-      ]
-    },
-    {
-      "type": "bitmap",
       "file": "slf:font/hud/pill_notice_mahni.png",
       "height": 13,
       "ascent": 10,
@@ -372,33 +309,6 @@
       "ascent": 10,
       "chars": [
         "\ue127"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "slf:font/hud/icon_star.png",
-      "height": 9,
-      "ascent": 8,
-      "chars": [
-        "\ue140"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "slf:font/hud/icon_flask.png",
-      "height": 9,
-      "ascent": 8,
-      "chars": [
-        "\ue141"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "slf:font/hud/icon_focus.png",
-      "height": 9,
-      "ascent": 8,
-      "chars": [
-        "\ue142"
       ]
     },
     {

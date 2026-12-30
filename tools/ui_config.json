@@ -20,18 +20,19 @@
   },
 
   "status_line": {
-    "_about": "The action-bar status line (slf:player/hud). Each segment is a pill: an icon, then text and live scores. 'reserve' is the widest text the pill must fit: sized from SLF's real limits (EXP needed tops out at 5000, focus thresholds at 8000, mana stays under 10000). 'states' are checked top to bottom; the first whose condition matches is shown (players without a class or with the status line hidden get no pills, but still get the bars and notices).",
+    "_about": "The status pills beside the hotbar (slf:ui/pills, drawn in the action bar by slf:player/hud). They stay below the chat, which ends 40 px above the bottom of the screen. x: from the screen centre to the pills on either side (29 px of it is room for the off-hand slot; keep x + the widest pill <= 213, half of a small window). rows: each row's top, in px above the bottom of the screen. 'place' is a segment's side and row; two segments shown together need different places. Each segment is a pill: an icon, then text and live scores. 'reserve' is the widest text the pill must fit: sized from SLF's real limits (EXP needed tops out at 5000, focus thresholds at 8000, mana stays under 10000). 'states' are checked top to bottom; the first whose condition matches is shown (players without a class or with the status pills hidden get none, but still get the bars and notices).",
     "font": "chunky",
-    "gap": 3,
+    "x": 121,
+    "rows": {"top": 30, "low": 15},
     "pill": {"pill_shape": "angled", "pill_border": "glow", "pill_fill_mode": "gradient", "pill_fill": "#0C1A30", "pill_outline": "#5ADCFF", "pill_opacity": 82, "decoration": "corner nubs"},
     "segments": {
-      "level": {"icon": "star", "color": "#BEF5FF", "parts": ["Lv ", {"score": "slf.level"}], "reserve": "Lv 150"},
-      "exp": {"icon": "flask", "color": "#A6FF4D", "parts": [{"score": "slf.exp"}, "/", {"score": "slf.exp_next"}], "reserve": "9999/9999"},
-      "focus": {"icon": "focus", "color": "#7FE8FF", "parts": [{"score": "slf.sp"}, "/", {"score": "slf.threshold"}], "reserve": "9999/9999"},
-      "points": {"icon": "points", "color": "#FFD648", "parts": [{"score": "slf.sp_points"}], "reserve": "9999"},
-      "mahni": {"icon": "coin", "color": "#FFAA00", "parts": [{"score": "slf.mahni"}, " M"], "reserve": "999999 M"},
-      "standby": {"icon": "none", "color": "#FF8CF0", "parts": ["STANDBY"], "reserve": "STANDBY"},
-      "max": {"icon": "none", "color": "#FFD648", "parts": ["MAX"], "reserve": "MAX"}
+      "level": {"place": ["left", "top"], "icon": "star", "color": "#BEF5FF", "parts": ["Lv ", {"score": "slf.level"}], "reserve": "Lv 150"},
+      "exp": {"place": ["right", "top"], "icon": "flask", "color": "#A6FF4D", "parts": [{"score": "slf.exp"}, "/", {"score": "slf.exp_next"}], "reserve": "9999/9999"},
+      "focus": {"place": ["right", "low"], "icon": "focus", "color": "#7FE8FF", "parts": [{"score": "slf.sp"}, "/", {"score": "slf.threshold"}], "reserve": "9999/9999"},
+      "points": {"place": ["left", "low"], "icon": "points", "color": "#FFD648", "parts": [{"score": "slf.sp_points"}], "reserve": "9999"},
+      "mahni": {"place": ["right", "low"], "icon": "coin", "color": "#FFAA00", "parts": [{"score": "slf.mahni"}, " M"], "reserve": "999999 M"},
+      "standby": {"place": ["right", "top"], "icon": "none", "color": "#FF8CF0", "parts": ["STANDBY"], "reserve": "STANDBY"},
+      "max": {"place": ["right", "top"], "icon": "none", "color": "#FFD648", "parts": ["MAX"], "reserve": "MAX"}
     },
     "states": [
       {"when": "unless entity @s[tag=slf.class_chosen,tag=!slf.hud_off]", "show": []},
@@ -43,7 +44,7 @@
   },
 
   "notices": {
-    "_about": "Short messages shown in place of the status line for a few seconds. Show one with: function slf:ui/notice/<name> (set slf.notice_v first for notices that print it). English only: the pixel font has no Japanese.",
+    "_about": "Short messages shown above the bars for a few seconds. Show one with: function slf:ui/notice/<name> (set slf.notice_v first for notices that print it). English only: the pixel font has no Japanese.",
     "seconds": 3,
     "list": {
       "mahni": {"_about": "Mahni purse picked up", "icon": "coin", "color": "#FFAA00", "parts": ["+", {"score": "slf.notice_v"}, " Mahni"], "reserve": "+9999 Mahni"},
@@ -95,13 +96,13 @@
   },
 
   "bars": {
-    "_about": "HP, STM and MP bars in place of the hearts, hunger and armor icons (the vanilla ones are made invisible). x: from the screen centre (the hearts row starts at -91, the hunger row at +10); y: px below the action bar's text (hearts row 33, armor row 23). STM is stamina (slf:stamina/*): once it is empty you can't sprint until 'again_at' percent are back (the mark on the bar); it is green after a meal. The armor value shows at x_armor, just right of STM, when you wear armor.",
+    "_about": "HP, STM and MP bars in place of the hearts, hunger and armor icons (the vanilla ones are made invisible). x: from the screen centre (the hearts row starts at -91, the hunger row at +10); y: px below the action bar's text (hearts row 33). All of them stay in the hearts row: anything higher on the left is covered by the chat. STM is stamina (slf:stamina/*): once it is empty you can't sprint until 'again_at' percent are back (the mark on the bar); it is green after a meal. The armor value shows at x_armor, just right of STM, when you wear armor.",
     "enabled": true,
     "width": 81,
     "x_hp": -91,
     "x_stm": 10,
     "y": 33,
-    "y_mp": 23,
+    "x_mp": -175,
     "x_armor": 94,
     "font": "slim",
     "padding": 2,

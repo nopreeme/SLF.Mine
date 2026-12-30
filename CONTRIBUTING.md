@@ -273,12 +273,12 @@ Create or edit `data_pack/data/slf/loot_table/<boss>_drops.json` and add an entr
 
 ## How to Change the UI
 
-The Holo look (menus, containers, hotbar, buttons, boss bars) and the status line above the hotbar are generated
+The Holo look (menus, containers, hotbar, buttons, boss bars) and the status pills beside the hotbar are generated
 by `tools/gen_ui.py` from **`tools/ui_config.json`**. Edit the config, then run:
 
 ```bash
 python tools/gen_ui.py                    # rewrites the UI textures, fonts and slf:player/hud
-python tools/gen_ui.py --preview hud.png  # also saves a picture of every status-line state
+python tools/gen_ui.py --preview hud.png  # also saves a picture of every state of the pills and every notice
 ```
 
 - **`gui`**: the style preset and which vanilla textures to redraw (`"all"` or a list of texture keys). With
@@ -286,17 +286,18 @@ python tools/gen_ui.py --preview hud.png  # also saves a picture of every status
   so no vanilla icon shows up next to a Holo one.
 - **`boss_bars`**: the fill color of each boss-bar color. Bosses keep their vanilla color names, so
   `bossbar ... color yellow` still picks the Holo yellow bar.
-- **`status_line`**: the pills. Each segment has an `icon` (`star`, `flask`, `mana`, `focus`, `points`, `coin`, ...
+- **`status_line`**: the pills beside the hotbar. The chat covers the left of the screen down to 40 px above its bottom, whatever the
+  window size, so everything that stays on screen must be lower than that (a test checks it). `x` and `rows` set where the pills
+  are, and `place` which side and row a segment takes. Each segment has an `icon` (`star`, `flask`, `mana`, `focus`, `points`, `coin`, ...
   or `none`), a `color`, its `parts` (text, or `{"score": "<objective>"}`) and a `reserve`: the widest text the pill
   must hold. `states` are checked top to bottom; the first `when` (an `execute` condition) that matches is shown,
   and the last one has no condition.
 
-- **`notices`**: short messages shown in place of the status line for a few seconds (quest counts, Mahni pickups,
+- **`notices`**: short messages shown above the bars for a few seconds (quest counts, Mahni pickups,
   the marsh). Show one with `function slf:ui/notice/<name>`; for notices that print `slf.notice_v`, set it first.
   **Never use `title ... actionbar` directly**: it would wipe the HP and STM bars (a test checks this).
 - **`bars`**: the HP, STM and MP bars that replace the hearts, the hunger icons and the armor icons. HP sits in
-  the hearts row, STM in the hunger row (it is the hunger level; the mark is where sprinting stops), MP above HP
-  where the armor icons were, and the armor value shows as a shield and a number right of STM. Colors follow the vanilla hearts (poisoned, withered, frozen,
+  the hearts row, STM in the hunger row (it is stamina; the mark is where you can sprint again), MP left of HP, and the armor value shows as a shield and a number right of STM. Colors follow the vanilla hearts (poisoned, withered, frozen,
   absorption) and hunger (low, Hunger effect).
 
 - **`areas`**: the banner that pops up when a player enters a town or region. A town is marked in the world by an

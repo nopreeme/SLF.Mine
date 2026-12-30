@@ -3148,15 +3148,17 @@ class HoloUI(Base):
         self.assertIn('hpt: "poisoned"', S.cmd("data get storage slf:hud a"))
         S.cmd(f"effect clear {S.player}")
 
-    def test_notice_replaces_the_status_line_for_a_few_seconds(self):
-        self.grant("swordsman")
+    def test_notice_shows_for_a_few_seconds_beside_the_pills(self):
+        self.grant("swordsman"); S.as_player("function slf:player/hud")
+        out = S.cmd("data get storage slf:hud pills")
+        for o in ("slf.level", "slf.sp_points", "slf.exp", "slf.mahni"): self.assertIn(f'"{o}"', out)
         S.as_player("function slf:ui/notice/orcs")
         self.assertEqual((S.score("slf.notice"), S.score("slf.notice_t")), (2, 3))
         S.wait_ticks(90)
         self.assertEqual(S.score("slf.notice_t"), 0, "the notice never went away")
 
     def test_hud_functions_report_no_errors(self):
-        for fn in ("player/hud", "ui/bars", "ui/second", "ui/notice/mahni", "ui/notice/watch_away"):
+        for fn in ("player/hud", "ui/bars", "ui/pills", "ui/second", "ui/notice/mahni", "ui/notice/watch_away"):
             out = S.as_player(f"function slf:{fn}")
             self.assertNotIn("rror", out, fn); self.assertNotIn("Unknown", out, fn)
 
