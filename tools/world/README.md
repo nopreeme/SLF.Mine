@@ -14,7 +14,8 @@ continent) and [`plan.json`](plan.json) (the land of the first region). It needs
 | `heightmap [folder]` | Heights (16 bit) and biomes as pictures, to import into WorldPainter |
 
 **Keep the WorldPainter file current:** whenever the land changes (`plan.json`, `land.py`, `whole.py`), run `whole` with WorldPainter again and give the owner
-the new `SLF_continent.world` and `SLF_continent.png` together with the world. Both are too large for the repo.
+the new `SLF_continent.world` and `SLF_continent.png` together with the world. Both are too large for the repo. First put `traced.png` (the north-west, traced by hand; the owner has it) into the folder:
+without it that corner is only the plain proposal, and `whole` says so.
 
 An area is `x0,z0,x1,z1` in blocks, on whole chunks (default: `-3024,-512,704,1040`, from the
 coast by Firstia through the Rampant Forest over Secondil and the Diremarsh to Thirdrema). World files, pictures and reference art do not go into the repo.

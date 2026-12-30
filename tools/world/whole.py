@@ -111,6 +111,7 @@ def make(folder):
     """height.png (a dot is STEP blocks, y * PER), ground.png (a number a dot: NAMES) and Whole()."""
     import concurrent.futures as cf
     folder.mkdir(parents=True, exist_ok=True); traced = folder / "traced.png"; w = Whole(traced)
+    print(f"land known better: {traced}" if traced.is_file() else f"NO {traced}: the north-west is only the plain proposal. Copy the traced picture there first (it is not in the repo).")
     with cf.ProcessPoolExecutor(3) as ex: H, G = zip(*ex.map(work, range(0, w.H, 128), [traced] * (w.H // 128)))
     H, G = np.vstack(H), np.vstack(G); Image.fromarray(H).save(folder / "height.png"); Image.fromarray(G).save(folder / "ground.png"); return w, H, G
 
