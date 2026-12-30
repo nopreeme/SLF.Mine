@@ -2508,6 +2508,11 @@ class Secondil(Base):
         self.buy(4); self.assertEqual(S.score("slf.mahni"), 0); self.assertTrue(self.has("minecraft:mushroom_stew"))
         S.cmd("kill @e[tag=slf.npc]"); self.set("slf.mahni", 100); self.assertIn("too far", self.buy(1)); self.assertEqual(S.score("slf.mahni"), 100)
 
+    def test_the_alchemists_shop_in_firstia(self):
+        """Potions and a shield before the snake, but never an antidote."""
+        self.place("alchemist"); self.set("slf.q.awaken", 3); self.set("slf.mahni", 60); text, buttons = self.shop("alchemist"); self.assertEqual(buttons, ["Buy: Basic Health Potion", "Buy: Wood Shield"]); self.assertNotIn("Antidote", text)
+        self.buy(40); self.assertEqual(S.score("slf.mahni"), 40); self.assertTrue(self.has("minecraft:potion")); self.buy(41); self.assertEqual(S.score("slf.mahni"), 5); self.assertTrue(self.has("minecraft:shield"))
+
     def test_garrens_shop_repairs_and_discount(self):
         wear = lambda slot: S.cmd(f'data get entity {S.player} equipment.{slot}.components."minecraft:damage"')
         self.place("garren"); self.set("slf.mahni", 500)
@@ -2826,7 +2831,7 @@ class GarrensQuests(Base):
         S.cmd(f"give {S.player} minecraft:raw_iron 3"); self.talk("garren"); self.assertEqual(S.score("slf.q.pickaxe"), 1)
         S.cmd(f"give {S.player} minecraft:raw_iron 1"); S.as_player("function slf:give/gray_ore"); self.money(); self.talk("garren")
         self.assertEqual((S.score("slf.q.pickaxe"), S.score("slf.exp"), S.score("slf.mahni")), (2, 200, 75))
-        self.assertTrue(self.has("minecraft:iron_chestplate")); self.assertFalse(self.has("minecraft:raw_iron"))
+        self.assertTrue(self.has("minecraft:iron_leggings")); self.assertFalse(self.has("minecraft:raw_iron"))
         self.talk("garren"); self.accept(15); self.assertEqual(S.score("slf.q.splitblade"), 1)
         for _ in range(4): S.as_player("function slf:give/mud_frog_skin")
         self.money(); self.talk("garren")
