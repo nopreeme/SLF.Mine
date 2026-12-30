@@ -86,7 +86,7 @@ class TestWorld(unittest.TestCase):
 
     def test_every_house_can_be_entered(self):
         """From the square one walks to every door; and no roof model reaches further than the game allows."""
-        c = self.p.c; walk = lambda x, z: all(c.get(x, F.Y + i, z).split("[")[0] in OPEN + ("stone_button", "smooth_stone_slab") for i in (0, 1)); seen = {(0, 8)}; todo = [(0, 8)]
+        c = self.p.c; walk = lambda x, z: all(c.get(x, F.Y + i, z).split("[")[0] in OPEN + ("smooth_stone_slab",) for i in (0, 1)); seen = {(0, 8)}; todo = [(0, 8)]
         while todo:
             x, z = todo.pop()
             for q in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)):

@@ -79,11 +79,19 @@ def lane(p):
         else: T.broad(c, x, Y, z, r, 0)
     for d, s in ((7, 7), (6, 9), (17, 13), (43, 3), (54, 4)): x, z = at(d, s); T.blob(c, x, Y, z, 1.4, 1.2, "azalea_leaves", r.randrange(1 << 30))
     for d in range(6, 56):
-        for s in (-6, -5, -4, -3, 3, 4, 5, 6):
+        for s in (-8, -7, -6, -5, -4, -3, 3, 4, 5, 6):
             x, z = at(d, s); under, here = c.get(x, Y - 1, z), c.get(x, Y, z)
-            if 10 < d < 20 and -6 < s < -3: continue
-            if here == "air" and under.startswith("grass_block") and r.random() < (0.35 if s == -4 and d < 20 else 0.55): c.set(x, Y, z, "short_grass")
-            elif here == "air" and under.startswith("waxed") and r.random() < 0.025: c.set(x, Y, z, "stone_button[face=floor,facing=north,powered=false]")
+            if 5 < d < 20 and s < -2:                          # by the first house nothing hides the jar, the fruit and the fence
+                if here in ("short_grass", "fern", "tall_grass[half=lower]", *W.FLOWERS): c.set(x, Y, z, "air"); c.set(x, Y + 1, z, "air") if here.startswith("tall") else None
+                i, k = p.ix(x, z); p.plain[k, i] = False
+            elif here == "air" and under.startswith("grass_block") and r.random() < 0.55: c.set(x, Y, z, "short_grass")
+            elif here == "air" and under == W.EARTH and r.random() < 0.05: W.prop(Frame(c, x, Y, z, r.randrange(4)), 0, 0, 0, "pebbles", r.uniform(0.7, 1.1))
+    for d in range(-4, 56):                                    # the grass creeps over the edges
+        for s in range(-7, 8):
+            x, z = at(d, s)
+            if c.get(x, Y - 1, z) != W.EARTH or c.get(x, Y, z) != "air": continue
+            for k, (a, b) in enumerate(((0, -1), (1, 0), (0, 1), (-1, 0))):
+                if c.get(x + a, Y - 1, z + b).startswith("grass_block"): W.prop(Frame(c, x, Y, z, k), 0, 0, 0, "grass_edge")
 
 
 def footprint(x, z, way, w, d, more=1):
@@ -120,7 +128,7 @@ def shape(p):
 def ground(p):
     """Streets and the square, painted on the grass."""
     for pts, w in STREETS:
-        x0, z0, x1, z1 = min(a for a, _ in pts) - 6, min(b for _, b in pts) - 6, max(a for a, _ in pts) + 6, max(b for _, b in pts) + 6; (i0, k0), (i1, k1) = p.ix(x0, z0), p.ix(x1, z1); s = np.s_[k0:k1, i0:i1]; d = line_distance(p.gx[s], p.gz[s], pts) + 0.9 * noise(p.gx[s], p.gz[s], 5, 31); p.paint(s, d < w, ((W.EARTH, 1),), 32)
+        x0, z0, x1, z1 = min(a for a, _ in pts) - 6, min(b for _, b in pts) - 6, max(a for a, _ in pts) + 6, max(b for _, b in pts) + 6; (i0, k0), (i1, k1) = p.ix(x0, z0), p.ix(x1, z1); s = np.s_[k0:k1, i0:i1]; d = line_distance(p.gx[s], p.gz[s], pts) + 0.9 * noise(p.gx[s], p.gz[s], 5, 31) + 0.75 * noise(p.gx[s], p.gz[s], 2.2, 36); p.paint(s, d < w, ((W.EARTH, 1),), 32)
     (i0, k0), (i1, k1) = p.ix(-20, -20), p.ix(20, 20); s = np.s_[k0:k1, i0:i1]; d = np.hypot(p.gx[s], p.gz[s]) + 0.8 * noise(p.gx[s], p.gz[s], 4, 33); p.paint(s, d < PLAZA, ((W.EARTH, 54), ("andesite", 14), ("stone_bricks", 20), ("cobblestone", 12)), 34); p.paint(s, d < 5.2, (("stone_bricks", 60), ("cobblestone", 25), ("mossy_stone_bricks", 15)), 35)
 
 

@@ -278,12 +278,23 @@ def shingles(p, seed=1):
     return paint(p, k)
 
 
+GRASS = pal("#46602a", "#526e31", "#5e7d39", "#6b8d42", "#7ba04e")
+
+
 def trodden(p, seed=1):
-    """A sandy street, walked bare: flat patches, a few darker scuffs."""
-    r = np.random.default_rng(seed + 60); k = patches(seed + 60, 7, (6, 14), (2, 4), 2.6, 0.7)
-    for _ in range(5): a, b, w = r.integers(N), r.integers(N), r.integers(3, 8); k[b, (a + np.arange(w)) % N] = 1.2
-    for _ in range(3): k[r.integers(N), r.integers(N)] = 0.3
-    return paint(p, k)
+    """A sandy street, walked bare: browner where it is worn, in soft shapes that end before the block does, so that no grid shows; a few scuffs."""
+    r = np.random.default_rng(seed + 60); x, y = grid(); out = paint(p, np.full((N, N), 2.0))[..., :3].astype(float); brown = np.array([172, 146, 112.0]); w = np.zeros((N, N))
+    for _ in range(4): a, b, u, v = r.uniform(7, 25), r.uniform(7, 25), r.uniform(4, 9), r.uniform(2.5, 5); w = np.maximum(w, np.clip(1.25 - np.hypot((x - a) / u, (y - b) / v), 0, 0.75))
+    w *= np.clip(np.minimum(np.minimum(x, y), N - 1 - np.maximum(x, y)) / 3, 0, 1); w = np.round((w + 0.12 * r.random((N, N))) * 4) / 4 * 0.8; out = out * (1 - w[..., None]) + brown * w[..., None]
+    for _ in range(4): a, b, n = r.integers(2, 22), r.integers(2, 30), r.integers(3, 8); out[b, a:a + n] = p[1]; out[b + 1, a + 1:a + n] = p[3]
+    return out.astype(np.uint8)
+
+
+def grass_edge(seed=1):
+    """Blades of grass seen from above, reaching over the edge of a path; the rest is clear."""
+    r = np.random.default_rng(seed); out = np.zeros((N, N, 4), np.uint8); long = np.clip(8 + 5 * np.sin(np.arange(N) * 2 * np.pi / N * 2 + 1) + r.integers(-5, 6, N), 1, 20).astype(int)
+    for i, n in enumerate(long): out[:n, i, :3] = GRASS[np.clip(r.integers(0, 4, n) + (np.arange(n) > n - 3), 0, 4)]; out[:n, i, 3] = 255
+    return out
 
 
 def flags(p, seed=1):
