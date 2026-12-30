@@ -9,10 +9,10 @@ from . import land as L, trees as T, wilds
 from .canvas import Frame
 from .land import noise
 
-ARENA, FLOOR, LONG = (-2290, 246), 40, (64, 26)                 # the Mud Digger's canyon: its middle, the value of canyon() at the foot of its cliffs, and half its length and width
-DIG = (-1596, 330)                                             # Tomic's dig site, in the eastern reach
-CAMP = (-1462, 268)                                            # the Redcaps' camp in the reeds, at Secondil's western edge
-POOLS = [(-1748, 420), (-1890, 96), (-2104, 520)]              # deep pools, purple with algae
+ARENA, FLOOR, LONG = (-600, 232), 40, (64, 26)                 # the Mud Digger's canyon: its middle, the value of canyon() at the foot of its cliffs, and half its length and width
+DIG = (-430, 292)                                             # Tomic's dig site, in the eastern reach, south of Secondil
+CAMP = (-436, 206)                                            # the Redcaps' camp in the reeds, below Secondil's walls
+POOLS = [(-492, 304), (-556, -150), (-654, 122)]              # deep pools, purple with algae
 STONE = (("dripstone_block", 50), ("tuff", 18), ("andesite", 14), ("stone", 10), ("packed_mud", 8))
 PLACES = [(*ARENA, 86), (*DIG, 36), (*CAMP, 24), *((x, z, 24) for x, z in POOLS)]
 
@@ -23,7 +23,7 @@ def off(x, z): return min(math.hypot(x - a, z - b) - r for a, b, r in PLACES)
 def horns(land):
     """Every horn of the marsh: (x, z, how wide, how high, which way it curves). The same list for every piece of the map."""
     if "horns" in land.cache: return land.cache["horns"]
-    x0, z0, x1, z1 = -2480, -512, -1040, 1040; q = 36; g = [(i, k) for i in range(x0 // q, x1 // q) for k in range(z0 // q, z1 // q)]; u = lambda s: np.array([float(L.rnd(i, k, s)[()] if np.ndim(L.rnd(i, k, s)) == 0 else np.ravel(L.rnd(i, k, s))[0]) for i, k in g])
+    x0, z0, x1, z1 = -756, -144, -252, 396; q = 36; g = [(i, k) for i in range(x0 // q, x1 // q) for k in range(z0 // q, z1 // q)]; u = lambda s: np.array([float(L.rnd(i, k, s)[()] if np.ndim(L.rnd(i, k, s)) == 0 else np.ravel(L.rnd(i, k, s))[0]) for i, k in g])
     X = np.array([i * q for i, _ in g]) + (u(201) * q).astype(int); Z = np.array([k * q for _, k in g]) + (u(202) * q).astype(int); F = land.fields(X[None], Z[None]); f = {k: F[k][0] for k in ("wet", "road", "river", "lake", "bank", "mountain")}; a, b, c = u(203), u(204), u(205); out = []
     for n in range(len(g)):
         x, z = int(X[n]), int(Z[n]); bank = f["bank"][n]
@@ -176,7 +176,7 @@ def redcaps(p):
     p.marks["redcaps"] = (CAMP[0], L.WATER + 2, CAMP[1] + 3, 0)
 
 
-SIGNS = [(-1424, 153, "w", ["Diremarsh", "Waste", "Stay on rock", "or planks"]), (-2196, 238, "e", ["The canyon", "MUD DIGGER", "Not alone!"]), (-2372, 268, "e", ["Thirdrema", "The road ahead", "is not open", "yet"])]
+SIGNS = [(-532, 57, "e", ["Diremarsh", "Waste", "Stay on rock", "or planks"]), (-514, 224, "e", ["The canyon", "MUD DIGGER", "Not alone!"]), (-678, 176, "s", ["Thirdrema", "Its great gate", "is just ahead"])]
 
 
 def veins(p):
@@ -190,7 +190,7 @@ def veins(p):
                 i, k = p.ix(x, z); y = int(h[k, i]); road = float(F["road"][k, i]); a = c.a[:, k, i]
                 if F["biome"][k, i] != L.MARSH or y < L.WATER + 1 or y > 82 or road < 6 or off(x, z) < -30 or a[y - c.LOW] not in rock or a[y + 1 - c.LOW:y + 4 - c.LOW].any() or np.ptp(h[k - 1:k + 2, i - 1:i + 2]) > 2: continue
                 near = min(math.hypot(x - a, z - b) for a, b in POOLS)
-                if lot < (0.75 if road < 150 else 0.55): p.veins.append(("fossil" if near < 60 or (road > 260 and kind < 0.3) else "silver" if road > 70 and kind < 0.45 else "gray", x, y, z))
+                if lot < (0.75 if road < 150 else 0.55): p.veins.append(("fossil" if near < 60 or (road > 90 and kind < 0.3) else "silver" if road > 40 and kind < 0.45 else "gray", x, y, z))
                 break
 
 

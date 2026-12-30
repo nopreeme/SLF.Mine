@@ -18,7 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from world import land, picture  # noqa: E402
 
-AREA = (-3024, -512, 704, 1040)
+AREA = (-1264, -720, 320, 720)
 
 
 def strip(z):

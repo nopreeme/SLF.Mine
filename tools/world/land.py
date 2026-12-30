@@ -55,6 +55,11 @@ def curve(pts, n=6):
     return out + [tuple(pts[-1])]
 
 
+def place(name):
+    """A place of the plan in blocks, for the modules that build there ("scale": how many blocks a unit of the map is)."""
+    p = json.loads(PLAN.read_text(encoding="utf-8")); return p["scale"] if name == "scale" else tuple(round(v * p["scale"]) for v in p["places"][name]["at"])
+
+
 def length(pts): return float(sum(np.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])))
 
 
@@ -84,34 +89,36 @@ class Land:
 
     def fields(self, x, z):
         """x, z: arrays of blocks. Everything the builders need to know about the land there."""
-        blocks = self.scale; s = blocks * 3 / 16                                   # s: how large the small shapes are (1.5 at 8 blocks to a unit)
+        blocks = self.scale; s = blocks * 3 / 16; tight = min(1, s / 1.5)                                   # s: how large the small shapes are (1.5 at 8 blocks to a unit); tight: how much nearer to each other the large ones lie than there
         x, z = np.asarray(x, float), np.asarray(z, float); F = {}; b = self.places["bridge"]
-        wob = 34 * s * smooth((np.hypot(x - b[0], z - b[1]) - 20) / 200); wx, wz = x + wob * noise(x, z, 130 * s, 1, 4), z + wob * noise(x, z, 130 * s, 2, 4)        # no straight coasts; the bridge stays where it is
+        f = self.places["firstia"]; wob = 34 * s * smooth((np.hypot(x - b[0], z - b[1]) - 20) / 200) * smooth((np.hypot(x - f[0], z - f[1]) - 110) / 90); wx, wz = x + wob * noise(x, z, 130 * s, 1, 4), z + wob * noise(x, z, 130 * s, 2, 4)        # no straight coasts; the bridge stays where it is, and the shore by Firstia
         F["forest"], F["marsh"], F["lake"] = (self.area(k, wx, wz) for k in ("forests", "marsh", "lakes"))
         F["marsh"] = F["marsh"] + 16 * noise(x, z, 60, 18, 2)
         for k, p in self.plan["places"].items():
             if "clearing" in p: F["forest"] = np.minimum(F["forest"], np.hypot(x - self.places[k][0], z - self.places[k][1]) - p["clearing"] + 9 * noise(x, z, 40, 3, 2))
-        r = [(self.at(self.lines("rivers", i, curve([(a * blocks, b * blocks) for a, b in q["at"]])), wx, wz) - q["width"] * (s / 1.5) ** 0.5) for i, q in enumerate(self.plan["rivers"])]; F["river"] = np.min(r, axis=0)      # (negative: in the water)
+        r = [(self.at(self.lines("rivers", i, curve([(a * blocks, b * blocks) for a, b in q["at"]])), wx, wz) - q["width"] * (blocks / self.plan["scale"]) ** 0.5) for i, q in enumerate(self.plan["rivers"])]; delta, isle = (self.area(k, wx, wz) if self.plan.get(k) else np.full(x.shape, -1e4) for k in ("delta", "islets")); r[0] = np.minimum(r[0], -delta); F["river"] = np.maximum(np.min(r, axis=0), isle); F["islet"] = isle; F["forest"] = np.maximum(F["forest"], isle)      # (negative: in the water; the delta belongs to the first river)
         F["coast"] = self.at(self.inside("coast", 0, self.coast), wx, wz)                                      # (negative: in the sea)
         F["road"] = np.min([self.at(self.lines("roads", i, p), x, z) for i, p in enumerate(self.roads.values())], axis=0)
 
         F["gorge"] = np.min([v for v, q in zip(r, self.plan["rivers"]) if "gorge" in q] or [np.full(x.shape, 1e4)], axis=0); rim = max([q.get("gorge", 0) for q in self.plan["rivers"]])
         h = TOWN + 2.5 * noise(x, z, 170, 4, 2) + noise(x, z, 45, 5); rough = smooth(F["forest"] / 160)
         h = h + rough * (4 + 8 * noise(x, z, 120, 6, 3)) + 13 * smooth(F["forest"] / 420) * smooth((-x - 60 * blocks) / (60 * blocks))                 # the forest climbs towards the gorge
-        for q in self.plan.get("hills", ()):                   # wooded hills: round-backed ridges, never on a road
-            d = line_distance(x, z, [(a * blocks, b * blocks) for a, b in q["at"]]) + 22 * noise(x, z, 90, 21, 3); h = h + q["up"] * smooth(1 - d / q["wide"]) * smooth((F["road"] - 22) / 60)
         m = np.zeros_like(h)
         for i, q in enumerate(self.plan["mountains"]):
-            d = self.at(self.inside("mountains", i, q["at"]), wx, wz); m = np.maximum(m, q["peak"] * np.clip(d / (105 * s), 0, 1) ** 0.75 * (0.38 + 0.95 * (1 - np.abs(noise(x, z, 95 * s, 7, 4))) ** 2.2) + 10 * smooth((d + 30 * s) / (45 * s)))
-        m = m * smooth((F["coast"] - 15) / 90); F["mountain"] = m; h = h + m
+            d = self.at(self.inside("mountains", i, q["at"]), wx, wz); m = np.maximum(m, q["peak"] * np.clip(d / (105 * max(s, 0.8)), 0, 1) ** 0.75 * (0.38 + 0.95 * (1 - np.abs(noise(x, z, 95 * max(s, 0.8), 7, 4))) ** 2.2) + 10 * smooth((d + 30 * s) / (45 * s)))
+        m = m * smooth((F["coast"] - 15 * tight) / (90 * tight)); F["mountain"] = m; h = h + m
+        if self.plan.get("spine"): d = np.min([self.at(self.lines("spine", i, [(a * blocks, b * blocks) for a, b in q["at"]]), x, z) for i, q in enumerate(self.plan["spine"])], axis=0) + 3 * noise(x, z, 14, 22, 2); F["spine"] = spine = np.where(d < 7, 17 + 5 * noise(x, z, 20, 23, 2), 0) * smooth((F["coast"] + 12) / 8)
         wet = smooth((F["marsh"] + 12) / 40) * (1 - smooth(m / 14)); v = noise(x, z, 105, 8, 3) - 0.04; F["bank"] = v; way = smooth((13 - F["road"]) / 8); up = 9 * smooth(v / 0.5) + (5 * np.maximum(noise(x, z, 24, 15, 2), 0) + 1.7 * noise(x, z, 6, 19, 2)) * smooth(v / 0.2)       # the marsh: level mud, shallow pools in it, and banks of rock
         flat = WATER - 1.0 * (np.minimum(-v - 0.13, noise(x, z, 38, 17, 2) - 0.12) > 0.05 * noise(x, z, 9, 16)) * (way < 0.05) + np.where(v > 0, 1 + up, 0) * (1 - way) + way * 2.4 * smooth(v / 0.25); h = h * (1 - wet) + wet * flat; F["wet"] = wet
         k = smooth((F["lake"] + 10) / 22); h = h * (1 - k) + k * (WATER - 3 - 6 * smooth(F["lake"] / 60))
-        near = np.hypot(x - b[0], z - b[1]); t = smooth((190 - F["gorge"]) / 150) * (1 - smooth(m / 25)); h = h * (1 - t) + t * (rim + 5 * noise(x, z, 60, 12, 2) * smooth((near - 34) / 60))      # high ground along the gorge, level at the bridge
+        near = np.hypot(x - b[0], z - b[1]); t = smooth(((190 if tight == 1 else 74) - F["gorge"]) / (150 if tight == 1 else 58)) * (1 - smooth(m / 25)) * (1 - smooth((F["lake"] + 26) / 22)); h = h * (1 - t) + t * (rim + 5 * noise(x, z, 60, 12, 2) * smooth((near - 34) / 60))      # high ground along the gorge, level at the bridge
+        if self.plan.get("spine"): h = h + spine
         bank = np.maximum(F["river"], 0); bank = np.where(F["gorge"] < F["river"] + 1, np.maximum(bank - 5 * np.clip(noise(x, z, 26, 13, 2), -0.2, 1), 0) * 5 - 2 * noise(x, z, 9, 14), bank * (2.6 + 0.9 * noise(x, z, 18, 9, 2))); h = np.minimum(h, np.where(F["river"] < 0, WATER - 4 + F["river"] * 0.15, WATER - 2 + bank))
+        if self.plan.get("bars"): h = np.where((np.min([self.at(self.lines("bars", i, [(a * blocks, b * blocks) for a, b in q["at"]]), x, z) for i, q in enumerate(self.plan["bars"])], axis=0) + 2 * noise(x, z, 9, 25, 2) < 5) & (F["river"] < 4), np.maximum(h, WATER + 6 + 2.5 * noise(x, z, 7, 26, 2)), h)
+        h = np.where(isle > 0, np.minimum(h, WATER + 0.6 + np.minimum(isle * 0.9, 5) + 1.5 * noise(x, z, 9, 24, 2)), h)
         for k, p in self.plan["places"].items():
             if "clearing" in p: fade = p.get("fade", 90); t = smooth((p["clearing"] + (fade if "fade" in p else 60) - np.hypot(x - self.places[k][0], z - self.places[k][1])) / fade) * smooth((F["river"] - 6) / 25); h = h * (1 - t) + t * p.get("level", TOWN if k == "firstia" else 84)
-        out = F["coast"] + 4 * noise(x, z, 22, 10, 2); t = smooth(out / 70); shore = WATER + 1 - np.where(out < 0, np.minimum(-out * 0.16, 14), 0) + np.clip(out, 0, 40) * 0.05; h = h * t + shore * (1 - t); F["shore"] = out
+        out = F["coast"] + 4 * noise(x, z, 22, 10, 2); t = smooth(out / (70 * tight)); t = np.maximum(t, smooth(spine / 8)) if self.plan.get("spine") else t; shore = WATER + 1 - np.where(out < 0, np.minimum(-out * 0.16, 14), 0) + np.clip(out, 0, 40) * 0.05; h = h * t + shore * (1 - t); F["shore"] = out
         F["height"] = h; hgt = np.rint(h).astype(int); F["h"] = hgt
         b = np.full(h.shape, PLAINS); b[F["forest"] > 0] = FOREST; b[F["forest"] > 50 * s] = DEEP; b[wet > 0.5] = MARSH; b[np.logical_or.reduce([np.hypot(x - self.places[k][0], z - self.places[k][1]) < p.get("clear sky", 0) for k, p in self.plan["places"].items()])] = PLAINS; b[(m > 40)] = PEAKS; b[(F["river"] < 3) | (F["lake"] > 0)] = RIVER; b[out < 14] = BEACH; b[out < -4] = OCEAN; F["biome"] = b
         return F

@@ -8,12 +8,12 @@ from . import trees as T
 from .canvas import Frame
 from .land import noise
 
-SIGNS = [(-150, 40, "e", ["Rampant Forest", "Keep to the", "road"]), (-560, 208, "e", ["Firstia  >", "", "<  Secondil"]), (-970, 185, "e", ["The bridge", "THE SNAKE", "is near. Turn", "back!"]), (-1106, 158, "w", ["Secondil", "The Crafted", "City"])]
-CAMPS = [(-438, 172), (-776, 250)]                             # a traveller's fire beside the road
-LAIRS = [(-640, 330), (-310, -30), (-930, 60)]                 # the goblins' huts, away from it
-SPRING = (-352, 96); SNAKE, DIRT = 24, 18                                # the snake's clearing, and the round of bare dirt in it (radius)
+SIGNS = [(-113, 5, "e", ["Rampant Forest", "Keep to the", "road"]), (-184, 12, "e", ["Firstia  >", "", "<  Secondil"]), (-180, 104, "e", ["The bridge", "THE SNAKE", "is near. Turn", "back!"]), (-305, 104, "s", ["Secondil", "The Crafted", "City"])]
+CAMPS = [(-188, -88), (-176, 134)]                             # a traveller's fire beside the road
+LAIRS = [(-125, 176), (-68, -322), (-218, 40)]                 # the goblins' huts, away from it
+SPRING = (-116, 40); SNAKE, DIRT = 24, 18                                # the snake's clearing, and the round of bare dirt in it (radius)
 
-LAMPS = 26                                                     # blocks between two lanterns along the forest road
+LAMPS = 20                                                     # blocks between two lanterns along the forest road
 
 
 def lamps(land):
@@ -22,7 +22,7 @@ def lamps(land):
     P = np.array(land.roads["Forest road"], float); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; (sx, sz), b = spots(land); s = land.places["secondil"]; out = []
     for i, q in enumerate(np.arange(0, d[-1], LAMPS)):
         x, z = np.interp(q, d, P[:, 0]), np.interp(q, d, P[:, 1]); a, e = np.interp(q + 2, d, P[:, 0]) - np.interp(q - 2, d, P[:, 0]), np.interp(q + 2, d, P[:, 1]) - np.interp(q - 2, d, P[:, 1]); n = np.hypot(a, e) or 1; k = 1 if i % 2 else -1; nx, nz = -e / n * k, a / n * k; X, Z = round(x + 5 * nx), round(z + 5 * nz); far = lambda u, v, r: np.hypot(X - u, Z - v) > r
-        if X > -124 or not far(sx, sz, SNAKE + 6) or abs(X - b[0]) < 44 or not far(*s, 130) or not all(far(u, v, 8) for u, v, *_ in SIGNS) or not all(far(u, v, 14) for u, v in CAMPS) or not far(*SPRING, 14): continue
+        if X > -100 or not far(sx, sz, SNAKE + 6) or not far(*b, 32) or not far(*s, 106) or not all(far(u, v, 8) for u, v, *_ in SIGNS) or not all(far(u, v, 14) for u, v in CAMPS) or not far(*SPRING, 14): continue
         out.append((X, Z, *((-int(np.sign(nx)), 0) if abs(nx) > abs(nz) else (0, -int(np.sign(nz))))))
     land.lamps = out; return out
 

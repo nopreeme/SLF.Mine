@@ -15,20 +15,30 @@ if np is not None: from world.canvas import Frame  # noqa: E402
 OPEN = ("air", "light", "short_grass", "tall_grass", "poppy", "dandelion", "cornflower", "oxeye_daisy", "azure_bluet", "allium", "fern", "leaf_litter")
 
 
+WORLD = (-1264, -720, 320, 720)                                # the main piece (gen_world.AREA)
 def apart(a, b): return a[0] > b[2] or b[0] > a[2] or a[1] > b[3] or b[1] > a[3]
 
 
 @unittest.skipIf(np is None, "needs numpy")
 class TestWorld(unittest.TestCase):
     @classmethod
-    def setUpClass(cls): cls.land = L.Land(); cls.p = build.Piece(cls.land, (-144, -128, 224, 128)); cls.p.make()
+    def setUpClass(cls): cls.land = L.Land(); cls.p = build.Piece(cls.land, (-144, -160, 144, 192)); cls.p.make()
 
     def test_the_plan_hangs_together(self):
-        for scale in (4, 8):
-            land = L.Land(scale); at = lambda k, f: float(land.fields(np.array([land.places[k][0]]), np.array([land.places[k][1]]))[f][0])
-            self.assertLess(at("bridge", "river"), 3, "the bridge is not over the river"); self.assertGreater(at("firstia", "coast"), 100)
+        for land in (L.Land(),):
+            scale = land.scale; at = lambda k, f: float(land.fields(np.array([land.places[k][0]]), np.array([land.places[k][1]]))[f][0])
+            self.assertLess(at("bridge", "river"), 3, "the bridge is not over the river"); self.assertGreater(at("firstia", "coast"), 90)
             for k in ("firstia", "secondil", "thirdrema"): self.assertLess(at(k, "forest"), 0); self.assertGreater(at(k, "h"), L.WATER + 5)
             for r in land.roads.values(): self.assertTrue(all(land.box[0] <= x <= land.box[2] and land.box[1] <= z <= land.box[3] for x, z in r))
+
+    def test_the_bridge_is_the_only_way_over_land_to_secondil(self):
+        """From Firstia's gate, two blocks at a time, swimming too, but not out in the sea or down the river's mouth."""
+        x0, z0 = -560, -680; x, z = np.meshgrid(np.arange(x0, 140, 2), np.arange(z0, 470, 2)); F = L.Land().fields(x, z); h = np.maximum(F["h"], L.WATER - 1); ok = F["coast"] > 6; n, w = h.shape; at = lambda a, b: ((b - z0) // 2, (a - x0) // 2); seen = {at(-100, 0)}; todo = list(seen); h, ok = h.tolist(), ok.tolist()
+        while todo:
+            i, k = todo.pop()
+            for a, b in ((i + 1, k), (i - 1, k), (i, k + 1), (i, k - 1)):
+                if 0 <= a < n and 0 <= b < w and (a, b) not in seen and ok[a][b] and h[a][b] - h[i][k] <= 2: seen.add((a, b)); todo.append((a, b))
+        self.assertIn(at(-228, 130), seen, "no way to the snake"); self.assertNotIn(at(-411, 45), seen, "a way round the bridge")
 
     def test_the_towns_stand_where_the_owner_put_them(self):
         """world_map.json is the owner's map: the first region has to keep to it."""
@@ -39,7 +49,7 @@ class TestWorld(unittest.TestCase):
         for name, g in zip(("Forest road", "East road"), F.GATES): r = self.land.roads[name]; self.assertLess(abs(np.interp(abs(g), [abs(x) for x, _ in r], [z for _, z in r])), 2.5, name)
 
     def test_pieces_fit_together(self):
-        x, z = np.meshgrid(np.arange(-420, -380), np.arange(0, 30)); a = self.land.fields(x, z)["h"]; b = self.land.fields(x[:, 20:], z[:, 20:])["h"]; self.assertTrue((a[:, 20:] == b).all())
+        x, z = np.meshgrid(np.arange(-180, -140), np.arange(0, 30)); a = self.land.fields(x, z)["h"]; b = self.land.fields(x[:, 20:], z[:, 20:])["h"]; self.assertTrue((a[:, 20:] == b).all())
 
     def test_houses_have_room(self):
         lots = F.lots(0); n = len(F.HOUSES)
@@ -114,7 +124,7 @@ class TestSecondil(unittest.TestCase):
     """The crafted city, the gorge before it and the bridge."""
     @classmethod
     def setUpClass(cls):
-        cls.p = build.Piece(L.Land(), (-1408, -16, -912, 288), (-1552, -416, 704, 608)); cls.p.make(); names = [n[10:].split("[")[0] for n in cls.p.c.names]
+        cls.p = build.Piece(L.Land(), (-576, -112, -144, 240), WORLD); cls.p.make(); names = [n[10:].split("[")[0] for n in cls.p.c.names]
         free = np.array([n in OPEN or n in ("lily_pad", "wall_torch", "ladder", "rail") or n.endswith(("_wall_sign", "_wall_banner", "_tulip", "carpet")) for n in names])[cls.p.c.a]
         firm = ~free & ~np.array([n.endswith(("fence", "_wall", "leaves")) or n in ("water", "lava") for n in names])[cls.p.c.a]; cls.stand = np.zeros(free.shape, bool); cls.stand[1:-1] = free[1:-1] & free[2:] & firm[:-2]
 
@@ -137,7 +147,7 @@ class TestSecondil(unittest.TestCase):
         x, y, z, _ = self.p.marks["magic_out"]; self.assertIn((x, z - 2), been); self.assertEqual(self.p.c.get(x, y, z + 1), "mud_bricks", "no wall behind the magic door")
         for u, v, way, *_, key in D.plots(): a, b = {"s": (0, 2), "n": (0, -2), "e": (2, 0), "w": (-2, 0)}[way]; self.assertIn((X + u + a, Z + v + b), been, f"no way to the door of {key}")
         self.assertFalse(any(max(abs(x - X), abs(z - Z)) < 19 for x, z in been), "the castle is open")
-        there = self.walk((sx, 91, sz), [(bx - 2, bz - 3, bx + 2, bz + 4)]); self.assertFalse(any(x < bx - 25 for x, _ in there), "a way over the gorge beside the bridge")
+        there = self.walk((sx, 91, sz), [(bx - 2, bz - 3, bx + 2, bz + 4)]); self.assertFalse(any(np.hypot(x - X, z - Z) < D.WALL + 12 for x, z in there), "a way over the gorge beside the bridge")
         gates = [(X + s * D.WALL - 3, Z - 4, X + s * D.WALL + 4, Z + 5) for s in (-1, 1)]; self.assertTrue(all(float(D.out(x - X, z - Z)) < D.WALL + 7 for x, z in self.walk((X + 80, D.BASE + 1, Z), gates)), "a hole in the wall")
 
     def test_houses_have_room(self):
@@ -169,8 +179,8 @@ class TestSecondil(unittest.TestCase):
     def test_tiles_meet_without_a_seam(self):
         """The world is built in tiles: where two overlap, both have to hold the same."""
         land = L.Land(); n = np.array
-        for x, world in ((build.CUTS[-1], (-1552, -416, 704, 608)), (-1424, (-3024, -512, 704, 1040))):          # the second runs through the dry ground before Secondil's marsh gate
-            a, b = (build.Piece(land, box, world) for box in ((x - 112, 32, x + 48, 256), (x - 48, 32, x + (112 if x > -1000 else 288), 256))); a.make(); b.make()
+        for x, world in ((build.CUTS[-1], WORLD), (-576, WORLD)):          # the second runs through the dry ground before Secondil's marsh gate
+            a, b = (build.Piece(land, box, world) for box in ((x - 112, 32, x + 48, 256), (x - 48, 32, x + (112 if x > -300 else 288), 256))); a.make(); b.make()
             A = n(a.c.names, object)[a.c.a[:, 32:-32, 112 - 4:112 + 4]]; B = n(b.c.names, object)[b.c.a[:, 32:-32, 48 - 4:48 + 4]]; self.assertEqual(int((A != B).sum()), 0, x)
 
     def test_one_can_climb_the_town_wall(self):
@@ -228,7 +238,7 @@ class Places(unittest.TestCase):
         x, y, z = places.START; self.assertLess(y + places.HIGH, 40); self.assertGreater(y, -62); self.assertLess(places.HALF, 16); self.assertGreater(L.TOWN + 1 - y, 80 + 8 + 8, "Firstia's banner would show in it")
 
     def test_lanterns_stand_beside_the_forest_road(self):
-        land_ = L.Land(); posts = wilds.lamps(land_); self.assertGreater(len(posts), 24); road = np.array(land_.roads["Forest road"], float)
+        land_ = L.Land(); posts = wilds.lamps(land_); self.assertGreater(len(posts), 14); road = np.array(land_.roads["Forest road"], float)
         a, b = road[:-1], road[1:]; ab = b - a; ab[(ab == 0).all(1)] = 1e-9
         for x, z, dx, dz in posts: q = np.array((x, z), float); s = np.clip(((q - a) * ab).sum(1) / (ab * ab).sum(1), 0, 1)[:, None]; d = np.hypot(*(a + s * ab - q).T).min(); self.assertTrue(3.5 < d < 7, (x, z, d)); self.assertEqual(abs(dx) + abs(dz), 1)
 
@@ -261,7 +271,7 @@ class SlantingRocks(unittest.TestCase):
             for a in range(-2, 3):
                 for b in range(-2, 3):
                     self.assertNotIn(p.c.get(X + a, Y - 1, Z + b), ("air",), i)
-                    for h in (0, 1): self.assertIn(p.c.get(X + a, Y + h, Z + b).split("[")[0], OPEN, i)
+                    for h in (0, 1): self.assertIn(p.c.get(X + a, Y + h, Z + b).split("[")[0], (*OPEN, "large_fern"), i)
 
     def test_one_can_climb_them_and_the_cave_looks_out(self):
         for k, v in K.ROCKS.items():
@@ -286,12 +296,12 @@ class SlantingRocks(unittest.TestCase):
 @unittest.skipIf(np is None, "needs numpy")
 class Diremarsh(unittest.TestCase):
     """The marsh behind Secondil: the track, the places its quests need, and rock to stand on."""
-    WORLD = (-2480, -512, 704, 1040); FREE = {n.split(":")[1] for n in json.loads((ROOT / "data_pack/data/slf/tags/block/solid_ground.json").read_text())["values"] if n[0] != "#"} | {"stone", "andesite", "tuff"}
+    FREE = {n.split(":")[1] for n in json.loads((ROOT / "data_pack/data/slf/tags/block/solid_ground.json").read_text())["values"] if n[0] != "#"} | {"stone", "andesite", "tuff"}
 
     @classmethod
     def setUpClass(cls):
         import concurrent.futures as cf
-        with cf.ProcessPoolExecutor(2) as ex: cls.west, cls.east = ex.map(marsh_piece, ((-2432, 96, -2112, 400), (-1760, 64, -1376, 464)))
+        with cf.ProcessPoolExecutor(2) as ex: cls.west, cls.east = ex.map(marsh_piece, ((-736, 48, -464, 368), (-544, 112, -272, 368)))
 
     def walk(self, p, start, shut=None):
         """Everywhere someone on foot gets to: steps of one block up or down, not into `shut`."""
@@ -307,12 +317,12 @@ class Diremarsh(unittest.TestCase):
     def reaches(self, been, x, z): return any((x + a, z + b) in been for a in range(-2, 3) for b in range(-2, 3))
 
     def test_the_track_leads_in_and_the_quests_places_can_be_reached(self):
-        p = self.east; road = [(round(x), round(z)) for x, z in p.land.roads["Marsh track"] if -1750 < x < -1390]; been = self.walk(p, p.marks["miner"][:3])
+        p = self.east; road = [(round(x), round(z)) for x, z in p.land.roads["Marsh track"] if -540 < x < -480 and z > 116]; been = self.walk(p, p.marks["miner"][:3])
         for x, z in road: self.assertTrue(self.reaches(been, x, z), f"the track breaks off at {x} {z}")
         x, _, z, _ = p.marks["redcaps"]; self.assertTrue(self.reaches(been, x, z)); self.assertIn((M.DIG[0], M.DIG[1] - 20), been, "the adit is shut")
 
     def test_the_canyon_is_open_only_where_the_track_runs(self):
-        p = self.west; x, y, z, _ = p.marks["digger"]; been = self.walk(p, (x, y, z)); road = [(round(a), round(b)) for a, b in p.land.roads["Marsh track"] if -2420 < a < -2125]
+        p = self.west; x, y, z, _ = p.marks["digger"]; been = self.walk(p, (x, y, z)); road = [(round(a), round(b)) for a, b in p.land.roads["Marsh track"] if -690 < a < -500 and b > 190]
         for a, b in road: self.assertTrue(self.reaches(been, a, b), f"the track breaks off at {a} {b}")
         q = M.canyon(p.gx, p.gz); shut = self.walk(p, (x, y, z), (q > M.FLOOR + 3) & (p.F["road"] < 14)); self.assertLess(max(float(M.canyon(a, b)) for a, b in shut), M.FLOOR + 16, "a way out over the cliffs")
 
@@ -326,11 +336,11 @@ class Diremarsh(unittest.TestCase):
             for kind, x, y, z in p.veins: self.assertIn(kind, ("gray", "silver", "fossil")); self.assertIn(p.c.get(x, y, z).split("[")[0], self.FREE); self.assertIn(p.c.get(x, y + 1, z).split("[")[0], OPEN); self.assertGreater(y, L.WATER)
 
     def test_tiles_meet_without_a_seam(self):
-        x = build.CUTS[0]; n = np.array; a, b = (marsh_piece(box) for box in ((x - 112, 224, x + 48, 384), (x - 48, 224, x + 112, 384)))
+        x = build.CUTS[0]; n = np.array; a, b = (marsh_piece(box) for box in ((x - 112, 160, x + 48, 320), (x - 48, 160, x + 112, 320)))
         A = n(a.c.names, object)[a.c.a[:, 32:-32, 112 - 4:112 + 4]]; B = n(b.c.names, object)[b.c.a[:, 32:-32, 48 - 4:48 + 4]]; self.assertEqual(int((A != B).sum()), 0)
 
 
-def marsh_piece(box): p = build.Piece(L.Land(), box, Diremarsh.WORLD); p.make(); return p
+def marsh_piece(box): p = build.Piece(L.Land(), box, WORLD); p.make(); return p
 
 
 
@@ -339,7 +349,7 @@ def cavern(z0, z1):
     from types import SimpleNamespace
     from world import grotto as G
     from world.canvas import Canvas
-    box = (-3632, z0 - 32, -2512, z1 + 32); c = type("Low", (Canvas,), {"TALL": 96})(box); c.a[:] = c.id("stone"); gx, gz = np.meshgrid(np.arange(box[0], box[2]), np.arange(box[1], box[3]))
+    box = (-1584, z0 - 32, -784, z1 + 32); c = type("Low", (Canvas,), {"TALL": 96})(box); c.a[:] = c.id("stone"); gx, gz = np.meshgrid(np.arange(box[0], box[2]), np.arange(box[1], box[3]))
     near = lambda x, z, by: box[0] - by <= x < box[2] + by and box[1] - by <= z < box[3] + by; p = SimpleNamespace(c=c, box=box, core=(box[0], z0, box[2], z1), gx=gx, gz=gz, F={}, displays=[], marks={}, near=near, holds=lambda x, z: near(x, z, 0)); G.build(p)
     kind = np.array([0 if n.split("[")[0][10:] in G.SOFT or "wall_sign" in n or "glow_lichen" in n else 1 if "water" in n and "waterlogged" not in n or "sea_pickle" in n or "lily_pad" in n else 2 for n in c.names], np.uint8); return kind[c.a[:, 32:-32]], p.displays
 
@@ -397,9 +407,9 @@ class Grotto(unittest.TestCase):
     def setUpClass(cls):
         import concurrent.futures as cf
         from world import grotto as G
-        cuts = (-1664, -1184, -704, -224, 144)
+        cuts = (-1312, -976, -656, -336, -32)
         with cf.ProcessPoolExecutor(3) as ex: parts = list(ex.map(cavern, cuts, cuts[1:]))
-        cls.G, cls.A, cls.displays = G, np.concatenate([q[0] for q in parts], axis=1), [d for q in parts for d in q[1]]; cls.x0, cls.z0 = -3632, cuts[0]; soft, hard = cls.A == 0, cls.A == 2
+        cls.G, cls.A, cls.displays = G, np.concatenate([q[0] for q in parts], axis=1), [d for q in parts for d in q[1]]; cls.x0, cls.z0 = -1584, cuts[0]; soft, hard = cls.A == 0, cls.A == 2
         cls.stand = np.zeros(cls.A.shape, bool); cls.stand[1:-1] = soft[1:-1] & soft[2:] & hard[:-2]; w = cls.A.shape[2]; layer = w * cls.A.shape[1]; at = (107 - 48) * layer + (G.GATE[1] - 6 - cls.z0) * w + G.GATE[0] - cls.x0; cls.starts = bool(cls.stand.ravel()[at]); cls.seen = cls.walk(np.zeros(cls.A.size, bool), at)
 
     @classmethod
@@ -425,7 +435,7 @@ class Grotto(unittest.TestCase):
         h = np.nonzero(self.stand[:, z - self.z0, x - 3 - self.x0])[0]; self.assertEqual(len(h), 1, "no passage behind the wall"); q = self.walk(np.zeros(self.A.size, bool), int(np.ravel_multi_index((h[0], z - self.z0, x - 3 - self.x0), self.A.shape)))
         self.assertTrue(np.array_equal(np.nonzero(self.seen[:, z - self.z0, x + 1 - self.x0])[0], h), "the floor is uneven at the door"); gx, gz = G.GARDEN[:2]; self.assertGreater(q[G.FIELD + 1 - 48, gz - 40 - self.z0:gz + 41 - self.z0, gx - 40 - self.x0:gx + 41 - self.x0].sum(), 3500); self.assertLess(q.sum(), 25000)
 
-    def test_it_is_filled(self): self.assertGreater(self.seen.sum(), 100000); self.assertTrue(1500 < len(self.displays) < 4500, len(self.displays))
+    def test_it_is_filled(self): self.assertGreater(self.seen.sum(), 100000); self.assertTrue(1000 < len(self.displays) < 4500, len(self.displays))
 
     def test_it_follows_the_owners_map(self):
         """The road of the owner's map, at half its length: no point of it is far from the way, up to the last hall."""
@@ -440,9 +450,9 @@ class Thirdrema(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         from world import thirdrema as T
-        cls.T, cls.p = T, build.Piece(L.Land(), (-2976, -144, -2384, 688), (-3024, -512, 704, 1040)); cls.p.make(); g = np.array(cls.p.gx), np.array(cls.p.gz); cls.X, cls.Z = np.broadcast_arrays(*g); cls.u, cls.v = T.local(cls.X, cls.Z); cls.deep = T.depth(cls.u, cls.v)
+        cls.T, cls.p = T, build.Piece(L.Land(), (-1248, -320, -656, 512), WORLD); cls.p.make(); g = np.array(cls.p.gx), np.array(cls.p.gz); cls.X, cls.Z = np.broadcast_arrays(*g); cls.u, cls.v = T.local(cls.X, cls.Z); cls.deep = T.depth(cls.u, cls.v)
         from world.grotto import GATE as N; cls.gate = (np.abs(cls.X - T.GX) < 4) & (np.abs(cls.Z - T.GZ) < 6) | (np.abs(cls.X - N[0]) < 7) & (np.abs(cls.Z - N[1] + 8) < 3);          # the great gate, and the tunnel to the Grotto
-        cls.out, cls.inside = (T.GX + 25, T.FRONT + 1, T.GZ), (T.GX - 15, T.LEVELS[0] + 1, T.GZ)
+        cls.out, cls.inside = (T.GX + 25, int(cls.p.h[cls.p.ix(T.GX + 25, T.GZ)[::-1]]) + 1, T.GZ), (T.GX - 15, T.LEVELS[0] + 1, T.GZ)
 
     def at(self, been): q = np.array(sorted(been)); return self.T.local(q[:, 0], q[:, 1])
 

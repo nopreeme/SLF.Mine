@@ -142,9 +142,11 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   our own design: we found no picture of them. Lacedaemon is an old Greek helmet in the Arctus Regalecus's silver, with its burning fins as the crest.
 - Models follow STYLE.md. Armour isn't made with Meshy. The owner will polish armour and icon textures by hand later.
 - Thirdrema and the Diremarsh lie west of Secondil.
-- **Map scale: 8 blocks to a unit** of `world_map.json`. The continent is about 18,000 x 11,000 blocks; Firstia to Secondil
-  is about 5 minutes on foot at base speed, to Thirdrema 10, to Fifticia a bit over an hour. Stats, armour and items make
-  it quicker. The world is for a **server**.
+- **Map scale: 2.62 blocks to a unit** of `world_map.json`: the continent is about 6,000 x 4,000 blocks, in the exact shape of
+  the owner's map. Towns keep their size. Firstia to Secondil is about 3 minutes on foot at base speed, to Thirdrema 6 (the
+  roads wind). Stats, armour and items make it quicker. The world is for a **server**.
+- **The land follows the maps shown in the anime** wherever they show it (forest, mountains, lake, river with its three islets,
+  bridge), laid on the owner's towns. Compare with them before changing it.
 - Firstia has much simpler walls than a castle: a tall wooden palisade; the gates are two huge roped logs with an EXIT board, as in the anime.
 - Firstia looks as in the anime's two pictures of it: grey boards, green-grey shingles, sandy streets, a wooded ridge to the west. Boards Lane is that very street.
 - **Rabituza's quests** (Emul, Vysache, Bilac) follow who they are in the series: Emul's magic book and carrots, Vysache's

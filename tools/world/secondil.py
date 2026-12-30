@@ -9,9 +9,9 @@ import numpy as np
 
 from . import marsh, rabituza, shops, houses as B, trees as T, weathered as W
 from .canvas import Frame
-from .land import noise
+from .land import noise, place
 
-MID = (-1256, 136)                                             # the owner's spot for it (tools/world/plan.json)
+MID = place("secondil")                                           # the owner's spot for it (tools/world/plan.json)
 BASE, STEP = 88, 8; HEART = (MID[0], BASE + 1, MID[1])                                             # height of the lowest ground; a terrace is this much higher than the one below
 EARTH = "waxed_oxidized_copper_bulb[lit=false,powered=false]"          # trodden earth (tools/gen_town.py)
 EDGES = (62, 30)                                               # where the second and the third terrace begin

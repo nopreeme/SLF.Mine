@@ -31,7 +31,7 @@ class Piece:
     def make(self):
         F = self.F = self.land.fields(self.gx, self.gz); self.towns = towns = [t for t in TOWNS if self.holds(*t.BOX[:2]) and self.holds(t.BOX[2] - 1, t.BOX[3] - 1)]; self.land.edge(F, self.gx, self.gz, self.world)
         for t in towns: t.shape(self)
-        wilds.shape(self); marsh.shape(self); grotto.shape(self); self.land.edge(F, self.gx, self.gz, self.world) if self.box[0] < grotto.BOX[2] and self.box[1] < -144 else None; self.h = F["h"] = np.clip(np.rint(F["height"]).astype(int), self.c.LOW + 1, self.c.LOW + self.c.TALL - 30); self.soil()
+        wilds.shape(self); marsh.shape(self); grotto.shape(self); self.land.edge(F, self.gx, self.gz, self.world) if self.box[0] < grotto.BOX[2] and self.box[1] < grotto.GATE[1] else None; self.h = F["h"] = np.clip(np.rint(F["height"]).astype(int), self.c.LOW + 1, self.c.LOW + self.c.TALL - 30); self.soil()
         self.free = np.ones(self.h.shape, bool); self.plain = np.ones(self.h.shape, bool)                   # where trees and where grass may go
         self.paint(np.s_[:], (F["road"] + 0.8 * L.noise(self.gx, self.gz, 6, 21) < 2.4) & (self.h >= L.WATER) & (F["gorge"] > 3), (("coarse_dirt", 24), ("dirt_path", 62), ("rooted_dirt", 14)), 22); self.free &= (F["road"] > 5.5) & (F["shore"] > 22)
         for t in towns: t.ground(self); t.keep(self)
@@ -108,10 +108,10 @@ class Piece:
         im = C[ids]; gz, gx = np.gradient(top.astype(float)); im *= np.clip(1 - 0.16 * np.clip(gx + gz, -2, 2), 0.6, 1.4)[..., None]; im = np.clip(im, 0, 255).astype(np.uint8); b = box or self.box; return im[b[1] - self.box[1]:b[3] - self.box[1], b[0] - self.box[0]:b[2] - self.box[0]]
 
 
-MARGIN = 48; CUTS = (-2384, -1936, -1424, -896, -432)                                # tiles overlap by this much, so that trees and houses at a seam are whole; no cut may run through a town
+MARGIN = 48; CUTS = (-640, -160)                                # tiles overlap by this much, so that trees and houses at a seam are whole; no cut may run through a town
 
 
-NORTH = (-3760, -1760, -2640, -512); CORNER = (-3136, -512, -3024, -256)                          # the land over the Prismatic Forest Grotto, north-west of the main piece
+NORTH = (-1664, -1376, -912, -720); CORNER = (-1664, -720, -1264, -432)                          # the land over the Prismatic Forest Grotto, north-west of the main piece
 
 
 def whole(area):
@@ -120,7 +120,7 @@ def whole(area):
 
 
 def tiles(area):
-    if isinstance(area[0], tuple): x0, z0, x1, z1 = NORTH; return [*tiles(area[0]), (x0, -1136, x1, z1), (x0, z0, x1, -1136), CORNER, rabituza.AREA]
+    if isinstance(area[0], tuple): return [*tiles(area[0]), NORTH, CORNER, rabituza.AREA]
     x0, z0, x1, z1 = area; cut = [x0, *(x for x in CUTS if x0 < x < x1), x1]; return [(a, z0, b, z1) for a, b in zip(cut, cut[1:])]
 
 
@@ -132,7 +132,7 @@ def tile(job):
     return p.chunks(box), p.people, p.marks, p.displays, [v for v in p.veins if box[0] <= v[1] < box[2] and box[1] <= v[3] < box[3]], [t.__name__.split(".")[-1] for t in p.towns]
 
 
-FOREST = (-300, 60)                                            # the mark round which Wanderers start
+FOREST = (-172, 30)                                            # the mark round which Wanderers start
 
 
 class World:

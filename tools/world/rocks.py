@@ -9,8 +9,8 @@ import numpy as np
 from .land import noise, rnd
 
 ROCKS = {                                                      # low end x, z; bow x, z; how high; half its width; can one climb it
-    "rock_1": (-690, 138, -545, 126, 78, 27, True), "rock_2": (-398, 26, -482, 58, 54, 18, True), "rock_3": (-562, 336, -450, 292, 66, 23, True), "rock_4": (-250, 330, -190, 270, 44, 16, True),
-    "shard_1": (-603, 184, -586, 178, 27, 6, False), "shard_2": (-650, 196, -624, 188, 22, 8, False), "shard_3": (-500, 262, -486, 254, 20, 5, False), "shard_4": (-418, 88, -432, 97, 18, 5, False)}
+    "rock_1": (-50, -200, -172, -128, 78, 27, True), "rock_2": (-66, -268, -140, -228, 54, 18, True), "rock_3": (-172, 262, -60, 218, 66, 23, True), "rock_4": (-12, -140, 12, -222, 44, 16, True),
+    "shard_1": (-174, 188, -158, 180, 27, 6, False), "shard_2": (-60, -112, -85, -103, 22, 8, False), "shard_3": (-188, 66, -174, 58, 20, 5, False), "shard_4": (-146, -92, -154, -106, 18, 5, False)}
 CAVE = ("rock_3", -1, 0.50)                                    # the rock with the cave, on which side it opens (towards rock_1), where on its back the way down begins
 STONE, CREASE = "oxidized_copper_bulb[lit=false,powered=false]", "waxed_weathered_copper"
 

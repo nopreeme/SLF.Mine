@@ -45,11 +45,11 @@ HOUSES = [
 LANE = (2, -44)                                                # the flat stone: stand on it, look west, field of view 40
 STALLS = [(-7, -10, "s", "red", ("melon", "pumpkin", "red_candle[candles=4]"), ["FRUIT"]), (7, -10, "s", "yellow", ("cake", "hay_block[axis=y]", "cake"), ["BREAD"]), (-11, -4, "e", "green", ("potted_oak_sapling", "potted_fern", "potted_blue_orchid"), ["HERBS"]), (11, 4, "w", "blue", ("decorated_pot[facing=south]", "lantern", "flower_pot"), ["POTIONS"]), (-7, 10, "n", "orange", ("lectern[facing=south]", "bookshelf", "candle[candles=2]"), ["SKILLS"]), (7, 10, "n", "purple", ("flower_pot", "amethyst_cluster[facing=up]", "gold_block"), ["ACCESSORIES"]),
           (-57, 8, "n", "red", ("pumpkin", "melon", "hay_block[axis=y]"), ["PRODUCE"]), (58, -7, "s", "green", ("potted_red_tulip", "potted_allium", "potted_cornflower"), ["FLOWERS"]), (61, 7, "n", "yellow", ("dried_kelp_block", "barrel[facing=up]", "cake"), ["RATIONS"]), (-59, -8, "s", "blue", ("barrel[facing=up]", "flower_pot", "candle[candles=3]"), ["TOOLS"])]
-FIELDS = [(98, -62, 152, -30, "wheat"), (98, 24, 140, 58, "wheat"), (146, 26, 180, 56, "carrots"), (100, 66, 140, 96, "potatoes"), (28, 88, 74, 118, "wheat"), (-30, 92, 16, 116, "beetroots"), (172, -70, 206, -40, "wheat"), (24, -118, 66, -92, "carrots")]
-FARM = [(120, -16, "s", 11, 9, 1, "w_boards", dict(gable_front=False)), (160, -26, "s", 13, 11, 1, "w_clap", dict(rooms="barn", chimney=False)), (152, 74, "w", 9, 9, 1, "w_clap", dict())]
-MILL = (118, -88); TURN = {"s": 0, "w": 1, "n": 2, "e": 3}
+FIELDS = [(-74, 94, -38, 122, "wheat"), (-74, 130, -38, 158, "wheat"), (-30, 124, 6, 150, "carrots"), (14, 124, 44, 146, "potatoes"), (22, 90, 54, 116, "wheat"), (-30, 92, 16, 116, "beetroots"), (-36, -122, 8, -94, "wheat"), (24, -118, 66, -92, "carrots")]          # south-west of the town, by the woods: east of it is the sea
+FARM = [(-88, 104, "e", 11, 9, 1, "w_boards", dict(gable_front=False)), (-88, 126, "e", 13, 11, 1, "w_clap", dict(rooms="barn", chimney=False)), (-22, 162, "n", 9, 9, 1, "w_clap", dict())]
+MILL = (-108, 154); TURN = {"s": 0, "w": 1, "n": 2, "e": 3}
 PEOPLE = [                                                     # who (slf:npc/body/<who>), x, z, the way they look
-    ("elder", 9, -17, "s"), ("alchemist", -34, -5, "s"), ("guard_captain", -65, -5, "s"), ("farmer", 116, -13, "s"), ("town_guard", -74, -3, "e"), ("town_guard", -86, 5, "w"), ("town_guard", -86, -5, "w"), ("town_guard", 86, 5, "e"), ("town_guard", 86, -5, "e"),
+    ("elder", 9, -17, "s"), ("alchemist", -34, -5, "s"), ("guard_captain", -65, -5, "s"), ("farmer", -85, 109, "e"), ("town_guard", -74, -3, "e"), ("town_guard", -86, 5, "w"), ("town_guard", -86, -5, "w"), ("town_guard", 86, 5, "e"), ("town_guard", 86, -5, "e"),
     ("merchant", -7, -11, "s"), ("merchant", 7, -11, "s"), ("merchant", -12, -4, "e"), ("merchant", 12, 4, "w"), ("adventurer", -7, 11, "n"), ("merchant", 7, 11, "n"), ("merchant", -57, 9, "n"), ("merchant", 58, -8, "s"), ("merchant", 61, 8, "n"), ("merchant", -59, -9, "s"),
     ("townsman", -22, 2, "e"), ("townswoman", -20, 2, "w"), ("adventurer", 4, -5, "w"), ("child", -4, 5, "n"), ("child", -2, 6, "w"), ("townswoman", 33, 3, "n"), ("townsman", 44, -3, "s"), ("adventurer", -43, 3, "w"), ("townswoman", 2, 32, "n"), ("townsman", -2, -34, "s"), ("adventurer", 4, 17, "n"),
     # Boards Lane, as in the anime's evening picture
@@ -108,7 +108,7 @@ def within(x, z):
     return np.where(odd, d, -d)
 
 
-BOX = (-112, -112, 143, 111)                                   # with the farm; at most 256 chunks: what the game loads at once
+BOX = (-112, -112, 111, 143)                                   # with the farm; at most 256 chunks: what the game loads at once
 def people(p): return [(who, x, int(p.h[p.ix(x, z)[::-1]]) + 1, z, way) for who, x, z, way in PEOPLE]
 def safe(p): return within(p.gx, p.gz) > -3
 def keep(p):

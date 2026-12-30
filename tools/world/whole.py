@@ -1,6 +1,6 @@
 """The whole continent as land to look at, after the owner's map: for WorldPainter and for judging sizes. A proposal, not the game's world: outside the first region
 (which is the real one, from land.py) heights and grounds only follow what the map and DESIGN.md say about each area. The outer lands stay blank.
-The owner wants it about 6000 x 4000 blocks and in the very shape of the map: so all is worked out at the first region's scale (LARGE, eight blocks to a unit of the map) and drawn SMALL times as large, everything alike; only heights and the towns' widths stay.
+The owner wants it about 6000 x 4000 blocks and in the very shape of the map: so all but the first region is worked out at a large scale (LARGE, eight blocks to a unit of the map) and drawn SMALL times as large, everything alike; only heights and the towns' widths stay.
 Where the land is known better, a picture says so: traced.png in the folder, two dots to a unit of the map from TRACED_AT on, its numbers TRACED. It is made by hand from pictures that are not ours, so it stays out of this repo."""
 from __future__ import annotations
 import json
@@ -25,13 +25,13 @@ NAMES = list(GROUNDS); WAY = {"The Rampant Forest": "forest", "Diremarsh Waste":
     "The Great Desert Of Scorching Wastelands and Toxic Rain": "desert", "Great Mythological Forest": "myth", "The Floating Sea of Woven Clouds": "cloud", "Magnanimous Sanctuary": "plateau", "The Boardwalk of Flashing Thunder and Countless Harvests": "harvest"}
 BUILT = {"Firstia": 170, "Secondil": 202, "Thirdrema": 300}    # how wide these towns are as built, in blocks
 WIDE = {87: 300, 58: 200, 43: 170, 32: 150}                    # and the others, by their circle on the map
-LARGE, UNIT = 8, 2.62; SMALL = UNIT / LARGE; FAR = STEP / SMALL           # blocks to a unit of the map: in the sums here, and in the end; what a dot is in the sums
+LARGE, UNIT = 8, L.place("scale"); FIRST = (-480, -250, 85, 260); SMALL = UNIT / LARGE; FAR = STEP / SMALL           # blocks to a unit of the map: in the sums here, and in the end; what a dot is in the sums; the first region, in units from Firstia
 TRACED_AT = (-43, -69)
 
 
 class Whole:
     def __init__(self, traced=None):
-        self.land = L.Land(LARGE); m = json.loads(L.MAP.read_text(encoding="utf-8")); self.first = m["towns"]["Firstia"]["at"]; q = self.q = lambda p: ((p[0] - self.first[0]) * LARGE, (p[1] - self.first[1]) * LARGE)
+        self.land = L.Land(); m = json.loads(L.MAP.read_text(encoding="utf-8")); self.first = m["towns"]["Firstia"]["at"]; q = self.q = lambda p: ((p[0] - self.first[0]) * LARGE, (p[1] - self.first[1]) * LARGE)
         self.coast = [q(p) for p in m["coast"]]; self.outer = [[q(p) for p in v] for v in m["outer_lands"].values()]; T = m["towns"]; self.towns = {k: (*q(v["at"]), (BUILT.get(k) or WIDE[v["size"]]) / SMALL) for k, v in T.items()}
         self.ways = {r["area"]: [q(p) for p in (T[r["from"]]["at"], *r["via"], T[r["to"]]["at"])] for r in m["roads"]}
         P = np.array([p for o in (self.coast, *self.outer) for p in o]) * SMALL; a = 128 * STEP; self.x0, self.z0 = (int((v - 150) // a * a) for v in P.min(0)); self.x1, self.z1 = (int((v + 150) // a * a + a) for v in P.max(0)); self.W, self.H = (self.x1 - self.x0) // STEP, (self.z1 - self.z0) // STEP
@@ -91,9 +91,9 @@ class Whole:
             low = k & (t == TRACED["lowland"]); put(low & (g == NAMES.index("rock")), "barren"); wet = S((self.wet[k0:k1] - 0.12) / 0.3); height = height * (1 - wet) + 56 * wet
         only = (limb > 0) & (main <= 0); height = np.where(only, 82 + 12 * hills + 3 * rough, height); put(only, "unnamed")
         height = 62 + (height - 62) * S(shore / 130) + np.where(shore < 0, np.maximum(shore * 0.22, -30), 1.5 * S(shore / 12)); put((shore < 26) & (shore > -30), "beach")
-        X0, Z0, X1, Z1 = self.land.box; t = S(np.minimum.reduce([x - X0, X1 - x, z - Z0, Z1 - z]) / 500) * S((main + 60) / 60); k, i = np.nonzero(t.max(1) > 0)[0], np.nonzero(t.max(0) > 0)[0]
+        X0, Z0, X1, Z1 = (v * LARGE for v in FIRST); t = S(np.minimum.reduce([x - X0, X1 - x, z - Z0, Z1 - z]) / 500) * S((main + 60) / 60); k, i = np.nonzero(t.max(1) > 0)[0], np.nonzero(t.max(0) > 0)[0]
         if len(k) and len(i):                                  # the first region as it is
-            s = np.s_[k[0]:k[-1] + 1, i[0]:i[-1] + 1]; F = self.land.fields(x[s], z[s]); height[s] = height[s] * (1 - t[s]) + F["height"] * t[s]; b = np.array([NAMES.index(q) for q in ("plains", "forest", "dark forest", "marsh", "rock", "water", "beach", "sea", "dark forest", "forest", "plains")])[F["biome"]]; open_ = (b == NAMES.index("plains")) & (np.maximum(np.hypot(x[s] + 1000, (z[s] - 150) * 1.6) - 1750 - 200 * n(400, 318, 2)[s], 0) > 0); g[s] = np.where((t[s] > 0.5) & ~open_, b, g[s])
+            s = np.s_[k[0]:k[-1] + 1, i[0]:i[-1] + 1]; F = self.land.fields(x[s] * SMALL, z[s] * SMALL); height[s] = height[s] * (1 - t[s]) + F["height"] * t[s]; b = np.array([NAMES.index(q) for q in ("plains", "forest", "dark forest", "marsh", "rock", "water", "beach", "sea", "dark forest", "forest", "plains")])[F["biome"]]; open_ = (b == NAMES.index("plains")) & (np.maximum(np.hypot(x[s] + 1000, (z[s] - 150) * 1.6) - 1750 - 200 * n(400, 318, 2)[s], 0) > 0); g[s] = np.where((t[s] > 0.5) & ~open_, b, g[s])
         dry = height > 62.5; put((road < 8) & dry, "road")
         for name, (a, b, size) in self.towns.items():          # towns: level ground, a wall as wide as the town is or will be
             r = np.hypot(x - a, z - b)
