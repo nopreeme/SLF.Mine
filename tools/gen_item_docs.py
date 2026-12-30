@@ -154,7 +154,7 @@ def chance_in(loot, key):
 FOUND = {"tomic_journal": "Found at Tomic's dig site (The Missing Miner)", "sigil_banner": "Left at the Redcap camp (Red Hoods in the Reeds)"}
 
 
-SHOP = {"lysa": "Lysa (florist)", "bartender": "the Bartender", "garren": "Garren (armour shop)", "forgemaster": "Secondil's forgemaster", "bilac": "Bilac (Rabituza)"}
+SHOP = {"alchemist": "Firstia's alchemist", "lysa": "Lysa (florist)", "bartender": "the Bartender", "garren": "Garren (armour shop)", "forgemaster": "Secondil's forgemaster", "bilac": "Bilac (Rabituza)"}
 SHOP_ITEMS = {str(i["id"]): (SHOP[s.get("at", k)], i) for k, s in json.loads((ROOT / "tools" / "shops.json").read_text(encoding="utf-8"))["shops"].items() for i in s["items"]}
 
 

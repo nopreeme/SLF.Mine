@@ -1,6 +1,13 @@
 {
   "_about": "What the shopkeepers sell (tools/gen_shop.py makes the shop windows and the buying from this). id: the shop's number (/trigger slf.shop set 100 + id opens it). needs / discount: who may buy, and who gets 10% off (parts of a target selector). items: id is the number of slf.shop that buys it, give a function of slf:give, icon the pictures drawn over each other (a texture, [texture, colour], or model:<name> for the drawing of a model in tools/ref_models). repair: an item that mends the worn armour instead (shop/repair_price), or \"hand\" what the player holds. needs: the materials it is made from ({give: how many}). raise: the steps that make the weapon in the hand better (weapons: which ones; their name, wear and colour are in tools/weapons.json). A shopkeeper with two windows: the second one says at, and both have a tab. Names and texts stay short: python tools/gen_shop.py says when one is too long.",
   "shops": {
+    "alchemist": {
+      "id": 10, "npc": "Local Alchemist", "color": "#FF55FF", "title": "Alchemist", "greeting": "Potions, mostly. I take what pioneers pay me with.",
+      "items": [
+        {"id": 40, "name": "Basic Health Potion", "text": "Heals you at once. Every pioneer carries a few.", "price": 20, "give": "health_potion", "icon": [["minecraft:item/potion_overlay", "#F82423"], "minecraft:item/potion"]},
+        {"id": 41, "name": "Wood Shield", "text": "Somebody paid their bill with it.", "price": 35, "give": "wood_shield", "icon": ["model:wood_shield"]}
+      ]
+    },
     "lysa": {
       "id": 1, "npc": "Lysa", "color": "#FF55FF", "title": "Flower Shop", "greeting": "Fresh this morning. What do you need?",
       "items": [

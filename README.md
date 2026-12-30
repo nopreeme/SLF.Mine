@@ -557,7 +557,7 @@ Opens after the beef delivery or The Night Watch.
 
 | Quest | What you do | Reward |
 |---|---|---|
-| The Iron Pickaxe | Bring back 5 Gray Ore (plain raw iron counts too) | 200 EXP, Basic Iron Chestplate, 75 Mahni |
+| The Iron Pickaxe | Bring back 5 Gray Ore (plain raw iron counts too) | 200 EXP, Basic Iron Leggings, 75 Mahni |
 | Splitblade Set | Bring 4 Mud Frog Skins | 250 EXP, Splitblade leather set, 50 Mahni |
 | The Missing Miner | Find **Tomic's Journal** at his dig site and bring it to Garren | 300 EXP, Iron Pickaxe (Reinforced), 100 Mahni |
 | Red Hoods in the Reeds | Show the journal to Halvor; at night, lead two Secondil Guards against a Redcap camp (two waves) and bring back its banner | 400 EXP, Redcap Iron Axe, 125 Mahni |
@@ -578,6 +578,7 @@ it up. Quests pay Mahni too.
 
 | Shop | Sells |
 |---|---|
+| Local Alchemist (Firstia, west road) | Basic Health Potion 20, Wood Shield 35 |
 | Lysa (florist) | Antidote 15 (cures poison), Basic Health Potion 20 |
 | The Bartender | Strong Ale 10 (a minute of Strength), Secondil Stew 5 |
 | Garren (armour shop) | Basic Iron Helmet 50, Chestplate 80, Leggings 70, Boots 40, and **repairs** |

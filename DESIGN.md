@@ -156,6 +156,9 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 - **The status window** looks like Sunraku's: name and level on top, the job, Mahni over a line, stats in two columns, page names
   down the left side, and gold arrows beside every number while there are points to spend. EXP and skill focus are ours.
 - **English only**: no kanji or kana in anything players see.
+- **Firstia's shop** is the alchemist's, at her house on the west road: health potions and a Wood Shield, for the Mahni of the first quests. She never
+  sells antidotes, and no shop's stock hangs on what one player has done for the town: everybody shares it.
+- **The Iron Pickaxe** pays Basic Iron Leggings, not V9's chestplate (the owner's decision).
 - **Garren's shop** opens to his customers only (after the beef delivery, or as a Fellow Survivor). He sells plain iron
   armour, about 10 Mahni for each ingot in it, and repairs what you wear for 1 Mahni per 10 points of wear. "Trusted of
   Garren" takes 10% off both. Armour from the series can join his stock later.

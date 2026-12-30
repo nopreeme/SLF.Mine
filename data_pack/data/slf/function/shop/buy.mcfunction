@@ -5,6 +5,9 @@ scoreboard players set @s slf.shop 0
 scoreboard players enable @s slf.shop
 function slf:player/init_scores
 execute if score #item slf.tmp matches 100 run return run dialog clear @s
+execute if score #item slf.tmp matches 110 run return run function slf:shop/visit/alchemist
+execute if score #item slf.tmp matches 40 run return run function slf:shop/item/40
+execute if score #item slf.tmp matches 41 run return run function slf:shop/item/41
 execute if score #item slf.tmp matches 101 run return run function slf:shop/visit/lysa
 execute if score #item slf.tmp matches 1 run return run function slf:shop/item/1
 execute if score #item slf.tmp matches 2 run return run function slf:shop/item/2
