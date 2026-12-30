@@ -35,9 +35,9 @@ class Piece:
         self.free = np.ones(self.h.shape, bool); self.plain = np.ones(self.h.shape, bool)                   # where trees and where grass may go
         self.paint(np.s_[:], (F["road"] + 0.8 * L.noise(self.gx, self.gz, 6, 21) < 2.4) & (self.h >= L.WATER) & (F["gorge"] > 3), (("coarse_dirt", 24), ("dirt_path", 62), ("rooted_dirt", 14)), 22); self.free &= (F["road"] > 5.5) & (F["shore"] > 22)
         for t in towns: t.ground(self); t.keep(self)
-        wilds.ground(self); marsh.ground(self)
+        wilds.ground(self); marsh.ground(self); secondil.outskirts(self)
         for t in towns: t.build(self); self.people += t.people(self)
-        wilds.build(self); marsh.build(self); rocks.build(self); self.woods(); self.grow(); grotto.build(self)
+        wilds.build(self); marsh.build(self); secondil.horns(self); rocks.build(self); self.woods(); self.grow(); grotto.build(self)
         for t in towns: self.safe(t.safe(self))
 
     def safe(self, where):

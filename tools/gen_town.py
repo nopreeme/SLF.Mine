@@ -30,6 +30,8 @@ BLOOMS = {"waxed_oxidized_copper": ("violet_bark", "Violet Blossom Bark", ("#7a4
 WOOD = {"waxed_oxidized_copper_grate": ("tan_bricks", "Tan Town Bricks", lambda i: A.small_bricks(A.TOWN_TAN, i + 60)), "waxed_copper_block": ("clapboard", "Weathered Clapboard", lambda i: A.clapboard(A.WEATHERED, i)), "waxed_copper_bulb": ("upright_boards", "Weathered Boards", lambda i: A.upright_boards(A.WEATHERED, i)), "waxed_oxidized_copper_bulb": ("trodden_earth", "Trodden Earth", lambda i: A.trodden(A.SANDY, i)),
         "waxed_exposed_copper_bulb": ("lattice_low", "Lattice Window, Lower Half", lambda i: A.lattice(A.WEATHERED, 0)), "waxed_weathered_copper_bulb": ("lattice_high", "Lattice Window, Upper Half", lambda i: A.lattice(A.WEATHERED, 1)), "waxed_copper_grate": ("lattice_small", "Small Lattice Window", lambda i: A.lattice(A.WEATHERED, 2)),
         **{f"oxidized_{b}": (f"framed_{k}", f"Timber Framing, {w}", lambda i, k=k: A.framed(k, i)) for b, k, w in (("copper", "post", "Posts"), ("chiseled_copper", "beam", "Beam"), ("copper_grate", "brace", "Brace"))}}          # Firstia; all full blocks
+TOWN_WALL = {"dead_tube_coral_block": ("bricks", "Secondil Wall Bricks", 3), "dead_brain_coral_block": ("ledge", "Secondil Wall Ledge", 1), "dead_bubble_coral_block": ("corbels", "Secondil Wall Corbels", 1), "dead_horn_coral_block": ("foot", "Brown Wall Plaster", 2),
+             "dead_fire_coral_block": ("slit", "Slit Window", 1), "oxidized_cut_copper": ("arch", "Arched Slit Window", 1)}          # full blocks of the game that never change and that nobody builds with
 LETTERS = {"I": "###|.#.|.#.|.#.|###", "B": "##.|#.#|##.|#.#|##.", "T": "###|.#.|.#.|.#.|.#.", "E": "###|#..|##.|#..|###", "M": "#...#|##.##|#.#.#|#...#|#...#", "X": "#.#|#.#|.#.|#.#|#.#", "F": "###|#..|##.|#..|#..", "R": "##.|#.#|##.|#.#|#.#", "S": "###|#..|###|..#|###", "A": "###|#.#|###|#.#|#.#"}
 GATEWOOD = A.pal("#6a4726", "#8c6238", "#ab7e4b", "#c49a62", "#dcb981"); ROPE = A.pal("#7a684a", "#9d8a66", "#bba983", "#d3c4a0", "#e8dcc0")
 CAP = A.pal("#a8648e", "#cf86ae", "#eaa8c8", "#f8c8dc", "#ffe6f0")
@@ -443,6 +445,11 @@ def main():
         n = 1 if "lattice" in look else 3
         for i in range(n): save_png(rgba(draw(i)), T / f"{look}_{i}.png"); dump(B / f"{look}_{i}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"slf:block/town/{look}_{i}"}})
         states(block, {"": [{"model": f"slf:block/town/{look}_{i}"} for i in range(n)]}); item(block, f"{look}_0"); names[block] = word
+    for block, (part, word, n) in TOWN_WALL.items():
+        for i in range(n):
+            save_png(rgba(A.wall_part(part, i + 71)), T / f"wall_{part}_{i}.png"); s = f"slf:block/town/wall_{part}_{i}"
+            dump(B / f"wall_{part}_{i}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": s}} if part in ("bricks", "foot") else {"parent": "minecraft:block/cube_column", "textures": {"side": s, "end": "slf:block/town/wall_bricks_0"}})
+        states(block, {"": [{"model": f"slf:block/town/wall_{part}_{i}"} for i in range(n)]}); item(block, f"wall_{part}_0"); names[block] = word
     for block, (look, word, p) in ROOFS.items():
         save_png(rgba(A.tiles(p, 5)), T / f"{look}.png"); tex = f"slf:block/town/{look}"; dump(B / f"{look}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": tex}}); states(block, {"": {"model": tex}}); item(block, look)
         for m, parent in (("_stairs", "stairs"), ("_stairs_inner", "inner_stairs"), ("_stairs_outer", "outer_stairs"), ("_slab", "slab"), ("_slab_top", "slab_top")): dump(B / f"{look}{m}.json", {"parent": f"minecraft:block/{parent}", "textures": {"bottom": tex, "top": tex, "side": tex}})

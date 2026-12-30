@@ -168,8 +168,15 @@ class TestSecondil(unittest.TestCase):
 
     def test_tiles_meet_without_a_seam(self):
         """The world is built in tiles: where two overlap, both have to hold the same."""
-        x = build.CUTS[-1]; land = L.Land(); world = (-1552, -416, 704, 608); a, b = (build.Piece(land, box, world) for box in ((x - 112, 96, x + 48, 256), (x - 48, 96, x + 112, 256))); a.make(); b.make(); n = np.array
-        A = n(a.c.names, object)[a.c.a[:, 32:-32, 112 - 4:112 + 4]]; B = n(b.c.names, object)[b.c.a[:, 32:-32, 48 - 4:48 + 4]]; self.assertEqual(int((A != B).sum()), 0)
+        land = L.Land(); n = np.array
+        for x, world in ((build.CUTS[-1], (-1552, -416, 704, 608)), (-1424, (-3024, -512, 704, 1040))):          # the second runs through the dry ground before Secondil's marsh gate
+            a, b = (build.Piece(land, box, world) for box in ((x - 112, 32, x + 48, 256), (x - 48, 32, x + (112 if x > -1000 else 288), 256))); a.make(); b.make()
+            A = n(a.c.names, object)[a.c.a[:, 32:-32, 112 - 4:112 + 4]]; B = n(b.c.names, object)[b.c.a[:, 32:-32, 48 - 4:48 + 4]]; self.assertEqual(int((A != B).sum()), 0, x)
+
+    def test_one_can_climb_the_town_wall(self):
+        """Up the stairs in a gate tower, through the wall's towers and round the whole town."""
+        X, Z = D.MID; gates = [(X + s * D.WALL - 3, Z - 4, X + s * D.WALL + 4, Z + 5) for s in (-1, 1)]; been = self.walk((X + 80, D.BASE + 1, Z), gates)
+        for side in (-1, 1): self.assertIn((X + 7, Z + side * (D.WALL - 1)), been, side); self.assertIn((X + side * (D.WALL - 1), Z + 30), been, side)
 
 
 @unittest.skipIf(np is None, "needs numpy and Pillow")

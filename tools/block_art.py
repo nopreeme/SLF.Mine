@@ -126,6 +126,23 @@ def ends(wood): return np.concatenate([beam(wood, 0, 8, "y", i) for i in range(4
 TOWN_TAN = pal("#a88468", "#c9a484", "#deba98", "#ebcdae", "#f6e0c6"); SAND = pal("#8d8263", "#b3a884", "#cbc09a", "#ddd4ae", "#ece4c4"); MARBLE = pal("#8d8a94", "#bdb9be", "#dfdcdb", "#eeebe8", "#fbf9f5")
 
 
+WALL_TAN = pal("#b08c66", "#d9b88e", "#eccda4", "#f6dfbb", "#fff0d6"); TRIM = pal("#6a5236", "#8d7049", "#a88858", "#bf9f6c", "#d6b985"); SLIT = pal("#2c3448", "#46536e", "#64748f", "#93a4b8", "#c3d0dc")
+
+
+def wall_part(what, seed=1):
+    """Secondil's town wall, after the anime. bricks; ledge: a thin moulding along the top edge; foot: the plaster it stands on; corbels: what the top of a tower rests on; slit: a tall narrow window in its frame; arch: the round top of one."""
+    if what == "foot": return plaster(TRIM, seed)
+    x, y = grid(); out = small_bricks(WALL_TAN, seed)[..., :3].copy()
+    if what == "ledge": out[:4] = TRIM[[3, 2, 1, 0]][:, None]
+    if what == "corbels":
+        out[:3] = TRIM[[3, 2, 1]][:, None]; deep = y >= 3; under = deep & (y < 20); out[under] = (out[under] * 0.62).astype(np.uint8); tooth = under & (x % 16 >= 4) & (x % 16 < 12) & (y < 17); out[tooth] = WALL_TAN[3]; out[tooth & (x % 16 == 11)] = WALL_TAN[1]; out[tooth & (y == 16)] = WALL_TAN[0]
+    if what in ("slit", "arch"):
+        a = np.abs(x - 15.5); hole = a < 5; frame = a < 8
+        if what == "arch": q = np.hypot(x - 15.5, y - 16.0); hole = np.where(y < 16, q < 5, hole); frame = np.where(y < 16, q < 8, frame)
+        out[frame] = TRIM[2]; out[frame & (x < 15)] = TRIM[3]; v = np.where(x < 16, 3.0, 2.4) - (y % 16) / 16; v[(y % 16 == 0) | (a < 1)] = 0; out[hole] = paint(SLIT, v)[..., :3][hole]
+    return out
+
+
 def small_bricks(p, seed=1):
     """Six low courses of small bricks to a block, each a little different in shade."""
     r = np.random.default_rng(seed + 40); k = np.zeros((N, N)); y = 0

@@ -84,5 +84,8 @@ and the marks (`slf:area/set/firstia`, `slf:area/set/secondil`, `slf:area/set/th
   (`SNAKE` in `wilds.py` is how wide it is) and lets nobody across who has not beaten it: `slf:mob/boss/ravenous_snake/lair/set` and `set_gate` mark both.
 - `places.py` is what the pack is told about a finished world, in a build and in `repack` alike: the inns where one rests (`slf:town/inn/set`), and the white room for newcomers,
   21 x 21 and 9 high, deep under Firstia's well. The room's spot is `spot.start` in the storage `slf:world`, one stands at 0.5 -40 0.5.
+- Secondil's town wall follows the anime's pictures of its gate: 16 blocks high against gate towers of 23, with a buttress between two towers, slits, two thin mouldings and a plastered foot
+  (`outline` in `secondil.py` says where everything stands). Its blocks are dead coral blocks and one kind of cut copper with looks of their own (`TOWN_WALL` in `tools/gen_town.py`).
+  One climbs it by the stairs in a gate tower.
 - Lanterns stand along the forest road (`LAMPS` in `wilds.py`: how far apart).
 - Not done yet: everything beyond Thirdrema.

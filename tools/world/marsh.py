@@ -35,15 +35,15 @@ def horns(land):
     land.cache["horns"] = out; return out
 
 
-def horn(p, x, z, w, tall, turn):
+def horn(p, x, z, w, tall, turn, base=L.WATER - 2, rock=None):
     """One horn: a broad foot, narrowing in a bow to a point that hangs over."""
     c = p.c; reach = int(w * 2.6) + 3; X0, X1, Z0, Z1 = max(x - reach, c.x0), min(x + reach, c.x1), max(z - reach, c.z0), min(z + reach, c.z1)
     if X0 >= X1 or Z0 >= Z1: return
-    gz, gx = np.mgrid[Z0:Z1, X0:X1]; cs, sn = math.cos(turn), math.sin(turn); u = (gx - x) * cs + (gz - z) * sn; v = -(gx - x) * sn + (gz - z) * cs; rib = noise(u, v, max(2.5, w * 0.34), 210, 2); base = L.WATER - 2; top = int(tall)
+    gz, gx = np.mgrid[Z0:Z1, X0:X1]; cs, sn = math.cos(turn), math.sin(turn); u = (gx - x) * cs + (gz - z) * sn; v = -(gx - x) * sn + (gz - z) * cs; rib = noise(u, v, max(2.5, w * 0.34), 210, 2); top = int(tall)
     k, i = slice(Z0 - c.z0, Z1 - c.z0), slice(X0 - c.x0, X1 - c.x0); pick = noise(gx, gz, 5, 211) * 0.7
     for y in range(top + 1):
         t = y / tall; r = w * (0.22 * (1 - t) ** 5 + 0.98 * (1 - t) ** 0.95) + (0.55 if t < 0.97 else 0.3); mid = w * (1.45 * t ** 2.1 - 0.15); hit = ((u - mid) / (r * 1.15)) ** 2 + (v / (r * 0.78)) ** 2 < 1 + (0.5 * rib + 0.12 * noise(gx + 3 * y, gz - 2 * y, 6, 212)) * min(1, r / 3)
-        if hit.any(): layer = c.a[base + y - c.LOW][k, i]; layer[hit] = stone(p, gx, gz, base + y, pick)[hit]
+        if hit.any(): layer = c.a[base + y - c.LOW][k, i]; layer[hit] = (stone(p, gx, gz, base + y, pick) if not rock else np.where(rib + pick > -0.55, c.id(rock[0]), c.id(rock[1])))[hit]
 
 
 def stone(p, gx, gz, y, pick):
