@@ -1901,7 +1901,8 @@ class AlphaWorld(Base):
         S.cmd("function slf:admin/exp_rate {n:1}"); S.cmd("scoreboard players reset #alpha slf.exp_seen"); S.as_player("tag @s remove slf.alpha_done")
 
     def test_exp_counts_as_often_as_the_world_says(self):
-        S.cmd("function slf:admin/exp_rate {n:15}"); self.grant("swordsman"); self.set("slf.level", 40); self.set("slf.exp", 100); self.set("slf.exp_seen", 100); S.wait_cycle(); self.assertEqual(S.score("slf.exp"), 100, "EXP from before was counted")
+        # (the rate last: the second must not tick between the EXP and what was seen of it)
+        self.grant("swordsman"); self.set("slf.level", 40); self.set("slf.exp", 100); self.set("slf.exp_seen", 100); S.cmd("function slf:admin/exp_rate {n:15}"); S.wait_cycle(); self.assertEqual(S.score("slf.exp"), 100, "EXP from before was counted")
         S.cmd(f"scoreboard players add {S.player} slf.exp 10"); S.wait_cycle(); S.wait_ticks(5); self.assertEqual(S.score("slf.exp"), 250); S.wait_cycle(); S.wait_cycle(); self.assertEqual(S.score("slf.exp"), 250, "it was counted again")
         S.cmd(f"scoreboard players add {S.player} slf.exp 320"); S.wait_cycle(); S.wait_cycle(); S.wait_ticks(5); self.assertEqual((S.score("slf.level"), S.score("slf.exp")), (41, 50)); S.wait_cycle(); self.assertEqual(S.score("slf.exp"), 50)
         S.cmd("function slf:admin/exp_rate {n:1}"); S.cmd(f"scoreboard players add {S.player} slf.exp 10"); S.wait_cycle(); S.wait_cycle(); self.assertEqual(S.score("slf.exp"), 60)
