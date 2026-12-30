@@ -490,8 +490,15 @@ class WholeContinent(unittest.TestCase):
         from pathlib import Path
         from PIL import Image
         from world import whole
-        w = whole.Whole(); i, k = (int(v) for v in w.dot(w.middle("Barren Darkruin"))); t = np.zeros((w.H, w.W), np.uint8); t[k - 300:k + 300, i - 300:i + 300] = whole.TRACED["mountains"]; t[k - 40:k + 40, i - 40:i + 40] = whole.TRACED["water"]; t[k - 300:k - 150, i - 300:i + 300] = whole.TRACED["sea"]
-        with tempfile.TemporaryDirectory() as d: f = Path(d) / "traced.png"; Image.fromarray(t).save(f); H = whole.Whole(f).rows(k - 220, k + 180)[0] / whole.PER
-        self.assertLess(H[220, i], 62); self.assertGreater(H[350, i], 110); self.assertLess(H[0, i], 62)
+        w = whole.Whole(); u = (519, 602); x, z = ((u[k] - whole.TRACED_AT[k]) * 2 for k in (0, 1)); t = np.zeros((3584, 4992), np.uint8); t[z - 300:z + 300, x - 300:x + 300] = whole.TRACED["mountains"]; t[z - 40:z + 40, x - 40:x + 40] = whole.TRACED["water"]; t[z - 300:z - 150, x - 300:x + 300] = whole.TRACED["sea"]
+        spot = lambda dz: tuple(int(v) for v in w.dot(w.q((u[0], u[1] + dz))))
+        with tempfile.TemporaryDirectory() as d: f = Path(d) / "traced.png"; Image.fromarray(t).save(f); q = whole.Whole(f); y = [q.rows(k, k + 2)[0][0, i] / whole.PER for i, k in map(spot, (0, 70, -110))]
+        self.assertLess(y[0], 62); self.assertGreater(y[1], 110); self.assertLess(y[2], 62)
+
+    def test_it_has_the_owners_size_and_the_very_shape_of_the_map(self):
+        import json
+        from world import whole
+        w = whole.Whole(); m = json.loads(L.MAP.read_text(encoding="utf-8")); A = np.array([p for o in (m["coast"], *m["outer_lands"].values()) for p in o], float); B = np.array([w.dot(p) for o in (w.coast, *w.outer) for p in o]) * whole.STEP; a, b = np.ptp(B, axis=0)
+        self.assertTrue(5700 < a < 6300 and 3800 < b < 4300, (a, b)); np.testing.assert_allclose(np.ptp(A, axis=0) * whole.UNIT, (a, b)); np.testing.assert_allclose(B - B[0], (A - A[0]) * whole.UNIT, atol=1e-6)
 
 if __name__ == "__main__": unittest.main()
