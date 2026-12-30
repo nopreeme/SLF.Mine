@@ -75,6 +75,13 @@ class InThePack(unittest.TestCase):
                 self.assertTrue(all(-16 <= v <= 32 for v in e["from"] + e["to"]), (f.name, e["from"], e["to"]))
                 self.assertTrue(all(0 <= v <= 16 for q in e["faces"].values() for v in q["uv"]), f.name)
 
+    def test_what_a_hand_holds_has_no_holes(self):
+        """A face is only left out where something of the same bone covers it as the model stands. The thin end of the orc's club
+        used to be dropped, as it would be inside the arm if the club were not turned in the hand."""
+        club = [e for e in json.loads((BAKED / "orc_arm_m.json").read_text())["elements"] if e.get("rotation", {}).get("angle") == 66]
+        thin = {n for e in club if abs(e["from"][1]) < 0.01 and e["to"][1] == 2.75 for n in e["faces"]}
+        self.assertLessEqual({"north", "south", "east", "west"}, thin)
+
     def test_models_stay_light(self):
         """Every face is drawn for every copy on screen; plain sprites have about 100, the first version of the bunny had 815."""
         mobs = tuple(MOBS)

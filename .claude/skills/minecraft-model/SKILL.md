@@ -61,7 +61,7 @@ Scripts are in `.claude/skills/minecraft-model/scripts/` (Python with numpy and 
 - **Size limit:** coordinates must stay in -16..32, so 48 units at most. For a long spear make the texels finer and the shaft
   longer; do not just enlarge the head.
 - **Face budget:** at most 550 faces for a mob and 520 for a weapon; the scripts print the count and `tests/test_ref_models.py`
-  checks it. The scripts already drop buried faces and join the rest, so an over-budget model needs simpler shapes: a bigger
+  checks it. The scripts already drop buried faces (in a rig: only what the same bone covers, as it stands) and join the rest, so an over-budget model needs simpler shapes: a bigger
   `step`, or `"soft": 0` on arms and shins. Spend faces on the head and outline, not on limbs. Mobs matter most, since a
   whole group can be on screen. A boss, of which there is only ever one, may have 800 for each model.
 - **Teeth, hair, webbing:** thin plates with `"flat": true` cost two faces instead of dozens. A few separate teeth of

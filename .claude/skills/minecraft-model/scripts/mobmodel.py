@@ -177,18 +177,19 @@ def build(spec):
         o = np.zeros(len(P), bool)
         for a, b in zip(lo[mask], hi[mask]): o |= ((P > a) & (P < b)).all(1)
         return o
-    stances = []                                           # per pose: each group's rotation matrix and pivot
-    for over in [{}] + list(poses.values()):
+    def turns(over):                                       # each group's rotation matrix and pivot in one pose
         T = {"None": (np.eye(3), np.zeros(3))}
         for g, r in stance(groups, over).items(): T[g] = (np.array(turned({"rotation": {"axis": r["axis"], "angle": r["angle"], "origin": [0, 0, 0]}}, list(np.eye(3)))).T, np.array(r["pivot"], float))
-        stances.append(T)
+        return T
+    stances = [turns(over) for over in [{}] + list(poses.values())]
     rig = spec.get("rig"); bone = [p.get("bone") or next((b for b, v in rig["bones"].items() if p["name"] in v.get("parts", ())), next(b for b, v in rig["bones"].items() if "parts" not in v)) if rig else None for p in parts]
     limb = np.array([str(bone[i]) for i in own])
+    held = {b: turns({v["group"]: {"angle": 0}} if "group" in v else {}) for b, v in rig["bones"].items()} if rig else {}     # how each bone's model stands (posed, below)
     def buried(P, g, i):                                   # inside some part in every pose: never seen
-        if rig: return covered(P, limb == str(bone[i])).all()     # bones may turn any way: only what the same bone hides
-        for T in stances:
+        near = limb == str(bone[i]) if rig else np.ones(len(limb), bool)     # bones may turn any way: only the same bone hides something
+        for T in [held[bone[i]]] if rig else stances:
             M, o = T[str(g)]; Q = (P - o) @ M.T + o; hid = np.zeros(len(P), bool)
-            for h in set(grp): m, c = T[h]; hid |= covered((Q - c) @ m + c, grp == h)
+            for h in set(grp[near]): m, c = T[h]; hid |= covered((Q - c) @ m + c, near & (grp == h))
             if not hid.all(): return False
         return True
     def shade(P, nf, p, i, nrm, same):
