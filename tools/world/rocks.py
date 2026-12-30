@@ -8,9 +8,10 @@ import numpy as np
 
 from .land import noise, rnd
 
+# As one sees them from the cave in rock_3 (the anime's first episode): rock_1 on the left with its bow to the right, rock_2 behind it on the right with its bow to the left, two shards before them.
 ROCKS = {                                                      # low end x, z; bow x, z; how high; half its width; can one climb it
-    "rock_1": (-690, 138, -545, 126, 78, 27, True), "rock_2": (-398, 26, -482, 58, 54, 18, True), "rock_3": (-562, 336, -450, 292, 66, 23, True), "rock_4": (-250, 330, -190, 270, 44, 16, True),
-    "shard_1": (-603, 184, -586, 178, 27, 6, False), "shard_2": (-650, 196, -624, 188, 22, 8, False), "shard_3": (-500, 262, -486, 254, 20, 5, False), "shard_4": (-418, 88, -432, 97, 18, 5, False)}
+    "rock_1": (-200, -88, -78, -130, 78, 27, True), "rock_2": (50, -150, -20, -190, 54, 18, True), "rock_3": (-214, 158, -98, 152, 66, 23, True), "rock_4": (-70, -266, -138, -228, 44, 16, True),
+    "shard_1": (-178, -20, -162, -27, 27, 6, False), "shard_2": (-167, 54, -152, 48, 22, 8, False), "shard_3": (-60, -95, -48, -104, 20, 5, False), "shard_4": (-104, 214, -94, 204, 18, 5, False)}
 CAVE = ("rock_3", -1, 0.50)                                    # the rock with the cave, on which side it opens (towards rock_1), where on its back the way down begins
 STONE, CREASE = "oxidized_copper_bulb[lit=false,powered=false]", "waxed_weathered_copper"
 

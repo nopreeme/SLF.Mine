@@ -126,6 +126,23 @@ def ends(wood): return np.concatenate([beam(wood, 0, 8, "y", i) for i in range(4
 TOWN_TAN = pal("#a88468", "#c9a484", "#deba98", "#ebcdae", "#f6e0c6"); SAND = pal("#8d8263", "#b3a884", "#cbc09a", "#ddd4ae", "#ece4c4"); MARBLE = pal("#8d8a94", "#bdb9be", "#dfdcdb", "#eeebe8", "#fbf9f5")
 
 
+WALL_TAN = pal("#b08c66", "#d9b88e", "#eccda4", "#f6dfbb", "#fff0d6"); TRIM = pal("#6a5236", "#8d7049", "#a88858", "#bf9f6c", "#d6b985"); SLIT = pal("#2c3448", "#46536e", "#64748f", "#93a4b8", "#c3d0dc")
+
+
+def wall_part(what, seed=1):
+    """Secondil's town wall, after the anime. bricks; ledge: a thin moulding along the top edge; foot: the plaster it stands on; corbels: what the top of a tower rests on; slit: a tall narrow window in its frame; arch: the round top of one."""
+    if what == "foot": return plaster(TRIM, seed)
+    x, y = grid(); out = small_bricks(WALL_TAN, seed)[..., :3].copy()
+    if what == "ledge": out[:4] = TRIM[[3, 2, 1, 0]][:, None]
+    if what == "corbels":
+        out[:3] = TRIM[[3, 2, 1]][:, None]; deep = y >= 3; under = deep & (y < 20); out[under] = (out[under] * 0.62).astype(np.uint8); tooth = under & (x % 16 >= 4) & (x % 16 < 12) & (y < 17); out[tooth] = WALL_TAN[3]; out[tooth & (x % 16 == 11)] = WALL_TAN[1]; out[tooth & (y == 16)] = WALL_TAN[0]
+    if what in ("slit", "arch"):
+        a = np.abs(x - 15.5); hole = a < 5; frame = a < 8
+        if what == "arch": q = np.hypot(x - 15.5, y - 16.0); hole = np.where(y < 16, q < 5, hole); frame = np.where(y < 16, q < 8, frame)
+        out[frame] = TRIM[2]; out[frame & (x < 15)] = TRIM[3]; v = np.where(x < 16, 3.0, 2.4) - (y % 16) / 16; v[(y % 16 == 0) | (a < 1)] = 0; out[hole] = paint(SLIT, v)[..., :3][hole]
+    return out
+
+
 def small_bricks(p, seed=1):
     """Six low courses of small bricks to a block, each a little different in shade."""
     r = np.random.default_rng(seed + 40); k = np.zeros((N, N)); y = 0
@@ -261,12 +278,23 @@ def shingles(p, seed=1):
     return paint(p, k)
 
 
+GRASS = pal("#46602a", "#526e31", "#5e7d39", "#6b8d42", "#7ba04e")
+
+
 def trodden(p, seed=1):
-    """A sandy street, walked bare: flat patches, a few darker scuffs."""
-    r = np.random.default_rng(seed + 60); k = patches(seed + 60, 7, (6, 14), (2, 4), 2.6, 0.7)
-    for _ in range(5): a, b, w = r.integers(N), r.integers(N), r.integers(3, 8); k[b, (a + np.arange(w)) % N] = 1.2
-    for _ in range(3): k[r.integers(N), r.integers(N)] = 0.3
-    return paint(p, k)
+    """A sandy street, walked bare: browner where it is worn, in soft shapes that end before the block does, so that no grid shows; a few scuffs."""
+    r = np.random.default_rng(seed + 60); x, y = grid(); out = paint(p, np.full((N, N), 2.0))[..., :3].astype(float); brown = np.array([172, 146, 112.0]); w = np.zeros((N, N))
+    for _ in range(4): a, b, u, v = r.uniform(7, 25), r.uniform(7, 25), r.uniform(4, 9), r.uniform(2.5, 5); w = np.maximum(w, np.clip(1.25 - np.hypot((x - a) / u, (y - b) / v), 0, 0.75))
+    w *= np.clip(np.minimum(np.minimum(x, y), N - 1 - np.maximum(x, y)) / 3, 0, 1); w = np.round((w + 0.12 * r.random((N, N))) * 4) / 4 * 0.8; out = out * (1 - w[..., None]) + brown * w[..., None]
+    for _ in range(4): a, b, n = r.integers(2, 22), r.integers(2, 30), r.integers(3, 8); out[b, a:a + n] = p[1]; out[b + 1, a + 1:a + n] = p[3]
+    return out.astype(np.uint8)
+
+
+def grass_edge(seed=1):
+    """Blades of grass seen from above, reaching over the edge of a path; the rest is clear."""
+    r = np.random.default_rng(seed); out = np.zeros((N, N, 4), np.uint8); long = np.clip(8 + 5 * np.sin(np.arange(N) * 2 * np.pi / N * 2 + 1) + r.integers(-5, 6, N), 1, 20).astype(int)
+    for i, n in enumerate(long): out[:n, i, :3] = GRASS[np.clip(r.integers(0, 4, n) + (np.arange(n) > n - 3), 0, 4)]; out[:n, i, 3] = 255
+    return out
 
 
 def flags(p, seed=1):

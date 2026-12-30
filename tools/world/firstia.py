@@ -45,11 +45,11 @@ HOUSES = [
 LANE = (2, -44)                                                # the flat stone: stand on it, look west, field of view 40
 STALLS = [(-7, -10, "s", "red", ("melon", "pumpkin", "red_candle[candles=4]"), ["FRUIT"]), (7, -10, "s", "yellow", ("cake", "hay_block[axis=y]", "cake"), ["BREAD"]), (-11, -4, "e", "green", ("potted_oak_sapling", "potted_fern", "potted_blue_orchid"), ["HERBS"]), (11, 4, "w", "blue", ("decorated_pot[facing=south]", "lantern", "flower_pot"), ["POTIONS"]), (-7, 10, "n", "orange", ("lectern[facing=south]", "bookshelf", "candle[candles=2]"), ["SKILLS"]), (7, 10, "n", "purple", ("flower_pot", "amethyst_cluster[facing=up]", "gold_block"), ["ACCESSORIES"]),
           (-57, 8, "n", "red", ("pumpkin", "melon", "hay_block[axis=y]"), ["PRODUCE"]), (58, -7, "s", "green", ("potted_red_tulip", "potted_allium", "potted_cornflower"), ["FLOWERS"]), (61, 7, "n", "yellow", ("dried_kelp_block", "barrel[facing=up]", "cake"), ["RATIONS"]), (-59, -8, "s", "blue", ("barrel[facing=up]", "flower_pot", "candle[candles=3]"), ["TOOLS"])]
-FIELDS = [(98, -62, 152, -30, "wheat"), (98, 24, 140, 58, "wheat"), (146, 26, 180, 56, "carrots"), (100, 66, 140, 96, "potatoes"), (28, 88, 74, 118, "wheat"), (-30, 92, 16, 116, "beetroots"), (172, -70, 206, -40, "wheat"), (24, -118, 66, -92, "carrots")]
-FARM = [(120, -16, "s", 11, 9, 1, "w_boards", dict(gable_front=False)), (160, -26, "s", 13, 11, 1, "w_clap", dict(rooms="barn", chimney=False)), (152, 74, "w", 9, 9, 1, "w_clap", dict())]
-MILL = (118, -88); TURN = {"s": 0, "w": 1, "n": 2, "e": 3}
+FIELDS = [(-74, 94, -38, 122, "wheat"), (-74, 130, -38, 158, "wheat"), (-30, 124, 6, 150, "carrots"), (14, 124, 44, 146, "potatoes"), (22, 90, 54, 116, "wheat"), (-30, 92, 16, 116, "beetroots"), (-36, -122, 8, -94, "wheat"), (24, -118, 66, -92, "carrots")]          # south-west of the town, by the woods: east of it is the sea
+FARM = [(-88, 104, "e", 11, 9, 1, "w_boards", dict(gable_front=False)), (-88, 126, "e", 13, 11, 1, "w_clap", dict(rooms="barn", chimney=False)), (-22, 162, "n", 9, 9, 1, "w_clap", dict())]
+MILL = (-108, 154); TURN = {"s": 0, "w": 1, "n": 2, "e": 3}
 PEOPLE = [                                                     # who (slf:npc/body/<who>), x, z, the way they look
-    ("elder", 9, -17, "s"), ("alchemist", -34, -5, "s"), ("guard_captain", -65, -5, "s"), ("farmer", 116, -13, "s"), ("town_guard", -74, -3, "e"), ("town_guard", -86, 5, "w"), ("town_guard", -86, -5, "w"), ("town_guard", 86, 5, "e"), ("town_guard", 86, -5, "e"),
+    ("elder", 9, -17, "s"), ("alchemist", -34, -5, "s"), ("guard_captain", -65, -5, "s"), ("farmer", -85, 109, "e"), ("town_guard", -74, -3, "e"), ("town_guard", -86, 5, "w"), ("town_guard", -86, -5, "w"), ("town_guard", 86, 5, "e"), ("town_guard", 86, -5, "e"),
     ("merchant", -7, -11, "s"), ("merchant", 7, -11, "s"), ("merchant", -12, -4, "e"), ("merchant", 12, 4, "w"), ("adventurer", -7, 11, "n"), ("merchant", 7, 11, "n"), ("merchant", -57, 9, "n"), ("merchant", 58, -8, "s"), ("merchant", 61, 8, "n"), ("merchant", -59, -9, "s"),
     ("townsman", -22, 2, "e"), ("townswoman", -20, 2, "w"), ("adventurer", 4, -5, "w"), ("child", -4, 5, "n"), ("child", -2, 6, "w"), ("townswoman", 33, 3, "n"), ("townsman", 44, -3, "s"), ("adventurer", -43, 3, "w"), ("townswoman", 2, 32, "n"), ("townsman", -2, -34, "s"), ("adventurer", 4, 17, "n"),
     # Boards Lane, as in the anime's evening picture
@@ -79,11 +79,19 @@ def lane(p):
         else: T.broad(c, x, Y, z, r, 0)
     for d, s in ((7, 7), (6, 9), (17, 13), (43, 3), (54, 4)): x, z = at(d, s); T.blob(c, x, Y, z, 1.4, 1.2, "azalea_leaves", r.randrange(1 << 30))
     for d in range(6, 56):
-        for s in (-6, -5, -4, -3, 3, 4, 5, 6):
+        for s in (-8, -7, -6, -5, -4, -3, 3, 4, 5, 6):
             x, z = at(d, s); under, here = c.get(x, Y - 1, z), c.get(x, Y, z)
-            if 10 < d < 20 and -6 < s < -3: continue
-            if here == "air" and under.startswith("grass_block") and r.random() < (0.35 if s == -4 and d < 20 else 0.55): c.set(x, Y, z, "short_grass")
-            elif here == "air" and under.startswith("waxed") and r.random() < 0.025: c.set(x, Y, z, "stone_button[face=floor,facing=north,powered=false]")
+            if 5 < d < 20 and s < -2:                          # by the first house nothing hides the jar, the fruit and the fence
+                if here in ("short_grass", "fern", "tall_grass[half=lower]", *W.FLOWERS): c.set(x, Y, z, "air"); c.set(x, Y + 1, z, "air") if here.startswith("tall") else None
+                i, k = p.ix(x, z); p.plain[k, i] = False
+            elif here == "air" and under.startswith("grass_block") and r.random() < 0.55: c.set(x, Y, z, "short_grass")
+            elif here == "air" and under == W.EARTH and r.random() < 0.05: W.prop(Frame(c, x, Y, z, r.randrange(4)), 0, 0, 0, "pebbles", r.uniform(0.7, 1.1))
+    for d in range(-4, 56):                                    # the grass creeps over the edges
+        for s in range(-7, 8):
+            x, z = at(d, s)
+            if c.get(x, Y - 1, z) != W.EARTH or c.get(x, Y, z) != "air": continue
+            for k, (a, b) in enumerate(((0, -1), (1, 0), (0, 1), (-1, 0))):
+                if c.get(x + a, Y - 1, z + b).startswith("grass_block"): W.prop(Frame(c, x, Y, z, k), 0, 0, 0, "grass_edge")
 
 
 def footprint(x, z, way, w, d, more=1):
@@ -100,7 +108,7 @@ def within(x, z):
     return np.where(odd, d, -d)
 
 
-BOX = (-112, -112, 143, 111)                                   # with the farm; at most 256 chunks: what the game loads at once
+BOX = (-112, -112, 111, 143)                                   # with the farm; at most 256 chunks: what the game loads at once
 def people(p): return [(who, x, int(p.h[p.ix(x, z)[::-1]]) + 1, z, way) for who, x, z, way in PEOPLE]
 def safe(p): return within(p.gx, p.gz) > -3
 def keep(p):
@@ -120,7 +128,7 @@ def shape(p):
 def ground(p):
     """Streets and the square, painted on the grass."""
     for pts, w in STREETS:
-        x0, z0, x1, z1 = min(a for a, _ in pts) - 6, min(b for _, b in pts) - 6, max(a for a, _ in pts) + 6, max(b for _, b in pts) + 6; (i0, k0), (i1, k1) = p.ix(x0, z0), p.ix(x1, z1); s = np.s_[k0:k1, i0:i1]; d = line_distance(p.gx[s], p.gz[s], pts) + 0.9 * noise(p.gx[s], p.gz[s], 5, 31); p.paint(s, d < w, ((W.EARTH, 1),), 32)
+        x0, z0, x1, z1 = min(a for a, _ in pts) - 6, min(b for _, b in pts) - 6, max(a for a, _ in pts) + 6, max(b for _, b in pts) + 6; (i0, k0), (i1, k1) = p.ix(x0, z0), p.ix(x1, z1); s = np.s_[k0:k1, i0:i1]; d = line_distance(p.gx[s], p.gz[s], pts) + 0.9 * noise(p.gx[s], p.gz[s], 5, 31) + 0.75 * noise(p.gx[s], p.gz[s], 2.2, 36); p.paint(s, d < w, ((W.EARTH, 1),), 32)
     (i0, k0), (i1, k1) = p.ix(-20, -20), p.ix(20, 20); s = np.s_[k0:k1, i0:i1]; d = np.hypot(p.gx[s], p.gz[s]) + 0.8 * noise(p.gx[s], p.gz[s], 4, 33); p.paint(s, d < PLAZA, ((W.EARTH, 54), ("andesite", 14), ("stone_bricks", 20), ("cobblestone", 12)), 34); p.paint(s, d < 5.2, (("stone_bricks", 60), ("cobblestone", 25), ("mossy_stone_bricks", 15)), 35)
 
 

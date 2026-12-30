@@ -6,6 +6,7 @@ continent) and [`plan.json`](plan.json) (the land of the first region). It needs
 | Command | What you get |
 |---|---|
 | `continent [out.png]` | The whole continent after the owner's map, with walking times |
+| `whole [folder] [WorldPainter]` | The whole continent as land at the size the owner chose, about 6000 x 4000 blocks (`whole.py`; 2.62 blocks to a unit of the map): the real first region, a proposal for the rest, the outer lands blank. With the folder of WorldPainter 2.27 (Java 21) it also makes `SLF_continent.world`, with chunk lines and names as annotations |
 | `plan [out.png] [scale]` | The first region, Firstia to Thirdrema, drawn from the land itself |
 | `map [out.png] [area]` | A piece as it is built, seen from above, in seconds |
 | `world [out.zip] [area]` | A piece as a world for a server or singleplayer, with both packs inside. Needs the server of [tests/live](../../tests/live/README.md) (`SLF_JAVA`, `SLF_MC_SERVER_DIR`) |
@@ -32,7 +33,7 @@ Inside the walls of Firstia, Secondil and Thirdrema no monsters appear: `build.p
 
 ## Changing it
 
-- **Bigger or smaller land:** `scale` in `plan.json` (blocks to a map unit; 8 is decided, see DESIGN.md). Towns keep their size.
+- **Bigger or smaller land:** `scale` in `plan.json` (blocks to a map unit; 2.62 is decided, see DESIGN.md; the land between the towns is laid out for it). Towns keep their size.
 - **Moving things:** `places`, `roads`, `forests`, `mountains`, `hills` (wooded, never on a road), `marsh`, `lakes`, `rivers` are lists of corners in map units: x east, z south, Firstia at 0,0.
 - **Firstia:** `firstia.py` lists every house, stall, field, street and person by position. `python -m unittest tests/test_world.py` says when two of them
   stand in each other, or when the wall has a hole.
@@ -55,8 +56,8 @@ Inside the walls of Firstia, Secondil and Thirdrema no monsters appear: `build.p
   `GATES` (the exits to the Iron Ruin, the Grotto and the Crater Lake: built, but shut until those lands exist), `PASS` (the level for the Upper Tier; the same number stands in
   `slf:town/upper/watch`). The gate, the wall and the three tiers follow the anime; the street plan is our own. Each exit is on the side its road leaves by on the owner's map (`../world_map.json`; a test
   compares them): Grotto north, Crater Lake west, under the Upper Tier, Iron Ruin south. The first houses on the main street stand in the anime's order (top of `KNOWN`); the round columns and the arch of the gate are models (`columns`, `gate_ring`). The castle (`castle.py`) follows the anime too and is closed for now.
-- **Prismatic Forest Grotto:** `grotto.py`, the whole way from Thirdrema's north gate to a shut gate before Fourfolkshire. It follows the road of the owner's map at **half its length** (the owner's choice: four blocks to a
-  unit north of Thirdrema, eight elsewhere; `grotto.at` does the sum). `HALLS` and `AISLES` are the plan: change a line there and trunks, mushrooms, clefts and flowers follow. `shape` lays a highland over it, `carve` cuts
+- **Prismatic Forest Grotto:** `grotto.py`, the whole way from Thirdrema's north gate to a shut gate before Fourfolkshire. It follows the road of the owner's map at its true length (`grotto.at` turns
+  the map's points into blocks). `HALLS` and `AISLES` are the plan: change a line there and trunks, mushrooms, clefts and flowers follow. `shape` lays a highland over it, `carve` cuts
   and dresses it square by square, `small` hangs mushrooms and flowers (item displays). Two biomes lie under the ground only (`slf:grotto`, `slf:hidden_garden`; `under` in `build.py`). The land there is `NORTH` in `build.py`.
   The Hidden Garden: `GARDEN`, `FIELD` (its ground), `crags`, `night` (tree, sky, moon). Its sky is painted (`night_sky` in `../gen_town.py`), its flower is the look of the torchflower, which never grows by itself.
   `passage` leads there from `DOOR`, the glowing wall in hall "f" that `slf:town/moon_door` opens. `python -m unittest tests.test_world.Grotto` walks all of it.
@@ -79,10 +80,14 @@ and the marks (`slf:area/set/firstia`, `slf:area/set/secondil`, `slf:area/set/th
 - A big piece is built in tiles, several at once (`World` in `build.py`). Tiles overlap by 48 blocks and are cut to size, so there is no seam. A town has to lie
   wholly in one tile (`CUTS`), and in at most 256 chunks (`BOX`), which is what the game loads at once.
 - A piece holds y 48 to 271 (`Canvas` in `canvas.py`).
-- The gorge under the bridge runs from the mountains to the sea, so the bridge is the only way to walk to Secondil. A ladder south of the bridge leads whoever falls back up on
+- Forest, mountains, lake, river and islets (`plan.json`) are traced from the maps shown in the anime, turned to fit the owner's towns and pushed aside where these stand at full size.
+- The gorge runs from the lake to the sea, a bare crest (`spine`) along the great range from the lake's gorge to the north coast, and rocks (`bars`) lie across the gorge below the lake: the bridge is the only way over land to Secondil. A ladder south of the bridge leads whoever falls back up on
   the forest's side. The Ravenous Snake waits on a round of bare dirt before the bridge, as in the series
   (`SNAKE` in `wilds.py` is how wide it is) and lets nobody across who has not beaten it: `slf:mob/boss/ravenous_snake/lair/set` and `set_gate` mark both.
 - `places.py` is what the pack is told about a finished world, in a build and in `repack` alike: the inns where one rests (`slf:town/inn/set`), and the white room for newcomers,
   21 x 21 and 9 high, deep under Firstia's well. The room's spot is `spot.start` in the storage `slf:world`, one stands at 0.5 -40 0.5.
+- Secondil's town wall follows the anime's pictures of its gate: 16 blocks high against gate towers of 23, with a buttress between two towers, slits, two thin mouldings and a plastered foot
+  (`outline` in `secondil.py` says where everything stands). Its blocks are dead coral blocks and one kind of cut copper with looks of their own (`TOWN_WALL` in `tools/gen_town.py`).
+  One climbs it by the stairs in a gate tower.
 - Lanterns stand along the forest road (`LAMPS` in `wilds.py`: how far apart).
 - Not done yet: everything beyond Thirdrema.

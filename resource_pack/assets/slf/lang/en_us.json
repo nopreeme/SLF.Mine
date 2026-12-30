@@ -111,5 +111,11 @@
   "item.slf.beginner_leather_chestplate": "Beginner Leather Chestplate",
   "item.slf.leather_cap": "Leather Cap",
   "item.slf.red_hood": "Red Hood",
-  "item.slf.leather_pants": "Leather Pants"
+  "item.slf.leather_pants": "Leather Pants",
+  "block.minecraft.dead_tube_coral_block": "Secondil Wall Bricks",
+  "block.minecraft.dead_brain_coral_block": "Secondil Wall Ledge",
+  "block.minecraft.dead_bubble_coral_block": "Secondil Wall Corbels",
+  "block.minecraft.dead_horn_coral_block": "Brown Wall Plaster",
+  "block.minecraft.dead_fire_coral_block": "Slit Window",
+  "block.minecraft.oxidized_cut_copper": "Arched Slit Window"
 }

@@ -79,9 +79,12 @@ What V9 asks for. Compass directions follow the map: V9's part 6.6 has Firstia n
   stalls that teach beginners the game, a town guard and walls. Its gates face the forest.
 - **The Rampant Forest** (levels 1–12): a classic beginner forest, peaceful at the edge, with thicker canopy and more
   dangerous animals further in. Wanderers start somewhere inside. No quest givers. The only way out is the **bridge** to
-  Secondil, held by the Ravenous Snake: it waits in a small clearing, a round of bare dirt, before the bridge, and nobody crosses before beating it.
+  Secondil, held by the Ravenous Snake: it waits in a small clearing, a round of bare dirt, before the bridge, and nobody crosses before beating it. As in the anime the
+  bridge points straight at Secondil's gate, over a canyon with red and brown layers, and at both its ends lies open yellow-green
+  meadow with a few trees (biome `slf:bridge_meadow`). From the cave in one of the great slanting rocks one sees two others, as in episode 1.
 - **Secondil**, the Crafted City: far more developed, wood and brick on a rising slope, cobbled main streets with stalls,
-  tall black iron street lamps. An inn (the first stop, near the bridge side), Garren's armour shop, a weapon shop with
+  tall black iron street lamps. The gates stand in three layers as in the anime: square towers far out, banner piers behind them, the framed door deepest.
+  An inn (the first stop, near the bridge side), Garren's armour shop, a weapon shop with
   a blacksmith, a bar, a florist, a western gate towards the marsh. On the hilltop in the middle a **castle**, seen from
   everywhere, closed for now. The long main street ends at the white inn on its own terrace; beside it lie the market square
   with its pale tower and a back alley with a dead end, where the magic door to Rabituza is.
@@ -92,7 +95,7 @@ What V9 asks for. Compass directions follow the map: V9's part 6.6 has Firstia n
   on the owner's map; it stands far out in the southern sea. The door is open to everyone for now; in the series one is invited (a quest could give the tag `slf.rabituza_guest`).
 - **The Diremarsh Waste** (levels 14–22), as in the series: a wasteland of rock and mud. Level brown mud and murky pools between
   banks of pale rock, and horns of rock that curve up like the fins of sharks. Accents: reeds taller than a player round the
-  pools, twisted dead trees, purple algae. Low fog and a pale grey sky (biome `slf:diremarsh`). Mud slows you; rock, logs and planks
+  pools, twisted dead trees, purple algae. The rock is warm and pale. A clear blue sky (biome `slf:diremarsh`): the low fog is off for now, as the owner asked (it began at 4 blocks and was full at 150: `fog_start_distance`, `fog_end_distance`, and `sky_fog_end_distance` 120, with a grey sky `#b3b8b8` and fog `#bcc1bd`). Mud slows you; rock, logs and planks
   free you. A broken boardwalk leads through. Near Secondil the Redcaps' camp in the reeds and Tomic's dig site, three deep pools
   (they are to hum at night), in the far west the Mud Digger's canyon: long, between high folded cliffs, with a gap at each end and low rocks to stand on. Ore veins on the banks: Gray Ore
   everywhere, Silver away from the track, fossils by the deep pools and far out. Redcaps at night, also at Secondil's western edge.
@@ -142,9 +145,11 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   our own design: we found no picture of them. Lacedaemon is an old Greek helmet in the Arctus Regalecus's silver, with its burning fins as the crest.
 - Models follow STYLE.md. Armour isn't made with Meshy. The owner will polish armour and icon textures by hand later.
 - Thirdrema and the Diremarsh lie west of Secondil.
-- **Map scale: 8 blocks to a unit** of `world_map.json`. The continent is about 18,000 x 11,000 blocks; Firstia to Secondil
-  is about 5 minutes on foot at base speed, to Thirdrema 10, to Fifticia a bit over an hour. Stats, armour and items make
-  it quicker. The world is for a **server**.
+- **Map scale: 2.62 blocks to a unit** of `world_map.json`: the continent is about 6,000 x 4,000 blocks, in the exact shape of
+  the owner's map. Towns keep their size. Firstia to Secondil is about 3 minutes on foot at base speed, to Thirdrema 6 (the
+  roads wind). Stats, armour and items make it quicker. The world is for a **server**.
+- **The land follows the maps shown in the anime** wherever they show it (forest, mountains, lake, river with its three islets,
+  bridge), laid on the owner's towns. Compare with them before changing it.
 - Firstia has much simpler walls than a castle: a tall wooden palisade; the gates are two huge roped logs with an EXIT board, as in the anime.
 - Firstia looks as in the anime's two pictures of it: grey boards, green-grey shingles, sandy streets, a wooded ridge to the west. Boards Lane is that very street.
 - **Rabituza's quests** (Emul, Vysache, Bilac) follow who they are in the series: Emul's magic book and carrots, Vysache's

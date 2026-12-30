@@ -38,13 +38,13 @@ Minecraft Java **26.2**. You start in Firstia, and the alpha ends when you walk 
 | | Where | What |
 |---|---|---|
 | 1 | Firstia | **Town Elder**, at the square: *A Pioneer's Awakening*. Wild Herbs come from cutting grass and ferns. Pays 3 health potions |
-| 2 | Firstia's east fields | **Distressed Farmer**: *The Missing Herd*. Beat three goblins, talk to the daughter, lead the 3 cows back with wheat or a lead |
+| 2 | Firstia's farm, south-west of town (left at the first fork outside the west gate) | **Distressed Farmer**: *The Missing Herd*. Beat three goblins, talk to the daughter, lead the 3 cows back with wheat or a lead |
 | 3 | Firstia's west gate | **Guard Captain**: *Clearing the Outskirts*, then *The Brute Threat*. Good for levels before the snake |
-| 4 | Rampant Forest | Three **goblin camps** off the road (x -314 z -30, x -640 z 334, x -930 z 56). Beat all five goblins and the chest opens |
+| 4 | Rampant Forest | Three **goblin camps** off the road (x -212 z 104, x -150 z 235, and one in the small round wood north of it at x -68 z -322). Beat all five goblins and the chest opens |
 | 5 | The bridge | The **Ravenous Snake**. The bridge stays shut until you've beaten it. Get out of the purple ring |
 | 6 | Secondil | Bring the farmer's beef to **Garren**, sleep in Marrow's inn (after dark), help Lysa and Halvor |
 | 7 | Diremarsh | Garren's quests: gray ore, frog skins, the missing miner, the Redcaps at night |
-| 8 | Marsh's west edge | The **Mud Digger**. Stay out of the mud and leave the red ring before it is full |
+| 8 | The canyon in the marsh | The **Mud Digger**. Stay out of the mud and leave the red ring before it is full |
 | 9 | Thirdrema | Walk through the gate: end of the alpha. Look around as long as you like |
 
 **Your level on the way:** about 5 after the farmer, 8 after the Guard Captain, 10 at the snake, 14 when you leave Secondil, 18 at the Mud Digger, 20 in Thirdrema. That counts the quests, two goblin

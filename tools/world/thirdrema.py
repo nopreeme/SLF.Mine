@@ -9,18 +9,18 @@ import numpy as np
 
 from . import castle, houses as B, trees as T
 from .canvas import Frame
-from .land import line_distance, noise, rnd, smooth
+from .land import line_distance, noise, place, rnd, smooth
 from .townhouse import prop
 
-GX, GZ = -2436, 267                                            # the great gate, where the marsh road arrives; the owner's spot for the city (plan.json) is in the middle of it
+GX, GZ = place("thirdrema")[0] + 133, place("thirdrema")[1] + 2                                         # the great gate, where the marsh road arrives; the owner's spot for the city (plan.json) is in the middle of it
 MID = (GX - 165, GZ)
 EDGES = (58, 112, 166, 216, 262)                               # where a terrace ends and the next begins (q)
 LEVELS = (94, 100, 106, 118, 126, 142)                          # the ground of each terrace; before the wall it is 84
 FRONT, TOP, END = 84, 114, 345                                 # the ground before the wall; the wall's walk; where the city ends at the back
 HALF = ((0, 24, 62, 150, 180, 262, 345), (62, 112, 142, 142, 124, 84, 64))      # half the width of the city at each u
 WALL = [(152, -142), (62, -142), (24, -112), (0, -62), (0, 62), (24, 112), (62, 142), (152, 142)]
-BOX = (-2976, -144, -2401, 687)                                # all the land the city shapes, cliffs included
-HOMES = (-2816, 96, -2401, 447); HEART = (MID[0], 107, MID[1])                                      # where people are; the middle of the banner
+BOX = (GX - 540, GZ - 411, GX + 35, GZ + 420)                               # all the land the city shapes, cliffs included
+HOMES = (GX - 380, GZ - 171, GX + 35, GZ + 180); HEART = (MID[0], 107, MID[1])                                      # where people are; the middle of the banner
 LANES = (-64, 64)                                              # the side stairs of the Lower Tier
 STREETS = [(e + 2, e + 9.8) for e in (0, *EDGES[:4])] + [(e + 30.8, e + 39.6) for e in (0, *EDGES[:4])]          # streets along the terraces (q)
 TURN = {"s": 0, "w": 1, "n": 2, "e": 3}

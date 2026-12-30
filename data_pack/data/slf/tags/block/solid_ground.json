@@ -9,6 +9,8 @@
     "#minecraft:stone_bricks",
     "minecraft:gravel",
     "minecraft:dripstone_block",
+    "minecraft:white_terracotta",
+    "minecraft:packed_mud",
     "minecraft:reinforced_deepslate"
   ]
 }
