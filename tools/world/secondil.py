@@ -125,7 +125,7 @@ def build(p):
             for t in ts:
                 u, v = turned(s, round(ra), t); x, z = X(u, v); y = int(level(deep(u, v))) + 1
                 if (u, v) not in steps and c.get(x, y, z) == "air" and c.get(x, y + 1, z) == "air": street_lamp(Frame(c, x, y, z))
-    for u, v in ((97, -5), (97, 5), (77, -5), (77, 5), (61, -9), (61, 9), (40, -6), (40, 6), (33, -34), (43, -43), (32, -40), (44, -29), (-97, -5), (-84, -5), (-84, 5), (-72, -5), (-72, 5), (-57, -5), (-57, 5), (-40, -5), (-40, 5), (112, -6), (112, 6), (-112, -6), (-112, 6)): x, z = X(u, v); street_lamp(Frame(c, x, int(level(deep(u, v))) + 1, z))
+    for u, v in ((97, -5), (97, 5), (77, -5), (77, 5), (61, -9), (61, 9), (40, -6), (40, 6), (33, -34), (43, -43), (32, -40), (44, -29), (-97, -5), (-84, -5), (-84, 5), (-72, -5), (-72, 5), (-57, -5), (-57, 5), (-40, -5), (-40, 5)): x, z = X(u, v); street_lamp(Frame(c, x, int(level(deep(u, v))) + 1, z))
     for a in (1, 3, 5, 7):                                     # gardens in the corners between the rows
         for q, many in ((88, 5), (68, 4), (53, 4), (38, 3)) if a != 7 else ((88, 5), (68, 4)):
             for i in range(many):
@@ -306,22 +306,30 @@ def tower_stairs(f, h=0):
 
 
 def gatehouse(c, side, r):
-    """The gate as the anime shows it: two square towers, before the middle two broad piers with long red cloths over their flat tops, a flat door with a frame of brown stone."""
-    f = Frame(c, MID[0] + (WALL if side == "e" else -WALL), BASE + 1, MID[1], TURN[side])                                  # (+z: out of the town)
-    for s in (-1, 1): x, y, z = f.at(10 * s, 0, 0); square_tower(c, x, y, z, 3, 20, True, 12); tower_stairs(Frame(c, x, y, z, f.k))
+    """The gate as the anime shows it, in three layers: two square towers that stand far out before the wall, behind their fronts two broad piers with long red cloths over their flat tops, and deeper still the middle with its door in a heavy frame."""
+    f = Frame(c, MID[0] + (WALL if side == "e" else -WALL), BASE + 1, MID[1], TURN[side]); front, pier, bay = 9, 4, 1          # (+z: out of the town; how far out each layer stands)
+    for s in (-1, 1):
+        m = 10 * s; x, y, z = f.at(m, 0, 0); square_tower(c, x, y, z, 3, 20, True, 12); X, _, Z = f.at(m, 0, front - 3); square_tower(c, X, y, Z, 3, 20, line=12); tower_stairs(Frame(c, x, y, z, f.k))      # the one with the stairs, in the wall, and the one before it
+        f.fill(m - 2, HIGH, 3, m + 2, 19, front - 1, BRICK); f.fill(m, 3, 3, m, 13, 3, BRICK); f.fill(m - 3, 21, 2, m + 3, 22, 4, "air"); f.fill(m - 3, 20, 2, m + 3, 20, 4, BRICK)                             # one long flat top on both, and nothing hollow in the front one
+        for a, y0, y1 in ((m, 3, 6), (m, 12, 13)):             # deep windows in pale frames
+            f.fill(a - 1, y0 - 1, front, a + 1, y1 + 1, front, FOOT); f.fill(a, y0, front, a, y1, front, "air"); f.fill(a, y0, front - 1, a, y1, front - 1, SLIT)
+        f.set(m, 13, front - 1, ARCH); f.set(m, 2, front, LEDGE); f.set(m, 11, front, LEDGE)
     for x in range(-6, 7):
-        pier = abs(x) > 3; front, high = (3, 17) if pier else (2, 15)
-        for z in range(-3, front + 1):
-            for y in range(-3, high + 1): f.set(x, y, z, "slf:street_bricks" if y == -1 and abs(x) <= 2 else FOOT if z in (-3, front) and -1 <= y <= 1 else LEDGE if z in (-3, front) and (y in (4, 11) or y == high and pier) else BRICK)
-            if z in (-3, front) and not pier: f.set(x, high + 1, z, LEDGE if x % 2 else BRICK); f.set(x, high + 2, z, LEDGE) if x % 2 == 0 else None
-    for x in (-5, 5): f.fill(x, 0, 3, x, 5, 3, SLIT)
-    f.fill(-3, 0, 3, 3, 6, 3, FOOT); f.fill(-4, 7, 3, 4, 7, 3, LEDGE); f.fill(-3, 0, -4, -3, 6, -4, FOOT); f.fill(3, 0, -4, 3, 6, -4, FOOT); f.fill(-3, 6, -4, 3, 6, -4, FOOT)
-    f.fill(-2, 0, -4, 2, 5, 4, "air"); f.fill(-2, -1, 3, 2, -1, 4, "slf:street_bricks")
-    for z in (-2, 1): f.set(0, 5, z, "lantern[hanging=true]")
-    b = f.sub(0, 0, 0, 2)
-    for x in (-5, 5): W.model(b, x, 13.6, -4, "gate_banner", 3.6)
-    W.model(b, 0, 10.0, -3, "gate_crest", 1.1); W.model(f, 0, 10.0, -4, "gate_crest", 1.1)
-    f.set(-4, 2, 4, "dark_oak_wall_sign[facing=south]", ["", "SECONDIL", "The Crafted", "City"])
+        side_, high = abs(x) > 3, 17 if abs(x) > 3 else 15; out_ = pier if side_ else bay
+        for z in range(-3, out_ + 1):
+            for y in range(-3, high + 1): f.set(x, y, z, "slf:street_bricks" if y == -1 and abs(x) <= 2 else FOOT if z in (-3, out_) and -1 <= y <= 1 else LEDGE if z in (-3, out_) and (y in ((4, 11) if side_ else (12,)) or y == high and side_) else BRICK)
+            if z in (-3, out_) and not side_: f.set(x, high + 1, z, LEDGE if x % 2 else BRICK); f.set(x, high + 2, z, LEDGE) if x % 2 == 0 else None
+    for x in (-5, 5): f.fill(x, 0, pier, x, 5, pier, "air"); f.fill(x, 0, pier - 1, x, 5, pier - 1, SLIT); f.set(x, 6, pier, FOOT)
+    f.fill(-3, 0, bay + 1, 3, 7, bay + 1, FOOT); f.fill(-3, 8, bay + 1, 3, 8, bay + 2, LEDGE); f.fill(-3, 7, bay + 2, 3, 7, bay + 2, "smooth_sandstone_slab[type=top]")                                           # the frame of the door, and its cornice
+    for x in (-3, 3): f.set(x, 0, bay + 2, FOOT); f.set(x, 1, bay + 2, "smooth_sandstone_slab[type=bottom]"); f.set(x, 6, bay + 2, "smooth_sandstone_slab[type=top]")
+    f.fill(-3, 0, -4, -3, 7, -4, FOOT); f.fill(3, 0, -4, 3, 7, -4, FOOT); f.fill(-3, 7, -4, 3, 7, -4, FOOT)
+    f.fill(-2, 0, -4, 2, 6, bay + 1, "air"); f.fill(-2, -1, bay, 2, -1, pier, "slf:street_bricks")
+    for z in (-2, bay): f.set(0, 6, z, "lantern[hanging=true]")
+    for x in (-5, 5): f.set(x, 5, pier + 2, "light[level=13]")
+    b = f.sub(0, 0, 0, 2); f.fill(-1, 9, bay, 1, 11, bay, "smooth_sandstone")
+    for x in (-5, 5): W.model(b, x, 12.7, -pier - 1, "gate_banner", 4.5)
+    W.model(b, 0, 10.5, -bay - 1, "gate_crest", 1.25); W.model(f, 0, 10.0, -4, "gate_crest", 1.1)
+    f.set(-4, 2, pier + 1, "dark_oak_wall_sign[facing=south]", ["", "SECONDIL", "The Crafted", "City"])
     if side == "w": f.set(4, 2, -4, "dark_oak_wall_sign[facing=north]", ["", "To the", "Diremarsh Waste", "Mind the mud"])
 
 

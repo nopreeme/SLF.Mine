@@ -13,7 +13,8 @@ ARENA, FLOOR, LONG = (-600, 232), 40, (64, 26)                 # the Mud Digger'
 DIG = (-430, 292)                                             # Tomic's dig site, in the eastern reach, south of Secondil
 CAMP = (-436, 206)                                            # the Redcaps' camp in the reeds, below Secondil's walls
 POOLS = [(-492, 304), (-556, -150), (-654, 122)]              # deep pools, purple with algae
-STONE = (("dripstone_block", 50), ("tuff", 18), ("andesite", 14), ("stone", 10), ("packed_mud", 8))
+STONE = (("white_terracotta", 38), ("dripstone_block", 28), ("packed_mud", 14), ("tuff", 12), ("granite", 8))          # warm pale rock with brown shadows, as in the anime
+DARK = (("dripstone_block", 40), ("tuff", 24), ("andesite", 14), ("stone", 10), ("packed_mud", 12))
 PLACES = [(*ARENA, 86), (*DIG, 36), (*CAMP, 24), *((x, z, 24) for x, z in POOLS)]
 
 
@@ -47,8 +48,9 @@ def horn(p, x, z, w, tall, turn, base=L.WATER - 2, rock=None):
 
 
 def stone(p, gx, gz, y, pick):
-    """The marsh's rock, in slanting bands."""
-    ids = np.array([p.c.id(n) for n, _ in STONE]); at = np.cumsum([w for _, w in STONE]); v = 0.5 + 0.42 * noise(gx * 0.5 + gz * 0.3, y * 1.4 + gx * 0.35, 6, 213) + 0.3 * pick * 0.6 + 0.1 * (L.rnd(gx + 31 * y, gz, 214) - 0.5); return ids[np.searchsorted(at, np.clip(v, 0, 0.999) * at[-1], side="right")]
+    """The marsh's rock, in slanting bands: pale outside, dark in the Mud Digger's canyon."""
+    v = np.clip(0.5 + 0.42 * noise(gx * 0.5 + gz * 0.3, y * 1.4 + gx * 0.35, 6, 213) + 0.3 * pick * 0.6 + 0.1 * (L.rnd(gx + 31 * y, gz, 214) - 0.5), 0, 0.999)
+    pale, dark = (np.array([p.c.id(n) for n, _ in s])[np.searchsorted(np.cumsum([w for _, w in s]), v * sum(w for _, w in s), side="right")] for s in (STONE, DARK)); return np.where(canyon(gx, gz) < FLOOR + 26, dark, pale)
 
 
 def canyon(x, z):

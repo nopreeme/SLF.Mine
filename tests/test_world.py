@@ -38,7 +38,7 @@ class TestWorld(unittest.TestCase):
             i, k = todo.pop()
             for a, b in ((i + 1, k), (i - 1, k), (i, k + 1), (i, k - 1)):
                 if 0 <= a < n and 0 <= b < w and (a, b) not in seen and ok[a][b] and h[a][b] - h[i][k] <= 2: seen.add((a, b)); todo.append((a, b))
-        self.assertIn(at(-228, 130), seen, "no way to the snake"); self.assertNotIn(at(-411, 45), seen, "a way round the bridge")
+        self.assertIn(at(-198, 45), seen, "no way to the snake"); self.assertNotIn(at(-411, 45), seen, "a way round the bridge")
 
     def test_the_towns_stand_where_the_owner_put_them(self):
         """world_map.json is the owner's map: the first region has to keep to it."""

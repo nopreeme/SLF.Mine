@@ -13,8 +13,8 @@ from PIL import Image, ImageDraw
 PLAN = Path(__file__).resolve().parent / "plan.json"; MAP = PLAN.parent.parent / "world_map.json"             # the first region; the owner's map of the whole continent
 WATER, TOWN = 62, 71
 CELL = 4                                                       # the distance fields are kept at one value per 4 x 4 blocks
-PLAINS, FOREST, DEEP, MARSH, PEAKS, RIVER, BEACH, OCEAN, GROTTO, GARDEN, RABITUZA = range(11)           # vanilla biomes, which the pack looks for, and its own one for the marsh
-BIOMES = ("minecraft:plains", "minecraft:forest", "minecraft:dark_forest", "slf:diremarsh", "minecraft:stony_peaks", "minecraft:river", "minecraft:beach", "minecraft:ocean", "slf:grotto", "slf:hidden_garden", "slf:rabituza")
+PLAINS, FOREST, DEEP, MARSH, PEAKS, RIVER, BEACH, OCEAN, GROTTO, GARDEN, RABITUZA, MEADOW = range(12)           # vanilla biomes, which the pack looks for, and its own one for the marsh
+BIOMES = ("minecraft:plains", "minecraft:forest", "minecraft:dark_forest", "slf:diremarsh", "minecraft:stony_peaks", "minecraft:river", "minecraft:beach", "minecraft:ocean", "slf:grotto", "slf:hidden_garden", "slf:rabituza", "slf:bridge_meadow")
 WALK, SPRINT = 4.317, 5.612                                    # blocks a second
 
 
@@ -96,6 +96,7 @@ class Land:
         F["marsh"] = F["marsh"] + 16 * noise(x, z, 60, 18, 2)
         for k, p in self.plan["places"].items():
             if "clearing" in p: F["forest"] = np.minimum(F["forest"], np.hypot(x - self.places[k][0], z - self.places[k][1]) - p["clearing"] + 9 * noise(x, z, 40, 3, 2))
+        F["meadow"] = 1 - np.hypot((x - b[0]) / 88, (z - b[1]) / 64) + 0.16 * noise(x, z, 24, 27, 2); F["forest"] = np.minimum(F["forest"], -70 * F["meadow"])                 # open yellow-green grass with a few trees at both ends of the bridge, as in the anime
         r = [(self.at(self.lines("rivers", i, curve([(a * blocks, b * blocks) for a, b in q["at"]])), wx, wz) - q["width"] * (blocks / self.plan["scale"]) ** 0.5) for i, q in enumerate(self.plan["rivers"])]; delta, isle = (self.area(k, wx, wz) if self.plan.get(k) else np.full(x.shape, -1e4) for k in ("delta", "islets")); r[0] = np.minimum(r[0], -delta); F["river"] = np.maximum(np.min(r, axis=0), isle); F["islet"] = isle; F["forest"] = np.maximum(F["forest"], isle)      # (negative: in the water; the delta belongs to the first river)
         F["coast"] = self.at(self.inside("coast", 0, self.coast), wx, wz)                                      # (negative: in the sea)
         F["road"] = np.min([self.at(self.lines("roads", i, p), x, z) for i, p in enumerate(self.roads.values())], axis=0)
@@ -120,7 +121,7 @@ class Land:
             if "clearing" in p: fade = p.get("fade", 90); t = smooth((p["clearing"] + (fade if "fade" in p else 60) - np.hypot(x - self.places[k][0], z - self.places[k][1])) / fade) * smooth((F["river"] - 6) / 25); h = h * (1 - t) + t * p.get("level", TOWN if k == "firstia" else 84)
         out = F["coast"] + 4 * noise(x, z, 22, 10, 2); t = smooth(out / (70 * tight)); t = np.maximum(t, smooth(spine / 8)) if self.plan.get("spine") else t; shore = WATER + 1 - np.where(out < 0, np.minimum(-out * 0.16, 14), 0) + np.clip(out, 0, 40) * 0.05; h = h * t + shore * (1 - t); F["shore"] = out
         F["height"] = h; hgt = np.rint(h).astype(int); F["h"] = hgt
-        b = np.full(h.shape, PLAINS); b[F["forest"] > 0] = FOREST; b[F["forest"] > 50 * s] = DEEP; b[wet > 0.5] = MARSH; b[np.logical_or.reduce([np.hypot(x - self.places[k][0], z - self.places[k][1]) < p.get("clear sky", 0) for k, p in self.plan["places"].items()])] = PLAINS; b[(m > 40)] = PEAKS; b[(F["river"] < 3) | (F["lake"] > 0)] = RIVER; b[out < 14] = BEACH; b[out < -4] = OCEAN; F["biome"] = b
+        b = np.full(h.shape, PLAINS); b[F["forest"] > 0] = FOREST; b[F["forest"] > 50 * s] = DEEP; b[wet > 0.5] = MARSH; b[np.logical_or.reduce([np.hypot(x - self.places[k][0], z - self.places[k][1]) < p.get("clear sky", 0) for k, p in self.plan["places"].items()])] = PLAINS; b[(m > 40)] = PEAKS; b[(F["river"] < 3) | (F["lake"] > 0)] = RIVER; b[out < 14] = BEACH; b[out < -4] = OCEAN; t = self.places["secondil"]; b[np.isin(b, (PLAINS, FOREST, DEEP)) & (F["meadow"] > 0) & (np.hypot(x - t[0], z - t[1]) > 100)] = MEADOW; F["biome"] = b
         return F
 
     def edge(self, F, x, z, box, flat=TOWN - 1, over=40):

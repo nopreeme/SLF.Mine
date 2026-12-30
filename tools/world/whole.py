@@ -93,7 +93,7 @@ class Whole:
         height = 62 + (height - 62) * S(shore / 130) + np.where(shore < 0, np.maximum(shore * 0.22, -30), 1.5 * S(shore / 12)); put((shore < 26) & (shore > -30), "beach")
         X0, Z0, X1, Z1 = (v * LARGE for v in FIRST); t = S(np.minimum.reduce([x - X0, X1 - x, z - Z0, Z1 - z]) / 500) * S((main + 60) / 60); k, i = np.nonzero(t.max(1) > 0)[0], np.nonzero(t.max(0) > 0)[0]
         if len(k) and len(i):                                  # the first region as it is
-            s = np.s_[k[0]:k[-1] + 1, i[0]:i[-1] + 1]; F = self.land.fields(x[s] * SMALL, z[s] * SMALL); height[s] = height[s] * (1 - t[s]) + F["height"] * t[s]; b = np.array([NAMES.index(q) for q in ("plains", "forest", "dark forest", "marsh", "rock", "water", "beach", "sea", "dark forest", "forest", "plains")])[F["biome"]]; open_ = (b == NAMES.index("plains")) & (np.maximum(np.hypot(x[s] + 1000, (z[s] - 150) * 1.6) - 1750 - 200 * n(400, 318, 2)[s], 0) > 0); g[s] = np.where((t[s] > 0.5) & ~open_, b, g[s])
+            s = np.s_[k[0]:k[-1] + 1, i[0]:i[-1] + 1]; F = self.land.fields(x[s] * SMALL, z[s] * SMALL); height[s] = height[s] * (1 - t[s]) + F["height"] * t[s]; b = np.array([NAMES.index(q) for q in ("plains", "forest", "dark forest", "marsh", "rock", "water", "beach", "sea", "dark forest", "forest", "plains", "plains")])[F["biome"]]; open_ = (b == NAMES.index("plains")) & (np.maximum(np.hypot(x[s] + 1000, (z[s] - 150) * 1.6) - 1750 - 200 * n(400, 318, 2)[s], 0) > 0); g[s] = np.where((t[s] > 0.5) & ~open_, b, g[s])
         dry = height > 62.5; put((road < 8) & dry, "road")
         for name, (a, b, size) in self.towns.items():          # towns: level ground, a wall as wide as the town is or will be
             r = np.hypot(x - a, z - b)

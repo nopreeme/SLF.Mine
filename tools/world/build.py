@@ -51,8 +51,8 @@ class Piece:
         wet = F["biome"] == L.MARSH; bare = (F["mountain"] > 25) & ((steep > 1.1) | (n > 0.35)) | (steep > 1.9)
         for i, r in enumerate(ROCK): top[bare & (np.clip((n + 1) * 2, 0, 3.99).astype(int) == i)] = I(r)
         low = h < L.WATER + (F["river"] < 6); top[low & ~wet] = np.where(n[low & ~wet] > 0, I("gravel"), I("sand")); cliff = np.nonzero((F["gorge"] < 40) & (steep > 1.5))
-        if cliff[0].size:                                      # the gorge shows the layers of the rock
-            layers = np.array([I(q) for q in ("stone", "andesite", "stone", "tuff", "tuff", "stone", "granite", "andesite", "deepslate[axis=y]", "stone", "tuff", "granite")]); K2, I2 = cliff
+        if cliff[0].size:                                      # the gorge shows the red and brown layers of the rock
+            layers = np.array([I(q) for q in ("terracotta", "granite", "brown_terracotta", "terracotta", "granite", "packed_mud", "granite", "brown_terracotta", "terracotta", "granite", "dripstone_block", "terracotta")]); K2, I2 = cliff
             for q in range(0, 14): yy = h[K2, I2] - q; ok = yy > c.LOW; a[yy[ok] - c.LOW, K2[ok], I2[ok]] = layers[((yy[ok] + np.rint(3 * n[K2[ok], I2[ok]]).astype(int)) // 2) % len(layers)]
             top[cliff] = a[h[cliff] - c.LOW, cliff[0], cliff[1]]
         sand = F["shore"] < 16 + 5 * n; top[sand] = I("sand"); k, i = np.indices(h.shape); a[h - c.LOW, k, i] = top; a[(y > h) & (y <= L.WATER) & (a == 0)] = I("water[level=0]")
