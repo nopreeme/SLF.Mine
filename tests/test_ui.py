@@ -4,7 +4,7 @@ Static checks for the Holo UI (tools/gen_ui.py + tools/ui_config.json). No Minec
   1. The generated files are up to date with the generator and its config
   2. The fonts are valid for the game (ascent <= height, sheet size = rows x height, unique characters)
   3. The backspace font (slf:hud_back) cancels exactly what slf:hud draws for every digit and '-'
-  4. Every character the pills print exists in their font, pills never move whatever the numbers are, never overlap, and stay clear of the chat
+  4. Every character the pills print exists in their font, pills never move whatever the numbers are, and fit under the compass
   5. Boss bars and GUI textures have the sizes the game expects
 
 Run: python -m unittest tests/test_ui.py
@@ -74,7 +74,7 @@ class TestUpToDate(unittest.TestCase):
 
 class TestFonts(unittest.TestCase):
     def test_bitmap_providers_are_valid(self):
-        for name in ("hud", "hud_top", "hud_low", "bar"):
+        for name in ("hud", "pills", "bar", "bar_top"):
             for p in font(name)["providers"]:
                 if p["type"] != "bitmap":
                     continue
@@ -86,7 +86,7 @@ class TestFonts(unittest.TestCase):
                 self.assertEqual(img.width % widths.pop(), 0, f"{p['file']}: width is not a whole number of cells")
 
     def test_no_character_is_defined_twice(self):
-        for name in ("hud", "hud_top", "hud_low", "bar"):
+        for name in ("hud", "pills", "bar", "bar_top"):
             seen = {}
             for p in font(name)["providers"]:
                 chars = "".join(p["chars"]) if p["type"] == "bitmap" else "".join(p["advances"])
@@ -123,30 +123,25 @@ class TestStatusLine(unittest.TestCase):
 
     def test_every_printed_character_exists(self):
         cfg = gen_ui.load_config()
-        fonts = {f"slf:{n}": hud_chars(n) for n in ("hud", "hud_top", "hud_low")}
+        fonts = {f"slf:{n}": hud_chars(n) for n in ("hud", "pills")}
         for root in self.components() + [gen_ui.pills_component(cfg, show) for _, show in gen_ui.states(cfg)]:
             for comp in root.get("extra", []):
                 if "text" in comp:
                     for c in comp["text"]:
                         self.assertIn(c, fonts[comp["font"]], f"{c!r} is not in {comp['font']}")
 
-    def test_pills_stay_clear_of_the_chat_the_hotbar_and_each_other(self):
-        """The chat's last line ends 40 px above the bottom of the screen (the action bar's text top is at 72). A default window is 427 px wide."""
+    def test_pills_fit_under_the_compass(self):
+        """The pills are the second boss bar's title: its text is 19 px below the first's (the compass, whose quest line ends 2 px into it), and
+        the next bar's title is 19 px further down. A default window is 427 px wide."""
         cfg = gen_ui.load_config()
         table = gen_ui.glyph_table(cfg)
         for when, show in gen_ui.states(cfg):
-            boxes = []
-            for key in show:
-                draws = []
-                self.assertEqual(gen_ui.layout(table, gen_ui.pills_component(cfg, [key]), BIG, {}, 0, draws=draws), 0, key)
-                x0, y0 = min(d[1] for d in draws), min(d[2] for d in draws)
-                x1, y1 = max(d[1] + d[0].width for d in draws), max(d[2] + d[0].height for d in draws)
-                self.assertGreaterEqual(y0, 72 - 40, f"{key}: under the chat"); self.assertLessEqual(y1, 72, f"{key}: off the screen")
-                self.assertGreaterEqual(x0, -213, key); self.assertLessEqual(x1, 213, key)
-                self.assertTrue(x1 <= -120 or x0 >= 120, f"{key}: over the hotbar or the off-hand slot")
-                for k, a0, b0, a1, b1 in boxes:
-                    self.assertTrue(x1 <= a0 or a1 <= x0 or y1 <= b0 or b1 <= y0, f"{key} covers {k} ({when})")
-                boxes.append((key, x0, y0, x1, y1))
+            draws = []
+            width = gen_ui.layout(table, gen_ui.pills_component(cfg, show), BIG, {}, 0, draws=draws)
+            self.assertLessEqual(width, 427, when)
+            if show:
+                self.assertGreaterEqual(min(d[2] for d in draws), 2, when)
+                self.assertLessEqual(max(d[2] + d[0].height for d in draws), 19, when)
 
     def test_lines_have_no_shadow(self):
         for root in self.components():
@@ -155,7 +150,9 @@ class TestStatusLine(unittest.TestCase):
     def test_states_match_the_config(self):
         cfg = gen_ui.load_config()
         self.assertEqual(len(self.components()), len(gen_ui.lines(cfg)))
-        self.assertIn("function slf:ui/pills", HUD_FN.read_text(encoding="utf-8"))
+        pills = (FN / "ui" / "pills.mcfunction").read_text(encoding="utf-8")
+        self.assertEqual(pills.count("bossbar set slf:pills_$(id) name"), len(gen_ui.states(cfg)))
+        self.assertIn("function slf:ui/pills with storage", (FN / "ui" / "second.mcfunction").read_text(encoding="utf-8"))
         self.assertEqual(cfg["status_line"]["states"][-1]["when"], "", "the last state must be the default")
 
     def test_pills_never_move(self):
@@ -264,16 +261,14 @@ class TestBars(unittest.TestCase):
             hp = [x0 + x for img, x, _t, _c in draws if img is bg_hp]
             stm = [x0 + x for img, x, _t, _c in draws if img is bg_stm]
             self.assertEqual((hp, stm), ([-91], [10]), when)
-            bg_mp = self.table[gen_ui.BAR_ID][gen_ui.BG_MP][1]
-            self.assertEqual([x0 + x + self.bars.width <= -91 for img, x, _t, _c in draws if img is bg_mp], [True], when)
 
     def test_bars_sit_at_the_hearts_height(self):
         """Action bar text top = screen height - 72; hearts top = screen height - 39."""
         bar = font("bar")["providers"]
         bg = next(p for p in bar if p.get("file") == "slf:font/hud/bar_hp.png")
         self.assertEqual(7 - bg["ascent"], 72 - 39)
-        mp = next(p for p in bar if p.get("file") == "slf:font/hud/bar_mp.png")
-        self.assertEqual(7 - mp["ascent"], 72 - 39, "MP sits beside HP, below the chat")
+        top = next(p for p in font("bar_top")["providers"] if p.get("file") == "slf:font/hud/bar_mp.png")
+        self.assertEqual(7 - top["ascent"], 72 - 49, "MP sits in the armor row, 10 px above the hearts")
 
     def test_fill_slots_match_the_macro(self):
         t = self.bars.template()

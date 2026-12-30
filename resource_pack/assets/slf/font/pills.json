@@ -4,7 +4,7 @@
       "type": "bitmap",
       "file": "slf:font/hud/text.png",
       "height": 9,
-      "ascent": -52,
+      "ascent": 3,
       "chars": [
         "!\"#$%&'()*+,-./0",
         "123456789:;<=>?@",
@@ -16,9 +16,27 @@
     },
     {
       "type": "bitmap",
+      "file": "slf:font/hud/pill_level.png",
+      "height": 13,
+      "ascent": 5,
+      "chars": [
+        "\ue100"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_exp.png",
+      "height": 13,
+      "ascent": 5,
+      "chars": [
+        "\ue101"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "slf:font/hud/pill_focus.png",
       "height": 13,
-      "ascent": -50,
+      "ascent": 5,
       "chars": [
         "\ue102"
       ]
@@ -27,7 +45,7 @@
       "type": "bitmap",
       "file": "slf:font/hud/pill_points.png",
       "height": 13,
-      "ascent": -50,
+      "ascent": 5,
       "chars": [
         "\ue103"
       ]
@@ -36,16 +54,52 @@
       "type": "bitmap",
       "file": "slf:font/hud/pill_mahni.png",
       "height": 13,
-      "ascent": -50,
+      "ascent": 5,
       "chars": [
         "\ue104"
       ]
     },
     {
       "type": "bitmap",
+      "file": "slf:font/hud/pill_standby.png",
+      "height": 13,
+      "ascent": 5,
+      "chars": [
+        "\ue105"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_max.png",
+      "height": 13,
+      "ascent": 5,
+      "chars": [
+        "\ue106"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/icon_star.png",
+      "height": 9,
+      "ascent": 3,
+      "chars": [
+        "\ue140"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/icon_flask.png",
+      "height": 9,
+      "ascent": 3,
+      "chars": [
+        "\ue141"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "slf:font/hud/icon_focus.png",
       "height": 9,
-      "ascent": -52,
+      "ascent": 3,
       "chars": [
         "\ue142"
       ]
@@ -54,7 +108,7 @@
       "type": "bitmap",
       "file": "slf:font/hud/icon_points.png",
       "height": 9,
-      "ascent": -52,
+      "ascent": 3,
       "chars": [
         "\ue143"
       ]
@@ -63,7 +117,7 @@
       "type": "bitmap",
       "file": "slf:font/hud/icon_coin.png",
       "height": 9,
-      "ascent": -52,
+      "ascent": 3,
       "chars": [
         "\ue144"
       ]

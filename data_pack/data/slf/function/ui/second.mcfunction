@@ -3,4 +3,6 @@
 execute store result score @s slf.ui.abs run data get entity @s AbsorptionAmount
 execute store result score @s slf.ui.frozen run data get entity @s TicksFrozen
 scoreboard players remove @s[scores={slf.notice_t=1..}] slf.notice_t 1
+execute store result storage slf:hud p.id int 1 run scoreboard players get @s slf.pid
+function slf:ui/pills with storage slf:hud p
 function slf:player/hud

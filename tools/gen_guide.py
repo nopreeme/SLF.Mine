@@ -159,7 +159,7 @@ def compass(adv):
     data = {g: [at(g, x) for x in PX] for g in ("n", "e", "s", "w", "town", "main", "side", "unique")}
     data |= {"left_": at("left", 5), "right_": at("right", W - 6), "go": [shifts.shift(x) for x in range(W + 1)], "back": [shifts.shift(-x) for x in range(2 * W)]}
     text = lambda o: json.dumps(o, ensure_ascii=False)
-    fn("load", "# The compass: its pictures at every place on the strip (storage slf:guide), and its scores.", *(f"scoreboard objectives add slf.{o} dummy" for o in ("gx", "gz", "g_yaw", "g_kind", "g_to", "g_dist", "g_was", "g_t1", "g_t2", "g_t3")),
+    fn("load", "# The compass: its pictures at every place on the strip (storage slf:guide), and its scores.", *(f"scoreboard objectives add slf.{o} dummy" for o in ("gx", "gz", "g_yaw", "g_kind", "g_to", "g_dist", "g_was", "g_t1", "g_t2", "g_t3", "g_bars")),
        *(f"data modify storage slf:guide {k} set value {text(v)}" for k, v in data.items()), *(f'data modify storage slf:guide name.{k} set value {{t:{text(v)},w:{fonts.text_width(v, "slim")}}}' for k, v in {**NAMES, **{k: v[0] for k, v in PLACES.items()}, "own_herd": "The Farmer's Herd", **TOWNS}.items()),
        "function slf:guide/seen")
     ids = {k: i + 1 for i, k in enumerate([*NAMES, *PLACES, "own_herd", *TOWNS])}
@@ -215,16 +215,22 @@ def compass(adv):
     fn("centre", "$data modify storage slf:guide d.a set from storage slf:guide go[$(go)]", "$data modify storage slf:guide d.back set from storage slf:guide back[$(back)]")
     show = '{text:"' + GLYPHS["strip"] + shifts.shift(-adv["strip"]) + '",font:"slf:guide",color:"white",shadow_color:0,extra:["$(w)$(n)$(e)$(s)",{text:"$(t1)$(t2)$(t3)"},{text:"$(q)"},"$(a)",{text:"$(name)  ",color:"#E6F4FF"},{text:"$(dist)$(b)",color:"#FFD24A"},"$(back)' + shifts.shift(adv["strip"]) + '"]}'
     fn("show", "# Macro: the strip into this player's own boss bar.", f"$bossbar set slf:guide_$(id) name {show}")
-    fn("second", "# Once a second, as each player: where to; and their bar, which has to be there and be theirs.", "execute unless score @s slf.pid matches 1.. run function slf:player/assign_pid", "execute store result storage slf:guide p.id int 1 run scoreboard players get @s slf.pid", "execute unless entity @s[tag=slf.g_bar] run function slf:guide/new with storage slf:guide p", "function slf:guide/bar with storage slf:guide p",
+    fn("second", "# Once a second, as each player: where to; and their bar, which has to be there and be theirs.", "execute unless score @s slf.pid matches 1.. run function slf:player/assign_pid", "execute store result storage slf:guide p.id int 1 run scoreboard players get @s slf.pid", "execute unless entity @s[tag=slf.g_own] run function slf:guide/new with storage slf:guide p", "function slf:guide/bars",
        "function slf:guide/target", "scoreboard players reset @s slf.g_yaw")
-    fn("new", "# Macro: this player's boss bar, made once.", '$bossbar add slf:guide_$(id) ""', "$bossbar set slf:guide_$(id) color pink", "tag @s add slf.g_bar")
-    fn("bar", "# Macro: only this player sees it; in the overworld, unless they have turned the compass off.", "$bossbar set slf:guide_$(id) players", "$execute if dimension minecraft:overworld unless entity @s[tag=slf.guide_off] unless entity @s[tag=slf.choosing] run bossbar set slf:guide_$(id) players @s")
+    fn("new", "# Macro: this player's own boss bars, made once: the compass, and the pills with level and EXP under it (slf:ui/pills).", '$bossbar add slf:guide_$(id) ""', "$bossbar set slf:guide_$(id) color pink", '$bossbar add slf:pills_$(id) ""', "$bossbar set slf:pills_$(id) color pink", "tag @s add slf.g_own", "scoreboard players reset @s slf.g_bars")
+    fn("bars", "# As a player: which of their two bars show: 1 the compass (in the overworld, unless they have turned it off), 2 the pills (with a class, unless",
+       "# they have turned them off). The game stacks bars in the order they came, so any change takes both away and brings them back in order.",
+       "scoreboard players set #want slf.tmp 0", "execute if dimension minecraft:overworld unless entity @s[tag=slf.guide_off] unless entity @s[tag=slf.choosing] run scoreboard players add #want slf.tmp 1",
+       "execute if entity @s[tag=slf.class_chosen,tag=!slf.hud_off] run scoreboard players add #want slf.tmp 2", "execute if score @s slf.g_bars = #want slf.tmp run return 0",
+       "scoreboard players operation @s slf.g_bars = #want slf.tmp", "function slf:guide/stack with storage slf:guide p")
+    fn("stack", "# Macro: only this player sees them. The compass first, then the pills.", "$bossbar set slf:guide_$(id) players", "$bossbar set slf:pills_$(id) players",
+       *(f"$execute if score @s slf.g_bars matches {m} run bossbar set slf:{b}_$(id) players @s" for b, w in (("guide", (1, 3)), ("pills", (2, 3))) for m in w))
     fn("look", "# As a player, every tick: has their view turned (2 degrees and more)?", "execute store result score #yaw slf.tmp run data get entity @s Rotation[0]", "execute if score #yaw slf.tmp matches ..-1 run scoreboard players add #yaw slf.tmp 360", "scoreboard players operation #d slf.tmp = #yaw slf.tmp", "scoreboard players operation #d slf.tmp -= @s slf.g_yaw", "execute if score @s slf.g_yaw matches 0.. if score #d slf.tmp matches -1..1 run return 0", "function slf:guide/draw")
     fn("tick", "# Marks every 4 seconds; where people are every 5; the way every quarter of a second; the strip whenever somebody turns.",
        "scoreboard players add #marks slf.timer 1", f"execute if score #marks slf.timer matches {LIFE}.. run function slf:guide/marks", f"execute if score #marks slf.timer matches {LIFE}.. run scoreboard players set #marks slf.timer 0",
        "scoreboard players add #guide slf.timer 1", "execute if score #guide slf.timer matches 100.. run function slf:guide/seen", "execute if score #guide slf.timer matches 100.. run scoreboard players set #guide slf.timer 0",
        "scoreboard players operation #g slf.tmp = #guide slf.timer", "scoreboard players set #20 slf.tmp 20", "scoreboard players operation #g slf.tmp %= #20 slf.tmp", "execute if score #g slf.tmp matches 0 as @a at @s run function slf:guide/second",
-       "scoreboard players set #5 slf.tmp 5", "scoreboard players operation #g slf.tmp %= #5 slf.tmp", "execute if score #g slf.tmp matches 1 as @a[tag=slf.g_bar,tag=!slf.guide_off] at @s if dimension minecraft:overworld run function slf:guide/bearings", "execute as @a[tag=slf.g_bar,tag=!slf.guide_off] if dimension minecraft:overworld run function slf:guide/look")
+       "scoreboard players set #5 slf.tmp 5", "scoreboard players operation #g slf.tmp %= #5 slf.tmp", "execute if score #g slf.tmp matches 1 as @a[tag=slf.g_own,tag=!slf.guide_off] at @s if dimension minecraft:overworld run function slf:guide/bearings", "execute as @a[tag=slf.g_own,tag=!slf.guide_off] if dimension minecraft:overworld run function slf:guide/look")
     fn("toggle", "# As a player: the compass off, or on again.", "execute if entity @s[tag=slf.guide_off] run return run tag @s remove slf.guide_off", "tag @s add slf.guide_off")
 
 def main():
