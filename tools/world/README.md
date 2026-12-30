@@ -84,7 +84,9 @@ and the marks (`slf:area/set/firstia`, `slf:area/set/secondil`, `slf:area/set/th
 - A big piece is built in tiles, several at once (`World` in `build.py`). Tiles overlap by 48 blocks and are cut to size, so there is no seam. A town has to lie
   wholly in one tile (`CUTS`), and in at most 256 chunks (`BOX`), which is what the game loads at once.
 - A piece holds y 48 to 271 (`Canvas` in `canvas.py`).
-- Forest, mountains, lake, river and islets (`plan.json`) are traced from the maps shown in the anime, turned to fit the owner's towns and pushed aside where these stand at full size.
+- Forest, mountains, lake, river and islets (`plan.json`) are traced from the maps shown in the anime, turned to fit the owner's towns and pushed aside where these stand at full size. Round Thirdrema they follow its map of the Deathcrater Lake,
+  laid on the owner's map by one turn (85 degrees) and one scale: with Thirdrema on Thirdrema, the Grotto and the Iron Ruin then lie on their roads and the volcano south of the road to Fivelle. All its maps show one and the same land,
+  so whatever a new shot shows is laid over ours first and measured before anything is drawn.
 - The gorge runs from the lake to the sea, a bare crest (`spine`) along the great range from the lake's gorge to the north coast, and rocks (`bars`) lie across the gorge below the lake: the bridge is the only way over land to Secondil. A ladder south of the bridge leads whoever falls back up on
   the forest's side. The Ravenous Snake waits on a round of bare dirt before the bridge, as in the series
   (`SNAKE` in `wilds.py` is how wide it is) and lets nobody across who has not beaten it: `slf:mob/boss/ravenous_snake/lair/set` and `set_gate` mark both.

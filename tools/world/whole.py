@@ -27,6 +27,7 @@ BUILT = {"Firstia": 170, "Secondil": 202, "Thirdrema": 300}    # how wide these 
 WIDE = {87: 300, 58: 200, 43: 170, 32: 150}                    # and the others, by their circle on the map
 LARGE, UNIT = 8, L.place("scale"); FIRST = (-480, -250, 85, 260); SMALL = UNIT / LARGE; FAR = STEP / SMALL           # blocks to a unit of the map: in the sums here, and in the end; what a dot is in the sums; the first region, in units from Firstia
 TRACED_AT = (-43, -69)
+CRATER = (1695, 881)                                            # the middle of the Deathcrater Lake on the owner's map: where the anime's map has it once Thirdrema, the Grotto and the Iron Ruin lie on theirs
 
 
 class Whole:
@@ -71,7 +72,7 @@ class Whole:
         main, limb = self.main[k0:k1], self.limbs[k0:k1]; shore = np.maximum(main, limb) + 14 * n(90, 301, 2); wx, wz = x + 260 * n(900, 302, 3), z + 260 * n(900, 303, 3); hills, rough, fold = n(700, 304, 4), n(120, 305, 3), 1 - np.abs(n(260, 306, 2)) * 2
         far = {a: L.line_distance(wx, wz, p) for a, p in self.ways.items()}; road = np.min([L.line_distance(x + 22 * n(160, 307), z + 22 * n(160, 308), p) for p in self.ways.values()], axis=0)
         ring = lambda c: np.hypot(x - c[0], z - c[1]) + 60 * n(300, 309, 2)
-        lake = ring((lambda c: (c[0], c[1] - 520))(self.middle("Deathcrater Lake of Fortunes"))); pit = ring((lambda c: (c[0], c[1] - 250))(self.middle("The Great Crater of Zenith Decay"))); mid = self.middle("Magnanimous Sanctuary"); peak = ring((mid[0], mid[1] - 420))
+        lake = ring(self.q(CRATER)); pit = ring((lambda c: (c[0], c[1] - 250))(self.middle("The Great Crater of Zenith Decay"))); mid = self.middle("Magnanimous Sanctuary"); peak = ring((mid[0], mid[1] - 420))
         mesa = S((n(520, 310, 2) - 0.02) / 0.1); wild = 78 + 26 * hills + 5 * rough
         h = {"forest": wild - 2, "marsh": 65 + 5 * rough + 6 * hills, "dark forest": 104 + 24 * hills + 6 * rough, "canyon": 74 + 86 * S((np.abs(n(330, 311, 3)) - 0.07) / 0.1) + 8 * rough, "old iron": 82 + 12 * hills + 12 * S((n(150, 312) - 0.35) / 0.1), "barren": 88 + 22 * hills + 9 * rough,
              "ash": 92 + 20 * hills + 9 * rough, "under": 84 - 16 * S(fold) + 46 * S((n(300, 313, 3) - 0.1) / 0.3), "jade": 86 + 34 * mesa + 8 * rough, "wind": 80 + 30 * np.abs(hills) + 4 * rough, "desert": 74 + 14 * fold + 8 * hills, "myth": 92 + 34 * hills + 8 * rough, "cloud": 150 + 26 * hills + 10 * rough,
@@ -79,8 +80,6 @@ class Whole:
         areas = list(self.ways); D = np.stack([far[a] for a in areas]); w = np.exp(-(D / 420) ** 1.5) + 1e-9; away = np.full(x.shape, np.exp(-(1150 / 420) ** 1.5), np.float32); height = (sum(w[i] * h[WAY[a]] for i, a in enumerate(areas)) + away * wild) / (w.sum(0) + away)
         near = np.argmin(D, 0); g = np.array([NAMES.index(WAY[a]) for a in areas])[near]; g = np.where(D.min(0) > 1150 + 200 * n(200, 314), np.where(n(420, 315, 2) > 0.05, NAMES.index("forest"), NAMES.index("plains")), g)
         def put(mask, name): g[mask] = NAMES.index(name)
-        height = np.where(lake < 1000, height * S((lake - 700) / 250) + (84 + 105 * np.exp(-((lake - 210) / 190) ** 2) + 4 * rough) * (1 - S((lake - 700) / 250)), height); height = np.where(lake < 190, np.minimum(height, 54 + 130 * S((lake - 120) / 80)), height)
-        moat = np.abs(lake - 690 - 30 * n(160, 319)); height = np.minimum(height, 54 + 60 * S((moat - 60) / 90) + 400 * (moat > 150)); put(lake < 620, "ash")               # the dead volcano: a small lake in its crater, a ring of water around it
         height = np.where(pit < 1000, height * S((pit - 560) / 330) + (66 + 5 * rough) * (1 - S((pit - 560) / 330)) + 38 * np.exp(-((pit - 780) / 110) ** 2), height); put(pit < 860, "ash")                                          # the great crater
         height = np.maximum(height, 262 * (1 - S((peak - 260) / 90)) + 4 * rough); put(peak < 300, "plateau")                                                                                                                       # the continent's highest plateau
         put((height > 172) & (g != NAMES.index("cloud")) & (g != NAMES.index("plateau")), "rock"); put((g == NAMES.index("plateau")) & (np.abs(mesa - 0.5) < 0.4), "rock")
@@ -88,7 +87,9 @@ class Whole:
         if self.traced.any():                                  # the land as traced
             t, u = self.traced[k0:k1], self.sure[k0:k1]; high = self.level[k0:k1]; high = high + (high - 70) / 40 * (9 * hills + 5 * rough) + 3 * rough; height = height * (1 - u) + high * u; k = u > np.clip(0.5 + 1.3 * hills, 0.08, 0.95)
             put(k & (t == TRACED["forest"]) & ~np.isin(g, [NAMES.index(q) for q in ("jade", "myth", "dark forest")]), "forest"); put(k & (t == TRACED["hills"]), "wind"); put(k & (t == TRACED["mountains"]) & (height > 118 + 10 * rough), "rock"); put(k & (t == TRACED["mountains"]) & (height > 172 + 12 * hills), "cloud")
-            low = k & (t == TRACED["lowland"]); put(low & (g == NAMES.index("rock")), "barren"); wet = S((self.wet[k0:k1] - 0.12) / 0.3); height = height * (1 - wet) + 56 * wet
+            low = k & (t == TRACED["lowland"]); put(low & (g == NAMES.index("rock")), "barren"); put(low & (g == NAMES.index("ash")), "plains"); wet = S((self.wet[k0:k1] - 0.12) / 0.3); height = height * (1 - wet) + 56 * wet
+        height = np.where(lake < 1000, height * S((lake - 700) / 250) + (84 + 105 * np.exp(-((lake - 210) / 190) ** 2) + 4 * rough) * (1 - S((lake - 700) / 250)), height); height = np.where(lake < 190, np.minimum(height, 54 + 130 * S((lake - 120) / 80)), height)
+        moat = np.abs(lake - 690 - 30 * n(160, 319)); height = np.minimum(height, 54 + 60 * S((moat - 60) / 90) + 400 * (moat > 150)); put(lake < 620, "wind"); put(lake < 400 + 60 * n(140, 320, 2), "rock")               # the dead volcano: a small lake in its crater, a ring of water around it
         only = (limb > 0) & (main <= 0); height = np.where(only, 82 + 12 * hills + 3 * rough, height); put(only, "unnamed")
         height = 62 + (height - 62) * S(shore / 130) + np.where(shore < 0, np.maximum(shore * 0.22, -30), 1.5 * S(shore / 12)); put((shore < 26) & (shore > -30), "beach")
         X0, Z0, X1, Z1 = (v * LARGE for v in FIRST); t = S(np.minimum.reduce([x - X0, X1 - x, z - Z0, Z1 - z]) / 500) * S((main + 60) / 60); k, i = np.nonzero(t.max(1) > 0)[0], np.nonzero(t.max(0) > 0)[0]
