@@ -119,7 +119,8 @@ What the manga's own "Strategy Forum" pages (volumes 7 and 14, sent by the owner
   tier for high-level players, the lower tier for commoners. Alert guards at the gates stop whoever looks odd. They look as in the
   anime (`npc/place/thirdrema_guard`; the generic `town_guard` in teal is for the other towns); what they say is ours.
   The Lower Tier's streets follow the anime: long and short flat bricks, thin pale joints, a few dull pink or ochre, in the browns
-  a friend of the owner picked (they match the show's sunlit street).
+  a friend of the owner picked (they match the show's sunlit street). On the main street they lie across it, as in the show;
+  the side streets have them the other way.
   Players can wear their armour (`thirdrema_guard`): a pointed helmet over a rust hood, white shoulder plates, a long rust skirt, and carry
   their spear. Ours: the front of the boots.
 - **The Iron Ruin of the Divinity** joins Thirdrema to Sixenveldt: a ruin of the Age of Divinity, dark walls with lines like
@@ -164,8 +165,9 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 - **The status window** looks like Sunraku's: name and level on top, the job, Mahni over a line, stats in two columns, page names
   down the left side, and gold arrows beside every number while there are points to spend. EXP and skill focus are ours.
 - **English only**: no kanji or kana in anything players see.
-- **Level, EXP, points and Mahni (or focus) are in a row under the compass** at the top of the screen (the owner's wish: beside the hotbar they looked bad, and above it the chat covered them).
-  HP, MP and stamina stay above the hotbar.
+- **The player HUD is MCGUI Maker's Player HUD** (the owner's wish) in its Ocean look, which is the anime's status bar: light blue name, big orange HP number, green bars. Bottom right: name, level,
+  HP on an arc, armour, MP and stamina; bottom left: EXP. The chat stays clear of both.
+- **Points and Mahni (or focus) are in a row under the compass** at the top of the screen (the owner's wish: beside the hotbar they looked bad, and above it the chat covered them).
 - **Firstia's shop** is the alchemist's, at her house on the west road: health potions and a Wood Shield, for the Mahni of the first quests. She never
   sells antidotes, and no shop's stock hangs on what one player has done for the town: everybody shares it.
 - **The Iron Pickaxe** pays Basic Iron Leggings, not V9's chestplate (the owner's decision).

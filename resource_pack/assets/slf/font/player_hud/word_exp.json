@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "slf:font/player_hud/word_exp.png",
+      "height": 33,
+      "ascent": 0,
+      "chars": [
+        "e"
+      ]
+    }
+  ]
+}

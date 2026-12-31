@@ -75,8 +75,9 @@ moved or lost: whatever you put in slot 9 drops at your feet and the crystal goe
 The **Quest Journal** sits in slot 8 the same way. Right-click it for your quests: each active one with its current
 step and counts, the ones you've finished below. The quest you're on shows on the right of the screen (the newest one
 you took, or the one you pick in the journal); Hide tracker turns it off. [Marks and a compass](#finding-your-way) show where to go. Under the compass at the top of the screen
-you see your level, EXP, unspent points and Mahni (focus progress instead, while you focus); you can switch these off from the menu. The HP, MP and stamina bars are just
-above the hotbar.
+you see your unspent points and Mahni (focus progress instead, while you focus); you can switch these off from the menu. At the bottom right, as in the anime: your name and level,
+HP on a curved bar (gold is absorption), armour, MP and stamina (STM); EXP is at the bottom left. Minecraft's own experience bar and level are not shown. Shader mods such as Iris may put
+this HUD in the wrong place.
 
 Kill monsters for EXP. Each level gives **5 stat points** (10 above level 99). Talk to NPCs by right-clicking them.
 
@@ -834,7 +835,7 @@ Waxed oxidized cut copper (with stairs and slab) is Rabituza's Red Tile.
 For the Grotto: oxidized copper and the plain, exposed and weathered chiseled ones are blossom bark (violet, teal, pink, golden), oxidized chiseled is Pink Mushroom Cap,
 the exposed and weathered grates are Red and Pale Cleft Light.
 Windows one can look through are iron doors in a state that never comes up by itself (open without power: `tools/glass.py`); real iron doors keep their look. The unwaxed oxidized copper block, chiseled copper and grate are Timber Framing (posts, beam, brace), the unwaxed oxidized bulb is Violet Cliff Rock.
-For the streets of Thirdrema: End Stone Bricks are Old Street Bricks, in the colours of a brick by a friend of the owner (`old_street` in `tools/block_art.py`).
+For the streets of Thirdrema: End Stone Bricks are Old Street Bricks (Purpur Blocks the same, turned, for streets that run east to west), in the colours of a brick by a friend of the owner (`old_street` in `tools/block_art.py`).
 
 For Firstia: the plain copper block is Weathered Clapboard, the plain grate a Small Lattice Window; the bulbs are Weathered Boards (plain), the halves of a Lattice Window
 (exposed below, weathered above) and Trodden Earth (oxidized); the weathered door is the Weathered Door.
@@ -953,7 +954,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/ref_models/*.json` | Every weapon, mob and armour set drawn for the packs, from reference art where there is any. Baked by the `minecraft-model` skill (`.claude/skills/minecraft-model/SKILL.md`) into `tools/ref_models/baked`, where the generators above and below pick them up |
 | `tools/gen_skill_passives.py` | Skill bonuses and `SKILL_EFFECTS.md` |
 | `tools/gen_item_textures.py` | The flat item textures (placeholders: hand-made pixel art is very welcome) |
-| `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status pills under the compass (`slf:ui/pills`), notices (`slf:player/hud`), the HP / MP / STM bars (`slf:ui/*`) area banners (`slf:area/*`), mob health panels (`slf:ui/panel/*`), the LEVEL UP / CLASS CHANGE / boss-defeated banners and boss intro cards (`slf:ui/fanfare/*`, `slf:ui/boss_intro/*`), status-effect cards (`slf:ui/status/*`), the quest tracker (`slf:ui/track/*`), damage numbers (`slf:ui/dmg/*`) |
+| `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status pills under the compass (`slf:ui/pills`), notices (`slf:player/hud`), the player HUD (`slf:ui/bars`), area banners (`slf:area/*`), mob health panels (`slf:ui/panel/*`), the LEVEL UP / CLASS CHANGE / boss-defeated banners and boss intro cards (`slf:ui/fanfare/*`, `slf:ui/boss_intro/*`), status-effect cards (`slf:ui/status/*`), the quest tracker (`slf:ui/track/*`), damage numbers (`slf:ui/dmg/*`) |
 | `tools/gen_npcs.py` | The people: skins, clothes, hair and what they carry, `slf:npc/body/*` and `slf:npc/place/*`, and what the townsfolk say. Their looks are in `tools/npc_looks.py`; the rabbits of Rabituza are in `tools/rabbit_npcs.py` |
 | `tools/gen_blocks.py` | The building blocks (`slf:block/*`): blockstates, models, items, drops and stonecutter recipes; their textures are drawn by `tools/block_art.py` |
 | `tools/gen_town.py` | Doors, wall lamps, signs, awnings and flower crates for the house fronts of Thirdrema, roof tiles, cliff rock, the bark, mushrooms and giant flowers of the Grotto (`slf:town/*`) |

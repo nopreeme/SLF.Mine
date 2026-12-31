@@ -1,0 +1,31 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "slf:font/player_hud/armor.png",
+      "height": 22,
+      "ascent": 0,
+      "chars": [
+        "\u00001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/player_hud/armor.png",
+      "height": 32,
+      "ascent": 0,
+      "chars": [
+        "0\u0000\u0000\u000045\u00007\u0000\u0000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/player_hud/armor.png",
+      "height": 35,
+      "ascent": 0,
+      "chars": [
+        "\u0000\u000023\u0000\u00006\u000089"
+      ]
+    }
+  ]
+}

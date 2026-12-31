@@ -74,7 +74,7 @@ class TestUpToDate(unittest.TestCase):
 
 class TestFonts(unittest.TestCase):
     def test_bitmap_providers_are_valid(self):
-        for name in ("hud", "pills", "bar", "bar_top"):
+        for name in ("hud", "pills"):
             for p in font(name)["providers"]:
                 if p["type"] != "bitmap":
                     continue
@@ -86,7 +86,7 @@ class TestFonts(unittest.TestCase):
                 self.assertEqual(img.width % widths.pop(), 0, f"{p['file']}: width is not a whole number of cells")
 
     def test_no_character_is_defined_twice(self):
-        for name in ("hud", "pills", "bar", "bar_top"):
+        for name in ("hud", "pills"):
             seen = {}
             for p in font(name)["providers"]:
                 chars = "".join(p["chars"]) if p["type"] == "bitmap" else "".join(p["advances"])
@@ -95,8 +95,8 @@ class TestFonts(unittest.TestCase):
                     seen[c] = p.get("file", "space")
 
     def test_backspace_cancels_every_score_character(self):
-        """slf:hud_back / slf:bar_back must move back exactly as far as the visible digit moved forward."""
-        for name, sheet_file in (("hud", "slf:font/hud/text.png"), ("bar", "slf:font/hud/bar_text.png")):
+        """slf:hud_back must move back exactly as far as the visible digit moved forward."""
+        for name, sheet_file in (("hud", "slf:font/hud/text.png"),):
             back = font(name + "_back")["providers"][0]["advances"]
             sheet = next(p for p in font(name)["providers"] if p.get("file") == sheet_file)
             img = image(texture(sheet["file"])).getchannel("A")
@@ -213,83 +213,68 @@ class TestNotices(unittest.TestCase):
             self.assertLessEqual(end, segs[key].width - gen_ui.PAD + 1, f"{name}: text runs past its pill")
 
 
-class TestBars(unittest.TestCase):
+class TestPlayerHud(unittest.TestCase):
+    """The HUD at the bottom right (tools/ui/player_hud.py): text of width 0 whose glyphs the shader puts in place."""
     @classmethod
     def setUpClass(cls):
         cls.cfg = gen_ui.load_config()
         cls.table = gen_ui.glyph_table(cls.cfg)
-        cls.bars = gen_ui.Bars(cls.cfg)
 
     def values(self, **kw):
-        v = dict(BIG, **{"slf.notice_v": 9, "slf.q.orcs": 1, "slf.q.goblins": 1, "slf.q.watch_t": 1})
-        v.update({"slf.ui.hp": 20, "slf.ui.hp_max": 20, "slf.ui.abs": 0, "slf.stm": 100, "slf.stm_max": 100})
+        v = dict(BIG, **{"slf.notice_v": 9, "slf.q.orcs": 1, "slf.q.goblins": 1, "slf.q.watch_t": 1, "slf.level": 27, "slf.exp": 70, "slf.exp_next": 90, "slf.ui.exp": 77})
+        v.update({"slf.ui.hp": 20, "slf.ui.hp_max": 20, "slf.ui.abs": 0, "slf.stm": 100, "slf.stm_max": 100, "slf.ui.armor": 0})
         v.update(kw)
         return v
 
-    def test_every_fill_returns_to_its_start(self):
-        for tint in self.bars.tints:
-            for k in range(self.bars.inner + 1):
-                draws = []
-                end = gen_ui.layout(self.table, {"text": self.bars.fill(tint, k), "font": gen_ui.BAR_ID}, {}, {}, 0,
-                                    draws=draws)
-                self.assertEqual(end, 0, f"{tint} {k}")
-                covered = set()
-                for img, x, _top, _c in draws:
-                    covered |= set(range(x, x + img.width))
-                self.assertEqual(covered, set(range(k)), f"{tint} {k}: fill is not {k} px without gaps")
-
-    def test_bars_never_change_the_line(self):
-        cases = [self.values(), self.values(**{"slf.ui.hp": 0, "slf.stm": 0}),
-                 self.values(**{"slf.ui.hp": 7, "slf.ui.hp_max": 60, "slf.ui.abs": 16, "slf.stm": 6}),
-                 self.values(**{"slf.ui.hp": 120, "slf.ui.hp_max": 120, "slf.stm": 145, "slf.stm_max": 200}),
-                 self.values(**{"slf.ui.armor": 20, "slf.mana": 0, "slf.mana_max": 0}),
-                 self.values(**{"slf.ui.armor": 7, "slf.mana": 3, "slf.mana_max": 9999})]
+    def test_hud_never_changes_the_line(self):
+        """Whatever the numbers and the name, every notice stays in the middle and every part of the HUD at its place."""
+        cases = [self.values(), self.values(**{"slf.level": 0, "slf.mana": 0, "slf.mana_max": 0}),
+                 self.values(**{"slf.ui.hp": 7, "slf.ui.hp_max": 60, "slf.ui.abs": 16, "slf.stm": 6, "@s": "[Solo Killer] A_Long_Name_16ch"}),
+                 self.values(**{"slf.ui.hp": 120, "slf.ui.hp_max": 120, "slf.ui.armor": 20, "slf.level": 150, "slf.ui.exp": 100}),
+                 self.values(**{"slf.ui.armor": 7, "slf.ui.abs": 4, "slf.exp": 0, "slf.ui.exp": 0})]
         for v in cases:
-            comp = gen_ui.bars_component(self.cfg, v)
-            self.assertEqual(gen_ui.layout(self.table, comp, v, {}, 0), 0, v)
+            storage = gen_ui.bars_storage(self.cfg, v)
+            for part in storage["bars"]["extra"]:
+                self.assertEqual(gen_ui.layout(self.table, part, v, storage, 0), 0, v)
+            for when, notice in gen_ui.lines(self.cfg):
+                self.assertEqual(gen_ui.layout(self.table, gen_ui.full_line(self.cfg, notice), v, storage, 0), gen_ui.line_width(self.cfg, notice), when)
 
-    def test_bars_sit_on_the_hearts_and_hunger_rows(self):
-        """Whatever notice shows, the HP bar starts where the hearts did and STM where the food did."""
-        v = self.values()
-        storage = {"bars": gen_ui.bars_component(self.cfg, v)}
-        for when, notice in gen_ui.lines(self.cfg):
-            draws = []
-            total = gen_ui.layout(self.table, gen_ui.full_line(self.cfg, notice), v, storage, 0, draws=draws)
-            self.assertEqual(total, gen_ui.line_width(self.cfg, notice), when)
-            x0 = -(total // 2)                                   # the game: centre - width / 2
-            bg_hp, bg_stm = self.table[gen_ui.BAR_ID][gen_ui.BG_HP][1], self.table[gen_ui.BAR_ID][gen_ui.BG_STM][1]
-            hp = [x0 + x for img, x, _t, _c in draws if img is bg_hp]
-            stm = [x0 + x for img, x, _t, _c in draws if img is bg_stm]
-            self.assertEqual((hp, stm), ([-91], [10]), when)
+    def test_every_glyph_is_marked(self):
+        """The shader only moves glyphs whose four corners say where to."""
+        for name in gen_ui.player_hud.FONTS:
+            for p in font(f"player_hud/{name}")["providers"]:
+                if p["type"] != "bitmap": continue
+                img = image(texture(p["file"])).convert("RGBA"); cols, rows = len(p["chars"][0]), len(p["chars"]); w, h = img.width // cols, img.height // rows
+                self.assertLessEqual(max(w, h), 256, name)
+                for y, row in enumerate(p["chars"]):
+                    for x, ch in enumerate(row):
+                        if ch == "\0": continue
+                        for cx, cy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+                            r, _g, _b, a = img.getpixel((x * w + cx, y * h + cy)); self.assertEqual((a, r in gen_ui.player_hud.SIDES.values()), (3, True), f"{name} {ch!r}")
 
-    def test_bars_sit_at_the_hearts_height(self):
-        """Action bar text top = screen height - 72; hearts top = screen height - 39."""
-        bar = font("bar")["providers"]
-        bg = next(p for p in bar if p.get("file") == "slf:font/hud/bar_hp.png")
-        self.assertEqual(7 - bg["ascent"], 72 - 39)
-        top = next(p for p in font("bar_top")["providers"] if p.get("file") == "slf:font/hud/bar_mp.png")
-        self.assertEqual(7 - top["ascent"], 72 - 49, "MP sits in the armor row, 10 px above the hearts")
+    def test_hud_clears_the_hotbar_and_the_edge(self):
+        """1920 x 1080 with GUI scale 4: the hotbar ends at 1324. The full HUD of a strong player stays right of it, and on the screen."""
+        v = self.values(**{"slf.ui.hp": 120, "slf.ui.hp_max": 120, "slf.ui.abs": 16, "slf.ui.armor": 20, "slf.level": 149})
+        show, state = gen_ui.bars_state(self.cfg, v); im = gen_ui.player_hud.render(self.cfg["player_hud"], show, {**v, **state}, "Sixteen_Letters_"); low = im.crop((0, 1080 - 86, 1920, 1080))        # its slots
+        self.assertIsNone(low.crop((560, 0, 1330, 86)).getbbox()); self.assertIsNone(im.crop((1910, 0, 1920, 1080)).getbbox()); self.assertIsNotNone(low.crop((0, 0, 560, 86)).getbbox())
 
-    def test_fill_slots_match_the_macro(self):
-        t = self.bars.template()
-        self.assertEqual(t["extra"][0]["extra"][1]["text"], "")
-        self.assertEqual(t["extra"][0]["extra"][2]["text"], "")
-        self.assertEqual(t["extra"][2]["extra"][1]["text"], "")
-        macro = (FN / "ui" / "bars_fill.mcfunction").read_text(encoding="utf-8")
-        self.assertEqual(t["extra"][4]["extra"][1]["text"], "")
-        for path in ("bars.extra[0].extra[1].text", "bars.extra[0].extra[2].text", "bars.extra[2].extra[1].text",
-                     "bars.extra[4].extra[1].text"):
-            self.assertIn(path, macro)
-        bars_fn = (FN / "ui" / "bars.mcfunction").read_text(encoding="utf-8")
-        for tint in set(re.findall(r'a\.(?:hpt|stmt) set value "([a-z_]+)"', bars_fn)):
-            self.assertIn(tint, self.bars.tints)
-        self.assertIn("absorbing", self.bars.tints)
+    def test_bar_glyphs_match_the_macro(self):
+        macro = (FN / "ui" / "bars_fill.mcfunction").read_text(encoding="utf-8"); bars_fn = (FN / "ui" / "bars.mcfunction").read_text(encoding="utf-8"); table = gen_ui.hud_table()
+        for key in gen_ui.HUD_FILLS: self.assertIn(f"slf:hud f.{key} set from storage slf:ui fill.", macro)
+        for tint in set(re.findall(r'a\.(?:hpt|stmt) set value "([a-z_]+)"', bars_fn)) | set(re.findall(r"fill\.([a-z]+)\[", macro)): self.assertEqual(len(table[tint]), gen_ui.player_hud.STEPS + 1, tint)
+        for key in re.findall(r"slf:ui parts\.(\w+)", bars_fn): self.assertIn(key, gen_ui.player_hud.runs())
+
+    def test_bars_fill_from_empty_to_full(self):
+        state = lambda **kw: gen_ui.bars_state(self.cfg, self.values(**{f"slf.{k}": n for k, n in kw.items()}))[1]  # noqa: E731
+        self.assertEqual(state()["hp"], ("health", 40)); self.assertEqual(state(**{"ui.hp": 0, "stm": 0})["stm"], ("stamina", 0)); self.assertEqual(state(level=150)["exp"], ("exp", 40))
+        both = state(**{"ui.hp": 10, "ui.abs": 5}); self.assertEqual((both["hp"][1], both["gold"][1]), (20, 30)); over = state(**{"ui.abs": 20}); self.assertEqual((over["hp"][1], over["gold"][1]), (20, 40))
 
     def test_hearts_food_and_armor_are_hidden_mount_hearts_are_not(self):
         hud = RP / vanilla.TEXTURES_ROOT / "gui" / "sprites" / "hud"
         for f in list((hud / "heart").glob("*.png")) + list(hud.glob("food_*.png")) + list(hud.glob("armor_*.png")):
             hidden = image(f).getchannel("A").getbbox() is None
             self.assertEqual(hidden, not f.stem.startswith("vehicle"), f.name)
+        for f in hud.glob("experience_bar_*.png"): self.assertIsNone(image(f).getchannel("A").getbbox(), f.name)
 
     def test_ui_functions_are_registered(self):
         tags = ROOT / "data_pack" / "data" / "minecraft" / "tags" / "function"

@@ -1,0 +1,40 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "slf:font/player_hud/health.png",
+      "height": 33,
+      "ascent": 0,
+      "chars": [
+        "\u00001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/player_hud/health.png",
+      "height": 45,
+      "ascent": 0,
+      "chars": [
+        "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000/"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/player_hud/health.png",
+      "height": 48,
+      "ascent": 0,
+      "chars": [
+        "0\u0000\u0000\u000045\u00007\u0000\u0000\u0000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/player_hud/health.png",
+      "height": 52,
+      "ascent": 0,
+      "chars": [
+        "\u0000\u000023\u0000\u00006\u000089\u0000"
+      ]
+    }
+  ]
+}

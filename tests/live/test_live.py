@@ -3111,7 +3111,7 @@ class AreaBanners(Base):
             self.assertNotIn("Unknown", out, fn)
             self.assertNotIn("rror", out, fn)
 class HoloUI(Base):
-    """slf:player/hud, slf:ui/*: the bars, their redraws and notices (what the screen shows is checked offline by
+    """slf:player/hud, slf:ui/*: the player HUD, its redraws and notices (what the screen shows is checked offline by
     tests/test_ui.py; here: that the commands, macros and storage work on a real server)."""
 
     def setUp(self):
@@ -3131,15 +3131,19 @@ class HoloUI(Base):
         S.wait_cycle()                          # the mana pool is set by the once-a-second stats update
         S.as_player("function slf:player/hud")
         out = self.bars()
-        self.assertTrue(self.has(out, "\ue200"), "no HP bar in storage slf:hud bars")
-        self.assertTrue(self.has(out, "\ue201"), "no STM bar")
-        self.assertTrue(self.has(out, "\ue203"), "no MP bar for a player with a class")
+        for font in ("over", "health", "stamina", "mana", "level", "exp"): self.assertIn(f"slf:player_hud/{font}", out)
+        self.assertNotIn("slf:player_hud/shield", out, "a shield without armour")
+        fills = S.cmd("data get storage slf:hud f")
+        for key in ("hp", "gold", "stm", "mp", "exp"): self.assertIn(f"{key}: ", fills)
+        S.cmd(f"item replace entity {S.player} armor.chest with minecraft:iron_chestplate"); S.wait_cycle(); self.assertIn("slf:player_hud/shield", self.bars()); S.cmd(f"item replace entity {S.player} armor.chest with minecraft:air")
+        S.as_player("tag @s remove slf.class_chosen"); S.as_player("function slf:ui/bars"); out = self.bars(); S.as_player("tag @s add slf.class_chosen")
+        self.assertIn("slf:player_hud/stamina", out); self.assertNotIn("slf:player_hud/mana", out, "MP without a class"); self.assertNotIn("slf:player_hud/level", out)
         self.assertEqual(S.score("slf.ui.hp_drawn"), 20)
         self.assertNotIn("rror", S.cmd("data get storage slf:hud a"))
 
     def test_no_bars_in_creative(self):
         S.cmd(f"gamemode creative {S.player}"); S.as_player("function slf:player/hud")
-        self.assertFalse(self.has(self.bars(), "\ue200"))
+        self.assertNotIn("slf:player_hud", self.bars())
 
     def test_bars_redraw_when_hurt_and_tint_when_poisoned(self):
         self.grant("swordsman"); S.cmd(f"gamemode survival {S.player}"); S.wait_cycle()

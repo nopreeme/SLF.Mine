@@ -294,13 +294,15 @@ python tools/gen_ui.py --preview hud.png  # also saves a picture of every state 
   must hold. `states` are checked top to bottom; the first `when` (an `execute` condition) that matches is shown,
   and the last one has no condition.
 
-- **`notices`**: short messages shown above the bars for a few seconds (quest counts, Mahni pickups,
+- **`notices`**: short messages shown above the hotbar for a few seconds (quest counts, Mahni pickups,
   the marsh). Show one with `function slf:ui/notice/<name>`; for notices that print `slf.notice_v`, set it first.
-  **Never use `title ... actionbar` directly**: it would wipe the HP and STM bars (a test checks this).
-- **`bars`**: the HP, STM and MP bars that replace the hearts, the hunger icons and the armor icons. HP sits in
-  the hearts row, STM in the hunger row (it is stamina; the mark is where you can sprint again), MP above HP
-  where the armor icons were, and the armor value shows as a shield and a number right of STM. Colors follow the vanilla hearts (poisoned, withered, frozen,
-  absorption) and hunger (low, Hunger effect).
+  **Never use `title ... actionbar` directly**: it would wipe the player HUD (a test checks this).
+- **`player_hud`**: the HUD at the bottom right (name, level, HP on an arc, armour, MP, stamina) and EXP at the bottom left. It comes from MCGUI
+  Maker's Player HUD tab; the drawing, the places and the shader are in `tools/ui/player_hud.py`. `size` is in percent, `labels` are the short
+  names, `colors` all its colours: HP turns `poisoned`, `withered` or `frozen` like the vanilla hearts, stamina `fed` or `winded`. It is text in the
+  action bar whose glyphs have marked corners; `assets/minecraft/shaders/core/text.*` puts those at their place on the screen, so it looks the same
+  at every GUI scale. **After a Minecraft update, compare those two files with the game's own `text.vsh` and `text.fsh`.** A test checks that no part
+  of it changes the width of the action bar.
 
 - **`areas`**: the banner that pops up when a player enters a town or region. A town is marked in the world by an
   admin (`/function slf:area/set/<town>`) and has a `radius`; a region is a list of biomes plus its future
@@ -339,8 +341,8 @@ python tools/gen_ui.py --preview hud.png  # also saves a picture of every state 
   text short; wide art is sliced. `tests/test_ui.py` checks every glyph.
 
 Every live score is printed twice: in `slf:hud`, then in `slf:hud_back`, a font whose digits move the cursor back
-by their own width. So the pills stay put while the numbers change. The bars are part of the same action bar, drawn
-33 px lower in the hearts row; they are redrawn when health or hunger changes (`slf:ui/tick`) and once a second. The pixel font has no Japanese; keep Japanese
+by their own width. So the pills stay put while the numbers change. The player HUD is part of the action bar;
+it is redrawn when health, stamina, MP or armour changes (`slf:ui/tick`) and once a second. The pixel font has no Japanese; keep Japanese
 text for chat and dialogs. The art code is in `tools/ui/` (copied from MCGUI Maker).
 
 ---
