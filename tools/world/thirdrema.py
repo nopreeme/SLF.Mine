@@ -51,7 +51,7 @@ def _signed(q): d = line_distance(*_grid(), [*q, q[0]]); return np.where(_mask(q
 def _to(line): return line_distance(*_grid(), line).astype(np.float32)
 
 
-CLEAR = ((8, 160, 28, 186), (243, -120, 261, -98), (160, 107, 184, 119), (186, 69, 228, 81), (350, 35, 380, 49), (222, 156, 254, 166), (0, 8, 7, 42), (94, 9, 108, 23))          # no houses there: before the gates, on the stairs, round the tower of the square
+CLEAR = ((8, 160, 28, 186), (243, -120, 261, -98), (160, 107, 184, 119), (186, 69, 228, 81), (350, 35, 380, 49), (222, 156, 254, 166), (-14, 16, 6, 46), (94, 9, 108, 23))          # no houses there: before the gates, on the stairs, round the tower of the square
 
 
 @functools.cache
@@ -437,11 +437,11 @@ def great_gate(c, r):
 
 def walk_stairs(c):
     """Stairs up to the wall's walk, along the inside of the wall south of the gate."""
-    line = _uv(PLAN["walls"][1]["at"])[:2]; (a, b), (e, f) = line; n = math.dist(*line); high = TOP - LOWER_TIER
-    for u in range(-14, 12):
-        for v in range(8, 44):
-            t = ((u - a) * (e - a) + (v - b) * (f - b)) / n; d = abs((u - a) * (f - b) - (v - b) * (e - a)) / n; h = min(high, math.floor(t) - 8)
-            if not (2.6 <= d < 4.9 and depth(u, v) > 0) or h < 1 or h > high or t > 8 + high + 3: continue
+    line = _uv(PLAN["walls"][1]["at"])[1:3]; (a, b), (e, f) = line; n = math.dist(*line); high = TOP - LOWER_TIER
+    for u in range(-22, 12):
+        for v in range(16, 62):
+            t = ((u - a) * (e - a) + (v - b) * (f - b)) / n; d = abs((u - a) * (f - b) - (v - b) * (e - a)) / n; h = min(high, math.floor(t) - 2)
+            if not (2.6 <= d < 4.9 and depth(u, v) > 0) or h < 1 or h > high or t > 2 + high + 3: continue
             x, z = at(u, v); y = LOWER_TIER + h; c.fill(x, LOWER_TIER, z, x, y, z, "smooth_sandstone"); c.fill(x, y + 1, z, x, y + 4, z, "air")
             if h < high: c.set(x, y, z, "sandstone_stairs[facing=south]")
             elif d < 3.4: X, Z = at(u - 1, v); c.fill(X, y + 1, Z, X, y + 3, Z, "air")
