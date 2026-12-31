@@ -25,7 +25,7 @@ NAMES = list(GROUNDS); WAY = {"The Rampant Forest": "forest", "Diremarsh Waste":
     "The Great Desert Of Scorching Wastelands and Toxic Rain": "desert", "Great Mythological Forest": "myth", "The Floating Sea of Woven Clouds": "cloud", "Magnanimous Sanctuary": "plateau", "The Boardwalk of Flashing Thunder and Countless Harvests": "harvest"}
 BUILT = {"Firstia": 170, "Secondil": 202, "Thirdrema": 300}    # how wide these towns are as built, in blocks
 WIDE = {87: 300, 58: 200, 43: 170, 32: 150}                    # and the others, by their circle on the map
-LARGE, UNIT = 8, L.place("scale"); FIRST = (-480, -250, 85, 260); SMALL = UNIT / LARGE; FAR = STEP / SMALL           # blocks to a unit of the map: in the sums here, and in the end; what a dot is in the sums; the first region, in units from Firstia
+LARGE, UNIT = 8, L.place("scale"); FIRST = (-480, -250, 250, 260); SMALL = UNIT / LARGE; FAR = STEP / SMALL           # blocks to a unit of the map: in the sums here, and in the end; what a dot is in the sums; the first region, in units from Firstia
 TRACED_AT = (-43, -69)
 CRATER = (1695, 881)                                            # the middle of the Deathcrater Lake on the owner's map: where the anime's map has it once Thirdrema, the Grotto and the Iron Ruin lie on theirs
 
