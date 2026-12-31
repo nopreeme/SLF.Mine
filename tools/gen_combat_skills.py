@@ -48,6 +48,8 @@ SKILLS = [
     (8, "flash_counter", "Flash Counter", "slf.skill.flash_counter",   "Active", "stm", 12, 12, "#E5E8FF", "TEC · DEX", "Short counter window -> negate & retaliate"),
     (9, "unbreakable",   "Unbreakable",   "slf.skill.unbreakable",     "Hybrid", "stm", 20, 30, "#A0B8D8", "VIT · HP",  "Brace for 3s (40% damage reduction)"),
     (10, "skywalker",    "Skywalker",     "slf.skill.skywalker",       "Hybrid", "stm", 15, 14, "#B5F2FF", "AGI · STM", "Midair double-jump + fall reset"),
+    (11, "vorpal_blitz", "Vorpal Blitz",  "slf.was_mercenary",         "Class",  "stm", 18, 14, "#FF66AA", "AGI · DEX", "Mercenary exclusive: dash + twin X-slash"),
+    (12, "aegis_bastion","Aegis Bastion", "slf.was_knight",            "Class",  "stm", 18, 22, "#78B8FF", "VIT · STR", "Knight exclusive: 5s fortress + shockwave"),
 ]
 
 MASTERY_THRESHOLDS = [(2, 3), (3, 8), (4, 16), (5, 28)]
@@ -145,6 +147,9 @@ def generate() -> None:
         "scoreboard objectives add slf.cast_follow_id dummy",
         "scoreboard objectives add slf.cast_follow2 dummy",
         "scoreboard objectives add slf.counter_win dummy",
+        "scoreboard objectives add slf.evo.ps dummy",
+        "scoreboard objectives add slf.chain_last dummy",
+        "scoreboard objectives add slf.chain_win dummy",
     ]
     for sid, *_ in SKILLS:
         load_lines.append(f"scoreboard objectives add slf.slv.{sid} dummy")
@@ -158,6 +163,8 @@ def generate() -> None:
         "scoreboard players enable @a slf.skill",
         "scoreboard players remove @a[scores={slf.skill_cd=1..}] slf.skill_cd 1",
         "scoreboard players remove @a[scores={slf.counter_win=1..}] slf.counter_win 1",
+        "scoreboard players remove @a[scores={slf.chain_win=1..}] slf.chain_win 1",
+        "scoreboard players set @a[scores={slf.chain_win=0,slf.chain_last=1..}] slf.chain_last 0",
         "execute as @a[scores={slf.cast_follow=1..}] at @s run function slf:combat/follow_tick",
         "execute as @a[scores={slf.cast_follow2=1..}] at @s run function slf:combat/follow2_tick",
         "execute as @a[scores={slf.slot1=1..}] at @s run function slf:combat/sneak_tick",
@@ -195,6 +202,7 @@ def generate() -> None:
         mlines = [
             f"execute unless score @s slf.slv.{sid} matches 1.. run scoreboard players set @s slf.slv.{sid} 1",
             f"scoreboard players add @s slf.sxp.{sid} 1",
+            f"execute if score @s slf.stat.tec matches 20.. run scoreboard players add @s slf.sxp.{sid} 1",
         ]
         for lv, req in MASTERY_THRESHOLDS:
             mlines.append(
@@ -233,7 +241,8 @@ def generate() -> None:
         "scoreboard players operation #act slf.tmp = @s slf.skill",
         "scoreboard players reset @s slf.skill",
         "execute if score #act slf.tmp matches 20 run return run function slf:combat/menu",
-        "execute if score #act slf.tmp matches 101..410 run return run function slf:combat/equip",
+        "execute if score #act slf.tmp matches 51..53 run return run function slf:combat/evolve_ps",
+        "execute if score #act slf.tmp matches 101..412 run return run function slf:combat/equip",
         "execute if score #act slf.tmp matches 21 run scoreboard players operation #act slf.tmp = @s slf.slot1",
         "execute if score #act slf.tmp matches 22 run scoreboard players operation #act slf.tmp = @s slf.slot2",
         "execute if score #act slf.tmp matches 23 run scoreboard players operation #act slf.tmp = @s slf.slot3",
@@ -292,7 +301,23 @@ def generate() -> None:
             ]
         )
         menu_lines.append(f"execute if entity @s[tag={tag}] run tellraw @s {btn}")
+    menu_lines.append(
+        'execute if score @s slf.slv.1 matches 5.. run tellraw @s ["",{"text":"Power Slash Lv.V Evolution: ","color":"gold","bold":true},'
+        '{"text":"[Heavy Slash] ","color":"#FF7733","bold":true,"click_event":{"action":"run_command","command":"/trigger slf.skill set 51"}},'
+        '{"text":"[Swift Slash] ","color":"#55EEFF","bold":true,"click_event":{"action":"run_command","command":"/trigger slf.skill set 52"}},'
+        '{"text":"[Fatal Slash]","color":"#FF4466","bold":true,"click_event":{"action":"run_command","command":"/trigger slf.skill set 53"}}]'
+    )
     fn("menu", *menu_lines)
+    fn(
+        "evolve_ps",
+        'execute unless score @s slf.slv.1 matches 5.. run return run tellraw @s {"text":"[SLF] Power Slash must reach Level V to evolve.","color":"red"}',
+        "execute if score #act slf.tmp matches 51 run scoreboard players set @s slf.evo.ps 1",
+        "execute if score #act slf.tmp matches 52 run scoreboard players set @s slf.evo.ps 2",
+        "execute if score #act slf.tmp matches 53 run scoreboard players set @s slf.evo.ps 3",
+        'execute if score #act slf.tmp matches 51 run tellraw @s ["",{"text":"[Evolution] ","color":"gold","bold":true},{"text":"Power Slash evolved into Heavy Slash! (+40% Power)","color":"#FF7733"}]',
+        'execute if score #act slf.tmp matches 52 run tellraw @s ["",{"text":"[Evolution] ","color":"gold","bold":true},{"text":"Power Slash evolved into Swift Slash! (-35% CD + Offhand follow-up)","color":"#55EEFF"}]',
+        'execute if score #act slf.tmp matches 53 run tellraw @s ["",{"text":"[Evolution] ","color":"gold","bold":true},{"text":"Power Slash evolved into Fatal Slash! (+25% + LUC crit burst)","color":"#FF4466"}]',
+    )
 
     # Damage macro
     fn("deal_dmg", "$damage @s $(dmg) minecraft:player_attack by @p[tag=slf.cast_me]")
@@ -332,6 +357,11 @@ def generate() -> None:
         "execute if score #s slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #s slf.tmp",
         "scoreboard players operation #slv slf.tmp = @s slf.slv.1",
         "function slf:combat/scale_by_level",
+        "execute if score @s slf.evo.ps matches 1 run function slf:combat/cast/ps_heavy",
+        "execute if score @s slf.evo.ps matches 2 run function slf:combat/cast/ps_swift",
+        "execute if score @s slf.evo.ps matches 3 run function slf:combat/cast/ps_fatal",
+        "scoreboard players set @s slf.chain_last 1",
+        "scoreboard players set @s slf.chain_win 80",
         "execute store result storage slf:combat hit.dmg int 1 run scoreboard players get #dmg slf.tmp",
         "execute anchored eyes positioned ^ ^-0.2 ^2.2 run particle minecraft:sweep_attack ~ ~ ~ 0.9 0.2 0.9 0 5 force",
         "execute anchored eyes positioned ^ ^-0.2 ^2.4 run particle minecraft:dust{color:[1.0,0.72,0.3],scale:1.4} ~ ~ ~ 1.1 0.3 1.1 0 22 force",
@@ -350,6 +380,7 @@ def generate() -> None:
         "swing @s mainhand",
         "playsound minecraft:entity.player.attack.sweep player @a ~ ~ ~ 1.0 1.25",
         'tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Spin Slash!","color":"#66E0FF","bold":true}]',
+        'execute if score @s slf.chain_last matches 1 if score @s slf.chain_win matches 1.. run tellraw @s ["",{"text":"[Skill Combo!] ","color":"gold","bold":true},{"text":"Tempest Cleave! (+4 AoE damage)","color":"aqua"}]',
         "function slf:combat/cast/spin_slash_pulse",
         "scoreboard players set @s slf.cast_follow 4",
         "scoreboard players set @s slf.cast_follow_id 2",
@@ -364,6 +395,7 @@ def generate() -> None:
         "execute if score #s slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #s slf.tmp",
         "scoreboard players operation #slv slf.tmp = @s slf.slv.2",
         "function slf:combat/scale_by_level",
+        "execute if score @s slf.chain_last matches 1 if score @s slf.chain_win matches 1.. run scoreboard players add #dmg slf.tmp 4",
         "execute store result storage slf:combat hit.dmg int 1 run scoreboard players get #dmg slf.tmp",
         "particle minecraft:sweep_attack ~ ~1.0 ~ 1.8 0.15 1.8 0 6 force",
         "particle minecraft:dust{color:[0.4,0.88,1.0],scale:1.2} ~ ~1.0 ~ 2.0 0.25 2.0 0 28 force",
@@ -382,6 +414,8 @@ def generate() -> None:
         "swing @s mainhand",
         "playsound minecraft:entity.player.attack.sweep player @a ~ ~ ~ 1.0 1.25",
         'tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Hekaton Slash!","color":"#FFD859","bold":true}]',
+        'execute if score @s slf.chain_last matches 8 if score @s slf.chain_win matches 1.. run tellraw @s ["",{"text":"[Skill Combo!] ","color":"gold","bold":true},{"text":"Vorpal Retaliation! (+5 per flurry hit)","color":"yellow"}]',
+        "execute if score @s slf.chain_last matches 8 if score @s slf.chain_win matches 1.. run scoreboard players set @s slf.dual_combo 5",
         "function slf:combat/cast/hekaton_slash_pulse",
         "scoreboard players set @s slf.cast_follow 3",
         "scoreboard players set @s slf.cast_follow_id 3",
@@ -413,6 +447,7 @@ def generate() -> None:
         "execute if score #s slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #s slf.tmp",
         "scoreboard players operation #slv slf.tmp = @s slf.slv.3",
         "function slf:combat/scale_by_level",
+        "execute if score @s slf.chain_last matches 8 if score @s slf.chain_win matches 1.. run scoreboard players add #dmg slf.tmp 5",
         "execute if predicate slf:dual/offhand_weapon if predicate slf:dual/mainhand_weapon run function slf:combat/cast/dual_bonus",
         "execute store result storage slf:combat hit.dmg int 1 run scoreboard players get #dmg slf.tmp",
         "execute anchored eyes positioned ^ ^-0.1 ^2.0 run particle minecraft:dust{color:[1.0,0.85,0.35],scale:1.25} ~ ~ ~ 0.8 0.4 0.8 0 16 force",
@@ -445,6 +480,14 @@ def generate() -> None:
         "scoreboard players set #div slf.tmp 3",
         "scoreboard players operation #s slf.tmp /= #div slf.tmp",
         "execute if score #s slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #s slf.tmp",
+        "scoreboard players operation #m slf.tmp = @s slf.stat.mp",
+        "scoreboard players set #div slf.tmp 5",
+        "scoreboard players operation #m slf.tmp /= #div slf.tmp",
+        "execute if score #m slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #m slf.tmp",
+        "scoreboard players operation #half slf.tmp = @s slf.mana_max",
+        "scoreboard players set #two slf.tmp 2",
+        "scoreboard players operation #half slf.tmp /= #two slf.tmp",
+        "execute if score @s slf.mana >= #half slf.tmp run function slf:combat/cast/mp_resonance",
         "scoreboard players operation #slv slf.tmp = @s slf.slv.4",
         "function slf:combat/scale_by_level",
         "execute store result storage slf:combat hit.dmg int 1 run scoreboard players get #dmg slf.tmp",
@@ -488,6 +531,8 @@ def generate() -> None:
         "scoreboard players operation #l slf.tmp /= #div slf.tmp",
         "execute if score #l slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #l slf.tmp",
         "execute if predicate slf:talk/sneak run scoreboard players add #dmg slf.tmp 6",
+        "execute if score @s slf.chain_last matches 7 if score @s slf.chain_win matches 1.. run scoreboard players add #dmg slf.tmp 6",
+        'execute if score @s slf.chain_last matches 7 if score @s slf.chain_win matches 1.. run tellraw @s ["",{"text":"[Skill Combo!] ","color":"gold","bold":true},{"text":"Shadow Ambush! (+6 crit damage)","color":"#FF5577"}]',
         "scoreboard players operation #slv slf.tmp = @s slf.slv.5",
         "function slf:combat/scale_by_level",
         "execute store result storage slf:combat hit.dmg int 1 run scoreboard players get #dmg slf.tmp",
@@ -552,6 +597,8 @@ def generate() -> None:
         *cd_and_mastery(7, "slide_step", 7),
         "playsound minecraft:entity.breeze.slide player @a ~ ~ ~ 0.9 1.35",
         'tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Slide Step!","color":"#7CFF9B","bold":true}]',
+        "scoreboard players set @s slf.chain_last 7",
+        "scoreboard players set @s slf.chain_win 80",
         "particle minecraft:cloud ~ ~0.3 ~ 0.4 0.1 0.4 0.08 14 force",
         "effect give @s minecraft:resistance 1 4 true",
         "effect give @s minecraft:speed 2 2 true",
@@ -590,6 +637,8 @@ def generate() -> None:
         "playsound minecraft:item.shield.block player @a ~ ~ ~ 1.0 1.6",
         "playsound minecraft:entity.player.attack.crit player @a ~ ~ ~ 1.0 1.4",
         'tellraw @s ["",{"text":"[Flash Counter!] ","color":"aqua","bold":true},{"text":"Parried & retaliated!","color":"white"}]',
+        "scoreboard players set @s slf.chain_last 8",
+        "scoreboard players set @s slf.chain_win 80",
         "effect give @s minecraft:instant_health 1 0 true",
         "scoreboard players set #dmg slf.tmp 10",
         "scoreboard players operation #t slf.tmp = @s slf.stat.tec",
@@ -633,6 +682,64 @@ def generate() -> None:
         # Midair jump lift + fall-distance reset via brief levitation & slow falling
         "effect give @s minecraft:levitation 1 6 true",
         "effect give @s minecraft:slow_falling 2 0 true",
+    )
+
+
+    # --- Power Slash Evolution helpers & MP Resonance ---
+    fn("cast/ps_heavy", "scoreboard players set #m slf.tmp 14", "scoreboard players set #d slf.tmp 10", "scoreboard players operation #dmg slf.tmp *= #m slf.tmp", "scoreboard players operation #dmg slf.tmp /= #d slf.tmp")
+    fn("cast/ps_swift", "swing @s offhand", "scoreboard players set #m slf.tmp 65", "scoreboard players set #d slf.tmp 100", "scoreboard players operation @s slf.skill_cd *= #m slf.tmp", "scoreboard players operation @s slf.skill_cd /= #d slf.tmp")
+    fn("cast/ps_fatal", "scoreboard players set #m slf.tmp 125", "scoreboard players set #d slf.tmp 100", "scoreboard players operation #dmg slf.tmp *= #m slf.tmp", "scoreboard players operation #dmg slf.tmp /= #d slf.tmp", "scoreboard players operation #l slf.tmp = @s slf.stat.lck", "scoreboard players set #div slf.tmp 3", "scoreboard players operation #l slf.tmp /= #div slf.tmp", "execute if score #l slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #l slf.tmp")
+    fn("cast/mp_resonance", "scoreboard players set #m slf.tmp 12", "scoreboard players set #d slf.tmp 10", "scoreboard players operation #dmg slf.tmp *= #m slf.tmp", "scoreboard players operation #dmg slf.tmp /= #d slf.tmp")
+
+    # --- 11. Vorpal Blitz (Mercenary Class-Exclusive | AGI + DEX | 18 STM | 14s->10s) ---
+    fn(
+        "cast/vorpal_blitz",
+        'execute unless entity @s[tag=slf.was_mercenary] run return run tellraw @s {"text":"[SLF] Vorpal Blitz is exclusive to the Mercenary line.","color":"red"}',
+        *cost_guard("stm", 18),
+        *cd_and_mastery(11, "vorpal_blitz", 14),
+        "swing @s mainhand",
+        "swing @s offhand",
+        "playsound minecraft:entity.player.attack.crit player @a ~ ~ ~ 1.0 1.5",
+        'tellraw @s ["",{"text":"[Class Skill] ","color":"light_purple","bold":true},{"text":"Vorpal Blitz!","color":"#FF66AA","bold":true}]',
+        "execute if block ^ ^ ^1 #minecraft:air if block ^ ^1 ^1 #minecraft:air run tp @s ^ ^ ^1",
+        "execute if block ^ ^ ^1 #minecraft:air if block ^ ^1 ^1 #minecraft:air run tp @s ^ ^ ^1",
+        "scoreboard players set #dmg slf.tmp 11",
+        "scoreboard players operation #s slf.tmp = @s slf.stat.agi",
+        "scoreboard players operation #s slf.tmp += @s slf.stat.dex",
+        "scoreboard players set #div slf.tmp 4",
+        "scoreboard players operation #s slf.tmp /= #div slf.tmp",
+        "execute if score #s slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #s slf.tmp",
+        "scoreboard players operation #slv slf.tmp = @s slf.slv.11",
+        "function slf:combat/scale_by_level",
+        "execute store result storage slf:combat hit.dmg int 1 run scoreboard players get #dmg slf.tmp",
+        "execute anchored eyes positioned ^ ^-0.1 ^2.0 run particle minecraft:dust{color:[1.0,0.4,0.68],scale:1.5} ~ ~ ~ 0.9 0.4 0.9 0 26 force",
+        "tag @s add slf.cast_me",
+        "execute anchored eyes positioned ^ ^-0.9 ^2.2 as @e[type=!#slf:not_struck,tag=!slf.cast_me,tag=!slf.npc,distance=..2.8] at @s run function slf:combat/cast/hekaton_hit",
+        "tag @s remove slf.cast_me",
+    )
+
+    # --- 12. Aegis Bastion (Knight Class-Exclusive | VIT + STR | 18 STM | 22s->18s) ---
+    fn(
+        "cast/aegis_bastion",
+        'execute unless entity @s[tag=slf.was_knight] run return run tellraw @s {"text":"[SLF] Aegis Bastion is exclusive to the Knight line.","color":"red"}',
+        *cost_guard("stm", 18),
+        *cd_and_mastery(12, "aegis_bastion", 22),
+        "playsound minecraft:block.beacon.activate player @a ~ ~ ~ 0.9 1.35",
+        'tellraw @s ["",{"text":"[Class Skill] ","color":"aqua","bold":true},{"text":"Aegis Bastion!","color":"#78B8FF","bold":true}]',
+        "effect give @s minecraft:resistance 5 1 true",
+        "effect give @s minecraft:absorption 6 1 true",
+        "particle minecraft:dust{color:[0.47,0.72,1.0],scale:1.6} ~ ~1.0 ~ 1.8 0.4 1.8 0 36 force",
+        "scoreboard players set #dmg slf.tmp 7",
+        "scoreboard players operation #s slf.tmp = @s slf.stat.vit",
+        "scoreboard players set #div slf.tmp 3",
+        "scoreboard players operation #s slf.tmp /= #div slf.tmp",
+        "execute if score #s slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #s slf.tmp",
+        "scoreboard players operation #slv slf.tmp = @s slf.slv.12",
+        "function slf:combat/scale_by_level",
+        "execute store result storage slf:combat hit.dmg int 1 run scoreboard players get #dmg slf.tmp",
+        "tag @s add slf.cast_me",
+        "execute as @e[type=!#slf:not_struck,tag=!slf.cast_me,tag=!slf.npc,distance=..4.0] at @s run function slf:combat/cast/power_slash_hit",
+        "tag @s remove slf.cast_me",
     )
 
 

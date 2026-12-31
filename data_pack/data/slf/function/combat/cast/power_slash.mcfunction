@@ -25,6 +25,11 @@ scoreboard players operation #s slf.tmp /= #div slf.tmp
 execute if score #s slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #s slf.tmp
 scoreboard players operation #slv slf.tmp = @s slf.slv.1
 function slf:combat/scale_by_level
+execute if score @s slf.evo.ps matches 1 run function slf:combat/cast/ps_heavy
+execute if score @s slf.evo.ps matches 2 run function slf:combat/cast/ps_swift
+execute if score @s slf.evo.ps matches 3 run function slf:combat/cast/ps_fatal
+scoreboard players set @s slf.chain_last 1
+scoreboard players set @s slf.chain_win 80
 execute store result storage slf:combat hit.dmg int 1 run scoreboard players get #dmg slf.tmp
 execute anchored eyes positioned ^ ^-0.2 ^2.2 run particle minecraft:sweep_attack ~ ~ ~ 0.9 0.2 0.9 0 5 force
 execute anchored eyes positioned ^ ^-0.2 ^2.4 run particle minecraft:dust{color:[1.0,0.72,0.3],scale:1.4} ~ ~ ~ 1.1 0.3 1.1 0 22 force

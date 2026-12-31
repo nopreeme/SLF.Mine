@@ -32,6 +32,8 @@ scoreboard players set #div slf.tmp 6
 scoreboard players operation #l slf.tmp /= #div slf.tmp
 execute if score #l slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #l slf.tmp
 execute if predicate slf:talk/sneak run scoreboard players add #dmg slf.tmp 6
+execute if score @s slf.chain_last matches 7 if score @s slf.chain_win matches 1.. run scoreboard players add #dmg slf.tmp 6
+execute if score @s slf.chain_last matches 7 if score @s slf.chain_win matches 1.. run tellraw @s ["",{"text":"[Skill Combo!] ","color":"gold","bold":true},{"text":"Shadow Ambush! (+6 crit damage)","color":"#FF5577"}]
 scoreboard players operation #slv slf.tmp = @s slf.slv.5
 function slf:combat/scale_by_level
 execute store result storage slf:combat hit.dmg int 1 run scoreboard players get #dmg slf.tmp

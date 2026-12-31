@@ -22,6 +22,14 @@ scoreboard players operation #s slf.tmp = @s slf.stat.str
 scoreboard players set #div slf.tmp 3
 scoreboard players operation #s slf.tmp /= #div slf.tmp
 execute if score #s slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #s slf.tmp
+scoreboard players operation #m slf.tmp = @s slf.stat.mp
+scoreboard players set #div slf.tmp 5
+scoreboard players operation #m slf.tmp /= #div slf.tmp
+execute if score #m slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #m slf.tmp
+scoreboard players operation #half slf.tmp = @s slf.mana_max
+scoreboard players set #two slf.tmp 2
+scoreboard players operation #half slf.tmp /= #two slf.tmp
+execute if score @s slf.mana >= #half slf.tmp run function slf:combat/cast/mp_resonance
 scoreboard players operation #slv slf.tmp = @s slf.slv.4
 function slf:combat/scale_by_level
 execute store result storage slf:combat hit.dmg int 1 run scoreboard players get #dmg slf.tmp

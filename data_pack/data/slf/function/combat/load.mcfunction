@@ -12,6 +12,9 @@ scoreboard objectives add slf.cast_follow dummy
 scoreboard objectives add slf.cast_follow_id dummy
 scoreboard objectives add slf.cast_follow2 dummy
 scoreboard objectives add slf.counter_win dummy
+scoreboard objectives add slf.evo.ps dummy
+scoreboard objectives add slf.chain_last dummy
+scoreboard objectives add slf.chain_win dummy
 scoreboard objectives add slf.slv.1 dummy
 scoreboard objectives add slf.sxp.1 dummy
 scoreboard objectives add slf.slv.2 dummy
@@ -32,3 +35,7 @@ scoreboard objectives add slf.slv.9 dummy
 scoreboard objectives add slf.sxp.9 dummy
 scoreboard objectives add slf.slv.10 dummy
 scoreboard objectives add slf.sxp.10 dummy
+scoreboard objectives add slf.slv.11 dummy
+scoreboard objectives add slf.sxp.11 dummy
+scoreboard objectives add slf.slv.12 dummy
+scoreboard objectives add slf.sxp.12 dummy

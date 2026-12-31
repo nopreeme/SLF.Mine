@@ -8,6 +8,7 @@
     "slf:fist/load",
     "slf:guide/load",
     "slf:dual/load",
-    "slf:combat/load"
+    "slf:combat/load",
+    "slf:focus_plus/load"
   ]
 }

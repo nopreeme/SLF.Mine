@@ -17,6 +17,7 @@ execute unless score @s slf.slot1 matches 1.. run scoreboard players set @s slf.
 swing @s mainhand
 playsound minecraft:entity.player.attack.sweep player @a ~ ~ ~ 1.0 1.25
 tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Spin Slash!","color":"#66E0FF","bold":true}]
+execute if score @s slf.chain_last matches 1 if score @s slf.chain_win matches 1.. run tellraw @s ["",{"text":"[Skill Combo!] ","color":"gold","bold":true},{"text":"Tempest Cleave! (+4 AoE damage)","color":"aqua"}]
 function slf:combat/cast/spin_slash_pulse
 scoreboard players set @s slf.cast_follow 4
 scoreboard players set @s slf.cast_follow_id 2

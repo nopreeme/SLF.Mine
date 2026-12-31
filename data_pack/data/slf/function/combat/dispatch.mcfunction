@@ -2,7 +2,8 @@
 scoreboard players operation #act slf.tmp = @s slf.skill
 scoreboard players reset @s slf.skill
 execute if score #act slf.tmp matches 20 run return run function slf:combat/menu
-execute if score #act slf.tmp matches 101..410 run return run function slf:combat/equip
+execute if score #act slf.tmp matches 51..53 run return run function slf:combat/evolve_ps
+execute if score #act slf.tmp matches 101..412 run return run function slf:combat/equip
 execute if score #act slf.tmp matches 21 run scoreboard players operation #act slf.tmp = @s slf.slot1
 execute if score #act slf.tmp matches 22 run scoreboard players operation #act slf.tmp = @s slf.slot2
 execute if score #act slf.tmp matches 23 run scoreboard players operation #act slf.tmp = @s slf.slot3
@@ -18,4 +19,6 @@ execute if score #act slf.tmp matches 7 run return run function slf:combat/cast/
 execute if score #act slf.tmp matches 8 run return run function slf:combat/cast/flash_counter
 execute if score #act slf.tmp matches 9 run return run function slf:combat/cast/unbreakable
 execute if score #act slf.tmp matches 10 run return run function slf:combat/cast/skywalker
+execute if score #act slf.tmp matches 11 run return run function slf:combat/cast/vorpal_blitz
+execute if score #act slf.tmp matches 12 run return run function slf:combat/cast/aegis_bastion
 function slf:combat/menu

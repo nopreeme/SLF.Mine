@@ -6,6 +6,7 @@ scoreboard players operation #s slf.tmp /= #div slf.tmp
 execute if score #s slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #s slf.tmp
 scoreboard players operation #slv slf.tmp = @s slf.slv.3
 function slf:combat/scale_by_level
+execute if score @s slf.chain_last matches 8 if score @s slf.chain_win matches 1.. run scoreboard players add #dmg slf.tmp 5
 execute if predicate slf:dual/offhand_weapon if predicate slf:dual/mainhand_weapon run function slf:combat/cast/dual_bonus
 execute store result storage slf:combat hit.dmg int 1 run scoreboard players get #dmg slf.tmp
 execute anchored eyes positioned ^ ^-0.1 ^2.0 run particle minecraft:dust{color:[1.0,0.85,0.35],scale:1.25} ~ ~ ~ 0.8 0.4 0.8 0 16 force

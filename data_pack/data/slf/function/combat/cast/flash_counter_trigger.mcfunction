@@ -6,6 +6,8 @@ swing @s offhand
 playsound minecraft:item.shield.block player @a ~ ~ ~ 1.0 1.6
 playsound minecraft:entity.player.attack.crit player @a ~ ~ ~ 1.0 1.4
 tellraw @s ["",{"text":"[Flash Counter!] ","color":"aqua","bold":true},{"text":"Parried & retaliated!","color":"white"}]
+scoreboard players set @s slf.chain_last 8
+scoreboard players set @s slf.chain_win 80
 effect give @s minecraft:instant_health 1 0 true
 scoreboard players set #dmg slf.tmp 10
 scoreboard players operation #t slf.tmp = @s slf.stat.tec

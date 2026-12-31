@@ -6,6 +6,7 @@ scoreboard players operation #s slf.tmp /= #div slf.tmp
 execute if score #s slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #s slf.tmp
 scoreboard players operation #slv slf.tmp = @s slf.slv.2
 function slf:combat/scale_by_level
+execute if score @s slf.chain_last matches 1 if score @s slf.chain_win matches 1.. run scoreboard players add #dmg slf.tmp 4
 execute store result storage slf:combat hit.dmg int 1 run scoreboard players get #dmg slf.tmp
 particle minecraft:sweep_attack ~ ~1.0 ~ 1.8 0.15 1.8 0 6 force
 particle minecraft:dust{color:[0.4,0.88,1.0],scale:1.2} ~ ~1.0 ~ 2.0 0.25 2.0 0 28 force
