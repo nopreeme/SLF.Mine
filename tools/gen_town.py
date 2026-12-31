@@ -444,7 +444,7 @@ def main():
     for block, look, word, p in (("waxed_exposed_copper_grate", "red_glow", "Red Cleft Light", A.pal("#a82a30", "#d0443e", "#ea6a58", "#f8937a", "#ffc0a4")), ("waxed_weathered_copper_grate", "pale_glow", "Pale Cleft Light", A.pal("#5f9c84", "#86bea0", "#a8d8ba", "#c8ecd2", "#e8fbe6"))):
         save_png(rgba(A.paint(p, 2.6 + 0.35 * np.sin(np.arange(32) * 2 * np.pi / 32)[None, :] * np.ones((32, 1)))), T / f"{look}.png"); glow(look, [look], 15); states(block, {"": {"model": f"slf:block/town/{look}_0"}}); item(block, f"{look}_0"); names[block] = word
     for block, (look, word, draw) in WOOD.items():
-        n = 1 if "lattice" in look else 6 if look == "trodden_earth" else 3; turns = (0, 90, 180, 270) if look == "trodden_earth" else (0,)
+        n = 1 if "lattice" in look else 6 if look in ("trodden_earth", "old_street") else 3; turns = (0, 90, 180, 270) if look == "trodden_earth" else (0,)
         for i in range(n): save_png(rgba(draw(i)), T / f"{look}_{i}.png"); dump(B / f"{look}_{i}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"slf:block/town/{look}_{i}"}})
         states(block, {"": [{"model": f"slf:block/town/{look}_{i}", **({"y": q} if q else {})} for i in range(n) for q in turns]}); item(block, f"{look}_0"); names[block] = word
     for block, (part, word, n) in TOWN_WALL.items():
