@@ -5,6 +5,8 @@
     "slf:menu/tick",
     "slf:ore/tick",
     "slf:fist/tick",
-    "slf:guide/tick"
+    "slf:guide/tick",
+    "slf:dual/tick",
+    "slf:combat/tick"
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "use": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:reference",
+            "name": "slf:dual/offhand_ready"
+          }
+        ],
+        "item": {
+          "items": "#slf:dual_weapons",
+          "predicates": {
+            "minecraft:custom_data": "{slf_dw:1b}"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "slf:dual/strike"
+  }
+}

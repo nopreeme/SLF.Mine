@@ -1,0 +1,18 @@
+{
+  "condition": "minecraft:entity_properties",
+  "entity": "this",
+  "predicate": {
+    "minecraft:equipment": {
+      "mainhand": {
+        "predicates": {
+          "minecraft:custom_data": "{slf:{weapon:\"togetsu_waxing\"}}"
+        }
+      },
+      "offhand": {
+        "predicates": {
+          "minecraft:custom_data": "{slf:{weapon:\"togetsu_waning\"}}"
+        }
+      }
+    }
+  }
+}
