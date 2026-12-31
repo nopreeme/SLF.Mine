@@ -6,6 +6,9 @@
     "slf:menu/load",
     "slf:ore/load",
     "slf:fist/load",
-    "slf:guide/load"
+    "slf:guide/load",
+    "slf:dual/load",
+    "slf:combat/load",
+    "slf:focus_plus/load"
   ]
 }

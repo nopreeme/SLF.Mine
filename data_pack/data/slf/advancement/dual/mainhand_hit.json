@@ -1,0 +1,29 @@
+{
+  "criteria": {
+    "hit": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:reference",
+            "name": "slf:dual/offhand_ready"
+          },
+          {
+            "condition": "minecraft:reference",
+            "name": "slf:dual/mainhand_weapon"
+          }
+        ],
+        "damage": {
+          "type": {
+            "direct_entity": {
+              "minecraft:entity_type": "minecraft:player"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "slf:dual/on_mainhand_hit"
+  }
+}
