@@ -182,7 +182,7 @@ def garland(p):
 # ---- the house fronts of Thirdrema
 SAGE = pal("#8b8f78", "#a5a98f", "#c2c5ab", "#cbceb4", "#d3d5be"); OCHRE = pal("#8a7450", "#a68f64", "#c7b184", "#d0bb8e", "#d8c59a"); GREY = pal("#76808f", "#8e98a7", "#b0bac6", "#bac3ce", "#c4ccd6"); ROSE = pal("#b58f90", "#cdaaa8", "#e7cfca", "#eed8d3", "#f3e0db")
 REDWOOD = pal("#4a2219", "#6b3526", "#864837", "#9d5c48", "#b4735c"); FRAME = pal("#553718", "#7b5527", "#9d7238", "#b98b4c", "#d0a768"); CHALK = pal("#7c8492", "#a4abb5", "#cdd1d6", "#e6e8ea", "#fbfbfa")
-GLASS = pal("#2d4a72", "#446f9f", "#6595c4", "#8dbade", "#cbe3f3"); GREEN = pal("#113829", "#1b523d", "#297054", "#3a8968", "#56a583"); PLUM = pal("#291a22", "#3e2832", "#553846", "#6d4a5a", "#866070"); TAN = pal("#7b7362", "#877e6b", "#928976", "#9d9481", "#a9a08d"); JOINT = np.array([184, 177, 160], np.uint8)
+GLASS = pal("#2d4a72", "#446f9f", "#6595c4", "#8dbade", "#cbe3f3"); GREEN = pal("#113829", "#1b523d", "#297054", "#3a8968", "#56a583"); PLUM = pal("#291a22", "#3e2832", "#553846", "#6d4a5a", "#866070"); TAN = pal("#938476", "#9f8f7f", "#aa9a8a", "#b5a595", "#c1b1a1"); JOINT = np.array([184, 177, 160], np.uint8)
 
 
 def pane(frame, high):
@@ -219,11 +219,11 @@ def braces(p, wood):
 
 
 def street(seed):
-    """Long bricks laid across the street, each a slightly different tan, with pale joints."""
-    r = np.random.default_rng(seed + 70); out = np.zeros((N, N, 3), np.uint8); out[:] = JOINT; tint = np.array([[0, 0, 0], [5, -1, -7], [-7, -5, -3], [-13, -12, -9], [7, 6, 3]])
+    """Long bricks laid across the street, each a slightly different tan, one in eight dull pink or ochre, with pale joints."""
+    r = np.random.default_rng(seed + 70); out = np.zeros((N, N, 3), np.uint8); out[:] = JOINT; tint = np.array([[0, 0, 0], [5, -1, -7], [-7, -5, -3], [-13, -12, -9], [7, 6, 3], [2, 2, 2], [-4, -4, -4], [12, -12, -9]])
     for row in range(4):
         for c in range(2):
-            xs = (8 * (row % 2) + 16 * c + np.arange(15)) % N; b = r.integers(1, 4); t = tint[r.integers(5)]; k = np.full((7, 15), float(b)); k[0] += 1; k[-1] -= 1
+            xs = (8 * (row % 2) + 16 * c + np.arange(15)) % N; b = r.integers(1, 4); t = tint[r.integers(8)]; k = np.full((7, 15), float(b)); k[0] += 1; k[-1] -= 1
             for _ in range(3): k[r.integers(1, 6), r.integers(0, 14)] -= 1
             out[np.ix_(row * 8 + np.arange(7), xs)] = np.clip(paint(TAN, k).astype(int) + t, 0, 255)
     return out

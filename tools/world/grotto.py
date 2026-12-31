@@ -9,7 +9,7 @@ import numpy as np
 from . import land as L
 from .land import noise, smooth
 
-GATE = (-879, -38); FLOOR, TOP = 70, 122                      # the north gate (thirdrema.GATES); the ground of the first hall, the highest any roof gets
+GATE = (-988, -25); MOUTH = (-988, -61); TURN = -160; FLOOR, TOP = 70, 122                      # the north-west gate (thirdrema.GATES); where the tunnel begins, at the end of the cutting before it, and where it turns east into the first hall; the ground of the first hall, the highest any roof gets
 RED, PALE = "waxed_exposed_copper_grate", "waxed_weathered_copper_grate"; VIOLET, TEAL, PINK, GOLD, CAP = "waxed_oxidized_copper", "waxed_chiseled_copper", "waxed_exposed_chiseled_copper", "waxed_weathered_chiseled_copper", "waxed_oxidized_chiseled_copper"          # (their looks: tools/gen_town.py)
 BARK = "dark_oak_wood[axis=y]"
 # name: the middle, half its length and width, what it is like, how many trunks and big mushrooms
@@ -38,7 +38,7 @@ def _ways():
     out = []
     for a, b, r, via in AISLES:
         pts = [*([] if a in ROUND and via else [HALLS[a][:2]]), *via, *([] if b in ROUND and via else [HALLS[b][:2]])]; out.append((r, L.curve(pts, 5)))
-    (a, b), (u, v) = HALLS["first"][:2], HALLS["tree"][:2]; out.append((9, [(a, b + 62), (a, b)])); out.append((9, L.curve([(u + 19, v + 42), (u - 42, v + 6), (u - 25, v - 48)], 6))); return out
+    (a, b), (u, v) = HALLS["first"][:2], HALLS["tree"][:2]; out.append((7, [(a - 72, TURN), (a - 56, TURN), (a, b)])); out.append((9, L.curve([(u + 19, v + 42), (u - 42, v + 6), (u - 25, v - 48)], 6))); return out
 
 
 WAYS = _ways(); FIRST, LAIR, WEBS = (HALLS[n][:2] for n in ("first", "lair", "webs")); BOX = (min(a - r for a, _, r, *_ in HALLS.values()) - 48, END[1] - 56, FIRST[0] + 77, GATE[1] - 8)
@@ -148,7 +148,7 @@ def build(p):
     for x, z in used: small(p, x, z, N, top)
     webs(p)
     if p.near(*GARDEN[:2], 70): night(p)
-    if p.holds(GATE[0] - 8, GATE[1] - 100) and p.holds(GATE[0] + 8, GATE[1]): tunnel(c, random.Random(47), top); p.F["under"][GATE[1] - 90 - p.box[1]:GATE[1] - 6 - p.box[1], GATE[0] - 6 - p.box[0]:GATE[0] + 7 - p.box[0]] = L.GROTTO
+    if p.holds(MOUTH[0] - 8, TURN - 8) and p.holds(FIRST[0], MOUTH[1] + 8): tunnel(c, random.Random(47), top); p.F["under"][TURN - 6 - p.box[1]:MOUTH[1] - 4 - p.box[1], MOUTH[0] - 6 - p.box[0]:MOUTH[0] + 7 - p.box[0]] = L.GROTTO
     if p.near(*END, 40): way_out(c, random.Random(48))
 
 
@@ -355,20 +355,27 @@ def show(model, s, turn):
 
 
 def tunnel(c, r, ground_at):
-    """The way down: steps in a vaulted passage of old brick, with glowing moss, more and more roots towards the hall."""
-    x0, z = GATE[0], GATE[1] - 4; y = 107
-    while z > FIRST[1] + 30:
-        if y == FLOOR + 1 and all(ground_at(x0 + a, z - b) in (FLOOR - 1, FLOOR) for a in (-3, 0, 3) for b in (0, 1, 2)): break
-        near = min(1.0, max(0, (107 - y) / 34))
+    """The way down: steps in a vaulted passage of old brick, with glowing moss, more and more roots towards the hall. It goes north, then turns east."""
+    z = MOUTH[1]; y = 95
+    def slice_(place, along, tall=9):                          # one step of it: the vault and its brick
+        near = min(1.0, max(0, (95 - y) / 24))
         for a in range(-5, 6):
-            for h in range(-2, 9):
-                way = 0 <= h and abs(a) <= 3 and (h < 4 or math.hypot(a, h - 3.5) < 3.4)
-                if way: c.set(x0 + a, y + h, z, "air")
-                else: c.set(x0 + a, y + h, z, r.choice(("moss_block", TEAL, VIOLET, "dark_oak_wood[axis=y]")) if r.random() < near ** 2 else r.choice(("bricks", "bricks", "mud_bricks", "mossy_stone_bricks", "bricks")))
-        for a in (-3, 3):
-            if z % 3 == 0: c.set(x0 + a, y + 1 + (z // 3) % 3, z, f"glow_lichen[down=false,east={'true' if a > 0 else 'false'},north=false,south=false,up=false,waterlogged=false,west={'true' if a < 0 else 'false'}]")
-        if z % 4 == 0: c.set(x0, y + 5, z, "light[level=12,waterlogged=false]")
-        if y > FLOOR + 1 and z < GATE[1] - 9 and z % 12 < 10:
-            for a in range(-3, 4): c.set(x0 + a, y - 1, z, "brick_stairs[facing=south]")
+            for h in range(-2, tall):
+                x, q = place(a); way = 0 <= h and abs(a) <= 3 and (h < 4 or math.hypot(a, h - 3.5) < 3.4)
+                if way: c.set(x, y + h, q, "air")
+                elif c.get(x, y + h, q) != "air" or h < 8 and abs(a) < 5: c.set(x, y + h, q, r.choice(("moss_block", TEAL, VIOLET, "dark_oak_wood[axis=y]")) if r.random() < near ** 2 else r.choice(("bricks", "bricks", "mud_bricks", "mossy_stone_bricks", "bricks")))
+        if along % 4 == 0: x, q = place(0); c.set(x, y + 5, q, "light[level=12,waterlogged=false]")
+    lichen = lambda side: "glow_lichen[down=false," + ",".join(f"{w}={'true' if w == side else 'false'}" for w in ("east", "north", "south")) + f",up=false,waterlogged=false,west={'true' if side == 'west' else 'false'}]"
+    while z >= TURN - 3:
+        slice_(lambda a: (MOUTH[0] + a, z), z)
+        if z % 3 == 0 and z < MOUTH[1] - 1: [c.set(MOUTH[0] + a, y + 1 + (z // 3) % 3, z, lichen("east" if a > 0 else "west")) for a in (-3, 3)]
+        if y > FLOOR + 1 and z < MOUTH[1] - 4 and z % 12 < 10:
+            for a in range(-3, 4): c.set(MOUTH[0] + a, y - 1, z, "brick_stairs[facing=south]")
             y -= 1
         z -= 1
+    for a in range(-5, 6):                                     # the end of it, where it turns
+        for h in range(-2, 9): c.set(MOUTH[0] + a, y + h, TURN - 4, r.choice(("bricks", "mud_bricks", "mossy_stone_bricks")))
+    x = MOUTH[0] + 4
+    while x < FIRST[0] - 40:
+        if x > MOUTH[0] + 7 and all(ground_at(x + b, TURN + a) in (FLOOR - 1, FLOOR) for a in (-3, 0, 3) for b in (0, 1, 2)): break
+        slice_(lambda a: (x, TURN + a), x); [c.set(x, y + 1 + (x // 3) % 3, TURN + a, lichen("south" if a > 0 else "north")) for a in (-3, 3) if x % 3 == 0]; x += 1

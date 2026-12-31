@@ -19,8 +19,8 @@ def inns():
         if more.get("rooms") == "inn": out["firstia"] += rest(Frame(None, x, L.TOWN + 1, z, firstia.TURN[way]), w, d)
     for u, v, way, w, d, _, _, _, key in secondil.plots():
         if key == "inn": out["secondil"] += rest(Frame(None, *_xyz((secondil.MID[0] + u, secondil.MID[1] + v), int(secondil.level(secondil.deep(u, v))) + 1), secondil.TURN[way]), w, d)
-    for u, v, way, w, d, *_, name in thirdrema.plots():
-        if name in ("inn", "grand"): out["thirdrema"] += rest(Frame(None, *_xyz(thirdrema.at(u, v), int(thirdrema.level(u - float(thirdrema.bow(v)))) + 1), thirdrema.TURN[way]), w, d)
+    for q in thirdrema.plots():
+        if q[-1] in ("inn", "grand"): out["thirdrema"] += rest(Frame(None, *_xyz(thirdrema.at(q[0], q[1]), thirdrema.floor(q) + 1), thirdrema.TURN[q[2]]), q[3], q[4])
     u, v = rabituza.INN; out["rabituza"] += rest(Frame(None, rabituza.MID[0] + u, rabituza.G + 1, rabituza.MID[1] + v, "swne".index("s")), 15, 11)
     return out
 

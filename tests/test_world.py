@@ -410,7 +410,7 @@ class Grotto(unittest.TestCase):
         cuts = (-1312, -976, -656, -336, -32)
         with cf.ProcessPoolExecutor(3) as ex: parts = list(ex.map(cavern, cuts, cuts[1:]))
         cls.G, cls.A, cls.displays = G, np.concatenate([q[0] for q in parts], axis=1), [d for q in parts for d in q[1]]; cls.x0, cls.z0 = -1584, cuts[0]; soft, hard = cls.A == 0, cls.A == 2
-        cls.stand = np.zeros(cls.A.shape, bool); cls.stand[1:-1] = soft[1:-1] & soft[2:] & hard[:-2]; w = cls.A.shape[2]; layer = w * cls.A.shape[1]; at = (107 - 48) * layer + (G.GATE[1] - 6 - cls.z0) * w + G.GATE[0] - cls.x0; cls.starts = bool(cls.stand.ravel()[at]); cls.seen = cls.walk(np.zeros(cls.A.size, bool), at)
+        cls.stand = np.zeros(cls.A.shape, bool); cls.stand[1:-1] = soft[1:-1] & soft[2:] & hard[:-2]; w = cls.A.shape[2]; layer = w * cls.A.shape[1]; at = (95 - 48) * layer + (G.MOUTH[1] - 1 - cls.z0) * w + G.MOUTH[0] - cls.x0; cls.starts = bool(cls.stand.ravel()[at]); cls.seen = cls.walk(np.zeros(cls.A.size, bool), at)
 
     @classmethod
     def walk(cls, seen, at):
@@ -451,7 +451,7 @@ class Thirdrema(unittest.TestCase):
     def setUpClass(cls):
         from world import thirdrema as T
         cls.T, cls.p = T, build.Piece(L.Land(), (-1248, -320, -656, 512), WORLD); cls.p.make(); g = np.array(cls.p.gx), np.array(cls.p.gz); cls.X, cls.Z = np.broadcast_arrays(*g); cls.u, cls.v = T.local(cls.X, cls.Z); cls.deep = T.depth(cls.u, cls.v)
-        from world.grotto import GATE as N; cls.gate = (np.abs(cls.X - T.GX) < 4) & (np.abs(cls.Z - T.GZ) < 6) | (np.abs(cls.X - N[0]) < 7) & (np.abs(cls.Z - N[1] + 8) < 3);          # the great gate, and the tunnel to the Grotto
+        from world.grotto import GATE as N; assert T.at(*T.GATES["grotto"][:2]) == N; cls.gate = (np.abs(cls.X - T.GX) < 4) & (np.abs(cls.Z - T.GZ) < 6) | (np.abs(cls.X - N[0]) < 7) & (np.abs(cls.Z - N[1]) < 5)          # the great gate, and the one to the Grotto
         cls.out, cls.inside = (T.GX + 25, int(cls.p.h[cls.p.ix(T.GX + 25, T.GZ)[::-1]]) + 1, T.GZ), (T.GX - 15, T.LEVELS[0] + 1, T.GZ)
 
     def at(self, been): q = np.array(sorted(been)); return self.T.local(q[:, 0], q[:, 1])
@@ -460,7 +460,7 @@ class Thirdrema(unittest.TestCase):
         T = self.T; been = self.walk(self.p, self.out); P = T.plots(); self.assertGreater(len(P), 200)
         for q in P: k = {"e": (-2, 0), "w": (2, 0), "s": (0, 2), "n": (0, -2)}[q[2]]; self.assertTrue(self.reaches(been, *map(round, T.at(q[0] + k[0], q[1] + k[1]))), q)
         for name, (u, v, way, _) in T.GATES.items(): x, z = T.at(u, v); a, b = {"s": (0, 6), "n": (0, -6), "e": (6, 0)}[way]; self.assertTrue(self.reaches(been, x + a, z + b), name)
-        u, v = self.at(been); self.assertFalse(((u > 290) & (T.depth(u, v) > 3)).any(), "the castle is open")
+        u, v = self.at(been); self.assertFalse(((T.look_up("hill", u, v) > 0) & (u > T.STAIR[0] + 9)).any(), "the castle is open")
 
     def test_every_exit_is_on_the_side_its_road_leaves_by(self):
         """After the owner's map: whoever comes to a gate walks on the way the road to the next town goes."""
@@ -475,7 +475,7 @@ class Thirdrema(unittest.TestCase):
         self.assertFalse((self.T.depth(*self.at(self.walk(self.p, self.inside, self.gate | parapet))) < -8).any(), "a way out over the wall")
 
     def test_the_upper_tier_has_one_gate(self):
-        T = self.T; e = T.EDGES[2]; x, z = T.at(e + 3, 0); shut = self.gate | (np.abs(self.X - x) < 5) & (np.abs(self.Z - z) < 6); u, _ = self.at(self.walk(self.p, self.inside, shut)); self.assertLess(u.max(), e + 32, "a way round the gate")
+        T = self.T; x, z = T.at(*T.UPPER); shut = self.gate | (np.abs(self.X - x) < 5) & (np.abs(self.Z - z) < 6); u, v = self.at(self.walk(self.p, self.inside, shut)); self.assertFalse((T.look_up("up", u, v) > 4).any(), "a way round the gate")
 
     def test_people_stand_on_the_ground(self):
         for who, x, y, z, _ in self.T.people():

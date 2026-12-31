@@ -8,7 +8,7 @@ import json
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from . import land as L
+from . import land as L, thirdrema
 
 STEP = 2                                                       # blocks to a dot
 TOP = 320; PER = 200                                           # heights are written as y * PER
@@ -99,6 +99,8 @@ class Whole:
         for name, (a, b, size) in self.towns.items():          # towns: level ground, a wall as wide as the town is or will be
             r = np.hypot(x - a, z - b)
             if r.min() > size: continue
+            if name == "Thirdrema":                            # (built: its true outline and tiers)
+                u, v = thirdrema.local(x * SMALL, z * SMALL); d = thirdrema.depth(u, v); at = thirdrema.level(u, v); t = S(-d / (120 * SMALL)); height = height * t + np.where(d > 0, at, thirdrema.FRONT) * (1 - t); put(d > 0, "town"); height[(d > 0) & (d < 7)] = (at + 14)[(d > 0) & (d < 7)]; continue
             level = self.land.plan["places"].get(name.lower(), {}).get("level", L.TOWN if name == "Firstia" else 84); t = S((r - size / 2) / 120); height = height * t + level * (1 - t); put(r < size / 2, "town"); height[(r < size / 2) & (r > size / 2 - 18)] = level + 14
         dry = height > 62.5
         put(~dry & (main > 40), "water"); put(~dry & (main <= 40) & (shore < -30), "sea"); return np.clip(height * PER, 0, TOP * PER).astype(np.uint16), g.astype(np.uint8)

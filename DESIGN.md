@@ -100,10 +100,10 @@ What V9 asks for. Compass directions follow the map: V9's part 6.6 has Firstia n
   free you. A broken boardwalk leads through. Near Secondil the Redcaps' camp in the reeds and Tomic's dig site, three deep pools
   (they are to hum at night), in the far west the Mud Digger's canyon: long, between high folded cliffs, with a gap at each end and low rocks to stand on. Ore veins on the banks: Gray Ore
   everywhere, Silver away from the track, fossils by the deep pools and far out. Redcaps at night, also at Secondil's western edge.
-- **Thirdrema**: the capital, where Garren hopes for answers. Built on the world map after the anime: a valley between cliffs, one great gate, three tiers. The Upper Tier
-  opens at level 30, the castle and the exits to the west and south are shut for now. They follow the map: north to the Grotto and
+- **Thirdrema**: the capital, where Garren hopes for answers. Built on the world map after the street map in the anime: crooked streets between closed rows of houses, one great gate in the east, three tiers with the
+  castle on its hill in the south-west. The Upper Tier opens at level 30, the castle and the exits to the west and south are shut for now. They follow the map: north-west to the Grotto and
   Fourfolkshire, west to the Crater Lake and Fivelle, south to the Iron Ruin and Sixenveldt.
-- **Prismatic Forest Grotto**: built on the world map, from Thirdrema's north gate (open now) to a shut gate before Fourfolkshire, at half the length of the owner's map. Halls joined by winding aisles: big mushrooms, a pool,
+- **Prismatic Forest Grotto**: built on the world map, from Thirdrema's north-west gate (open now) to a shut gate before Fourfolkshire, at half the length of the owner's map. Halls joined by winding aisles: big mushrooms, a pool,
   the nests of the Empire Bees, one huge tree, webs, and the round lair of the Clown Spider last; loops and dead ends beside the way. Quad Beetles and swarms of Empire Bees live there. The Hidden Garden lies beside it.
 - **The Hidden Garden**, after the anime: one round, even field of red spider lilies, one huge old tree in the middle, pointed dark crags all round, and always night, with a moon larger than any real one.
   On nights of the full moon the glowing moss goes dark on one small patch of wall in a side hall of the Grotto; whoever looks at it closely opens the passage. From inside it always opens. Setsuna and the Reverse Grave are still to come.
