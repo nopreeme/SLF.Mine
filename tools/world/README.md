@@ -20,7 +20,9 @@ without it that corner is only the plain proposal, and `whole` says so.
 An area is `x0,z0,x1,z1` in blocks, on whole chunks (default: `-3024,-512,704,1040`, from the
 coast by Firstia through the Rampant Forest over Secondil and the Diremarsh to Thirdrema). World files, pictures and reference art do not go into the repo.
 
-**Towns, roads and coast follow the owner's map** (a test holds the towns to it). The shapes of forest, marsh, rivers and mountains are a proposal
+**Towns, roads and coast follow the owner's map** (a test holds the towns to it), with one exception: east of Firstia the coast lies about 200 blocks further out. The anime's own map (north up, with a compass) has
+open ground there, a river with a lake and a wooded island, a long pale hill and more woods, so there is room for them; where the sea begins is our guess. That map is turned by 21 degrees to the left, like the forest
+west of the town, half again as large as the forest's and pushed out for the town's size. Laid over ours, 98 % of it is the same kind of land within 8 blocks. The shapes of forest, marsh, rivers and mountains are a proposal
 after the maps shown in the anime: change a number in `plan.json` and run it again.
 
 ## On a server

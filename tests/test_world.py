@@ -15,7 +15,7 @@ if np is not None: from world.canvas import Frame  # noqa: E402
 OPEN = ("air", "light", "short_grass", "tall_grass", "poppy", "dandelion", "cornflower", "oxeye_daisy", "azure_bluet", "allium", "fern", "leaf_litter")
 
 
-WORLD = (-1264, -720, 320, 720)                                # the main piece (gen_world.AREA)
+WORLD = (-1264, -720, 480, 720)                                # the main piece (gen_world.AREA)
 def apart(a, b): return a[0] > b[2] or b[0] > a[2] or a[1] > b[3] or b[1] > a[3]
 
 
@@ -33,7 +33,7 @@ class TestWorld(unittest.TestCase):
 
     def test_the_bridge_is_the_only_way_over_land_to_secondil(self):
         """From Firstia's gate, two blocks at a time, swimming too, but not out in the sea or down the river's mouth."""
-        x0, z0 = -560, -680; x, z = np.meshgrid(np.arange(x0, 140, 2), np.arange(z0, 470, 2)); F = L.Land().fields(x, z); h = np.maximum(F["h"], L.WATER - 1); ok = F["coast"] > 6; n, w = h.shape; at = lambda a, b: ((b - z0) // 2, (a - x0) // 2); seen = {at(-100, 0)}; todo = list(seen); h, ok = h.tolist(), ok.tolist()
+        x0, z0 = -560, -680; x, z = np.meshgrid(np.arange(x0, 330, 2), np.arange(z0, 470, 2)); F = L.Land().fields(x, z); h = np.maximum(F["h"], L.WATER - 1); ok = F["coast"] > 6; n, w = h.shape; at = lambda a, b: ((b - z0) // 2, (a - x0) // 2); seen = {at(-100, 0)}; todo = list(seen); h, ok = h.tolist(), ok.tolist()
         while todo:
             i, k = todo.pop()
             for a, b in ((i + 1, k), (i - 1, k), (i, k + 1), (i, k - 1)):

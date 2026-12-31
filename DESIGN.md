@@ -28,6 +28,7 @@ themselves are not in the repo.
 - **Terrain:** on a grand scale (V9). It is made by our own generator, [`tools/world`](tools/world/README.md), not with
   WorldPainter as V9 planned.
 - Terrain details of the Rampant Forest, the Diremarsh and the west coast can follow the maps shown in the anime.
+- East of Firstia the continent is about 200 blocks longer than on the owner's map: the anime shows a river, a lake with an island, a hill and woods there.
 
 | Road | Area |
 |---|---|
