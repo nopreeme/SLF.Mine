@@ -30,7 +30,7 @@ def corner(surface, dd, L):
 
 def gable(curve, W, H, crest=True):
     """The red gable under a roof whose height is curve(blocks from the edge); W x H blocks fill the texture."""
-    x, y = grid(); X, Y = (x + 0.5) / M * W, H - (y + 0.5) / M * H; d = np.minimum(X, W - X); top = np.vectorize(curve)(d); px = M / W; out = paint(PALACE, np.array([2, 2, 2, 2, 2, 1, 1, 2.6])[(X * 16).astype(int) % 8])
+    x, y = grid(); X, Y = (x + 0.5) / M * W, H - (y + 0.5) / M * H; d = np.minimum(X, W - X); top = np.vectorize(curve)(d); out = paint(PALACE, np.array([2, 2, 2, 2, 2, 1, 1, 2.6])[(X * 16).astype(int) % 8])
     gap = top - Y; out[gap < 0.85] = PALACE[3]; out[gap < 0.62] = PALACE[1]; out[gap < 0.42] = PALACE[2]; out[Y < 0.3] = PALACE[3]; out[Y < 0.12] = PALACE[1]
     if crest:
         r = min(H * 0.24, 1.15); cy = H * 0.37; q = np.hypot(X - W / 2, Y - cy); out[q < r + 0.1] = PALACE[0]; out[q < r] = WHITE[4]; u, v = (X - W / 2) / r, (Y - cy) / r        # a hopping rabbit in the disc

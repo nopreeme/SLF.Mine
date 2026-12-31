@@ -7,7 +7,7 @@ Static checks for the in-game test suite (tools/gen_test_commands.py). No Minecr
 
 Run: python -m unittest tests/test_test_suite.py
 """
-import json, os, re, subprocess, sys, tempfile, shutil, unittest
+import json, re, subprocess, sys, tempfile, shutil, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,6 +26,13 @@ def items():
 def function_exists(ref):
     ns, _, path = ref.partition(":")
     return (ROOT / "data_pack" / "data" / ns / "function" / (path + ".mcfunction")).exists()
+
+
+class TestTools(unittest.TestCase):
+    def test_pillow_draws_like_ours(self):
+        """An older Pillow draws the edges of shapes a pixel differently: then other tests say "bake again" though nothing is out of date."""
+        import PIL
+        self.assertGreaterEqual(tuple(int(n) for n in PIL.__version__.split(".")[:2]), (11, 3), "python -m pip install -r tools/requirements.txt")
 
 
 class TestGiveCommands(unittest.TestCase):

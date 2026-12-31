@@ -28,7 +28,7 @@ from PIL import Image, ImageDraw
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
-import gen_classes, gen_items, gen_weapons, quest_log  # noqa: E402
+import gen_items, gen_weapons, quest_log  # noqa: E402
 import status_window  # noqa: E402
 from ui import status_panel, window_art  # noqa: E402
 

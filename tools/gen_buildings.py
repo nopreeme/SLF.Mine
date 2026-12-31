@@ -9,7 +9,7 @@ Plans below: x to the player's left, y up from where they stand (the floor is y 
 A roof is one item display (a 3D model with real slopes) lying on plain stairs, so it costs the game no more than one entity.
 """
 from __future__ import annotations
-import json, math, sys
+import math, sys
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent; ROOT = TOOLS.parent

@@ -20,7 +20,7 @@ def _mix(c, k: float, to=(255, 255, 255)) -> tuple:
 
 def frame(width: int, height: int, color: str, rule_y: int, elite: bool = False) -> Image.Image:
     c = _rgb(color)
-    bright, dim = _mix(c, 0.45), _mix(c, 0.35, (0, 0, 0))
+    bright = _mix(c, 0.45)
     img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     cut = 3

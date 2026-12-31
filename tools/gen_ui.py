@@ -555,7 +555,6 @@ def _fn(lines: list[str]) -> bytes:
 
 def bar_files(cfg: dict) -> dict[Path, bytes]:
     bars = Bars(cfg)
-    b = cfg["bars"]
     out = bars.font_files()
     inner = bars.inner
     pred = lambda effect: json_bytes({"condition": "minecraft:entity_properties", "entity": "this",  # noqa: E731
@@ -567,7 +566,7 @@ def bar_files(cfg: dict) -> dict[Path, bytes]:
         "execute unless score @s slf.ui.stm_drawn = @s slf.stm run return run function slf:player/hud",
         "execute unless score @s slf.ui.mp_drawn = @s slf.mana run return run function slf:player/hud",
         "execute unless score @s slf.ui.armor_drawn = @s slf.ui.armor run return run function slf:player/hud"])
-    tint_hp = [f'data modify storage slf:hud a.hpt set value "hp"']
+    tint_hp = ['data modify storage slf:hud a.hpt set value "hp"']
     tint_hp += ['execute if score @s slf.ui.frozen matches 140.. run data modify storage slf:hud a.hpt set value "frozen"',
                 'execute if predicate slf:ui/wither run data modify storage slf:hud a.hpt set value "withered"',
                 'execute if predicate slf:ui/poison run data modify storage slf:hud a.hpt set value "poisoned"']
@@ -809,7 +808,7 @@ def area_files(cfg: dict) -> dict[Path, bytes]:
             name, r = b.raw["name"], b.raw["radius"]
             out[AREA_FN / "set" / f"{b.key}.mcfunction"] = _fn([
                 f"# Admin: marks where you stand as the centre of {name}. Its banner shows within {r} blocks.",
-                f"# Run it near the old spot to move it: markers in unloaded chunks can't be removed.",
+                "# Run it near the old spot to move it: markers in unloaded chunks can't be removed.",
                 f"execute as @e[type=minecraft:marker,tag=slf.area.{b.key}] at @s run forceload remove ~ ~",
                 f"kill @e[type=minecraft:marker,tag=slf.area.{b.key}]",
                 f'summon minecraft:marker ~ ~ ~ {{Tags:["slf.area","slf.area.{b.key}"]}}',
@@ -1391,12 +1390,11 @@ def damage_files(cfg: dict) -> dict[Path, bytes]:
                "teleport_duration:0,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],"
                f"translation:[0f,0f,0f],scale:[{scale * 0.5}f,{scale * 0.5}f,{scale * 0.5}f]}},"
                f"text:{{text:\"$(d)\",font:\"{DMG_ID}\",color:\"{color}\"}}}}")
-        return [f"# Macro: a number above the mob (d = the damage, x/z = scatter).",
+        return ["# Macro: a number above the mob (d = the damage, x/z = scatter).",
                 f"$summon minecraft:text_display ~$(x) ~2.7 ~$(z) {nbt}"]
     out[fn / "show.mcfunction"] = _fn(show(dc["color"], dc["scale"]))
     out[fn / "show_crit.mcfunction"] = _fn(show(dc["crit_color"], dc["crit_scale"]))
     t = dc["ticks"]
-    sc, cs = dc["scale"], dc["crit_scale"]
     out[fn / "age.mcfunction"] = _fn([
         f"# As a damage number, every tick: the tick after it appears it pops to full size and starts rising over "
         f"{t} ticks; then it goes.",

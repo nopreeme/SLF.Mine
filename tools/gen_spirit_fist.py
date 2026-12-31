@@ -236,7 +236,7 @@ def functions():
 def window(n):
     """The Spirit Fist window: what each colour does, a button for each one known."""
     out = ["# The Spirit Fist window (/trigger slf.menu set 11).", f"execute unless entity @s[tag=slf.skill.spirit_fist] run return run tellraw @s {MISS}", "data remove storage slf:menu k", "data modify storage slf:menu k.actions set value []",
-           'data modify storage slf:menu k.lines set value [""]', *(f'execute if score @s slf.fist_pick matches {c[0]} run data modify storage slf:menu k.now set value "{c[2].split(' Imp')[0]}"' for c in COLOURS.values()),
+           'data modify storage slf:menu k.lines set value [""]', *(f'execute if score @s slf.fist_pick matches {c[0]} run data modify storage slf:menu k.now set value "{n}"' for c in COLOURS.values() for n in c[2].split(" Imp")[:1]),
            'execute unless data storage slf:menu k.now run data modify storage slf:menu k.now set value "Red"', "execute store result storage slf:menu k.mana int 1 run scoreboard players get @s slf.mana"]
     for key, (i, trigger, name, colour, skill, mana, secs, dmg, arm, text) in COLOURS.items():
         know = f"execute if entity @s[tag=slf.skill.{skill}] run data modify storage slf:menu "

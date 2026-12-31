@@ -24,7 +24,7 @@ up when you re-run it; tests/test_showcase.py fails while the output is out of d
 """
 from __future__ import annotations
 
-import json, os, re, sys
+import json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent

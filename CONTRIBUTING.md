@@ -33,7 +33,8 @@ cd SLF.Mine
 3. Launch the world, run `/reload`
 4. Run `/function slf:class/select` to choose a class and start testing
 
-No external tools required — plain JSON and `.mcfunction` files only.
+No external tools required to play or to edit the plain JSON and `.mcfunction` files. The generators in `tools/` and the tests need
+Python 3.11 or newer: `python -m pip install -r tools/requirements.txt`.
 
 ---
 

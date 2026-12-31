@@ -123,7 +123,8 @@ def boss_files(mob, cfg):
     for b in bones:
         tags = ",".join(f'"{x}"' for x in [cfg["part"], VERSION, *cfg.get("tags", ()), f"slf.rig_{mob}", f"slf.bone_{b}"] + [f"slf.main_{mob}"] * (b == main))
         lit = 15 if b in cfg.get("bright", ()) else cfg.get("light"); lit = (f"brightness:{{sky:15,block:{lit}}}," if lit else "") + (f"view_range:{cfg['far']}f," if "far" in cfg else "")
-        t += f'summon minecraft:item_display ~ ~ ~ {{Tags:[{tags}],item_display:"none",teleport_duration:2,{lit}item:{{id:"minecraft:paper",count:1,components:{{"minecraft:item_model":"slf:{mob}_{rig['bones'][b].get('like', b)}"}}}},transformation:{{{place(rest[b], cfg)},right_rotation:[0f,0f,0f,1f],scale:{nums([cfg["scale"]] * 3)}}}}}\n'
+        like = rig["bones"][b].get("like", b)
+        t += f'summon minecraft:item_display ~ ~ ~ {{Tags:[{tags}],item_display:"none",teleport_duration:2,{lit}item:{{id:"minecraft:paper",count:1,components:{{"minecraft:item_model":"slf:{mob}_{like}"}}}},transformation:{{{place(rest[b], cfg)},right_rotation:[0f,0f,0f,1f],scale:{nums([cfg["scale"]] * 3)}}}}}\n'
     out["body"] = t + f"scoreboard players set @e[tag=slf.main_{mob}] slf.pose 0\nscoreboard players set @e[tag=slf.main_{mob}] slf.frame 0\n"
     for a, an in rig["anims"].items():
         assert all(k % 2 == 0 for s in R.steps(an) for k in s), a; run = {k: f for (n, k), f in cfg.get("run", {}).items() if n == a}

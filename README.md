@@ -972,10 +972,12 @@ Edit the generator, not its output. A test fails while an output is out of date.
 ### Tests
 
 ```
+python -m pip install -r tools/requirements.txt
 python -m unittest discover tests
 ```
 
-These read files only and take seconds. `tests/live/` starts a real 26.2 server, logs a real player in and plays
+These read files only and take a few minutes. The generators and tests need Python 3.11 or newer and Pillow 11.3 or newer:
+older ones draw some edges differently, and the tests then ask to "bake again" though nothing is out of date. `tests/live/` starts a real 26.2 server, logs a real player in and plays
 through the pack (about 300 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
 
 ---

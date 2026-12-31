@@ -21,7 +21,7 @@ tools/portraits/<npc>.png, 40 x 52 (tools/gen_portraits.py); people without one 
 """
 from __future__ import annotations
 
-import json, re, shutil, sys
+import json, re, sys
 from dataclasses import dataclass
 from pathlib import Path
 

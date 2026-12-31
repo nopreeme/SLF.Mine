@@ -215,7 +215,7 @@ class Evolution(Base):
             S.as_player('summon minecraft:witch ~3 ~ ~ {NoAI:1b,Tags:["slf.test"]}'); S.wait_ticks(3)
             S.as_player("damage @e[type=minecraft:witch,tag=slf.test,limit=1] 1000 minecraft:player_attack by @s"); S.wait_ticks(6)
             self.assertEqual(S.score("slf.knight_trials"), n)
-        S.wait_ticks(6); mark = S.bot.mark()
+        S.wait_ticks(6)
         self.assertIn("slf.alignment_offered", S.tags())
         out = S.as_player("trigger slf.choose_class set 41"); self.assertIn("Triggered", out); S.wait_ticks(4)
         self.assertEqual(S.score("slf.class"), 41); self.assertIn("slf.was_holy_knight", S.tags())
@@ -471,7 +471,7 @@ class Leveling(Base):
         """A player who picked a class from the menu (no admin reset) must level up: regression for the standby gate."""
         S.cmd(f"scoreboard players reset {S.player} slf.standby"); S.cmd(f"scoreboard players reset {S.player} slf.awakened")
         self.grant("swordsman"); self.set("slf.exp", 0)
-        self.kill("witch"); mark = S.bot.mark(); S.wait_cycle()
+        self.kill("witch"); S.wait_cycle()
         self.assertEqual(S.score("slf.level"), 2); self.assertEqual(S.score("slf.sp_points"), 5)
         self.assertEqual(S.score("slf.exp"), 10)
 
@@ -1069,7 +1069,7 @@ class Colossi(Base):
 
     def spawn(self, bid, away):
         """The boss stands still, away blocks before the player and facing them; its own timer never runs out."""
-        S.platform(); S.cmd("time set 18000"); S.cmd(f"gamemode survival {S.player}"); S.as_player(f"tp @s ~ ~ ~ 0 0")
+        S.platform(); S.cmd("time set 18000"); S.cmd(f"gamemode survival {S.player}"); S.as_player("tp @s ~ ~ ~ 0 0")
         S.as_player(f"execute positioned ~ ~ ~{away} run function slf:mob/boss/{bid}/spawn"); S.cmd("tag @e[tag=slf.boss_new] remove slf.boss_new")
         boss = f"@e[tag=slf.boss_{bid},limit=1]"
         S.cmd(f"data merge entity {boss} {{NoAI:1b,Rotation:[180f,0f]}}"); S.cmd(f"scoreboard players set {boss} slf.timer 1000"); S.wait_ticks(3); return boss
@@ -1627,7 +1627,7 @@ class GoldenScorpion(Base):
         for n in range(2): S.as_player('summon minecraft:zombie ~-1 ~ ~1 {Silent:1b,IsBaby:0b,Tags:["slf.test"]}'); S.wait_ticks(24); self.assertIn("Count: 1", S.cmd("execute if entity @e[tag=slf.golden_scorpion]")); S.cmd("tp @e[tag=slf.test] ~ -400 ~"); S.cmd("kill @e[tag=slf.test]")
         S.wait_ticks(24); S.cmd("time set 1000"); self.assertTrue(self.wait_for(lambda: not self.has("tag=slf.golden_scorpion"), 6), "it stays by day")
         S.cmd("kill @e[type=item]"); self.spawn()
-        for t in ("golden_scorpion_drops", "golden_scorpion_broken_drops"): self.assertNotRegex(S.as_player(f"loot spawn ~ ~ ~3 kill {self.IT}" if t == "golden_scorpion_drops" else f"loot spawn ~ ~ ~3 loot slf:golden_scorpion_stinger"), "(?i)unknown|error|incorrect")
+        for t in ("golden_scorpion_drops", "golden_scorpion_broken_drops"): self.assertNotRegex(S.as_player(f"loot spawn ~ ~ ~3 kill {self.IT}" if t == "golden_scorpion_drops" else "loot spawn ~ ~ ~3 loot slf:golden_scorpion_stinger"), "(?i)unknown|error|incorrect")
 
 class RavenousSnake(Base):
     """The Rampant Forest area boss: an invisible ravager hitbox with a 3D head and a body chain that follows it."""
@@ -2249,7 +2249,7 @@ class Quests(Base):
         S.cmd("kill @e[tag=slf.npc]"); S.cmd(f"clear {S.player}"); S.cmd(f"gamemode creative {S.player}")
 
     def talk(self, npc):
-        S.cmd(f"kill @e[tag=slf.npc]"); S.as_player(f"execute positioned ^ ^ ^2 run function slf:npc/place/{npc}"); S.wait_ticks(2)
+        S.cmd("kill @e[tag=slf.npc]"); S.as_player(f"execute positioned ^ ^ ^2 run function slf:npc/place/{npc}"); S.wait_ticks(2)
         return self.hear("function slf:npc/talk_nearest")
 
     def accept(self, n):
@@ -2790,7 +2790,7 @@ class SerpentSpear(Base):
         """Vanilla poison does nothing to zombies (SLF's goblins, orcs and Redcaps): the pack's own venom hurts them."""
         zombie = self.hit("zombie")
         self.assertNotIn("poison", S.cmd(f"data get entity {zombie} active_effects"))
-        self.assertIn("passed", S.cmd(f"execute if entity @e[tag=slf.test,scores={{slf.venom=1..}}]"))
+        self.assertIn("passed", S.cmd("execute if entity @e[tag=slf.test,scores={slf.venom=1..}]"))
         before = self.health(zombie); S.wait_cycle(); S.wait_cycle(); S.wait_cycle()
         self.assertLess(self.health(zombie), before - 1.5, "the venom did no damage over time")
 
@@ -3207,7 +3207,7 @@ class MobPanels(Base):
         S.as_player(f"damage {g} 1 minecraft:player_attack by @s"); S.wait_ticks(3)
         self.assertRegex(self.panel_text(g), r"Goblin Lv\.\d+")
         self.assertNotIn("1b", S.cmd(f"data get entity {g} CustomNameVisible"))           # hidden (the game omits 0b)
-        S.as_player(f"function slf:ui/panel/remove"); S.cmd(f"execute as {g} run function slf:ui/panel/remove")
+        S.as_player("function slf:ui/panel/remove"); S.cmd(f"execute as {g} run function slf:ui/panel/remove")
         self.assertIn("1b", S.cmd(f"data get entity {g} CustomNameVisible"))
 
     def test_panel_of_a_killed_mob_is_cleaned_up(self):
@@ -3228,7 +3228,7 @@ class MobPanels(Base):
                 S.cmd("kill @e[tag=shade]")
                 S.as_player(f'summon minecraft:{mob} ~3 ~ ~ {{NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["shade"]}}')
                 S.wait_ticks(2)
-                S.as_player(f"damage @n[tag=shade] 1 minecraft:player_attack by @s"); S.wait_ticks(3)
+                S.as_player("damage @n[tag=shade] 1 minecraft:player_attack by @s"); S.wait_ticks(3)
                 text = self.panel_text("@n[tag=shade]")
                 self.assertTrue(frame in text or frame.encode("unicode_escape").decode() in text, text[:200])
                 S.cmd("kill @e[tag=shade]"); S.cmd("kill @e[type=minecraft:text_display,tag=slf.ui.panel]")
@@ -3393,7 +3393,7 @@ class MobFlash(Base):
 
     def test_vorpal_bunny_body(self):
         bunny = self.spawn("vorpal_bunny", "slf.vorpal_bunny")
-        body = f"@e[tag=slf.mob_body,limit=1,sort=nearest]"
+        body = "@e[tag=slf.mob_body,limit=1,sort=nearest]"
         self.hit(bunny); S.wait_ticks(2)
         self.assertEqual(self.flags(body, "item.components"), ["1"])
         S.wait_ticks(14)

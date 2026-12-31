@@ -10,7 +10,7 @@ to an edge, or round). Only the visible surface is written, in as few quads as p
 front and one back per thickness, and the edges row by row, in the colour of the texel they belong to. See SKILL.md for the spec format and the quality checklist.
 """
 from __future__ import annotations
-import argparse, json, math, os, sys
+import argparse, json, math, os
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
