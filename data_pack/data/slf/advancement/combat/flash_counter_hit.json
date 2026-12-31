@@ -1,0 +1,23 @@
+{
+  "criteria": {
+    "counter": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_scores",
+            "entity": "this",
+            "scores": {
+              "slf.counter_win": {
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "slf:combat/cast/flash_counter_trigger"
+  }
+}

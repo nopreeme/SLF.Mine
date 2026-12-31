@@ -11,7 +11,7 @@ How it works (100% vanilla, no mods):
     1. Real Minecraft 26.2 offhand arm swing (`swing @s offhand`)
     2. Crisp offhand slash sound + sweep/crit particle arc
     3. Forward eye-raycast melee hit check (up to 3.4 blocks, ignoring allies/NPCs/displays)
-    4. Player-attributed damage scaled by weapon tier, STR, Dual Impact skill, and Twin-Blade Rhythm
+    4. Player-attributed damage scaled by weapon tier, STR, Hekaton Slash (Dual Wielding) skill, and Twin-Blade Rhythm
     5. Alternating Mainhand <-> Offhand combo counter (up to 5x, Cross-Slash burst at 3+)
     6. Weapon-pair synergies: Togetsu (Waxing + Waning) and Empire Bee Twin (Estoc + Main-Gauche)
 """
@@ -329,9 +329,9 @@ def generate() -> None:
         "# Triggered on right-click while wielding a weapon in the offhand",
         "advancement revoke @s only slf:dual/offhand_use",
         "execute if score @s slf.dual_cd matches 1.. run return 0",
-        "# Cooldown: 10 ticks base, 7 ticks with Dual Impact skill",
+        "# Cooldown: 10 ticks base, 7 ticks with Hekaton Slash (Dual Wielding) skill",
         "scoreboard players set @s slf.dual_cd 10",
-        "execute if entity @s[tag=slf.skill.dual_impact] run scoreboard players set @s slf.dual_cd 7",
+        "execute if entity @s[tag=slf.skill.hekaton_slash] run scoreboard players set @s slf.dual_cd 7",
         "# Real Minecraft 26.2 offhand arm swing animation",
         "swing @s offhand",
         "playsound minecraft:entity.player.attack.sweep player @a ~ ~ ~ 0.9 1.35",
@@ -347,7 +347,7 @@ def generate() -> None:
         "scoreboard players set #div slf.tmp 8",
         "scoreboard players operation #str slf.tmp /= #div slf.tmp",
         "execute if score #str slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #str slf.tmp",
-        "execute if entity @s[tag=slf.skill.dual_impact] run scoreboard players add #dmg slf.tmp 2",
+        "execute if entity @s[tag=slf.skill.hekaton_slash] run scoreboard players add #dmg slf.tmp 2",
         "# Alternating rhythm check (mainhand -> offhand)",
         "execute if score @s slf.dual_last matches 1 if score @s slf.dual_win matches 1.. run scoreboard players add @s slf.dual_combo 1",
         "execute if score @s slf.dual_combo matches 6.. run scoreboard players set @s slf.dual_combo 5",
