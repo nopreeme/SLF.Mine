@@ -62,6 +62,7 @@ class TestDualWieldAndCombatSkills(unittest.TestCase):
     def test_window_uses_skill_names_and_triggers(self):
         menu = (DP / "slf" / "function" / "combat" / "menu.mcfunction").read_text(encoding="utf-8")
         self.assertNotIn("Combat Art", menu)
+        menu += "".join(f.read_text(encoding="utf-8") for f in (DP / "slf/function/combat/menu_button").iterdir())
         for n in (1, 101, 212, 412): self.assertIn(f'command:"trigger slf.skill set {n}"', menu)
 
     def test_blows_get_through(self):

@@ -50,170 +50,122 @@ execute if score @s slf.slot4 matches 9 run data modify storage slf:menu a.s4 se
 execute if score @s slf.slot4 matches 10 run data modify storage slf:menu a.s4 set value "Skywalker"
 execute if score @s slf.slot4 matches 11 run data modify storage slf:menu a.s4 set value "Vorpal Blitz"
 execute if score @s slf.slot4 matches 12 run data modify storage slf:menu a.s4 set value "Aegis Bastion"
-execute if entity @s[tag=slf.skill.power_slash] run data modify storage slf:menu a.lines append value {text:"Power Slash",color:"#FFB84D",bold:true}
 execute if entity @s[tag=slf.skill.power_slash] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.1 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.1 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.1 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.1 matches 5 run data modify storage slf:menu a.lv set value "V"
-execute if entity @s[tag=slf.skill.power_slash] run function slf:combat/menu_level with storage slf:menu a
-execute if entity @s[tag=slf.skill.power_slash] run data modify storage slf:menu a.lines append value {text:"   10 stamina, 12 s\n",color:"#7F93A8"}
-execute if entity @s[tag=slf.skill.power_slash] run data modify storage slf:menu a.lines append value {text:"Forward cleave (110%->150% by Lv I-V)\n",color:"#C8D4E0"}
-execute if entity @s[tag=slf.skill.power_slash] run data modify storage slf:menu a.actions append value {label:{text:"Power Slash",color:"#FFB84D"},tooltip:{text:"Use it now.\nForward cleave (110%->150% by Lv I-V)\nCosts 10 stamina, 12 s to recharge.\nStronger with STR and TEC."},width:120,action:{type:"minecraft:run_command",command:"trigger slf.skill set 1"}}
+execute if entity @s[tag=slf.skill.power_slash] run function slf:combat/menu_button/power_slash with storage slf:menu a
 execute if entity @s[tag=slf.skill.power_slash] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Power Slash into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 101"}}
 execute if entity @s[tag=slf.skill.power_slash] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Power Slash into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 201"}}
 execute if entity @s[tag=slf.skill.power_slash] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Power Slash into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 301"}}
 execute if entity @s[tag=slf.skill.power_slash] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Power Slash into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 401"}}
-execute if entity @s[tag=slf.skill.spin_slash] run data modify storage slf:menu a.lines append value {text:"Spin Slash",color:"#66E0FF",bold:true}
 execute if entity @s[tag=slf.skill.spin_slash] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.2 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.2 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.2 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.2 matches 5 run data modify storage slf:menu a.lv set value "V"
-execute if entity @s[tag=slf.skill.spin_slash] run function slf:combat/menu_level with storage slf:menu a
-execute if entity @s[tag=slf.skill.spin_slash] run data modify storage slf:menu a.lines append value {text:"   12 stamina, 10 s\n",color:"#7F93A8"}
-execute if entity @s[tag=slf.skill.spin_slash] run data modify storage slf:menu a.lines append value {text:"360° twin-hit whirlwind\n",color:"#C8D4E0"}
-execute if entity @s[tag=slf.skill.spin_slash] run data modify storage slf:menu a.actions append value {label:{text:"Spin Slash",color:"#66E0FF"},tooltip:{text:"Use it now.\n360° twin-hit whirlwind\nCosts 12 stamina, 10 s to recharge.\nStronger with STR and AGI."},width:120,action:{type:"minecraft:run_command",command:"trigger slf.skill set 2"}}
+execute if entity @s[tag=slf.skill.spin_slash] run function slf:combat/menu_button/spin_slash with storage slf:menu a
 execute if entity @s[tag=slf.skill.spin_slash] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Spin Slash into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 102"}}
 execute if entity @s[tag=slf.skill.spin_slash] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Spin Slash into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 202"}}
 execute if entity @s[tag=slf.skill.spin_slash] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Spin Slash into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 302"}}
 execute if entity @s[tag=slf.skill.spin_slash] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Spin Slash into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 402"}}
-execute if entity @s[tag=slf.skill.hekaton_slash] run data modify storage slf:menu a.lines append value {text:"Hekaton Slash",color:"#FFD859",bold:true}
 execute if entity @s[tag=slf.skill.hekaton_slash] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.3 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.3 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.3 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.3 matches 5 run data modify storage slf:menu a.lv set value "V"
-execute if entity @s[tag=slf.skill.hekaton_slash] run function slf:combat/menu_level with storage slf:menu a
-execute if entity @s[tag=slf.skill.hekaton_slash] run data modify storage slf:menu a.lines append value {text:"   16 stamina, 12 s\n",color:"#7F93A8"}
-execute if entity @s[tag=slf.skill.hekaton_slash] run data modify storage slf:menu a.lines append value {text:"Dual-Wield 3-hit flurry (+50% twin blades)\n",color:"#C8D4E0"}
-execute if entity @s[tag=slf.skill.hekaton_slash] run data modify storage slf:menu a.actions append value {label:{text:"Hekaton Slash",color:"#FFD859"},tooltip:{text:"Use it now.\nDual-Wield 3-hit flurry (+50% twin blades)\nCosts 16 stamina, 12 s to recharge.\nStronger with DEX and TEC."},width:120,action:{type:"minecraft:run_command",command:"trigger slf.skill set 3"}}
+execute if entity @s[tag=slf.skill.hekaton_slash] run function slf:combat/menu_button/hekaton_slash with storage slf:menu a
 execute if entity @s[tag=slf.skill.hekaton_slash] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Hekaton Slash into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 103"}}
 execute if entity @s[tag=slf.skill.hekaton_slash] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Hekaton Slash into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 203"}}
 execute if entity @s[tag=slf.skill.hekaton_slash] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Hekaton Slash into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 303"}}
 execute if entity @s[tag=slf.skill.hekaton_slash] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Hekaton Slash into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 403"}}
-execute if entity @s[tag=slf.skill.shakudanzan] run data modify storage slf:menu a.lines append value {text:"Shakudanzan",color:"#9CEBFF",bold:true}
 execute if entity @s[tag=slf.skill.shakudanzan] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.4 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.4 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.4 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.4 matches 5 run data modify storage slf:menu a.lv set value "V"
-execute if entity @s[tag=slf.skill.shakudanzan] run function slf:combat/menu_level with storage slf:menu a
-execute if entity @s[tag=slf.skill.shakudanzan] run data modify storage slf:menu a.lines append value {text:"   14 mana, 12 s\n",color:"#7F93A8"}
-execute if entity @s[tag=slf.skill.shakudanzan] run data modify storage slf:menu a.lines append value {text:"10-block piercing vacuum slash\n",color:"#C8D4E0"}
-execute if entity @s[tag=slf.skill.shakudanzan] run data modify storage slf:menu a.actions append value {label:{text:"Shakudanzan",color:"#9CEBFF"},tooltip:{text:"Use it now.\n10-block piercing vacuum slash\nCosts 14 mana, 12 s to recharge.\nStronger with STR and TEC."},width:120,action:{type:"minecraft:run_command",command:"trigger slf.skill set 4"}}
+execute if entity @s[tag=slf.skill.shakudanzan] run function slf:combat/menu_button/shakudanzan with storage slf:menu a
 execute if entity @s[tag=slf.skill.shakudanzan] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Shakudanzan into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 104"}}
 execute if entity @s[tag=slf.skill.shakudanzan] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Shakudanzan into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 204"}}
 execute if entity @s[tag=slf.skill.shakudanzan] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Shakudanzan into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 304"}}
 execute if entity @s[tag=slf.skill.shakudanzan] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Shakudanzan into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 404"}}
-execute if entity @s[tag=slf.skill.desperate_sting] run data modify storage slf:menu a.lines append value {text:"Fatal Sting",color:"#FF5577",bold:true}
 execute if entity @s[tag=slf.skill.desperate_sting] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.5 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.5 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.5 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.5 matches 5 run data modify storage slf:menu a.lv set value "V"
-execute if entity @s[tag=slf.skill.desperate_sting] run function slf:combat/menu_level with storage slf:menu a
-execute if entity @s[tag=slf.skill.desperate_sting] run data modify storage slf:menu a.lines append value {text:"   14 stamina, 12 s\n",color:"#7F93A8"}
-execute if entity @s[tag=slf.skill.desperate_sting] run data modify storage slf:menu a.lines append value {text:"Shadow lunge + critical thrust\n",color:"#C8D4E0"}
-execute if entity @s[tag=slf.skill.desperate_sting] run data modify storage slf:menu a.actions append value {label:{text:"Fatal Sting",color:"#FF5577"},tooltip:{text:"Use it now.\nShadow lunge + critical thrust\nCosts 14 stamina, 12 s to recharge.\nStronger with DEX and LUC."},width:120,action:{type:"minecraft:run_command",command:"trigger slf.skill set 5"}}
+execute if entity @s[tag=slf.skill.desperate_sting] run function slf:combat/menu_button/fatal_sting with storage slf:menu a
 execute if entity @s[tag=slf.skill.desperate_sting] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Fatal Sting into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 105"}}
 execute if entity @s[tag=slf.skill.desperate_sting] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Fatal Sting into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 205"}}
 execute if entity @s[tag=slf.skill.desperate_sting] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Fatal Sting into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 305"}}
 execute if entity @s[tag=slf.skill.desperate_sting] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Fatal Sting into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 405"}}
-execute if entity @s[tag=slf.skill.dual_impact] run data modify storage slf:menu a.lines append value {text:"Dual Impact",color:"#FF8A4C",bold:true}
 execute if entity @s[tag=slf.skill.dual_impact] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.6 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.6 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.6 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.6 matches 5 run data modify storage slf:menu a.lv set value "V"
-execute if entity @s[tag=slf.skill.dual_impact] run function slf:combat/menu_level with storage slf:menu a
-execute if entity @s[tag=slf.skill.dual_impact] run data modify storage slf:menu a.lines append value {text:"   10 stamina, 9 s\n",color:"#7F93A8"}
-execute if entity @s[tag=slf.skill.dual_impact] run data modify storage slf:menu a.lines append value {text:"Fighter left-jab + heavy right fist combo\n",color:"#C8D4E0"}
-execute if entity @s[tag=slf.skill.dual_impact] run data modify storage slf:menu a.actions append value {label:{text:"Dual Impact",color:"#FF8A4C"},tooltip:{text:"Use it now.\nFighter left-jab + heavy right fist combo\nCosts 10 stamina, 9 s to recharge.\nStronger with STR and STM."},width:120,action:{type:"minecraft:run_command",command:"trigger slf.skill set 6"}}
+execute if entity @s[tag=slf.skill.dual_impact] run function slf:combat/menu_button/dual_impact with storage slf:menu a
 execute if entity @s[tag=slf.skill.dual_impact] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Dual Impact into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 106"}}
 execute if entity @s[tag=slf.skill.dual_impact] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Dual Impact into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 206"}}
 execute if entity @s[tag=slf.skill.dual_impact] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Dual Impact into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 306"}}
 execute if entity @s[tag=slf.skill.dual_impact] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Dual Impact into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 406"}}
-execute if entity @s[tag=slf.skill.slide_step] run data modify storage slf:menu a.lines append value {text:"Slide Step",color:"#7CFF9B",bold:true}
 execute if entity @s[tag=slf.skill.slide_step] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.7 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.7 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.7 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.7 matches 5 run data modify storage slf:menu a.lv set value "V"
-execute if entity @s[tag=slf.skill.slide_step] run function slf:combat/menu_level with storage slf:menu a
-execute if entity @s[tag=slf.skill.slide_step] run data modify storage slf:menu a.lines append value {text:"   15 stamina, 7 s\n",color:"#7F93A8"}
-execute if entity @s[tag=slf.skill.slide_step] run data modify storage slf:menu a.lines append value {text:"Directional dodge + brief invulnerability\n",color:"#C8D4E0"}
-execute if entity @s[tag=slf.skill.slide_step] run data modify storage slf:menu a.actions append value {label:{text:"Slide Step",color:"#7CFF9B"},tooltip:{text:"Use it now.\nDirectional dodge + brief invulnerability\nCosts 15 stamina, 7 s to recharge.\nStronger with AGI and TEC."},width:120,action:{type:"minecraft:run_command",command:"trigger slf.skill set 7"}}
+execute if entity @s[tag=slf.skill.slide_step] run function slf:combat/menu_button/slide_step with storage slf:menu a
 execute if entity @s[tag=slf.skill.slide_step] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Slide Step into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 107"}}
 execute if entity @s[tag=slf.skill.slide_step] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Slide Step into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 207"}}
 execute if entity @s[tag=slf.skill.slide_step] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Slide Step into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 307"}}
 execute if entity @s[tag=slf.skill.slide_step] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Slide Step into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 407"}}
-execute if entity @s[tag=slf.skill.flash_counter] run data modify storage slf:menu a.lines append value {text:"Flash Counter",color:"#E5E8FF",bold:true}
 execute if entity @s[tag=slf.skill.flash_counter] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.8 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.8 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.8 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.8 matches 5 run data modify storage slf:menu a.lv set value "V"
-execute if entity @s[tag=slf.skill.flash_counter] run function slf:combat/menu_level with storage slf:menu a
-execute if entity @s[tag=slf.skill.flash_counter] run data modify storage slf:menu a.lines append value {text:"   12 stamina, 12 s\n",color:"#7F93A8"}
-execute if entity @s[tag=slf.skill.flash_counter] run data modify storage slf:menu a.lines append value {text:"Short counter window -> negate & retaliate\n",color:"#C8D4E0"}
-execute if entity @s[tag=slf.skill.flash_counter] run data modify storage slf:menu a.actions append value {label:{text:"Flash Counter",color:"#E5E8FF"},tooltip:{text:"Use it now.\nShort counter window -> negate & retaliate\nCosts 12 stamina, 12 s to recharge.\nStronger with TEC and DEX."},width:120,action:{type:"minecraft:run_command",command:"trigger slf.skill set 8"}}
+execute if entity @s[tag=slf.skill.flash_counter] run function slf:combat/menu_button/flash_counter with storage slf:menu a
 execute if entity @s[tag=slf.skill.flash_counter] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Flash Counter into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 108"}}
 execute if entity @s[tag=slf.skill.flash_counter] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Flash Counter into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 208"}}
 execute if entity @s[tag=slf.skill.flash_counter] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Flash Counter into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 308"}}
 execute if entity @s[tag=slf.skill.flash_counter] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Flash Counter into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 408"}}
-execute if entity @s[tag=slf.skill.unbreakable] run data modify storage slf:menu a.lines append value {text:"Unbreakable",color:"#A0B8D8",bold:true}
 execute if entity @s[tag=slf.skill.unbreakable] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.9 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.9 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.9 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.9 matches 5 run data modify storage slf:menu a.lv set value "V"
-execute if entity @s[tag=slf.skill.unbreakable] run function slf:combat/menu_level with storage slf:menu a
-execute if entity @s[tag=slf.skill.unbreakable] run data modify storage slf:menu a.lines append value {text:"   20 stamina, 30 s\n",color:"#7F93A8"}
-execute if entity @s[tag=slf.skill.unbreakable] run data modify storage slf:menu a.lines append value {text:"Brace for 3s (40% damage reduction)\n",color:"#C8D4E0"}
-execute if entity @s[tag=slf.skill.unbreakable] run data modify storage slf:menu a.actions append value {label:{text:"Unbreakable",color:"#A0B8D8"},tooltip:{text:"Use it now.\nBrace for 3s (40% damage reduction)\nCosts 20 stamina, 30 s to recharge.\nStronger with VIT and HP."},width:120,action:{type:"minecraft:run_command",command:"trigger slf.skill set 9"}}
+execute if entity @s[tag=slf.skill.unbreakable] run function slf:combat/menu_button/unbreakable with storage slf:menu a
 execute if entity @s[tag=slf.skill.unbreakable] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Unbreakable into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 109"}}
 execute if entity @s[tag=slf.skill.unbreakable] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Unbreakable into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 209"}}
 execute if entity @s[tag=slf.skill.unbreakable] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Unbreakable into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 309"}}
 execute if entity @s[tag=slf.skill.unbreakable] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Unbreakable into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 409"}}
-execute if entity @s[tag=slf.skill.skywalker] run data modify storage slf:menu a.lines append value {text:"Skywalker",color:"#B5F2FF",bold:true}
 execute if entity @s[tag=slf.skill.skywalker] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.10 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.10 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.10 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.10 matches 5 run data modify storage slf:menu a.lv set value "V"
-execute if entity @s[tag=slf.skill.skywalker] run function slf:combat/menu_level with storage slf:menu a
-execute if entity @s[tag=slf.skill.skywalker] run data modify storage slf:menu a.lines append value {text:"   15 stamina, 14 s\n",color:"#7F93A8"}
-execute if entity @s[tag=slf.skill.skywalker] run data modify storage slf:menu a.lines append value {text:"Midair double-jump + fall reset\n",color:"#C8D4E0"}
-execute if entity @s[tag=slf.skill.skywalker] run data modify storage slf:menu a.actions append value {label:{text:"Skywalker",color:"#B5F2FF"},tooltip:{text:"Use it now.\nMidair double-jump + fall reset\nCosts 15 stamina, 14 s to recharge.\nStronger with AGI and STM."},width:120,action:{type:"minecraft:run_command",command:"trigger slf.skill set 10"}}
+execute if entity @s[tag=slf.skill.skywalker] run function slf:combat/menu_button/skywalker with storage slf:menu a
 execute if entity @s[tag=slf.skill.skywalker] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Skywalker into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 110"}}
 execute if entity @s[tag=slf.skill.skywalker] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Skywalker into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 210"}}
 execute if entity @s[tag=slf.skill.skywalker] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Skywalker into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 310"}}
 execute if entity @s[tag=slf.skill.skywalker] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Skywalker into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 410"}}
-execute if entity @s[tag=slf.was_mercenary] run data modify storage slf:menu a.lines append value {text:"Vorpal Blitz",color:"#FF66AA",bold:true}
 execute if entity @s[tag=slf.was_mercenary] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.11 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.11 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.11 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.11 matches 5 run data modify storage slf:menu a.lv set value "V"
-execute if entity @s[tag=slf.was_mercenary] run function slf:combat/menu_level with storage slf:menu a
-execute if entity @s[tag=slf.was_mercenary] run data modify storage slf:menu a.lines append value {text:"   18 stamina, 14 s\n",color:"#7F93A8"}
-execute if entity @s[tag=slf.was_mercenary] run data modify storage slf:menu a.lines append value {text:"Mercenary exclusive: dash + twin X-slash\n",color:"#C8D4E0"}
-execute if entity @s[tag=slf.was_mercenary] run data modify storage slf:menu a.actions append value {label:{text:"Vorpal Blitz",color:"#FF66AA"},tooltip:{text:"Use it now.\nMercenary exclusive: dash + twin X-slash\nCosts 18 stamina, 14 s to recharge.\nStronger with AGI and DEX."},width:120,action:{type:"minecraft:run_command",command:"trigger slf.skill set 11"}}
+execute if entity @s[tag=slf.was_mercenary] run function slf:combat/menu_button/vorpal_blitz with storage slf:menu a
 execute if entity @s[tag=slf.was_mercenary] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Vorpal Blitz into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 111"}}
 execute if entity @s[tag=slf.was_mercenary] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Vorpal Blitz into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 211"}}
 execute if entity @s[tag=slf.was_mercenary] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Vorpal Blitz into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 311"}}
 execute if entity @s[tag=slf.was_mercenary] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Vorpal Blitz into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 411"}}
-execute if entity @s[tag=slf.was_knight] run data modify storage slf:menu a.lines append value {text:"Aegis Bastion",color:"#78B8FF",bold:true}
 execute if entity @s[tag=slf.was_knight] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.12 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.12 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.12 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.12 matches 5 run data modify storage slf:menu a.lv set value "V"
-execute if entity @s[tag=slf.was_knight] run function slf:combat/menu_level with storage slf:menu a
-execute if entity @s[tag=slf.was_knight] run data modify storage slf:menu a.lines append value {text:"   18 stamina, 22 s\n",color:"#7F93A8"}
-execute if entity @s[tag=slf.was_knight] run data modify storage slf:menu a.lines append value {text:"Knight exclusive: 5s fortress + shockwave\n",color:"#C8D4E0"}
-execute if entity @s[tag=slf.was_knight] run data modify storage slf:menu a.actions append value {label:{text:"Aegis Bastion",color:"#78B8FF"},tooltip:{text:"Use it now.\nKnight exclusive: 5s fortress + shockwave\nCosts 18 stamina, 22 s to recharge.\nStronger with VIT and STR."},width:120,action:{type:"minecraft:run_command",command:"trigger slf.skill set 12"}}
+execute if entity @s[tag=slf.was_knight] run function slf:combat/menu_button/aegis_bastion with storage slf:menu a
 execute if entity @s[tag=slf.was_knight] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Aegis Bastion into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 112"}}
 execute if entity @s[tag=slf.was_knight] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Aegis Bastion into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 212"}}
 execute if entity @s[tag=slf.was_knight] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Aegis Bastion into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 312"}}

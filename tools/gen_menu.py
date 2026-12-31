@@ -71,7 +71,7 @@ BUTTONS = [
     ("HUD on/off", "gray", 9, "Show or hide the status line", None),
     ("Big Tantrum", "red", 8, "Turn Big Tantrum on or off", "entity @s[tag=slf.skill.big_tantrum]"),
     ("Spirit Fist", "dark_purple", 11, "Call a colour onto your fists", "entity @s[tag=slf.skill.spirit_fist]"),
-    ("Combat Skills", "#FFB84D", 20, "Skills you use in a fight, and which one you use by sneaking twice", None),
+    ("Combat", "#FFB84D", 20, "Skills you use in a fight, and which one you use by sneaking twice", None),
     ("Altar", "light_purple", 6, "Where to awaken past level 99", "score @s slf.standby matches 1"),
 ]
 # Shortcuts in the Quick Actions launcher (static: it can't show numbers)

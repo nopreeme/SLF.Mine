@@ -206,7 +206,7 @@ Skills are **earned through play**. Each has a **focus stat** and a **threshold*
 
 ### Combat skills
 
-Some skills are also moves you use in a fight. **Combat Skills** in the status window's Quick Actions shows the ones you have: use one with a click, or
+Some skills are also moves you use in a fight. **Combat** in the status window shows the ones you have: use one with a click, or
 put it into one of four **slots**. **Sneak twice quickly** with a weapon in your hand to use slot 1. `/trigger slf.skill set 21` to `24` uses
 slots 1 to 4, which can go on a key with a macro mod.
 
