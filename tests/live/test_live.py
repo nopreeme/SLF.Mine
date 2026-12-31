@@ -221,6 +221,101 @@ class Evolution(Base):
         self.assertEqual(S.score("slf.class"), 41); self.assertIn("slf.was_holy_knight", S.tags())
 
 
+class CombatSkills(Base):
+    """Skills used in a fight (tools/gen_combat_skills.py), the weapon in the off hand (gen_dual_wield.py), and what gen_focus_and_stats.py changes."""
+    ALL = ("power_slash", "spin_slash", "hekaton_slash", "shakudanzan", "desperate_sting", "dual_impact", "slide_step", "flash_counter", "unbreakable", "skywalker")
+
+    def ready(self, *hold):
+        S.platform(); S.cmd(f"clear {S.player}"); S.cmd(f"gamemode survival {S.player}"); S.cmd("kill @e[type=!player,type=!item_display,distance=..40]")
+        for s in self.ALL: S.cmd(f"tag {S.player} add slf.skill.{s}")
+        for slot, item in zip(("mainhand", "offhand"), hold): S.cmd(f"item replace entity {S.player} weapon.{slot} with {item}")
+        S.as_player("tp @s ~ ~ ~ 0 0"); S.wait_cycle(); self.set("slf.stm", 100); self.set("slf.mana_max", 60); self.set("slf.mana", 60); self.set("slf.chain_win", 0); self.set("slf.chain_last", 0)
+
+    def target(self, z=2, kind="husk", tag="t1"):
+        S.as_player(f'summon minecraft:{kind} ~ ~ ~{z} {{NoAI:1b,Silent:1b,PersistenceRequired:1b,Health:400f,attributes:[{{id:"minecraft:max_health",base:400}},{{id:"minecraft:armor",base:0}}],Tags:["slf.test","slf.{tag}"]}}'); S.wait_ticks(3)
+
+    def lost(self, tag="t1"):
+        m = re.search(r"(-?[\d.]+)f", S.cmd(f"data get entity @e[tag=slf.{tag},limit=1] Health")); return round(400 - float(m.group(1)), 1)
+
+    def use(self, n): S.as_player(f"trigger slf.skill set {n}")
+
+    def z(self): return float(re.findall(r"(-?[\d.]+)d", S.cmd(f"data get entity {S.player} Pos"))[2])
+
+    def test_every_blow_of_a_skill_lands(self):
+        """The second and third blow come within the half second in which a monster can't be hurt again."""
+        self.ready("minecraft:iron_sword"); self.target()
+        self.use(1); S.wait_ticks(10); self.assertEqual(self.lost(), 9)
+        self.use(2); S.wait_ticks(12); self.assertEqual(self.lost(), 9 + 2 * (5 + 4))        # after Power Slash: Tempest Cleave, 4 more
+        self.use(3); S.wait_ticks(14); self.assertEqual(self.lost(), 27 + 3 * 5)
+        self.use(6); S.wait_ticks(12); self.assertEqual(self.lost(), 42 + 5 + 9)
+
+    def test_skills_recharge_one_by_one(self):
+        self.ready("minecraft:iron_sword"); self.target()
+        self.use(1); S.wait_ticks(10); self.assertGreater(S.score("slf.cd.1"), 200); stamina = S.score("slf.stm")
+        self.use(1); S.wait_ticks(10); self.assertEqual(self.lost(), 9); self.assertGreaterEqual(S.score("slf.stm"), stamina)
+        self.use(4); S.wait_ticks(10); self.assertGreater(self.lost(), 9); self.assertLess(S.score("slf.mana"), 60)
+
+    def test_steps_go_three_blocks_and_stop_at_walls_and_enemies(self):
+        self.ready("minecraft:iron_sword"); z = self.z()
+        self.use(7); S.wait_ticks(6); self.assertAlmostEqual(self.z() - z, 3, delta=0.1)
+        S.as_player("setblock ~ ~ ~2 minecraft:stone_bricks"); S.as_player("setblock ~ ~1 ~2 minecraft:stone_bricks"); z = self.z(); self.set("slf.cd.7", 0)
+        self.use(7); S.wait_ticks(6); self.assertAlmostEqual(self.z() - z, 1, delta=0.1)
+        self.ready("minecraft:iron_sword"); self.target(4); z = self.z()
+        self.use(5); S.wait_ticks(6); self.assertAlmostEqual(self.z() - z, 2, delta=0.1); self.assertEqual(self.lost(), 12)
+
+    def test_slide_step_then_fatal_sting_is_a_combo(self):
+        self.ready("minecraft:iron_sword"); self.target(6); self.use(7); S.wait_ticks(10); mark = S.bot.mark()
+        self.use(5); S.wait_ticks(6); self.assertEqual(self.lost(), 18); self.assertTrue(any("Shadow Ambush" in c for c in S.bot.chat_since(mark)))
+
+    def test_flash_counter_answers_a_blow_not_a_fall(self):
+        self.ready("minecraft:iron_sword"); self.target()
+        self.use(8); S.wait_ticks(1); S.cmd(f"damage {S.player} 2 minecraft:fall"); S.wait_ticks(3); self.assertEqual(self.lost(), 0)
+        self.set("slf.counter_win", 40); S.wait_ticks(10); S.cmd(f"damage {S.player} 2 minecraft:mob_attack by @e[tag=slf.t1,limit=1]"); S.wait_ticks(3); self.assertEqual(self.lost(), 10)
+        S.wait_ticks(6); self.use(3); S.wait_ticks(14); self.assertEqual(self.lost(), 10 + 3 * 10)          # and Hekaton Slash follows it up
+
+    def test_other_players_and_townspeople_are_spared(self):
+        self.ready("minecraft:iron_sword"); self.target(); self.target(1, "villager", "t2")
+        for n in (1, 2, 4): self.use(n); S.wait_ticks(12)
+        self.assertGreater(self.lost(), 20); self.assertEqual(self.lost("t2"), 0)
+
+    def test_the_off_hand_strikes_beside_the_main_hand(self):
+        self.ready("minecraft:iron_sword", "minecraft:iron_sword"); self.target(); target = S.entity_uuid("@e[tag=slf.t1,limit=1]")
+        S.as_player("function slf:dual/strike"); S.wait_ticks(3); self.assertEqual(self.lost(), 5 + 2); self.assertEqual(S.score("slf.dual_combo") or 0, 0)          # 2 for knowing Hekaton Slash
+        self.assertEqual(S.score("slf.dual_last"), 2)                       # its own blow is not taken for one of the main hand
+        S.wait_ticks(14); before = self.lost(); S.bot.attack(target); S.wait_ticks(2); main = self.lost() - before; self.assertGreater(main, 4); self.assertEqual(S.score("slf.dual_combo"), 1)
+        before = self.lost(); S.as_player("function slf:dual/strike"); S.wait_ticks(2); self.assertEqual(self.lost() - before, 7 + 2)          # straight after it, and in full
+
+    def test_the_off_hand_takes_no_great_sword_and_no_shield(self):
+        self.ready("minecraft:iron_sword"); ask = f"execute as {S.player} if predicate slf:dual/offhand_ready"
+        for give, ok in (("marsh_dagger", True), ("flame_decapitator", False), ("wood_shield", False), ("antinomy", False), ("goblin_hand_axe", True)):
+            S.cmd(f"clear {S.player}"); S.as_player(f"function slf:give/{give}"); S.cmd(f"item replace entity {S.player} weapon.offhand from entity {S.player} hotbar.0"); S.wait_ticks(4)
+            self.assertEqual("passed" in S.cmd(ask), ok, give)
+        S.cmd(f"item replace entity {S.player} weapon.mainhand from entity {S.player} weapon.offhand"); S.wait_ticks(4)
+        self.assertNotIn("consumable", S.cmd(f"data get entity {S.player} SelectedItem"))
+
+    def test_window_slots_and_double_sneak(self):
+        self.ready("minecraft:iron_sword"); self.target(); mark = S.bot.dialog_mark(); self.use(20); S.wait_ticks(4)
+        text = str(S.bot.dialogs_since(mark)); self.assertIn("Combat Skills", text); self.assertIn("Hekaton Slash", text); self.assertNotIn("Vorpal Blitz", text)
+        self.use(103); S.wait_ticks(4); self.assertEqual(S.score("slf.slot1"), 3); self.use(401); S.wait_ticks(4); self.assertEqual(S.score("slf.slot4"), 1)
+        for on in (True, False, True, False): S.bot.press(sneak=on); time.sleep(0.1)
+        S.wait_ticks(14); self.assertEqual(self.lost(), 15)
+
+    def test_what_is_learned_on_the_side_counts_once(self):
+        self.set("slf.psp.1", 200)
+        def focus(skill): self.set("slf.focus", skill); self.set("slf.focus_stat", 1); self.set("slf.threshold", 200); self.set("slf.sp", 0); S.wait_cycle()
+        focus(1); self.assertEqual((S.score("slf.sp"), S.score("slf.psp.1")), (160, 40))
+        focus(2); self.assertEqual((S.score("slf.sp"), S.score("slf.psp.1")), (40, 0))
+
+    def test_vit_is_armour_and_not_a_guard(self):
+        self.ready(); self.set("slf.shield", 1); S.cmd(f"effect give {S.player} minecraft:absorption infinite 0 true"); armour = S.attribute("armor")
+        self.set("slf.stat.vit", 20); S.wait_cycle(); S.wait_cycle(); fx = S.effects(); self.assertNotIn("absorption", fx); self.assertEqual(fx.get("resistance"), 0); self.assertEqual(S.attribute("armor"), armour + 4)
+        ask = f"execute as {S.player} if predicate slf:focus/ideal_def"; self.assertNotIn("passed", S.cmd(ask)); self.use(9); S.wait_ticks(3); self.assertIn("passed", S.cmd(ask))
+
+    def test_reset_forgets_it_all(self):
+        self.ready("minecraft:iron_sword"); self.use(1); S.wait_ticks(3); self.assertEqual(S.score("slf.slv.1"), 1); S.as_player("function slf:admin/reset_player")
+        for o in ("slv.1", "sxp.1", "cd.1", "slot1"): self.assertIsNone(S.score(f"slf.{o}"), o)
+
+
 class Skills(Base):
     def test_focus_then_learn(self):
         self.grant("swordsman")
@@ -317,7 +412,8 @@ class Stats(Base):
         for k, v in dict(agi=5, str=10, vit=5, stm=10, dex=5, lck=10).items(): self.set(f"slf.stat.{k}", v)
         S.wait_cycle(); fx = S.effects()
         self.assertEqual((fx.get("speed"), fx.get("haste")), (0, 0)); self.assertAlmostEqual(S.attribute("attack_damage", "modifier value get slf:str"), 3.0, places=2)
-        self.assertTrue(self.wait_for(lambda: S.effects().get("absorption") == 0, 9), "VIT 5 never raised its shield")
+        self.assertAlmostEqual(S.attribute("armor", "modifier value get slf:vit_armor"), 2.0, places=2); self.assertIsNone(fx.get("absorption"))
+        S.cmd(f"tag {S.player} add slf.skill.phalanx"); self.assertTrue(self.wait_for(lambda: S.effects().get("absorption") == 0, 9), "Phalanx never raised its shield")
         self.assertAlmostEqual(S.attribute("attack_speed", "modifier value get slf:dex_speed"), 0.4, places=2); self.assertEqual(S.attribute("luck"), 1.0)
         for k, v in dict(agi=20, str=20, vit=30, dex=20, lck=60).items(): self.set(f"slf.stat.{k}", v)
         S.cmd(f"effect clear {S.player}"); S.wait_cycle(); fx = S.effects()
@@ -551,7 +647,7 @@ class RealMotion(Base):
         S.bot.sprint(True); S.bot.walk(6); S.bot.sprint(False); S.wait_cycle(); S.wait_cycle()
         gained = S.score("slf.raw.move") - before
         self.assertTrue(500 <= gained <= 700, f"sprinted 6 blocks, game counted {gained} cm")
-        self.assertEqual(S.score("slf.sp"), gained)
+        self.assertTrue(gained < S.score("slf.sp") <= 3 * gained, S.score("slf.sp"))        # three times as much for the seconds that end in a sprint
 
     def test_walking_is_not_sprinting(self):
         self.focus(2); before = S.score("slf.raw.move") or 0
@@ -559,10 +655,12 @@ class RealMotion(Base):
         self.assertEqual((S.score("slf.raw.move") or 0) - before, 0); self.assertEqual(S.score("slf.sp"), 0)
 
     def test_jumps_feed_evade_focus(self):
-        self.focus(3); before = S.score("slf.raw.evade") or 0
-        for _ in range(4): S.bot.jump()
-        S.wait_cycle(); S.wait_cycle()
-        self.assertEqual(S.score("slf.raw.evade") - before, 4); self.assertEqual(S.score("slf.sp"), 4)
+        def jumps():
+            self.focus(3); before = S.score("slf.raw.evade") or 0
+            for _ in range(4): S.bot.jump()
+            S.wait_cycle(); S.wait_cycle(); self.assertEqual(S.score("slf.raw.evade") - before, 4); return S.score("slf.sp")
+        self.assertLessEqual(jumps(), 2)                                    # nothing there to evade
+        S.as_player('summon minecraft:husk ~3 ~ ~ {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:["slf.test"]}'); self.assertEqual(jumps(), 12)      # close to a monster: three times as much
 
     def test_ideal_motion_triples_progress(self):
         ask = f"execute as {S.player} if predicate slf:ideal_motion"

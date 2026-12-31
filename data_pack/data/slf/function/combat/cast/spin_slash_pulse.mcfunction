@@ -11,5 +11,5 @@ execute store result storage slf:combat hit.dmg int 1 run scoreboard players get
 particle minecraft:sweep_attack ~ ~1.0 ~ 1.8 0.15 1.8 0 6 force
 particle minecraft:dust{color:[0.4,0.88,1.0],scale:1.2} ~ ~1.0 ~ 2.0 0.25 2.0 0 28 force
 tag @s add slf.cast_me
-execute as @e[type=!#slf:not_struck,tag=!slf.cast_me,tag=!slf.npc,distance=..3.8] at @s run function slf:combat/cast/spin_slash_hit
+execute as @e[type=!minecraft:player,type=!#slf:not_struck,tag=!slf.cast_me,tag=!slf.npc,distance=..3.8] at @s run function slf:combat/cast/spin_slash_hit
 tag @s remove slf.cast_me

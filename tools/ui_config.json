@@ -61,6 +61,7 @@
       "fist_smash": {"_about": "Blue, White and Green", "icon": "none", "color": "#A2E4F2", "parts": ["Baby Blue Smash"], "reserve": "Baby Blue Smash"},
       "fist_mana": {"_about": "A colour called without the mana for it", "icon": "none", "color": "#6FA8FF", "parts": ["Not enough mana"], "reserve": "Not enough mana"},
       "fist_bare": {"_about": "A Monk takes up a weapon", "icon": "none", "color": "#C9C1B6", "parts": ["Monks fight bare-handed"], "reserve": "Monks fight bare-handed"},
+      "skill_wait": {"_about": "A combat skill used before it has recharged", "icon": "none", "color": "#C9C1B6", "parts": ["Still recharging"], "reserve": "Still recharging"},
       "vein_pick": {"_about": "Ore vein broken without a pickaxe", "icon": "none", "color": "#C9C1B6", "parts": ["You need a pickaxe"], "reserve": "You need a pickaxe"},
       "vein_iron": {"_about": "Ore vein broken with too soft a pickaxe", "icon": "none", "color": "#C9C1B6", "parts": ["You need an iron pickaxe"], "reserve": "You need an iron pickaxe"},
       "marsh_quake": {

@@ -23,11 +23,11 @@ UP = 4                                             # a band's picture starts thi
 STATS = {                                          # key: (short, name, what it does), in the order of the /trigger codes
     "hp": ("HP", "Health", "+1/2 heart of max health per 2 points (up to +20 hearts)"),
     "mp": ("MP", "Mana", "Mana pool of 20 + 2 per point; regenerates 1 + MP/10 per second"),
-    "str": ("STR", "Strength", "+0.3 attack damage per point (up to +6)"),
-    "dex": ("DEX", "Dexterity", "Attack speed +0.4 at 5, +0.8 at 10, +1.2 at 20"),
-    "vit": ("VIT", "Vitality", "A shield of 4/8/12/16 health at 5/10/20/30, back 6 s after the last hit"),
+    "str": ("STR", "Strength", "+0.3 attack damage per point (up to +6); pushes harder at 10 and 20"),
+    "dex": ("DEX", "Dexterity", "Attack speed +0.4 at 5, +0.8 at 10, +1.2 at 20; wider sweeps at 10 and 20"),
+    "vit": ("VIT", "Vitality", "+2/4/6 armour at 5/15/30, harder to push; -20% damage at 15; no poison or weakness at 30"),
     "agi": ("AGI", "Agility", "Speed I at 5, II at 10, III at 20"),
-    "tec": ("TEC", "Technique", "-1% skill threshold per point (up to -50%)"),
+    "tec": ("TEC", "Technique", "-1% skill threshold and recharge time per point (up to -50%); more reach at 15 and 30"),
     "lck": ("LUC", "Luck", "Luck 1/2/3/4 at 10/20/40/60; a LUC% chance to clench at 1 heart or less (always at 50+)"),
     "stm": ("STM", "Stamina", "+5 stamina a point, for sprinting and dashing; Haste I at 10"),
 }

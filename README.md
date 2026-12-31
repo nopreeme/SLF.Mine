@@ -195,13 +195,46 @@ Skills are **earned through play**. Each has a **focus stat** and a **threshold*
 | DEF | Damage taken | Unbreakable, Flash Counter, Ignition |
 
 - **Your class matters:** a skill that fits your class lineage has a much lower threshold
-- **Ideal Motion:** while sprinting in the air, SP builds **3×** as fast
+- **Ideal Motion:** SP builds **3×** as fast when you do it well: sprinting for MOVE, jumping close to a monster for EVADE, bracing or countering for DEF
+- **On the side:** what you do counts a little for the kinds of skills you are not focusing. The next skill of that kind starts with it, at most 80% done
 - **TEC** lowers every threshold by 1% per point, up to 50%
 - **Every skill does something once learned:** a permanent bonus that stacks with stats and gear. The full list is in
   [SKILL_EFFECTS.md](SKILL_EFFECTS.md)
 - **Big Tantrum** (大癇癪) draws nearby monsters to you — use it with care in a party
 - Skills come from the series. Names follow the anime: the katakana reading when there is one (Retaliate,
   Moment Sight), otherwise the Japanese romanized (Tsujigiri, Hikkyō Un'yō)
+
+### Combat skills
+
+Some skills are also moves you use in a fight. **Combat Skills** in the status window's Quick Actions shows the ones you have: use one with a click, or
+put it into one of four **slots**. **Sneak twice quickly** with a weapon in your hand to use slot 1. `/trigger slf.skill set 21` to `24` uses
+slots 1 to 4, which can go on a key with a macro mod.
+
+| Skill | What it does | Costs | Recharges in |
+|---|---|---|---|
+| Power Slash | One heavy blow in front of you | 10 stamina | 12 s |
+| Spin Slash | Two blows all around you | 12 stamina | 10 s |
+| Hekaton Slash | Three quick blows, stronger with a weapon in each hand | 16 stamina | 12 s |
+| Shakudanzan | A cutting wave, 10 blocks far | 14 mana | 12 s |
+| Fatal Sting | Lunge up to 3 blocks at an enemy and stab | 14 stamina | 12 s |
+| Dual Impact | A left and a heavy right | 10 stamina | 9 s |
+| Slide Step | Slide 3 blocks the way you look (4 from AGI 25), and nothing hurts you for a moment | 15 stamina | 7 s |
+| Flash Counter | For a moment, whoever hits you is struck back | 12 stamina | 12 s |
+| Unbreakable | Brace for 3 seconds: 40% less damage | 20 stamina | 30 s |
+| Skywalker | A second jump in the air | 15 stamina | 14 s |
+| Vorpal Blitz | Lunge and cut twice (Mercenaries) | 18 stamina | 14 s |
+| Aegis Bastion | 5 seconds of guard, and a shock wave (Knights) | 18 stamina | 22 s |
+
+- **Every skill recharges by itself**, so one can follow the other. TEC shortens it by 1% per point, up to 50%. Used too early it costs nothing.
+- **Combos**, within 4 seconds: Power Slash then Spin Slash, Slide Step then Fatal Sting, Flash Counter then Hekaton Slash or Shakudanzan hit harder.
+- **They get better with use**, up to level V. Power Slash at level V evolves into Heavy, Swift or Fatal Slash.
+- Skills and the off hand don't hurt players or townspeople.
+
+### A weapon in each hand
+
+Put a second weapon in your off hand (F) and **right-click to strike with it**. Left and right in turn build a rhythm: each blow of the off hand gets
+harder, and from the third on it ends in a cross cut. Shields work as ever. Swords that need both hands (Dullahan Decapitator, Flame Decapitator,
+Antinomy) don't fit in the off hand, and Monks fight bare-handed.
 
 ### Spirit Fist
 
@@ -271,11 +304,11 @@ them and **Reset** forgets the plan. Point at a stat to see what it does. Effect
 |---|---|
 | HP | +½ heart of max health per 2 points (up to +20 hearts) |
 | MP | Mana pool of 20 + 2 per point; regenerates 1 + MP/10 per second |
-| STR | +0.3 attack damage per point (up to +6) |
-| DEX | Attack speed +0.4 at 5, +0.8 at 10, +1.2 at 20 |
+| STR | +0.3 attack damage per point (up to +6); pushes monsters back harder at 10 and 20 |
+| DEX | Attack speed +0.4 at 5, +0.8 at 10, +1.2 at 20; wider sweeps at 10 and 20 |
 | AGI | Speed I at 5, II at 10, III at 20 |
-| TEC | −1% skill threshold per point (up to −50%) |
-| VIT | A shield of 4 / 8 / 12 / 16 health at 5 / 10 / 20 / 30, back 6 seconds after the last hit |
+| TEC | −1% skill threshold and recharge time per point (up to −50%); a longer reach at 15 and 30 |
+| VIT | +2 / 4 / 6 armour at 5 / 15 / 30, and harder to push; 20% less damage from 15; no poison or weakness at 30. With Phalanx or Guardian Heart also a shield, back 6 seconds after the last hit |
 | STM | +5 stamina per point (100 to begin with); Haste I at 10 |
 | LUC | Luck 1/2/3/4 at 10/20/40/60. At 1 heart or less, a LUC% chance to hold on (heal and resist); at 50+ this always happens — **clench** (食いしばり). Once every 100 seconds |
 
@@ -910,7 +943,7 @@ the pack has its own biomes: choose "I Know What I'm Doing!".
 | Class | One button per class: resets you, then grants the whole lineage at the level it needs |
 | Level | Set your level, jump to 99 (99 Extend), +1,000 EXP, record a boss kill |
 | Stats | +10 points, every stat to 20 or 0, fill mana |
-| Skills | Learn every skill, finish the one you are focusing, +1 Knight Trial |
+| Skills | Learn every skill, try out the combat skills with two daggers (`/function slf:test/combat`), finish the one you are focusing, +1 Knight Trial |
 | World | Karma 100 or 0, place or remove the altar, an Altar Compass, build the showcase or the full test world |
 | Mobs | Spawn each monster; remove SLF mobs nearby |
 | Bosses | Spawn each area boss and Colossus; set midnight or morning |
@@ -962,6 +995,9 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_palace.py` | The palace on the giant tree (`slf:build/palace`): its structure files, the roof model and Rabituza's biome; its textures are drawn by `tools/palace_art.py` |
 | `tools/gen_ore.py` | The ore veins: how they look, what they drop and how they grow back (`slf:ore/*`); drawings in `tools/ore_art.py` |
 | `tools/gen_spirit_fist.py` | Spirit Fist: the colours, their numbers, flames and window, and Monks without weapons (`slf:fist/*`) |
+| `tools/gen_combat_skills.py` | The combat skills: numbers, effects, combos and their window (`slf:combat/*`) |
+| `tools/gen_dual_wield.py` | A weapon in the off hand (`slf:dual/*`) |
+| `tools/gen_focus_and_stats.py` | What the stats do (`slf:stats/apply`) and how fast skills are learned (`slf:skills/sp_tick`, `slf:focus_plus/*`) |
 | `tools/gen_shop.py` | The shops: their windows, prices and buying, from `tools/shops.json` (`slf:shop/*`) |
 | `tools/gen_dialogs.py` | The talk box: everything NPCs say and offer, from `tools/dialogs.json`, with portraits (`slf:dialog/*`, `slf:talk/*`) |
 | `tools/gen_guide.py` | The marks over quest givers and the compass (`slf:guide/*`). A new quest needs a line in its `NPCS` and `TARGETS`. Run it after `gen_ui.py` |

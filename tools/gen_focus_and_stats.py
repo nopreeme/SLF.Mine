@@ -88,15 +88,8 @@ def generate() -> None:
         {
             "condition": "minecraft:any_of",
             "terms": [
-                {
-                    "condition": "minecraft:entity_properties",
-                    "entity": "this",
-                    "predicate": {
-                        "minecraft:effects": {
-                            "minecraft:resistance": {},
-                        }
-                    },
-                },
+                # not "has Resistance": 15 VIT or Iron Skin give that for good
+                {"condition": "minecraft:entity_scores", "entity": "this", "scores": {"slf.brace": {"min": 1}}},
                 {
                     "condition": "minecraft:entity_scores",
                     "entity": "this",
@@ -142,12 +135,17 @@ def generate() -> None:
                 "execute if score @s slf.focus_stat matches 3 run scoreboard players operation #pool slf.tmp = @s slf.psp.3",
                 "execute if score @s slf.focus_stat matches 4 run scoreboard players operation #pool slf.tmp = @s slf.psp.4",
                 "execute if score #pool slf.tmp > #cap slf.tmp run scoreboard players operation #pool slf.tmp = #cap slf.tmp",
-                "execute if score #pool slf.tmp > @s slf.sp run scoreboard players operation @s slf.sp = #pool slf.tmp",
-                'execute if score #pool slf.tmp matches 1.. run tellraw @s ["",{"text":"[Focus] ","color":"gold"},{"text":"Passive experience seeded ","color":"gray"},{"score":{"name":"#pool","objective":"slf.tmp"},"color":"aqua"},{"text":" SP (capped at 80%).","color":"gray"}]',
+                "execute unless score #pool slf.tmp > @s slf.sp run return 0",
+                "scoreboard players operation @s slf.sp = #pool slf.tmp",
+                "# what is used is gone: it counts for one skill, not for every skill of its kind",
+                *(f"execute if score @s slf.focus_stat matches {i} run scoreboard players operation @s slf.psp.{i} -= #pool slf.tmp" for i in range(1, 5)),
+                'tellraw @s ["",{"text":"[Focus] ","color":"gold"},{"text":"What you picked up on the side gives you a start of ","color":"gray"},{"score":{"name":"#pool","objective":"slf.tmp"},"color":"aqua"},{"text":" SP.","color":"gray"}]',
             ]
         )
         + "\n",
     )
+
+    write(DP / "function" / "stats" / "shield_gone.mcfunction", "\n".join((HEAD, "effect clear @s minecraft:absorption", "scoreboard players set @s slf.shield 0")) + "\n")
 
     # 3. Upgraded stats/apply.mcfunction (VIT natural durability, DEX precision, TEC reach, STR knockback)
     write(
@@ -167,6 +165,7 @@ def generate() -> None:
                 "",
                 "# STM -> 5 more stamina a point (stamina/second). 10+ also gives Haste I",
                 "execute as @a if score @s slf.stat.stm matches 10.. run effect give @s minecraft:haste 3 0 true",
+                "execute as @a run function slf:stats/calm",
                 "execute as @a[gamemode=!creative,gamemode=!spectator] run function slf:stamina/second",
                 "",
                 "# VIT -> Natural Physical Durability (natural armor, toughness, knockback resistance, Resistance I, status resilience)",
@@ -187,6 +186,8 @@ def generate() -> None:
                 "execute as @a if score @s slf.stat.vit matches 30.. run effect clear @s minecraft:weakness",
                 "execute as @a[tag=slf.skill.guardian_heart] run function slf:stats/shield",
                 "execute as @a[tag=slf.skill.phalanx,tag=!slf.skill.guardian_heart] run function slf:stats/shield",
+                "# a shield from before, when VIT gave it to everybody",
+                "execute as @a[tag=!slf.skill.phalanx,tag=!slf.skill.guardian_heart,scores={slf.shield=1..}] run function slf:stats/shield_gone",
                 "",
                 "# STR -> +0.3 attack damage a point + knockback power at 10+ / 20+",
                 "execute as @a unless score @s slf.str_was = @s slf.stat.str run function slf:stats/apply_str",
@@ -229,6 +230,7 @@ def generate() -> None:
                 "",
                 "# Seed passive experience when switching to a newly focused skill (capped at 80% of threshold)",
                 "execute as @a if score @s slf.focus matches 1.. unless score @s slf.focus = @s slf.focus_was run function slf:focus_plus/seed_passive",
+                "scoreboard players set @a[scores={slf.focus=..0}] slf.focus_was 0",
                 "",
                 "# Step 1: compute raw deltas (delta = raw - prev)",
                 "scoreboard players operation @a slf.dmg_delta = @a slf.raw.dmg",

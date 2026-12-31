@@ -2,7 +2,20 @@
 execute as @a[scores={slf.skill=1..}] at @s run function slf:combat/dispatch
 scoreboard players enable @a slf.skill
 scoreboard players remove @a[scores={slf.skill_cd=1..}] slf.skill_cd 1
+scoreboard players remove @a[scores={slf.cd.1=1..}] slf.cd.1 1
+scoreboard players remove @a[scores={slf.cd.2=1..}] slf.cd.2 1
+scoreboard players remove @a[scores={slf.cd.3=1..}] slf.cd.3 1
+scoreboard players remove @a[scores={slf.cd.4=1..}] slf.cd.4 1
+scoreboard players remove @a[scores={slf.cd.5=1..}] slf.cd.5 1
+scoreboard players remove @a[scores={slf.cd.6=1..}] slf.cd.6 1
+scoreboard players remove @a[scores={slf.cd.7=1..}] slf.cd.7 1
+scoreboard players remove @a[scores={slf.cd.8=1..}] slf.cd.8 1
+scoreboard players remove @a[scores={slf.cd.9=1..}] slf.cd.9 1
+scoreboard players remove @a[scores={slf.cd.10=1..}] slf.cd.10 1
+scoreboard players remove @a[scores={slf.cd.11=1..}] slf.cd.11 1
+scoreboard players remove @a[scores={slf.cd.12=1..}] slf.cd.12 1
 scoreboard players remove @a[scores={slf.counter_win=1..}] slf.counter_win 1
+scoreboard players remove @a[scores={slf.brace=1..}] slf.brace 1
 scoreboard players remove @a[scores={slf.chain_win=1..}] slf.chain_win 1
 scoreboard players set @a[scores={slf.chain_win=0,slf.chain_last=1..}] slf.chain_last 0
 execute as @a[scores={slf.cast_follow=1..}] at @s run function slf:combat/follow_tick

@@ -11,6 +11,7 @@ execute as @a if score @s slf.stat.agi matches 20.. run effect give @s minecraft
 
 # STM -> 5 more stamina a point (stamina/second). 10+ also gives Haste I
 execute as @a if score @s slf.stat.stm matches 10.. run effect give @s minecraft:haste 3 0 true
+execute as @a run function slf:stats/calm
 execute as @a[gamemode=!creative,gamemode=!spectator] run function slf:stamina/second
 
 # VIT -> Natural Physical Durability (natural armor, toughness, knockback resistance, Resistance I, status resilience)
@@ -31,6 +32,8 @@ execute as @a if score @s slf.stat.vit matches 30.. run effect clear @s minecraf
 execute as @a if score @s slf.stat.vit matches 30.. run effect clear @s minecraft:weakness
 execute as @a[tag=slf.skill.guardian_heart] run function slf:stats/shield
 execute as @a[tag=slf.skill.phalanx,tag=!slf.skill.guardian_heart] run function slf:stats/shield
+# a shield from before, when VIT gave it to everybody
+execute as @a[tag=!slf.skill.phalanx,tag=!slf.skill.guardian_heart,scores={slf.shield=1..}] run function slf:stats/shield_gone
 
 # STR -> +0.3 attack damage a point + knockback power at 10+ / 20+
 execute as @a unless score @s slf.str_was = @s slf.stat.str run function slf:stats/apply_str

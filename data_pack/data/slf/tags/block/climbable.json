@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#slf:solid_ground",
+    "#minecraft:dirt",
+    "minecraft:grass_block",
+    "minecraft:podzol",
+    "minecraft:mud",
+    "minecraft:sand",
+    "minecraft:dirt_path",
+    "minecraft:farmland"
+  ]
+}

@@ -175,6 +175,7 @@ def main():
                               run("[Stats to 0]", "dark_gray", "/function slf:test/stats_0", "Sets every stat to 0"),
                               run("[Fill mana]", "blue", "/function slf:test/mana", "Fills your mana pool")]))
     menu.append(row("Skills", [run("[Learn all skills]", "aqua", "/function slf:test/all_skills", "Every skill tag the pack knows"),
+                               run("[Combat skills]", "gold", "/function slf:test/combat", "Every combat skill, two Marsh Daggers, stats at 20, and the window"),
                                run("[Finish focus]", "aqua", "/function slf:test/finish_focus", "Completes the skill you are focusing on"),
                                run("[+1 Knight trial]", "gold", "/function slf:class/knight_trial_complete", "As a Knight: three trials unlock Holy/Dark")]))
     menu.append(row("World", [run("[Karma 100]", "dark_red", "/function slf:test/karma", "Karma 100: a Bounty Hunter comes for you"),
@@ -260,6 +261,10 @@ def main():
         skills |= set(re.findall(r"tag @s add slf\.skill\.([a-z_]+)", open(f, encoding="utf-8").read()))
     write("test/all_skills.mcfunction", [GENERATED] + [f"tag @s add slf.skill.{s}" for s in sorted(skills)] +
           ["tellraw @s " + J(["", T("[SLF Test] ", "gold"), T(f"Learned all {len(skills)} skills.", "yellow")])])
+    import gen_combat_skills
+    write("test/combat.mcfunction", [GENERATED, "# Everything for trying out the combat skills and a weapon in each hand"] + sorted({f"tag @s add {s[3]}" for s in gen_combat_skills.SKILLS}) +
+          ["function slf:test/stats_20", "scoreboard players set @s slf.stm 200", "function slf:give/marsh_dagger", "function slf:give/marsh_dagger", "tellraw @s " + J(["", T("[SLF Test] ", "gold"),
+           T("Put one dagger in each hand (F swaps). Right-click strikes with the off hand. Sneak twice quickly for the skill in slot 1.", "yellow")]), "function slf:combat/menu"])
     write("test/finish_focus.mcfunction", [GENERATED, "execute unless score @s slf.focus matches 1.. run return run tellraw @s " + J(["", T("[SLF Test] ", "gold"), T("You are not focusing a skill. Pick one in the skill menu first.", "red")]),
           "scoreboard players operation @s slf.sp = @s slf.threshold", "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T("Focus complete: the skill is learned within a second.", "yellow")])])
     write("test/mob/vorpal_bunny.mcfunction", [GENERATED, "execute positioned ^ ^ ^3 run function slf:mob/vorpal_bunny/spawn",

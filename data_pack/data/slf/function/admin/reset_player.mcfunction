@@ -50,6 +50,7 @@ tag @s remove slf.alignment_offered
 
 # Skill tags
 function slf:fist/forget
+function slf:combat/forget
 tag @s remove slf.skill.spirit_fist
 tag @s remove slf.skill.dark_overstrike
 tag @s remove slf.skill.daybreak

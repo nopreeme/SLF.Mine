@@ -1,0 +1,16 @@
+{
+  "values": [
+    "#minecraft:air",
+    "#minecraft:small_flowers",
+    "#minecraft:saplings",
+    "minecraft:short_grass",
+    "minecraft:tall_grass",
+    "minecraft:fern",
+    "minecraft:large_fern",
+    "minecraft:bush",
+    "minecraft:leaf_litter",
+    "minecraft:dead_bush",
+    "minecraft:vine",
+    "minecraft:snow"
+  ]
+}

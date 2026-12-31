@@ -2,7 +2,8 @@
   {
     "function": "minecraft:set_components",
     "components": {
-      "!minecraft:consumable": {}
+      "!minecraft:consumable": {},
+      "!minecraft:use_effects": {}
     }
   },
   {

@@ -8,5 +8,4 @@ execute if score #slot slf.tmp matches 1 run scoreboard players operation @s slf
 execute if score #slot slf.tmp matches 2 run scoreboard players operation @s slf.slot2 = #sid slf.tmp
 execute if score #slot slf.tmp matches 3 run scoreboard players operation @s slf.slot3 = #sid slf.tmp
 execute if score #slot slf.tmp matches 4 run scoreboard players operation @s slf.slot4 = #sid slf.tmp
-tellraw @s ["",{"text":"[SLF] ","color":"gold"},{"text":"Updated Active Skill Loadout Slot ","color":"gray"},{"score":{"name":"#slot","objective":"slf.tmp"},"color":"yellow"},{"text":".","color":"gray"}]
 function slf:combat/menu

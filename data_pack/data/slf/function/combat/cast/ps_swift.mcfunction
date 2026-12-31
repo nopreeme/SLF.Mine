@@ -2,5 +2,5 @@
 swing @s offhand
 scoreboard players set #m slf.tmp 65
 scoreboard players set #d slf.tmp 100
-scoreboard players operation @s slf.skill_cd *= #m slf.tmp
-scoreboard players operation @s slf.skill_cd /= #d slf.tmp
+scoreboard players operation @s slf.cd.1 *= #m slf.tmp
+scoreboard players operation @s slf.cd.1 /= #d slf.tmp

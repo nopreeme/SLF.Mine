@@ -2,6 +2,7 @@
 # Triggered on right-click while wielding a weapon in the offhand
 advancement revoke @s only slf:dual/offhand_use
 execute if score @s slf.dual_cd matches 1.. run return 0
+execute if entity @s[tag=slf.was_monk] run return run function slf:ui/notice/fist_bare
 # Cooldown: 10 ticks base, 7 ticks with Hekaton Slash (Dual Wielding) skill
 scoreboard players set @s slf.dual_cd 10
 execute if entity @s[tag=slf.skill.hekaton_slash] run scoreboard players set @s slf.dual_cd 7

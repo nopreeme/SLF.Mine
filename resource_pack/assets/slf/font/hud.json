@@ -178,7 +178,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_vein_pick.png",
+      "file": "slf:font/hud/pill_notice_skill_wait.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -187,7 +187,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_vein_iron.png",
+      "file": "slf:font/hud/pill_notice_vein_pick.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -196,7 +196,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_marsh_quake.png",
+      "file": "slf:font/hud/pill_notice_vein_iron.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -205,7 +205,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_marsh_stuck.png",
+      "file": "slf:font/hud/pill_notice_marsh_quake.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -214,7 +214,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_ducked.png",
+      "file": "slf:font/hud/pill_notice_marsh_stuck.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -223,7 +223,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_stinger_off.png",
+      "file": "slf:font/hud/pill_notice_ducked.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -232,7 +232,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_moonlight.png",
+      "file": "slf:font/hud/pill_notice_stinger_off.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -241,7 +241,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_needs_holy.png",
+      "file": "slf:font/hud/pill_notice_moonlight.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -250,7 +250,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_cursed.png",
+      "file": "slf:font/hud/pill_notice_needs_holy.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -259,7 +259,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_blessed.png",
+      "file": "slf:font/hud/pill_notice_cursed.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -268,7 +268,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_holy_over.png",
+      "file": "slf:font/hud/pill_notice_blessed.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -277,7 +277,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_bones.png",
+      "file": "slf:font/hud/pill_notice_holy_over.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -286,7 +286,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_horn_stuck.png",
+      "file": "slf:font/hud/pill_notice_bones.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -295,7 +295,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_war_cry.png",
+      "file": "slf:font/hud/pill_notice_horn_stuck.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -304,11 +304,20 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_camp_beaten.png",
+      "file": "slf:font/hud/pill_notice_war_cry.png",
       "height": 13,
       "ascent": 10,
       "chars": [
         "\ue124"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_camp_beaten.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue125"
       ]
     },
     {

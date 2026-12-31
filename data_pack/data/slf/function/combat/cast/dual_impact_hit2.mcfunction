@@ -12,5 +12,5 @@ function slf:combat/scale_by_level
 execute store result storage slf:combat hit.dmg int 1 run scoreboard players get #dmg slf.tmp
 execute anchored eyes positioned ^0.3 ^-0.1 ^2.0 run particle minecraft:explosion ~ ~ ~ 0 0 0 0 1 force
 tag @s add slf.cast_me
-execute anchored eyes positioned ^ ^-0.9 ^2.2 as @e[type=!#slf:not_struck,tag=!slf.cast_me,tag=!slf.npc,distance=..2.6,sort=nearest,limit=1] at @s run function slf:combat/cast/dual_impact_hit
+execute anchored eyes positioned ^ ^-0.9 ^2.2 as @e[type=!minecraft:player,type=!#slf:not_struck,tag=!slf.cast_me,tag=!slf.npc,distance=..2.6,sort=nearest,limit=1] at @s run function slf:combat/cast/dual_impact_hit
 tag @s remove slf.cast_me
