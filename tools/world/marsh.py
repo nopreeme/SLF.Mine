@@ -9,11 +9,12 @@ from . import land as L, trees as T, wilds
 from .canvas import Frame
 from .land import noise
 
-ARENA, FLOOR, LONG = (-2290, 246), 40, (64, 26)                 # the Mud Digger's canyon: its middle, the value of canyon() at the foot of its cliffs, and half its length and width
-DIG = (-1596, 330)                                             # Tomic's dig site, in the eastern reach
-CAMP = (-1462, 268)                                            # the Redcaps' camp in the reeds, at Secondil's western edge
-POOLS = [(-1748, 420), (-1890, 96), (-2104, 520)]              # deep pools, purple with algae
-STONE = (("dripstone_block", 50), ("tuff", 18), ("andesite", 14), ("stone", 10), ("packed_mud", 8))
+ARENA, FLOOR, LONG = (-600, 232), 40, (64, 26)                 # the Mud Digger's canyon: its middle, the value of canyon() at the foot of its cliffs, and half its length and width
+DIG = (-430, 292)                                             # Tomic's dig site, in the eastern reach, south of Secondil
+CAMP = (-436, 206)                                            # the Redcaps' camp in the reeds, below Secondil's walls
+POOLS = [(-492, 304), (-556, -150), (-654, 122)]              # deep pools, purple with algae
+STONE = (("white_terracotta", 38), ("dripstone_block", 28), ("packed_mud", 14), ("tuff", 12), ("granite", 8))          # warm pale rock with brown shadows, as in the anime
+DARK = (("dripstone_block", 40), ("tuff", 24), ("andesite", 14), ("stone", 10), ("packed_mud", 12))
 PLACES = [(*ARENA, 86), (*DIG, 36), (*CAMP, 24), *((x, z, 24) for x, z in POOLS)]
 
 
@@ -23,7 +24,7 @@ def off(x, z): return min(math.hypot(x - a, z - b) - r for a, b, r in PLACES)
 def horns(land):
     """Every horn of the marsh: (x, z, how wide, how high, which way it curves). The same list for every piece of the map."""
     if "horns" in land.cache: return land.cache["horns"]
-    x0, z0, x1, z1 = -2480, -512, -1040, 1040; q = 36; g = [(i, k) for i in range(x0 // q, x1 // q) for k in range(z0 // q, z1 // q)]; u = lambda s: np.array([float(L.rnd(i, k, s)[()] if np.ndim(L.rnd(i, k, s)) == 0 else np.ravel(L.rnd(i, k, s))[0]) for i, k in g])
+    x0, z0, x1, z1 = -756, -144, -252, 396; q = 36; g = [(i, k) for i in range(x0 // q, x1 // q) for k in range(z0 // q, z1 // q)]; u = lambda s: np.array([float(L.rnd(i, k, s)[()] if np.ndim(L.rnd(i, k, s)) == 0 else np.ravel(L.rnd(i, k, s))[0]) for i, k in g])
     X = np.array([i * q for i, _ in g]) + (u(201) * q).astype(int); Z = np.array([k * q for _, k in g]) + (u(202) * q).astype(int); F = land.fields(X[None], Z[None]); f = {k: F[k][0] for k in ("wet", "road", "river", "lake", "bank", "mountain")}; a, b, c = u(203), u(204), u(205); out = []
     for n in range(len(g)):
         x, z = int(X[n]), int(Z[n]); bank = f["bank"][n]
@@ -35,20 +36,21 @@ def horns(land):
     land.cache["horns"] = out; return out
 
 
-def horn(p, x, z, w, tall, turn):
+def horn(p, x, z, w, tall, turn, base=L.WATER - 2, rock=None):
     """One horn: a broad foot, narrowing in a bow to a point that hangs over."""
     c = p.c; reach = int(w * 2.6) + 3; X0, X1, Z0, Z1 = max(x - reach, c.x0), min(x + reach, c.x1), max(z - reach, c.z0), min(z + reach, c.z1)
     if X0 >= X1 or Z0 >= Z1: return
-    gz, gx = np.mgrid[Z0:Z1, X0:X1]; cs, sn = math.cos(turn), math.sin(turn); u = (gx - x) * cs + (gz - z) * sn; v = -(gx - x) * sn + (gz - z) * cs; rib = noise(u, v, max(2.5, w * 0.34), 210, 2); base = L.WATER - 2; top = int(tall)
+    gz, gx = np.mgrid[Z0:Z1, X0:X1]; cs, sn = math.cos(turn), math.sin(turn); u = (gx - x) * cs + (gz - z) * sn; v = -(gx - x) * sn + (gz - z) * cs; rib = noise(u, v, max(2.5, w * 0.34), 210, 2); top = int(tall)
     k, i = slice(Z0 - c.z0, Z1 - c.z0), slice(X0 - c.x0, X1 - c.x0); pick = noise(gx, gz, 5, 211) * 0.7
     for y in range(top + 1):
         t = y / tall; r = w * (0.22 * (1 - t) ** 5 + 0.98 * (1 - t) ** 0.95) + (0.55 if t < 0.97 else 0.3); mid = w * (1.45 * t ** 2.1 - 0.15); hit = ((u - mid) / (r * 1.15)) ** 2 + (v / (r * 0.78)) ** 2 < 1 + (0.5 * rib + 0.12 * noise(gx + 3 * y, gz - 2 * y, 6, 212)) * min(1, r / 3)
-        if hit.any(): layer = c.a[base + y - c.LOW][k, i]; layer[hit] = stone(p, gx, gz, base + y, pick)[hit]
+        if hit.any(): layer = c.a[base + y - c.LOW][k, i]; layer[hit] = (stone(p, gx, gz, base + y, pick) if not rock else np.where(rib + pick > -0.55, c.id(rock[0]), c.id(rock[1])))[hit]
 
 
 def stone(p, gx, gz, y, pick):
-    """The marsh's rock, in slanting bands."""
-    ids = np.array([p.c.id(n) for n, _ in STONE]); at = np.cumsum([w for _, w in STONE]); v = 0.5 + 0.42 * noise(gx * 0.5 + gz * 0.3, y * 1.4 + gx * 0.35, 6, 213) + 0.3 * pick * 0.6 + 0.1 * (L.rnd(gx + 31 * y, gz, 214) - 0.5); return ids[np.searchsorted(at, np.clip(v, 0, 0.999) * at[-1], side="right")]
+    """The marsh's rock, in slanting bands: pale outside, dark in the Mud Digger's canyon."""
+    v = np.clip(0.5 + 0.42 * noise(gx * 0.5 + gz * 0.3, y * 1.4 + gx * 0.35, 6, 213) + 0.3 * pick * 0.6 + 0.1 * (L.rnd(gx + 31 * y, gz, 214) - 0.5), 0, 0.999)
+    pale, dark = (np.array([p.c.id(n) for n, _ in s])[np.searchsorted(np.cumsum([w for _, w in s]), v * sum(w for _, w in s), side="right")] for s in (STONE, DARK)); return np.where(canyon(gx, gz) < FLOOR + 26, dark, pale)
 
 
 def canyon(x, z):
@@ -176,7 +178,7 @@ def redcaps(p):
     p.marks["redcaps"] = (CAMP[0], L.WATER + 2, CAMP[1] + 3, 0)
 
 
-SIGNS = [(-1424, 153, "w", ["Diremarsh", "Waste", "Stay on rock", "or planks"]), (-2196, 238, "e", ["The canyon", "MUD DIGGER", "Not alone!"]), (-2372, 268, "e", ["Thirdrema", "The road ahead", "is not open", "yet"])]
+SIGNS = [(-532, 57, "e", ["Diremarsh", "Waste", "Stay on rock", "or planks"]), (-514, 224, "e", ["The canyon", "MUD DIGGER", "Not alone!"]), (-678, 176, "s", ["Thirdrema", "Its great gate", "is just ahead"])]
 
 
 def veins(p):
@@ -190,7 +192,7 @@ def veins(p):
                 i, k = p.ix(x, z); y = int(h[k, i]); road = float(F["road"][k, i]); a = c.a[:, k, i]
                 if F["biome"][k, i] != L.MARSH or y < L.WATER + 1 or y > 82 or road < 6 or off(x, z) < -30 or a[y - c.LOW] not in rock or a[y + 1 - c.LOW:y + 4 - c.LOW].any() or np.ptp(h[k - 1:k + 2, i - 1:i + 2]) > 2: continue
                 near = min(math.hypot(x - a, z - b) for a, b in POOLS)
-                if lot < (0.75 if road < 150 else 0.55): p.veins.append(("fossil" if near < 60 or (road > 260 and kind < 0.3) else "silver" if road > 70 and kind < 0.45 else "gray", x, y, z))
+                if lot < (0.75 if road < 150 else 0.55): p.veins.append(("fossil" if near < 60 or (road > 90 and kind < 0.3) else "silver" if road > 40 and kind < 0.45 else "gray", x, y, z))
                 break
 
 

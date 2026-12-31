@@ -13,5 +13,6 @@ function slf:give/stone_sword
 function slf:give/armor_leather_full
 function slf:give/short_bow
 function slf:give/arrows
+function slf:give/bread
 tellraw @s {"text":"You have become a Thief.","color":"dark_green","bold":true}
 function slf:class/select_cleanup

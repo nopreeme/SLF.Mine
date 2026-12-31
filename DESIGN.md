@@ -28,6 +28,7 @@ themselves are not in the repo.
 - **Terrain:** on a grand scale (V9). It is made by our own generator, [`tools/world`](tools/world/README.md), not with
   WorldPainter as V9 planned.
 - Terrain details of the Rampant Forest, the Diremarsh and the west coast can follow the maps shown in the anime.
+- East of Firstia the continent is about 200 blocks longer than on the owner's map: the anime shows a river, a lake with an island, a hill and woods there.
 
 | Road | Area |
 |---|---|
@@ -79,24 +80,30 @@ What V9 asks for. Compass directions follow the map: V9's part 6.6 has Firstia n
   stalls that teach beginners the game, a town guard and walls. Its gates face the forest.
 - **The Rampant Forest** (levels 1–12): a classic beginner forest, peaceful at the edge, with thicker canopy and more
   dangerous animals further in. Wanderers start somewhere inside. No quest givers. The only way out is the **bridge** to
-  Secondil, held by the Ravenous Snake: it waits in a small clearing, a round of bare dirt, before the bridge, and nobody crosses before beating it.
+  Secondil, held by the Ravenous Snake: it waits in a small clearing, a round of bare dirt, before the bridge, and nobody crosses before beating it. As in the anime the
+  bridge points straight at Secondil's gate, over a canyon with red and brown layers, and at both its ends lies open yellow-green
+  meadow with a few trees (biome `slf:bridge_meadow`). From the cave in one of the great slanting rocks one sees two others, as in episode 1.
 - **Secondil**, the Crafted City: far more developed, wood and brick on a rising slope, cobbled main streets with stalls,
-  tall black iron street lamps. An inn (the first stop, near the bridge side), Garren's armour shop, a weapon shop with
+  tall black iron street lamps. The gates stand in three layers as in the anime: square towers far out, banner piers behind them, the framed door deepest.
+  An inn (the first stop, near the bridge side), Garren's armour shop, a weapon shop with
   a blacksmith, a bar, a florist, a western gate towards the marsh. On the hilltop in the middle a **castle**, seen from
   everywhere, closed for now. The long main street ends at the white inn on its own terrace; beside it lie the market square
-  with its pale tower and a back alley with a dead end, where the magic door to Rabituza is to be.
+  with its pale tower and a back alley with a dead end, where the magic door to Rabituza is.
   After the anime: a wall of tan brick, gates with two square towers and red-and-gold cloths, cream half-timbered and brick houses under
   orange roofs, black iron lamps, and over every shop a sign of light. The castle on top is this project's own.
+- **Rabituza**, the rabbits' kingdom, through that door only. After the anime: a round town in the forest, a straight avenue to a pale ring wall, behind it the giant tree with
+  Vysache's palace, white towers shaped like rabbits, red barrel roofs and round windows, the inn where the door comes out, the Vorpal Colosseum in its hill. Where it lies is not
+  on the owner's map; it stands far out in the southern sea. The door is open to everyone for now; in the series one is invited (a quest could give the tag `slf.rabituza_guest`).
 - **The Diremarsh Waste** (levels 14–22), as in the series: a wasteland of rock and mud. Level brown mud and murky pools between
   banks of pale rock, and horns of rock that curve up like the fins of sharks. Accents: reeds taller than a player round the
-  pools, twisted dead trees, purple algae. Low fog and a pale grey sky (biome `slf:diremarsh`). Mud slows you; rock, logs and planks
+  pools, twisted dead trees, purple algae. The rock is warm and pale. A clear blue sky (biome `slf:diremarsh`): the low fog is off for now, as the owner asked (it began at 4 blocks and was full at 150: `fog_start_distance`, `fog_end_distance`, and `sky_fog_end_distance` 120, with a grey sky `#b3b8b8` and fog `#bcc1bd`). Mud slows you; rock, logs and planks
   free you. A broken boardwalk leads through. Near Secondil the Redcaps' camp in the reeds and Tomic's dig site, three deep pools
   (they are to hum at night), in the far west the Mud Digger's canyon: long, between high folded cliffs, with a gap at each end and low rocks to stand on. Ore veins on the banks: Gray Ore
   everywhere, Silver away from the track, fossils by the deep pools and far out. Redcaps at night, also at Secondil's western edge.
-- **Thirdrema**: the capital, where Garren hopes for answers. Built on the world map after the anime: a valley between cliffs, one great gate, three tiers. The Upper Tier
-  opens at level 30, the castle and the exits to the west and south are shut for now. They follow the map: north to the Grotto and
+- **Thirdrema**: the capital, where Garren hopes for answers. Built on the world map after the street map in the anime: crooked streets between closed rows of houses, one great gate in the east, three tiers with the
+  castle on its hill in the south-west. The Upper Tier opens at level 30, the castle and the exits to the west and south are shut for now. They follow the map: north-west to the Grotto and
   Fourfolkshire, west to the Crater Lake and Fivelle, south to the Iron Ruin and Sixenveldt.
-- **Prismatic Forest Grotto**: built on the world map, from Thirdrema's north gate (open now) to a shut gate before Fourfolkshire, at half the length of the owner's map. Halls joined by winding aisles: big mushrooms, a pool,
+- **Prismatic Forest Grotto**: built on the world map, from Thirdrema's north-west gate (open now) to a shut gate before Fourfolkshire, at half the length of the owner's map. Halls joined by winding aisles: big mushrooms, a pool,
   the nests of the Empire Bees, one huge tree, webs, and the round lair of the Clown Spider last; loops and dead ends beside the way. Quad Beetles and swarms of Empire Bees live there. The Hidden Garden lies beside it.
 - **The Hidden Garden**, after the anime: one round, even field of red spider lilies, one huge old tree in the middle, pointed dark crags all round, and always night, with a moon larger than any real one.
   On nights of the full moon the glowing moss goes dark on one small patch of wall in a side hall of the Grotto; whoever looks at it closely opens the passage. From inside it always opens. Setsuna and the Reverse Grave are still to come.
@@ -111,6 +118,8 @@ What the manga's own "Strategy Forum" pages (volumes 7 and 14, sent by the owner
 - **Thirdrema** is the big city, on a mountain like a wedding cake with three tiers: the castle tier for the nobility, the upper
   tier for high-level players, the lower tier for commoners. Alert guards at the gates stop whoever looks odd. They look as in the
   anime (`npc/place/thirdrema_guard`; the generic `town_guard` in teal is for the other towns); what they say is ours.
+  Players can wear their armour (`thirdrema_guard`): a pointed helmet over a rust hood, white shoulder plates, a long rust skirt, and carry
+  their spear. Ours: the front of the boots.
 - **The Iron Ruin of the Divinity** joins Thirdrema to Sixenveldt: a ruin of the Age of Divinity, dark walls with lines like
   circuits, floating blocks of metal, more ruined the deeper you go.
 - **Tearlight Lake** is hidden there: a deep blue underground lake with light drifting over it like snow. The Livestide Lake Serpent
@@ -131,11 +140,17 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 - Names follow the official English ones: Emul, Vysache, Rabituza, Bilac. "Wethermon" stays.
 - NPCs talk in the box at the bottom of the screen; money is Mahni.
+- Worn looks: the Battlehorn Helm "4A" follows episode 17 (one long and one short horn, a curved pair at the sides, a beak between red eyes); its back is ours.
+  The Guard Issue Cloak is Halvor's teal cloak and hangs down the back. Basic Iron follows a tiny plate wearer in the street of Eleventar in the anime (not named there); the Red Hood is the
+  Redcap Goblin's own. The Guardian's Great, leather and chainmail pieces, the Beginner Leather Chestplate, the Basic Armor Piece and the Lacedaemon pieces are
+  our own design: we found no picture of them. Lacedaemon is an old Greek helmet in the Arctus Regalecus's silver, with its burning fins as the crest.
 - Models follow STYLE.md. Armour isn't made with Meshy. The owner will polish armour and icon textures by hand later.
 - Thirdrema and the Diremarsh lie west of Secondil.
-- **Map scale: 8 blocks to a unit** of `world_map.json`. The continent is about 18,000 x 11,000 blocks; Firstia to Secondil
-  is about 5 minutes on foot at base speed, to Thirdrema 10, to Fifticia a bit over an hour. Stats, armour and items make
-  it quicker. The world is for a **server**.
+- **Map scale: 2.62 blocks to a unit** of `world_map.json`: the continent is about 6,000 x 4,000 blocks, in the exact shape of
+  the owner's map. Towns keep their size. Firstia to Secondil is about 3 minutes on foot at base speed, to Thirdrema 6 (the
+  roads wind). Stats, armour and items make it quicker. The world is for a **server**.
+- **The land follows the maps shown in the anime** wherever they show it (forest, mountains, lake, river with its three islets,
+  bridge), laid on the owner's towns. Compare with them before changing it.
 - Firstia has much simpler walls than a castle: a tall wooden palisade; the gates are two huge roped logs with an EXIT board, as in the anime.
 - Firstia looks as in the anime's two pictures of it: grey boards, green-grey shingles, sandy streets, a wooded ridge to the west. Boards Lane is that very street.
 - **Rabituza's quests** (Emul, Vysache, Bilac) follow who they are in the series: Emul's magic book and carrots, Vysache's
@@ -147,6 +162,11 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 - **The status window** looks like Sunraku's: name and level on top, the job, Mahni over a line, stats in two columns, page names
   down the left side, and gold arrows beside every number while there are points to spend. EXP and skill focus are ours.
 - **English only**: no kanji or kana in anything players see.
+- **Level, EXP, points and Mahni (or focus) are in a row under the compass** at the top of the screen (the owner's wish: beside the hotbar they looked bad, and above it the chat covered them).
+  HP, MP and stamina stay above the hotbar.
+- **Firstia's shop** is the alchemist's, at her house on the west road: health potions and a Wood Shield, for the Mahni of the first quests. She never
+  sells antidotes, and no shop's stock hangs on what one player has done for the town: everybody shares it.
+- **The Iron Pickaxe** pays Basic Iron Leggings, not V9's chestplate (the owner's decision).
 - **Garren's shop** opens to his customers only (after the beef delivery, or as a Fellow Survivor). He sells plain iron
   armour, about 10 Mahni for each ingot in it, and repairs what you wear for 1 Mahni per 10 points of wear. "Trusted of
   Garren" takes 10% off both. Armour from the series can join his stock later.
@@ -226,6 +246,26 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
   attack from ambush, in swarms, with charges, claws and sting; they drop Carapace, Pincer, Leg and Claw, and more rarely the Stinger. Ours: the numbers, how they look hidden, and that
   the sting gets stuck in the ground. Until the map has the cliff they live on the ice spikes (`tags/worldgen/biome/crystal_mobs`); a biome called `slf:crystal_nest_cliff` gets them by
   itself. Gilta Brille, which is made from these pieces, waits for the owner's reference library.
+- **Goblin camps** (`mob/camp`) and the **Goblin Chief** are ours; the series has goblins, but no chief. They give the Rampant Forest a fight to choose besides the snake.
+  The map marks the places (`LAIRS` in `tools/world/wilds.py`).
+- **Pace of levels.** EXP counts once: the owner turned down a multiplier and wants the early game itself balanced. So the curve was fitted to what the road pays (level 10 at the snake, 18 at the
+  Mud Digger, 20 in Thirdrema), instead of the 12,850 EXP it once took to level 10. A level can be felt in monsters (Goblin: 10 + 4 health a level), and they are stronger the farther they are from
+  a town (`mob/by_distance`). Measured with a test player who stands still and never dodges: he beats single monsters of about his level with some health left, and gets the snake (level 10) and the
+  Mud Digger (level 18) below half before he falls. Whoever moves out of the rings should win. Bosses grow with the number of players near them. `tests/test_balance.py` keeps the numbers together.
+- **Stamina instead of hunger** (the owner's idea): nobody gets hungry, stamina is for sprinting and dashing and comes back, food is a boost. Underneath, the food level is held at a value where the
+  game neither heals nor starves. STR and VIT no longer use potion effects, so every point counts.
+- **No antidotes before Secondil** (the owner's decision). Lysa has the first ones; until then the snake's poison has to be avoided, or slept off at an inn. So the farmer's Fresh Milk Bundle is a
+  meal and doesn't take effects away, and nobody in Firstia offers a cure.
+- **Inns** are for quick recovery in any town (the owner's wish).
+- **Marks and compass:** gold main story, blue side quests, purple unique quests, grey not done yet. A mark is a particle that only one player gets, so everybody on a server sees their own. The compass is
+  that player's own boss bar.
+- **The white room:** newcomers choose origin and class in an all-white place before they see the world (the owner's wish).
+- **One-edged blades** bend away from their sharp side: the tip lies towards the back. In a spec +x is sharp, so the tip belongs at a smaller x. The anime's own drawing wins where there is one.
+- **Only our own monsters** (the owner's decision): zombies, skeletons, creepers and the rest of the game's monsters aren't from Shangri-La Frontier. In the alpha world they turn into ours or go
+  (`slf:admin/own_monsters`, `mob/own/seen`). The number is per stretch of land and not per server, and dense on purpose: the forest is huge. A monster's attack is what its level says; what it
+  holds is invisible and adds nothing.
+- **The Almiraj** is a common monster of the Rampant Forest: web novel chapters 5 to 7 name it ("a rabbit that has grown a horn") and its meat, nothing else, and the series
+  never drew it. Its look follows the legend it is named for (al-mi'raj, in a manuscript from 1565); the charge and the stuck horn are ours.
 - **Wyvern Zombies** are the common undead of the same canyon. Known from the series: small undead dragons; that is all, no attacks and no drops are named. Ours: the
   numbers, the pounce with the curse, and that they fall to a heap of bones and stand up once more unless the heap is smashed or struck with holy power.
 - **The Humming Lich** is the area boss of the same canyon and the source of its miasma. Known from the series: a sorceress with a grudge, now a singing skeleton; blows
@@ -245,6 +285,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 - **Map:** names and contents of the outer lands (fog until then); the exact shape of forest, marsh,
   rivers and mountains in the first region (now a proposal after the anime's maps).
+- A minimap: the game can't draw a live one without mods. Possible are a drawn map page with an arrow for the player, or a real map in the hand.
 - How clenching behaves; the five generic skill books; automatic skills for the newer jobs; whether the Splitblade mask
   can be worn.
 

@@ -92,8 +92,10 @@ def mannequin(s):
 
 
 def armour(s, name, pieces=("head", "chest", "legs", "feet")):
-    out = Image.open(os.path.join(RP, "textures", "entity", "equipment", "humanoid", f"{name}.png")).convert("RGBA")
-    inner = Image.open(os.path.join(RP, "textures", "entity", "equipment", "humanoid_leggings", f"{name}.png")).convert("RGBA")
+    def layer(folder):
+        p = os.path.join(RP, "textures", "entity", "equipment", folder, f"{name}.png"); return Image.open(p).convert("RGBA") if os.path.exists(p) else None
+    out, inner, wings = layer("humanoid"), layer("humanoid_leggings"), layer("wings"); none = Image.new("RGBA", (64, 32)); out, inner = out or none, inner or none
+    if wings and "chest" in pieces: cloak(s, wings)
     def grow(lo, hi, g): return tuple(v - g for v in lo), tuple(v + g for v in hi)
     if "legs" in pieces:
         s.box(*grow((-4, 12, -2), (4, 24, 2), 0.5), inner, (16, 16, 8, 12, 4))
@@ -110,6 +112,22 @@ def armour(s, name, pieces=("head", "chest", "legs", "feet")):
         model = os.path.join(RP, "models", "item", f"{name}_mask_3d.json")
         if os.path.exists(model): head_model(s, json.load(open(model)))
         else: s.box(*grow((-4, 24, -4), (4, 32, 4), 1), out, (0, 0, 8, 8, 8))
+
+
+def cloak(s, tex):
+    """The game's two elytra boxes, as they hang when nobody glides: 15 degrees out at the foot and 15 to the side."""
+    t = math.radians(15); c, n = math.cos(t), math.sin(t)
+    for m in (1, -1):                                          # the wearer's left half, then its mirror image
+        def P(x, y, z):                                        # the wing's own pixels, y down, z out from the back
+            y, z = y * c - z * n, y * n + z * c; x, y = x * c + y * n, -x * n + y * c
+            return m * (5 + x), 24 - y, -(2 + z)
+        k = tex.width // 64
+        for (u, v, w, h), a, b, d in (((36, 2, 10, 20), (1, -1, 3), (-11, -1, 3), (1, 21, 3)), ((24, 2, 10, 20), (-11, -1, -1), (1, -1, -1), (-11, 21, -1)), ((34, 2, 2, 20), (1, -1, -1), (1, -1, 3), (1, 21, -1))):
+            A, B, D = P(*a), P(*b), P(*d)
+            if m < 0: A, B, D = B, A, tuple(B[i] + D[i] - A[i] for i in range(3))
+            def sample(i, j, u=u, v=v, w=w, m=m):
+                q = tex.getpixel((u * k + (i if m > 0 else w * k - 1 - i), v * k + j)); return q if q[3] else None
+            s.face(A, tuple(B[i] - A[i] for i in range(3)), tuple(D[i] - A[i] for i in range(3)), w * k, h * k, sample)
 
 
 def head_model(s, m):

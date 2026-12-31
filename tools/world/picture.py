@@ -7,7 +7,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 from . import land as L
 
-COLOURS = {L.PLAINS: (171, 190, 104), L.FOREST: (62, 128, 62), L.DEEP: (36, 92, 52), L.MARSH: (122, 96, 58), L.PEAKS: (176, 172, 164), L.RIVER: (171, 190, 104), L.BEACH: (226, 212, 160), L.OCEAN: (226, 212, 160)}
+COLOURS = {L.PLAINS: (171, 190, 104), L.FOREST: (62, 128, 62), L.DEEP: (36, 92, 52), L.MARSH: (122, 96, 58), L.PEAKS: (176, 172, 164), L.RIVER: (171, 190, 104), L.BEACH: (226, 212, 160), L.OCEAN: (226, 212, 160), L.GROTTO: (120, 120, 120), L.GARDEN: (120, 160, 90), L.RABITUZA: (171, 190, 104), L.MEADOW: (186, 184, 92)}
 
 
 def font(size, bold=True):

@@ -16,7 +16,7 @@ effect give @s minecraft:invisibility infinite 0 true
 attribute @s minecraft:knockback_resistance base set 1
 attribute @s minecraft:follow_range base set 32
 attribute @s minecraft:movement_speed base set 0.32
-data modify storage slf:mob hp set value 400
+execute at @s run function slf:mob/boss/crowd {alone:400,each:220}
 data modify storage slf:mob atk set value 9
 data modify storage slf:mob lv set value 25
 data modify storage slf:mob name set value "Mud Digger"

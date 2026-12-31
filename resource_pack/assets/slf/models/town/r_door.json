@@ -1,0 +1,1 @@
+{"textures": {"own": "slf:block/town/r_door", "white": "slf:block/town/r_white", "particle": "slf:block/town/r_door"}, "elements": [{"from": [2.3333, 8.0, 8.0], "to": [13.6667, 30.0, 8.5333], "faces": {"north": {"texture": "#own", "uv": [8.242424242424242, 0, 0, 16]}, "south": {"texture": "#own", "uv": [0, 0, 8.242424242424242, 16]}}, "light_emission": 15, "shade": false}]}

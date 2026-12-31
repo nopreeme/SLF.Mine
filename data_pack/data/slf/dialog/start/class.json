@@ -1,0 +1,161 @@
+{
+ "type": "minecraft:multi_action",
+ "title": {
+  "text": "What will you be?",
+  "color": "#BEF5FF"
+ },
+ "external_title": {
+  "text": "What will you be?"
+ },
+ "body": [
+  {
+   "type": "minecraft:plain_message",
+   "width": 320,
+   "contents": [
+    "",
+    {
+     "text": "",
+     "font": "slf:window",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "type": "minecraft:plain_message",
+   "width": 280,
+   "contents": [
+    "",
+    {
+     "text": "Point at a class to see what it is and what it starts with. You can evolve it later.",
+     "color": "#C8D4E0"
+    }
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "label": {
+    "text": "Swordsman",
+    "color": "#55FFFF",
+    "bold": true
+   },
+   "tooltip": {
+    "text": "Sword techniques and cutting arts\nStarts with: Iron Sword"
+   },
+   "width": 98,
+   "action": {
+    "type": "minecraft:run_command",
+    "command": "trigger slf.choose_class set 1"
+   }
+  },
+  {
+   "label": {
+    "text": "Fighter",
+    "color": "#FF5555",
+    "bold": true
+   },
+   "tooltip": {
+    "text": "Heavy strikes and raw power\nStarts with: Stone Axe"
+   },
+   "width": 98,
+   "action": {
+    "type": "minecraft:run_command",
+    "command": "trigger slf.choose_class set 2"
+   }
+  },
+  {
+   "label": {
+    "text": "Brawler",
+    "color": "#E05050",
+    "bold": true
+   },
+   "tooltip": {
+    "text": "Unarmed combat specialist\nStarts with: Bare hands"
+   },
+   "width": 98,
+   "action": {
+    "type": "minecraft:run_command",
+    "command": "trigger slf.choose_class set 20"
+   }
+  },
+  {
+   "label": {
+    "text": "Mercenary",
+    "color": "#FFFF55",
+    "bold": true
+   },
+   "tooltip": {
+    "text": "A paid fighter, versatile and deadly\nStarts with: Mercenary Twin Blades V1"
+   },
+   "width": 98,
+   "action": {
+    "type": "minecraft:run_command",
+    "command": "trigger slf.choose_class set 30"
+   }
+  },
+  {
+   "label": {
+    "text": "Thief",
+    "color": "#40C850",
+    "bold": true
+   },
+   "tooltip": {
+    "text": "Swift, cunning, and shadowborn\nStarts with: Stone Sword, Short Bow, Arrows"
+   },
+   "width": 98,
+   "action": {
+    "type": "minecraft:run_command",
+    "command": "trigger slf.choose_class set 3"
+   }
+  },
+  {
+   "label": {
+    "text": "Priest",
+    "color": "#FFFFFF",
+    "bold": true
+   },
+   "tooltip": {
+    "text": "Healer and shield of allies\nStarts with: Wooden Sword, Wood Shield"
+   },
+   "width": 98,
+   "action": {
+    "type": "minecraft:run_command",
+    "command": "trigger slf.choose_class set 4"
+   }
+  },
+  {
+   "label": {
+    "text": "Monk",
+    "color": "#D070E0",
+    "bold": true
+   },
+   "tooltip": {
+    "text": "Inner power and martial discipline\nStarts with: Bare hands"
+   },
+   "width": 98,
+   "action": {
+    "type": "minecraft:run_command",
+    "command": "trigger slf.choose_class set 5"
+   }
+  },
+  {
+   "label": {
+    "text": "Magician",
+    "color": "#7090FF",
+    "bold": true
+   },
+   "tooltip": {
+    "text": "Wielder of arcane knowledge\nStarts with: Wooden Sword"
+   },
+   "width": 98,
+   "action": {
+    "type": "minecraft:run_command",
+    "command": "trigger slf.choose_class set 6"
+   }
+  }
+ ],
+ "columns": 3,
+ "can_close_with_escape": true,
+ "pause": false,
+ "after_action": "close"
+}

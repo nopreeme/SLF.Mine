@@ -20,8 +20,6 @@ execute if predicate slf:ui/status/weakness run function slf:ui/status/start/wea
 execute unless predicate slf:ui/status/weakness run tag @s remove slf.fx.weakness
 execute if predicate slf:ui/status/slowness run function slf:ui/status/start/slowness
 execute unless predicate slf:ui/status/slowness run tag @s remove slf.fx.slowness
-execute if predicate slf:ui/status/hunger run function slf:ui/status/start/hunger
-execute unless predicate slf:ui/status/hunger run tag @s remove slf.fx.hunger
 execute if predicate slf:ui/status/mining_fatigue unless predicate slf:ui/status/paralysis run function slf:ui/status/start/mining_fatigue
 execute unless predicate slf:ui/status/mining_fatigue run tag @s remove slf.fx.mining_fatigue
 tag @s remove slf.fx_shown

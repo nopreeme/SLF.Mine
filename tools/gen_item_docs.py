@@ -22,7 +22,7 @@ LANG = json.loads((RP / "slf" / "lang" / "en_us.json").read_text(encoding="utf-8
 OUT = ROOT / "ITEMS.md"
 
 # ------------------------------------------------------------------ names for the places an item comes from
-MOBS = {"vorpal_bunny": "Vorpal Bunny", "goblin": "Goblin", "red_hat_goblin": "Redcap Goblin", "orc": "Orc", "mud_frog": "Mud Frog", "ground_sheep": "Ground Sheep", "quad_beetle": "Quad Beetle",
+MOBS = {"vorpal_bunny": "Vorpal Bunny", "almiraj": "Almiraj", "goblin": "Goblin", "goblin_chief": "Goblin Chief", "red_hat_goblin": "Redcap Goblin", "orc": "Orc", "mud_frog": "Mud Frog", "ground_sheep": "Ground Sheep", "quad_beetle": "Quad Beetle",
         "general_dullahan": "General Dullahan", "wyvern_zombie": "Wyvern Zombie", "crystal_scorpion": "Crystal Scorpion", "golden_scorpion": "Golden Scorpion", "empire_bee_worker": "Empire Bee Worker", "empire_bee_hunter": "Empire Bee Hunter", "empire_bee_queen": "Empire Bee Queen",
         "ravenous_snake": "the Ravenous Snake (area boss)", "mud_digger": "the Mud Digger (area boss)", "humming_lich": "the Humming Lich (area boss)", "lycagon": "Lycagon the Nightslayer (boss)",
         "gray": "Gray Ore vein", "silver": "Silver Ore vein", "fossil": "Marshcoffin Fossil vein",
@@ -154,7 +154,7 @@ def chance_in(loot, key):
 FOUND = {"tomic_journal": "Found at Tomic's dig site (The Missing Miner)", "sigil_banner": "Left at the Redcap camp (Red Hoods in the Reeds)"}
 
 
-SHOP = {"lysa": "Lysa (florist)", "bartender": "the Bartender", "garren": "Garren (armour shop)", "forgemaster": "Secondil's forgemaster", "bilac": "Bilac (Rabituza)"}
+SHOP = {"alchemist": "Firstia's alchemist", "lysa": "Lysa (florist)", "bartender": "the Bartender", "garren": "Garren (armour shop)", "forgemaster": "Secondil's forgemaster", "bilac": "Bilac (Rabituza)"}
 SHOP_ITEMS = {str(i["id"]): (SHOP[s.get("at", k)], i) for k, s in json.loads((ROOT / "tools" / "shops.json").read_text(encoding="utf-8"))["shops"].items() for i in s["items"]}
 
 

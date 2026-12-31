@@ -9,8 +9,8 @@
   },
 
   "boss_bars": {
-    "_about": "Fill color of each boss-bar color in the Holo style. SLF uses yellow (Ravenous Snake), green (Mud Digger), blue (Ctarnidd), purple (Lycagon) and white (Siegwurm, Wethermon).",
-    "pink": "#FF7DCD",
+    "_about": "Fill color of each boss-bar color in the Holo style. SLF uses yellow (Ravenous Snake), green (Mud Digger), blue (Ctarnidd), purple (Lycagon) and white (Siegwurm, Wethermon). null: the bar itself is invisible, only its title shows (pink: the compass).",
+    "pink": null,
     "blue": "#5AA8FF",
     "red": "#FF5A5A",
     "green": "#5AE68C",
@@ -20,9 +20,10 @@
   },
 
   "status_line": {
-    "_about": "The action-bar status line (slf:player/hud). Each segment is a pill: an icon, then text and live scores. 'reserve' is the widest text the pill must fit: sized from SLF's real limits (EXP needed tops out at 5000, focus thresholds at 8000, mana stays under 10000). 'states' are checked top to bottom; the first whose condition matches is shown (players without a class or with the status line hidden get no pills, but still get the bars and notices).",
+    "_about": "The status pills under the compass: the title of a boss bar of each player's own (slf:ui/pills), side by side, 'gap' px apart. down: px from the top of a boss bar's title to the top of the pills (the compass writes the quest's name just above). A default window is 427 px wide, so keep each state narrower than that. Each segment is a pill: an icon, then text and live scores. 'reserve' is the widest text the pill must fit: sized from SLF's real limits (EXP needed tops out at 5000, focus thresholds at 8000, mana stays under 10000). 'states' are checked top to bottom; the first whose condition matches is shown (players without a class or with the status pills hidden get none, but still get the bars and notices).",
     "font": "chunky",
     "gap": 3,
+    "down": 2,
     "pill": {"pill_shape": "angled", "pill_border": "glow", "pill_fill_mode": "gradient", "pill_fill": "#0C1A30", "pill_outline": "#5ADCFF", "pill_opacity": 82, "decoration": "corner nubs"},
     "segments": {
       "level": {"icon": "star", "color": "#BEF5FF", "parts": ["Lv ", {"score": "slf.level"}], "reserve": "Lv 150"},
@@ -43,7 +44,7 @@
   },
 
   "notices": {
-    "_about": "Short messages shown in place of the status line for a few seconds. Show one with: function slf:ui/notice/<name> (set slf.notice_v first for notices that print it). English only: the pixel font has no Japanese.",
+    "_about": "Short messages shown above the bars for a few seconds. Show one with: function slf:ui/notice/<name> (set slf.notice_v first for notices that print it). English only: the pixel font has no Japanese.",
     "seconds": 3,
     "list": {
       "mahni": {"_about": "Mahni purse picked up", "icon": "coin", "color": "#FFAA00", "parts": ["+", {"score": "slf.notice_v"}, " Mahni"], "reserve": "+9999 Mahni"},
@@ -51,6 +52,10 @@
       "goblins": {"_about": "Goblin kills for the Guard Captain", "icon": "sword", "color": "#FFD648", "parts": ["Goblins ", {"score": "slf.q.goblins"}, "/5"], "reserve": "Goblins 9/5"},
       "cows": {"_about": "Cows brought home (The Missing Herd)", "icon": "points", "color": "#FFD648", "parts": ["Cows home ", {"score": "slf.notice_v"}, "/3"], "reserve": "Cows home 9/3"},
       "watch": {"_about": "The Night Watch timer", "icon": "clock", "color": "#7FE8FF", "parts": ["On watch ", {"score": "slf.q.watch_t"}, "/45 s"], "reserve": "On watch 45/45 s"},
+      "choose": {"_about": "In the white room, with the window closed", "icon": "none", "color": "#8FE4FF", "parts": ["Sneak to choose"], "reserve": "Sneak to choose"},
+      "winded": {"_about": "No stamina left, or too little to dash", "icon": "none", "color": "#FF8A5A", "parts": ["Out of breath"], "reserve": "Out of breath"},
+      "fed": {"_about": "After a proper meal", "icon": "none", "color": "#B4F06A", "parts": ["Well fed: stamina returns faster"], "reserve": "Well fed: stamina returns faster"},
+      "resting": {"_about": "Recovering in an inn (town/inn)", "icon": "none", "color": "#8CF0A0", "parts": ["Resting at the inn"], "reserve": "Resting at the inn"},
       "watch_away": {"_about": "Too far from Guard Halvor", "icon": "clock", "color": "#7FE8FF", "parts": ["Stay near Guard Halvor"], "reserve": "Stay near Guard Halvor"},
       "fist_red": {"_about": "Spirit Fist called: Red", "icon": "none", "color": "#FF7A3C", "parts": ["Red Impact"], "reserve": "Red Impact"},
       "fist_black": {"_about": "Spirit Fist called: Black", "icon": "none", "color": "#B9A6DE", "parts": ["Black"], "reserve": "Black"},
@@ -83,12 +88,15 @@
       "cursed": {"_about": "The curse of the miasma (holy/curse)", "icon": "none", "color": "#C88CFF", "parts": ["Cursed! A quarter less health"], "reserve": "Cursed! A quarter less health"},
       "blessed": {"_about": "Holy Water was drunk", "icon": "none", "color": "#FFE99A", "parts": ["Blessed. Your blows are holy"], "reserve": "Blessed. Your blows are holy"},
       "holy_over": {"_about": "Holy Water wears off", "icon": "none", "color": "#B8B8C8", "parts": ["The blessing fades"], "reserve": "The blessing fades"},
-      "bones": {"_about": "A Wyvern Zombie fell to a heap and will stand again", "icon": "none", "color": "#C88CFF", "parts": ["The bones still move. Smash them!"], "reserve": "The bones still move. Smash them!"}
+      "bones": {"_about": "A Wyvern Zombie fell to a heap and will stand again", "icon": "none", "color": "#C88CFF", "parts": ["The bones still move. Smash them!"], "reserve": "The bones still move. Smash them!"},
+      "horn_stuck": {"_about": "An Almiraj ran into a tree or a wall (told once)", "icon": "none", "color": "#FFD98A", "parts": ["Its horn is stuck. Strike now!"], "reserve": "Its horn is stuck. Strike now!"},
+      "war_cry": {"_about": "A Goblin Chief cried (told once)", "icon": "none", "color": "#FF9A5C", "parts": ["Hit the chief before it cries!"], "reserve": "Hit the chief before it cries!"},
+      "camp_beaten": {"_about": "All goblins of a camp are down", "icon": "none", "color": "#FFD98A", "parts": ["Camp beaten! +60 EXP, chest open"], "reserve": "Camp beaten! +60 EXP, chest open"}
     }
   },
 
   "bars": {
-    "_about": "HP, STM and MP bars in place of the hearts, hunger and armor icons (the vanilla ones are made invisible). x: from the screen centre (the hearts row starts at -91, the hunger row at +10); y: px below the action bar's text (hearts row 33, armor row 23). STM is the hunger level: below 'sprint_below' you can't sprint. The armor value shows at x_armor, just right of STM, when you wear armor.",
+    "_about": "HP, STM and MP bars in place of the hearts, hunger and armor icons (the vanilla ones are made invisible). x: from the screen centre (the hearts row starts at -91, the hunger row at +10); y: px below the action bar's text (hearts row 33, armor row 23). STM is stamina (slf:stamina/*): once it is empty you can't sprint until 'again_at' percent are back (the mark on the bar); it is green after a meal. The armor value shows at x_armor, just right of STM, when you wear armor.",
     "enabled": true,
     "width": 81,
     "x_hp": -91,
@@ -101,7 +109,7 @@
     "edge": "#5ADCFF",
     "label_color": "#E6F4FF",
     "hp": {"label": "HP", "colors": {"hp": "#FF4678", "poisoned": "#78CD3C", "withered": "#6A5A78", "frozen": "#8CD7FF", "absorbing": "#FFCD46"}},
-    "stm": {"label": "STM", "colors": {"stm": "#FFC83C", "stm_low": "#FF6A3A", "stm_hunger": "#9CC83C"}, "sprint_below": 6},
+    "stm": {"label": "STM", "colors": {"stm": "#FFC83C", "stm_low": "#FF6A3A", "stm_fed": "#9CDC3C"}, "again_at": 25},
     "mp": {"label": "MP", "colors": {"mp": "#4C9BFF"}}
   },
 
@@ -118,20 +126,22 @@
     "name_color": "#BEF5FF",
     "caption_color": "#DCF6FF",
     "list": {
-      "firstia": {"kind": "town", "name": "Firstia", "caption": "Town of Beginnings", "radius": 80},
-      "secondil": {"kind": "town", "name": "Secondil", "caption": "Gateway to the Diremarsh", "radius": 104},
-      "thirdrema": {"kind": "town", "name": "Thirdrema", "caption": "The Big City", "radius": 185},
+      "vorpal_colosseum": {"id": 9, "kind": "town", "name": "Vorpal Colosseum", "caption": "Rabituza", "radius": 58},
+      "rabituza": {"id": 8, "kind": "town", "name": "Rabituza", "caption": "Kingdom of the Rabbits", "radius": 200},
+      "firstia": {"id": 1, "kind": "town", "name": "Firstia", "caption": "Town of Beginnings", "radius": 80},
+      "secondil": {"id": 2, "kind": "town", "name": "Secondil", "caption": "Gateway to the Diremarsh", "radius": 104},
+      "thirdrema": {"id": 3, "kind": "town", "name": "Thirdrema", "caption": "The Big City", "radius": 185},
       "rampant_forest": {
-        "kind": "biome",
+        "id": 4, "kind": "biome",
         "name": "Rampant Forest",
         "caption": "Between Firstia and Secondil",
         "biomes": ["#minecraft:is_forest", "#minecraft:is_taiga"],
         "custom_biome": "slf:rampant_forest",
         "accent": "#7CE07C"
       },
-      "diremarsh": {"kind": "biome", "name": "Diremarsh", "caption": "Mind your footing", "biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"], "custom_biome": "slf:diremarsh", "accent": "#9CC83C"},
-      "grotto": {"kind": "biome", "name": "Forest Grotto", "caption": "Prismatic", "biomes": [], "custom_biome": "slf:grotto", "accent": "#E07CD0"},
-      "hidden_garden": {"kind": "biome", "name": "Hidden Garden", "caption": "The moon never sets", "biomes": [], "custom_biome": "slf:hidden_garden", "accent": "#C8283C"}
+      "diremarsh": {"id": 5, "kind": "biome", "name": "Diremarsh", "caption": "Mind your footing", "biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"], "custom_biome": "slf:diremarsh", "accent": "#9CC83C"},
+      "grotto": {"id": 6, "kind": "biome", "name": "Forest Grotto", "caption": "Prismatic", "biomes": [], "custom_biome": "slf:grotto", "accent": "#E07CD0"},
+      "hidden_garden": {"id": 7, "kind": "biome", "name": "Hidden Garden", "caption": "The moon never sets", "biomes": [], "custom_biome": "slf:hidden_garden", "accent": "#C8283C"}
     }
   },
 
@@ -208,17 +218,16 @@
       "nausea": {"name": "Nausea", "effect": "minecraft:nausea", "color": "#7CC86A", "text": "Your view sways and warps."},
       "weakness": {"name": "Weakness", "effect": "minecraft:weakness", "color": "#A0A0B0", "text": "Your attacks deal less damage."},
       "slowness": {"name": "Slowness", "effect": "minecraft:slowness", "max_amplifier": 99, "color": "#7A9AC8", "text": "You move more slowly."},
-      "hunger": {"name": "Hunger", "effect": "minecraft:hunger", "color": "#A8B04A", "text": "Your STM drains much faster."},
       "mining_fatigue": {"name": "Mining Fatigue", "effect": "minecraft:mining_fatigue", "unless": ["paralysis"], "color": "#C08A5A", "text": "You mine and swing much more slowly."}
     }
   },
 
   "quest_tracker": {
-    "_about": "The tracked quest on the right of the screen (drawn in each player's action bar, so everyone sees their own): its name and current step, with live counts. Steps come from the quest log (quest/log.mcfunction). x: the panel's left edge, in GUI pixels right of the screen centre; top: how far above the action bar its top is. Keep x + width <= 240 so it fits at GUI scale 4 on a 1080p screen.",
+    "_about": "The tracked quest on the right of the screen (drawn in each player's action bar, so everyone sees their own): its name and current step, with live counts. Steps come from the quest log (quest/log.mcfunction). x: the panel's left edge, in GUI pixels right of the screen centre; top: how far above the action bar its top is. Keep x + width <= 240 so it fits at GUI scale 4 on a 1080p screen, and top <= 160 so it starts below the pills there.",
     "enabled": true,
     "font": "plain",
     "x": 86,
-    "top": 176,
+    "top": 150,
     "width": 150,
     "pad": 6,
     "line_gap": 9,

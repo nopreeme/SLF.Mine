@@ -2,6 +2,7 @@
 
 # Class tags
 tag @s remove slf.class_chosen
+tag @s remove slf.choosing
 tag @s remove slf.was_swordsman
 tag @s remove slf.was_fighter
 tag @s remove slf.was_brawler

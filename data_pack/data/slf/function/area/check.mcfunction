@@ -19,3 +19,5 @@ execute if score #a slf.tmp matches 4 run return run function slf:area/banner/ra
 execute if score #a slf.tmp matches 5 run return run function slf:area/banner/diremarsh
 execute if score #a slf.tmp matches 6 run return run function slf:area/banner/grotto
 execute if score #a slf.tmp matches 7 run return run function slf:area/banner/hidden_garden
+execute if score #a slf.tmp matches 8 run return run function slf:area/banner/rabituza
+execute if score #a slf.tmp matches 9 run return run function slf:area/banner/vorpal_colosseum

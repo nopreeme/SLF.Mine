@@ -1,0 +1,1 @@
+{"textures": {"own": "slf:block/town/r_banner", "particle": "slf:block/town/r_banner"}, "elements": [{"from": [1.3333, -5.3333, 8.0], "to": [14.6667, 21.3333, 8.6667], "faces": {"north": {"texture": "#own", "uv": [0, 0, 8, 16]}, "south": {"texture": "#own", "uv": [0, 0, 8, 16]}, "east": {"texture": "#own", "uv": [0, 0, 1, 16]}, "west": {"texture": "#own", "uv": [0, 0, 1, 16]}}}]}

@@ -1,0 +1,145 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "slf:font/guide/strip.png",
+   "height": 14,
+   "ascent": 9,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/guide/n.png",
+   "height": 7,
+   "ascent": 6,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/guide/e.png",
+   "height": 7,
+   "ascent": 6,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/guide/s.png",
+   "height": 7,
+   "ascent": 6,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/guide/w.png",
+   "height": 7,
+   "ascent": 6,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/guide/town.png",
+   "height": 8,
+   "ascent": 6,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/guide/main.png",
+   "height": 9,
+   "ascent": 7,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/guide/side.png",
+   "height": 9,
+   "ascent": 7,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/guide/unique.png",
+   "height": 9,
+   "ascent": 7,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/guide/left.png",
+   "height": 7,
+   "ascent": 6,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/guide/right.png",
+   "height": 7,
+   "ascent": 6,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "slf:font/guide/text.png",
+   "height": 7,
+   "ascent": -6,
+   "chars": [
+    "!\"#$%&'()*+,-./0",
+    "123456789:;<=>?@",
+    "ABCDEFGHIJKLMNOP",
+    "QRSTUVWXYZ[\\]^_`",
+    "abcdefghijklmnop",
+    "qrstuvwxyz{|}~\u0000\u0000"
+   ]
+  },
+  {
+   "type": "space",
+   "advances": {
+    " ": 4,
+    "": 1,
+    "": -1,
+    "": 2,
+    "": -2,
+    "": 4,
+    "": -4,
+    "": 8,
+    "": -8,
+    "": 16,
+    "": -16,
+    "": 32,
+    "": -32,
+    "": 64,
+    "": -64,
+    "": 128,
+    "": -128,
+    "": 256,
+    "": -256,
+    "": 512,
+    "": -512,
+    "": 1024,
+    "": -1024
+   }
+  }
+ ]
+}

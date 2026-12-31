@@ -41,9 +41,9 @@ ITEM_COLS, ITEM_STEP = 16, 3
 ITEM_ROWS_Z = tuple(round(-23 + 1.95 * i, 2) for i in range(10))
 
 # SLF's own monsters: (label, spawn function, level for #spawn_lv or None for its usual range)
-SLF_MOBS = [("Goblin", "goblin", None), ("Redcap Goblin", "red_hat_goblin", None), ("Orc", "orc", None),
+SLF_MOBS = [("Goblin", "goblin", None), ("Goblin Chief", "goblin_chief", None), ("Redcap Goblin", "red_hat_goblin", None), ("Orc", "orc", None),
             ("Vorpal Bunny", "vorpal_bunny", 10), ("Vorpal Bunny Lv.30", "vorpal_bunny", 30),
-            ("Mud Frog", "mud_frog", None), ("Ground Sheep", "ground_sheep", None), ("Quad Beetle", "quad_beetle", None),
+            ("Almiraj", "almiraj", None), ("Mud Frog", "mud_frog", None), ("Ground Sheep", "ground_sheep", None), ("Quad Beetle", "quad_beetle", None),
             ("Empire Bee Worker", "empire_bee_worker", None), ("Empire Bee Hunter", "empire_bee_hunter", None), ("Empire Bee Queen", "empire_bee_queen", None), ("General Dullahan", "general_dullahan", None), ("Wyvern Zombie", "wyvern_zombie", None), ("Crystal Scorpion", "crystal_scorpion", None), ("Golden Scorpion", "golden_scorpion", None)]
 # One mob per mob-card shade (hit them to see the card)
 TIER_MOBS = [("Passive", "cow"), ("Neutral", "wolf"), ("Hostile", "zombie"), ("Elite", "evoker")]
@@ -53,7 +53,7 @@ BOSSES = [("Ravenous Snake", "boss_ravenous_snake"), ("Mud Digger", "boss_mud_di
 
 # Armour stands: title, and how the names of its pieces begin. A new set needs a line here (the generator stops without it).
 SLOTS = {"helmet": "head", "chestplate": "chest", "leggings": "legs", "boots": "feet"}
-SETS = [("Leather", ("Leather ",)), ("Beginner Leather", ("Beginner Leather",)), ("Chainmail", ("Chainmail",)), ("Basic Armor Piece", ("Basic Armor",)), ("Basic Iron", ("Basic Iron",)), ("Guard Issue", ("Guard Issue",)), ("Secondil Guard", ("Secondil Guard",)), ("Battlehorn", ("Battlehorn",)), ("Lacedaemon", ("Lacedaemon",)), ("Guardian", ("Guardian",)), ("Splitblade", ("Splitblade",)), ("Red Hood", ("Red Hood",))]
+SETS = [("Leather", ("Leather ",)), ("Beginner Leather", ("Beginner Leather",)), ("Chainmail", ("Chainmail",)), ("Basic Armor Piece", ("Basic Armor",)), ("Basic Iron", ("Basic Iron",)), ("Guard Issue", ("Guard Issue",)), ("Secondil Guard", ("Secondil Guard",)), ("Thirdrema Guard", ("Thirdrema Guard",)), ("Battlehorn", ("Battlehorn",)), ("Lacedaemon", ("Lacedaemon",)), ("Guardian", ("Guardian",)), ("Splitblade", ("Splitblade",)), ("Red Hood", ("Red Hood",))]
 STAND_X, STAND_Z = (31, 35), tuple(range(-20, 21, 4))           # rows from front to back, places in a row
 
 

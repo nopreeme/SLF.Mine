@@ -5,6 +5,7 @@ scoreboard players set @s slf.q.daughter 0
 scoreboard players set @s slf.q.cows 0
 scoreboard players operation #me slf.pid = @s slf.pid
 execute store result storage slf:quest yaw int 1 run random value 0..359
+scoreboard players set #tries slf.tmp 0
 execute at @e[tag=slf.npc.farmer,limit=1,sort=nearest] run function slf:quest/herd/place with storage slf:quest
 function slf:dialog/say/herd_start
 execute as @e[tag=slf.npc.daughter] if score @s slf.pid = #me slf.pid store result score #x slf.tmp run data get entity @s Pos[0]

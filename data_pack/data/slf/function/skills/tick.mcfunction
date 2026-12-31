@@ -2,6 +2,15 @@
 execute as @a[tag=!slf.joined] run function slf:player/first_join
 execute as @a[scores={slf.leave=1..}] run function slf:player/rejoin
 execute as @a[scores={slf.deaths=1..}] run function slf:mask/on_death
+# everybody knows every recipe, or "New Recipe(s) Unlocked!" keeps covering the quest tracker
+execute as @a[tag=!slf.recipes] run recipe give @s *
+tag @a[tag=!slf.recipes] add slf.recipes
+
+# --- Stamina: sprinting, dashing, getting it back; nobody gets hungry ---
+execute as @a[gamemode=!creative,gamemode=!spectator] at @s run function slf:stamina/tick
+
+# --- The white room: newcomers choose an origin and a class ---
+execute as @a[tag=slf.choosing] run function slf:start/tick
 
 # --- Menu trigger: /trigger slf.menu (works for players without OP) ---
 execute as @a[scores={slf.menu=1..}] run function slf:menu/dispatch
@@ -27,6 +36,8 @@ execute if entity @e[tag=slf.strike,limit=1] run function slf:mob/boss/strike/ti
 execute if entity @e[tag=slf.mob_body,limit=1] run function slf:mob/body/tick
 execute as @e[tag=slf.flash_mob] run function slf:mob/flash/check
 execute as @e[type=minecraft:hoglin,tag=slf.ground_sheep] at @s if entity @a[distance=..48] run function slf:mob/ground_sheep/tick
+execute as @e[type=minecraft:hoglin,tag=slf.almiraj] at @s if entity @a[distance=..48] run function slf:mob/almiraj/tick
+execute as @e[type=minecraft:zombie,tag=slf.goblin_chief] at @s if entity @a[distance=..48] run function slf:mob/goblin_chief/tick
 execute as @e[type=minecraft:hoglin,tag=slf.quad_beetle] at @s if entity @a[distance=..48] run function slf:mob/quad_beetle/tick
 execute as @e[type=minecraft:zombie,tag=slf.general_dullahan] at @s if entity @a[distance=..48] run function slf:mob/general_dullahan/tick
 execute as @e[type=minecraft:zombie,tag=slf.wyvern_zombie] at @s if entity @a[distance=..48] run function slf:mob/wyvern_zombie/tick
@@ -146,11 +157,17 @@ execute if score #timer slf.timer matches 20.. run function slf:skills/sp_tick
 execute if score #timer slf.timer matches 20.. run function slf:skills/exp_tick
 execute if score #timer slf.timer matches 20.. run function slf:skills/passives
 execute if score #timer slf.timer matches 20.. run function slf:mask/karma_tick
+execute if score #timer slf.timer matches 20.. at @e[type=minecraft:marker,tag=slf.inn] run function slf:town/inn/second
 execute if score #timer slf.timer matches 20.. run function slf:stats/apply
 execute if score #timer slf.timer matches 20.. as @a[tag=slf.class_chosen] run function slf:stats/apply_derived
 execute if score #timer slf.timer matches 20.. as @a if score @s slf.stat.lck matches 1.. run function slf:stats/lck_check
 execute if score #timer slf.timer matches 20.. run function slf:class/select_expire
 execute if score #timer slf.timer matches 20.. run function slf:altar/tick
+# A world with only our own monsters (admin/own_monsters): the game's wild ones turn into ours or go. Every tick, or players see them blink.
+# (`tag=`: whatever has no tag at all, so nothing of ours)
+execute if score #own slf.mob_level matches 1 as @a at @s as @e[type=#slf:wild_monsters,tag=,distance=..128] at @s run function slf:mob/own/seen
 execute if score #timer slf.timer matches 20.. run function slf:mob/tick
+execute if score #timer slf.timer matches 20.. as @a[scores={slf.q.awaken=2}] store result score @s slf.q.herbs run clear @s minecraft:paper[minecraft:item_model="slf:wild_herb"] 0
 execute if score #timer slf.timer matches 20.. as @a run function slf:ui/second
+execute if score #timer slf.timer matches 20.. as @a[tag=slf.choosing] run function slf:start/second
 execute if score #timer slf.timer matches 20.. run scoreboard players set #timer slf.timer 0

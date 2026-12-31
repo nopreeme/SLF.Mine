@@ -38,6 +38,8 @@ all vanilla — no mods — and built from the project's [design document](DESIG
 
 ## Installation
 
+**Just want to play?** [ALPHA.md](ALPHA.md) is the guide to Alpha 1: how to start the world, and the road from Firstia to Thirdrema.
+
 The packs are for **Minecraft Java 26.2** only (they do not load on 1.21.x). Both main packs must be active together.
 
 | Pack | Copy this folder | To |
@@ -56,7 +58,7 @@ Worlds using the packs open normally: nothing here uses world generation, so Min
 
 ```
 Join the world
-  └─ Choose an origin: Average Joe, or Wanderer (hard mode)
+  └─ A white room. Choose an origin: Average Joe, or Wanderer (hard mode)
        └─ Choose a class → you get your class and its starting skills
             └─ Right-click the Status Crystal (always in hotbar slot 9): your status window
                  │  class, level, EXP, health, mana, stats, points and Mahni, with buttons:
@@ -72,10 +74,29 @@ moved or lost: whatever you put in slot 9 drops at your feet and the crystal goe
 
 The **Quest Journal** sits in slot 8 the same way. Right-click it for your quests: each active one with its current
 step and counts, the ones you've finished below. The quest you're on shows on the right of the screen (the newest one
-you took, or the one you pick in the journal); Hide tracker turns it off. A status line above the hotbar shows your level, EXP, mana, focus progress,
-unspent points and Mahni; you can switch it off from the menu.
+you took, or the one you pick in the journal); Hide tracker turns it off. [Marks and a compass](#finding-your-way) show where to go. Under the compass at the top of the screen
+you see your level, EXP, unspent points and Mahni (focus progress instead, while you focus); you can switch these off from the menu. The HP, MP and stamina bars are just
+above the hotbar.
 
 Kill monsters for EXP. Each level gives **5 stat points** (10 above level 99). Talk to NPCs by right-clicking them.
+
+The white room is part of the [world map](tools/world/README.md), under Firstia. The choice comes up in a window there (sneak opens it again), and you leave when origin and class are chosen. In a
+world without the room the same choice stands in chat.
+
+### Finding your way
+
+**Marks** float over people who have something for you. Everyone sees their own:
+
+| Mark | Meaning |
+|---|---|
+| **!** | has a quest for you |
+| **?** | is waiting for you: bring it, or tell them |
+| grey **?** | you have their quest and aren't done yet |
+
+Gold is the main story, blue a side quest, purple a unique quest.
+
+The **compass** at the top of the screen shows north, east, south and west, houses for the towns, and a diamond in the direction of your tracked quest with its name and the distance below. An arrow at
+the edge means: turn that way. With no quest on, it leads to whoever has the next one of the main story. `/function slf:guide/toggle` (admin) turns yours off and on.
 
 ---
 
@@ -191,7 +212,7 @@ gain 1 attack damage every 12 levels. The Monk's art is to call colours onto the
 | **Red Impact** | Monk | 10 | Fire round both fists: +2 attack damage and +4 armour for 20 s |
 | **Black** | Monk | 10 | +5 attack damage for 6 s. A punch within a second of calling it gets +5 more |
 | **Flame Crimson** | Monk | – | Red and Black together: +7 attack damage, +4 armour for 10 s, and it sets the enemy alight |
-| **Dark Overstrike** | Monk Soldier | 30 | +16 attack damage for one punch within 8 s, and 6 damage to everything close by. It costs a lot of STM and leaves you slow and weak for 4 s |
+| **Dark Overstrike** | Monk Soldier | 30 | +16 attack damage for one punch within 8 s, and 6 damage to everything close by. It costs 50 stamina and leaves you slow and weak for 4 s |
 | **Daybreak** | Warrior Monk | 20 | +3 attack damage for 10 s. Punch an arrow or another shot just as it reaches you, and it flies back at whoever sent it |
 | **Baby Blue Smash** | Warrior Monk | 25 | A leaping finisher: you jump higher, and one punch within 8 s gets +6 attack damage, or +16 if you land it from the air |
 
@@ -214,13 +235,18 @@ gain 1 attack damage every 12 levels. The Monk's art is to call colours onto the
 | SLF monsters | + the monster's level |
 | SLF area bosses and bosses | + level, + 300 to 2,400 (see below) |
 
+The curve is fitted to what the road from Firstia to Thirdrema pays: about level 5 after the farmer, 8 after the Guard Captain, 10 at the snake, 14 in Secondil, 18 at the Mud
+Digger, 20 in Thirdrema. `tests/test_balance.py` walks that road by the numbers in the pack and fails when a change breaks it.
+
 Forest monsters (Goblin, Orc, Vorpal Bunny) give a quarter of their EXP once you reach level 12. EXP beyond what a
 level needs carries over.
 
 | Level | EXP to the next |
 |---|---|
-| 1 → 10 | 100, 200, 350, 550, 850, 1,300, 2,000, 3,000, 4,500 |
-| 10 → 99 | 5,000 each |
+| 1 → 10 | 30, 45, 60, 75, 90, 110, 130, 150, 170 |
+| 10 → 20 | 200, and 60 more each time (740 at 19) |
+| 20 → 40 | 800, and 210 more each time (4,790 at 39) |
+| 40 → 99 | 5,000 each |
 | 99 | The level cap: **99 Extend** (below) |
 
 ### Stat points
@@ -244,13 +270,25 @@ them and **Reset** forgets the plan. Point at a stat to see what it does. Effect
 |---|---|
 | HP | +½ heart of max health per 2 points (up to +20 hearts) |
 | MP | Mana pool of 20 + 2 per point; regenerates 1 + MP/10 per second |
-| STR | Strength I at 10, II at 20 |
+| STR | +0.3 attack damage per point (up to +6) |
 | DEX | Attack speed +0.4 at 5, +0.8 at 10, +1.2 at 20 |
 | AGI | Speed I at 5, II at 10, III at 20 |
 | TEC | −1% skill threshold per point (up to −50%) |
-| VIT | Absorption I at 5, II at 10, III at 20, IV at 30 |
-| STM | Saturation at 5, Haste I at 10 |
+| VIT | A shield of 4 / 8 / 12 / 16 health at 5 / 10 / 20 / 30, back 6 seconds after the last hit |
+| STM | +5 stamina per point (100 to begin with); Haste I at 10 |
 | LUC | Luck 1/2/3/4 at 10/20/40/60. At 1 heart or less, a LUC% chance to hold on (heal and resist); at 50+ this always happens — **clench** (食いしばり). Once every 100 seconds |
+
+### Stamina, food and rest
+
+Nobody gets hungry. The gold bar is **stamina**:
+
+- **Sprinting** uses it (a full bar lasts 20 seconds); a second after you stop it comes back, all of it in 5 seconds
+- **Dash:** press sneak while sprinting. A burst of speed for 25 stamina, for getting out of a ring or past a charge. Everyone has it
+- At zero you are **out of breath** and can't sprint until a quarter of the bar is back
+- **Food is a boost.** A snack (bread, fruit, cookies) gives 40 stamina and 4 health; a meal (cooked meat, stew) gives 40 stamina and 8 health, and stamina comes back twice as fast for
+  3 minutes (the bar turns green)
+- **Health** comes back slowly by itself, from 6 seconds after the last hit: about 50 seconds for all of it
+- **Rest at an inn.** In the common room of every town's inn health, stamina and mana fill up in a few seconds and poison goes, as long as nothing has hit you for 5 seconds
 
 ### 99 Extend and the Altar of Awakening
 
@@ -283,12 +321,15 @@ falls for "boring" fights such as grinding or ganging up in a full party. The pa
 ## Monsters
 
 SLF monsters are vanilla creatures given a level, stats, a look and their own drops (a data pack cannot add new
-creature types). Each shows its level in its name.
+creature types). Each shows its level in its name, and a level can be felt: a Goblin of level 3 has 22 health
+and 2 attack, one of level 10 has 50 and 6. On the world map monsters are stronger the farther they are from a town.
 
 | Monster | Where it appears | Level | Notable drops |
 |---|---|---|---|
 | **Goblin** | Forests and taiga, above ground: two in five wild zombies | 3–10 | Goblin Hand Axe 25%, Rust Saber 5%, Mahni Purse 30% |
-| **Orc** | The Rampant Forest between Firstia and Secondil (forests and taiga): one in twenty wild zombies, always leading two goblins | 10–14 | 1–2 Mahni Purses |
+| **Almiraj** | The Rampant Forest (forests and taiga): half of the wild rabbits and three in twenty wild zombies make way for one | 3–9 | 1–2 Almiraj Meat; 35% a Mahni Purse |
+| **Goblin Chief** | The goblin camps of the Rampant Forest | 10–13 | 2–3 Mahni Purses; 1–3 leather; 40% Goblin Hand Axe |
+| **Orc** | The Rampant Forest between Firstia and Secondil (forests and taiga): one in twenty wild zombies (one in four near a player on *The Brute Threat*), always leading two goblins | 10–14 | 1–2 Mahni Purses |
 | **Vorpal Bunny** | Forests and taiga, rare: one in three wild rabbits, one in twenty wild zombies | 8–30 | **Vorpal Choppers 5%**, Rabbit Neckband 12% |
 | **Redcap Goblin** | Swamps (the Diremarsh), **night only**: half of the wild zombies; gone at dawn | 14–22 | Redcap Iron Axe 20%, Red Hood 5%, 1–2 Mahni Purses |
 | **Mud Frog** | Swamps: every frog | 14–18 | Mud Frog Skin 50% |
@@ -303,6 +344,12 @@ creature types). Each shows its level in its name.
 | **Golden Scorpion** | Rare: 1 in 30 zombies of the ice spikes (and of `slf:crystal_nest_cliff` once the map has it) at night, under the open sky; one at a time, gone at dawn | 115–120 | Gleaming Crystal Stinger (cut it off, or 25%), Reaping Crystal Claw 60%, Darkening Crystal Shell 60%, Whipping Crystal Tail 50%, Crystal Lifecore 20%, 20–30 Mahni Purses |
 
 - **Goblin** — small and quick: big ragged ears, red eyes, a tunic, bandaged feet and a stone axe. It walks, winds up, chops and falls over in one smooth movement
+- **Almiraj** — a golden, speckled rabbit with one long black horn. It lowers the horn (the warning), then runs 10 blocks straight ahead: its attack + 3. Step aside in
+  front of a tree or a wall and the horn gets **stuck for 3 seconds**: strike then. Its meat can be cooked
+- **Goblin Chief** — leads a **goblin camp**: a beast's skull on its brow, a fur mantle, an axe twice as big. It bends over and draws breath, then cries: every goblin
+  around it is faster and stronger for 8 seconds. Hit it while it draws breath and there is no cry. Counts as a goblin for *Clearing the Outskirts*
+- **Goblin camps** — two huts, a fire and a chest, at three places in the Rampant Forest. A chief and four goblins (levels 5–8) come out when you get near. When the last of them is
+  down everyone there gets 60 EXP and the chest opens: 3–5 Mahni Purses, 2 Basic Health Potions, bread, iron, sometimes a Goblin Hand Axe. After 20 minutes with nobody near, the camp is full again
 - **Orc** — big and slow, hits hard: a brown pig-headed brute with tusks, a wooden club and a tattered loincloth. Orcs roam the Rampant Forest, each leading two goblins
 - **Vorpal Bunny** — an upright grey rabbit with a red scarf (a full 3D body). Fast, armoured and hostile. Its rare
   drop, the **Vorpal Choppers**, are the red twinblades. Beating a high-level one early is the classic way to earn Vorpal Soul
@@ -349,7 +396,7 @@ A giant snake built from 3D models: it rears up on a pale banded belly, with a s
 white hair and two locks tied with red beads. Its long body slithers after the head. Up close it rears back, unfolds its
 fangs and strikes. When it dies it rolls over and bursts into light.
 
-- Level 15, 150 health, bite 6. Recommended: level 10, a party of three
+- Level 15, bite 6. 240 health for one player and 130 more for each further one within 64 blocks. Recommended: level 10
 - Every 5 seconds a purple ring appears around its tail; about a second later the white tuft opens like a flower and fills the ring with
   **poison**. It lasts 30 seconds — it is still on you after the fight
 - **It guards the bridge to Secondil.** On the world map it waits in a clearing before the bridge, comes out when someone walks in, and does not leave it. With nobody
@@ -365,7 +412,7 @@ fangs and strikes. When it dies it rolls over and bursts into light.
 A chimera with a shark's head, fins and tail, a mole's body on long webbed legs, and catfish whiskers. It snaps its jaws
 at anyone close, and while it is dug in little more than its dorsal fin shows above the mud: watch where it goes.
 
-- Level 25, 400 health, bite 9. A party of 3–4 is strongly recommended
+- Level 25, bite 9. 400 health for one player and 220 more for each further one within 64 blocks. Recommended: level 18
 - **Dives and bursts:** 8 seconds above ground, then it dives (it cannot be hurt underground) and its fin comes
   after its target. A red ring shows where it will come up; when it is full, a second later, it bursts out and rams everyone still in the
   ring. Alone, you are always the target
@@ -469,7 +516,7 @@ portrait: **jump** goes on (or accepts a quest), **sneak** says no or leaves, an
 Walking away, being hurt or opening the menu ends the talk. A quest you didn't take leaves a line in chat with an
 **[Accept]** button, and **[Quests]** in the menu
 shows your progress. Each player gets their own camp or search site for quests that need one; chat gives its
-coordinates.
+coordinates. The raiders of *The Missing Herd* camp on open ground outside Firstia's walls.
 
 ### Firstia — side quests
 
@@ -511,7 +558,7 @@ Opens after the beef delivery or The Night Watch.
 
 | Quest | What you do | Reward |
 |---|---|---|
-| The Iron Pickaxe | Bring back 5 Gray Ore (plain raw iron counts too) | 200 EXP, Basic Iron Chestplate, 75 Mahni |
+| The Iron Pickaxe | Bring back 5 Gray Ore (plain raw iron counts too) | 200 EXP, Basic Iron Leggings, 75 Mahni |
 | Splitblade Set | Bring 4 Mud Frog Skins | 250 EXP, Splitblade leather set, 50 Mahni |
 | The Missing Miner | Find **Tomic's Journal** at his dig site and bring it to Garren | 300 EXP, Iron Pickaxe (Reinforced), 100 Mahni |
 | Red Hoods in the Reeds | Show the journal to Halvor; at night, lead two Secondil Guards against a Redcap camp (two waves) and bring back its banner | 400 EXP, Redcap Iron Axe, 125 Mahni |
@@ -532,6 +579,7 @@ it up. Quests pay Mahni too.
 
 | Shop | Sells |
 |---|---|
+| Local Alchemist (Firstia, west road) | Basic Health Potion 20, Wood Shield 35 |
 | Lysa (florist) | Antidote 15 (cures poison), Basic Health Potion 20 |
 | The Bartender | Strong Ale 10 (a minute of Strength), Secondil Stew 5 |
 | Garren (armour shop) | Basic Iron Helmet 50, Chestplate 80, Leggings 70, Boots 40, and **repairs** |
@@ -674,7 +722,7 @@ frame, a badge and a name colour. Under the badge it says **damage**, **speed** 
 
 | Rarity | Weapons |
 |---|---|
-| **Common** | Wooden Sword, Stone Sword, Stone Axe, Iron Sword, Iron Dagger, Iron Spear, Iron Hammer, Wood Staff, Stone Staff, Fossil Rod, Wood Shield, Stone Shield, Mercenary Twinblades, Rust Saber, Goblin Hand Axe |
+| **Common** | Wooden Sword, Stone Sword, Stone Axe, Iron Sword, Iron Dagger, Iron Spear, Thirdrema Guard Spear, Iron Hammer, Wood Staff, Stone Staff, Fossil Rod, Wood Shield, Stone Shield, Mercenary Twinblades, Rust Saber, Goblin Hand Axe |
 | **Uncommon** | Marsh Daggers, Fossil Nail Dagger, Fossil Tail Sword, Fossil Spine Spear, Mire Straight Sword, Bog Spear, Mudclod Stone Hammer, Redcap Iron Axe, Crescent Blade; the Reinforced and Silver Pickaxes |
 | **Rare** | Vorpal Choppers, Ravenous Serpent Spear, Super Cat-Teaser, Vorpal Sledge, Giant-Killing Skewer; the Marshcoffin Pickaxe |
 | **Epic** | Togetsu, Ducusram, Empire Bee Twin, General Dullahan's Decapitator, Blue Predator, Slaughter Bringer, Zanbaralia |
@@ -686,7 +734,7 @@ protects better. A whole set of plain iron gives 15 armour; the Guardian's Great
 
 | Rarity | Armour |
 |---|---|
-| **Common** | Starting leather and chainmail, Beginner Leather Chestplate, Basic Armor Piece, Garren's Basic Iron, Secondil Guard set |
+| **Common** | Starting leather and chainmail, Beginner Leather Chestplate, Basic Armor Piece, Garren's Basic Iron, Secondil Guard set, Thirdrema Guard set |
 | **Uncommon** | Splitblade set (13 armour), Guard Issue Cloak, Red Hood |
 | **Rare** | Battlehorn Helm "4A" (+2 health), Guardian's Great set, Garren's Plated Vambraces |
 | **Epic** | Lacedaemon Helm and Girdle (+6 health) |
@@ -706,7 +754,7 @@ Everything below needs OP.
 
 ### Setting up a world
 
-The world map is made by script and is still growing (Firstia, the Rampant Forest, Secondil, the Diremarsh and Thirdrema so far): see [tools/world](tools/world/README.md). In a world
+The world map is made by script and is still growing (Firstia, the Rampant Forest, Secondil, the Diremarsh, Thirdrema, the Prismatic Forest Grotto and Rabituza so far): see [tools/world](tools/world/README.md). In a world
 of your own the pack does not build the towns, but it has [blocks and houses](#building-blocks-and-houses) for them. Place the people yourself. Each command places the NPC where you stand,
 facing you:
 
@@ -735,12 +783,24 @@ get the new bodies by themselves.
 | `/function slf:spot/set {id:"miner"}` | The place of a Diremarsh quest is where you stand: `miner` (Tomic's dig), `redcaps` (their camp), `digger` (the Mud Digger's canyon); `spot/remove` undoes all three |
 | `/function slf:mob/boss/ravenous_snake/lair/set_gate` | The bridge it guards begins where you stand; look across it |
 | `/function slf:town/upper/set` | The gate of Thirdrema's Upper Tier is where you stand, the tier to the west of it: players below level 30 are sent back; `town/upper/remove` ends it |
-| `/function slf:area/set/<town>` | Marks the town's centre for its area banner (`firstia`, `secondil`, `thirdrema`); `slf:area/remove/<town>` undoes it |
+| `/function slf:town/magic_door/set {id:"secondil"}` | Marks where a magic door is (your back to its wall); the other end is `{id:"rabituza"}`. The world map has both. `slf:town/magic_door/lock`: only players with the tag `slf.rabituza_guest` get in; `unlock`: everyone, as at first |
+| `/function slf:town/inn/set` | One rests within 8 blocks of where you stand (`town/inn/remove` undoes it) |
+| `/function slf:spot/set {id:"start"}` | Newcomers choose their origin and class where you stand. Keep that chunk loaded |
+| `/function slf:area/set/<town>` | Marks the town's centre for its area banner (`firstia`, `secondil`, `thirdrema`, `rabituza`, `vorpal_colosseum`); `slf:area/remove/<town>` undoes it. That one chunk stays loaded |
 | `/function slf:area/banner/<area>` | Shows you an area's banner, to check how it looks |
 | `/function slf:altar/place` | Builds the Altar of Awakening four blocks south of you (otherwise it rises on its own) |
 | `/function slf:altar/remove` | Retires the altar; a new one rises when someone needs it |
 | `/function slf:admin/reset_player` | Wipes your own SLF progress |
 | `/function slf:setup` | Re-registers the scoreboards (safe at any time) |
+
+**Goblin camps:** `/function slf:mob/camp/place` where you stand (level ground, 5 by 5 blocks free) puts the chest and the goblins; `/function slf:mob/camp/remove` takes the nearest one away.
+
+**Only our own monsters:** with `/function slf:admin/own_monsters {on:1}` no plain zombie, skeleton, creeper, spider or other wild monster of the game is left in this world. Zombies
+turn into what lives in the area (Goblins, Orcs, Almiraj and Vorpal Bunnies in the forest, Redcaps in the marsh at night, up to three weak Goblins in the open), the rest goes. It holds about
+33 goblins within 110 blocks of a player in the forest at night, for each player; towns stay free of them. Named monsters and those you placed stay. `{on:0}` turns it off, which is how a world starts.
+
+**How fast players level:** `/function slf:admin/exp_rate {n:15}` makes all EXP in this world, from kills and quests alike, count 15 times. 1 is the pack's own pace.
+`/function slf:alpha/start` is only our own monsters, EXP at the pack's own pace, and the closing message of the alpha, for whoever first reaches Thirdrema.
 
 ### Spawning and giving
 
@@ -770,14 +830,16 @@ The vein's rock is reinforced deepslate, which this pack makes minable and gives
 Thirty-eight blocks of our own, which you place and break like any other. Ordinary blocks keep their look, but for some *waxed* copper
 (without wax it looks as ever): the oxidized door is the Green Town Door, the exposed one the Arched Town Door; exposed cut copper is Orange Tiles, weathered cut copper
 Blue Tiles, both with stairs and slab; exposed copper is Tan Cliff Rock, weathered copper Pale Cliff Rock.
+Waxed oxidized cut copper (with stairs and slab) is Rabituza's Red Tile.
 For the Grotto: oxidized copper and the plain, exposed and weathered chiseled ones are blossom bark (violet, teal, pink, golden), oxidized chiseled is Pink Mushroom Cap,
 the exposed and weathered grates are Red and Pale Cleft Light.
+Windows one can look through are iron doors in a state that never comes up by itself (open without power: `tools/glass.py`); real iron doors keep their look. The unwaxed oxidized copper block, chiseled copper and grate are Timber Framing (posts, beam, brace), the unwaxed oxidized bulb is Violet Cliff Rock.
 For Firstia: the plain copper block is Weathered Clapboard, the plain grate a Small Lattice Window; the bulbs are Weathered Boards (plain), the halves of a Lattice Window
 (exposed below, weathered above) and Trodden Earth (oxidized); the weathered door is the Weathered Door.
 
 | For | `<block>` |
 |---|---|
-| Rabituza | `red_roof_tiles`, `cream_plaster`, `timbered_cream_plaster`, `rabbit_crest`, `pale_paving`, `white_town_bricks` |
+| Rabituza | `red_roof_tiles`, `cream_plaster`, `timbered_cream_plaster`, `rabbit_crest`, `pale_paving`, `white_town_bricks`, `tan_flagstones`, `grey_house_bricks`, `dark_boards`, `warm_paving` |
 | Vysache's palace | `palace_boards`, `palace_wood`, `palace_roof_tiles`, `paper_window` |
 | Human towns | `orange_roof_tiles`, `warm_plaster`, `timbered_warm_plaster`, `grey_setts`, `grey_town_stone` |
 | City walls and gates | `city_wall_bricks`, `carved_capital` (head of a column), `dentil_moulding`, `carved_frieze` |
@@ -889,7 +951,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/ref_models/*.json` | Every weapon, mob and armour set drawn for the packs, from reference art where there is any. Baked by the `minecraft-model` skill (`.claude/skills/minecraft-model/SKILL.md`) into `tools/ref_models/baked`, where the generators above and below pick them up |
 | `tools/gen_skill_passives.py` | Skill bonuses and `SKILL_EFFECTS.md` |
 | `tools/gen_item_textures.py` | The flat item textures (placeholders: hand-made pixel art is very welcome) |
-| `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status line (`slf:player/hud`), notices, the HP / MP / STM bars (`slf:ui/*`) area banners (`slf:area/*`), mob health panels (`slf:ui/panel/*`), the LEVEL UP / CLASS CHANGE / boss-defeated banners and boss intro cards (`slf:ui/fanfare/*`, `slf:ui/boss_intro/*`), status-effect cards (`slf:ui/status/*`), the quest tracker (`slf:ui/track/*`), damage numbers (`slf:ui/dmg/*`) |
+| `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status pills under the compass (`slf:ui/pills`), notices (`slf:player/hud`), the HP / MP / STM bars (`slf:ui/*`) area banners (`slf:area/*`), mob health panels (`slf:ui/panel/*`), the LEVEL UP / CLASS CHANGE / boss-defeated banners and boss intro cards (`slf:ui/fanfare/*`, `slf:ui/boss_intro/*`), status-effect cards (`slf:ui/status/*`), the quest tracker (`slf:ui/track/*`), damage numbers (`slf:ui/dmg/*`) |
 | `tools/gen_npcs.py` | The people: skins, clothes, hair and what they carry, `slf:npc/body/*` and `slf:npc/place/*`, and what the townsfolk say. Their looks are in `tools/npc_looks.py`; the rabbits of Rabituza are in `tools/rabbit_npcs.py` |
 | `tools/gen_blocks.py` | The building blocks (`slf:block/*`): blockstates, models, items, drops and stonecutter recipes; their textures are drawn by `tools/block_art.py` |
 | `tools/gen_town.py` | Doors, wall lamps, signs, awnings and flower crates for the house fronts of Thirdrema, roof tiles, cliff rock, the bark, mushrooms and giant flowers of the Grotto (`slf:town/*`) |
@@ -899,6 +961,8 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_spirit_fist.py` | Spirit Fist: the colours, their numbers, flames and window, and Monks without weapons (`slf:fist/*`) |
 | `tools/gen_shop.py` | The shops: their windows, prices and buying, from `tools/shops.json` (`slf:shop/*`) |
 | `tools/gen_dialogs.py` | The talk box: everything NPCs say and offer, from `tools/dialogs.json`, with portraits (`slf:dialog/*`, `slf:talk/*`) |
+| `tools/gen_guide.py` | The marks over quest givers and the compass (`slf:guide/*`). A new quest needs a line in its `NPCS` and `TARGETS`. Run it after `gen_ui.py` |
+| `tools/gen_start.py` | The white room's windows and flow (`slf:start/*`) |
 | `tools/gen_menu.py` | The status window, the Status Crystal in slot 9 and the Quick Actions launcher (`slf:menu/window`, `slf:menu/crystal/*`) |
 | `tools/gen_showcase.py` | The showcase plaza (`slf:test/showcase/*`): every item, monster, boss, person and armour set |
 | `tools/gen_test_world.py` | The full test world (`slf:test/world/*`): run it again after adding buildings, blocks, armour or items |
@@ -912,7 +976,7 @@ python -m unittest discover tests
 ```
 
 These read files only and take seconds. `tests/live/` starts a real 26.2 server, logs a real player in and plays
-through the pack (183 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
+through the pack (about 300 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
 
 ---
 

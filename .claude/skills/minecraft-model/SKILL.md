@@ -17,7 +17,7 @@ then look at it in the real client.** Never place boxes by eye from memory.
 | Weapon seen at an angle, in a manga panel, or never drawn | `refmodel.py` | `iron_sword.json`, `slaughter_bringer.json`, `giant_killing_skewer.json` (drawn straight on the pixel grid) |
 | Shield | `refmodel.py` | `wood_shield.json` (`"pose": "shield"`, a 28 pixel circle) |
 | Mob, creature, anything rounded | `mobmodel.py` | `vorpal_bunny.json`, `mud_frog.json`; on two legs with a weapon, moving smoothly: `goblin.json`, `orc.json` (heavy and slow); a variant of another mob: `red_hat_goblin.json` (`extends`); on four legs with a big mouth: `mud_digger.json`, `ground_sheep.json` (small enough to ride its mob); on six legs, with parts that break off: `quad_beetle.json`; flying: `empire_bee.json`, `empire_bee_queen.json`; a rider and its horse in one, a sword in the hand: `general_dullahan.json`; all spikes and facets: `crystal_scorpion.json`; a snake or anything long, in parts that follow each other: `ravenous_snake_head.json`, `_body`, `_tail` |
-| Worn armour | `armorpaint.py` | `splitblade.json` |
+| Worn armour | `armorpaint.py` | `splitblade.json`; with a 3D helmet `guardian.json`; a cloak `guard_cloak.json` |
 | Person (NPC): skin, loose clothes, 3D hair, beard or hat | `skinpaint.py` | `elder` or `person(...)` in `tools/npc_looks.py` |
 
 Scripts are in `.claude/skills/minecraft-model/scripts/` (Python with numpy and Pillow); each explains its options at the top.
@@ -61,7 +61,7 @@ Scripts are in `.claude/skills/minecraft-model/scripts/` (Python with numpy and 
 - **Size limit:** coordinates must stay in -16..32, so 48 units at most. For a long spear make the texels finer and the shaft
   longer; do not just enlarge the head.
 - **Face budget:** at most 550 faces for a mob and 520 for a weapon; the scripts print the count and `tests/test_ref_models.py`
-  checks it. The scripts already drop buried faces and join the rest, so an over-budget model needs simpler shapes: a bigger
+  checks it. The scripts already drop buried faces (in a rig: only what the same bone covers, as it stands) and join the rest, so an over-budget model needs simpler shapes: a bigger
   `step`, or `"soft": 0` on arms and shins. Spend faces on the head and outline, not on limbs. Mobs matter most, since a
   whole group can be on screen. A boss, of which there is only ever one, may have 800 for each model.
 - **Teeth, hair, webbing:** thin plates with `"flat": true` cost two faces instead of dozens. A few separate teeth of
@@ -110,7 +110,7 @@ Add `--bake tools/ref_models/baked`. The generators read the baked files, so the
 - **Building block or house**: a texture in `tools/block_art.py` and a line in `BLOCKS` of `tools/gen_blocks.py` (one spare state is left: `CODES`); a house is a plan in `tools/gen_buildings.py`. Never tilt a face by exactly 45 degrees: the game shades some of them as walls. A roof's entity (`top`) must be in the open, or the whole roof takes the dark of the attic (or give it `brightness:{sky:15,block:0}`, as the palace has). Something huge is a structure file, see `tools/gen_palace.py`. `BLOCKS` is full (15); new blocks need another kind of spare state.
 - **Person who isn't human** (the rabbits of Rabituza): a mob spec with a `"rig"` of `body` and `head` (and `arm`), listed in `PEOPLE` and `SIZE` in
   `tools/rabbit_npcs.py`; `gen_npcs.py` builds it straight from the spec. Copy `rabbit_folk_1.json`, or `vysache.json` for someone seated.
-- **Armour:** `tools/gen_armor.py`, one block per set. Then a line in `SETS` of `tools/gen_showcase.py`: every set stands on an armour stand there.
+- **Armour:** a line in `SETS` of `tools/gen_armor.py` and, in `tools/armor.json`, `"cmd": true` and an `asset_id` for all but the helmet. A cloak: the `wings` layer, copy `guard_cloak.json`. `tools/render_armor_preview.py` draws the finished set. Then a line in `SETS` of `tools/gen_showcase.py`: every set stands on an armour stand there.
 - Change the spec and bake again; never edit generated files. A texture polished by hand can be saved over the baked PNG,
   but the next bake would overwrite it, so say so in the spec's `source`.
 

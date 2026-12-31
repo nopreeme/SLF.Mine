@@ -1,1 +1,6 @@
-{"parent":"item/generated","textures":{"layer0":"slf:item/chest_guardian"}}
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "slf:item/chest_guardian"
+ }
+}

@@ -5,14 +5,14 @@ import random
 import numpy as np
 from PIL import Image
 
-from . import anvil, firstia, grotto, land as L, marsh, secondil, thirdrema, trees as T, wilds
+from . import anvil, firstia, grotto, land as L, marsh, rabituza, rocks, secondil, thirdrema, trees as T, wilds
 import gen_blocks
 from .canvas import Canvas
 
 ROCK = ("stone", "andesite", "tuff", "calcite")
 
 
-TOWNS = (firstia, secondil, thirdrema)
+TOWNS = (firstia, secondil, thirdrema, rabituza)
 
 
 class Piece:
@@ -31,13 +31,13 @@ class Piece:
     def make(self):
         F = self.F = self.land.fields(self.gx, self.gz); self.towns = towns = [t for t in TOWNS if self.holds(*t.BOX[:2]) and self.holds(t.BOX[2] - 1, t.BOX[3] - 1)]; self.land.edge(F, self.gx, self.gz, self.world)
         for t in towns: t.shape(self)
-        wilds.shape(self); marsh.shape(self); grotto.shape(self); self.land.edge(F, self.gx, self.gz, self.world) if self.box[0] < grotto.BOX[2] and self.box[1] < -144 else None; self.h = F["h"] = np.clip(np.rint(F["height"]).astype(int), self.c.LOW + 1, self.c.LOW + self.c.TALL - 30); self.soil()
+        wilds.shape(self); marsh.shape(self); grotto.shape(self); self.land.edge(F, self.gx, self.gz, self.world) if self.box[0] < grotto.BOX[2] and self.box[1] < grotto.GATE[1] else None; self.h = F["h"] = np.clip(np.rint(F["height"]).astype(int), self.c.LOW + 1, self.c.LOW + self.c.TALL - 30); self.soil()
         self.free = np.ones(self.h.shape, bool); self.plain = np.ones(self.h.shape, bool)                   # where trees and where grass may go
         self.paint(np.s_[:], (F["road"] + 0.8 * L.noise(self.gx, self.gz, 6, 21) < 2.4) & (self.h >= L.WATER) & (F["gorge"] > 3), (("coarse_dirt", 24), ("dirt_path", 62), ("rooted_dirt", 14)), 22); self.free &= (F["road"] > 5.5) & (F["shore"] > 22)
         for t in towns: t.ground(self); t.keep(self)
-        wilds.ground(self); marsh.ground(self)
+        wilds.ground(self); marsh.ground(self); secondil.outskirts(self)
         for t in towns: t.build(self); self.people += t.people(self)
-        wilds.build(self); marsh.build(self); self.woods(); self.grow(); grotto.build(self)
+        wilds.build(self); marsh.build(self); secondil.horns(self); rocks.build(self); self.woods(); self.grow(); grotto.build(self)
         for t in towns: self.safe(t.safe(self))
 
     def safe(self, where):
@@ -51,8 +51,8 @@ class Piece:
         wet = F["biome"] == L.MARSH; bare = (F["mountain"] > 25) & ((steep > 1.1) | (n > 0.35)) | (steep > 1.9)
         for i, r in enumerate(ROCK): top[bare & (np.clip((n + 1) * 2, 0, 3.99).astype(int) == i)] = I(r)
         low = h < L.WATER + (F["river"] < 6); top[low & ~wet] = np.where(n[low & ~wet] > 0, I("gravel"), I("sand")); cliff = np.nonzero((F["gorge"] < 40) & (steep > 1.5))
-        if cliff[0].size:                                      # the gorge shows the layers of the rock
-            layers = np.array([I(q) for q in ("stone", "andesite", "stone", "tuff", "tuff", "stone", "granite", "andesite", "deepslate[axis=y]", "stone", "tuff", "granite")]); K2, I2 = cliff
+        if cliff[0].size:                                      # the gorge shows the red and brown layers of the rock
+            layers = np.array([I(q) for q in ("terracotta", "granite", "brown_terracotta", "terracotta", "granite", "packed_mud", "granite", "brown_terracotta", "terracotta", "granite", "dripstone_block", "terracotta")]); K2, I2 = cliff
             for q in range(0, 14): yy = h[K2, I2] - q; ok = yy > c.LOW; a[yy[ok] - c.LOW, K2[ok], I2[ok]] = layers[((yy[ok] + np.rint(3 * n[K2[ok], I2[ok]]).astype(int)) // 2) % len(layers)]
             top[cliff] = a[h[cliff] - c.LOW, cliff[0], cliff[1]]
         sand = F["shore"] < 16 + 5 * n; top[sand] = I("sand"); k, i = np.indices(h.shape); a[h - c.LOW, k, i] = top; a[(y > h) & (y <= L.WATER) & (a == 0)] = I("water[level=0]")
@@ -108,19 +108,19 @@ class Piece:
         im = C[ids]; gz, gx = np.gradient(top.astype(float)); im *= np.clip(1 - 0.16 * np.clip(gx + gz, -2, 2), 0.6, 1.4)[..., None]; im = np.clip(im, 0, 255).astype(np.uint8); b = box or self.box; return im[b[1] - self.box[1]:b[3] - self.box[1], b[0] - self.box[0]:b[2] - self.box[0]]
 
 
-MARGIN = 48; CUTS = (-2384, -1936, -1424, -896, -432)                                # tiles overlap by this much, so that trees and houses at a seam are whole; no cut may run through a town
+MARGIN = 48; CUTS = (-640, -160)                                # tiles overlap by this much, so that trees and houses at a seam are whole; no cut may run through a town
 
 
-NORTH = (-3760, -1760, -2640, -512); CORNER = (-3136, -512, -3024, -256)                          # the land over the Prismatic Forest Grotto, north-west of the main piece
+NORTH = (-1664, -1376, -912, -720); CORNER = (-1664, -720, -1264, -432)                          # the land over the Prismatic Forest Grotto, north-west of the main piece
 
 
 def whole(area):
     """The main piece with the north, as boxes that overlap (so that land.edge sees no edge between them)."""
-    return (area, NORTH, CORNER, (area[0], NORTH[1], NORTH[2], area[3]), (CORNER[0], NORTH[1], NORTH[2], CORNER[3]))
+    return (area, NORTH, CORNER, (area[0], NORTH[1], NORTH[2], area[3]), (CORNER[0], NORTH[1], NORTH[2], CORNER[3]), rabituza.AREA)
 
 
 def tiles(area):
-    if isinstance(area[0], tuple): x0, z0, x1, z1 = NORTH; return [*tiles(area[0]), (x0, -1136, x1, z1), (x0, z0, x1, -1136), CORNER]
+    if isinstance(area[0], tuple): return [*tiles(area[0]), NORTH, CORNER, rabituza.AREA]
     x0, z0, x1, z1 = area; cut = [x0, *(x for x in CUTS if x0 < x < x1), x1]; return [(a, z0, b, z1) for a, b in zip(cut, cut[1:])]
 
 
@@ -132,14 +132,14 @@ def tile(job):
     return p.chunks(box), p.people, p.marks, p.displays, [v for v in p.veins if box[0] <= v[1] < box[2] and box[1] <= v[3] < box[3]], [t.__name__.split(".")[-1] for t in p.towns]
 
 
-FOREST = (-300, 60)                                            # the mark round which Wanderers start
+FOREST = (-172, 30)                                            # the mark round which Wanderers start
 
 
 class World:
     """A piece of any size, built in tiles by several processes."""
     def __init__(self, area, want="chunks"):
         import concurrent.futures as cf
-        self.boxes = [area] if not isinstance(area[0], tuple) else list(area[:3]); self.box = self.boxes[0]; jobs = [(area, b, want) for b in tiles(area)]
+        self.boxes = [area] if not isinstance(area[0], tuple) else [*area[:3], area[5]]; self.box = self.boxes[0]; jobs = [(area, b, want) for b in tiles(area)]
         with cf.ProcessPoolExecutor(3) as ex: parts = list(ex.map(tile, jobs))
         if want == "picture":
             B = [j[1] for j in jobs]; x0, z0 = min(b[0] for b in B), min(b[1] for b in B); im = np.full((max(b[3] for b in B) - z0, max(b[2] for b in B) - x0, 3), 24, np.uint8)

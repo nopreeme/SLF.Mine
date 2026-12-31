@@ -3,8 +3,8 @@
     {
       "type": "bitmap",
       "file": "slf:font/track/panel1.png",
-      "height": 183,
-      "ascent": 183,
+      "height": 157,
+      "ascent": 157,
       "chars": [
         "\ue7c1"
       ]
@@ -12,8 +12,8 @@
     {
       "type": "bitmap",
       "file": "slf:font/track/panel2.png",
-      "height": 183,
-      "ascent": 183,
+      "height": 157,
+      "ascent": 157,
       "chars": [
         "\ue7c2"
       ]
@@ -21,8 +21,8 @@
     {
       "type": "bitmap",
       "file": "slf:font/track/panel3.png",
-      "height": 183,
-      "ascent": 183,
+      "height": 157,
+      "ascent": 157,
       "chars": [
         "\ue7c3"
       ]
@@ -30,8 +30,8 @@
     {
       "type": "bitmap",
       "file": "slf:font/track/panel4.png",
-      "height": 183,
-      "ascent": 183,
+      "height": 157,
+      "ascent": 157,
       "chars": [
         "\ue7c4"
       ]
@@ -39,8 +39,8 @@
     {
       "type": "bitmap",
       "file": "slf:font/track/panel5.png",
-      "height": 183,
-      "ascent": 183,
+      "height": 157,
+      "ascent": 157,
       "chars": [
         "\ue7c5"
       ]
@@ -48,8 +48,8 @@
     {
       "type": "bitmap",
       "file": "slf:font/track/panel6.png",
-      "height": 183,
-      "ascent": 183,
+      "height": 157,
+      "ascent": 157,
       "chars": [
         "\ue7c6"
       ]

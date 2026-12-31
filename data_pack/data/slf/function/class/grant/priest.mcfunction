@@ -13,5 +13,6 @@ function slf:give/wooden_sword
 function slf:give/wood_shield
 function slf:give/leather_tunic
 function slf:give/bread
+function slf:give/bread
 tellraw @s {"text":"You have become a Priest.","color":"white","bold":true}
 function slf:class/select_cleanup

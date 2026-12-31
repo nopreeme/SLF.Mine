@@ -83,20 +83,11 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/fanfare/status_hunger.png",
-      "height": 58,
-      "ascent": 58,
-      "chars": [
-        "\ue7a9"
-      ]
-    },
-    {
-      "type": "bitmap",
       "file": "slf:font/fanfare/status_mining_fatigue.png",
       "height": 58,
       "ascent": 58,
       "chars": [
-        "\ue7aa"
+        "\ue7a9"
       ]
     },
     {

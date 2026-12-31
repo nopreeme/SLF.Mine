@@ -1,0 +1,31 @@
+{
+ "name": "battlehorn", "source": "Two pictures of the helmet in episode 17 of the anime, in the owner's reference library (gear/14-spiked-battlehelm): beetle shell, almost black, one long and one short horn at the front, a curved pair at the sides, a beak between glowing eyes, plates over the neck. The back is not shown: our own.", "res": 4, "pieces": ["mask"], "icon_3d": true,
+ "palettes": {
+  "shell": ["#10141f", "#1a2232", "#273348", "#374761", "#506384"],
+  "horn": ["#0d1019", "#161d2b", "#243046", "#3a4b68", "#7189ab"],
+  "rim": ["#5d6f8c", "#8a9ebc", "#b8cadf", "#e4eef8"],
+  "eye": ["#7d1230", "#d92c50", "#ff6f86", "#ffd9dd"]
+ },
+ "helmet": {"parts": [
+  {"name": "dome", "pal": "shell", "rows": [[11.8, 5.0, 5.1, 8, 7.8], [12.6, 4.5, 4.7, 8, 7.7], [13.6, 3.2, 3.7, 8, 7.5], [14.3, 1.6, 2.2, 8, 7.3]], "step": 1.0, "ring": 3, "base": 0.5, "light": 0.4},
+  {"name": "crown", "pal": "shell", "box": [3.1, 8.6, 3.1, 12.9, 12.4, 12.9], "base": 0.42},
+  {"name": "visor", "pal": "shell", "plate": [[3.1, 10.6], [12.9, 10.6], [12.9, 8.6], [11.4, 7.2], [9.6, 6.6], [8.6, 5.0], [7.4, 5.0], [6.4, 6.6], [4.6, 7.2], [3.1, 8.6]], "axis": "z", "at": 12.6, "d": 1.2, "cell": 0.5, "base": 0.42},
+  {"name": "beak", "pal": "horn", "plate": [[12.4, 11.4], [13.8, 9.6], [14.3, 7.4], [13.7, 4.7], [12.8, 5.6], [12.4, 8]], "axis": "x", "at": 8, "d": 1.3, "cell": 0.5, "base": 0.55},
+  {"name": "eye", "pal": "eye", "plate": [[9.0, 7.0], [9.5, 7.5], [12.4, 9.0], [12.4, 8.0], [10.5, 7.0]], "axis": "z", "at": 13.15, "d": 0.3, "cell": 0.5, "base": 0.25, "mirror": true},
+  {"name": "brow", "pal": "rim", "plate": [[9.5, 8.0], [9.5, 8.5], [12.6, 10.1], [12.6, 9.6]], "axis": "z", "at": 13.2, "d": 0.4, "cell": 0.5, "base": 0.5, "mirror": true},
+  {"name": "long", "pal": "horn", "plate": [[9.4, 13.4], [11.0, 15.6], [13.4, 17.0], [15.0, 17.5], [15.0, 14.6], [13.6, 13.0], [12.6, 11.4], [10.4, 12.0]], "axis": "x", "at": 8, "d": 2.2, "cell": 0.5, "base": 0.5},
+  {"name": "longtip", "pal": "horn", "plate": [[15.0, 17.5], [17.0, 18.2], [20.0, 18.6], [17.4, 16.6], [15.0, 14.6]], "axis": "x", "at": 8, "d": 1.2, "cell": 0.5, "base": 0.6},
+  {"name": "short", "pal": "horn", "plate": [[12.6, 11.2], [14.0, 11.4], [15.4, 12.2], [16.6, 13.6], [16.4, 11.4], [15.2, 9.8], [13.6, 9.0], [12.6, 9.2]], "axis": "x", "at": 8, "d": 1.4, "cell": 0.5, "base": 0.6},
+  {"name": "root", "pal": "horn", "box": [12.6, 9.6, 6.2, 14.4, 12.0, 9.0], "base": 0.5, "mirror": true},
+  {"name": "side1", "pal": "horn", "plate": [[6.2, 9.8], [6.4, 12.4], [7.6, 13.8], [10.2, 13.8], [9.4, 10.6], [8.4, 9.4]], "axis": "x", "at": 14.6, "d": 1.6, "cell": 0.5, "base": 0.5, "mirror": true},
+  {"name": "side2", "pal": "horn", "plate": [[7.4, 13.0], [9.0, 14.8], [11.6, 15.8], [12.0, 14.2], [10.2, 12.4]], "axis": "x", "at": 15.5, "d": 1.4, "cell": 0.5, "base": 0.55, "mirror": true},
+  {"name": "side3", "pal": "horn", "plate": [[10.8, 15.4], [12.6, 16.2], [15.4, 16.6], [13.4, 15.2], [11.6, 13.8]], "axis": "x", "at": 15.0, "d": 0.9, "cell": 0.5, "base": 0.6, "mirror": true},
+  {"name": "cheek1", "pal": "shell", "box": [12.6, 7.0, 3.2, 13.6, 10.0, 11.4], "base": 0.55, "mirror": true},
+  {"name": "cheekrim", "pal": "rim", "box": [12.8, 6.8, 3.0, 13.9, 7.3, 11.0], "base": 0.3, "mirror": true},
+  {"name": "cheek2", "pal": "shell", "box": [13.0, 4.2, 2.4, 14.2, 6.9, 10.0], "base": 0.45, "mirror": true},
+  {"name": "neck1", "pal": "shell", "box": [2.8, 7.0, 2.0, 13.2, 9.6, 3.4], "base": 0.5},
+  {"name": "neckrim", "pal": "rim", "box": [2.6, 6.8, 1.7, 13.4, 7.3, 3.0], "base": 0.25},
+  {"name": "neck2", "pal": "shell", "box": [2.2, 4.2, 1.1, 13.8, 6.9, 2.5], "base": 0.42}
+ ]},
+ "layers": {"humanoid": {"head": {"shapes": [{"pal": "shell", "band": [0, 4.2]}, {"pal": "eye", "mirror": true, "poly": [[0.8,4.2],[3.4,3.2],[3.4,3.8],[1.4,4.8]]}, {"pal": "shell", "poly": [[3.6,4],[16,4],[16,7.6],[3.6,7]]}, {"pal": "shell", "poly": [[-3.6,4],[-16,4],[-16,7.6],[-3.6,7]]}], "top": [{"pal": "shell", "poly": [[-4,0],[4,0],[4,8],[-4,8]]}]}}}
+}

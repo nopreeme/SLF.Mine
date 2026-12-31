@@ -1,0 +1,26 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": "head",
+    "model": {
+     "type": "minecraft:model",
+     "model": "slf:item/guardian_mask_3d"
+    }
+   },
+   {
+    "when": "gui",
+    "model": {
+     "type": "minecraft:model",
+     "model": "slf:item/helm_guardian"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "slf:item/helm_guardian"
+  }
+ }
+}

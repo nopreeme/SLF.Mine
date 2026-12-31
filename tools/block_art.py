@@ -126,6 +126,23 @@ def ends(wood): return np.concatenate([beam(wood, 0, 8, "y", i) for i in range(4
 TOWN_TAN = pal("#a88468", "#c9a484", "#deba98", "#ebcdae", "#f6e0c6"); SAND = pal("#8d8263", "#b3a884", "#cbc09a", "#ddd4ae", "#ece4c4"); MARBLE = pal("#8d8a94", "#bdb9be", "#dfdcdb", "#eeebe8", "#fbf9f5")
 
 
+WALL_TAN = pal("#b08c66", "#d9b88e", "#eccda4", "#f6dfbb", "#fff0d6"); TRIM = pal("#6a5236", "#8d7049", "#a88858", "#bf9f6c", "#d6b985"); SLIT = pal("#2c3448", "#46536e", "#64748f", "#93a4b8", "#c3d0dc")
+
+
+def wall_part(what, seed=1):
+    """Secondil's town wall, after the anime. bricks; ledge: a thin moulding along the top edge; foot: the plaster it stands on; corbels: what the top of a tower rests on; slit: a tall narrow window in its frame; arch: the round top of one."""
+    if what == "foot": return plaster(TRIM, seed)
+    x, y = grid(); out = small_bricks(WALL_TAN, seed)[..., :3].copy()
+    if what == "ledge": out[:4] = TRIM[[3, 2, 1, 0]][:, None]
+    if what == "corbels":
+        out[:3] = TRIM[[3, 2, 1]][:, None]; deep = y >= 3; under = deep & (y < 20); out[under] = (out[under] * 0.62).astype(np.uint8); tooth = under & (x % 16 >= 4) & (x % 16 < 12) & (y < 17); out[tooth] = WALL_TAN[3]; out[tooth & (x % 16 == 11)] = WALL_TAN[1]; out[tooth & (y == 16)] = WALL_TAN[0]
+    if what in ("slit", "arch"):
+        a = np.abs(x - 15.5); hole = a < 5; frame = a < 8
+        if what == "arch": q = np.hypot(x - 15.5, y - 16.0); hole = np.where(y < 16, q < 5, hole); frame = np.where(y < 16, q < 8, frame)
+        out[frame] = TRIM[2]; out[frame & (x < 15)] = TRIM[3]; v = np.where(x < 16, 3.0, 2.4) - (y % 16) / 16; v[(y % 16 == 0) | (a < 1)] = 0; out[hole] = paint(SLIT, v)[..., :3][hole]
+    return out
+
+
 def small_bricks(p, seed=1):
     """Six low courses of small bricks to a block, each a little different in shade."""
     r = np.random.default_rng(seed + 40); k = np.zeros((N, N)); y = 0
@@ -165,7 +182,7 @@ def garland(p):
 # ---- the house fronts of Thirdrema
 SAGE = pal("#8b8f78", "#a5a98f", "#c2c5ab", "#cbceb4", "#d3d5be"); OCHRE = pal("#8a7450", "#a68f64", "#c7b184", "#d0bb8e", "#d8c59a"); GREY = pal("#76808f", "#8e98a7", "#b0bac6", "#bac3ce", "#c4ccd6"); ROSE = pal("#b58f90", "#cdaaa8", "#e7cfca", "#eed8d3", "#f3e0db")
 REDWOOD = pal("#4a2219", "#6b3526", "#864837", "#9d5c48", "#b4735c"); FRAME = pal("#553718", "#7b5527", "#9d7238", "#b98b4c", "#d0a768"); CHALK = pal("#7c8492", "#a4abb5", "#cdd1d6", "#e6e8ea", "#fbfbfa")
-GLASS = pal("#2d4a72", "#446f9f", "#6595c4", "#8dbade", "#cbe3f3"); GREEN = pal("#113829", "#1b523d", "#297054", "#3a8968", "#56a583"); PLUM = pal("#291a22", "#3e2832", "#553846", "#6d4a5a", "#866070"); TAN = pal("#7b7362", "#877e6b", "#928976", "#9d9481", "#a9a08d"); JOINT = np.array([184, 177, 160], np.uint8)
+GLASS = pal("#2d4a72", "#446f9f", "#6595c4", "#8dbade", "#cbe3f3"); GREEN = pal("#113829", "#1b523d", "#297054", "#3a8968", "#56a583"); PLUM = pal("#291a22", "#3e2832", "#553846", "#6d4a5a", "#866070"); TAN = pal("#928776", "#9e927f", "#a99d8a", "#b4a895", "#c0b4a1"); JOINT = np.array([184, 177, 160], np.uint8)
 
 
 def pane(frame, high):
@@ -202,11 +219,11 @@ def braces(p, wood):
 
 
 def street(seed):
-    """Long bricks laid across the street, each a slightly different tan, with pale joints."""
-    r = np.random.default_rng(seed + 70); out = np.zeros((N, N, 3), np.uint8); out[:] = JOINT; tint = np.array([[0, 0, 0], [5, -1, -7], [-7, -5, -3], [-13, -12, -9], [7, 6, 3]])
+    """Long bricks laid across the street, each a slightly different tan, one in eight dull pink or ochre, with pale joints."""
+    r = np.random.default_rng(seed + 70); out = np.zeros((N, N, 3), np.uint8); out[:] = JOINT; tint = np.array([[0, 0, 0], [5, -1, -7], [-7, -5, -3], [-13, -12, -9], [7, 6, 3], [2, 2, 2], [-4, -4, -4], [7, -7, -5]])
     for row in range(4):
         for c in range(2):
-            xs = (8 * (row % 2) + 16 * c + np.arange(15)) % N; b = r.integers(1, 4); t = tint[r.integers(5)]; k = np.full((7, 15), float(b)); k[0] += 1; k[-1] -= 1
+            xs = (8 * (row % 2) + 16 * c + np.arange(15)) % N; b = r.integers(1, 4); t = tint[r.integers(8)]; k = np.full((7, 15), float(b)); k[0] += 1; k[-1] -= 1
             for _ in range(3): k[r.integers(1, 6), r.integers(0, 14)] -= 1
             out[np.ix_(row * 8 + np.arange(7), xs)] = np.clip(paint(TAN, k).astype(int) + t, 0, 255)
     return out
@@ -232,6 +249,19 @@ def lattice(wall, row):
     out[(x == bars[0]) | (x == bars[1])] = MUNTIN[3]; side = np.minimum(np.minimum(x, 31 - x), np.minimum(Y, end - 1 - Y))
     out[side == 5] = MUNTIN[1]; out[side == 4] = MUNTIN[4]; out[side == 3] = MUNTIN[2]; m = side < 3; out[m] = paint(wall, np.where(side == 0, 0, np.where(side == 2, 1, 2.6)))[m]; return out
 
+LIME = pal("#a99f86", "#c4baa0", "#d8cfb6", "#e3dbc4", "#ece6d2"); TIMBER = pal("#31271e", "#44372a", "#574738", "#6b5947", "#7f6b56")
+
+
+def framed(kind, s=1):
+    """Aged plaster with thin dark timbers: "post" on both edges, "beam" along the bottom, "brace" a slanting one between posts."""
+    x, y = grid(); out = plaster(LIME, s + 3); r = np.random.default_rng(s); grain = r.random((N, N)) < 0.12
+    def wood(m, v): k = 2.0 + (v == 0) * 1.4 - (v >= 6) * 1.6 - grain * 0.8; out[m] = paint(TIMBER, k)[m]
+    if kind == "brace": v = np.floor(x * 0.72 + y * 0.72 - 19.5); wood((v >= 0) & (v < 7), v)
+    if kind in ("post", "brace"): wood(x < 5, x + (x == 4) * 6); wood(x > 26, x - 27 + (x == 31) * 6)
+    if kind == "beam": wood(y > 22, (y - 23) * 0.75); wood(y < 3, y * 3.0)
+    return out
+
+
 SHINGLE = pal("#303a34", "#404c45", "#515e55", "#647166", "#7b877b")
 
 
@@ -248,12 +278,29 @@ def shingles(p, seed=1):
     return paint(p, k)
 
 
+GRASS = pal("#46602a", "#526e31", "#5e7d39", "#6b8d42", "#7ba04e")
+
+
 def trodden(p, seed=1):
-    """A sandy street, walked bare: flat patches, a few darker scuffs."""
-    r = np.random.default_rng(seed + 60); k = patches(seed + 60, 7, (6, 14), (2, 4), 2.6, 0.7)
-    for _ in range(5): a, b, w = r.integers(N), r.integers(N), r.integers(3, 8); k[b, (a + np.arange(w)) % N] = 1.2
-    for _ in range(3): k[r.integers(N), r.integers(N)] = 0.3
-    return paint(p, k)
+    """A sandy street, walked bare: browner where it is worn, in soft shapes that end before the block does, so that no grid shows; a few scuffs."""
+    r = np.random.default_rng(seed + 60); x, y = grid(); out = paint(p, np.full((N, N), 2.0))[..., :3].astype(float); brown = np.array([172, 146, 112.0]); w = np.zeros((N, N))
+    for _ in range(4): a, b, u, v = r.uniform(7, 25), r.uniform(7, 25), r.uniform(4, 9), r.uniform(2.5, 5); w = np.maximum(w, np.clip(1.25 - np.hypot((x - a) / u, (y - b) / v), 0, 0.75))
+    w *= np.clip(np.minimum(np.minimum(x, y), N - 1 - np.maximum(x, y)) / 3, 0, 1); w = np.round((w + 0.12 * r.random((N, N))) * 4) / 4 * 0.8; out = out * (1 - w[..., None]) + brown * w[..., None]
+    for _ in range(4): a, b, n = r.integers(2, 22), r.integers(2, 30), r.integers(3, 8); out[b, a:a + n] = p[1]; out[b + 1, a + 1:a + n] = p[3]
+    return out.astype(np.uint8)
+
+
+def grass_edge(seed=1):
+    """Blades of grass seen from above, reaching over the edge of a path; the rest is clear."""
+    r = np.random.default_rng(seed); out = np.zeros((N, N, 4), np.uint8); long = np.clip(8 + 5 * np.sin(np.arange(N) * 2 * np.pi / N * 2 + 1) + r.integers(-5, 6, N), 1, 20).astype(int)
+    for i, n in enumerate(long): out[:n, i, :3] = GRASS[np.clip(r.integers(0, 4, n) + (np.arange(n) > n - 3), 0, 4)]; out[:n, i, 3] = 255
+    return out
+
+
+def flags(p, seed=1):
+    """Big rough slabs of every shape, set in pale mortar."""
+    r = np.random.default_rng(seed + 70); g = [(i * 10.67 + r.uniform(1, 9), j * 10.67 + r.uniform(1, 9), r.choice([-0.7, 0, 0.3, 0.8])) for i in range(3) for j in range(3)]; x, y = grid(); D = np.array([np.hypot((x - a + 16) % N - 16, ((y - b + 16) % N - 16) * 1.15) for a, b, _ in g]); o = np.argsort(D, axis=0); d = np.take_along_axis(D, o[1:2], 0)[0] - np.take_along_axis(D, o[:1], 0)[0]
+    k = 2.6 + np.array([q[2] for q in g])[o[0]] - (d < 3.2) * 0.8; k[d < 1.5] = 0; return paint(p, k)
 
 
 ART = {
@@ -261,6 +308,7 @@ ART = {
     "sage_plaster": lambda s: plaster(SAGE, s + 11), "ochre_plaster": lambda s: plaster(OCHRE, s + 21), "grey_plaster": lambda s: plaster(GREY, s + 31), "rose_plaster": lambda s: plaster(ROSE, s + 41),
     "sage_beam": lambda s: band(SAGE, DARK, 14), "ochre_beam": lambda s: band(OCHRE, DARK, 14, 2), "grey_beam": lambda s: band(GREY, DARK, 14, 3), "cream_beam": lambda s: band(CREAM, REDWOOD, 8, 4), "rose_beam": lambda s: band(ROSE, REDWOOD, 8, 5),
     "cream_post": lambda s: upright(CREAM, REDWOOD, 6), "rose_post": lambda s: upright(ROSE, REDWOOD, 6, 2), "cream_braces": lambda s: braces(CREAM, REDWOOD), "street_bricks": street,
+    "tan_flagstones": lambda s: flags(pal("#6f6150", "#94846b", "#ab9b80", "#beae92", "#d1c3a8"), s), "grey_house_bricks": lambda s: small_bricks(pal("#6b665f", "#827c73", "#979085", "#aca598", "#c2bbad"), s + 7), "warm_paving": lambda s: slabs(pal("#a39a8b", "#b9af9e", "#cdc3b1", "#dad1c0", "#e7dfd0"), BRICK, s + 3, 0.7), "dark_boards": lambda s: upright_boards(pal("#2a211c", "#3c3029", "#50423a", "#66564b", "#7f6d60"), s),
     "city_wall_bricks": lambda s: small_bricks(SAND, s), "smooth_marble": lambda s: paint(MARBLE, patches(5, 4, (9, 15), (1, 3), 3, 0.6)), "carved_capital": lambda s: capital(MARBLE), "dentil_moulding": lambda s: dentils(MARBLE), "carved_frieze": lambda s: garland(MARBLE),
     "red_roof_tiles": lambda s: tiles(RED, s), "cream_plaster": lambda s: plaster(CREAM, s), "rabbit_crest": lambda s: rabbit(WHITE, RED), "timbered_cream_plaster": lambda s: timber(CREAM, OAK, s),
     "pale_paving": lambda s: slabs(PALE, PAVE, s, 0.6), "white_town_bricks": lambda s: slabs(WHITE, BRICK, s, 0.4), "palace_boards": lambda s: boards(PALACE, s), "palace_wood": lambda s: ends(PALACE), "palace_roof_tiles": lambda s: tiles(BLUE, s), "paper_window": lambda s: paper(PAPER, PALACE),

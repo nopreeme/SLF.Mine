@@ -3,7 +3,7 @@
     python tools/gen_town.py
 
 The two doors are the looks of the waxed oxidized and the waxed exposed copper door, which in the game look just like the ones without wax: they open by hand. In the same way the waxed exposed and
-waxed weathered cut copper (with stairs and slab) are orange and blue roof tiles, and the plain waxed exposed and weathered copper the rock of the cliffs.
+waxed weathered cut copper (with stairs and slab) are orange and blue roof tiles, waxed oxidized ones Rabituza's red ones, and the plain waxed exposed and weathered copper the rock of the cliffs.
 The rest are models an item display shows (slf:town/<name>), 16 units to a block: the block in front of the wall, with the wall at z = 0.
 """
 from __future__ import annotations
@@ -17,16 +17,21 @@ TOOLS = Path(__file__).resolve().parent; ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 import block_art as A  # noqa: E402
 from png_out import save_png  # noqa: E402
+import glass  # noqa: E402
+import rabituza_models as R  # noqa: E402
 from world import firstia, weathered  # noqa: E402
 
 RP = ROOT / "resource_pack" / "assets"; N = 32
 DOORS = {"waxed_oxidized_copper_door": ("green_door", "Green Town Door"), "waxed_exposed_copper_door": ("arched_door", "Arched Town Door"), "waxed_weathered_copper_door": ("plank_door", "Weathered Door")}
-ROOFS = {"waxed_exposed_cut_copper": ("orange_tiles", "Orange Tile", A.ORANGE), "waxed_weathered_cut_copper": ("blue_tiles", "Blue Tile", A.pal("#2c4a72", "#3d6394", "#5480b2", "#739ecb", "#9abfdf"))}
-ROCKS = {"waxed_exposed_copper": ("tan_cliff", "Tan Cliff Rock", A.pal("#7d6a58", "#9b8671", "#b5a189", "#c8b69d", "#d8c9b2")), "waxed_weathered_copper": ("pale_cliff", "Pale Cliff Rock", A.pal("#6b7378", "#879094", "#a0a9ab", "#b6bebd", "#cbd1ce"))}
+ROOFS = {"waxed_exposed_cut_copper": ("orange_tiles", "Orange Tile", A.ORANGE), "waxed_oxidized_cut_copper": ("rose_tiles", "Red Tile", R.TILE), "waxed_weathered_cut_copper": ("blue_tiles", "Blue Tile", A.pal("#2c4a72", "#3d6394", "#5480b2", "#739ecb", "#9abfdf"))}
+ROCKS = {"waxed_exposed_copper": ("tan_cliff", "Tan Cliff Rock", A.pal("#7d6a58", "#9b8671", "#b5a189", "#c8b69d", "#d8c9b2")), "oxidized_copper_bulb": ("violet_cliff", "Violet Cliff Rock", A.pal("#837d9c", "#a39db8", "#bdb7cd", "#d2cdde", "#e6e2ee")), "waxed_weathered_copper": ("pale_cliff", "Pale Cliff Rock", A.pal("#6b7378", "#879094", "#a0a9ab", "#b6bebd", "#cbd1ce"))}
 BLOOMS = {"waxed_oxidized_copper": ("violet_bark", "Violet Blossom Bark", ("#7a4be0", "#5a32c0", "#9a6cf0", "#4a58d8")), "waxed_chiseled_copper": ("teal_bark", "Teal Blossom Bark", ("#2fd0c0", "#1fa8a8", "#58e8c8", "#3a9ae0")),
           "waxed_exposed_chiseled_copper": ("pink_bark", "Pink Blossom Bark", ("#f0508c", "#e83a5a", "#ff86b4", "#d0409c")), "waxed_weathered_chiseled_copper": ("gold_bark", "Golden Blossom Bark", ("#f4d23c", "#f0a030", "#c8e040", "#ffe880"))}          # the Prismatic Forest Grotto
 WOOD = {"waxed_oxidized_copper_grate": ("tan_bricks", "Tan Town Bricks", lambda i: A.small_bricks(A.TOWN_TAN, i + 60)), "waxed_copper_block": ("clapboard", "Weathered Clapboard", lambda i: A.clapboard(A.WEATHERED, i)), "waxed_copper_bulb": ("upright_boards", "Weathered Boards", lambda i: A.upright_boards(A.WEATHERED, i)), "waxed_oxidized_copper_bulb": ("trodden_earth", "Trodden Earth", lambda i: A.trodden(A.SANDY, i)),
-        "waxed_exposed_copper_bulb": ("lattice_low", "Lattice Window, Lower Half", lambda i: A.lattice(A.WEATHERED, 0)), "waxed_weathered_copper_bulb": ("lattice_high", "Lattice Window, Upper Half", lambda i: A.lattice(A.WEATHERED, 1)), "waxed_copper_grate": ("lattice_small", "Small Lattice Window", lambda i: A.lattice(A.WEATHERED, 2))}          # Firstia; all full blocks
+        "waxed_exposed_copper_bulb": ("lattice_low", "Lattice Window, Lower Half", lambda i: A.lattice(A.WEATHERED, 0)), "waxed_weathered_copper_bulb": ("lattice_high", "Lattice Window, Upper Half", lambda i: A.lattice(A.WEATHERED, 1)), "waxed_copper_grate": ("lattice_small", "Small Lattice Window", lambda i: A.lattice(A.WEATHERED, 2)),
+        **{f"oxidized_{b}": (f"framed_{k}", f"Timber Framing, {w}", lambda i, k=k: A.framed(k, i)) for b, k, w in (("copper", "post", "Posts"), ("chiseled_copper", "beam", "Beam"), ("copper_grate", "brace", "Brace"))}}          # Firstia; all full blocks
+TOWN_WALL = {"dead_tube_coral_block": ("bricks", "Secondil Wall Bricks", 3), "dead_brain_coral_block": ("ledge", "Secondil Wall Ledge", 1), "dead_bubble_coral_block": ("corbels", "Secondil Wall Corbels", 1), "dead_horn_coral_block": ("foot", "Brown Wall Plaster", 2),
+             "dead_fire_coral_block": ("slit", "Slit Window", 1), "oxidized_cut_copper": ("arch", "Arched Slit Window", 1)}          # full blocks of the game that never change and that nobody builds with
 LETTERS = {"I": "###|.#.|.#.|.#.|###", "B": "##.|#.#|##.|#.#|##.", "T": "###|.#.|.#.|.#.|.#.", "E": "###|#..|##.|#..|###", "M": "#...#|##.##|#.#.#|#...#|#...#", "X": "#.#|#.#|.#.|#.#|#.#", "F": "###|#..|##.|#..|#..", "R": "##.|#.#|##.|#.#|#.#", "S": "###|#..|###|..#|###", "A": "###|#.#|###|#.#|#.#"}
 GATEWOOD = A.pal("#6a4726", "#8c6238", "#ab7e4b", "#c49a62", "#dcb981"); ROPE = A.pal("#7a684a", "#9d8a66", "#bba983", "#d3c4a0", "#e8dcc0")
 CAP = A.pal("#a8648e", "#cf86ae", "#eaa8c8", "#f8c8dc", "#ffe6f0")
@@ -142,6 +147,11 @@ def shelf(c):
     return ({"cap": f"shelf_{c}", "rim": "shelf_rim"}, [{**e, "light_emission": 9} for e in (box((4, 7, 0), (12, 8.6, 16), "cap", FULL), box((0, 7, 4), (16, 8.6, 12), "cap", FULL), box((1.8, 7.02, 1.8), (14.2, 8.62, 14.2), "cap", FULL), box((4, 8.6, 3), (12, 9.4, 13), "cap", FULL), box((3, 8.58, 4), (13, 9.38, 12), "cap", FULL), box((4.5, 6.2, 4.5), (11.5, 7, 11.5), "rim", FULL))])
 
 
+def white_floor():
+    """The floor of the white room where a newcomer chooses (tools/world/places.py): white, a breath darker towards the walls, so that one sees where it ends."""
+    d = np.hypot(*np.meshgrid(np.arange(64) - 31.5, np.arange(64) - 31.5)) / 44.6; v = 255 - 20 * np.clip(d, 0, 1) ** 2; return Image.fromarray(np.dstack([v, v, np.minimum(v + 2, 255), np.full((64, 64), 255)]).astype(np.uint8), "RGBA")
+
+
 def night_sky(top=False):
     """A piece of the Hidden Garden's sky: stars, and drifts of cloud that run on into the next piece at every edge."""
     n = 128; y, x = np.mgrid[0:n, 0:n] * 2 * np.pi / n; r = np.random.default_rng(9 + top); k = np.sin(x + 1.4 * np.sin(y)) + 0.7 * np.sin(2 * x - y + 1) + 0.5 * np.sin(3 * y + x + 2 + np.sin(2 * x)); a, b, c = (np.array(q, float) for q in ((13, 17, 46), (24, 32, 74), (44, 54, 104)))
@@ -178,7 +188,8 @@ def moon():
 
 PETALS = {"pink": A.pal("#c05088", "#e0709f", "#f49abc", "#fbc0d4", "#ffe4ec"), "magenta": A.pal("#8a1c78", "#b02c98", "#d048b4", "#e878cc", "#f8b0e4"), "orange": A.pal("#c05a18", "#e07c24", "#f49c3c", "#fcc068", "#ffe2a0")}
 MODELS = {
-    **{f"giant_flower_{c}": giant(c) for c in PETALS}, "night_sky": ({"sky": "night_sky"}, [{"from": [0, 0, 8], "to": [16, 16, 8], "shade": False, "light_emission": 15, "faces": {s: {"texture": "#sky", "uv": [0, 0, 16, 16]} for s in ("north", "south")}}]),
+    **{f"giant_flower_{c}": giant(c) for c in PETALS}, "white_floor": ({"floor": "white_floor"}, [{"from": [0, 8, 0], "to": [16, 8, 16], "shade": False, "light_emission": 15, "faces": {"up": {"texture": "#floor", "uv": [0, 0, 16, 16]}}}]),
+    "night_sky": ({"sky": "night_sky"}, [{"from": [0, 0, 8], "to": [16, 16, 8], "shade": False, "light_emission": 15, "faces": {s: {"texture": "#sky", "uv": [0, 0, 16, 16]} for s in ("north", "south")}}]),
     "night_top": ({"sky": "night_top"}, [{"from": [0, 8, 0], "to": [16, 8, 16], "shade": False, "light_emission": 15, "faces": {"down": {"texture": "#sky", "uv": [0, 0, 16, 16]}}}]), "moon": ({"moon": "moon"}, [{"from": [0, 0, 8], "to": [16, 16, 8], "shade": False, "light_emission": 15, "faces": {s: {"texture": "#moon", "uv": [0, 0, 16, 16]} for s in ("north", "south")}}]), "shelf_mushroom": shelf("pink"), "shelf_mushroom_pale": shelf("pale"),
     "wall_lamp": ({"iron": "lamp_iron", "glass": "lamp_glass"}, [box((7, 5, 0), (9, 14, 0.8), "iron"), box((7.5, 12.4, 0.8), (8.5, 13.4, 6), "iron"), box((5.4, 10, 3.4), (10.6, 11.2, 8.6), "iron"), box((6.4, 11.2, 4.4), (9.6, 12.4, 7.6), "iron"), box((7.4, 12.4, 5.4), (8.6, 14.6, 6.6), "iron"), box((6, 4, 4), (10, 10, 8), "glass", FULL), box((5.6, 3, 3.6), (10.4, 4, 8.4), "iron"), box((7.2, 1.8, 5.2), (8.8, 3, 6.8), "iron")]),
     "planter": ({"crate": "crate", "leaf": "greens_violet"}, crate(0.5, 15.5, 0, 7, 12, "leaf")), "planter_white": ({"crate": "crate", "leaf": "greens_white"}, crate(0.5, 15.5, 0, 7, 12, "leaf")), "window_box": ({"crate": "crate", "leaf": "greens_red"}, crate(-1, 17, 9, 13, 5.5, "leaf")),
@@ -211,6 +222,8 @@ def fruit(colours, seed):
 
 CRATE_DARK = "#3a2a18"; LEAN = {"origin": [8, 0, 8], "axis": "x", "angle": 22.5}
 MODELS.update({
+    "grass_edge": ({"grass": "grass_edge"}, [box((0, 0, 0), (16, 0.3, 16), "grass", {"up": [0, 0, 16, 16]})]),          # grass that creeps over the edge of a path, from the back (-z)
+    "pebbles": ({"stone": "pebble"}, [box((x, 0, z), (x + w, h, z + d), "stone", {s: [2, 2, 6, 6] for s in ALL}, {"origin": [x + w / 2, 0, z + d / 2], "axis": "y", "angle": a}) for x, z, w, d, h, a in ((3, 4, 3, 2, 0.9, 22.5), (6.6, 5.4, 1.4, 1.2, 0.5, 0), (10, 9, 2.2, 1.8, 0.7, -22.5), (5, 11.4, 1.2, 1, 0.4, 45))]),
     "clay_jar": ({"clay": "clay"}, [box((8 - q, y0, 8 - q * 0.42), (8 + q, y1, 8 + q * 0.42), "clay", None, {"origin": [8, 0, 8], "axis": "y", "angle": a}) for y0, y1, q in ((0, 1.5, 3.6), (1.5, 3.5, 4.8), (3.5, 6, 5.8), (6, 10.5, 6.4), (10.5, 12.5, 5.6), (12.5, 13.6, 4.2), (13.6, 15, 4.9)) for a in (-45, 0, 45, 90)]),
     **{f"fruit_{k}": ({"crate": "crate", "fruit": f"fruit_{k}"}, [box((0, 1, 1), (16, 5, 15), "crate", None, LEAN), box((0.8, 5, 1.8), (15.2, 6.2, 14.2), "fruit", {"up": [0, 0, 16, 16]}, LEAN), box((0, 1, 14.2), (16, 6.8, 15), "crate", None, LEAN), box((0, 1, 1), (16, 6.8, 1.8), "crate", None, LEAN), box((0, 1, 1), (0.8, 6.8, 15), "crate", None, LEAN), box((15.2, 1, 1), (16, 6.8, 15), "crate", None, LEAN), box((0.5, 0, 1), (2, 5, 2.5), "crate"), box((14, 0, 1), (15.5, 5, 2.5), "crate")]) for k in ("red", "gold")},
     "notice_big": ({"paper": "notice_big", "crate": "crate"}, [box((1.5, 0, 0), (14.5, 18, 0.9), "paper", {s: [0, 0, 16, 16] if s == "south" else [0, 0, 1, 1] for s in ALL + ["down"]})]),
@@ -377,6 +390,7 @@ def ring(r0, r1, z1, z0=-0.5, n=15):
 MODELS.update({                                                # the great gate of Thirdrema: a round shaft one block high (shown as high as it has to be), and the arch
     "column": ({"stone": "fluted"}, big(1, round_post(0, 0.36, -0.5, 0.5, "stone"))), "gate_ring": ({"stone": "pale_stone"}, big(4, ring(3.9, 4.62, -0.1, -2.6) + ring(4.62, 5.08, 0.28) + ring(5.08, 5.45, 0.05)))})
 for _k in ("stone_arch", "bay_window", "rug"): MODELS[_k] = halved(MODELS[_k])
+MODELS.update(R.models(big, part))
 
 
 def dump(path, obj): path.parent.mkdir(parents=True, exist_ok=True); path.write_text(json.dumps(obj) + "\n", encoding="utf-8", newline="\n")
@@ -386,7 +400,7 @@ def main():
     T = RP / "slf" / "textures" / "block" / "town"; y, x = np.mgrid[0:N, 0:N]
     lamp = A.paint(LAMP, np.where((x < 3) | (x > 28), 0, 3.4 - np.abs(y - 18) / 9)); lamp[(x < 2) | (x > 29) | (y < 2) | (y > 29)] = IRON[1]
     oval = np.array(written(N, N, 0)); oval[:, :, :3] = (222, 214, 190); oval[np.hypot((x - 15.5) / 15.5, (y - 15.5) / 11) > 1] = 0; oval[(np.hypot((x - 15.5) / 15.5, (y - 15.5) / 11) > 0.84) & (oval[..., 3] > 0), :3] = (92, 80, 60); oval[14:16, 9:23, :3] = oval[18, 11:20, :3] = (110, 96, 74); items = np.zeros((64, 64, 4), np.uint8); items[:20] = np.array(written(64, 20, 0, "ITEM"))
-    own = {"clay": rgba(A.paint(A.pal("#4a5260", "#626c7c", "#7b8696", "#959fac", "#b4bcc6"), 3.4 - x / 12 + 0.4 * np.sin(y * 0.8))), "fruit_red": fruit(("#6a1418", "#94222a", "#bc3a3c", "#dc625a", "#f09a88"), 1), "fruit_gold": fruit(("#7a5a14", "#a8821e", "#d0a834", "#e8c858", "#f6e498"), 2), "notice_big": written(N, N, 5, None, True), "notice_small": written(N, N, 6), "sign_oval": Image.fromarray(oval, "RGBA"), "sign_item": Image.fromarray(items, "RGBA")}
+    own = {"grass_edge": Image.fromarray(A.grass_edge(), "RGBA"), "pebble": rgba(A.paint(A.pal("#8c8478", "#a39b8d", "#b9b1a2", "#cbc4b5", "#dcd6c8"), 3.0 - y / 14)), "clay": rgba(A.paint(A.pal("#4a5260", "#626c7c", "#7b8696", "#959fac", "#b4bcc6"), 3.4 - x / 12 + 0.4 * np.sin(y * 0.8))), "fruit_red": fruit(("#6a1418", "#94222a", "#bc3a3c", "#dc625a", "#f09a88"), 1), "fruit_gold": fruit(("#7a5a14", "#a8821e", "#d0a834", "#e8c858", "#f6e498"), 2), "notice_big": written(N, N, 5, None, True), "notice_small": written(N, N, 6), "sign_oval": Image.fromarray(oval, "RGBA"), "sign_item": Image.fromarray(items, "RGBA")}
     own |= {"shingles": rgba(A.shingles(A.SHINGLE)), "trim_wood": rgba(A.paint(A.WEATHERED, 1.7 + 0.5 * np.sin(y * 1.3) + 0.4 * ((x * 3 + y * 7) % 13 < 2)))}
     grain = 2 + 0.7 * np.sin(x * 1.1 + 0.8 * np.sin(y / 5)) + 0.4 * ((x * 5 + y) % 19 < 2); own |= {"gate_log": rgba(A.paint(GATEWOOD, grain)), "gate_stake": rgba(A.paint(GATEWOOD, grain + 0.4)), "rope": rgba(A.paint(ROPE, 2 + 1.4 * np.sin((x + y) * 1.57))), "gate_exit": gate_board("EXIT"), "gate_name": gate_board("FIRSTIA"), "holo_green": holo(HOLO["green"]), "banner": banner(), "hang_bar": hang_bar(), "gate_plank": rgba(A.paint(GATEWOOD, 2.2 + 0.6 * np.sin(y * 1.4 + 1.5 * np.sin(x / 5)) - (y % 4 == 3) * 0.7)), **{f"glow_{c}": holo(q, 32) for c, q in HOLO.items()}}
     sea = np.sin(x / 5.1 + 1.2 * np.sin(y / 4)) + np.sin(y / 3.7 + x / 9); chart = A.paint(A.pal("#8a6a3c", "#a8854c", "#c4a264", "#d6ba80", "#e6d2a0"), 2.6 + 0.6 * sea); chart[sea > 1.35] = (88, 128, 74); chart[sea < -1.5] = (84, 120, 190); chart[:1] = chart[19:20] = (120, 90, 52)
@@ -398,7 +412,8 @@ def main():
     own |= {"fluted": rgba(A.paint(A.pal("#b9b3aa", "#cfcac2", "#dfdbd4", "#ebe8e2", "#f6f4f0"), 2.6 + 1.3 * np.sin(x * 2 * np.pi / 8))), "pale_stone": rgba(A.paint(A.pal("#a59c8a", "#bdb4a2", "#d2cab8", "#e2dccc", "#f0ece0"), 2.4 + 0.5 * np.sin(x * 2.1 + y) + 0.4 * ((x * 7 + y * 3) % 11 < 2))), "copper_hood": rgba(A.paint(A.pal("#6e3620", "#8e4a2c", "#ac6240", "#c67e58", "#dc9c78"), 2.2 + 0.8 * np.sin(x * 0.8))), "cork": rgba(A.paint(A.pal("#4e2a18", "#643a22", "#7a4a2c", "#8c5a38", "#a07048"), 2 + ((x * 7 + y * 13 + x * y) % 9) / 4 - 1)), "map_art": rgba(chart), "bay_pane": rgba(bay),
             "teal_window": rgba(teal), "rug": rgba(rug), "bottles": rgba(flasks), "roll": rgba(A.paint(A.pal("#9a8a68", "#b8a884", "#d0c29e", "#e2d8b8", "#f0e8d0"), 2.4 + 1.2 * np.cos(x * 0.8))), "written_board": written(N, 32, 5)}
     art = {**own, "lamp_iron": rgba(A.paint(IRON, 2 + 0.8 * np.sin(x * 1.7 + y))), "lamp_glass": rgba(lamp), "crate": rgba(np.transpose(planks(CRATE, 7), (1, 0, 2))), "greens_violet": greens(("#7a5ad0", "#9a7ae8", "#5a48b0"), 1), "greens_white": greens(("#f4f4ee", "#f0d860", "#ffffff"), 2), "greens_red": greens(("#e05038", "#f0c040", "#e88030", "#f4e070"), 3),
-           **{f"awning_{c}": awning(p) for c, p in CLOTH.items()}, **{f"scallop_{c}": scallop(p) for c, p in CLOTH.items()}, **{f"sign_{i}": board(i) for i in ICONS}, "moon": moon(), "night_sky": night_sky(), "night_top": night_sky(True), "heart": rgba(A.paint(A.pal("#c08a18", "#e0b030", "#f4d058", "#fce890", "#fffbd0"), 1.5 + (x * 7 + y * 5) % 3)), **{f"shelf_{c}": rgba(A.paint(A.pal(*q), 4 - 3 * np.hypot(x - 15.5, y - 15.5) / 21 - 0.5 * ((x * 5 + y * 3) % 11 < 2))) for c, q in (("pink", ("#b0609c", "#d484b8", "#eca6cc", "#f8c6dc", "#fde4ee")), ("pale", ("#b89488", "#d8b8a8", "#ecd4c4", "#f8e8dc", "#fffaf2")))}, "shelf_rim": rgba(A.paint(A.pal("#c8a0b4", "#dcbccc", "#ecd6e0", "#f6e8ee", "#ffffff"), 2.0 + (np.arctan2(y - 15.5, x - 15.5) * 9 % 2 < 1))), **{f"petal_{c}": rgba(A.paint(p, 4 - 3.4 * np.hypot(x - 15.5, y - 15.5) / 21 - 0.7 * (np.abs((x - 15.5) * 0.7) % 5 < 1))) for c, p in PETALS.items()}}
+           **{f"awning_{c}": awning(p) for c, p in CLOTH.items()}, **{f"scallop_{c}": scallop(p) for c, p in CLOTH.items()}, **{f"sign_{i}": board(i) for i in ICONS}, "moon": moon(), "white_floor": white_floor(), "night_sky": night_sky(), "night_top": night_sky(True), "heart": rgba(A.paint(A.pal("#c08a18", "#e0b030", "#f4d058", "#fce890", "#fffbd0"), 1.5 + (x * 7 + y * 5) % 3)), **{f"shelf_{c}": rgba(A.paint(A.pal(*q), 4 - 3 * np.hypot(x - 15.5, y - 15.5) / 21 - 0.5 * ((x * 5 + y * 3) % 11 < 2))) for c, q in (("pink", ("#b0609c", "#d484b8", "#eca6cc", "#f8c6dc", "#fde4ee")), ("pale", ("#b89488", "#d8b8a8", "#ecd4c4", "#f8e8dc", "#fffaf2")))}, "shelf_rim": rgba(A.paint(A.pal("#c8a0b4", "#dcbccc", "#ecd6e0", "#f6e8ee", "#ffffff"), 2.0 + (np.arctan2(y - 15.5, x - 15.5) * 9 % 2 < 1))), **{f"petal_{c}": rgba(A.paint(p, 4 - 3.4 * np.hypot(x - 15.5, y - 15.5) / 21 - 0.7 * (np.abs((x - 15.5) * 0.7) % 5 < 1))) for c, p in PETALS.items()}}
+    art |= R.art()
     for name, im in art.items(): save_png(im, T / f"{name}.png")
     for name, (tex, els) in MODELS.items():
         dump(RP / "slf" / "models" / "town" / f"{name}.json", {"textures": {**{k: f"slf:block/town/{v}" for k, v in tex.items()}, "particle": f"slf:block/town/{next(iter(tex.values()))}"}, "elements": els}); dump(RP / "slf" / "items" / "town" / f"{name}.json", {"model": {"type": "minecraft:model", "model": f"slf:town/{name}"}})
@@ -429,9 +444,14 @@ def main():
     for block, look, word, p in (("waxed_exposed_copper_grate", "red_glow", "Red Cleft Light", A.pal("#a82a30", "#d0443e", "#ea6a58", "#f8937a", "#ffc0a4")), ("waxed_weathered_copper_grate", "pale_glow", "Pale Cleft Light", A.pal("#5f9c84", "#86bea0", "#a8d8ba", "#c8ecd2", "#e8fbe6"))):
         save_png(rgba(A.paint(p, 2.6 + 0.35 * np.sin(np.arange(32) * 2 * np.pi / 32)[None, :] * np.ones((32, 1)))), T / f"{look}.png"); glow(look, [look], 15); states(block, {"": {"model": f"slf:block/town/{look}_0"}}); item(block, f"{look}_0"); names[block] = word
     for block, (look, word, draw) in WOOD.items():
-        n = 1 if "lattice" in look else 3
+        n = 1 if "lattice" in look else 6 if look == "trodden_earth" else 3; turns = (0, 90, 180, 270) if look == "trodden_earth" else (0,)
         for i in range(n): save_png(rgba(draw(i)), T / f"{look}_{i}.png"); dump(B / f"{look}_{i}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"slf:block/town/{look}_{i}"}})
-        states(block, {"": [{"model": f"slf:block/town/{look}_{i}"} for i in range(n)]}); item(block, f"{look}_0"); names[block] = word
+        states(block, {"": [{"model": f"slf:block/town/{look}_{i}", **({"y": q} if q else {})} for i in range(n) for q in turns]}); item(block, f"{look}_0"); names[block] = word
+    for block, (part, word, n) in TOWN_WALL.items():
+        for i in range(n):
+            save_png(rgba(A.wall_part(part, i + 71)), T / f"wall_{part}_{i}.png"); s = f"slf:block/town/wall_{part}_{i}"
+            dump(B / f"wall_{part}_{i}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": s}} if part in ("bricks", "foot") else {"parent": "minecraft:block/cube_column", "textures": {"side": s, "end": "slf:block/town/wall_bricks_0"}})
+        states(block, {"": [{"model": f"slf:block/town/wall_{part}_{i}"} for i in range(n)]}); item(block, f"wall_{part}_0"); names[block] = word
     for block, (look, word, p) in ROOFS.items():
         save_png(rgba(A.tiles(p, 5)), T / f"{look}.png"); tex = f"slf:block/town/{look}"; dump(B / f"{look}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": tex}}); states(block, {"": {"model": tex}}); item(block, look)
         for m, parent in (("_stairs", "stairs"), ("_stairs_inner", "inner_stairs"), ("_stairs_outer", "outer_stairs"), ("_slab", "slab"), ("_slab_top", "slab_top")): dump(B / f"{look}{m}.json", {"parent": f"minecraft:block/{parent}", "textures": {"bottom": tex, "top": tex, "side": tex}})
@@ -450,8 +470,12 @@ def main():
             {"from": [0, 11 + i, 0], "to": [16, 11 + i, 16], "shade": False, "light_emission": 9, "faces": face("#top", "up", "down")}]})
     states("torchflower", {"": [{"model": f"slf:block/town/spider_lily_{i}", "y": 90 * a} for i in range(2) for a in range(2)]}); names["torchflower"] = "Red Spider Lily"
     dump(RP / "slf" / "models" / "item" / "town" / "spider_lily.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "slf:block/town/spider_lily_0"}}); dump(RP / "minecraft" / "items" / "torchflower.json", {"model": {"type": "minecraft:model", "model": "slf:item/town/spider_lily"}})
+    for look in glass.LOOKS:                                   # windows one can look through (tools/glass.py)
+        for h in glass.HALVES: save_png(Image.fromarray(glass.picture(look, h == "upper"), "RGBA"), T / f"glass_{look}_{h}.png"); dump(B / f"glass_{look}_{h}.json", {"textures": {"all": f"slf:block/town/glass_{look}_{h}", "particle": f"slf:block/town/glass_{look}_{h}"}, "elements": glass.model(h == "upper")})
+    states("iron_door", glass.blockstate()["variants"])
     L = RP / "slf" / "lang" / "en_us.json"; words = json.loads(L.read_text(encoding="utf-8")); new = {**words, **{f"block.minecraft.{d}": n for d, (_, n) in DOORS.items()}, **{f"block.minecraft.{b}": n for b, n in names.items()}}
     if new != words: L.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    dump(RP / "slf" / "font" / "magic_door.json", {"providers": [{"type": "bitmap", "file": "slf:block/town/r_door.png", "height": 132, "ascent": 129, "chars": ["\ue000"]}]})          # the magic door as a letter: 3.3 blocks high in a text_display
     print(f"gen_town: {len(DOORS)} doors, {len(MODELS)} models")
 
 

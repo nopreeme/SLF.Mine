@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/stairs", "textures": {"bottom": "slf:block/town/rose_tiles", "top": "slf:block/town/rose_tiles", "side": "slf:block/town/rose_tiles"}}

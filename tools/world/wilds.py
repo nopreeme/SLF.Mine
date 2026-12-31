@@ -8,10 +8,23 @@ from . import trees as T
 from .canvas import Frame
 from .land import noise
 
-SIGNS = [(-150, 40, "e", ["Rampant Forest", "Keep to the", "road"]), (-560, 208, "e", ["Firstia  >", "", "<  Secondil"]), (-970, 185, "e", ["The bridge", "THE SNAKE", "is near. Turn", "back!"]), (-1106, 158, "w", ["Secondil", "The Crafted", "City"])]
-CAMPS = [(-438, 172), (-776, 250)]                             # a traveller's fire beside the road
-LAIRS = [(-640, 330), (-310, -30), (-930, 60)]                 # the goblins' huts, away from it
-SPRING = (-352, 96); SNAKE, DIRT = 24, 18                                # the snake's clearing, and the round of bare dirt in it (radius)
+SIGNS = [(-113, 5, "e", ["Rampant Forest", "Keep to the", "road"]), (-176, 14, "e", ["Firstia  >", "", "<  Secondil"]), (-172, 88, "e", ["The bridge", "THE SNAKE", "is near. Turn", "back!"]), (-284, 50, "e", ["Secondil", "The Crafted", "City"])]
+CAMPS = [(-118, -58), (-122, 98)]                             # a traveller's fire beside the road
+LAIRS = [(-150, 235), (-68, -322), (-212, 104)]                 # the goblins' huts, away from it
+SPRING = (-116, 40); SNAKE, DIRT = 24, 18                                # the snake's clearing, and the round of bare dirt in it (radius)
+
+LAMPS = 20                                                     # blocks between two lanterns along the forest road
+
+
+def lamps(land):
+    """Lantern posts along the forest road, now on this side of it, now on that: (x, z, dx, dz towards the road). None in the towns, in the snake's clearing, on the bridge or before a sign."""
+    if hasattr(land, "lamps"): return land.lamps
+    P = np.array(land.roads["Forest road"], float); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; (sx, sz), b = spots(land); s = land.places["secondil"]; out = []
+    for i, q in enumerate(np.arange(0, d[-1], LAMPS)):
+        x, z = np.interp(q, d, P[:, 0]), np.interp(q, d, P[:, 1]); a, e = np.interp(q + 2, d, P[:, 0]) - np.interp(q - 2, d, P[:, 0]), np.interp(q + 2, d, P[:, 1]) - np.interp(q - 2, d, P[:, 1]); n = np.hypot(a, e) or 1; k = 1 if i % 2 else -1; nx, nz = -e / n * k, a / n * k; X, Z = round(x + 5 * nx), round(z + 5 * nz); far = lambda u, v, r: np.hypot(X - u, Z - v) > r
+        if X > -100 or not far(sx, sz, SNAKE + 6) or not far(*b, 32) or not far(*s, 106) or not all(far(u, v, 8) for u, v, *_ in SIGNS) or not all(far(u, v, 14) for u, v in CAMPS) or not far(*SPRING, 14): continue
+        out.append((X, Z, *((-int(np.sign(nx)), 0) if abs(nx) > abs(nz) else (0, -int(np.sign(nz))))))
+    land.lamps = out; return out
 
 
 def spots(land): b = land.places["bridge"]; return (b[0] + 44, b[1]), b
@@ -21,7 +34,7 @@ def shape(p):
     """Level ground for the snake, and for the camps."""
     (sx, sz), b = spots(p.land); h = p.F["height"]; hyp = lambda x, z: np.hypot(p.gx - x, p.gz - z); near = lambda x, z: p.near(x, z, -16)                  # (a tile only makes what lies wholly in it; tiles overlap by more than that)
     if p.near(sx, sz, 90):
-        q = hyp(sx, sz) + 2 * noise(p.gx, p.gz, 9, 86); ring = (q > SNAKE) & (q < SNAKE + 20) & (p.F["gorge"] > 5); p.F["forest"][ring] = np.maximum(p.F["forest"][ring], 70)                    # trees all round: a clearing in the forest
+        q = hyp(sx, sz) + 2 * noise(p.gx, p.gz, 9, 86); ring = (q > SNAKE) & (q < SNAKE + 20) & (p.gx > sx + 4); p.F["forest"][ring] = np.maximum(p.F["forest"][ring], 70)                    # trees behind it; towards the bridge lies open meadow, as in the anime
         t = np.clip((SNAKE + 22 - hyp(sx, sz)) / 22, 0, 1) * (p.F["gorge"] > 9); h[:] = h * (1 - t) + 90 * t
     for x, z in CAMPS + LAIRS:
         if near(x, z): t = np.clip((15 - hyp(x, z)) / 7, 0, 1); i, k = p.ix(x, z); h[:] = h * (1 - t) + round(float(h[k, i])) * t
@@ -38,6 +51,8 @@ def ground(p):
     for x, z in CAMPS + LAIRS:
         if p.near(x, z, 30): q = hyp(x, z); p.free &= q > 11; p.paint(np.s_[:], q < 6, (("coarse_dirt", 60), ("dirt_path", 25), ("rooted_dirt", 15)), 85)
     if p.near(*SPRING, 30): p.free &= hyp(*SPRING) > 10
+    for x, z, *_ in lamps(p.land):
+        if p.near(x, z, 6): p.free &= np.hypot(p.gx - x, p.gz - z) > 2.5
     if p.near(b[0], b[1], 60): p.free &= ~((np.abs(p.gz - b[1]) < 9) & (np.abs(p.gx - b[0]) < 48))
 
 
@@ -48,10 +63,12 @@ def build(p):
     if p.near(sx, sz, -44): p.marks["snake"] = (sx, 91, sz, 90)
     for x, z, way, words in SIGNS:
         if p.near(x, z, -3): sign(p, x, z, way, words)
+    for x, z, a, e in lamps(land):
+        if p.near(x, z, -3): y = y0(x, z); c.set(x, y - 1, z, "cobblestone"); c.set(x, y, z, "cobblestone_wall"); c.fill(x, y + 1, z, x, y + 3, z, "spruce_fence"); c.set(x + a, y + 3, z + e, "spruce_fence"); c.set(x + a, y + 2, z + e, "lantern[hanging=true]")
     for i, (x, z) in enumerate(CAMPS):
         if p.near(x, z, -16): camp(Frame(c, x, y0(x, z), z, i), r)
     for i, (x, z) in enumerate(LAIRS):
-        if p.near(x, z, -16): lair(Frame(c, x, y0(x, z), z, i), random.Random(i))
+        if p.near(x, z, -16): lair(Frame(c, x, y0(x, z), z, i), random.Random(i)); p.marks[f"lair_{i + 1}"] = (*Frame(c, x, y0(x, z), z, i).at(0, 0, 4), 90 * i)          # (for the goblins of the camp: 5 x 5 free and level)
     x, z = SPRING
     if p.near(x, z, -16):
         for a in range(-9, 10):

@@ -1,5 +1,7 @@
 # Runs every 20t — EXP processing, level-up, the 99 Extend gate
-# EXP comes from kills (advancements slf:exp/kill_* -> functions slf:exp/kill_*).
+# EXP comes from kills (advancements slf:exp/kill_* -> functions slf:exp/kill_*) and quests.
+# If the world's EXP rate isn't 1, what came in during the last second is multiplied here, wherever it came from.
+execute if score #exp_rate slf.exp_seen matches 2.. as @a run function slf:exp/rate
 
 # EXP needed for the next level (also shown on the HUD and status sheet)
 # L1->2: 100, L2->3: 200, L3->4: 350, L4->5: 550, L5->6: 850, L6->7: 1300, L7->8: 2000, L8->9: 3000, L9->10: 4500, then 5000 per level
@@ -18,3 +20,8 @@ execute as @a if score @s slf.standby matches 1 if score @s slf.exp matches 1.. 
 # surplus EXP carries over (see stats/level_up).
 execute as @a unless score @s slf.standby matches 1 if score @s slf.level matches 1..98 if score @s slf.exp >= @s slf.exp_next run function slf:stats/level_up
 execute as @a if score @s slf.awakened matches 1 if score @s slf.level matches 99..149 if score @s slf.exp >= @s slf.exp_next run function slf:stats/level_up
+
+# what everyone has now is not new any more (exp/rate)
+execute as @a run scoreboard players operation @s slf.exp_seen = @s slf.exp
+# The alpha world: the end of the road
+execute if score #alpha slf.exp_seen matches 1 as @a[scores={slf.area=3,slf.level=1..},tag=!slf.alpha_done,gamemode=!spectator] at @s run function slf:alpha/arrived
