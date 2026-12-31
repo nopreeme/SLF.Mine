@@ -834,6 +834,8 @@ Waxed oxidized cut copper (with stairs and slab) is Rabituza's Red Tile.
 For the Grotto: oxidized copper and the plain, exposed and weathered chiseled ones are blossom bark (violet, teal, pink, golden), oxidized chiseled is Pink Mushroom Cap,
 the exposed and weathered grates are Red and Pale Cleft Light.
 Windows one can look through are iron doors in a state that never comes up by itself (open without power: `tools/glass.py`); real iron doors keep their look. The unwaxed oxidized copper block, chiseled copper and grate are Timber Framing (posts, beam, brace), the unwaxed oxidized bulb is Violet Cliff Rock.
+For the streets of Thirdrema: End Stone Bricks are Old Street Bricks, after a brick by a friend of the owner (`old_street` in `tools/block_art.py`).
+
 For Firstia: the plain copper block is Weathered Clapboard, the plain grate a Small Lattice Window; the bulbs are Weathered Boards (plain), the halves of a Lattice Window
 (exposed below, weathered above) and Trodden Earth (oxidized); the weathered door is the Weathered Door.
 
@@ -976,8 +978,8 @@ python -m pip install -r tools/requirements.txt
 python -m unittest discover tests
 ```
 
-These read files only and take a few minutes. The generators and tests need Python 3.11 or newer and Pillow 11.3 or newer:
-older ones draw some edges differently, and the tests then ask to "bake again" though nothing is out of date. `tests/live/` starts a real 26.2 server, logs a real player in and plays
+These read files only and take a few minutes. The generators and tests need Python 3.11, NumPy 2.0 and Pillow 11.3 or newer:
+older ones draw some pixels differently, and the tests then ask to "bake again" though nothing is out of date. `tests/live/` starts a real 26.2 server, logs a real player in and plays
 through the pack (about 300 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
 
 ---

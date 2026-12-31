@@ -229,6 +229,29 @@ def street(seed):
     return out
 
 
+COBBLED, MORTAR = pal("#8d7964", "#94816a", "#9f8e7b", "#a79684", "#b4a697", "#c7b29c"), pal("#9f9f9f", "#b6b6b6", "#c1c1c1")        # after the brick by a friend of the owner: the same colours, four courses of two bricks
+
+
+def old_street(seed):
+    """Thirdrema's streets: worn grey-brown bricks, warm where the light catches them, between wide grey joints."""
+    r = np.random.default_rng(seed + 530); out = MORTAR[np.clip(np.round(0.6 + 0.9 * _soft(r, 5)), 0, 2).astype(int)]
+    for row in range(4):
+        for c in range(2):
+            w, h = 14, 6; k = np.full((h, w), 3 + r.choice([-0.6, 0, 0.4])); k[0] = 4; k[-2] -= 1; k[-1] = 0.6; k[1:-1, -1] -= 1; k[2:-1, 0] -= 0.6
+            a = r.integers(1, 6); k[0, a:a + r.integers(3, 6)] = 5; k[1, a:a + 2] = 4                              # the worn, lighter edge
+            for _ in range(3): y, x = r.integers(1, h - 1), r.integers(1, w - 3); k[y, x:x + r.integers(2, 4)] += r.choice([-1, -1, 0.8])
+            ys, xs = row * 8 + np.arange(h), (8 * (row % 2) + 16 * c + np.arange(w)) % N; keep = np.ones((h, w), bool); keep[[0, 0, -1, -1], [0, -1, 0, -1]] = r.random(4) > 0.6
+            at = np.ix_(ys, xs); out[at] = np.where(keep[..., None], COBBLED[np.clip(np.round(k), 0, 5).astype(int)], out[at])
+    return out
+
+
+def _soft(r, n):
+    """Calm waves that wrap round the edge, about -1 to 1."""
+    x, y = grid(); k = np.zeros((N, N))
+    for _ in range(n): a, b = r.integers(-3, 4), r.integers(-3, 4); k += np.sin(2 * np.pi * (a * x + b * y) / N + r.random() * 7)
+    return k / max(abs(k).max(), 1e-6)
+
+
 WEATHERED = pal("#5b5243", "#786d5a", "#91856f", "#a59a84", "#b9af9a"); MUNTIN = pal("#6a6354", "#8a8270", "#cfc9b2", "#e6e1cc", "#f4f0de"); DIM = pal("#33424f", "#43566a", "#546b80", "#6c8598", "#93a9b6"); SANDY = pal("#8d7b60", "#ad9b7e", "#c2b195", "#d0c1a6", "#dfd3bb")
 
 

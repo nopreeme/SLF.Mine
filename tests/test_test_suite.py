@@ -29,10 +29,11 @@ def function_exists(ref):
 
 
 class TestTools(unittest.TestCase):
-    def test_pillow_draws_like_ours(self):
-        """An older Pillow draws the edges of shapes a pixel differently: then other tests say "bake again" though nothing is out of date."""
-        import PIL
-        self.assertGreaterEqual(tuple(int(n) for n in PIL.__version__.split(".")[:2]), (11, 3), "python -m pip install -r tools/requirements.txt")
+    def test_pictures_come_out_like_ours(self):
+        """An older Pillow or NumPy draws some pixels differently: then other tests say "bake again" though nothing is out of date."""
+        import PIL, numpy
+        for lib, least in ((PIL, (11, 3)), (numpy, (2, 0))):
+            self.assertGreaterEqual(tuple(int(n) for n in lib.__version__.split(".")[:2]), least, f"{lib.__name__} is too old: python -m pip install -r tools/requirements.txt")
 
 
 class TestGiveCommands(unittest.TestCase):

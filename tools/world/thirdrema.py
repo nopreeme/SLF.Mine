@@ -28,7 +28,7 @@ WEST = (373.3, 42); UPPER = (212, 75); STAIR = (253, 161)      # where the way t
 PASS = 30                                                      # the level from which the guards let someone into the Upper Tier
 
 SANDY = (("slf:city_wall_bricks", 1),); PALE = (("slf:pale_paving", 80), ("calcite", 8), ("polished_diorite", 12)); WHITE = (("slf:white_town_bricks", 86), ("quartz_bricks", 14))
-MAIN = (("slf:pale_paving", 1),); SETTS = (("slf:street_bricks", 1),); KERB = "smooth_stone_slab[type=bottom]"
+MAIN = (("slf:pale_paving", 1),); SETTS = (("end_stone_bricks", 1),); KERB = "smooth_stone_slab[type=bottom]"
 LOWER = ("t_cream", "t_red", "t_grey", "t_red", "t_sage", "t_rose", "t_ochre", "t_ochre", "t_sage", "t_maroon", "t_blue"); UPPER_LOOKS = ("t_white", "t_white", "t_teal", "t_teal", "t_gold", "t_whiteblue", "t_cream", "t_silver", "t_blush")
 
 PLAN = json.loads((Path(__file__).resolve().parent / "thirdrema.json").read_text(encoding="utf-8"))

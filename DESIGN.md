@@ -118,6 +118,7 @@ What the manga's own "Strategy Forum" pages (volumes 7 and 14, sent by the owner
 - **Thirdrema** is the big city, on a mountain like a wedding cake with three tiers: the castle tier for the nobility, the upper
   tier for high-level players, the lower tier for commoners. Alert guards at the gates stop whoever looks odd. They look as in the
   anime (`npc/place/thirdrema_guard`; the generic `town_guard` in teal is for the other towns); what they say is ours.
+  The Lower Tier's streets are paved with a friend of the owner's own brick, redrawn at our pixel size in their colours.
   Players can wear their armour (`thirdrema_guard`): a pointed helmet over a rust hood, white shoulder plates, a long rust skirt, and carry
   their spear. Ours: the front of the boots.
 - **The Iron Ruin of the Divinity** joins Thirdrema to Sixenveldt: a ruin of the Age of Divinity, dark walls with lines like

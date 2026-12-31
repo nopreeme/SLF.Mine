@@ -1,4 +1,4 @@
 # What the generators and the file tests need: python -m pip install -r tools/requirements.txt   (Python 3.11 or newer)
-# Pillow before 11.3 draws the edges of shapes a pixel differently, and the tests then say "bake again" though nothing is out of date.
-numpy>=1.24
+# Older ones draw some pixels differently, and the tests then say "bake again" though nothing is out of date.
+numpy>=2.0
 pillow>=11.3
