@@ -2224,6 +2224,467 @@
           ]
         }
       ]
+    },
+    "siegwurm_breath": {
+      "anime_ref": "Siegwurm the Sky Ruler: blazing golden-crimson dragonfire crossed wave + clash flare + shock ring.",
+      "layers": [
+        {
+          "shape": "slash_arc",
+          "palette": "parry_gold",
+          "orient": "crossed",
+          "y": 0.4,
+          "bright": true,
+          "life": 13,
+          "keys": [
+            [
+              0,
+              0,
+              1.1,
+              -30,
+              [
+                0,
+                0,
+                0.5
+              ]
+            ],
+            [
+              1,
+              5,
+              3.4,
+              45,
+              [
+                0,
+                0,
+                3.8
+              ]
+            ],
+            [
+              8,
+              4,
+              0.1,
+              80,
+              [
+                0,
+                0,
+                5.2
+              ]
+            ]
+          ]
+        },
+        {
+          "shape": "clash_flare",
+          "palette": "vorpal_bolt",
+          "orient": "stand",
+          "y": 0.4,
+          "bright": true,
+          "life": 11,
+          "keys": [
+            [
+              0,
+              0,
+              0.6,
+              0,
+              [
+                0,
+                0,
+                0.8
+              ]
+            ],
+            [
+              1,
+              4,
+              3.2,
+              22,
+              [
+                0,
+                0,
+                1.4
+              ]
+            ],
+            [
+              6,
+              4,
+              0.1,
+              45,
+              [
+                0,
+                0,
+                1.8
+              ]
+            ]
+          ]
+        },
+        {
+          "shape": "shock_ring",
+          "palette": "parry_gold",
+          "orient": "flat",
+          "y": 0.2,
+          "bright": true,
+          "life": 12,
+          "keys": [
+            [
+              0,
+              0,
+              0.7,
+              0,
+              [
+                0,
+                0,
+                0.8
+              ]
+            ],
+            [
+              1,
+              7,
+              4.2,
+              40,
+              [
+                0,
+                0,
+                1.2
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "siegwurm_crash": {
+      "anime_ref": "Siegwurm the Sky Ruler crash impact: huge golden-crimson shockwave + 3D crown burst.",
+      "layers": [
+        {
+          "shape": "shock_ring",
+          "palette": "parry_gold",
+          "orient": "flat",
+          "y": 0.16,
+          "bright": true,
+          "life": 16,
+          "keys": [
+            [
+              0,
+              0,
+              1.2,
+              0,
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              1,
+              10,
+              7.5,
+              45,
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "shape": "shock_ring",
+          "palette": "vorpal_bolt",
+          "orient": "flat",
+          "y": 0.12,
+          "bright": true,
+          "life": 18,
+          "keys": [
+            [
+              0,
+              0,
+              0.6,
+              90,
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              4,
+              10,
+              6.2,
+              135,
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "shape": "blade_flare",
+          "palette": "parry_gold",
+          "orient": "crown",
+          "y": 0.0,
+          "bright": true,
+          "life": 16,
+          "keys": [
+            [
+              0,
+              0,
+              [
+                1.5,
+                0.1,
+                1.5
+              ],
+              0,
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              1,
+              4,
+              [
+                3.8,
+                3.2,
+                3.8
+              ],
+              8,
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              8,
+              7,
+              [
+                4.6,
+                0.05,
+                4.6
+              ],
+              18,
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "ctarnidd_charge": {
+      "anime_ref": "Ctarnidd of the Abyss: rotating abyssal hex sigil + arcane halo gathering before beam release.",
+      "layers": [
+        {
+          "shape": "aegis_hex",
+          "palette": "night_slayer",
+          "orient": "stand",
+          "y": 2.6,
+          "bright": true,
+          "life": 32,
+          "keys": [
+            [
+              0,
+              0,
+              0.6,
+              0,
+              [
+                0,
+                0,
+                2.4
+              ]
+            ],
+            [
+              2,
+              14,
+              2.5,
+              60,
+              [
+                0,
+                0,
+                2.5
+              ]
+            ],
+            [
+              16,
+              14,
+              3.1,
+              120,
+              [
+                0,
+                0,
+                2.6
+              ]
+            ]
+          ]
+        },
+        {
+          "shape": "ankle_ring",
+          "palette": "overstrike_volt",
+          "orient": "stand",
+          "y": 2.6,
+          "bright": true,
+          "life": 32,
+          "keys": [
+            [
+              0,
+              0,
+              0.4,
+              0,
+              [
+                0,
+                0,
+                2.35
+              ]
+            ],
+            [
+              2,
+              14,
+              2.0,
+              -90,
+              [
+                0,
+                0,
+                2.45
+              ]
+            ],
+            [
+              16,
+              14,
+              2.6,
+              -180,
+              [
+                0,
+                0,
+                2.55
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "ctarnidd_release": {
+      "anime_ref": "Ctarnidd of the Abyss beam release: abyssal volt burst + clash needles + pillar surge + shock ring.",
+      "layers": [
+        {
+          "shape": "dual_burst",
+          "palette": "night_slayer",
+          "orient": "stand",
+          "y": 2.6,
+          "bright": true,
+          "life": 13,
+          "keys": [
+            [
+              0,
+              0,
+              0.7,
+              0,
+              [
+                0,
+                0,
+                2.6
+              ]
+            ],
+            [
+              1,
+              4,
+              3.6,
+              18,
+              [
+                0,
+                0,
+                3.2
+              ]
+            ],
+            [
+              8,
+              4,
+              0.1,
+              36,
+              [
+                0,
+                0,
+                3.6
+              ]
+            ]
+          ]
+        },
+        {
+          "shape": "clash_flare",
+          "palette": "overstrike_volt",
+          "orient": "stand",
+          "y": 2.6,
+          "bright": true,
+          "life": 12,
+          "keys": [
+            [
+              0,
+              0,
+              0.5,
+              0,
+              [
+                0,
+                0,
+                2.7
+              ]
+            ],
+            [
+              1,
+              4,
+              3.2,
+              -25,
+              [
+                0,
+                0,
+                3.4
+              ]
+            ],
+            [
+              7,
+              4,
+              0.1,
+              -45,
+              [
+                0,
+                0,
+                3.8
+              ]
+            ]
+          ]
+        },
+        {
+          "shape": "shock_ring",
+          "palette": "night_slayer",
+          "orient": "flat",
+          "y": 0.2,
+          "bright": true,
+          "life": 14,
+          "keys": [
+            [
+              0,
+              0,
+              0.8,
+              0,
+              [
+                0,
+                0,
+                2.6
+              ]
+            ],
+            [
+              1,
+              8,
+              5.4,
+              50,
+              [
+                0,
+                0,
+                2.6
+              ]
+            ]
+          ]
+        }
+      ]
     }
   }
 }

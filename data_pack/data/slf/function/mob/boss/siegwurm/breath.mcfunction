@@ -8,3 +8,4 @@ scoreboard players set @e[tag=slf.main_siegwurm] slf.pose 2
 scoreboard players set @e[tag=slf.main_siegwurm] slf.frame 18
 execute at @s run playsound minecraft:entity.ender_dragon.shoot hostile @a[distance=..64] ~ ~ ~ 2 0.8
 execute at @s run particle minecraft:flame ~ ~ ~ 0.5 0.5 0.5 0.08 40
+execute at @s rotated ~ 0 run function slf:vfx/siegwurm_breath

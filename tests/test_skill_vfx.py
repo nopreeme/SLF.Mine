@@ -12,7 +12,7 @@ from gen_skill_vfx import CATALOG_PATH, FN, RP, SHAPES, load_catalog
 def test_vfx_catalog_shapes_and_palettes_valid():
     cat = load_catalog(CATALOG_PATH)
     assert len(cat["palettes"]) >= 11
-    assert len(cat["effects"]) >= 20
+    assert len(cat["effects"]) >= 24
     for eff_name, spec in cat["effects"].items():
         assert spec["layers"], f"Effect {eff_name} has no layers"
         for layer in spec["layers"]:
@@ -61,3 +61,18 @@ def test_starter_skills_wired_to_modular_vfx():
             if "function slf:vfx/" in line:
                 preset = line.split("function slf:vfx/", 1)[1].strip()
                 assert preset in cat["effects"], f"{sid} calls unknown VFX {preset}"
+
+
+def test_colossi_bosses_wired_to_modular_vfx():
+    cat = load_catalog(CATALOG_PATH)
+    checks = {
+        "data_pack/data/slf/function/mob/boss/siegwurm/act.mcfunction": "boss_cone_warn",
+        "data_pack/data/slf/function/mob/boss/siegwurm/breath.mcfunction": "siegwurm_breath",
+        "data_pack/data/slf/function/mob/boss/siegwurm/crash.mcfunction": "siegwurm_crash",
+        "data_pack/data/slf/function/mob/boss/ctarnidd/act.mcfunction": "ctarnidd_charge",
+        "data_pack/data/slf/function/mob/boss/ctarnidd/release.mcfunction": "ctarnidd_release",
+    }
+    for rel, preset in checks.items():
+        assert preset in cat["effects"]
+        txt = (ROOT / rel).read_text(encoding="utf-8")
+        assert f"function slf:vfx/{preset}" in txt, f"{rel} missing slf:vfx/{preset}"
