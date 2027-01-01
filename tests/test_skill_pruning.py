@@ -50,3 +50,16 @@ def test_open_and_trigger_route_all_recipes():
         assert f"slf:prune/exec_{r['id']}" in trig
         assert f"matches {10 + idx}" in trig
         assert f"matches {20 + idx}" in trig
+
+
+def test_pruning_wired_into_load_tick_and_cast_files_exist():
+    import json
+    load_j = json.loads((ROOT / "data_pack/data/minecraft/tags/function/load.json").read_text(encoding="utf-8"))
+    tick_j = json.loads((ROOT / "data_pack/data/minecraft/tags/function/tick.json").read_text(encoding="utf-8"))
+    assert "slf:prune/load" in load_j["values"]
+    assert "slf:prune/tick" in tick_j["values"]
+    assert (ROOT / "data_pack/data/slf/function/prune/tick.mcfunction").is_file()
+    cast_dir = ROOT / "data_pack/data/slf/function/combat/cast"
+    for r in load_recipes():
+        p = cast_dir / f"{r['output']}.mcfunction"
+        assert p.is_file(), f"Missing playable cast file for pruned skill: {p}"

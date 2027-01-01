@@ -9,6 +9,7 @@
     "slf:guide/load",
     "slf:dual/load",
     "slf:combat/load",
-    "slf:focus_plus/load"
+    "slf:focus_plus/load",
+    "slf:prune/load"
   ]
 }
