@@ -1919,6 +1919,311 @@
           ]
         }
       ]
+    },
+    "power_slash_cleave": {
+      "anime_ref": "Power Slash: heavy golden-amber crossed crescent cleave + tight ground shock ring.",
+      "layers": [
+        {
+          "shape": "slash_arc",
+          "palette": "parry_gold",
+          "orient": "crossed",
+          "y": 1.15,
+          "bright": true,
+          "life": 10,
+          "keys": [
+            [
+              0,
+              0,
+              0.7,
+              -45,
+              [
+                0,
+                0,
+                1.0
+              ]
+            ],
+            [
+              1,
+              4,
+              2.15,
+              55,
+              [
+                0,
+                0,
+                2.0
+              ]
+            ],
+            [
+              6,
+              3,
+              0.08,
+              95,
+              [
+                0,
+                0,
+                2.4
+              ]
+            ]
+          ]
+        },
+        {
+          "shape": "shock_ring",
+          "palette": "parry_gold",
+          "orient": "flat",
+          "y": 0.12,
+          "bright": true,
+          "life": 9,
+          "keys": [
+            [
+              0,
+              0,
+              0.35,
+              0,
+              [
+                0,
+                0,
+                1.8
+              ]
+            ],
+            [
+              1,
+              5,
+              2.1,
+              35,
+              [
+                0,
+                0,
+                2.0
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "spin_slash_whirl": {
+      "anime_ref": "Spin Slash: fast 360-degree Sunraku-cyan spin vortex + crisp outer slash arc.",
+      "layers": [
+        {
+          "shape": "spin_vortex",
+          "palette": "sunraku_cyan",
+          "orient": "flat",
+          "y": 0.95,
+          "bright": true,
+          "life": 12,
+          "keys": [
+            [
+              0,
+              0,
+              0.55,
+              0,
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              1,
+              6,
+              2.35,
+              210,
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              7,
+              4,
+              2.75,
+              330,
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "shape": "slash_arc",
+          "palette": "sunraku_cyan",
+          "orient": "flat",
+          "y": 1.15,
+          "bright": true,
+          "life": 11,
+          "keys": [
+            [
+              0,
+              0,
+              0.7,
+              30,
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              1,
+              5,
+              2.2,
+              220,
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              6,
+              4,
+              2.5,
+              320,
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "hekaton_flurry": {
+      "anime_ref": "Hekaton Slash: staggered gold + cyan twin-blade flurry arcs + clash needles.",
+      "layers": [
+        {
+          "shape": "slash_arc",
+          "palette": "parry_gold",
+          "orient": "flat",
+          "y": 1.2,
+          "bright": true,
+          "life": 10,
+          "keys": [
+            [
+              0,
+              0,
+              0.55,
+              -50,
+              [
+                0,
+                0,
+                1.2
+              ]
+            ],
+            [
+              1,
+              4,
+              1.9,
+              60,
+              [
+                0,
+                0,
+                1.75
+              ]
+            ],
+            [
+              6,
+              3,
+              2.2,
+              115,
+              [
+                0,
+                0,
+                1.9
+              ]
+            ]
+          ]
+        },
+        {
+          "shape": "slash_arc",
+          "palette": "sunraku_cyan",
+          "orient": "flat",
+          "y": 0.95,
+          "bright": true,
+          "life": 11,
+          "keys": [
+            [
+              0,
+              0,
+              0.5,
+              135,
+              [
+                0,
+                0,
+                1.1
+              ]
+            ],
+            [
+              2,
+              4,
+              1.85,
+              25,
+              [
+                0,
+                0,
+                1.65
+              ]
+            ],
+            [
+              7,
+              3,
+              2.15,
+              -35,
+              [
+                0,
+                0,
+                1.85
+              ]
+            ]
+          ]
+        },
+        {
+          "shape": "clash_flare",
+          "palette": "parry_gold",
+          "orient": "stand",
+          "y": 1.1,
+          "bright": true,
+          "life": 9,
+          "keys": [
+            [
+              0,
+              0,
+              0.3,
+              0,
+              [
+                0,
+                0,
+                1.75
+              ]
+            ],
+            [
+              2,
+              3,
+              1.75,
+              20,
+              [
+                0,
+                0,
+                1.85
+              ]
+            ],
+            [
+              6,
+              3,
+              0.06,
+              40,
+              [
+                0,
+                0,
+                1.9
+              ]
+            ]
+          ]
+        }
+      ]
     }
   }
 }

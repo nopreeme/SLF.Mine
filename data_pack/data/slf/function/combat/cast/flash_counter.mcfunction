@@ -10,6 +10,7 @@ scoreboard players operation @s slf.skill_cd = #cd slf.tmp
 execute unless score @s slf.slot1 matches 1.. run scoreboard players set @s slf.slot1 8
 playsound minecraft:block.anvil.place player @a ~ ~ ~ 0.5 1.85
 tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Flash Counter stance!","color":"#E5E8FF","bold":true}]
+execute at @s rotated ~ 0 run function slf:vfx/just_parry
 scoreboard players set #win slf.tmp 12
 scoreboard players operation #t slf.tmp = @s slf.stat.tec
 scoreboard players set #div slf.tmp 4

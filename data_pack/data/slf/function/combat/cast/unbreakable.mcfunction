@@ -16,6 +16,7 @@ scoreboard players operation @s slf.skill_cd = #cd slf.tmp
 execute unless score @s slf.slot1 matches 1.. run scoreboard players set @s slf.slot1 9
 playsound minecraft:item.armor.equip_netherite player @a ~ ~ ~ 1.0 0.75
 tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Unbreakable!","color":"#A0B8D8","bold":true},{"text":" (-40% damage for 3s)","color":"gray"}]
+execute at @s rotated ~ 0 run function slf:vfx/guardian_aegis
 effect give @s minecraft:resistance 3 1 true
 execute if score @s slf.stat.vit matches 20.. run effect give @s minecraft:absorption 4 1 true
 particle minecraft:dust{color:[0.65,0.75,0.9],scale:1.5} ~ ~1.0 ~ 0.6 0.8 0.6 0 24 force

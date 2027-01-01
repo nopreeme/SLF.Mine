@@ -12,7 +12,7 @@ from gen_skill_vfx import CATALOG_PATH, FN, RP, SHAPES, load_catalog
 def test_vfx_catalog_shapes_and_palettes_valid():
     cat = load_catalog(CATALOG_PATH)
     assert len(cat["palettes"]) >= 11
-    assert len(cat["effects"]) >= 17
+    assert len(cat["effects"]) >= 20
     for eff_name, spec in cat["effects"].items():
         assert spec["layers"], f"Effect {eff_name} has no layers"
         for layer in spec["layers"]:
@@ -45,3 +45,19 @@ def test_vfx_assets_and_functions_generated_and_wired():
     tick_j = json.loads((ROOT / "data_pack/data/minecraft/tags/function/tick.json").read_text(encoding="utf-8"))
     assert "slf:vfx/load" in load_j["values"]
     assert "slf:vfx/tick" in tick_j["values"]
+
+
+def test_starter_skills_wired_to_modular_vfx():
+    cat = load_catalog(CATALOG_PATH)
+    cast_dir = ROOT / "data_pack/data/slf/function/combat/cast"
+    starters = (
+        "power_slash", "spin_slash", "hekaton_slash",
+        "slide_step", "flash_counter", "skywalker", "unbreakable",
+    )
+    for sid in starters:
+        txt = (cast_dir / f"{sid}.mcfunction").read_text(encoding="utf-8")
+        assert "function slf:vfx/" in txt, f"{sid} missing modular VFX call"
+        for line in txt.splitlines():
+            if "function slf:vfx/" in line:
+                preset = line.split("function slf:vfx/", 1)[1].strip()
+                assert preset in cat["effects"], f"{sid} calls unknown VFX {preset}"

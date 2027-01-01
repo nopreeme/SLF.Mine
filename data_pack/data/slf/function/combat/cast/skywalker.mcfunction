@@ -10,6 +10,7 @@ scoreboard players operation @s slf.skill_cd = #cd slf.tmp
 execute unless score @s slf.slot1 matches 1.. run scoreboard players set @s slf.slot1 10
 playsound minecraft:entity.breeze.jump player @a ~ ~ ~ 0.9 1.4
 tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Skywalker!","color":"#B5F2FF","bold":true}]
+execute at @s rotated ~ 0 run function slf:vfx/skywalker_ring
 particle minecraft:cloud ~ ~0.1 ~ 0.5 0.1 0.5 0.1 18 force
 effect give @s minecraft:levitation 1 6 true
 effect give @s minecraft:slow_falling 2 0 true

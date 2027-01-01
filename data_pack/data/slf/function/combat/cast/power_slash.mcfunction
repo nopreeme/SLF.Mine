@@ -18,6 +18,7 @@ swing @s mainhand
 playsound minecraft:entity.player.attack.sweep player @a ~ ~ ~ 1.0 0.75
 playsound minecraft:entity.player.attack.strong player @a ~ ~ ~ 1.0 0.85
 tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Power Slash!","color":"#FFB84D","bold":true}]
+execute at @s rotated ~ 0 run function slf:vfx/power_slash_cleave
 scoreboard players set #dmg slf.tmp 9
 scoreboard players operation #s slf.tmp = @s slf.stat.str
 scoreboard players set #div slf.tmp 4

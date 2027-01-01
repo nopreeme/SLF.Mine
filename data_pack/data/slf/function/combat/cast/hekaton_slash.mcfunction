@@ -11,6 +11,7 @@ execute unless score @s slf.slot1 matches 1.. run scoreboard players set @s slf.
 swing @s mainhand
 playsound minecraft:entity.player.attack.sweep player @a ~ ~ ~ 1.0 1.25
 tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Hekaton Slash!","color":"#FFD859","bold":true}]
+execute at @s rotated ~ 0 run function slf:vfx/hekaton_flurry
 execute if score @s slf.chain_last matches 8 if score @s slf.chain_win matches 1.. run tellraw @s ["",{"text":"[Skill Combo!] ","color":"gold","bold":true},{"text":"Vorpal Retaliation! (+5 per flurry hit)","color":"yellow"}]
 execute if score @s slf.chain_last matches 8 if score @s slf.chain_win matches 1.. run scoreboard players set @s slf.dual_combo 5
 function slf:combat/cast/hekaton_slash_pulse
