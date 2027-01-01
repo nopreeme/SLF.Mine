@@ -2,6 +2,7 @@
 # The window's buttons. Each runs /trigger slf.menu, which works without operator rights.
 data modify storage slf:menu v.actions set value []
 data modify storage slf:menu v.actions append value {label:{text:"Skills",color:"aqua"},tooltip:{text:"Your skills and skill focus"},width:64,action:{type:"minecraft:run_command",command:"trigger slf.menu set 3"}}
+data modify storage slf:menu v.actions append value {label:{text:"Canon Skills",color:"aqua"},tooltip:{text:"Canon & synthesized skills, Standby evolutions, and Skill Scrolls"},width:64,action:{type:"minecraft:run_command",command:"trigger slf.menu set 20"}}
 data modify storage slf:menu v.actions append value {label:{text:"Class",color:"gold"},tooltip:{text:"Evolve into a new class"},width:64,action:{type:"minecraft:run_command",command:"trigger slf.menu set 5"}}
 data modify storage slf:menu v.actions append value {label:{text:"Quests",color:"yellow"},tooltip:{text:"Your quest log"},width:64,action:{type:"minecraft:run_command",command:"trigger slf.menu set 10"}}
 data modify storage slf:menu v.actions append value {label:{text:"HUD on/off",color:"gray"},tooltip:{text:"Show or hide the status line"},width:64,action:{type:"minecraft:run_command",command:"trigger slf.menu set 9"}}

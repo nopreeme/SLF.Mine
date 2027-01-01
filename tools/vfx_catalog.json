@@ -2685,6 +2685,531 @@
           ]
         }
       ]
+    },
+    "bee_queen_shriek": {
+      "layers": [
+        {
+          "shape": "shock_ring",
+          "palette": "parry_gold",
+          "orient": "flat",
+          "y": 0.2,
+          "bright": true,
+          "life": 14,
+          "keys": [
+            [
+              0,
+              0,
+              0.7,
+              0,
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              1,
+              8,
+              5.2,
+              45,
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              10,
+              4,
+              5.6,
+              65,
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "shape": "clash_flare",
+          "palette": "parry_gold",
+          "orient": "stand",
+          "y": 1.8,
+          "bright": true,
+          "life": 12,
+          "keys": [
+            [
+              0,
+              0,
+              0.5,
+              0,
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              1,
+              4,
+              3.4,
+              25,
+              [
+                0,
+                0.2,
+                0
+              ]
+            ],
+            [
+              7,
+              4,
+              0.1,
+              45,
+              [
+                0,
+                0.4,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "shape": "blade_flare",
+          "palette": "parry_gold",
+          "orient": "crown",
+          "y": 0.25,
+          "bright": true,
+          "life": 12,
+          "keys": [
+            [
+              0,
+              0,
+              0.4,
+              0,
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              1,
+              5,
+              2.8,
+              20,
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              7,
+              4,
+              0.1,
+              35,
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "dullahan_rear": {
+      "layers": [
+        {
+          "shape": "aegis_hex",
+          "palette": "night_slayer",
+          "orient": "stand",
+          "y": 1.6,
+          "bright": true,
+          "life": 14,
+          "keys": [
+            [
+              0,
+              0,
+              0.6,
+              0,
+              [
+                0,
+                0,
+                1.2
+              ]
+            ],
+            [
+              1,
+              6,
+              2.9,
+              30,
+              [
+                0,
+                0.1,
+                1.4
+              ]
+            ],
+            [
+              9,
+              4,
+              0.1,
+              50,
+              [
+                0,
+                0.2,
+                1.5
+              ]
+            ]
+          ]
+        },
+        {
+          "shape": "shock_ring",
+          "palette": "telegraph_red",
+          "orient": "flat",
+          "y": 0.15,
+          "bright": true,
+          "life": 14,
+          "keys": [
+            [
+              0,
+              0,
+              0.8,
+              0,
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              1,
+              8,
+              4.0,
+              -35,
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "dullahan_cleave": {
+      "layers": [
+        {
+          "shape": "slash_arc",
+          "palette": "night_slayer",
+          "orient": "crossed",
+          "y": 1.4,
+          "bright": true,
+          "life": 10,
+          "keys": [
+            [
+              0,
+              0,
+              0.9,
+              -20,
+              [
+                0,
+                0,
+                1.2
+              ]
+            ],
+            [
+              1,
+              4,
+              3.8,
+              35,
+              [
+                0,
+                0,
+                2.2
+              ]
+            ],
+            [
+              6,
+              3,
+              0.1,
+              55,
+              [
+                0,
+                0,
+                2.6
+              ]
+            ]
+          ]
+        },
+        {
+          "shape": "vorpal_lightning",
+          "palette": "vorpal_bolt",
+          "orient": "crossed",
+          "y": 1.35,
+          "bright": true,
+          "life": 9,
+          "keys": [
+            [
+              0,
+              0,
+              0.6,
+              0,
+              [
+                0,
+                0,
+                1.4
+              ]
+            ],
+            [
+              1,
+              4,
+              2.8,
+              25,
+              [
+                0,
+                0,
+                2.2
+              ]
+            ],
+            [
+              6,
+              3,
+              0.1,
+              40,
+              [
+                0,
+                0,
+                2.5
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "goblin_war_cry": {
+      "layers": [
+        {
+          "shape": "shock_ring",
+          "palette": "vorpal_bolt",
+          "orient": "flat",
+          "y": 0.15,
+          "bright": true,
+          "life": 14,
+          "keys": [
+            [
+              0,
+              0,
+              0.6,
+              0,
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              1,
+              8,
+              4.8,
+              40,
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              10,
+              4,
+              5.2,
+              55,
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "shape": "clash_flare",
+          "palette": "vorpal_bolt",
+          "orient": "stand",
+          "y": 1.7,
+          "bright": true,
+          "life": 11,
+          "keys": [
+            [
+              0,
+              0,
+              0.5,
+              0,
+              [
+                0,
+                0,
+                0.6
+              ]
+            ],
+            [
+              1,
+              4,
+              3.0,
+              -25,
+              [
+                0,
+                0.15,
+                0.8
+              ]
+            ],
+            [
+              6,
+              4,
+              0.1,
+              -40,
+              [
+                0,
+                0.25,
+                0.9
+              ]
+            ]
+          ]
+        },
+        {
+          "shape": "blade_flare",
+          "palette": "telegraph_red",
+          "orient": "pillar",
+          "y": 0.25,
+          "bright": true,
+          "life": 11,
+          "keys": [
+            [
+              0,
+              0,
+              0.5,
+              0,
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              1,
+              4,
+              2.6,
+              15,
+              [
+                0,
+                0.1,
+                0
+              ]
+            ],
+            [
+              6,
+              4,
+              0.1,
+              25,
+              [
+                0,
+                0.2,
+                0
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "vorpal_bunny_leap": {
+      "layers": [
+        {
+          "shape": "ankle_ring",
+          "palette": "vorpal_bolt",
+          "orient": "flat",
+          "y": 0.1,
+          "bright": true,
+          "life": 8,
+          "keys": [
+            [
+              0,
+              0,
+              0.35,
+              0,
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              1,
+              4,
+              1.5,
+              35,
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              5,
+              3,
+              0.1,
+              55,
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "shape": "speed_chevron",
+          "palette": "vorpal_bolt",
+          "orient": "crossed",
+          "y": 0.35,
+          "bright": true,
+          "life": 7,
+          "keys": [
+            [
+              0,
+              0,
+              0.3,
+              0,
+              [
+                0,
+                0,
+                0.2
+              ]
+            ],
+            [
+              1,
+              3,
+              1.3,
+              20,
+              [
+                0,
+                0.1,
+                0.5
+              ]
+            ],
+            [
+              4,
+              3,
+              0.1,
+              35,
+              [
+                0,
+                0.15,
+                0.7
+              ]
+            ]
+          ]
+        }
+      ]
     }
   }
 }

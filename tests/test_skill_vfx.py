@@ -76,3 +76,20 @@ def test_colossi_bosses_wired_to_modular_vfx():
         assert preset in cat["effects"]
         txt = (ROOT / rel).read_text(encoding="utf-8")
         assert f"function slf:vfx/{preset}" in txt, f"{rel} missing slf:vfx/{preset}"
+
+
+def test_area_bosses_and_mobs_wired_to_modular_vfx():
+    checks = {
+        "data_pack/data/slf/function/mob/empire_bee_queen/shriek.mcfunction": ["slf:vfx/bee_queen_shriek"],
+        "data_pack/data/slf/function/mob/general_dullahan/rear.mcfunction": ["slf:vfx/dullahan_rear", "slf:vfx/boss_cone_warn"],
+        "data_pack/data/slf/function/mob/general_dullahan/charge.mcfunction": ["slf:vfx/dullahan_cleave"],
+        "data_pack/data/slf/function/mob/general_dullahan/meet.mcfunction": ["slf:vfx/dullahan_cleave"],
+        "data_pack/data/slf/function/mob/general_dullahan/crash.mcfunction": ["slf:vfx/dual_impact"],
+        "data_pack/data/slf/function/mob/goblin_chief/cry.mcfunction": ["slf:vfx/goblin_war_cry"],
+        "data_pack/data/slf/function/mob/goblin_chief/choke.mcfunction": ["slf:vfx/just_parry"],
+        "data_pack/data/slf/function/mob/body/leap.mcfunction": ["slf:vfx/vorpal_bunny_leap"],
+    }
+    for rel, expected in checks.items():
+        txt = (ROOT / rel).read_text(encoding="utf-8")
+        for ref in expected:
+            assert ref in txt, f"{rel} missing {ref}"

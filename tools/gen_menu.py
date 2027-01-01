@@ -66,6 +66,7 @@ WIDTH = 280
 # Buttons: (label, color, menu trigger, tooltip, condition or None)
 BUTTONS = [
     ("Skills", "aqua", 3, "Your skills and skill focus", None),
+    ("Canon Skills", "aqua", 20, "Canon & synthesized skills, Standby evolutions, and Skill Scrolls", None),
     ("Class", "gold", 5, "Evolve into a new class", None),
     ("Quests", "yellow", 10, "Your quest log", None),
     ("HUD on/off", "gray", 9, "Show or hide the status line", None),
@@ -331,7 +332,7 @@ def stats_files() -> dict[Path, bytes]:
 # ---------------------------------------------------------------------------
 SKILL_FOCUS = DP / "slf" / "function" / "skills" / "focus"
 FOCUS_TYPES = {1: ("DMG", "#FF7A5C"), 2: ("MOVE", "#7FE8FF"), 3: ("EVADE", "#7CE07C"), 4: ("DEF", "#6FA8FF")}
-UI_LEARN, UI_MINE, UI_TOGGLE, UI_CONFIRM = 1, 2, 3, 4
+UI_LEARN, UI_MINE, UI_TOGGLE, UI_CONFIRM, UI_CANON = 1, 2, 3, 4, 5
 
 
 def _skill_titles() -> tuple[dict, dict]:
@@ -383,6 +384,7 @@ def skills_files() -> dict[Path, bytes]:
            "scoreboard players operation #c slf.tmp = @s slf.skill_ui",
            "scoreboard players reset @s slf.skill_ui",
            f"execute if score #c slf.tmp matches {UI_MINE} run return run function slf:menu/skills/mine",
+           f"execute if score #c slf.tmp matches {UI_CANON} run return run function slf:menu/skills/canon",
            f"execute if score #c slf.tmp matches {UI_TOGGLE} if entity @s[tag=slf.skills_hide] run return run "
            "function slf:menu/skills/show_locked",
            f"execute if score #c slf.tmp matches {UI_TOGGLE} run return run function slf:menu/skills/hide_locked",
@@ -467,6 +469,9 @@ def skills_files() -> dict[Path, bytes]:
                                  f"\n\n{eff}\n\nClick to focus it", _ui(100 + i)))
     tail_mine = {"label": {"text": "My skills", "color": "#BEF5FF"}, "tooltip": {"text": "Every skill you know"},
                  "width": 98, "action": _ui(UI_MINE)}
+    tail_canon = {"label": {"text": "Canon & Standby", "color": "#7CE8FF"},
+                  "tooltip": {"text": "Canon skill lines, Standby (昇華) evolutions, and Skill Scrolls"},
+                  "width": 98, "action": _ui(UI_CANON)}
     hide = {"label": {"text": "Hide locked", "color": "gray"}, "tooltip": {"text": "Only show skills you can focus"},
             "width": 98, "action": _ui(UI_TOGGLE)}
     show = {"label": {"text": "Show locked", "color": "gray"}, "tooltip": {"text": "Also show skills you can't focus yet"},
@@ -474,6 +479,7 @@ def skills_files() -> dict[Path, bytes]:
     back = {"label": {"text": "Back", "color": "gray"}, "tooltip": {"text": "The status window"}, "width": 98,
             "action": {"type": "minecraft:run_command", "command": "trigger slf.menu set 1"}}
     learn += [f"data modify storage slf:menu k.actions append value {snbt(tail_mine)}",
+              f"data modify storage slf:menu k.actions append value {snbt(tail_canon)}",
               f"execute unless entity @s[tag=slf.skills_hide] run data modify storage slf:menu k.actions append value "
               f"{snbt(hide)}",
               f"execute if entity @s[tag=slf.skills_hide] run data modify storage slf:menu k.actions append value "
@@ -530,14 +536,132 @@ def skills_files() -> dict[Path, bytes]:
                    "body": [window_art.message(),
                             _msg(["", {"text": "You know ", "color": "gray"}, {"text": "$(n)", "color": "#FFD24A",
                                                                               "bold": True},
-                                  {"text": " skills. Their bonuses are always on.", "color": "gray"}]),
+                                  {"text": " skills. Passives stay active; open Canon & Standby for active/hybrid lines.", "color": "gray"}]),
                             {"type": "minecraft:plain_message", "width": WIDTH, "contents": "$(lines)"}],
                    "actions": [{"label": {"text": "Learn", "color": "#BEF5FF"}, "tooltip": {"text": "Focus a new skill"},
-                                "width": 98, "action": _ui(UI_LEARN)}, back],
-                   "columns": 2, "exit_action": {"label": {"text": "Close"}, "width": 98},
+                                "width": 98, "action": _ui(UI_LEARN)}, tail_canon, back],
+                   "columns": 3, "exit_action": {"label": {"text": "Close"}, "width": 98},
                    "can_close_with_escape": True, "pause": False, "after_action": "none"}
     text = snbt(mine_dialog).replace('"$(lines)"', "$(lines)")
     out[SKILLS_FN / "mine_show.mcfunction"] = _fn(["# Macro: shows the My skills page.", f"$dialog show @s {text}"])
+    # -- Canon & Standby page: canon skill lines, synthesized skills, Standby (昇華) evolutions, and Skill Scrolls
+    import gen_canon_lines
+    prune_recipes = json.loads((TOOLS / "prune_recipes.json").read_text(encoding="utf-8"))
+    scrolls = json.loads((TOOLS / "skill_scrolls.json").read_text(encoding="utf-8"))
+    canon = [
+        "# Opens the Canon & Standby page: learned canon/synthesized skills, Standby (昇華) evolutions, and Skill Scrolls.",
+        "execute unless entity @s[tag=slf.class_chosen] run return run dialog show @s slf:menu/no_class",
+        "function slf:player/init_scores",
+        "execute if score @s slf.talk matches 1.. run function slf:talk/leave",
+        "data remove storage slf:menu k",
+        'data modify storage slf:menu k.skills set value [""]',
+        'data modify storage slf:menu k.standby set value [""]',
+        'data modify storage slf:menu k.scrolls set value [""]',
+        "scoreboard players set #cn slf.tmp 0",
+        "scoreboard players set #stby slf.tmp 0",
+        "scoreboard players set #scr slf.tmp 0",
+    ]
+    pruned_ids = {rec["output"] for rec in prune_recipes}
+    # Canon skills from gen_canon_lines.CANON_SKILLS (excluding synthesized ones shown below)
+    for sid, sdef in gen_canon_lines.CANON_SKILLS.items():
+        if sid in pruned_ids:
+            continue
+        mode = "Hybrid" if sid in effects and effects[sid] else "Active"
+        tag_line = f"  [{mode} · {sdef.stm_cost} STM · {sdef.stat_scale.upper()}]"
+        p0 = {"text": "\n" + sdef.name, "color": "#7CE8FF"}
+        p1 = {"text": f" ({sdef.jp_name})" + tag_line, "color": "#C8D4E0"}
+        canon += [
+            f"execute if entity @s[tag=slf.skill.{sid}] run data modify storage slf:menu k.skills append value {snbt(p0)}",
+            f"execute if entity @s[tag=slf.skill.{sid}] run data modify storage slf:menu k.skills append value {snbt(p1)}",
+            f"execute if entity @s[tag=slf.skill.{sid}] run scoreboard players add #cn slf.tmp 1",
+        ]
+    # Synthesized skills from prune_recipes.json (single gold entry with STM/stat if defined)
+    for rec in prune_recipes:
+        oid = rec["output"]
+        sdef = gen_canon_lines.CANON_SKILLS.get(oid)
+        meta = f"Synthesized · {sdef.stm_cost} STM · {sdef.stat_scale.upper()}" if sdef else "Synthesized"
+        p0 = {"text": "\n★ " + rec["output_name"], "color": "#FFD24A"}
+        p1 = {"text": f" ({rec['output_jp']})  [{meta}]", "color": "#E6D2A2"}
+        canon += [
+            f"execute if entity @s[tag=slf.skill.{oid}] run data modify storage slf:menu k.skills append value {snbt(p0)}",
+            f"execute if entity @s[tag=slf.skill.{oid}] run data modify storage slf:menu k.skills append value {snbt(p1)}",
+            f"execute if entity @s[tag=slf.skill.{oid}] run scoreboard players add #cn slf.tmp 1",
+        ]
+    # Standby (昇華) evolutions
+    for sid, sdef in gen_canon_lines.CANON_SKILLS.items():
+        if not sdef.evolves_to or sdef.evolves_to not in gen_canon_lines.CANON_SKILLS:
+            continue
+        nxt = gen_canon_lines.CANON_SKILLS[sdef.evolves_to]
+        p0 = {"text": f"\n▲ {sdef.name} → {nxt.name}", "color": "#FFD24A"}
+        p1 = {"text": "  (evolves on next level-up)", "color": "#8A9AAA"}
+        canon += [
+            f"execute if entity @s[tag=slf.ready.{sid}] run data modify storage slf:menu k.standby append value {snbt(p0)}",
+            f"execute if entity @s[tag=slf.ready.{sid}] run data modify storage slf:menu k.standby append value {snbt(p1)}",
+            f"execute if entity @s[tag=slf.ready.{sid}] run scoreboard players add #stby slf.tmp 1",
+        ]
+    # Owned Skill Scrolls (秘伝書)
+    for sc in scrolls:
+        scid = sc["id"]
+        p0 = {"text": "\n• " + sc["name"], "color": "#7CFF7C"}
+        p1 = {"text": f"  (+50% {sc['category']} Focus SP)", "color": "#C8D4E0"}
+        canon += [
+            f"execute if entity @s[tag=slf.scroll.{scid}] run data modify storage slf:menu k.scrolls append value {snbt(p0)}",
+            f"execute if entity @s[tag=slf.scroll.{scid}] run data modify storage slf:menu k.scrolls append value {snbt(p1)}",
+            f"execute if entity @s[tag=slf.scroll.{scid}] run scoreboard players add #scr slf.tmp 1",
+        ]
+    canon += [
+        "execute store result storage slf:menu k.cn int 1 run scoreboard players get #cn slf.tmp",
+        "execute store result storage slf:menu k.stby int 1 run scoreboard players get #stby slf.tmp",
+        "execute store result storage slf:menu k.scr int 1 run scoreboard players get #scr slf.tmp",
+        f"execute if score #cn slf.tmp matches 0 run data modify storage slf:menu k.skills append value "
+        f"{snbt({'text': chr(10) + 'No canon skills learned yet. Level up or use /trigger slf.skill.', 'color': 'gray'})}",
+        f"execute if score #stby slf.tmp matches 0 run data modify storage slf:menu k.standby append value "
+        f"{snbt({'text': chr(10) + 'None awaiting level-up.', 'color': 'gray'})}",
+        f"execute if score #scr slf.tmp matches 0 run data modify storage slf:menu k.scrolls append value "
+        f"{snbt({'text': chr(10) + 'No Skill Scrolls owned yet.', 'color': 'gray'})}",
+        "function slf:menu/skills/canon_show with storage slf:menu k",
+    ]
+    out[SKILLS_FN / "canon.mcfunction"] = _fn(canon)
+    gardener_btn = {"label": {"text": "Skill Gardener", "color": "#FFD24A"},
+                    "tooltip": {"text": "Open Skill Synthesis (剪定) menu"}, "width": 98,
+                    "action": {"type": "minecraft:run_command", "command": "trigger slf.menu set 21"}}
+    scrolls_btn = {"label": {"text": "Skill Scrolls", "color": "#7CFF7C"},
+                   "tooltip": {"text": "Open Skill Scrolls (秘伝書) & Standby menu"}, "width": 98,
+                   "action": {"type": "minecraft:run_command", "command": "trigger slf.menu set 22"}}
+    canon_dialog = {
+        "type": "minecraft:multi_action",
+        "title": {"text": "Canon Skills & Standby", "color": TITLE},
+        "external_title": {"text": "Canon Skills & Standby"},
+        "body": [
+            window_art.message(),
+            _msg(["",
+                  {"text": "Canon: ", "color": "gray"}, {"text": "$(cn)", "color": "#7CE8FF", "bold": True},
+                  {"text": "   Standby (昇華): ", "color": "gray"}, {"text": "$(stby)", "color": "#FFD24A", "bold": True},
+                  {"text": "   Scrolls: ", "color": "gray"}, {"text": "$(scr)", "color": "#7CFF7C", "bold": True}]),
+            {"type": "minecraft:plain_message", "width": WIDTH,
+             "contents": ["", {"text": "Canon & Synthesized Skills", "color": "#BEF5FF", "bold": True}, "$(skills)"]},
+            {"type": "minecraft:plain_message", "width": WIDTH,
+             "contents": ["", {"text": "Standby Evolutions (昇華)", "color": "#FFD24A", "bold": True}, "$(standby)"]},
+            {"type": "minecraft:plain_message", "width": WIDTH,
+             "contents": ["", {"text": "Owned Skill Scrolls (秘伝書)", "color": "#7CFF7C", "bold": True}, "$(scrolls)"]},
+        ],
+        "actions": [
+            gardener_btn,
+            scrolls_btn,
+            {"label": {"text": "Learn", "color": "#BEF5FF"}, "tooltip": {"text": "Focus a new skill"}, "width": 98, "action": _ui(UI_LEARN)},
+            tail_mine,
+            back,
+        ],
+        "columns": 3,
+        "exit_action": {"label": {"text": "Close"}, "width": 98},
+        "can_close_with_escape": True,
+        "pause": False,
+        "after_action": "none",
+    }
+    ctext = snbt(canon_dialog)
+    for key in ("skills", "standby", "scrolls"):
+        ctext = ctext.replace(f'"$({key})"', f"$({key})")
+    out[SKILLS_FN / "canon_show.mcfunction"] = _fn(["# Macro: shows the Canon Skills & Standby page.", f"$dialog show @s {ctext}"])
     return out
 
 

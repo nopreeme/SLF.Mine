@@ -60,6 +60,20 @@
     },
     {
       "label": {
+        "text": "Canon Skills",
+        "color": "aqua"
+      },
+      "tooltip": {
+        "text": "Canon & synthesized skills, Standby evolutions, and Skill Scrolls"
+      },
+      "width": 90,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.menu set 20"
+      }
+    },
+    {
+      "label": {
         "text": "Class",
         "color": "gold"
       },
