@@ -4,7 +4,6 @@
 scoreboard players operation #c slf.tmp = @s slf.skill_ui
 scoreboard players reset @s slf.skill_ui
 execute if score #c slf.tmp matches 2 run return run function slf:menu/skills/mine
-execute if score #c slf.tmp matches 5 run return run function slf:menu/skills/canon
 execute if score #c slf.tmp matches 3 if entity @s[tag=slf.skills_hide] run return run function slf:menu/skills/show_locked
 execute if score #c slf.tmp matches 3 run return run function slf:menu/skills/hide_locked
 execute if score #c slf.tmp matches 4 run return run function slf:menu/skills/switch
