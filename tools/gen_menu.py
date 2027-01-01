@@ -467,9 +467,6 @@ def skills_files() -> dict[Path, bytes]:
                                  f"\n\n{eff}\n\nClick to focus it", _ui(100 + i)))
     tail_mine = {"label": {"text": "My skills", "color": "#BEF5FF"}, "tooltip": {"text": "Every skill you know, Standby evolutions, and Skill Scrolls"},
                  "width": 98, "action": _ui(UI_MINE)}
-    gardener_btn = {"label": {"text": "Skill Gardener", "color": "#FFD24A"},
-                    "tooltip": {"text": "Skill Synthesis (剪定)"}, "width": 98,
-                    "action": {"type": "minecraft:run_command", "command": "trigger slf.menu set 21"}}
     scrolls_btn = {"label": {"text": "Skill Scrolls", "color": "#7CFF7C"},
                    "tooltip": {"text": "Skill Scrolls (秘伝書) & Standby"}, "width": 98,
                    "action": {"type": "minecraft:run_command", "command": "trigger slf.menu set 22"}}
@@ -480,7 +477,6 @@ def skills_files() -> dict[Path, bytes]:
     back = {"label": {"text": "Back", "color": "gray"}, "tooltip": {"text": "The status window"}, "width": 98,
             "action": {"type": "minecraft:run_command", "command": "trigger slf.menu set 1"}}
     learn += [f"data modify storage slf:menu k.actions append value {snbt(tail_mine)}",
-              f"data modify storage slf:menu k.actions append value {snbt(gardener_btn)}",
               f"data modify storage slf:menu k.actions append value {snbt(scrolls_btn)}",
               f"execute unless entity @s[tag=slf.skills_hide] run data modify storage slf:menu k.actions append value "
               f"{snbt(hide)}",
@@ -512,7 +508,7 @@ def skills_files() -> dict[Path, bytes]:
     text = snbt(learn_dialog).replace('"$(actions)"', "$(actions)").replace('"$(fline)"', "$(fline)")
     out[SKILLS_FN / "learn_show.mcfunction"] = _fn(["# Macro: shows the Learn page.", f"$dialog show @s {text}"])
     # -- My skills: holographic SLF SKILL panel (tools/skills_window.py + tools/ui/skills_panel.py)
-    out.update(skills_window.build(SKILLS_FN, _fn, TOOLS, names, effects, by_key, UI_LEARN, gardener_btn, scrolls_btn, back))
+    out.update(skills_window.build(SKILLS_FN, _fn, TOOLS, names, effects, by_key, UI_LEARN, scrolls_btn, back))
     return out
 
 

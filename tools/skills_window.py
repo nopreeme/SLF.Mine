@@ -122,7 +122,7 @@ def _row_fg(f: Fonts, left_text: str, left_color: str, right_text: str = "", rig
 
 
 def build(skills_fn: Path, fn, tools_dir: Path, names: dict, effects: dict, by_key: dict,
-          ui_learn: int, gardener_btn: dict, scrolls_btn: dict, back_btn: dict) -> dict[Path, bytes]:
+          ui_learn: int, scrolls_btn: dict, back_btn: dict) -> dict[Path, bytes]:
     """Generate all slf:menu/skills/mine* functions and the slf:skills bitmap font."""
     import gen_canon_lines
     prune_recipes = json.loads((tools_dir / "prune_recipes.json").read_text(encoding="utf-8"))
@@ -289,17 +289,16 @@ def build(skills_fn: Path, fn, tools_dir: Path, names: dict, effects: dict, by_k
     body = {"type": "minecraft:plain_message", "width": art.WIDTH + 14,
             "contents": {"text": "", "shadow_color": 0, "extra": "$(c)"}}
     learn_btn = {"label": {"text": "Learn", "color": "#BEF5FF"}, "tooltip": {"text": "Focus a new skill"},
-                 "width": 64, "action": {"type": "minecraft:run_command", "command": f"trigger slf.skill_ui set {ui_learn}"}}
-    g_btn = {**gardener_btn, "width": 84}
-    s_btn = {**scrolls_btn, "width": 74}
-    b_btn = {**back_btn, "width": 54}
+                 "width": 84, "action": {"type": "minecraft:run_command", "command": f"trigger slf.skill_ui set {ui_learn}"}}
+    s_btn = {**scrolls_btn, "width": 94}
+    b_btn = {**back_btn, "width": 74}
     mine_dialog = {
         "type": "minecraft:multi_action",
         "title": {"text": "Skills", "color": "#BEF5FF"},
         "external_title": {"text": "Skills"},
         "body": [body],
-        "actions": [learn_btn, g_btn, s_btn, b_btn],
-        "columns": 4,
+        "actions": [learn_btn, s_btn, b_btn],
+        "columns": 3,
         "exit_action": {"label": {"text": "Close"}, "width": 90},
         "can_close_with_escape": True,
         "pause": False,
