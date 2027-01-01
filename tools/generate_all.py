@@ -17,6 +17,7 @@ GENERATORS = [
     "gen_focus_and_stats.py",
     "gen_canon_lines.py",
     "gen_skill_pruning.py",
+    "gen_skill_scrolls.py",
 ]
 
 

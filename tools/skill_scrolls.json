@@ -1,0 +1,82 @@
+[
+  {
+    "id": "parry",
+    "trigger_idx": 1,
+    "name": "Scroll of Counter Timing",
+    "jp_name": "秘伝書：フラッシュカウンター",
+    "starter_skill": "flash_counter",
+    "category": "DEF",
+    "hint": "Block or parry incoming melee strikes to unlock Flash Counter.",
+    "canon_note": "Town Skill Gardener scroll (wiki p. 1): boosts discovery odds."
+  },
+  {
+    "id": "dual_flurry",
+    "trigger_idx": 2,
+    "name": "Scroll of Twin Flurry",
+    "jp_name": "秘伝書：縷々閃舞",
+    "starter_skill": "rurusenbu",
+    "category": "DMG",
+    "hint": "Land alternating mainhand and offhand strikes while dual wielding.",
+    "canon_note": "Dual-wielding flurry scroll (wiki p. 1, 70)."
+  },
+  {
+    "id": "dual_focus",
+    "trigger_idx": 3,
+    "name": "Scroll of Piercing Resolve",
+    "jp_name": "秘伝書：一念岩穿",
+    "starter_skill": "ichinen_iwagachi",
+    "category": "DMG",
+    "hint": "Strike the same target repeatedly with twin blades.",
+    "canon_note": "Dual-wielding focus scroll (wiki p. 1, 18)."
+  },
+  {
+    "id": "evasion",
+    "trigger_idx": 4,
+    "name": "Scroll of Tap Stepping",
+    "jp_name": "秘伝書：タップステップ",
+    "starter_skill": "tap_step",
+    "category": "EVADE",
+    "hint": "Evade close-range attacks while moving laterally.",
+    "canon_note": "Evasion step scroll (wiki p. 1, 43)."
+  },
+  {
+    "id": "spin",
+    "trigger_idx": 5,
+    "name": "Scroll of Spinning Arc",
+    "jp_name": "秘伝書：スピンスラッシュ",
+    "starter_skill": "spin_slash",
+    "category": "DMG",
+    "hint": "Chain sweeping melee attacks against nearby foes.",
+    "canon_note": "Spin Slash starter scroll (wiki p. 1, 38)."
+  },
+  {
+    "id": "air_jump",
+    "trigger_idx": 6,
+    "name": "Scroll of Steady Footing",
+    "jp_name": "秘伝書：ベストステップ",
+    "starter_skill": "best_step",
+    "category": "MOVE",
+    "hint": "Sprint and leap cleanly across uneven terrain.",
+    "canon_note": "Air-jump starter scroll (wiki p. 1, 62)."
+  },
+  {
+    "id": "guardian",
+    "trigger_idx": 7,
+    "name": "Scroll of the Guardian",
+    "jp_name": "秘伝書：ガーディアンハート",
+    "starter_skill": "guardian_heart",
+    "category": "DEF",
+    "hint": "Endure heavy hits while bracing with high VIT.",
+    "canon_note": "Guardian defense scroll (wiki p. 1, 23)."
+  },
+  {
+    "id": "sight",
+    "trigger_idx": 8,
+    "name": "Scroll of Moment Sight",
+    "jp_name": "秘伝書：瞬刻視界",
+    "starter_skill": "moment_sight",
+    "category": "EVADE",
+    "hint": "Time defensive reactions right before impact.",
+    "canon_note": "Perception starter scroll (wiki p. 1, 66)."
+  }
+]

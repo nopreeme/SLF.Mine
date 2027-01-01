@@ -8,6 +8,7 @@
     "slf:guide/tick",
     "slf:dual/tick",
     "slf:combat/tick",
-    "slf:prune/tick"
+    "slf:prune/tick",
+    "slf:scrolls/tick"
   ]
 }
