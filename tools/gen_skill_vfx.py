@@ -202,6 +202,138 @@ def shape_impact_star(pal: list[tuple[int, int, int]], n: int = 128) -> np.ndarr
     return _paint(body, level, pal, alpha)
 
 
+
+
+def _wobble(a: np.ndarray, seed: int, waves=((5, 1.0), (9, 0.6), (17, 0.4))) -> np.ndarray:
+    r = np.random.default_rng(seed)
+    return sum(k * np.sin(n * a + r.uniform(0, 6.3)) for n, k in waves) / sum(k for _, k in waves)
+
+
+def shape_vorpal_lightning(pal: list[tuple[int, int, int]], n: int = 128, seed: int = 17) -> np.ndarray:
+    """Branching Vorpal Soul / anime lightning bolt (matches gen_effects.py bolt cel bands)."""
+    r = np.random.default_rng(seed)
+    y, x = np.mgrid[0:n, 0:n] + 0.5
+    near = np.full((n, n), 9.0)
+
+    def walk(x0: float, y0: float, y1: float, drift: float, wide: float) -> None:
+        nonlocal near
+        while y0 < y1:
+            step = r.uniform(8, 16)
+            u = x0 + r.choice((-1, 1)) * r.uniform(4, 11) + drift
+            v = min(y1, y0 + step)
+            u = min(max(u, 14), n - 14) if v < y1 or wide < 2.2 else n / 2
+            dx, dy = u - x0, v - y0
+            denom = max(dx * dx + dy * dy, 1e-6)
+            t = np.clip(((x - x0) * dx + (y - y0) * dy) / denom, 0.0, 1.0)
+            dist = np.hypot(x - (x0 + t * dx), y - (y0 + t * dy)) / wide
+            near = np.minimum(near, dist)
+            if wide > 2.2 and r.random() < 0.38:
+                walk(u, v, min(n, v + r.uniform(18, 40)), r.choice((-1, 1)) * 6.0, 1.6)
+            x0, y0 = u, v
+
+    walk(n / 2, 0, n, 0.0, 5.2)
+    level = np.where(near < 0.45, 4, np.where(near < 0.85, 3, np.where(near < 1.18, 2, 1)))
+    return _paint(near < 1.45, level, pal, 255)
+
+
+def shape_shock_ring(pal: list[tuple[int, int, int]], n: int = 128, seed: int = 13) -> np.ndarray:
+    """Organic wobble() torn cel-shaded shockwave ring (matches gen_effects.py shock())."""
+    _, _, d, a = _grid(n)
+    out = 0.92 + 0.055 * _wobble(a, seed, ((11, 1.0), (23, 0.8), (41, 0.5)))
+    wide = 0.14 + 0.045 * _wobble(a, seed + 1)
+    t = (d - (out - wide)) / np.maximum(wide, 1e-6)
+    body = (t > 0) & (t < 1)
+    tail = (t <= 0) & (t > -1.05) & (np.sin(a * 33 + _wobble(a, seed + 5) * 2.0) > 0.32 - t * 0.85 + 0.30)
+    level = np.where(tail, 2, np.digitize(t, (0.22, 0.52, 0.78)) + 1)
+    return _paint(body | tail, level, pal, 255)
+
+
+def shape_dual_burst(pal: list[tuple[int, int, int]], n: int = 128, seed: int = 23) -> np.ndarray:
+    """9-point torn impact burst with flying splinters (Dual Impact, matches gen_effects.py impact())."""
+    _, _, d, a = _grid(n)
+    s = np.abs((a / (2 * math.pi) * 9 + 0.2 * _wobble(a, seed)) % 1.0 - 0.5) * 2.0
+    reach = 0.30 + 0.62 * (s ** 2.1) * (0.82 + 0.22 * _wobble(a, seed + 1, ((3, 1.0), (4, 0.7))))
+    star = d < reach
+    t = d / np.maximum(reach, 1e-6)
+    bit = (d > reach + 0.06) & (d < reach + 0.19) & (s > 0.85)
+    level = np.where(bit, 2, 4 - np.digitize(t, (0.40, 0.60, 0.78, 0.92)))
+    return _paint(star | bit, level, pal, 255)
+
+
+def shape_blade_flare(pal: list[tuple[int, int, int]], n: int = 128, seed: int = 29) -> np.ndarray:
+    """Outward-leaning splash blades with sparks for 3D crown bursts (matches gen_effects.py spikes())."""
+    r = np.random.default_rng(seed)
+    y, x = np.mgrid[0:n, 0:n] + 0.5
+    x, y = x / n, 1.0 - y / n
+    mask = np.zeros((n, n), bool)
+    lv = np.zeros((n, n))
+    for x0, lean, tall, w in ((0.56, 0.30, 0.62, 0.20), (0.30, 0.45, 0.96, 0.27), (0.14, 0.12, 0.52, 0.16)):
+        t = y / tall
+        mid = x0 + lean * (t ** 1.6)
+        half = w * np.maximum(1.0 - (t ** 1.5), 0.0) ** 0.9 * (0.82 + 0.18 * np.cos(t * 6.0))
+        m = (t < 1.0) & (np.abs(x - mid) < half)
+        s = (x - mid) / np.maximum(half, 1e-6)
+        mask |= m
+        lv = np.where(m, np.where(s < -0.5, 4, np.where(s < -0.15, 3, np.where(s > 0.5, 1, 2))), lv)
+    for _ in range(10):
+        u, v, sz = r.uniform(0.28, 0.95), r.uniform(0.28, 0.95), r.choice((0.018, 0.028))
+        m = (np.abs(x - u) < sz) & (np.abs(y - v) < sz) & ~mask
+        mask |= m
+        lv = np.where(m, 3, lv)
+    return _paint(mask, lv, pal, 255)
+
+
+def _cone_mask(n: int = 128):
+    """90-degree forward boss telegraph sector pointing -ny (forward in flat_model)."""
+    nx, ny, d, a = _grid(n)
+    # Forward is -ny (angle = -pi/2), half-angle = pi/4 (90 deg total)
+    ang = np.arctan2(nx, -ny)
+    in_sector = (d <= 0.98) & (np.abs(ang) <= math.pi / 4.0)
+    return nx, ny, d, ang, in_sector
+
+
+def shape_cone_warn_rim(pal: list[tuple[int, int, int]], n: int = 128) -> np.ndarray:
+    """90-deg boss telegraph rim + inward arrows (matches gen_effects.py warn_ring/warn_half)."""
+    _, _, d, ang, in_sector = _cone_mask(n)
+    px = 2.0 / n
+    arc_rim = in_sector & (d >= 0.98 - 3.6 * px)
+    side_dist = np.abs(math.pi / 4.0 - np.abs(ang)) * d
+    side_rim = in_sector & (side_dist <= 3.2 * px)
+    # Three inward-pointing warning chevrons along the outer arc
+    s = np.abs(((ang / (math.pi / 6.0)) + 0.5) % 1.0 - 0.5) * (math.pi / 6.0)
+    arrow = in_sector & (d < 0.98 - 3.5 * px) & (d > 0.72) & (s * d < (d - 0.72) * 0.55)
+    rim = arc_rim | side_rim
+    mask = rim | arrow
+    level = np.where(arrow, np.where(d < 0.83, 4, 3), np.where(d > 0.98 - 1.5 * px, 2, 3))
+    return _paint(mask, level, pal, 255)
+
+
+def shape_cone_warn_fill(pal: list[tuple[int, int, int]], n: int = 128) -> np.ndarray:
+    """90-deg boss telegraph translucent fill (alpha=84, edge=190, matching gen_effects.py)."""
+    _, _, d, ang, in_sector = _cone_mask(n)
+    px = 2.0 / n
+    side_dist = np.abs(math.pi / 4.0 - np.abs(ang)) * d
+    edge = in_sector & ((d >= 0.98 - 4.0 * px) | (side_dist <= 3.5 * px))
+    level = np.where(edge, 3, 2)
+    alpha = np.where(edge, 190, 84)
+    return _paint(in_sector, level, pal, alpha)
+
+
+
+
+def shape_clash_flare(pal: list[tuple[int, int, int]], n: int = 128, seed: int = 31) -> np.ndarray:
+    """Razor-sharp anime clash needles exploding from a hot core (SLF Ep. 18 parry/clash style)."""
+    _, _, d, a = _grid(n)
+    # 12 asymmetric long razor needles + tight bright core
+    s = np.abs(((a / (2 * math.pi) * 12 + 0.18 * _wobble(a, seed, ((3, 1.0), (5, 0.7)))) % 1.0) - 0.5) * 2.0
+    reach = 0.22 + 0.76 * (s ** 4.2) * (0.72 + 0.32 * _wobble(a, seed + 2, ((2, 1.0), (5, 0.6))))
+    needles = d < reach
+    t = d / np.maximum(reach, 1e-6)
+    core = d < 0.22
+    level = np.where(core, 4, 4 - np.digitize(t, (0.35, 0.58, 0.80, 0.94)))
+    return _paint(needles, level, pal, 255)
+
+
 SHAPES = {
     "slash_arc": shape_slash_arc,
     "parry_triangle": shape_parry_triangle,
@@ -213,6 +345,13 @@ SHAPES = {
     "eye_flare": shape_eye_flare,
     "aegis_hex": shape_aegis_hex,
     "impact_star": shape_impact_star,
+    "vorpal_lightning": shape_vorpal_lightning,
+    "shock_ring": shape_shock_ring,
+    "dual_burst": shape_dual_burst,
+    "blade_flare": shape_blade_flare,
+    "cone_warn_rim": shape_cone_warn_rim,
+    "cone_warn_fill": shape_cone_warn_fill,
+    "clash_flare": shape_clash_flare,
 }
 
 
@@ -246,6 +385,85 @@ def _stand_model(tex_name: str) -> dict:
     }
 
 
+
+
+def _crossed_model(tex_name: str) -> dict:
+    """Two tilted sheets crossed like an X (matches gen_effects.py wind model)."""
+    base = _flat_model(tex_name)["elements"][0]
+    return {
+        "textures": {"0": f"slf:item/vfx/{tex_name}", "particle": f"slf:item/vfx/{tex_name}"},
+        "elements": [
+            {**base, "rotation": {"origin": [8, 8, 8], "axis": "z", "angle": ang}}
+            for ang in (-32, 32)
+        ],
+    }
+
+
+def _pillar_model(tex_name: str) -> dict:
+    """Four leaning upright sheets for full upward light (matches gen_effects.py bolt model)."""
+    return {
+        "textures": {"0": f"slf:item/vfx/{tex_name}", "particle": f"slf:item/vfx/{tex_name}"},
+        "elements": [
+            {
+                "from": a,
+                "to": b,
+                "shade": False,
+                "rotation": {"origin": [8, 8, 8], "axis": axis, "angle": turn},
+                "faces": {face: {"uv": [0, 0, 16, 16], "texture": "#0"}},
+            }
+            for face, axis, turn, a, b in (
+                ("south", "x", -46, [-4, 8, 8], [20, 32, 8]),
+                ("north", "x", 46, [-4, 8, 8], [20, 32, 8]),
+                ("east", "z", 46, [8, 8, -4], [8, 32, 20]),
+                ("west", "z", -46, [8, 8, -4], [8, 32, 20]),
+            )
+        ],
+    }
+
+
+def _crown_model(tex_name: str) -> dict:
+    """Outward-leaning 3D burst crown (matches gen_effects.py splash_model)."""
+    es = []
+    for i in range(7):
+        ang = round(i * 360 / 7, 2)
+        el = {
+            "from": [13, 8, 8],
+            "to": [27, 24, 8],
+            "shade": False,
+            "faces": {
+                "south": {"uv": [0, 0, 16, 16], "texture": "#0"},
+                "north": {"uv": [16, 0, 0, 16], "texture": "#0"},
+            },
+        }
+        if ang:
+            el["rotation"] = {"origin": [8, 8, 8], "axis": "y", "angle": ang}
+        es.append(el)
+    for i in range(6):
+        es.append({
+            "from": [17, 8, 2],
+            "to": [17, 19, 14],
+            "shade": False,
+            "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": i * 60.0 + 14},
+            "faces": {
+                "east": {"uv": [0, 0, 16, 16], "texture": "#0"},
+                "west": {"uv": [16, 0, 0, 16], "texture": "#0"},
+            },
+        })
+    return {
+        "textures": {"0": f"slf:item/vfx/{tex_name}", "particle": f"slf:item/vfx/{tex_name}"},
+        "elements": es,
+    }
+
+
+MODEL_BUILDERS = {
+    "flat": _flat_model,
+    "stand": _stand_model,
+    "crossed": _crossed_model,
+    "pillar": _pillar_model,
+    "crown": _crown_model,
+}
+
+
 def _nums(v) -> str:
     return "[" + ",".join(f"{round(float(x), 4) + 0:g}f" for x in v) + "]"
 
@@ -253,7 +471,7 @@ def _nums(v) -> str:
 def _transform(size, deg: float, trans, orient: str) -> str:
     if isinstance(size, list):
         w, h, d = size
-    elif orient == "stand":
+    elif orient in ("stand", "crossed"):
         w, h, d = size, size, size
     else:
         w, h, d = size, 1.0, size
@@ -296,7 +514,8 @@ def generate_all(catalog_path: Path = CATALOG_PATH) -> tuple[int, int]:
             if asset_key not in emitted_assets:
                 img = SHAPES[shape](palettes[pal_name])
                 save_png(Image.fromarray(img, "RGBA"), tex_dir / f"{asset_key}.png")
-                model_json = _flat_model(asset_key) if orient == "flat" else _stand_model(asset_key)
+                assert orient in MODEL_BUILDERS, f"Unknown orient: {orient}"
+                model_json = MODEL_BUILDERS[orient](asset_key)
                 (mod_dir / f"{asset_key}.json").write_text(json.dumps(model_json, indent=1) + "\n", encoding="utf-8")
                 (itm_dir / f"{asset_key}.json").write_text(
                     json.dumps({"model": {"type": "minecraft:model", "model": f"slf:item/vfx/{asset_key}"}}, indent=1) + "\n",

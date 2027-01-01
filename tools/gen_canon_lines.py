@@ -660,10 +660,10 @@ SKILL_VFX_MAP: dict[str, str] = {
     # Buff & Pruned skills
     "ignition": "climax_aura",
     "climax_boost": "climax_aura",
-    "sengokuburai": "climax_aura",
+    "sengokuburai": "vorpal_lightning",
     "airgetlam": "airgetlam_strike",
-    "knock_actor": "airgetlam_strike",
-    "hate_trample": "airgetlam_strike",
+    "knock_actor": "dual_impact",
+    "hate_trample": "dual_impact",
 }
 
 

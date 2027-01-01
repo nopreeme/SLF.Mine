@@ -11,14 +11,14 @@ from gen_skill_vfx import CATALOG_PATH, FN, RP, SHAPES, load_catalog
 
 def test_vfx_catalog_shapes_and_palettes_valid():
     cat = load_catalog(CATALOG_PATH)
-    assert len(cat["palettes"]) >= 7
-    assert len(cat["effects"]) >= 12
+    assert len(cat["palettes"]) >= 11
+    assert len(cat["effects"]) >= 17
     for eff_name, spec in cat["effects"].items():
         assert spec["layers"], f"Effect {eff_name} has no layers"
         for layer in spec["layers"]:
             assert layer["shape"] in SHAPES
             assert layer["palette"] in cat["palettes"]
-            assert layer["orient"] in ("flat", "stand")
+            assert layer["orient"] in ("flat", "stand", "crossed", "pillar", "crown")
             assert len(layer["keys"]) >= 2
 
 
