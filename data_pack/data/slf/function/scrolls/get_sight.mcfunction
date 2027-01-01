@@ -4,5 +4,5 @@ execute if entity @s[tag=slf.scroll.sight] run return run tellraw @s {"text":"[S
 tag @s add slf.scroll.sight
 playsound minecraft:item.book.page_turn player @s ~ ~ ~ 1.0 1.1
 particle minecraft:enchant ~ ~1.2 ~ 0.4 0.3 0.4 0.2 14 force
-tellraw @s ["",{"text":"[Skill Scroll] ","color":"gold","bold":true},{"text":"Scroll of Moment Sight (秘伝書：瞬刻視界) acquired! ","color":"aqua"},{"text":"Hint: Time defensive reactions right before impact.","color":"gray"}]
+tellraw @s ["",{"text":"[Skill Scroll] ","color":"gold","bold":true},{"text":"Scroll of Moment Sight (秘伝書：瞬刻視界) — +50% EVADE Focus SP! ","color":"aqua"},{"text":"Time defensive reactions right before impact.","color":"gray"}]
 scoreboard players enable @s slf.scrolls

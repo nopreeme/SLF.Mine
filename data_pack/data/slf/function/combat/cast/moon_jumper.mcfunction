@@ -7,6 +7,7 @@ scoreboard players set #cd slf.tmp 100
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.skill_cd = #cd slf.tmp
 tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Moon Jumper!","color":"#FFB84D","bold":true}]
+function slf:combat/canon_mastery/moon_jumper
 playsound minecraft:entity.breeze.jump player @a ~ ~ ~ 0.9 1.2
 effect give @s minecraft:levitation 1 1 true
 effect give @s minecraft:slow_falling 3 0 true

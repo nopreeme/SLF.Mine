@@ -123,3 +123,21 @@ def test_preserved_skills_match_canon_rules():
         txt = (cast_dir / f"{sid}.mcfunction").read_text(encoding="utf-8")
         assert "slf.slv." not in txt, f"Evolving skill {sid} must not use slf.slv.*"
         assert f"slf:combat/canon_mastery/{sid}" in txt
+
+
+def test_all_evolving_skills_have_mastery_and_loadout_wiring():
+    from gen_canon_lines import canon_slot_ids
+    combat_dir = ROOT / "data_pack/data/slf/function/combat"
+    mastery_dir = combat_dir / "canon_mastery"
+    for skill in CANON_SKILLS.values():
+        if skill.kind == "evolve" and skill.evolves_to:
+            assert (mastery_dir / f"{skill.id}.mcfunction").is_file(), f"Missing mastery for {skill.id}"
+    disp = (combat_dir / "dispatch.mcfunction").read_text(encoding="utf-8")
+    assert "matches 101..499" in disp
+    assert "slf:combat/canon_dispatch" in disp
+    menu = (combat_dir / "menu.mcfunction").read_text(encoding="utf-8")
+    assert "Power Slash Lv.V Evolution" not in menu
+    assert "slf:combat/canon_menu" in menu
+    cmenu = (combat_dir / "canon_menu.mcfunction").read_text(encoding="utf-8")
+    assert "[Skill Gardener]" in cmenu and "[Skill Scrolls]" in cmenu and "[Standby]" in cmenu
+    assert len(canon_slot_ids()) >= 35

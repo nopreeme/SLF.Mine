@@ -7,6 +7,7 @@ scoreboard players set #cd slf.tmp 120
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.skill_cd = #cd slf.tmp
 tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Repel Counter!","color":"#FFB84D","bold":true}]
+function slf:combat/canon_mastery/repel_counter
 scoreboard players set #dmg slf.tmp 11
 scoreboard players operation #s slf.tmp = @s slf.stat.tec
 scoreboard players set #div slf.tmp 3

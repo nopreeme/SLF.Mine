@@ -4,5 +4,5 @@ execute if entity @s[tag=slf.scroll.spin] run return run tellraw @s {"text":"[Sk
 tag @s add slf.scroll.spin
 playsound minecraft:item.book.page_turn player @s ~ ~ ~ 1.0 1.1
 particle minecraft:enchant ~ ~1.2 ~ 0.4 0.3 0.4 0.2 14 force
-tellraw @s ["",{"text":"[Skill Scroll] ","color":"gold","bold":true},{"text":"Scroll of Spinning Arc (秘伝書：スピンスラッシュ) acquired! ","color":"aqua"},{"text":"Hint: Chain sweeping melee attacks against nearby foes.","color":"gray"}]
+tellraw @s ["",{"text":"[Skill Scroll] ","color":"gold","bold":true},{"text":"Scroll of Spinning Arc (秘伝書：スピンスラッシュ) — +50% DMG Focus SP! ","color":"aqua"},{"text":"Chain sweeping melee attacks against nearby foes.","color":"gray"}]
 scoreboard players enable @s slf.scrolls

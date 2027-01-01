@@ -11,6 +11,7 @@
     "slf:combat/load",
     "slf:focus_plus/load",
     "slf:prune/load",
-    "slf:scrolls/load"
+    "slf:scrolls/load",
+    "slf:combat/canon_load"
   ]
 }

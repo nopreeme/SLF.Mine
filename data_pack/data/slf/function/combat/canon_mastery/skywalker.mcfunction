@@ -4,4 +4,4 @@ execute if entity @s[tag=slf.ready.skywalker] run return 0
 scoreboard players add @s slf.sxp.10 1
 execute if score @s slf.stat.tec matches 20.. run scoreboard players add @s slf.sxp.10 1
 execute if score @s slf.sxp.10 matches 10.. run tag @s add slf.ready.skywalker
-execute if score @s slf.sxp.10 matches 10.. run tellraw @s ["",{"text":"[Skill Ready] ","color":"gold","bold":true},{"text":"Skywalker is mastered! It will evolve into Flit Float on your next level-up.","color":"yellow"}]
+execute if score @s slf.sxp.10 matches 10.. run tellraw @s ["",{"text":"[Standby] ","color":"gold","bold":true},{"text":"Skywalker mastered! Evolves into Flit Float on next level-up.","color":"yellow"}]

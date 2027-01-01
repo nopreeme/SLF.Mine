@@ -9,6 +9,7 @@ scoreboard players set #cd slf.tmp 200
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.skill_cd = #cd slf.tmp
 tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Rurusenbu!","color":"#FFB84D","bold":true}]
+function slf:combat/canon_mastery/rurusenbu
 scoreboard players set #dmg slf.tmp 5
 scoreboard players operation #s slf.tmp = @s slf.stat.str
 scoreboard players set #div slf.tmp 3

@@ -4,4 +4,4 @@ execute if entity @s[tag=slf.ready.spin_slash] run return 0
 scoreboard players add @s slf.sxp.2 1
 execute if score @s slf.stat.tec matches 20.. run scoreboard players add @s slf.sxp.2 1
 execute if score @s slf.sxp.2 matches 10.. run tag @s add slf.ready.spin_slash
-execute if score @s slf.sxp.2 matches 10.. run tellraw @s ["",{"text":"[Skill Ready] ","color":"gold","bold":true},{"text":"Spin Slash is mastered! It will evolve into Rush Slash on your next level-up.","color":"yellow"}]
+execute if score @s slf.sxp.2 matches 10.. run tellraw @s ["",{"text":"[Standby] ","color":"gold","bold":true},{"text":"Spin Slash mastered! Evolves into Rush Slash on next level-up.","color":"yellow"}]

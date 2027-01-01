@@ -4,5 +4,5 @@ execute if entity @s[tag=slf.scroll.parry] run return run tellraw @s {"text":"[S
 tag @s add slf.scroll.parry
 playsound minecraft:item.book.page_turn player @s ~ ~ ~ 1.0 1.1
 particle minecraft:enchant ~ ~1.2 ~ 0.4 0.3 0.4 0.2 14 force
-tellraw @s ["",{"text":"[Skill Scroll] ","color":"gold","bold":true},{"text":"Scroll of Counter Timing (秘伝書：フラッシュカウンター) acquired! ","color":"aqua"},{"text":"Hint: Block or parry incoming melee strikes to unlock Flash Counter.","color":"gray"}]
+tellraw @s ["",{"text":"[Skill Scroll] ","color":"gold","bold":true},{"text":"Scroll of Counter Timing (秘伝書：フラッシュカウンター) — +50% DEF Focus SP! ","color":"aqua"},{"text":"Block or parry incoming melee strikes to unlock Flash Counter.","color":"gray"}]
 scoreboard players enable @s slf.scrolls

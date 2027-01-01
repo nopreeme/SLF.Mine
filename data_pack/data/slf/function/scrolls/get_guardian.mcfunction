@@ -4,5 +4,5 @@ execute if entity @s[tag=slf.scroll.guardian] run return run tellraw @s {"text":
 tag @s add slf.scroll.guardian
 playsound minecraft:item.book.page_turn player @s ~ ~ ~ 1.0 1.1
 particle minecraft:enchant ~ ~1.2 ~ 0.4 0.3 0.4 0.2 14 force
-tellraw @s ["",{"text":"[Skill Scroll] ","color":"gold","bold":true},{"text":"Scroll of the Guardian (秘伝書：ガーディアンハート) acquired! ","color":"aqua"},{"text":"Hint: Endure heavy hits while bracing with high VIT.","color":"gray"}]
+tellraw @s ["",{"text":"[Skill Scroll] ","color":"gold","bold":true},{"text":"Scroll of the Guardian (秘伝書：ガーディアンハート) — +50% DEF Focus SP! ","color":"aqua"},{"text":"Endure heavy hits while bracing with high VIT.","color":"gray"}]
 scoreboard players enable @s slf.scrolls

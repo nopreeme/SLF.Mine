@@ -4,4 +4,4 @@ execute if entity @s[tag=slf.ready.slide_step] run return 0
 scoreboard players add @s slf.sxp.7 1
 execute if score @s slf.stat.tec matches 20.. run scoreboard players add @s slf.sxp.7 1
 execute if score @s slf.sxp.7 matches 10.. run tag @s add slf.ready.slide_step
-execute if score @s slf.sxp.7 matches 10.. run tellraw @s ["",{"text":"[Skill Ready] ","color":"gold","bold":true},{"text":"Slide Step is mastered! It will evolve into Slide Move on your next level-up.","color":"yellow"}]
+execute if score @s slf.sxp.7 matches 10.. run tellraw @s ["",{"text":"[Standby] ","color":"gold","bold":true},{"text":"Slide Step mastered! Evolves into Slide Move on next level-up.","color":"yellow"}]

@@ -7,6 +7,7 @@ scoreboard players set #cd slf.tmp 120
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.skill_cd = #cd slf.tmp
 tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Formula Drift!","color":"#FFB84D","bold":true}]
+function slf:combat/canon_mastery/formula_drift
 playsound minecraft:entity.breeze.slide player @a ~ ~ ~ 0.9 1.35
 effect give @s minecraft:resistance 1 4 true
 effect give @s minecraft:speed 2 2 true

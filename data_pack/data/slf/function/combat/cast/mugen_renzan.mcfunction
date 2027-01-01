@@ -7,6 +7,7 @@ scoreboard players set #cd slf.tmp 180
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.skill_cd = #cd slf.tmp
 tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Mugen Renzan!","color":"#FFB84D","bold":true}]
+function slf:combat/canon_mastery/mugen_renzan
 scoreboard players set #dmg slf.tmp 9
 scoreboard players operation #s slf.tmp = @s slf.stat.str
 scoreboard players set #div slf.tmp 3

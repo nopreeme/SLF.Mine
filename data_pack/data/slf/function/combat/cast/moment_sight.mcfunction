@@ -7,6 +7,7 @@ scoreboard players set #cd slf.tmp 240
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.skill_cd = #cd slf.tmp
 tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Moment Sight!","color":"#FFB84D","bold":true}]
+function slf:combat/canon_mastery/moment_sight
 playsound minecraft:block.beacon.power_select player @a ~ ~ ~ 0.7 1.6
 effect give @s minecraft:night_vision 10 0 true
 effect give @s minecraft:speed 4 0 true

@@ -35,3 +35,10 @@ def test_scrolls_mcfunctions_and_wiring():
     tick_j = json.loads((ROOT / "data_pack/data/minecraft/tags/function/tick.json").read_text(encoding="utf-8"))
     assert "slf:scrolls/load" in load_j["values"]
     assert "slf:scrolls/tick" in tick_j["values"]
+
+
+def test_scroll_focus_boost_and_gardener_npc_wired():
+    spt = (ROOT / "data_pack/data/slf/function/skills/sp_tick.mcfunction").read_text(encoding="utf-8")
+    assert "slf:scrolls/focus_boost" in spt
+    assert (ROOT / "data_pack/data/slf/function/scrolls/focus_boost.mcfunction").is_file()
+    assert (ROOT / "data_pack/data/slf/function/prune/summon_gardener.mcfunction").is_file()

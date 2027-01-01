@@ -4,5 +4,5 @@ execute if entity @s[tag=slf.scroll.evasion] run return run tellraw @s {"text":"
 tag @s add slf.scroll.evasion
 playsound minecraft:item.book.page_turn player @s ~ ~ ~ 1.0 1.1
 particle minecraft:enchant ~ ~1.2 ~ 0.4 0.3 0.4 0.2 14 force
-tellraw @s ["",{"text":"[Skill Scroll] ","color":"gold","bold":true},{"text":"Scroll of Tap Stepping (秘伝書：タップステップ) acquired! ","color":"aqua"},{"text":"Hint: Evade close-range attacks while moving laterally.","color":"gray"}]
+tellraw @s ["",{"text":"[Skill Scroll] ","color":"gold","bold":true},{"text":"Scroll of Tap Stepping (秘伝書：タップステップ) — +50% EVADE Focus SP! ","color":"aqua"},{"text":"Evade close-range attacks while moving laterally.","color":"gray"}]
 scoreboard players enable @s slf.scrolls
