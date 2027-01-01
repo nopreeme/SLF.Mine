@@ -3,14 +3,8 @@ execute unless entity @s[tag=slf.skill.skywalker] run return run tellraw @s {"te
 execute if entity @s[gamemode=!creative] unless score @s slf.stm matches 15.. run return run tellraw @s {"text":"[SLF] Not enough Stamina (needs 15 STM).","color":"red"}
 execute if entity @s[gamemode=!creative] run scoreboard players remove @s slf.stm 15
 execute if entity @s[gamemode=!creative] run scoreboard players set @s slf.stm_w 25
-function slf:combat/mastery/skywalker
+function slf:combat/canon_mastery/skywalker
 scoreboard players set #cd slf.tmp 280
-scoreboard players operation #lv slf.tmp = @s slf.slv.10
-execute unless score #lv slf.tmp matches 1.. run scoreboard players set #lv slf.tmp 1
-scoreboard players remove #lv slf.tmp 1
-scoreboard players set #sec slf.tmp 20
-scoreboard players operation #lv slf.tmp *= #sec slf.tmp
-scoreboard players operation #cd slf.tmp -= #lv slf.tmp
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.skill_cd = #cd slf.tmp
 execute unless score @s slf.slot1 matches 1.. run scoreboard players set @s slf.slot1 10

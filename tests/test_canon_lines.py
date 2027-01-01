@@ -94,3 +94,32 @@ def test_preserve_existing_skips_owned_files(tmp_path: Path):
     generate_all(tmp_path, preserve_existing=True)
     for sid in PRESERVED_EXISTING:
         assert (tmp_path / f"{sid}.mcfunction").read_text(encoding="utf-8") == sentinel
+
+
+def test_evolve_steps_and_levelup_hook_wired():
+    combat_dir = ROOT / "data_pack" / "data" / "slf" / "function" / "combat"
+    level_up = ROOT / "data_pack" / "data" / "slf" / "function" / "stats" / "level_up.mcfunction"
+    assert "function slf:combat/canon_evolve_on_levelup" in level_up.read_text(encoding="utf-8")
+    for skill in CANON_SKILLS.values():
+        if skill.kind == "evolve" and skill.evolves_to:
+            step = combat_dir / f"evolve_step_{skill.id}.mcfunction"
+            assert step.is_file(), f"Missing {step}"
+            txt = step.read_text(encoding="utf-8")
+            assert f"tag @s remove slf.skill.{skill.id}" in txt
+            assert f"tag @s add slf.skill.{skill.evolves_to}" in txt
+
+
+def test_preserved_skills_match_canon_rules():
+    cast_dir = ROOT / "data_pack" / "data" / "slf" / "function" / "combat" / "cast"
+    # Power Slash is leveled -> no custom slf.evo.ps branching
+    ps_txt = (cast_dir / "power_slash.mcfunction").read_text(encoding="utf-8")
+    assert "slf.evo.ps" not in ps_txt
+    assert "slf.slv.1" in ps_txt
+    # Unbreakable is leveled -> keeps slf.slv.9
+    ub_txt = (cast_dir / "unbreakable.mcfunction").read_text(encoding="utf-8")
+    assert "slf.slv.9" in ub_txt
+    # Evolving preserved skills -> no slf.slv.*, use canon_mastery
+    for sid in ("flash_counter", "hekaton_slash", "slide_step", "spin_slash", "skywalker"):
+        txt = (cast_dir / f"{sid}.mcfunction").read_text(encoding="utf-8")
+        assert "slf.slv." not in txt, f"Evolving skill {sid} must not use slf.slv.*"
+        assert f"slf:combat/canon_mastery/{sid}" in txt
