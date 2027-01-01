@@ -15,6 +15,7 @@ TOOLS_DIR = ROOT / "tools"
 GENERATORS = [
     "gen_combat_skills.py",
     "gen_focus_and_stats.py",
+    "gen_skill_vfx.py",
     "gen_canon_lines.py",
     "gen_skill_pruning.py",
     "gen_skill_scrolls.py",

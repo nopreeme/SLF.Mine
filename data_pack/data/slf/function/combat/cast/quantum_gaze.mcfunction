@@ -8,6 +8,7 @@ function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.skill_cd = #cd slf.tmp
 tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Quantum Gaze!","color":"#FFB84D","bold":true}]
 function slf:combat/canon_mastery/quantum_gaze
+execute at @s rotated ~ 0 run function slf:vfx/moment_sight
 playsound minecraft:block.beacon.power_select player @a ~ ~ ~ 0.7 1.6
 effect give @s minecraft:night_vision 10 0 true
 effect give @s minecraft:speed 4 0 true

@@ -619,6 +619,54 @@ CANON_SKILLS: dict[str, SkillDef] = {
 }
 
 
+# Signature modular anime VFX preset per canon & pruned skill (defined in tools/vfx_catalog.json)
+SKILL_VFX_MAP: dict[str, str] = {
+    # Parry line
+    "just_parry": "just_parry",
+    "repel_counter": "just_parry",
+    "parrying_protect": "just_parry",
+    "setsunanomikiri": "setsunanomikiri",
+    # Dual-wield flurry & focus lines
+    "rurusenbu": "rurusenbu",
+    "spectrum_slash": "spectrum_slash",
+    "ichinen_iwagachi": "ichinen_iwagachi",
+    "eiketsu_tensei": "ichinen_iwagachi",
+    "shining_sting": "ichinen_iwagachi",
+    # Spin / rush slash line
+    "rush_slash": "juoumujin",
+    "mugen_renzan": "juoumujin",
+    "juoumujin": "juoumujin",
+    # Evasion / Formula Drift line
+    "tap_step": "formula_drift",
+    "slide_move": "formula_drift",
+    "skate_foot": "formula_drift",
+    "drift_step": "formula_drift",
+    "formula_drift": "formula_drift",
+    "limit_over_accel": "formula_drift",
+    "limit_break_race": "formula_drift",
+    # Air jump / Skywalker line
+    "best_step": "skywalker_ring",
+    "moon_jumper": "skywalker_ring",
+    "flit_float": "skywalker_ring",
+    "hermes_boots": "skywalker_ring",
+    "dione_assistance": "skywalker_ring",
+    # Sight / perception line
+    "moment_sight": "moment_sight",
+    "quantum_gaze": "moment_sight",
+    "chronotachysia": "moment_sight",
+    # Defense / Guardian line
+    "guardian_heart": "guardian_aegis",
+    "spirit_of_guardian": "guardian_aegis",
+    # Buff & Pruned skills
+    "ignition": "climax_aura",
+    "climax_boost": "climax_aura",
+    "sengokuburai": "climax_aura",
+    "airgetlam": "airgetlam_strike",
+    "knock_actor": "airgetlam_strike",
+    "hate_trample": "airgetlam_strike",
+}
+
+
 def render_mcfunction(skill: SkillDef) -> str:
     """Emit a playable, deterministic .mcfunction file for a canon-aligned skill."""
     lines = [
@@ -672,6 +720,10 @@ def render_mcfunction(skill: SkillDef) -> str:
                 f'{{"text":"+{skill.synergy_bonus} bonus from {skill.synergy_from}!","color":"yellow"}}]'
             )
         lines.append("execute store result storage slf:combat hit.dmg int 1 run scoreboard players get #dmg slf.tmp")
+
+    vfx_preset = SKILL_VFX_MAP.get(skill.id)
+    if vfx_preset:
+        lines.append(f"execute at @s rotated ~ 0 run function slf:vfx/{vfx_preset}")
 
     # Role-specific live in-game feedback and actual hit/effect execution
     if skill.role in ("melee", "spin", "dual_flurry", "dual_focus"):

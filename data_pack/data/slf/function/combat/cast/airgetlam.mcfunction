@@ -13,6 +13,7 @@ scoreboard players set #div slf.tmp 2
 scoreboard players operation #s slf.tmp /= #div slf.tmp
 execute if score #s slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #s slf.tmp
 execute store result storage slf:combat hit.dmg int 1 run scoreboard players get #dmg slf.tmp
+execute at @s rotated ~ 0 run function slf:vfx/airgetlam_strike
 swing @s mainhand
 playsound minecraft:entity.player.attack.sweep player @a ~ ~ ~ 1.0 1.0
 execute anchored eyes positioned ^ ^-0.2 ^2.2 run particle minecraft:sweep_attack ~ ~ ~ 0.9 0.2 0.9 0 4 force

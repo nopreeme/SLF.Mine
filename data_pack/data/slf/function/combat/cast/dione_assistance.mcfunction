@@ -7,6 +7,7 @@ scoreboard players set #cd slf.tmp 280
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.skill_cd = #cd slf.tmp
 tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Dione's Assistance!","color":"#FFB84D","bold":true}]
+execute at @s rotated ~ 0 run function slf:vfx/skywalker_ring
 playsound minecraft:entity.breeze.jump player @a ~ ~ ~ 0.9 1.2
 effect give @s minecraft:levitation 1 1 true
 effect give @s minecraft:slow_falling 3 0 true

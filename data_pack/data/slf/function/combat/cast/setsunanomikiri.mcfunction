@@ -13,6 +13,7 @@ scoreboard players set #div slf.tmp 3
 scoreboard players operation #s slf.tmp /= #div slf.tmp
 execute if score #s slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #s slf.tmp
 execute store result storage slf:combat hit.dmg int 1 run scoreboard players get #dmg slf.tmp
+execute at @s rotated ~ 0 run function slf:vfx/setsunanomikiri
 playsound minecraft:item.shield.block player @a ~ ~ ~ 1.0 1.25
 effect give @s minecraft:resistance 1 3 true
 execute anchored eyes positioned ^ ^-0.1 ^1.4 run particle minecraft:crit ~ ~ ~ 0.4 0.3 0.4 0.1 10 force

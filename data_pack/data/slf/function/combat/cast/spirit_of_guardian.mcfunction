@@ -7,6 +7,7 @@ scoreboard players set #cd slf.tmp 340
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.skill_cd = #cd slf.tmp
 tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Spirit of Guardian!","color":"#FFB84D","bold":true}]
+execute at @s rotated ~ 0 run function slf:vfx/guardian_aegis
 playsound minecraft:item.armor.equip_netherite player @a ~ ~ ~ 1.0 0.9
 effect give @s minecraft:resistance 6 1 true
 effect give @s minecraft:absorption 8 1 true

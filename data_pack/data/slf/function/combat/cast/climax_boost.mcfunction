@@ -7,6 +7,7 @@ scoreboard players set #cd slf.tmp 600
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.skill_cd = #cd slf.tmp
 tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Climax Boost!","color":"#FFB84D","bold":true}]
+execute at @s rotated ~ 0 run function slf:vfx/climax_aura
 playsound minecraft:item.firecharge.use player @a ~ ~ ~ 0.8 1.2
 effect give @s minecraft:strength 30 0 true
 effect give @s minecraft:speed 30 1 true

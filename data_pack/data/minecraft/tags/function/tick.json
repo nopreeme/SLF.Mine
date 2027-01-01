@@ -9,6 +9,7 @@
     "slf:dual/tick",
     "slf:combat/tick",
     "slf:prune/tick",
-    "slf:scrolls/tick"
+    "slf:scrolls/tick",
+    "slf:vfx/tick"
   ]
 }
