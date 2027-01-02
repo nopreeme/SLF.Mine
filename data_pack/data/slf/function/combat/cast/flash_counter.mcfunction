@@ -14,9 +14,8 @@ scoreboard players operation #cd slf.tmp -= #lv slf.tmp
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.cd.8 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
-execute unless score @s slf.slot1 matches 1.. run scoreboard players set @s slf.slot1 8
 playsound minecraft:block.anvil.place player @a ~ ~ ~ 0.5 1.85
-tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Flash Counter stance!","color":"#E5E8FF","bold":true}]
+function slf:ui/notice/cast_flash_counter
 scoreboard players set #win slf.tmp 12
 scoreboard players operation #t slf.tmp = @s slf.stat.tec
 scoreboard players set #div slf.tmp 4

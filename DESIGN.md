@@ -285,7 +285,7 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 - **The Solo Killer's Trophy** is won once per player. "Alone" means nobody else hit the Mud Digger and it hit nobody else;
   bystanders don't count. The title stands before the player's name.
 
-- **Combat skills and a weapon in each hand:** skills from the series are moves with a cost and a recharge time of their own; four slots; the off hand strikes with a right click.
+- **Combat skills and a weapon in each hand:** skills from the series are moves with a cost and a recharge time of their own; four slots, used with click combos as in Wynncraft (R-L-R, R-R-R, R-L-L, R-R-L; with sneak held when the off hand is busy); the off hand strikes with a right click.
   They don't hurt other players. Two-handed great swords stay out of the off hand; Monks stay bare-handed. VIT is armour now, and the shield belongs to Phalanx and Guardian Heart.
 
 ## Still open

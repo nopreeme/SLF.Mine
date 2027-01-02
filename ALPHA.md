@@ -30,10 +30,10 @@ Minecraft Java **26.2**. You start in Firstia, and the alpha ends when you walk 
 - Every level gives 5 stat points. **Spend them**: STR to hit harder, HP to survive.
 - **Marks:** ! has a quest, ? is waiting for you. Gold is the main story, blue a side quest, purple a unique one, grey not done yet. The **compass** at the top leads to the quest you are on.
 - **Nobody gets hungry.** The gold bar is stamina, for sprinting. **Press sneak while sprinting to dash**: that is how you get out of rings. Food is a boost.
-- **Combat skills:** learn one in the Skills window, then put it into slot 1 under **Combat** in the status window. **Sneak twice quickly** to use it.
-- **Two weapons:** put the second in your off hand (F). Left click and right click in turn.
+- **Combat skills:** learn one in the Skills window, then click **right, left, right** with a weapon in your hand to use it. Slots 2 to 4 are R-R-R, R-L-L and R-R-L; **Combat** in the status window shows them.
+- **Two weapons:** put the second in your off hand (F). Left click and right click in turn. For a skill, hold sneak while you click its combo.
 - **Rest in an inn** to heal in a few seconds. Outside a fight health comes back slowly by itself.
-- Right-click people to talk. Jump goes on, sneak leaves; when somebody offers a quest, click **[Accept]**.
+- Right-click people to talk. **Sneak** goes on and accepts a quest; **jump** or walk away to leave.
 
 ## The road
 

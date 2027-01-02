@@ -14,10 +14,9 @@ scoreboard players operation #cd slf.tmp -= #lv slf.tmp
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.cd.2 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
-execute unless score @s slf.slot1 matches 1.. run scoreboard players set @s slf.slot1 2
 swing @s mainhand
 playsound minecraft:entity.player.attack.sweep player @a ~ ~ ~ 1.0 1.25
-tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Spin Slash!","color":"#66E0FF","bold":true}]
+function slf:ui/notice/cast_spin_slash
 execute if score @s slf.chain_last matches 1 if score @s slf.chain_win matches 1.. run tellraw @s ["",{"text":"[Skill Combo!] ","color":"gold","bold":true},{"text":"Tempest Cleave! (+4 AoE damage)","color":"aqua"}]
 function slf:combat/cast/spin_slash_pulse
 scoreboard players set @s slf.cast_follow 4

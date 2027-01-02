@@ -14,9 +14,8 @@ scoreboard players operation #cd slf.tmp -= #lv slf.tmp
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.cd.12 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
-execute unless score @s slf.slot1 matches 1.. run scoreboard players set @s slf.slot1 12
 playsound minecraft:block.beacon.activate player @a ~ ~ ~ 0.9 1.35
-tellraw @s ["",{"text":"[Class Skill] ","color":"aqua","bold":true},{"text":"Aegis Bastion!","color":"#78B8FF","bold":true}]
+function slf:ui/notice/cast_aegis_bastion
 effect give @s minecraft:resistance 5 1 true
 scoreboard players set @s slf.brace 100
 effect give @s minecraft:absorption 6 1 true

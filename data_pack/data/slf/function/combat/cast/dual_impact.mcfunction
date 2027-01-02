@@ -14,10 +14,9 @@ scoreboard players operation #cd slf.tmp -= #lv slf.tmp
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.cd.6 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
-execute unless score @s slf.slot1 matches 1.. run scoreboard players set @s slf.slot1 6
 swing @s offhand
 playsound minecraft:entity.player.attack.strong player @a ~ ~ ~ 1.0 1.15
-tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Dual Impact!","color":"#FF8A4C","bold":true}]
+function slf:ui/notice/cast_dual_impact
 scoreboard players set #dmg slf.tmp 5
 scoreboard players operation #s slf.tmp = @s slf.stat.str
 scoreboard players set #div slf.tmp 5

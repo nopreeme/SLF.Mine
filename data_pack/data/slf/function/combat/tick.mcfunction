@@ -20,4 +20,4 @@ scoreboard players remove @a[scores={slf.chain_win=1..}] slf.chain_win 1
 scoreboard players set @a[scores={slf.chain_win=0,slf.chain_last=1..}] slf.chain_last 0
 execute as @a[scores={slf.cast_follow=1..}] at @s run function slf:combat/follow_tick
 execute as @a[scores={slf.cast_follow2=1..}] at @s run function slf:combat/follow2_tick
-execute as @a[scores={slf.slot1=1..}] at @s run function slf:combat/sneak_tick
+execute as @a at @s run function slf:combat/hands

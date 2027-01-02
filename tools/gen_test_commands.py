@@ -264,7 +264,7 @@ def main():
     import gen_combat_skills
     write("test/combat.mcfunction", [GENERATED, "# Everything for trying out the combat skills and a weapon in each hand"] + sorted({f"tag @s add {s[3]}" for s in gen_combat_skills.SKILLS}) +
           ["function slf:test/stats_20", "scoreboard players set @s slf.stm 200", "function slf:give/marsh_dagger", "function slf:give/marsh_dagger", "tellraw @s " + J(["", T("[SLF Test] ", "gold"),
-           T("Put one dagger in each hand (F swaps). Right-click strikes with the off hand. Sneak twice quickly for the skill in slot 1.", "yellow")]), "function slf:combat/menu"])
+           T("Put one dagger in each hand (F swaps). Right-click strikes with the off hand. For a skill hold sneak and click right, left, right.", "yellow")]), "function slf:combat/menu"])
     write("test/finish_focus.mcfunction", [GENERATED, "execute unless score @s slf.focus matches 1.. run return run tellraw @s " + J(["", T("[SLF Test] ", "gold"), T("You are not focusing a skill. Pick one in the skill menu first.", "red")]),
           "scoreboard players operation @s slf.sp = @s slf.threshold", "tellraw @s " + J(["", T("[SLF Test] ", "gold"), T("Focus complete: the skill is learned within a second.", "yellow")])])
     write("test/mob/vorpal_bunny.mcfunction", [GENERATED, "execute positioned ^ ^ ^3 run function slf:mob/vorpal_bunny/spawn",

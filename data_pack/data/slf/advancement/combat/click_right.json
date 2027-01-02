@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "weapon": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": "{slf_mh:1b}"
+          }
+        }
+      }
+    },
+    "shield": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:shield"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "weapon",
+      "shield"
+    ]
+  ],
+  "rewards": {
+    "function": "slf:combat/click/used"
+  }
+}

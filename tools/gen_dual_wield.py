@@ -100,7 +100,7 @@ def generate() -> None:
             },
             {
                 "function": "minecraft:set_custom_data",
-                "tag": "{slf_dw:0b}",
+                "tag": "{slf_dw:0b,slf_mh:0b}",
             },
         ],
     )
@@ -341,6 +341,7 @@ def generate() -> None:
         "strike",
         "# Triggered on right-click while wielding a weapon in the offhand",
         "advancement revoke @s only slf:dual/offhand_use",
+        "execute if predicate slf:talk/sneak if predicate slf:combat/has_slots unless entity @s[tag=slf.was_monk] run return run function slf:combat/click/right",
         "execute if score @s slf.dual_cd matches 1.. run return 0",
         "execute if entity @s[tag=slf.was_monk] run return run function slf:ui/notice/fist_bare",
         "# Cooldown: 10 ticks base, 7 ticks with Hekaton Slash (Dual Wielding) skill",

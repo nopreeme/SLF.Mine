@@ -56,120 +56,120 @@ execute if score @s slf.slv.1 matches 3 run data modify storage slf:menu a.lv se
 execute if score @s slf.slv.1 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.1 matches 5 run data modify storage slf:menu a.lv set value "V"
 execute if entity @s[tag=slf.skill.power_slash] run function slf:combat/menu_button/power_slash with storage slf:menu a
-execute if entity @s[tag=slf.skill.power_slash] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Power Slash into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 101"}}
-execute if entity @s[tag=slf.skill.power_slash] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Power Slash into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 201"}}
-execute if entity @s[tag=slf.skill.power_slash] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Power Slash into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 301"}}
-execute if entity @s[tag=slf.skill.power_slash] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Power Slash into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 401"}}
+execute if entity @s[tag=slf.skill.power_slash] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Power Slash into slot 1: R-L-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 101"}}
+execute if entity @s[tag=slf.skill.power_slash] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Power Slash into slot 2: R-R-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 201"}}
+execute if entity @s[tag=slf.skill.power_slash] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Power Slash into slot 3: R-L-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 301"}}
+execute if entity @s[tag=slf.skill.power_slash] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Power Slash into slot 4: R-R-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 401"}}
 execute if entity @s[tag=slf.skill.spin_slash] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.2 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.2 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.2 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.2 matches 5 run data modify storage slf:menu a.lv set value "V"
 execute if entity @s[tag=slf.skill.spin_slash] run function slf:combat/menu_button/spin_slash with storage slf:menu a
-execute if entity @s[tag=slf.skill.spin_slash] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Spin Slash into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 102"}}
-execute if entity @s[tag=slf.skill.spin_slash] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Spin Slash into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 202"}}
-execute if entity @s[tag=slf.skill.spin_slash] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Spin Slash into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 302"}}
-execute if entity @s[tag=slf.skill.spin_slash] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Spin Slash into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 402"}}
+execute if entity @s[tag=slf.skill.spin_slash] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Spin Slash into slot 1: R-L-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 102"}}
+execute if entity @s[tag=slf.skill.spin_slash] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Spin Slash into slot 2: R-R-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 202"}}
+execute if entity @s[tag=slf.skill.spin_slash] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Spin Slash into slot 3: R-L-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 302"}}
+execute if entity @s[tag=slf.skill.spin_slash] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Spin Slash into slot 4: R-R-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 402"}}
 execute if entity @s[tag=slf.skill.hekaton_slash] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.3 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.3 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.3 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.3 matches 5 run data modify storage slf:menu a.lv set value "V"
 execute if entity @s[tag=slf.skill.hekaton_slash] run function slf:combat/menu_button/hekaton_slash with storage slf:menu a
-execute if entity @s[tag=slf.skill.hekaton_slash] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Hekaton Slash into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 103"}}
-execute if entity @s[tag=slf.skill.hekaton_slash] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Hekaton Slash into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 203"}}
-execute if entity @s[tag=slf.skill.hekaton_slash] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Hekaton Slash into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 303"}}
-execute if entity @s[tag=slf.skill.hekaton_slash] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Hekaton Slash into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 403"}}
+execute if entity @s[tag=slf.skill.hekaton_slash] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Hekaton Slash into slot 1: R-L-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 103"}}
+execute if entity @s[tag=slf.skill.hekaton_slash] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Hekaton Slash into slot 2: R-R-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 203"}}
+execute if entity @s[tag=slf.skill.hekaton_slash] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Hekaton Slash into slot 3: R-L-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 303"}}
+execute if entity @s[tag=slf.skill.hekaton_slash] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Hekaton Slash into slot 4: R-R-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 403"}}
 execute if entity @s[tag=slf.skill.shakudanzan] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.4 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.4 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.4 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.4 matches 5 run data modify storage slf:menu a.lv set value "V"
 execute if entity @s[tag=slf.skill.shakudanzan] run function slf:combat/menu_button/shakudanzan with storage slf:menu a
-execute if entity @s[tag=slf.skill.shakudanzan] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Shakudanzan into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 104"}}
-execute if entity @s[tag=slf.skill.shakudanzan] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Shakudanzan into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 204"}}
-execute if entity @s[tag=slf.skill.shakudanzan] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Shakudanzan into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 304"}}
-execute if entity @s[tag=slf.skill.shakudanzan] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Shakudanzan into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 404"}}
+execute if entity @s[tag=slf.skill.shakudanzan] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Shakudanzan into slot 1: R-L-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 104"}}
+execute if entity @s[tag=slf.skill.shakudanzan] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Shakudanzan into slot 2: R-R-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 204"}}
+execute if entity @s[tag=slf.skill.shakudanzan] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Shakudanzan into slot 3: R-L-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 304"}}
+execute if entity @s[tag=slf.skill.shakudanzan] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Shakudanzan into slot 4: R-R-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 404"}}
 execute if entity @s[tag=slf.skill.desperate_sting] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.5 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.5 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.5 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.5 matches 5 run data modify storage slf:menu a.lv set value "V"
 execute if entity @s[tag=slf.skill.desperate_sting] run function slf:combat/menu_button/fatal_sting with storage slf:menu a
-execute if entity @s[tag=slf.skill.desperate_sting] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Fatal Sting into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 105"}}
-execute if entity @s[tag=slf.skill.desperate_sting] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Fatal Sting into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 205"}}
-execute if entity @s[tag=slf.skill.desperate_sting] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Fatal Sting into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 305"}}
-execute if entity @s[tag=slf.skill.desperate_sting] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Fatal Sting into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 405"}}
+execute if entity @s[tag=slf.skill.desperate_sting] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Fatal Sting into slot 1: R-L-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 105"}}
+execute if entity @s[tag=slf.skill.desperate_sting] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Fatal Sting into slot 2: R-R-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 205"}}
+execute if entity @s[tag=slf.skill.desperate_sting] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Fatal Sting into slot 3: R-L-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 305"}}
+execute if entity @s[tag=slf.skill.desperate_sting] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Fatal Sting into slot 4: R-R-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 405"}}
 execute if entity @s[tag=slf.skill.dual_impact] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.6 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.6 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.6 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.6 matches 5 run data modify storage slf:menu a.lv set value "V"
 execute if entity @s[tag=slf.skill.dual_impact] run function slf:combat/menu_button/dual_impact with storage slf:menu a
-execute if entity @s[tag=slf.skill.dual_impact] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Dual Impact into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 106"}}
-execute if entity @s[tag=slf.skill.dual_impact] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Dual Impact into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 206"}}
-execute if entity @s[tag=slf.skill.dual_impact] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Dual Impact into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 306"}}
-execute if entity @s[tag=slf.skill.dual_impact] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Dual Impact into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 406"}}
+execute if entity @s[tag=slf.skill.dual_impact] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Dual Impact into slot 1: R-L-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 106"}}
+execute if entity @s[tag=slf.skill.dual_impact] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Dual Impact into slot 2: R-R-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 206"}}
+execute if entity @s[tag=slf.skill.dual_impact] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Dual Impact into slot 3: R-L-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 306"}}
+execute if entity @s[tag=slf.skill.dual_impact] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Dual Impact into slot 4: R-R-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 406"}}
 execute if entity @s[tag=slf.skill.slide_step] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.7 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.7 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.7 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.7 matches 5 run data modify storage slf:menu a.lv set value "V"
 execute if entity @s[tag=slf.skill.slide_step] run function slf:combat/menu_button/slide_step with storage slf:menu a
-execute if entity @s[tag=slf.skill.slide_step] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Slide Step into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 107"}}
-execute if entity @s[tag=slf.skill.slide_step] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Slide Step into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 207"}}
-execute if entity @s[tag=slf.skill.slide_step] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Slide Step into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 307"}}
-execute if entity @s[tag=slf.skill.slide_step] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Slide Step into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 407"}}
+execute if entity @s[tag=slf.skill.slide_step] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Slide Step into slot 1: R-L-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 107"}}
+execute if entity @s[tag=slf.skill.slide_step] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Slide Step into slot 2: R-R-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 207"}}
+execute if entity @s[tag=slf.skill.slide_step] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Slide Step into slot 3: R-L-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 307"}}
+execute if entity @s[tag=slf.skill.slide_step] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Slide Step into slot 4: R-R-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 407"}}
 execute if entity @s[tag=slf.skill.flash_counter] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.8 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.8 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.8 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.8 matches 5 run data modify storage slf:menu a.lv set value "V"
 execute if entity @s[tag=slf.skill.flash_counter] run function slf:combat/menu_button/flash_counter with storage slf:menu a
-execute if entity @s[tag=slf.skill.flash_counter] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Flash Counter into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 108"}}
-execute if entity @s[tag=slf.skill.flash_counter] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Flash Counter into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 208"}}
-execute if entity @s[tag=slf.skill.flash_counter] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Flash Counter into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 308"}}
-execute if entity @s[tag=slf.skill.flash_counter] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Flash Counter into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 408"}}
+execute if entity @s[tag=slf.skill.flash_counter] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Flash Counter into slot 1: R-L-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 108"}}
+execute if entity @s[tag=slf.skill.flash_counter] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Flash Counter into slot 2: R-R-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 208"}}
+execute if entity @s[tag=slf.skill.flash_counter] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Flash Counter into slot 3: R-L-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 308"}}
+execute if entity @s[tag=slf.skill.flash_counter] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Flash Counter into slot 4: R-R-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 408"}}
 execute if entity @s[tag=slf.skill.unbreakable] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.9 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.9 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.9 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.9 matches 5 run data modify storage slf:menu a.lv set value "V"
 execute if entity @s[tag=slf.skill.unbreakable] run function slf:combat/menu_button/unbreakable with storage slf:menu a
-execute if entity @s[tag=slf.skill.unbreakable] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Unbreakable into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 109"}}
-execute if entity @s[tag=slf.skill.unbreakable] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Unbreakable into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 209"}}
-execute if entity @s[tag=slf.skill.unbreakable] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Unbreakable into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 309"}}
-execute if entity @s[tag=slf.skill.unbreakable] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Unbreakable into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 409"}}
+execute if entity @s[tag=slf.skill.unbreakable] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Unbreakable into slot 1: R-L-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 109"}}
+execute if entity @s[tag=slf.skill.unbreakable] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Unbreakable into slot 2: R-R-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 209"}}
+execute if entity @s[tag=slf.skill.unbreakable] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Unbreakable into slot 3: R-L-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 309"}}
+execute if entity @s[tag=slf.skill.unbreakable] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Unbreakable into slot 4: R-R-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 409"}}
 execute if entity @s[tag=slf.skill.skywalker] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.10 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.10 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.10 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.10 matches 5 run data modify storage slf:menu a.lv set value "V"
 execute if entity @s[tag=slf.skill.skywalker] run function slf:combat/menu_button/skywalker with storage slf:menu a
-execute if entity @s[tag=slf.skill.skywalker] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Skywalker into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 110"}}
-execute if entity @s[tag=slf.skill.skywalker] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Skywalker into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 210"}}
-execute if entity @s[tag=slf.skill.skywalker] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Skywalker into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 310"}}
-execute if entity @s[tag=slf.skill.skywalker] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Skywalker into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 410"}}
+execute if entity @s[tag=slf.skill.skywalker] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Skywalker into slot 1: R-L-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 110"}}
+execute if entity @s[tag=slf.skill.skywalker] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Skywalker into slot 2: R-R-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 210"}}
+execute if entity @s[tag=slf.skill.skywalker] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Skywalker into slot 3: R-L-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 310"}}
+execute if entity @s[tag=slf.skill.skywalker] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Skywalker into slot 4: R-R-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 410"}}
 execute if entity @s[tag=slf.was_mercenary] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.11 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.11 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.11 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.11 matches 5 run data modify storage slf:menu a.lv set value "V"
 execute if entity @s[tag=slf.was_mercenary] run function slf:combat/menu_button/vorpal_blitz with storage slf:menu a
-execute if entity @s[tag=slf.was_mercenary] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Vorpal Blitz into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 111"}}
-execute if entity @s[tag=slf.was_mercenary] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Vorpal Blitz into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 211"}}
-execute if entity @s[tag=slf.was_mercenary] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Vorpal Blitz into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 311"}}
-execute if entity @s[tag=slf.was_mercenary] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Vorpal Blitz into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 411"}}
+execute if entity @s[tag=slf.was_mercenary] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Vorpal Blitz into slot 1: R-L-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 111"}}
+execute if entity @s[tag=slf.was_mercenary] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Vorpal Blitz into slot 2: R-R-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 211"}}
+execute if entity @s[tag=slf.was_mercenary] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Vorpal Blitz into slot 3: R-L-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 311"}}
+execute if entity @s[tag=slf.was_mercenary] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Vorpal Blitz into slot 4: R-R-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 411"}}
 execute if entity @s[tag=slf.was_knight] run data modify storage slf:menu a.lv set value "I"
 execute if score @s slf.slv.12 matches 2 run data modify storage slf:menu a.lv set value "II"
 execute if score @s slf.slv.12 matches 3 run data modify storage slf:menu a.lv set value "III"
 execute if score @s slf.slv.12 matches 4 run data modify storage slf:menu a.lv set value "IV"
 execute if score @s slf.slv.12 matches 5 run data modify storage slf:menu a.lv set value "V"
 execute if entity @s[tag=slf.was_knight] run function slf:combat/menu_button/aegis_bastion with storage slf:menu a
-execute if entity @s[tag=slf.was_knight] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Aegis Bastion into slot 1"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 112"}}
-execute if entity @s[tag=slf.was_knight] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Aegis Bastion into slot 2"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 212"}}
-execute if entity @s[tag=slf.was_knight] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Aegis Bastion into slot 3"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 312"}}
-execute if entity @s[tag=slf.was_knight] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Aegis Bastion into slot 4"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 412"}}
+execute if entity @s[tag=slf.was_knight] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Aegis Bastion into slot 1: R-L-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 112"}}
+execute if entity @s[tag=slf.was_knight] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Aegis Bastion into slot 2: R-R-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 212"}}
+execute if entity @s[tag=slf.was_knight] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Aegis Bastion into slot 3: R-L-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 312"}}
+execute if entity @s[tag=slf.was_knight] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Aegis Bastion into slot 4: R-R-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 412"}}
 execute unless data storage slf:menu a.actions[0] run data modify storage slf:menu a.lines append value {text:"You have no combat skills yet. Learn them in the Skills window, or by evolving your class.",color:"gray"}
 execute if score @s slf.slv.1 matches 5.. run data modify storage slf:menu a.actions append value {label:{text:"Evolve Power Slash",color:"#FFB84D"},tooltip:{text:"Choose what Power Slash becomes"},width:120,action:{type:"minecraft:run_command",command:"trigger slf.skill set 50"}}
 data modify storage slf:menu a.actions append value {label:{text:"Back",color:"gray"},tooltip:{text:"The status window"},width:98,action:{type:"minecraft:run_command",command:"trigger slf.menu set 1"}}

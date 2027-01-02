@@ -16,5 +16,5 @@ function slf:test/stats_20
 scoreboard players set @s slf.stm 200
 function slf:give/marsh_dagger
 function slf:give/marsh_dagger
-tellraw @s ["",{"text":"[SLF Test] ","color":"gold"},{"text":"Put one dagger in each hand (F swaps). Right-click strikes with the off hand. Sneak twice quickly for the skill in slot 1.","color":"yellow"}]
+tellraw @s ["",{"text":"[SLF Test] ","color":"gold"},{"text":"Put one dagger in each hand (F swaps). Right-click strikes with the off hand. For a skill hold sneak and click right, left, right.","color":"yellow"}]
 function slf:combat/menu

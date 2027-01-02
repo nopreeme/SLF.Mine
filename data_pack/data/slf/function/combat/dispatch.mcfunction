@@ -35,4 +35,4 @@ execute if score #act slf.tmp matches 11 if score @s slf.cd.11 matches 1.. run r
 execute if score #act slf.tmp matches 11 run return run function slf:combat/cast/vorpal_blitz
 execute if score #act slf.tmp matches 12 if score @s slf.cd.12 matches 1.. run return run function slf:ui/notice/skill_wait
 execute if score #act slf.tmp matches 12 run return run function slf:combat/cast/aegis_bastion
-function slf:combat/menu
+function slf:ui/notice/slot_empty

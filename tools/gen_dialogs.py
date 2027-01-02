@@ -1,12 +1,12 @@
 """Generates the conversations with SLF's people from tools/dialogs.json: the talk box at the bottom of the screen.
 
 What a quest giver says and offers is drawn on the action bar as pages with their portrait (tools/ui/talk.py, from MCGUI
-Maker), so the world and the person stay in view. Jump goes on or accepts, sneak declines or leaves; clicking the person
+Maker), so the world and the person stay in view. Sneak goes on or accepts, jump declines or leaves; clicking the person
 again also goes on. Walking away, being hurt or opening the menu ends the talk.
 
 Functions for the quest and NPC functions to call (as the player):
   slf:dialog/say/<id>     they say something
-  slf:dialog/offer/<id>   what they say, then the quest card; jump accepts it (quest/accept, as /trigger slf.quest set <n>)
+  slf:dialog/offer/<id>   what they say, then the quest card; sneak accepts it (quest/accept, as /trigger slf.quest set <n>)
   slf:dialog/done/<id>    the "Quest complete" page with the rewards
   slf:dialog/note/<id>    a chat line
 Calls in a row become one conversation: slf:talk/add queues them. Chat would be drawn over the box, so notes, offers
@@ -71,7 +71,7 @@ class Shown:
     page: talk.Page
     keys: list[tuple[str, str, str]] | None    # (key, what it does, color) on an offer's last page; None: next / close
     last: bool                                 # the last page of what was said
-    picks: tuple[int, int] = (0, 0)            # what jump and sneak accept (numbers of slf:quest/accept; 0: nothing)
+    picks: tuple[int, int] = (0, 0)            # what sneak and jump accept (numbers of slf:quest/accept; 0: nothing)
 
 
 @dataclass
@@ -159,7 +159,7 @@ class Book:
             rows = self.wrap(who, [Run(o["objective"], WHITE)]) + self.wrap(who, [Run("Reward  ", HEAD), *rewards(o["reward"])])
             pages += self.box(who, rows, o["quest"], GOLD, o["kind"] or "Quest")
         yes, no = o["buttons"][0], o["buttons"][1] if len(o["buttons"]) > 1 else None
-        keys = [("Jump", yes["label"], GREEN), ("Sneak", no["label"] if no else "Not now", WHITE)]
+        keys = [("Sneak", yes["label"], GREEN), ("Jump", no["label"] if no else "Not now", WHITE)]
         e = self.add(pages, keys, (yes["trigger"], no["trigger"] if no else 0), "tellraw @s " + _json(self.offer_record(o)), "offer")
         self.call("offer", i, f"{npc['name']} offers {o['quest'] or 'a choice'}.", ["scoreboard players enable @s slf.quest", *self.show(e), "function slf:talk/add"])
 
@@ -188,7 +188,7 @@ class Book:
     # -- the driver
     def keys(self, s: Shown, more: bool) -> list[tuple[str, str, str]]:
         if s.keys: return s.keys
-        return [("Jump", "Next", GREEN), ("Sneak", "Leave", WHITE)] if more or not s.last else [("Jump", "Close", GREEN)]
+        return [("Sneak", "Next", GREEN), ("Jump", "Leave", WHITE)] if more or not s.last else [("Sneak", "Close", GREEN)]
 
     def driver(self) -> None:
         t = lambda name, *lines: self.fn.__setitem__(TALK_FN / f"{name}.mcfunction", [HEADER, *lines])
@@ -226,8 +226,8 @@ class Book:
           "execute if score #jump slf.talk matches 0 if score #sneak slf.talk matches 0 run return run scoreboard players set @s slf.talk_held 0",
           "execute if score @s slf.talk_held matches 1 run return 0",
           "scoreboard players set @s slf.talk_held 1",
-          "execute if score #sneak slf.talk matches 1 run return run function slf:talk/sneak",
-          "function slf:talk/jump")
+          "execute if score #sneak slf.talk matches 1 run return run function slf:talk/on",
+          "function slf:talk/off")
         t("draw", "# Every 10 ticks: closes when the player walked away, or shows the page again (the action bar fades).",
           "scoreboard players set @s slf.talk_draw 10",
           "execute store result score #x slf.talk run data get entity @s Pos[0]", "execute store result score #z slf.talk run data get entity @s Pos[2]",
@@ -237,8 +237,8 @@ class Book:
         t("show", *(f"execute if score @s slf.talk matches {n} run return run function slf:talk/page/{n}" for n in range(1, len(self.shown) + 1)))
         picks = lambda k: [f"execute if score @s slf.talk matches {n} run return run function slf:talk/pick/{s.picks[k]}" for n, s in enumerate(self.shown, 1) if s.picks[k]]
         inner = [f"execute if score @s slf.talk matches {e.first}..{e.last - 1} run return run function slf:talk/turn" for e in self.entries if len(e.pages) > 1]
-        t("jump", "# The next page, the next thing they say, or the end; on an offer, yes.", *picks(0), *inner, "function slf:talk/next")
-        t("sneak", "# No to an offer, or enough of the talk.", *picks(1), "execute if score @s slf.talk matches {}..{} run return run function slf:talk/close".format(*self.span("offer")), "function slf:talk/leave")
+        t("on", "# Sneak: The next page, the next thing they say, or the end; on an offer, yes.", *picks(0), *inner, "function slf:talk/next")
+        t("off", "# Jump: No to an offer, or enough of the talk.", *picks(1), "execute if score @s slf.talk matches {}..{} run return run function slf:talk/close".format(*self.span("offer")), "function slf:talk/leave")
         t("leave", "# They walked off: what would open when the talk is over (a shop) doesn't.", "scoreboard players set #leave slf.talk 1", "function slf:talk/close", "scoreboard players set #leave slf.talk 0")
         t("turn", "scoreboard players add @s slf.talk 1", "scoreboard players set @s slf.talk_draw 10", "playsound minecraft:item.book.page_turn player @s ~ ~ ~ 0.7 1.2", "function slf:talk/show")
         t("next", "execute unless score @s slf.talk_more matches 1.. run return run function slf:talk/close",
@@ -263,10 +263,10 @@ class Book:
           f"execute if score #keep slf.talk matches 1 if score #said slf.talk matches {NOTE}.. run return run function slf:talk/keep",
           "# Rewards they have seen in the box are not repeated.", "execute if score #at slf.talk <= @s slf.talk_at if score #said slf.talk matches " + "{}..{} run return 0".format(*self.span("done")),
           *(f"execute if score #said slf.talk matches {e.first} run return run {e.record}" for e in self.entries if e.record))
-        t("clicked", "# Clicked the person they are talking to: like jump, but it doesn't answer an offer. Holding the button is one click.",
+        t("clicked", "# Clicked the person they are talking to: like sneak, but it doesn't answer an offer. Holding the button is one click.",
           "tag @e[tag=slf.talking] remove slf.talking",
           "scoreboard players operation #click slf.talk = @s slf.talk_click", "scoreboard players set @s slf.talk_click 6", "execute if score #click slf.talk matches 1.. run return 0",
-          *(f"execute if score @s slf.talk matches {n} run return 0" for n, s in enumerate(self.shown, 1) if s.keys), "function slf:talk/jump")
+          *(f"execute if score @s slf.talk matches {n} run return 0" for n, s in enumerate(self.shown, 1) if s.keys), "function slf:talk/on")
         t("person", "# As a player: is slf.talking the one they were talking to? Otherwise it is now. Returns 1 if the talk goes on.",
           "execute as @e[tag=slf.talking] unless score @s slf.talk_who matches 1.. run function slf:talk/number",
           "scoreboard players operation #who slf.talk = @s slf.talk_who", "scoreboard players operation @s slf.talk_who = @e[tag=slf.talking,limit=1] slf.talk_who",

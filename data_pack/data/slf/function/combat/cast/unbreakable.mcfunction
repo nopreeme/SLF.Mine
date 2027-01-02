@@ -14,9 +14,8 @@ scoreboard players operation #cd slf.tmp -= #lv slf.tmp
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.cd.9 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
-execute unless score @s slf.slot1 matches 1.. run scoreboard players set @s slf.slot1 9
 playsound minecraft:item.armor.equip_netherite player @a ~ ~ ~ 1.0 0.75
-tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Unbreakable!","color":"#A0B8D8","bold":true},{"text":" (-40% damage for 3s)","color":"gray"}]
+function slf:ui/notice/cast_unbreakable
 effect give @s minecraft:resistance 3 1 true
 scoreboard players set @s slf.brace 60
 execute if score @s slf.stat.vit matches 20.. run effect give @s minecraft:absorption 4 1 true

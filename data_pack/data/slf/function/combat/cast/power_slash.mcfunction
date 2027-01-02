@@ -14,11 +14,10 @@ scoreboard players operation #cd slf.tmp -= #lv slf.tmp
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.cd.1 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
-execute unless score @s slf.slot1 matches 1.. run scoreboard players set @s slf.slot1 1
 swing @s mainhand
 playsound minecraft:entity.player.attack.sweep player @a ~ ~ ~ 1.0 0.75
 playsound minecraft:entity.player.attack.strong player @a ~ ~ ~ 1.0 0.85
-tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Power Slash!","color":"#FFB84D","bold":true}]
+function slf:ui/notice/cast_power_slash
 scoreboard players set #dmg slf.tmp 9
 scoreboard players operation #s slf.tmp = @s slf.stat.str
 scoreboard players set #div slf.tmp 4

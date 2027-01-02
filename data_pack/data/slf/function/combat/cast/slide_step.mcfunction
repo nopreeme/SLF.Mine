@@ -14,9 +14,8 @@ scoreboard players operation #cd slf.tmp -= #lv slf.tmp
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.cd.7 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
-execute unless score @s slf.slot1 matches 1.. run scoreboard players set @s slf.slot1 7
 playsound minecraft:entity.breeze.slide player @a ~ ~ ~ 0.9 1.35
-tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Slide Step!","color":"#7CFF9B","bold":true}]
+function slf:ui/notice/cast_slide_step
 scoreboard players set @s slf.chain_last 7
 scoreboard players set @s slf.chain_win 80
 particle minecraft:cloud ~ ~0.3 ~ 0.4 0.1 0.4 0.08 14 force

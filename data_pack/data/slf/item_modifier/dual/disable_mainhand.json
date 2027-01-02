@@ -8,6 +8,6 @@
   },
   {
     "function": "minecraft:set_custom_data",
-    "tag": "{slf_dw:0b}"
+    "tag": "{slf_dw:0b,slf_mh:0b}"
   }
 ]

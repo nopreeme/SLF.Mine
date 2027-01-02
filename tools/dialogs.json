@@ -1,5 +1,5 @@
 {
-  "_about": "What the quest givers say and offer (tools/gen_dialogs.py), shown in the talk box at the bottom of the screen. offers: what they say, the quest card and the buttons (jump takes the first, sneak the second or 'Not now'); a button runs quest/accept with its trigger number. says: single lines; {n} is a number from 'count'. done: the 'Quest complete' page. notes: chat lines that wait until the talk is over. One with run calls a function then instead (a shop opens). Text in (brackets) is drawn softer. Use them with: function slf:dialog/offer/<id>, say/<id>, done/<id>, note/<id>.",
+  "_about": "What the quest givers say and offer (tools/gen_dialogs.py), shown in the talk box at the bottom of the screen. offers: what they say, the quest card and the buttons (sneak takes the first, jump the second or 'Not now'); a button runs quest/accept with its trigger number. says: single lines; {n} is a number from 'count'. done: the 'Quest complete' page. notes: chat lines that wait until the talk is over. One with run calls a function then instead (a shop opens). Text in (brackets) is drawn softer. Use them with: function slf:dialog/offer/<id>, say/<id>, done/<id>, note/<id>.",
   "npcs": {
     "bartender": {"name": "Bartender", "color": "#FFFF55"},
     "borric": {"name": "Old Borric", "color": "#AAAAAA"},

@@ -206,8 +206,17 @@ Skills are **earned through play**. Each has a **focus stat** and a **threshold*
 
 ### Combat skills
 
-Some skills are also moves you use in a fight. **Combat** in the status window shows the ones you have: use one with a click, or
-put it into one of four **slots**. **Sneak twice quickly** with a weapon in your hand to use slot 1. `/trigger slf.skill set 21` to `24` uses
+Some skills are also moves you use in a fight, with **click combos** as in Wynncraft. Have a weapon in your hand and click three times, each within a second:
+
+| Combo | Uses | |
+|---|---|---|
+| **R-L-R** | slot 1 | right, left, right |
+| **R-R-R** | slot 2 | right, right, right |
+| **R-L-L** | slot 3 | right, left, left |
+| **R-R-L** | slot 4 | right, right, left |
+
+**With a second weapon or a shield in your off hand, hold sneak while you click**, because there the clicks already strike and block. A new skill goes into the first free
+slot by itself. **Combat** in the status window shows your skills: use one with a click, or choose its slot. `/trigger slf.skill set 21` to `24` uses
 slots 1 to 4, which can go on a key with a macro mod.
 
 | Skill | What it does | Costs | Recharges in |
@@ -546,7 +555,7 @@ The series skips Firstia, so its quests, people and town lore are this project's
 Garren's questline are original too.
 
 Talk to an NPC by right-clicking it. What they say appears in the **talk box** at the bottom of the screen, with their
-portrait: **jump** goes on (or accepts a quest), **sneak** says no or leaves, and right-clicking them again also goes on.
+portrait: **sneak** goes on (or accepts a quest), **jump** says no or leaves, as does walking away, and right-clicking them again also goes on.
 Walking away, being hurt or opening the menu ends the talk. A quest you didn't take leaves a line in chat with an
 **[Accept]** button, and **[Quests]** in the menu
 shows your progress. Each player gets their own camp or search site for quests that need one; chat gives its
@@ -620,7 +629,7 @@ it up. Quests pay Mahni too.
 | Forgemaster (weapon shop) | Iron Sword 60, Iron Dagger 45, Iron Spear 70, Iron Hammer 75; under **Staffs**: Wood Staff 30, Stone Staff 45, Fossil Rod 20 (breaks fast), Wood Shield 35, Stone Shield 55; and his **forge** |
 
 When the talk with a shopkeeper is over, the shop opens: a window in the look of the series, with a picture, the price and a
-**Buy** button for every item, and your Mahni. Prices you can't pay are red. If you sneak or walk away from the talk, a
+**Buy** button for every item, and your Mahni. Prices you can't pay are red. If you jump or walk away from the talk, a
 **[See the shop]** line in chat opens it later. Garren's shop opens once you are his customer (*Secondil Supply Delivery*, or
 *Fellow Survivor* for a Wanderer), and you have to stand at it.
 

@@ -13,11 +13,10 @@ scoreboard players operation #cd slf.tmp -= #lv slf.tmp
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.cd.4 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
-execute unless score @s slf.slot1 matches 1.. run scoreboard players set @s slf.slot1 4
 swing @s mainhand
 playsound minecraft:entity.warden.sonic_boom player @a ~ ~ ~ 0.55 1.65
 playsound minecraft:entity.player.attack.crit player @a ~ ~ ~ 1.0 1.2
-tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Shakudanzan!","color":"#9CEBFF","bold":true}]
+function slf:ui/notice/cast_shakudanzan
 scoreboard players set #dmg slf.tmp 10
 scoreboard players operation #s slf.tmp = @s slf.stat.str
 scoreboard players set #div slf.tmp 3

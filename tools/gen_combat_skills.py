@@ -24,7 +24,7 @@ Controls (no OP required):
   - /trigger slf.skill set 20        Open clickable Skill Loadout & Active Skills menu
   - /trigger slf.skill set 21..24    Cast equipped Loadout Slot 1..4
   - /trigger slf.skill set 101..110  Equip skill 1..10 into Loadout Slot 1 (201..210 -> Slot 2, 301..310 -> Slot 3, 401..410 -> Slot 4)
-  - Double-sneak while armed         Quick-cast Loadout Slot 1 (unarmed double-sneak stays free for Spirit Fist)
+  - Click combos with a weapon in the hand (R-L-R, R-R-R, R-L-L, R-R-L): slots 1 to 4
 """
 from __future__ import annotations
 
@@ -60,6 +60,9 @@ SKILLS = [
 OPEN = "#slf:passable"
 PLANTS = ("short_grass", "tall_grass", "fern", "large_fern", "bush", "leaf_litter", "dead_bush", "vine", "snow")
 GROUND = ("grass_block", "podzol", "mud", "sand", "dirt_path", "farmland")
+# What is clicked for each slot, as in Wynncraft. Written down as 1 for a right click and 2 for a left one
+COMBOS = {1: ("R-L-R", 121), 2: ("R-R-R", 111), 3: ("R-L-L", 122), 4: ("R-R-L", 112)}
+COMBO_TIME = 20     # ticks for the next click
 PAUSE = 8            # ticks between any two skills: long enough for the second and third blow of the one before
 MASTERY_THRESHOLDS = [(2, 3), (3, 8), (4, 16), (5, 28)]
 ROMAN = {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V"}
@@ -113,8 +116,85 @@ def cd_and_mastery(sid: int, key: str, base_cd_sec: int) -> list[str]:
         f"scoreboard players operation @s slf.cd.{sid} = #cd slf.tmp",
         f"scoreboard players set @s slf.skill_cd {PAUSE}",
         # Auto-bind to Loadout Slot 1 if Slot 1 is empty
-        f"execute unless score @s slf.slot1 matches 1.. run scoreboard players set @s slf.slot1 {sid}",
     ]
+
+
+def clicks() -> None:
+    """Skills by click combos. A data pack can't see a click in the air, so the weapon in the main hand is changed for it:
+    - right: with nothing in the off hand it becomes something to use without end (custom data slf_mh), and using it is a click. A weapon or a shield in
+      the off hand is used already; there sneak has to be held, or striking and blocking would set skills off.
+    - left: once a combo has begun (or while sneaking, with something in the off hand) it attacks like a spear (slf_cb): that runs enchantments even when
+      nothing is hit. Outside a combo it is an ordinary sword or axe. Blows that land are also counted by themselves, for the moment before the change arrives."""
+    def item(name: str, components: dict, data: str, enchant: int | None = None) -> None:
+        more = [] if enchant is None else [{"function": "minecraft:set_enchantments", "enchantments": {"slf:combo": enchant}}]
+        dump(DP / "item_modifier" / "combat" / f"{name}.json", [{"function": "minecraft:set_components", "components": components}, *more, {"function": "minecraft:set_custom_data", "tag": data}])
+    item("use_on", {"minecraft:consumable": {"consume_seconds": 1000000.0, "animation": "none", "has_consume_particles": False},
+                    "minecraft:use_effects": {"can_sprint": True, "speed_multiplier": 1.0, "interact_vibrations": False}}, "{slf_mh:1b}")
+    item("use_off", {"!minecraft:consumable": {}, "!minecraft:use_effects": {}}, "{slf_mh:0b}")
+    item("open", {"minecraft:piercing_weapon": {}}, "{slf_cb:1b}", 1)
+    item("close", {"!minecraft:piercing_weapon": {}}, "{slf_cb:0b}", 0)
+    item("dull", {"minecraft:enchantment_glint_override": False}, "{slf_gl:1b}")
+    item("undull", {"!minecraft:enchantment_glint_override": {}}, "{slf_gl:0b}")
+    dump(DP / "enchantment" / "combo.json", {"description": "", "supported_items": [], "weight": 1, "max_level": 1, "anvil_cost": 1, "slots": ["mainhand"],
+         "min_cost": {"base": 1, "per_level_above_first": 0}, "max_cost": {"base": 1, "per_level_above_first": 0},
+         "effects": {"minecraft:post_piercing_attack": [{"effect": {"type": "minecraft:run_function", "function": "slf:combat/click/left"}}]}})
+    dump(DP / "advancement" / "combat" / "click_right.json", {"criteria": {
+        "weapon": {"trigger": "minecraft:using_item", "conditions": {"item": {"predicates": {"minecraft:custom_data": "{slf_mh:1b}"}}}},
+        "shield": {"trigger": "minecraft:using_item", "conditions": {"item": {"items": "minecraft:shield"}}}},
+        "requirements": [["weapon", "shield"]], "rewards": {"function": "slf:combat/click/used"}})
+    dump(DP / "advancement" / "combat" / "click_left.json", {"criteria": {"hit": {"trigger": "minecraft:player_hurt_entity", "conditions": {
+        "player": [{"condition": "minecraft:entity_scores", "entity": "this", "scores": {"slf.cb_t": {"min": 1}}}],
+        "damage": {"type": {"tags": [{"id": "slf:skill", "expected": False}], "direct_entity": {"minecraft:entity_type": "minecraft:player"}}}}}},
+        "rewards": {"function": "slf:combat/click/hit"}})
+
+    main, off = "items entity @s weapon.mainhand", "items entity @s weapon.offhand"
+    has = lambda flag: f"{main} *[minecraft:custom_data~{{{flag}:1b}}]"
+    change = lambda name: f"item modify entity @s weapon.mainhand slf:combat/{name}"
+    fn("hands", "# Every tick, as every player: the weapon in the main hand is ready for clicks (see clicks() in the generator), or an ordinary one again.",
+       *(f"scoreboard players remove @s[scores={{slf.{o}=1..}}] slf.{o} 1" for o in ("cb_t", "cb_r", "cb_l")),
+       "scoreboard players set #use slf.tmp 0", "scoreboard players set #open slf.tmp 0",
+       f"execute if predicate slf:combat/has_slots if {main} #slf:dual_weapons unless entity @s[tag=slf.was_monk] run function slf:combat/hands_want",
+       f"execute if score #use slf.tmp matches 1 unless {has('slf_mh')} run {change('use_on')}",
+       f"execute if score #use slf.tmp matches 0 if {has('slf_mh')} run {change('use_off')}",
+       f"execute if score #open slf.tmp matches 1 unless {has('slf_cb')} unless {main} *[minecraft:enchantment_glint_override] run {change('dull')}",
+       f"execute if score #open slf.tmp matches 1 unless {has('slf_cb')} run {change('open')}",
+       f"execute if score #open slf.tmp matches 0 if {has('slf_cb')} run {change('close')}",
+       f"execute if score #open slf.tmp matches 0 if {has('slf_gl')} run {change('undull')}")
+    fn("hands_want", f"execute unless {off} * run scoreboard players set #use slf.tmp 1",
+       "execute if score @s slf.cb_t matches 1.. run scoreboard players set #open slf.tmp 1",
+       f"execute if {off} * if predicate slf:talk/sneak run scoreboard players set #open slf.tmp 1")
+    dump(DP / "predicate" / "combat" / "has_slots.json", {"condition": "minecraft:any_of", "terms": [
+        {"condition": "minecraft:entity_scores", "entity": "this", "scores": {f"slf.slot{n}": {"min": 1}}} for n in COMBOS]})
+    fn("click/used", "advancement revoke @s only slf:combat/click_right", "function slf:combat/click/right")
+    fn("click/hit", "advancement revoke @s only slf:combat/click_left", "function slf:combat/click/left")
+    fn("click/right", "# As a player, in every tick in which the right button is down: only the first counts.",
+       "scoreboard players operation #held slf.tmp = @s slf.cb_r", "scoreboard players set @s slf.cb_r 2",
+       "execute if score #held slf.tmp matches 1.. run return 0",
+       "execute unless predicate slf:combat/has_slots run return 0", "execute if entity @s[tag=slf.was_monk] run return 0",
+       "execute if score @s slf.talk matches 1.. run return 0",
+       f"execute unless {main} #slf:dual_weapons run return 0",
+       f"execute if {off} * unless predicate slf:talk/sneak run return 0",
+       "execute unless score @s slf.cb_t matches 1.. run scoreboard players set @s slf.cb 0",
+       "scoreboard players set #click slf.tmp 1", "function slf:combat/click/add")
+    fn("click/left", "# As a player who swung: in the air, or at something (then it may be told twice).",
+       "scoreboard players operation #held slf.tmp = @s slf.cb_l", "scoreboard players set @s slf.cb_l 2",
+       "execute if score #held slf.tmp matches 1.. run return 0",
+       "execute unless score @s slf.cb_t matches 1.. run return 0",
+       "scoreboard players set #click slf.tmp 2", "function slf:combat/click/add")
+    shown = {1: "combo_r", 11: "combo_rr", 12: "combo_rl"}
+    fn("click/add", "scoreboard players set #ten slf.tmp 10", "scoreboard players operation @s slf.cb *= #ten slf.tmp", "scoreboard players operation @s slf.cb += #click slf.tmp",
+       f"scoreboard players set @s slf.cb_t {COMBO_TIME}", "playsound minecraft:block.note_block.hat player @s ~ ~ ~ 0.5 1.6",
+       *(f"execute if score @s slf.cb matches {code} run return run function slf:ui/notice/{n}" for code, n in shown.items()),
+       "# The third click", "scoreboard players set @s slf.cb_t 0",
+       *(f"execute if score @s slf.cb matches {code} run scoreboard players set @s slf.skill {20 + n}" for n, (_how, code) in COMBOS.items()),
+       "function slf:combat/dispatch")
+    # a skill that was just learned goes into the first free slot
+    fn("auto", "# Once a second, as every player.", *(f"execute if entity @s[tag={s[3]}] unless score @s slf.auto.{s[0]} matches 1 run function slf:combat/auto/{s[1]}" for s in SKILLS))
+    for sid, key, name, *_ in SKILLS:
+        fn(f"auto/{key}", f"scoreboard players set @s slf.auto.{sid} 1", *(f"execute if score @s slf.slot{n} matches {sid} run return 0" for n in COMBOS),
+           *(f"execute unless score @s slf.slot{n} matches 1.. run return run function slf:combat/auto/put {{slot:{n},id:{sid},name:\"{name}\",how:\"{how}\"}}" for n, (how, _c) in COMBOS.items()))
+    fn("auto/put", "# Macro", "$scoreboard players set @s slf.slot$(slot) $(id)",
+       '$tellraw @s ["",{"text":"$(name)","color":"gold","bold":true},{"text":" is in slot $(slot). With a weapon in your hand, click ","color":"gray"},{"text":"$(how)","color":"#8FE4FF","bold":true},{"text":" (R right, L left).","color":"gray"}]')
 
 
 def window() -> None:
@@ -133,15 +213,15 @@ def window() -> None:
                {"text": f"Costs {cost} {'mana' if cost_type == 'mp' else 'stamina'}, recharges in {base_cd} s\nBetter with {scaling.replace(' · ', ' and ')}\n", "color": "#7F93A8"}, {"text": "Click to use it", "color": "gray"}]
         fn(f"menu_button/{key}", "# Macro: its button, with the level.", "$data modify storage slf:menu a.actions append value " + menu.snbt({"label": {"text": f"{name} $(lv)", "color": color}, "tooltip": tip, "width": 120, "action": act(sid)}))
         for slot in range(1, 5):
-            out.append(f"{know[tag]}.actions append value " + menu.snbt({"label": {"text": str(slot)}, "tooltip": {"text": f"Put {name} into slot {slot}"}, "width": 24, "action": act(slot * 100 + sid)}))
+            out.append(f"{know[tag]}.actions append value " + menu.snbt({"label": {"text": str(slot)}, "tooltip": {"text": f"Put {name} into slot {slot}: {COMBOS[slot][0]}"}, "width": 24, "action": act(slot * 100 + sid)}))
     none = '{text:"You have no combat skills yet. Learn them in the Skills window, or by evolving your class.",color:"gray"}'
     out += [f"execute unless data storage slf:menu a.actions[0] run data modify storage slf:menu a.lines append value {none}",
             "execute if score @s slf.slv.1 matches 5.. run data modify storage slf:menu a.actions append value " + menu.snbt({"label": {"text": "Evolve Power Slash", "color": "#FFB84D"}, "tooltip": {"text": "Choose what Power Slash becomes"}, "width": 120, "action": act(50)}),
             "data modify storage slf:menu a.actions append value " + menu.snbt({"label": {"text": "Back", "color": "gray"}, "tooltip": {"text": "The status window"}, "width": 98, "action": {"type": "minecraft:run_command", "command": "trigger slf.menu set 1"}}),
             "function slf:combat/menu_show with storage slf:menu a"]
     fn("menu", *out)
-    body = ["", {"text": "Click a name to use it, a number to put it in that slot.\nSneak twice quickly to use slot 1.\n\n", "color": "gray"}]
-    for slot in range(1, 5): body += [{"text": f"{slot} ", "color": "#7F93A8"}, {"text": f"$(s{slot})" + ("   " if slot < 4 else ""), "color": "#FFD24A"}]
+    body = ["", {"text": "Click a name to use it, a number to put it in that slot.\nIn a fight, click the combo: R is right, L is left.\nWith something in your off hand, hold sneak as well.\n\n", "color": "gray"}]
+    for slot in range(1, 5): body += [{"text": f"{slot}  {COMBOS[slot][0]}  ", "color": "#8FE4FF"}, {"text": f"$(s{slot})" + ("\n" if slot < 4 else ""), "color": "#FFD24A"}]
     d = {"type": "minecraft:multi_action", "title": {"text": "Combat Skills", "color": menu.TITLE}, "external_title": {"text": "Combat Skills"},
          "body": [window_art.message(), menu._msg(body), {"type": "minecraft:plain_message", "width": menu.WIDTH, "contents": "$(lines)"}],
          "actions": "$(actions)", "columns": 5, "exit_action": {"label": {"text": "Close"}, "width": 98}, "can_close_with_escape": True, "pause": False, "after_action": "none"}
@@ -153,7 +233,7 @@ def window() -> None:
          "columns": 3, "exit_action": {"label": {"text": "Close"}, "width": 98}, "can_close_with_escape": True, "pause": False, "after_action": "none"}
     fn("evolve_menu", "execute unless score @s slf.slv.1 matches 5.. run return 0", "dialog show @s " + menu.snbt(e))
     kept = ["slf.skill_cd", "slf.slot1", "slf.slot2", "slf.slot3", "slf.slot4", "slf.cast_follow", "slf.cast_follow2", "slf.counter_win", "slf.brace", "slf.evo.ps", "slf.chain_last", "slf.chain_win"]
-    kept += [f"slf.{o}.{s[0]}" for s in SKILLS for o in ("slv", "sxp", "cd")] + [f"slf.dual_{o}" for o in ("cd", "combo", "win", "last")] + ["slf.focus_was"] + [f"slf.psp.{i}" for i in range(1, 5)]
+    kept += [f"slf.{o}.{s[0]}" for s in SKILLS for o in ("slv", "sxp", "cd", "auto")] + [f"slf.{o}" for o in ("cb", "cb_t", "cb_r", "cb_l")] + [f"slf.dual_{o}" for o in ("cd", "combo", "win", "last")] + ["slf.focus_was"] + [f"slf.psp.{i}" for i in range(1, 5)]
     fn("forget", "# admin/reset_player: levels, slots and cooldowns of the combat skills, and what was learned on the side.", *(f"scoreboard players reset @s {o}" for o in kept))
 
 
@@ -204,8 +284,7 @@ def generate() -> None:
         "scoreboard objectives add slf.slot2 dummy",
         "scoreboard objectives add slf.slot3 dummy",
         "scoreboard objectives add slf.slot4 dummy",
-        "scoreboard objectives add slf.cast_gap dummy",
-        "scoreboard objectives add slf.cast_held dummy",
+        *(f"scoreboard objectives add slf.{o} dummy" for o in ("cb", "cb_t", "cb_r", "cb_l")),
         "scoreboard objectives add slf.cast_step dummy",
         "scoreboard objectives add slf.cast_follow dummy",
         "scoreboard objectives add slf.cast_follow_id dummy",
@@ -220,6 +299,7 @@ def generate() -> None:
         load_lines.append(f"scoreboard objectives add slf.slv.{sid} dummy")
         load_lines.append(f"scoreboard objectives add slf.sxp.{sid} dummy")
         load_lines.append(f"scoreboard objectives add slf.cd.{sid} dummy")
+        load_lines.append(f"scoreboard objectives add slf.auto.{sid} dummy")
     fn("load", *load_lines)
 
     # 3. Tick
@@ -235,7 +315,7 @@ def generate() -> None:
         "scoreboard players set @a[scores={slf.chain_win=0,slf.chain_last=1..}] slf.chain_last 0",
         "execute as @a[scores={slf.cast_follow=1..}] at @s run function slf:combat/follow_tick",
         "execute as @a[scores={slf.cast_follow2=1..}] at @s run function slf:combat/follow2_tick",
-        "execute as @a[scores={slf.slot1=1..}] at @s run function slf:combat/sneak_tick",
+        "execute as @a at @s run function slf:combat/hands",
     )
 
     # TEC cooldown reduction helper: -1% per TEC point (capped at -50%, minimum 20 ticks)
@@ -281,28 +361,7 @@ def generate() -> None:
             )
         fn(f"mastery/{key}", *mlines)
 
-    # Armed double-sneak quick-cast (Loadout Slot 1)
-    fn(
-        "sneak_tick",
-        "scoreboard players set #sneak slf.tmp 0",
-        "execute if predicate slf:talk/sneak run scoreboard players set #sneak slf.tmp 1",
-        "execute if score @s slf.cast_gap matches 1.. run scoreboard players remove @s slf.cast_gap 1",
-        "execute if score #sneak slf.tmp matches 1 unless score @s slf.cast_held matches 1 if predicate slf:fist/armed run function slf:combat/sneak_tap",
-        "scoreboard players operation @s slf.cast_held = #sneak slf.tmp",
-    )
-
-    fn(
-        "sneak_tap",
-        "execute if score @s slf.cast_gap matches 1.. run return run function slf:combat/quick_cast",
-        "scoreboard players set @s slf.cast_gap 8",
-    )
-
-    fn(
-        "quick_cast",
-        "scoreboard players set @s slf.cast_gap 0",
-        "scoreboard players operation @s slf.skill = @s slf.slot1",
-        "function slf:combat/dispatch",
-    )
+    clicks()
 
     # Dispatch: 1..10 direct cast, 20 menu, 21..24 cast slot 1..4, 101..410 equip slot 1..4
     disp = [
@@ -322,7 +381,7 @@ def generate() -> None:
     for sid, key, *_ in SKILLS:
         disp.append(f"execute if score #act slf.tmp matches {sid} if score @s slf.cd.{sid} matches 1.. run return run function slf:ui/notice/skill_wait")
         disp.append(f"execute if score #act slf.tmp matches {sid} run return run function slf:combat/cast/{key}")
-    disp.append("function slf:combat/menu")
+    disp.append("function slf:ui/notice/slot_empty")
     fn("dispatch", *disp)
 
     # Equip into Loadout Slot 1..4
@@ -332,6 +391,7 @@ def generate() -> None:
         "scoreboard players operation #slot slf.tmp /= #hun slf.tmp",
         "scoreboard players operation #sid slf.tmp = #act slf.tmp",
         "scoreboard players operation #sid slf.tmp %= #hun slf.tmp",
+        *(f"execute if score @s slf.slot{n} = #sid slf.tmp run scoreboard players reset @s slf.slot{n}" for n in COMBOS),
         "execute if score #slot slf.tmp matches 1 run scoreboard players operation @s slf.slot1 = #sid slf.tmp",
         "execute if score #slot slf.tmp matches 2 run scoreboard players operation @s slf.slot2 = #sid slf.tmp",
         "execute if score #slot slf.tmp matches 3 run scoreboard players operation @s slf.slot3 = #sid slf.tmp",
@@ -395,7 +455,7 @@ def generate() -> None:
         "swing @s mainhand",
         "playsound minecraft:entity.player.attack.sweep player @a ~ ~ ~ 1.0 0.75",
         "playsound minecraft:entity.player.attack.strong player @a ~ ~ ~ 1.0 0.85",
-        'tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Power Slash!","color":"#FFB84D","bold":true}]',
+        "function slf:ui/notice/cast_power_slash",
         "scoreboard players set #dmg slf.tmp 9",
         "scoreboard players operation #s slf.tmp = @s slf.stat.str",
         "scoreboard players set #div slf.tmp 4",
@@ -425,7 +485,7 @@ def generate() -> None:
         *cd_and_mastery(2, "spin_slash", 10),
         "swing @s mainhand",
         "playsound minecraft:entity.player.attack.sweep player @a ~ ~ ~ 1.0 1.25",
-        'tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Spin Slash!","color":"#66E0FF","bold":true}]',
+        "function slf:ui/notice/cast_spin_slash",
         'execute if score @s slf.chain_last matches 1 if score @s slf.chain_win matches 1.. run tellraw @s ["",{"text":"[Skill Combo!] ","color":"gold","bold":true},{"text":"Tempest Cleave! (+4 AoE damage)","color":"aqua"}]',
         "function slf:combat/cast/spin_slash_pulse",
         "scoreboard players set @s slf.cast_follow 4",
@@ -459,7 +519,7 @@ def generate() -> None:
         *cd_and_mastery(3, "hekaton_slash", 12),
         "swing @s mainhand",
         "playsound minecraft:entity.player.attack.sweep player @a ~ ~ ~ 1.0 1.25",
-        'tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Hekaton Slash!","color":"#FFD859","bold":true}]',
+        "function slf:ui/notice/cast_hekaton_slash",
         'execute if score @s slf.chain_last matches 8 if score @s slf.chain_win matches 1.. run tellraw @s ["",{"text":"[Skill Combo!] ","color":"gold","bold":true},{"text":"Vorpal Retaliation! (+5 per flurry hit)","color":"yellow"}]',
         "execute if score @s slf.chain_last matches 8 if score @s slf.chain_win matches 1.. run scoreboard players set @s slf.dual_combo 5",
         "function slf:combat/cast/hekaton_slash_pulse",
@@ -520,7 +580,7 @@ def generate() -> None:
         "swing @s mainhand",
         "playsound minecraft:entity.warden.sonic_boom player @a ~ ~ ~ 0.55 1.65",
         "playsound minecraft:entity.player.attack.crit player @a ~ ~ ~ 1.0 1.2",
-        'tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Shakudanzan!","color":"#9CEBFF","bold":true}]',
+        "function slf:ui/notice/cast_shakudanzan",
         "scoreboard players set #dmg slf.tmp 10",
         "scoreboard players operation #s slf.tmp = @s slf.stat.str",
         "scoreboard players set #div slf.tmp 3",
@@ -562,7 +622,7 @@ def generate() -> None:
         "swing @s mainhand",
         "playsound minecraft:entity.enderman.teleport player @a ~ ~ ~ 0.7 1.7",
         "playsound minecraft:entity.player.attack.crit player @a ~ ~ ~ 1.0 1.4",
-        'tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Fatal Sting!","color":"#FF5577","bold":true}]',
+        "function slf:ui/notice/cast_fatal_sting",
         "particle minecraft:smoke ~ ~1 ~ 0.3 0.5 0.3 0.05 12 force",
         "execute at @s run function slf:combat/lunge",
         "execute at @s run function slf:combat/lunge",
@@ -597,7 +657,7 @@ def generate() -> None:
         *cd_and_mastery(6, "dual_impact", 9),
         "swing @s offhand",
         "playsound minecraft:entity.player.attack.strong player @a ~ ~ ~ 1.0 1.15",
-        'tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Dual Impact!","color":"#FF8A4C","bold":true}]',
+        "function slf:ui/notice/cast_dual_impact",
         # Left jab (fast opening punch)
         "scoreboard players set #dmg slf.tmp 5",
         "scoreboard players operation #s slf.tmp = @s slf.stat.str",
@@ -642,7 +702,7 @@ def generate() -> None:
         *cost_guard("stm", 15),
         *cd_and_mastery(7, "slide_step", 7),
         "playsound minecraft:entity.breeze.slide player @a ~ ~ ~ 0.9 1.35",
-        'tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Slide Step!","color":"#7CFF9B","bold":true}]',
+        "function slf:ui/notice/cast_slide_step",
         "scoreboard players set @s slf.chain_last 7",
         "scoreboard players set @s slf.chain_win 80",
         "particle minecraft:cloud ~ ~0.3 ~ 0.4 0.1 0.4 0.08 14 force",
@@ -663,7 +723,7 @@ def generate() -> None:
         *cost_guard("stm", 12),
         *cd_and_mastery(8, "flash_counter", 12),
         "playsound minecraft:block.anvil.place player @a ~ ~ ~ 0.5 1.85",
-        'tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Flash Counter stance!","color":"#E5E8FF","bold":true}]',
+        "function slf:ui/notice/cast_flash_counter",
         # Counter window = 12 ticks + TEC/4 ticks
         "scoreboard players set #win slf.tmp 12",
         "scoreboard players operation #t slf.tmp = @s slf.stat.tec",
@@ -709,7 +769,7 @@ def generate() -> None:
         *cost_guard("stm", 20),
         *cd_and_mastery(9, "unbreakable", 30),
         "playsound minecraft:item.armor.equip_netherite player @a ~ ~ ~ 1.0 0.75",
-        'tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Unbreakable!","color":"#A0B8D8","bold":true},{"text":" (-40% damage for 3s)","color":"gray"}]',
+        "function slf:ui/notice/cast_unbreakable",
         # Resistance II = 40% damage reduction for 3 seconds; extra absorption at VIT >= 20
         "effect give @s minecraft:resistance 3 1 true",
         "scoreboard players set @s slf.brace 60",
@@ -724,7 +784,7 @@ def generate() -> None:
         *cost_guard("stm", 15),
         *cd_and_mastery(10, "skywalker", 14),
         "playsound minecraft:entity.breeze.jump player @a ~ ~ ~ 0.9 1.4",
-        'tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Skywalker!","color":"#B5F2FF","bold":true}]',
+        "function slf:ui/notice/cast_skywalker",
         "particle minecraft:cloud ~ ~0.1 ~ 0.5 0.1 0.5 0.1 18 force",
         # Midair jump lift + fall-distance reset via brief levitation & slow falling
         "effect give @s minecraft:levitation 1 6 true",
@@ -747,7 +807,7 @@ def generate() -> None:
         "swing @s mainhand",
         "swing @s offhand",
         "playsound minecraft:entity.player.attack.crit player @a ~ ~ ~ 1.0 1.5",
-        'tellraw @s ["",{"text":"[Class Skill] ","color":"light_purple","bold":true},{"text":"Vorpal Blitz!","color":"#FF66AA","bold":true}]',
+        "function slf:ui/notice/cast_vorpal_blitz",
         "execute at @s run function slf:combat/lunge",
         "execute at @s run function slf:combat/lunge",
         "scoreboard players set #dmg slf.tmp 11",
@@ -772,7 +832,7 @@ def generate() -> None:
         *cost_guard("stm", 18),
         *cd_and_mastery(12, "aegis_bastion", 22),
         "playsound minecraft:block.beacon.activate player @a ~ ~ ~ 0.9 1.35",
-        'tellraw @s ["",{"text":"[Class Skill] ","color":"aqua","bold":true},{"text":"Aegis Bastion!","color":"#78B8FF","bold":true}]',
+        "function slf:ui/notice/cast_aegis_bastion",
         "effect give @s minecraft:resistance 5 1 true",
         "scoreboard players set @s slf.brace 100",
         "effect give @s minecraft:absorption 6 1 true",
