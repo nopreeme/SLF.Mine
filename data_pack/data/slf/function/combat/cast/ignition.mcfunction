@@ -8,7 +8,7 @@ scoreboard players set #cd slf.tmp 900
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.cd.60 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
-tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Ignition!","color":"#FFB84D","bold":true}]
+function slf:ui/notice/cast_ignition
 function slf:combat/mastery/ignition
 execute at @s rotated ~ 0 run function slf:vfx/climax_aura
 playsound minecraft:item.firecharge.use player @a ~ ~ ~ 0.8 1.2

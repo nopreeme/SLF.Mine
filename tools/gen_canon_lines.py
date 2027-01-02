@@ -699,7 +699,7 @@ def render_mcfunction(skill: SkillDef) -> str:
         "function slf:combat/apply_tec_cd",
         f"scoreboard players operation @s slf.cd.{num} = #cd slf.tmp",
         f"scoreboard players set @s slf.skill_cd {PAUSE}",
-        f'tellraw @s ["",{{"text":"[Skill] ","color":"gold"}},{{"text":"{skill.name}!","color":"#FFB84D","bold":true}}]',
+        f"function slf:ui/notice/cast_{skill.id}",
     ])
     if skill.kind == "evolve" and skill.evolves_to:
         lines.append(f"function slf:combat/canon_mastery/{skill.id}")

@@ -8,7 +8,7 @@ scoreboard players set #cd slf.tmp 140
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.cd.77 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
-tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Rush Slash!","color":"#FFB84D","bold":true}]
+function slf:ui/notice/cast_rush_slash
 function slf:combat/canon_mastery/rush_slash
 scoreboard players set #dmg slf.tmp 7
 scoreboard players operation #s slf.tmp = @s slf.stat.str

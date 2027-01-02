@@ -15,7 +15,6 @@ scoreboard objectives add slf.cast_follow_id dummy
 scoreboard objectives add slf.cast_follow2 dummy
 scoreboard objectives add slf.counter_win dummy
 scoreboard objectives add slf.brace dummy
-scoreboard objectives add slf.evo.ps dummy
 scoreboard objectives add slf.chain_last dummy
 scoreboard objectives add slf.chain_win dummy
 scoreboard objectives add slf.slv.1 dummy

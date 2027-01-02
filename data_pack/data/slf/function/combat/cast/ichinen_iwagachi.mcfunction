@@ -10,7 +10,7 @@ scoreboard players set #cd slf.tmp 180
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.cd.67 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
-tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Ichinen Iwagachi!","color":"#FFB84D","bold":true}]
+function slf:ui/notice/cast_ichinen_iwagachi
 function slf:combat/canon_mastery/ichinen_iwagachi
 scoreboard players set #dmg slf.tmp 7
 scoreboard players operation #s slf.tmp = @s slf.stat.dex

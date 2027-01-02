@@ -236,7 +236,16 @@ slots 1 to 4, which can go on a key with a macro mod.
 
 - **Every skill recharges by itself**, so one can follow the other. TEC shortens it by 1% per point, up to 50%. Used too early it costs nothing.
 - **Combos**, within 4 seconds: Power Slash then Spin Slash, Slide Step then Fatal Sting, Flash Counter then Hekaton Slash or Shakudanzan hit harder.
-- **They get better with use**, up to level V. Power Slash at level V evolves into Heavy, Swift or Fatal Slash.
+- **They get better with use.** A skill either has levels, up to V (Power Slash, Unbreakable and others), or it evolves: after 10 uses it is on
+  standby, and at your next level-up it becomes the next skill of its line and keeps its slot.
+  - Flash Counter → Just Parry → Repel Counter → Parrying Protect → Setsunanomikiri
+  - Rurusenbu → Hekaton Slash → Spectrum Slash
+  - Ichinen Iwagachi → Eiketsu Tensei → Shining Sting
+  - Tap Step → Slide Step → Slide Move → Skate Foot → Drift Step → Formula Drift → Limit Over Accel → Limit Break Race
+  - Spin Slash → Rush Slash → Mugen Renzan → Juoumujin
+  - Best Step → Moon Jumper → Skywalker → Flit Float → Hermes Boots → Dione's Assistance
+  - Guardian Heart → Spirit of Guardian
+  - Moment Sight → Quantum Gaze → Chronotachysia
 - Skills and the off hand don't hurt players or townspeople.
 
 ### A weapon in each hand

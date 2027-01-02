@@ -8,7 +8,7 @@ scoreboard players set #cd slf.tmp 360
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.cd.93 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
-tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Sengokuburai!","color":"#FFB84D","bold":true}]
+function slf:ui/notice/cast_sengokuburai
 execute at @s rotated ~ 0 run function slf:vfx/vorpal_lightning
 playsound minecraft:item.firecharge.use player @a ~ ~ ~ 0.8 1.2
 effect give @s minecraft:strength 30 0 true

@@ -8,7 +8,7 @@ scoreboard players set #cd slf.tmp 100
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.cd.81 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
-tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Moon Jumper!","color":"#FFB84D","bold":true}]
+function slf:ui/notice/cast_moon_jumper
 function slf:combat/canon_mastery/moon_jumper
 execute at @s rotated ~ 0 run function slf:vfx/skywalker_ring
 playsound minecraft:entity.breeze.jump player @a ~ ~ ~ 0.9 1.2

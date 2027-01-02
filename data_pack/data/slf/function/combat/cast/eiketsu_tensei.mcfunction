@@ -10,7 +10,7 @@ scoreboard players set #cd slf.tmp 200
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.cd.68 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
-tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Eiketsu Tensei!","color":"#FFB84D","bold":true}]
+function slf:ui/notice/cast_eiketsu_tensei
 function slf:combat/canon_mastery/eiketsu_tensei
 scoreboard players set #dmg slf.tmp 9
 scoreboard players operation #s slf.tmp = @s slf.stat.dex

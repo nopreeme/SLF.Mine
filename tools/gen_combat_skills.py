@@ -23,7 +23,7 @@ Controls (no OP required):
   - /trigger slf.skill set 1..10     Cast skill directly (and bind to Slot 1 if empty)
   - /trigger slf.skill set 20        Open clickable Skill Loadout & Active Skills menu
   - /trigger slf.skill set 21..24    Cast equipped Loadout Slot 1..4
-  - /trigger slf.skill set 101..110  Equip skill 1..10 into Loadout Slot 1 (201..210 -> Slot 2, 301..310 -> Slot 3, 401..410 -> Slot 4)
+  - /trigger slf.skill set 101..494  Equip skill into Slot 1 (slot * 100 + skill: 1..12, and 60..94 from gen_canon_lines.py; 20..24 are taken by the menu and the slots)
   - Click combos with a weapon in the hand (R-L-R, R-R-R, R-L-L, R-R-L): slots 1 to 4
 """
 from __future__ import annotations
@@ -234,7 +234,7 @@ def window() -> None:
          "body": [window_art.message(), menu._msg(body), {"type": "minecraft:plain_message", "width": menu.WIDTH, "contents": "$(lines)"}],
          "actions": "$(actions)", "columns": 5, "exit_action": {"label": {"text": "Close"}, "width": 98}, "can_close_with_escape": True, "pause": False, "after_action": "none"}
     fn("menu_show", "# Macro: shows it.", "$dialog show @s " + menu.snbt(d).replace('"$(actions)"', "$(actions)").replace('"$(lines)"', "$(lines)"))
-    kept = ["slf.skill_cd", "slf.slot1", "slf.slot2", "slf.slot3", "slf.slot4", "slf.cast_follow", "slf.cast_follow2", "slf.counter_win", "slf.brace", "slf.evo.ps", "slf.chain_last", "slf.chain_win"]
+    kept = ["slf.skill_cd", "slf.slot1", "slf.slot2", "slf.slot3", "slf.slot4", "slf.cast_follow", "slf.cast_follow2", "slf.counter_win", "slf.brace", "slf.chain_last", "slf.chain_win"]
     kept += [f"slf.{o}.{s[0]}" for s in SKILLS for o in ("slv", "sxp", "cd", "auto")] + [f"slf.{o}" for o in ("cb", "cb_t", "cb_r", "cb_l")] + [f"slf.dual_{o}" for o in ("cd", "combo", "win", "last")] + ["slf.focus_was"] + [f"slf.psp.{i}" for i in range(1, 5)]
     fn("forget", "# admin/reset_player: levels, slots and cooldowns of the combat skills, and what was learned on the side.", *(f"scoreboard players reset @s {o}" for o in kept),
        *(f"tag @s remove slf.ready.{k}" for k in EVOLVING_IN_ORDER), *(f"tag @s remove slf.scroll.{s['id']}" for s in json.loads((ROOT / "tools/skill_scrolls.json").read_text(encoding="utf-8"))))
@@ -294,7 +294,6 @@ def generate() -> None:
         "scoreboard objectives add slf.cast_follow2 dummy",
         "scoreboard objectives add slf.counter_win dummy",
         "scoreboard objectives add slf.brace dummy",
-        "scoreboard objectives add slf.evo.ps dummy",
         "scoreboard objectives add slf.chain_last dummy",
         "scoreboard objectives add slf.chain_win dummy",
     ]

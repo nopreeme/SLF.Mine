@@ -9,7 +9,6 @@ scoreboard players reset @s slf.cast_follow
 scoreboard players reset @s slf.cast_follow2
 scoreboard players reset @s slf.counter_win
 scoreboard players reset @s slf.brace
-scoreboard players reset @s slf.evo.ps
 scoreboard players reset @s slf.chain_last
 scoreboard players reset @s slf.chain_win
 scoreboard players reset @s slf.slv.1

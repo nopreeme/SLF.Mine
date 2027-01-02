@@ -8,7 +8,7 @@ scoreboard players set #cd slf.tmp 220
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.cd.64 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
-tellraw @s ["",{"text":"[Skill] ","color":"gold"},{"text":"Setsunanomikiri!","color":"#FFB84D","bold":true}]
+function slf:ui/notice/cast_setsunanomikiri
 scoreboard players set #dmg slf.tmp 16
 scoreboard players operation #s slf.tmp = @s slf.stat.tec
 scoreboard players set #div slf.tmp 3
