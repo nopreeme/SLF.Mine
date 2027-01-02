@@ -3,19 +3,14 @@ execute unless entity @s[tag=slf.skill.slide_step] run return run tellraw @s {"t
 execute if entity @s[gamemode=!creative] unless score @s slf.stm matches 15.. run return run function slf:ui/notice/winded
 execute if entity @s[gamemode=!creative] run scoreboard players remove @s slf.stm 15
 execute if entity @s[gamemode=!creative] run scoreboard players set @s slf.stm_w 25
-function slf:combat/mastery/slide_step
+function slf:combat/canon_mastery/slide_step
 scoreboard players set #cd slf.tmp 140
-scoreboard players operation #lv slf.tmp = @s slf.slv.7
-execute unless score #lv slf.tmp matches 1.. run scoreboard players set #lv slf.tmp 1
-scoreboard players remove #lv slf.tmp 1
-scoreboard players set #sec slf.tmp 20
-scoreboard players operation #lv slf.tmp *= #sec slf.tmp
-scoreboard players operation #cd slf.tmp -= #lv slf.tmp
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.cd.7 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
 playsound minecraft:entity.breeze.slide player @a ~ ~ ~ 0.9 1.35
 function slf:ui/notice/cast_slide_step
+execute at @s rotated ~ 0 run function slf:vfx/formula_drift
 scoreboard players set @s slf.chain_last 7
 scoreboard players set @s slf.chain_win 80
 particle minecraft:cloud ~ ~0.3 ~ 0.4 0.1 0.4 0.08 14 force

@@ -1,0 +1,41 @@
+{
+ "textures": {
+  "0": "slf:item/vfx/shock_ring_vorpal_bolt_flat",
+  "particle": "slf:item/vfx/shock_ring_vorpal_bolt_flat"
+ },
+ "elements": [
+  {
+   "from": [
+    -8,
+    8,
+    -8
+   ],
+   "to": [
+    24,
+    8,
+    24
+   ],
+   "shade": false,
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      0,
+      16,
+      16,
+      0
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ]
+}

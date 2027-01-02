@@ -7,3 +7,4 @@ execute store result storage slf:mob cut.damage int 1 run scoreboard players get
 function slf:mob/general_dullahan/cut with storage slf:mob cut
 execute at @s run playsound minecraft:entity.player.attack.crit hostile @a ~ ~ ~ 2 0.5
 execute at @s run particle minecraft:crit ~ ~1.5 ~ 0.3 0.1 0.3 0.5 24
+execute at @s run function slf:vfx/dullahan_cleave

@@ -19,3 +19,5 @@ execute if score @s slf.level matches 100.. run tellraw @s ["",{"text":" +10 sta
 execute unless score @s slf.awakened matches 1 if score @s slf.level matches 99.. run scoreboard players set @s slf.level 99
 execute if score @s slf.level matches 150.. run scoreboard players set @s slf.level 150
 playsound minecraft:entity.player.levelup player @s
+# Canon rule (wiki p. 1): Skills only evolve at the moment the player levels up.
+function slf:combat/canon_evolve_on_levelup

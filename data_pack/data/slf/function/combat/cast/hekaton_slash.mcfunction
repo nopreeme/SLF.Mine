@@ -3,20 +3,15 @@ execute unless entity @s[tag=slf.skill.hekaton_slash] run return run tellraw @s 
 execute if entity @s[gamemode=!creative] unless score @s slf.stm matches 16.. run return run function slf:ui/notice/winded
 execute if entity @s[gamemode=!creative] run scoreboard players remove @s slf.stm 16
 execute if entity @s[gamemode=!creative] run scoreboard players set @s slf.stm_w 25
-function slf:combat/mastery/hekaton_slash
+function slf:combat/canon_mastery/hekaton_slash
 scoreboard players set #cd slf.tmp 240
-scoreboard players operation #lv slf.tmp = @s slf.slv.3
-execute unless score #lv slf.tmp matches 1.. run scoreboard players set #lv slf.tmp 1
-scoreboard players remove #lv slf.tmp 1
-scoreboard players set #sec slf.tmp 20
-scoreboard players operation #lv slf.tmp *= #sec slf.tmp
-scoreboard players operation #cd slf.tmp -= #lv slf.tmp
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.cd.3 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
 swing @s mainhand
 playsound minecraft:entity.player.attack.sweep player @a ~ ~ ~ 1.0 1.25
 function slf:ui/notice/cast_hekaton_slash
+execute at @s rotated ~ 0 run function slf:vfx/hekaton_flurry
 execute if score @s slf.chain_last matches 8 if score @s slf.chain_win matches 1.. run tellraw @s ["",{"text":"[Skill Combo!] ","color":"gold","bold":true},{"text":"Vorpal Retaliation! (+5 per flurry hit)","color":"yellow"}]
 execute if score @s slf.chain_last matches 8 if score @s slf.chain_win matches 1.. run scoreboard players set @s slf.dual_combo 5
 function slf:combat/cast/hekaton_slash_pulse

@@ -11,6 +11,8 @@ execute if score @s slf.pose matches 2 if score @s slf.frame matches 82.. run sc
 execute unless score @s slf.pose = #do slf.pose run scoreboard players set @s slf.frame 0
 scoreboard players operation @s slf.pose = #do slf.pose
 execute if score @s slf.pose matches 2 if score @s slf.frame matches 0 at @s run playsound minecraft:block.beacon.activate hostile @a[distance=..48] ~ ~ ~ 1.5 0.5
+execute if score @s slf.pose matches 2 if score @s slf.frame matches 0 at @s rotated ~ 0 run function slf:vfx/ctarnidd_charge
+execute if score @s slf.pose matches 2 if score @s slf.frame matches 34 at @s rotated ~ 0 run function slf:vfx/ctarnidd_charge
 execute if score @s slf.pose matches 2 if score @s slf.frame matches 10..66 at @s rotated ~ 0 run particle minecraft:dust{color:[0.62,0.45,1.0],scale:1.6} ^ ^2.6 ^2.2 0.3 0.3 0.3 0 3
 execute if score @s slf.pose matches 2 if score @s slf.frame matches 68 at @s run function slf:mob/boss/ctarnidd/release
 execute if score @s slf.pose matches 0 if score @s slf.frame matches 0 at @s run playsound minecraft:entity.elder_guardian.ambient hostile @a[distance=..48] ~ ~ ~ 1.5 0.6

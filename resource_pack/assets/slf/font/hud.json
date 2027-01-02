@@ -322,7 +322,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_skill_wait.png",
+      "file": "slf:font/hud/pill_notice_cast_ignition.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -331,7 +331,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_vein_pick.png",
+      "file": "slf:font/hud/pill_notice_cast_just_parry.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -340,7 +340,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_vein_iron.png",
+      "file": "slf:font/hud/pill_notice_cast_repel_counter.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -349,7 +349,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_marsh_quake.png",
+      "file": "slf:font/hud/pill_notice_cast_parrying_protect.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -358,7 +358,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_marsh_stuck.png",
+      "file": "slf:font/hud/pill_notice_cast_setsunanomikiri.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -367,7 +367,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_ducked.png",
+      "file": "slf:font/hud/pill_notice_cast_rurusenbu.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -376,7 +376,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_stinger_off.png",
+      "file": "slf:font/hud/pill_notice_cast_spectrum_slash.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -385,7 +385,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_moonlight.png",
+      "file": "slf:font/hud/pill_notice_cast_ichinen_iwagachi.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -394,7 +394,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_needs_holy.png",
+      "file": "slf:font/hud/pill_notice_cast_eiketsu_tensei.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -403,7 +403,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_cursed.png",
+      "file": "slf:font/hud/pill_notice_cast_shining_sting.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -412,7 +412,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_blessed.png",
+      "file": "slf:font/hud/pill_notice_cast_tap_step.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -421,7 +421,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_holy_over.png",
+      "file": "slf:font/hud/pill_notice_cast_slide_move.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -430,7 +430,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_bones.png",
+      "file": "slf:font/hud/pill_notice_cast_skate_foot.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -439,7 +439,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_horn_stuck.png",
+      "file": "slf:font/hud/pill_notice_cast_drift_step.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -448,7 +448,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_war_cry.png",
+      "file": "slf:font/hud/pill_notice_cast_formula_drift.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -457,7 +457,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_notice_camp_beaten.png",
+      "file": "slf:font/hud/pill_notice_cast_limit_over_accel.png",
       "height": 13,
       "ascent": 10,
       "chars": [
@@ -466,11 +466,326 @@
     },
     {
       "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cast_limit_break_race.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue136"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cast_rush_slash.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue137"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cast_mugen_renzan.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue138"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cast_juoumujin.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue139"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cast_best_step.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue13a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cast_moon_jumper.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue13b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cast_flit_float.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue13c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cast_hermes_boots.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue13d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cast_dione_assistance.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue13e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cast_guardian_heart.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue13f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cast_spirit_of_guardian.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue140"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cast_moment_sight.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue141"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cast_quantum_gaze.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue142"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cast_chronotachysia.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue143"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cast_airgetlam.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue144"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cast_climax_boost.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue145"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cast_hate_trample.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue146"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cast_sengokuburai.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue147"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cast_knock_actor.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue148"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_skill_wait.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue149"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_vein_pick.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue14a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_vein_iron.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue14b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_marsh_quake.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue14c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_marsh_stuck.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue14d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_ducked.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue14e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_stinger_off.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue14f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_moonlight.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue150"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_needs_holy.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue151"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_cursed.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue152"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_blessed.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue153"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_holy_over.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue154"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_bones.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue155"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_horn_stuck.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue156"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_war_cry.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue157"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "slf:font/hud/pill_notice_camp_beaten.png",
+      "height": 13,
+      "ascent": 10,
+      "chars": [
+        "\ue158"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "slf:font/hud/icon_points.png",
       "height": 9,
       "ascent": 8,
       "chars": [
-        "\ue141"
+        "\ue1f1"
       ]
     },
     {
@@ -479,7 +794,7 @@
       "height": 9,
       "ascent": 8,
       "chars": [
-        "\ue142"
+        "\ue1f2"
       ]
     },
     {
@@ -488,7 +803,7 @@
       "height": 9,
       "ascent": 8,
       "chars": [
-        "\ue143"
+        "\ue1f3"
       ]
     },
     {
@@ -497,7 +812,7 @@
       "height": 9,
       "ascent": 8,
       "chars": [
-        "\ue144"
+        "\ue1f4"
       ]
     },
     {

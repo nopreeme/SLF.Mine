@@ -51,3 +51,6 @@ execute as @a if score @s slf.focus_stat matches 4 if score @s slf.focus matches
 
 # Step 6: threshold check — dispatch to learn if sp reached goal
 execute as @a if score @s slf.focus matches 1.. if score @s slf.sp >= @s slf.threshold run function slf:skills/learn_focused
+
+# Step 7: a Skill Scroll of the right kind gives half as much again (tools/gen_skill_scrolls.py)
+execute as @a if score @s slf.focus matches 1.. run function slf:scrolls/focus_boost

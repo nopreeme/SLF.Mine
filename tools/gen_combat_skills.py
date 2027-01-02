@@ -23,7 +23,7 @@ Controls (no OP required):
   - /trigger slf.skill set 1..10     Cast skill directly (and bind to Slot 1 if empty)
   - /trigger slf.skill set 20        Open clickable Skill Loadout & Active Skills menu
   - /trigger slf.skill set 21..24    Cast equipped Loadout Slot 1..4
-  - /trigger slf.skill set 101..110  Equip skill 1..10 into Loadout Slot 1 (201..210 -> Slot 2, 301..310 -> Slot 3, 401..410 -> Slot 4)
+  - /trigger slf.skill set 101..494  Equip skill into Slot 1 (slot * 100 + skill: 1..12, and 60..94 from gen_canon_lines.py; 20..24 are taken by the menu and the slots)
   - Click combos with a weapon in the hand (R-L-R, R-R-R, R-L-L, R-R-L): slots 1 to 4
 """
 from __future__ import annotations
@@ -34,6 +34,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gen_canon_lines as canon  # noqa: E402
 import gen_menu as menu  # noqa: E402
 from ui import window_art  # noqa: E402
 
@@ -55,7 +56,11 @@ SKILLS = [
     (10, "skywalker",    "Skywalker",     "slf.skill.skywalker",       "Hybrid", "stm", 15, 14, "#B5F2FF", "AGI · STM", "A second jump in the air"),
     (11, "vorpal_blitz", "Vorpal Blitz",  "slf.was_mercenary",         "Class",  "stm", 18, 14, "#FF66AA", "AGI · DEX", "Lunge and cut twice"),
     (12, "aegis_bastion","Aegis Bastion", "slf.was_knight",            "Class",  "stm", 18, 22, "#78B8FF", "VIT · STR", "5 seconds of guard, and a shock wave"),
+    *canon.combat_rows(),       # 60 and up: their blows are written by gen_canon_lines.py
 ]
+EVOLVING = {k for k, s in canon.CANON_SKILLS.items() if s.kind == "evolve"}     # these change into another skill at a level-up and have no levels
+
+EVOLVING_IN_ORDER = [k for k, s in canon.CANON_SKILLS.items() if s.evolves_to]
 
 OPEN = "#slf:passable"
 PLANTS = ("short_grass", "tall_grass", "fern", "large_fern", "bush", "leaf_litter", "dead_bush", "vine", "snow")
@@ -63,7 +68,7 @@ GROUND = ("grass_block", "podzol", "mud", "sand", "dirt_path", "farmland")
 # What is clicked for each slot, as in Wynncraft. Written down as 1 for a right click and 2 for a left one
 COMBOS = {1: ("R-L-R", 121), 2: ("R-R-R", 111), 3: ("R-L-L", 122), 4: ("R-R-L", 112)}
 COMBO_TIME = 20     # ticks for the next click
-PAUSE = 8            # ticks between any two skills: long enough for the second and third blow of the one before
+PAUSE = canon.PAUSE  # 8 ticks between any two skills: long enough for the second and third blow of the one before
 MASTERY_THRESHOLDS = [(2, 3), (3, 8), (4, 16), (5, 28)]
 ROMAN = {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V"}
 
@@ -102,6 +107,9 @@ def cost_guard(cost_type: str, cost: int) -> list[str]:
 
 
 def cd_and_mastery(sid: int, key: str, base_cd_sec: int) -> list[str]:
+    if key in EVOLVING:
+        return [f"function slf:combat/canon_mastery/{key}", f"scoreboard players set #cd slf.tmp {base_cd_sec * 20}", "function slf:combat/apply_tec_cd",
+                f"scoreboard players operation @s slf.cd.{sid} = #cd slf.tmp", f"scoreboard players set @s slf.skill_cd {PAUSE}"]
     return [
         f"function slf:combat/mastery/{key}",
         f"scoreboard players set #cd slf.tmp {base_cd_sec * 20}",
@@ -206,17 +214,17 @@ def window() -> None:
     for slot in range(1, 5):
         out += [f'execute if score @s slf.slot{slot} matches {s[0]} run data modify storage slf:menu a.s{slot} set value "{s[2]}"' for s in SKILLS]
     for sid, key, name, tag, _kind, cost_type, cost, base_cd, color, scaling, summary in SKILLS:
-        out.append(f'{know[tag]}.lv set value "I"')
-        out += [f"execute if score @s slf.slv.{sid} matches {lv} run data modify storage slf:menu a.lv set value \"{ROMAN[lv]}\"" for lv in range(2, 6)]
+        levels = key not in EVOLVING
+        out.append(f'{know[tag]}.lv set value "{"I" if levels else ""}"')
+        if levels: out += [f"execute if score @s slf.slv.{sid} matches {lv} run data modify storage slf:menu a.lv set value \"{ROMAN[lv]}\"" for lv in range(2, 6)]
         out.append(f"execute if entity @s[tag={tag}] run function slf:combat/menu_button/{key} with storage slf:menu a")
-        tip = ["", {"text": f"{name}  Level $(lv)\n", "color": color}, {"text": f"{summary}\n\n", "color": "#C8D4E0"},
-               {"text": f"Costs {cost} {'mana' if cost_type == 'mp' else 'stamina'}, recharges in {base_cd} s\nBetter with {scaling.replace(' · ', ' and ')}\n", "color": "#7F93A8"}, {"text": "Click to use it", "color": "gray"}]
-        fn(f"menu_button/{key}", "# Macro: its button, with the level.", "$data modify storage slf:menu a.actions append value " + menu.snbt({"label": {"text": f"{name} $(lv)", "color": color}, "tooltip": tip, "width": 120, "action": act(sid)}))
+        tip = ["", {"text": f"{name}  Level $(lv)\n" if levels else f"{name}\n", "color": color}, {"text": f"{summary}\n\n", "color": "#C8D4E0"},
+               {"text": f"Costs {cost} {'mana' if cost_type == 'mp' else 'stamina'}, recharges in {base_cd:g} s\nBetter with {scaling.replace(' · ', ' and ')}\n", "color": "#7F93A8"}, {"text": "Click to use it", "color": "gray"}]
+        fn(f"menu_button/{key}", "# Macro: its button, with the level.", "$data modify storage slf:menu a.actions append value " + menu.snbt({"label": {"text": f"{name} $(lv)" if levels else f"{name}$(lv)", "color": color}, "tooltip": tip, "width": 120, "action": act(sid)}))
         for slot in range(1, 5):
             out.append(f"{know[tag]}.actions append value " + menu.snbt({"label": {"text": str(slot)}, "tooltip": {"text": f"Put {name} into slot {slot}: {COMBOS[slot][0]}"}, "width": 24, "action": act(slot * 100 + sid)}))
     none = '{text:"You have no combat skills yet. Learn them in the Skills window, or by evolving your class.",color:"gray"}'
     out += [f"execute unless data storage slf:menu a.actions[0] run data modify storage slf:menu a.lines append value {none}",
-            "execute if score @s slf.slv.1 matches 5.. run data modify storage slf:menu a.actions append value " + menu.snbt({"label": {"text": "Evolve Power Slash", "color": "#FFB84D"}, "tooltip": {"text": "Choose what Power Slash becomes"}, "width": 120, "action": act(50)}),
             "data modify storage slf:menu a.actions append value " + menu.snbt({"label": {"text": "Back", "color": "gray"}, "tooltip": {"text": "The status window"}, "width": 98, "action": {"type": "minecraft:run_command", "command": "trigger slf.menu set 1"}}),
             "function slf:combat/menu_show with storage slf:menu a"]
     fn("menu", *out)
@@ -226,15 +234,10 @@ def window() -> None:
          "body": [window_art.message(), menu._msg(body), {"type": "minecraft:plain_message", "width": menu.WIDTH, "contents": "$(lines)"}],
          "actions": "$(actions)", "columns": 5, "exit_action": {"label": {"text": "Close"}, "width": 98}, "can_close_with_escape": True, "pause": False, "after_action": "none"}
     fn("menu_show", "# Macro: shows it.", "$dialog show @s " + menu.snbt(d).replace('"$(actions)"', "$(actions)").replace('"$(lines)"', "$(lines)"))
-    ways = [(51, "Heavy Slash", "#FF7733", "40% stronger"), (52, "Swift Slash", "#55EEFF", "Recharges 35% sooner"), (53, "Fatal Slash", "#FF4466", "25% stronger, and more with luck")]
-    e = {"type": "minecraft:multi_action", "title": {"text": "Evolve Power Slash", "color": menu.TITLE}, "external_title": {"text": "Evolve Power Slash"},
-         "body": [window_art.message(), menu._msg(["", *({"text": f"{n}: {what}\n", "color": c} for _i, n, c, what in ways), {"text": "You can come back and choose another.", "color": "gray"}])],
-         "actions": [{"label": {"text": n, "color": c}, "tooltip": {"text": what}, "width": 98, "action": act(i)} for i, n, c, what in ways],
-         "columns": 3, "exit_action": {"label": {"text": "Close"}, "width": 98}, "can_close_with_escape": True, "pause": False, "after_action": "none"}
-    fn("evolve_menu", "execute unless score @s slf.slv.1 matches 5.. run return 0", "dialog show @s " + menu.snbt(e))
-    kept = ["slf.skill_cd", "slf.slot1", "slf.slot2", "slf.slot3", "slf.slot4", "slf.cast_follow", "slf.cast_follow2", "slf.counter_win", "slf.brace", "slf.evo.ps", "slf.chain_last", "slf.chain_win"]
+    kept = ["slf.skill_cd", "slf.slot1", "slf.slot2", "slf.slot3", "slf.slot4", "slf.cast_follow", "slf.cast_follow2", "slf.counter_win", "slf.brace", "slf.chain_last", "slf.chain_win"]
     kept += [f"slf.{o}.{s[0]}" for s in SKILLS for o in ("slv", "sxp", "cd", "auto")] + [f"slf.{o}" for o in ("cb", "cb_t", "cb_r", "cb_l")] + [f"slf.dual_{o}" for o in ("cd", "combo", "win", "last")] + ["slf.focus_was"] + [f"slf.psp.{i}" for i in range(1, 5)]
-    fn("forget", "# admin/reset_player: levels, slots and cooldowns of the combat skills, and what was learned on the side.", *(f"scoreboard players reset @s {o}" for o in kept))
+    fn("forget", "# admin/reset_player: levels, slots and cooldowns of the combat skills, and what was learned on the side.", *(f"scoreboard players reset @s {o}" for o in kept),
+       *(f"tag @s remove slf.ready.{k}" for k in EVOLVING_IN_ORDER), *(f"tag @s remove slf.scroll.{s['id']}" for s in json.loads((ROOT / "tools/skill_scrolls.json").read_text(encoding="utf-8"))))
 
 
 def generate() -> None:
@@ -291,7 +294,6 @@ def generate() -> None:
         "scoreboard objectives add slf.cast_follow2 dummy",
         "scoreboard objectives add slf.counter_win dummy",
         "scoreboard objectives add slf.brace dummy",
-        "scoreboard objectives add slf.evo.ps dummy",
         "scoreboard objectives add slf.chain_last dummy",
         "scoreboard objectives add slf.chain_win dummy",
     ]
@@ -347,6 +349,7 @@ def generate() -> None:
 
     # Mastery progression per skill (Lv I -> V through actual use)
     for sid, key, name, *_ in SKILLS:
+        if key in EVOLVING: continue
         mlines = [
             f"execute unless score @s slf.slv.{sid} matches 1.. run scoreboard players set @s slf.slv.{sid} 1",
             f"scoreboard players add @s slf.sxp.{sid} 1",
@@ -368,10 +371,8 @@ def generate() -> None:
         "scoreboard players operation #act slf.tmp = @s slf.skill",
         "scoreboard players reset @s slf.skill",
         "execute if score #act slf.tmp matches 20 run return run function slf:combat/menu",
-        "execute if score #act slf.tmp matches 50 run return run function slf:combat/evolve_menu",
-        "execute if score #act slf.tmp matches ..53 run dialog clear @s",
-        "execute if score #act slf.tmp matches 51..53 run return run function slf:combat/evolve_ps",
-        "execute if score #act slf.tmp matches 101..412 run return run function slf:combat/equip",
+        "execute if score #act slf.tmp matches ..99 run dialog clear @s",
+        "execute if score #act slf.tmp matches 101..499 run return run function slf:combat/equip",
         "execute if score #act slf.tmp matches 21 run scoreboard players operation #act slf.tmp = @s slf.slot1",
         "execute if score #act slf.tmp matches 22 run scoreboard players operation #act slf.tmp = @s slf.slot2",
         "execute if score #act slf.tmp matches 23 run scoreboard players operation #act slf.tmp = @s slf.slot3",
@@ -403,17 +404,6 @@ def generate() -> None:
     fn("equip", *eq)
 
     window()
-    fn(
-        "evolve_ps",
-        'execute unless score @s slf.slv.1 matches 5.. run return run tellraw @s {"text":"[SLF] Power Slash must reach Level V to evolve.","color":"red"}',
-        "execute if score #act slf.tmp matches 51 run scoreboard players set @s slf.evo.ps 1",
-        "execute if score #act slf.tmp matches 52 run scoreboard players set @s slf.evo.ps 2",
-        "execute if score #act slf.tmp matches 53 run scoreboard players set @s slf.evo.ps 3",
-        'execute if score #act slf.tmp matches 51 run tellraw @s ["",{"text":"[Evolution] ","color":"gold","bold":true},{"text":"Power Slash evolved into Heavy Slash! (+40% Power)","color":"#FF7733"}]',
-        'execute if score #act slf.tmp matches 52 run tellraw @s ["",{"text":"[Evolution] ","color":"gold","bold":true},{"text":"Power Slash evolved into Swift Slash! (-35% CD + Offhand follow-up)","color":"#55EEFF"}]',
-        'execute if score #act slf.tmp matches 53 run tellraw @s ["",{"text":"[Evolution] ","color":"gold","bold":true},{"text":"Power Slash evolved into Fatal Slash! (+25% + LUC crit burst)","color":"#FF4466"}]',
-    )
-
     # Damage macro
     fn("deal_dmg", *deal("slf.cast_me"))
 
@@ -456,6 +446,7 @@ def generate() -> None:
         "playsound minecraft:entity.player.attack.sweep player @a ~ ~ ~ 1.0 0.75",
         "playsound minecraft:entity.player.attack.strong player @a ~ ~ ~ 1.0 0.85",
         "function slf:ui/notice/cast_power_slash",
+        "execute at @s rotated ~ 0 run function slf:vfx/power_slash_cleave",
         "scoreboard players set #dmg slf.tmp 9",
         "scoreboard players operation #s slf.tmp = @s slf.stat.str",
         "scoreboard players set #div slf.tmp 4",
@@ -463,9 +454,6 @@ def generate() -> None:
         "execute if score #s slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #s slf.tmp",
         "scoreboard players operation #slv slf.tmp = @s slf.slv.1",
         "function slf:combat/scale_by_level",
-        "execute if score @s slf.evo.ps matches 1 run function slf:combat/cast/ps_heavy",
-        "execute if score @s slf.evo.ps matches 2 run function slf:combat/cast/ps_swift",
-        "execute if score @s slf.evo.ps matches 3 run function slf:combat/cast/ps_fatal",
         "scoreboard players set @s slf.chain_last 1",
         "scoreboard players set @s slf.chain_win 80",
         "execute store result storage slf:combat hit.dmg int 1 run scoreboard players get #dmg slf.tmp",
@@ -486,6 +474,7 @@ def generate() -> None:
         "swing @s mainhand",
         "playsound minecraft:entity.player.attack.sweep player @a ~ ~ ~ 1.0 1.25",
         "function slf:ui/notice/cast_spin_slash",
+        "execute at @s rotated ~ 0 run function slf:vfx/spin_slash_whirl",
         'execute if score @s slf.chain_last matches 1 if score @s slf.chain_win matches 1.. run tellraw @s ["",{"text":"[Skill Combo!] ","color":"gold","bold":true},{"text":"Tempest Cleave! (+4 AoE damage)","color":"aqua"}]',
         "function slf:combat/cast/spin_slash_pulse",
         "scoreboard players set @s slf.cast_follow 4",
@@ -520,6 +509,7 @@ def generate() -> None:
         "swing @s mainhand",
         "playsound minecraft:entity.player.attack.sweep player @a ~ ~ ~ 1.0 1.25",
         "function slf:ui/notice/cast_hekaton_slash",
+        "execute at @s rotated ~ 0 run function slf:vfx/hekaton_flurry",
         'execute if score @s slf.chain_last matches 8 if score @s slf.chain_win matches 1.. run tellraw @s ["",{"text":"[Skill Combo!] ","color":"gold","bold":true},{"text":"Vorpal Retaliation! (+5 per flurry hit)","color":"yellow"}]',
         "execute if score @s slf.chain_last matches 8 if score @s slf.chain_win matches 1.. run scoreboard players set @s slf.dual_combo 5",
         "function slf:combat/cast/hekaton_slash_pulse",
@@ -703,6 +693,7 @@ def generate() -> None:
         *cd_and_mastery(7, "slide_step", 7),
         "playsound minecraft:entity.breeze.slide player @a ~ ~ ~ 0.9 1.35",
         "function slf:ui/notice/cast_slide_step",
+        "execute at @s rotated ~ 0 run function slf:vfx/formula_drift",
         "scoreboard players set @s slf.chain_last 7",
         "scoreboard players set @s slf.chain_win 80",
         "particle minecraft:cloud ~ ~0.3 ~ 0.4 0.1 0.4 0.08 14 force",
@@ -724,6 +715,7 @@ def generate() -> None:
         *cd_and_mastery(8, "flash_counter", 12),
         "playsound minecraft:block.anvil.place player @a ~ ~ ~ 0.5 1.85",
         "function slf:ui/notice/cast_flash_counter",
+        "execute at @s rotated ~ 0 run function slf:vfx/just_parry",
         # Counter window = 12 ticks + TEC/4 ticks
         "scoreboard players set #win slf.tmp 12",
         "scoreboard players operation #t slf.tmp = @s slf.stat.tec",
@@ -770,6 +762,7 @@ def generate() -> None:
         *cd_and_mastery(9, "unbreakable", 30),
         "playsound minecraft:item.armor.equip_netherite player @a ~ ~ ~ 1.0 0.75",
         "function slf:ui/notice/cast_unbreakable",
+        "execute at @s rotated ~ 0 run function slf:vfx/guardian_aegis",
         # Resistance II = 40% damage reduction for 3 seconds; extra absorption at VIT >= 20
         "effect give @s minecraft:resistance 3 1 true",
         "scoreboard players set @s slf.brace 60",
@@ -785,6 +778,7 @@ def generate() -> None:
         *cd_and_mastery(10, "skywalker", 14),
         "playsound minecraft:entity.breeze.jump player @a ~ ~ ~ 0.9 1.4",
         "function slf:ui/notice/cast_skywalker",
+        "execute at @s rotated ~ 0 run function slf:vfx/skywalker_ring",
         "particle minecraft:cloud ~ ~0.1 ~ 0.5 0.1 0.5 0.1 18 force",
         # Midair jump lift + fall-distance reset via brief levitation & slow falling
         "effect give @s minecraft:levitation 1 6 true",
@@ -792,10 +786,7 @@ def generate() -> None:
     )
 
 
-    # --- Power Slash Evolution helpers & MP Resonance ---
-    fn("cast/ps_heavy", "scoreboard players set #m slf.tmp 14", "scoreboard players set #d slf.tmp 10", "scoreboard players operation #dmg slf.tmp *= #m slf.tmp", "scoreboard players operation #dmg slf.tmp /= #d slf.tmp")
-    fn("cast/ps_swift", "swing @s offhand", "scoreboard players set #m slf.tmp 65", "scoreboard players set #d slf.tmp 100", "scoreboard players operation @s slf.cd.1 *= #m slf.tmp", "scoreboard players operation @s slf.cd.1 /= #d slf.tmp")
-    fn("cast/ps_fatal", "scoreboard players set #m slf.tmp 125", "scoreboard players set #d slf.tmp 100", "scoreboard players operation #dmg slf.tmp *= #m slf.tmp", "scoreboard players operation #dmg slf.tmp /= #d slf.tmp", "scoreboard players operation #l slf.tmp = @s slf.stat.lck", "scoreboard players set #div slf.tmp 3", "scoreboard players operation #l slf.tmp /= #div slf.tmp", "execute if score #l slf.tmp matches 1.. run scoreboard players operation #dmg slf.tmp += #l slf.tmp")
+    # --- MP Resonance ---
     fn("cast/mp_resonance", "scoreboard players set #m slf.tmp 12", "scoreboard players set #d slf.tmp 10", "scoreboard players operation #dmg slf.tmp *= #m slf.tmp", "scoreboard players operation #dmg slf.tmp /= #d slf.tmp")
 
     # --- 11. Vorpal Blitz (Mercenary Class-Exclusive | AGI + DEX | 18 STM | 14s->10s) ---
@@ -849,6 +840,9 @@ def generate() -> None:
         "execute as @e[type=!minecraft:player,type=!#slf:not_struck,tag=!slf.cast_me,tag=!slf.npc,distance=..4.0] at @s run function slf:combat/cast/power_slash_hit",
         "tag @s remove slf.cast_me",
     )
+
+
+    canon.generate_all(combat_dir / "cast")       # the skills from 60 up, and what the evolving ones turn into
 
 
 if __name__ == "__main__":

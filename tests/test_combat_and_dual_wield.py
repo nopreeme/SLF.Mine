@@ -53,7 +53,10 @@ class TestDualWieldAndCombatSkills(unittest.TestCase):
             txt = p.read_text(encoding="utf-8")
             self.assertRegex(txt, r"slf\.cd\.\d+ = #cd")          # a cooldown of its own
             self.assertNotIn("Combat Art", txt)
-            self.assertTrue((DP / "slf" / "function" / "combat" / "mastery" / f"{key}.mcfunction").exists())
+            # levels I to V, or (spin_slash and others, as in the series) none and another skill at a level-up
+            own = "canon_mastery" if key in ("spin_slash", "hekaton_slash", "slide_step", "flash_counter", "skywalker") else "mastery"
+            self.assertIn(f"function slf:combat/{own}/{key}\n", txt)
+            self.assertTrue((DP / "slf" / "function" / "combat" / own / f"{key}.mcfunction").exists())
 
         for dmg_fn in ("slf/function/dual/deal_dmg.mcfunction", "slf/function/combat/deal_dmg.mcfunction"):
             txt = (DP / dmg_fn).read_text(encoding="utf-8")

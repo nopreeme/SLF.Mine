@@ -3,19 +3,14 @@ execute unless entity @s[tag=slf.skill.flash_counter] run return run tellraw @s 
 execute if entity @s[gamemode=!creative] unless score @s slf.stm matches 12.. run return run function slf:ui/notice/winded
 execute if entity @s[gamemode=!creative] run scoreboard players remove @s slf.stm 12
 execute if entity @s[gamemode=!creative] run scoreboard players set @s slf.stm_w 25
-function slf:combat/mastery/flash_counter
+function slf:combat/canon_mastery/flash_counter
 scoreboard players set #cd slf.tmp 240
-scoreboard players operation #lv slf.tmp = @s slf.slv.8
-execute unless score #lv slf.tmp matches 1.. run scoreboard players set #lv slf.tmp 1
-scoreboard players remove #lv slf.tmp 1
-scoreboard players set #sec slf.tmp 20
-scoreboard players operation #lv slf.tmp *= #sec slf.tmp
-scoreboard players operation #cd slf.tmp -= #lv slf.tmp
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.cd.8 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
 playsound minecraft:block.anvil.place player @a ~ ~ ~ 0.5 1.85
 function slf:ui/notice/cast_flash_counter
+execute at @s rotated ~ 0 run function slf:vfx/just_parry
 scoreboard players set #win slf.tmp 12
 scoreboard players operation #t slf.tmp = @s slf.stat.tec
 scoreboard players set #div slf.tmp 4

@@ -3,20 +3,15 @@ execute unless entity @s[tag=slf.skill.spin_slash] run return run tellraw @s {"t
 execute if entity @s[gamemode=!creative] unless score @s slf.stm matches 12.. run return run function slf:ui/notice/winded
 execute if entity @s[gamemode=!creative] run scoreboard players remove @s slf.stm 12
 execute if entity @s[gamemode=!creative] run scoreboard players set @s slf.stm_w 25
-function slf:combat/mastery/spin_slash
+function slf:combat/canon_mastery/spin_slash
 scoreboard players set #cd slf.tmp 200
-scoreboard players operation #lv slf.tmp = @s slf.slv.2
-execute unless score #lv slf.tmp matches 1.. run scoreboard players set #lv slf.tmp 1
-scoreboard players remove #lv slf.tmp 1
-scoreboard players set #sec slf.tmp 20
-scoreboard players operation #lv slf.tmp *= #sec slf.tmp
-scoreboard players operation #cd slf.tmp -= #lv slf.tmp
 function slf:combat/apply_tec_cd
 scoreboard players operation @s slf.cd.2 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
 swing @s mainhand
 playsound minecraft:entity.player.attack.sweep player @a ~ ~ ~ 1.0 1.25
 function slf:ui/notice/cast_spin_slash
+execute at @s rotated ~ 0 run function slf:vfx/spin_slash_whirl
 execute if score @s slf.chain_last matches 1 if score @s slf.chain_win matches 1.. run tellraw @s ["",{"text":"[Skill Combo!] ","color":"gold","bold":true},{"text":"Tempest Cleave! (+4 AoE damage)","color":"aqua"}]
 function slf:combat/cast/spin_slash_pulse
 scoreboard players set @s slf.cast_follow 4

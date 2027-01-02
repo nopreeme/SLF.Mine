@@ -16,6 +16,7 @@ scoreboard players operation @s slf.cd.9 = #cd slf.tmp
 scoreboard players set @s slf.skill_cd 8
 playsound minecraft:item.armor.equip_netherite player @a ~ ~ ~ 1.0 0.75
 function slf:ui/notice/cast_unbreakable
+execute at @s rotated ~ 0 run function slf:vfx/guardian_aegis
 effect give @s minecraft:resistance 3 1 true
 scoreboard players set @s slf.brace 60
 execute if score @s slf.stat.vit matches 20.. run effect give @s minecraft:absorption 4 1 true
