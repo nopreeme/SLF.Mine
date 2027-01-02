@@ -13,15 +13,18 @@ Bonuses are permanent while you hold the skill and stack with each other, with s
 | Assassin Pierce | +0.5 attack damage, +0.2 sneaking speed |
 | Asura Kagura | +2 armour, +1 attack damage |
 | Baby Blue Smash | Spirit Fist of three colours: a leaping finisher, one punch that lands far harder from the air |
+| Best Step | Combat skill: a jump in the air and a soft landing |
 | Big Tantrum | Toggled from the menu: you glow and monsters within 48 blocks come for you |
 | Bloodburn Burst | +0.5 attack damage, −50% time spent on fire |
 | Accel | Haste I–II while sprinting |
 | Power Straight | +2 attack damage |
 | Breath of Resistance | +1 heart of max health |
+| Buraitōki | +0.1 attack speed |
 | Burnout | +15% movement speed |
 | Retaliate | +1 luck, +20 max mana |
 | Chant Memorization | +20 max mana |
 | Crash Upper | +0.5 attack knockback |
+| Critical Assist | +1 luck |
 | Dark Overstrike | Spirit Fist of three colours: one enormous blow, then you are worn out |
 | Daybreak | Spirit Fist of three colours: punch an arrow or another shot as it reaches you and it flies back at whoever sent it |
 | Fatal Sting | +2 attack damage |
@@ -30,6 +33,7 @@ Bonuses are permanent while you hold the skill and stack with each other, with s
 | Duelism | +1 armour, +0.5 attack damage |
 | Embrace of the Karmic Demon | +3 armour |
 | Fatal Gain | +1.5 attack damage |
+| Fighting Spirit | +1 heart of max health |
 | Flash Counter | +0.3 attack speed |
 | Formula Drift | Speed II |
 | Fortress Breaker | +25% block breaking speed, +5 mining efficiency |
@@ -43,17 +47,15 @@ Bonuses are permanent while you hold the skill and stack with each other, with s
 | Hate Trample | +10% movement speed, +0.4 step height |
 | Hadan Seikai | +40 max mana |
 | Hekaton Slash | +0.5 attack speed |
-| Spirit of Guardian | Resistance I |
 | Hundred Beat | +0.6 attack speed |
+| Ichinen Iwagachi | Combat skill: precise thrusts with a weapon in each hand |
 | Exist Requiem | +3 attack damage |
 | Ignition | Strength I and Speed I for a minute after taking damage |
-| Jūō Mujin | Strength I |
 | Infight | +0.3 attack speed |
-| Moment Sight | +1 attack reach, +1 block reach |
 | Futō Fukutsu | Resistance II |
+| Jūō Mujin | Strength I |
 | Nuada Airgetlám | +3 armour, +1 attack damage |
 | Knuckle Rush | +1 attack damage |
-| Rush Slash | +1.5 attack damage |
 | Limit Break Race | +20% movement speed, +0.3 attack speed |
 | Shishi-otoshi | +4 safe fall distance (blocks), −25% fall damage |
 | Managarm Pride | Strength I–III, stronger the lower your health |
@@ -62,7 +64,9 @@ Bonuses are permanent while you hold the skill and stack with each other, with s
 | Meditation | +2 mana per second |
 | Megaton Swing | +1 attack damage, +0.5 attack knockback |
 | Meteor Fall | +6 safe fall distance (blocks), +1 attack damage |
+| Moment Sight | +1 attack reach, +1 block reach |
 | One Inch Impact | +1.5 attack knockback |
+| Oppression Kick | +0.5 attack knockback |
 | Overheat | +0.2 attack speed, −50% time spent on fire |
 | Parrying Protect | +2 armour |
 | Phalanx | +2 armour |
@@ -73,10 +77,13 @@ Bonuses are permanent while you hold the skill and stack with each other, with s
 | Ricochet Step | Speed I and Jump Boost I |
 | Reflexus | +10% movement speed, +0.2 attack speed |
 | Gōriki Jūku | +20% knockback resistance |
+| Rurusenbu | Combat skill: quick blows with a weapon in each hand |
+| Rush Slash | +1.5 attack damage |
 | Serial Killer | +2.5 attack damage |
 | Shakudanzan | +0.5 attack reach |
 | Raging Shield | +1 attack knockback |
-| Skatefoot | Speed I |
+| Shōkenda | +0.5 attack damage |
+| Skate Foot | Speed I |
 | Skull Shaker | +0.5 attack knockback |
 | Skywalker | Jump Boost I and Slow Falling |
 | Slash Ignition | Strength II and Speed II for a minute after taking damage |
@@ -84,6 +91,7 @@ Bonuses are permanent while you hold the skill and stack with each other, with s
 | Spectrum Slash | +50% sweep damage |
 | Spin Slash | +0.2 attack speed |
 | Spirit Fist | Call Red or Black onto your fists, or both for Flame Crimson (status window, or sneak twice quickly with empty hands) |
+| Spirit of Guardian | Resistance I |
 | Stealth Assault | +0.3 sneaking speed |
 | Strong Puncher | +2 attack damage |
 | Sword Dance | +10% movement speed |
@@ -91,6 +99,7 @@ Bonuses are permanent while you hold the skill and stack with each other, with s
 | Kenshin Danpa | +3 attack damage |
 | Aranami no Tachi | +25% sweep damage |
 | Tanden Breathing | +2 oxygen, +1 mana per second |
+| Tap Step | Combat skill: slide the way you look, and nothing hurts you for a moment |
 | Tasram Fist | +1.5 attack damage |
 | Teraton Collapsar | Strength I |
 | Full Body Parrying | +30% knockback resistance, +1 heart of max health |

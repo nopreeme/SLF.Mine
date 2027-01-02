@@ -3,7 +3,7 @@ execute unless entity @s[tag=slf.was_sorcerer] run return fail
 tag @s add slf.was_sage
 function slf:ui/fanfare/class/sage
 scoreboard players set @s slf.class 70
-tag @s add slf.skill.instant_vision
+tag @s add slf.skill.moment_sight
 tag @s add slf.skill.hegemony_world
 tag @s add slf.skill.analyze_legacy
 tellraw @s {"text":"You have become a Sage.","color":"light_purple","bold":true}

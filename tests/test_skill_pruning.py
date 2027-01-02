@@ -63,3 +63,44 @@ def test_pruning_wired_into_load_tick_and_cast_files_exist():
     for r in load_recipes():
         p = cast_dir / f"{r['output']}.mcfunction"
         assert p.is_file(), f"Missing playable cast file for pruned skill: {p}"
+
+
+def test_every_ingredient_and_line_can_be_learned():
+    """A recipe or a line nobody can start is no use: each is learned on the Learn page, given by a class, or evolved into."""
+    import re
+    from gen_canon_lines import CANON_SKILLS
+    fn = ROOT / "data_pack/data/slf/function"
+    text = "".join(f.read_text(encoding="utf-8") for d in ("skills/learn", "class/grant") for f in (fn / d).glob("*.mcfunction"))
+    known = set(re.findall(r"add slf\.skill\.(\w+)", text))
+    for _ in CANON_SKILLS:
+        known |= {CANON_SKILLS[k].evolves_to for k in known if k in CANON_SKILLS and CANON_SKILLS[k].evolves_to}
+    for r in load_recipes():
+        assert {r["input_a"], r["input_b"]} <= known, r["id"]
+        known.add(r["output"])
+    assert set(CANON_SKILLS) <= known
+
+
+def test_old_ids_are_gone_and_players_move_over():
+    """One id per skill: nothing gives an old one, and whoever has one gets the new one and loses the old bonus."""
+    from gen_skill_passives import GONE_FOCUS, RENAMED
+    fn = ROOT / "data_pack/data/slf/function"
+    move = (fn / "skills/migrate.mcfunction").read_text(encoding="utf-8")
+    assert "function slf:skills/migrate\n" in (fn / "skills/passives.mcfunction").read_text(encoding="utf-8")
+    for old, new in RENAMED.items():
+        assert move.index(f"tag @a[tag=slf.skill.{old}] add slf.skill.{new}\n") < move.index(f"tag @a[tag=slf.skill.{old}] remove slf.skill.{old}\n")
+        for f in fn.rglob("*.mcfunction"):
+            if f.stem not in ("migrate", "reset_player"):
+                assert f"slf.skill.{old}]" not in (t := f.read_text(encoding="utf-8")) and f"add slf.skill.{old}\n" not in t, (old, f)
+    tick = (fn / "skills/tick.mcfunction").read_text(encoding="utf-8")
+    for n in GONE_FOCUS:
+        assert f"focus_choose matches {n} " not in tick
+
+
+def test_only_beside_a_gardener():
+    from gen_skill_pruning import NEAR
+    from gen_skill_scrolls import PRICE, load_scrolls, render_acquire
+    trig = render_trigger(load_recipes())
+    assert trig.index(f"unless {NEAR} run return run") < trig.index("slf:prune/open")
+    for s in load_scrolls():
+        got = render_acquire(s)
+        assert got.index(f"unless {NEAR} run return run") < got.index(f"remove @s slf.mahni {PRICE}") < got.index(f"tag @s add slf.scroll.{s['id']}")

@@ -11,8 +11,8 @@ execute as @a[tag=!slf.skill.sword_of_rough_waves] run attribute @s minecraft:sw
 execute as @a[tag=slf.skill.spin_slash] run attribute @s minecraft:attack_speed modifier add slf:skill/spin_slash/attack_speed 0.2 add_value
 execute as @a[tag=!slf.skill.spin_slash] run attribute @s minecraft:attack_speed modifier remove slf:skill/spin_slash/attack_speed
 # Rush Slash: +1.5 attack damage
-execute as @a[tag=slf.skill.lash_slash] run attribute @s minecraft:attack_damage modifier add slf:skill/lash_slash/attack_damage 1.5 add_value
-execute as @a[tag=!slf.skill.lash_slash] run attribute @s minecraft:attack_damage modifier remove slf:skill/lash_slash/attack_damage
+execute as @a[tag=slf.skill.rush_slash] run attribute @s minecraft:attack_damage modifier add slf:skill/rush_slash/attack_damage 1.5 add_value
+execute as @a[tag=!slf.skill.rush_slash] run attribute @s minecraft:attack_damage modifier remove slf:skill/rush_slash/attack_damage
 # Shishi-otoshi: +4 safe fall distance (blocks), −25% fall damage
 execute as @a[tag=slf.skill.lion_fall] run attribute @s minecraft:safe_fall_distance modifier add slf:skill/lion_fall/safe_fall_distance 4 add_value
 execute as @a[tag=!slf.skill.lion_fall] run attribute @s minecraft:safe_fall_distance modifier remove slf:skill/lion_fall/safe_fall_distance
@@ -139,15 +139,15 @@ execute as @a[tag=!slf.skill.desperate_sting] run attribute @s minecraft:attack_
 execute as @a[tag=slf.skill.masakuru_byte] run attribute @s minecraft:attack_speed modifier add slf:skill/masakuru_byte/attack_speed 0.3 add_value
 execute as @a[tag=!slf.skill.masakuru_byte] run attribute @s minecraft:attack_speed modifier remove slf:skill/masakuru_byte/attack_speed
 # Hate Trample: +10% movement speed, +0.4 step height
-execute as @a[tag=slf.skill.hate_trumple] run attribute @s minecraft:movement_speed modifier add slf:skill/hate_trumple/movement_speed 0.1 add_multiplied_base
-execute as @a[tag=!slf.skill.hate_trumple] run attribute @s minecraft:movement_speed modifier remove slf:skill/hate_trumple/movement_speed
-execute as @a[tag=slf.skill.hate_trumple] run attribute @s minecraft:step_height modifier add slf:skill/hate_trumple/step_height 0.4 add_value
-execute as @a[tag=!slf.skill.hate_trumple] run attribute @s minecraft:step_height modifier remove slf:skill/hate_trumple/step_height
+execute as @a[tag=slf.skill.hate_trample] run attribute @s minecraft:movement_speed modifier add slf:skill/hate_trample/movement_speed 0.1 add_multiplied_base
+execute as @a[tag=!slf.skill.hate_trample] run attribute @s minecraft:movement_speed modifier remove slf:skill/hate_trample/movement_speed
+execute as @a[tag=slf.skill.hate_trample] run attribute @s minecraft:step_height modifier add slf:skill/hate_trample/step_height 0.4 add_value
+execute as @a[tag=!slf.skill.hate_trample] run attribute @s minecraft:step_height modifier remove slf:skill/hate_trample/step_height
 # Limit Break Race: +20% movement speed, +0.3 attack speed
-execute as @a[tag=slf.skill.limit_break_rees] run attribute @s minecraft:movement_speed modifier add slf:skill/limit_break_rees/movement_speed 0.2 add_multiplied_base
-execute as @a[tag=!slf.skill.limit_break_rees] run attribute @s minecraft:movement_speed modifier remove slf:skill/limit_break_rees/movement_speed
-execute as @a[tag=slf.skill.limit_break_rees] run attribute @s minecraft:attack_speed modifier add slf:skill/limit_break_rees/attack_speed 0.3 add_value
-execute as @a[tag=!slf.skill.limit_break_rees] run attribute @s minecraft:attack_speed modifier remove slf:skill/limit_break_rees/attack_speed
+execute as @a[tag=slf.skill.limit_break_race] run attribute @s minecraft:movement_speed modifier add slf:skill/limit_break_race/movement_speed 0.2 add_multiplied_base
+execute as @a[tag=!slf.skill.limit_break_race] run attribute @s minecraft:movement_speed modifier remove slf:skill/limit_break_race/movement_speed
+execute as @a[tag=slf.skill.limit_break_race] run attribute @s minecraft:attack_speed modifier add slf:skill/limit_break_race/attack_speed 0.3 add_value
+execute as @a[tag=!slf.skill.limit_break_race] run attribute @s minecraft:attack_speed modifier remove slf:skill/limit_break_race/attack_speed
 # Ablaze Advanced Ale: +2 attack damage, −100% time spent on fire
 execute as @a[tag=slf.skill.ablaze_advanced_ale] run attribute @s minecraft:attack_damage modifier add slf:skill/ablaze_advanced_ale/attack_damage 2 add_value
 execute as @a[tag=!slf.skill.ablaze_advanced_ale] run attribute @s minecraft:attack_damage modifier remove slf:skill/ablaze_advanced_ale/attack_damage
@@ -214,10 +214,10 @@ execute as @a[tag=!slf.skill.kings_silver_arm] run attribute @s minecraft:armor 
 execute as @a[tag=slf.skill.kings_silver_arm] run attribute @s minecraft:attack_damage modifier add slf:skill/kings_silver_arm/attack_damage 1 add_value
 execute as @a[tag=!slf.skill.kings_silver_arm] run attribute @s minecraft:attack_damage modifier remove slf:skill/kings_silver_arm/attack_damage
 # Moment Sight: +1 attack reach, +1 block reach
-execute as @a[tag=slf.skill.instant_vision] run attribute @s minecraft:entity_interaction_range modifier add slf:skill/instant_vision/entity_interaction_range 1 add_value
-execute as @a[tag=!slf.skill.instant_vision] run attribute @s minecraft:entity_interaction_range modifier remove slf:skill/instant_vision/entity_interaction_range
-execute as @a[tag=slf.skill.instant_vision] run attribute @s minecraft:block_interaction_range modifier add slf:skill/instant_vision/block_interaction_range 1 add_value
-execute as @a[tag=!slf.skill.instant_vision] run attribute @s minecraft:block_interaction_range modifier remove slf:skill/instant_vision/block_interaction_range
+execute as @a[tag=slf.skill.moment_sight] run attribute @s minecraft:entity_interaction_range modifier add slf:skill/moment_sight/entity_interaction_range 1 add_value
+execute as @a[tag=!slf.skill.moment_sight] run attribute @s minecraft:entity_interaction_range modifier remove slf:skill/moment_sight/entity_interaction_range
+execute as @a[tag=slf.skill.moment_sight] run attribute @s minecraft:block_interaction_range modifier add slf:skill/moment_sight/block_interaction_range 1 add_value
+execute as @a[tag=!slf.skill.moment_sight] run attribute @s minecraft:block_interaction_range modifier remove slf:skill/moment_sight/block_interaction_range
 # Analyze Legacy: +2 luck
 execute as @a[tag=slf.skill.analyze_legacy] run attribute @s minecraft:luck modifier add slf:skill/analyze_legacy/luck 2 add_value
 execute as @a[tag=!slf.skill.analyze_legacy] run attribute @s minecraft:luck modifier remove slf:skill/analyze_legacy/luck
@@ -230,8 +230,8 @@ execute as @a[tag=!slf.skill.blaze_shot] run attribute @s minecraft:burning_time
 execute as @a[tag=slf.skill.flash_counter] run attribute @s minecraft:attack_speed modifier add slf:skill/flash_counter/attack_speed 0.3 add_value
 execute as @a[tag=!slf.skill.flash_counter] run attribute @s minecraft:attack_speed modifier remove slf:skill/flash_counter/attack_speed
 # Parrying Protect: +2 armour
-execute as @a[tag=slf.skill.paring_protect] run attribute @s minecraft:armor modifier add slf:skill/paring_protect/armor 2 add_value
-execute as @a[tag=!slf.skill.paring_protect] run attribute @s minecraft:armor modifier remove slf:skill/paring_protect/armor
+execute as @a[tag=slf.skill.parrying_protect] run attribute @s minecraft:armor modifier add slf:skill/parrying_protect/armor 2 add_value
+execute as @a[tag=!slf.skill.parrying_protect] run attribute @s minecraft:armor modifier remove slf:skill/parrying_protect/armor
 # Full Body Parrying: +30% knockback resistance, +1 heart of max health
 execute as @a[tag=slf.skill.total_body_takeshi] run attribute @s minecraft:knockback_resistance modifier add slf:skill/total_body_takeshi/knockback_resistance 0.3 add_value
 execute as @a[tag=!slf.skill.total_body_takeshi] run attribute @s minecraft:knockback_resistance modifier remove slf:skill/total_body_takeshi/knockback_resistance
@@ -243,6 +243,21 @@ execute as @a[tag=!slf.skill.fatal_gain] run attribute @s minecraft:attack_damag
 # Exist Requiem: +3 attack damage
 execute as @a[tag=slf.skill.iggist_requiem] run attribute @s minecraft:attack_damage modifier add slf:skill/iggist_requiem/attack_damage 3 add_value
 execute as @a[tag=!slf.skill.iggist_requiem] run attribute @s minecraft:attack_damage modifier remove slf:skill/iggist_requiem/attack_damage
+# Shōkenda: +0.5 attack damage
+execute as @a[tag=slf.skill.shokenda] run attribute @s minecraft:attack_damage modifier add slf:skill/shokenda/attack_damage 0.5 add_value
+execute as @a[tag=!slf.skill.shokenda] run attribute @s minecraft:attack_damage modifier remove slf:skill/shokenda/attack_damage
+# Fighting Spirit: +1 heart of max health
+execute as @a[tag=slf.skill.fighting_spirit] run attribute @s minecraft:max_health modifier add slf:skill/fighting_spirit/max_health 2 add_value
+execute as @a[tag=!slf.skill.fighting_spirit] run attribute @s minecraft:max_health modifier remove slf:skill/fighting_spirit/max_health
+# Oppression Kick: +0.5 attack knockback
+execute as @a[tag=slf.skill.oppression_kick] run attribute @s minecraft:attack_knockback modifier add slf:skill/oppression_kick/attack_knockback 0.5 add_value
+execute as @a[tag=!slf.skill.oppression_kick] run attribute @s minecraft:attack_knockback modifier remove slf:skill/oppression_kick/attack_knockback
+# Buraitōki: +0.1 attack speed
+execute as @a[tag=slf.skill.buraitoki] run attribute @s minecraft:attack_speed modifier add slf:skill/buraitoki/attack_speed 0.1 add_value
+execute as @a[tag=!slf.skill.buraitoki] run attribute @s minecraft:attack_speed modifier remove slf:skill/buraitoki/attack_speed
+# Critical Assist: +1 luck
+execute as @a[tag=slf.skill.critical_assist] run attribute @s minecraft:luck modifier add slf:skill/critical_assist/luck 1 add_value
+execute as @a[tag=!slf.skill.critical_assist] run attribute @s minecraft:luck modifier remove slf:skill/critical_assist/luck
 # Reflexus: +10% movement speed, +0.2 attack speed
 execute as @a[tag=slf.skill.reflexus] run attribute @s minecraft:movement_speed modifier add slf:skill/reflexus/movement_speed 0.1 add_multiplied_base
 execute as @a[tag=!slf.skill.reflexus] run attribute @s minecraft:movement_speed modifier remove slf:skill/reflexus/movement_speed

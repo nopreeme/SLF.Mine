@@ -190,8 +190,8 @@ Skills are **earned through play**. Each has a **focus stat** and a **threshold*
 | Focus stat | Driven by | Examples |
 |---|---|---|
 | DMG | Damage dealt | Power Slash, Megaton Swing, Spin Slash |
-| MOVE | Sprint distance | Formula Drift, Skatefoot |
-| EVADE | Jumps | Slide Step, Skywalker |
+| MOVE | Sprint distance | Best Step |
+| EVADE | Jumps | Tap Step, Moment Sight |
 | DEF | Damage taken | Unbreakable, Flash Counter, Ignition |
 
 - **Your class matters:** a skill that fits your class lineage has a much lower threshold
@@ -200,6 +200,8 @@ Skills are **earned through play**. Each has a **focus stat** and a **threshold*
 - **TEC** lowers every threshold by 1% per point, up to 50%
 - **Every skill does something once learned:** a permanent bonus that stacks with stats and gear. The full list is in
   [SKILL_EFFECTS.md](SKILL_EFFECTS.md)
+- **The Skill Gardener** merges two skills into a new one for good (Accel and Fighting Spirit become Climax Boost), and sells Skill Scrolls for 150 Mahni:
+  each makes one kind of focus 50% faster. Both only work beside her. Admins place her with `/function slf:npc/place/gardener`
 - **Big Tantrum** (大癇癪) draws nearby monsters to you — use it with care in a party
 - Skills come from the series. Names follow the anime: the katakana reading when there is one (Retaliate,
   Moment Sight), otherwise the Japanese romanized (Tsujigiri, Hikkyō Un'yō)
@@ -242,7 +244,7 @@ slots 1 to 4, which can go on a key with a macro mod.
   - Rurusenbu → Hekaton Slash → Spectrum Slash
   - Ichinen Iwagachi → Eiketsu Tensei → Shining Sting
   - Tap Step → Slide Step → Slide Move → Skate Foot → Drift Step → Formula Drift → Limit Over Accel → Limit Break Race
-  - Spin Slash → Rush Slash → Mugen Renzan → Juoumujin
+  - Spin Slash → Rush Slash → Mugen Renzan → Jūō Mujin
   - Best Step → Moon Jumper → Skywalker → Flit Float → Hermes Boots → Dione's Assistance
   - Guardian Heart → Spirit of Guardian
   - Moment Sight → Quantum Gaze → Chronotachysia

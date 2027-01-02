@@ -15,5 +15,6 @@ execute if entity @e[tag=slf.talking,tag=slf.npc.lysa] run function slf:npc/lysa
 execute if entity @e[tag=slf.talking,tag=slf.npc.halvor] run function slf:npc/halvor
 execute if entity @e[tag=slf.talking,tag=slf.npc.borric] run function slf:npc/borric
 execute if entity @e[tag=slf.talking,tag=slf.npc.bartender] run function slf:npc/bartender
+execute if entity @e[tag=slf.talking,tag=slf.npc.gardener] run function slf:npc/gardener
 execute if entity @e[tag=slf.talking,tag=slf.npc_folk] run function slf:npc/folk
 tag @e[tag=slf.talking] remove slf.talking

@@ -36,7 +36,7 @@ execute if entity @s[tag=slf.skill.spin_slash,tag=slf.ready.spin_slash] run func
 execute if entity @s[tag=slf.skill.rush_slash,tag=slf.ready.rush_slash] run function slf:combat/evolve_step_rush_slash
 #   -> Rush Slash (ラッシュスラッシュ) => Mugen Renzan (無尽連斬)
 execute if entity @s[tag=slf.skill.mugen_renzan,tag=slf.ready.mugen_renzan] run function slf:combat/evolve_step_mugen_renzan
-#   -> Mugen Renzan (無尽連斬) => Juoumujin (獣鏖無尽)
+#   -> Mugen Renzan (無尽連斬) => Jūō Mujin (獣鏖無尽)
 execute if entity @s[tag=slf.skill.best_step,tag=slf.ready.best_step] run function slf:combat/evolve_step_best_step
 #   -> Best Step (ベストステップ) => Moon Jumper (ムーンジャンパー)
 execute if entity @s[tag=slf.skill.moon_jumper,tag=slf.ready.moon_jumper] run function slf:combat/evolve_step_moon_jumper

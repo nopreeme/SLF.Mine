@@ -5,5 +5,5 @@ function slf:ui/fanfare/class/great_stealth
 scoreboard players set @s slf.class 55
 tag @s add slf.skill.acrobat
 tag @s add slf.skill.rechette_step
-tag @s add slf.skill.hate_trumple
+tag @s add slf.skill.hate_trample
 tellraw @s {"text":"You have become a Great Stealth.","color":"dark_green","bold":true}

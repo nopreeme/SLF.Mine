@@ -19,7 +19,7 @@
   {
     "id": "climax_boost",
     "trigger_idx": 2,
-    "input_a": "accel",
+    "input_a": "bradion",
     "input_a_name": "Accel",
     "input_a_jp": "アクセル",
     "input_b": "fighting_spirit",
@@ -70,7 +70,7 @@
   {
     "id": "knock_actor",
     "trigger_idx": 5,
-    "input_a": "power_straight",
+    "input_a": "break_attack",
     "input_a_name": "Power Straight",
     "input_a_jp": "パワーストレート",
     "input_b": "critical_assist",

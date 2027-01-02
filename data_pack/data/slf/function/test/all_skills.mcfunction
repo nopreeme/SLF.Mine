@@ -7,17 +7,20 @@ tag @s add slf.skill.analyze_legacy
 tag @s add slf.skill.assassin_pierce
 tag @s add slf.skill.asura_kagura
 tag @s add slf.skill.baby_blue_smash
+tag @s add slf.skill.best_step
 tag @s add slf.skill.big_tantrum
 tag @s add slf.skill.blaze_shot
 tag @s add slf.skill.bradion
 tag @s add slf.skill.break_attack
 tag @s add slf.skill.breath_of_anti_harm
+tag @s add slf.skill.buraitoki
 tag @s add slf.skill.burnout
 tag @s add slf.skill.causal_accumulation
 tag @s add slf.skill.chanting_and_memorizing
 tag @s add slf.skill.chronotachysia
 tag @s add slf.skill.climax_boost
 tag @s add slf.skill.crash_upper
+tag @s add slf.skill.critical_assist
 tag @s add slf.skill.dark_overstrike
 tag @s add slf.skill.daybreak
 tag @s add slf.skill.desperate_sting
@@ -29,6 +32,7 @@ tag @s add slf.skill.duelism
 tag @s add slf.skill.eiketsu_tensei
 tag @s add slf.skill.embrace_of_devil
 tag @s add slf.skill.fatal_gain
+tag @s add slf.skill.fighting_spirit
 tag @s add slf.skill.flash_counter
 tag @s add slf.skill.flit_float
 tag @s add slf.skill.formula_drift
@@ -41,26 +45,21 @@ tag @s add slf.skill.gravity_zero
 tag @s add slf.skill.guardian_heart
 tag @s add slf.skill.hand_of_fortune
 tag @s add slf.skill.hate_trample
-tag @s add slf.skill.hate_trumple
 tag @s add slf.skill.hegemony_world
 tag @s add slf.skill.hekaton_slash
 tag @s add slf.skill.hermes_boots
-tag @s add slf.skill.holy_shield
 tag @s add slf.skill.hundred_sounding
+tag @s add slf.skill.ichinen_iwagachi
 tag @s add slf.skill.iggist_requiem
 tag @s add slf.skill.ignition
-tag @s add slf.skill.inexhaustible_beasts
 tag @s add slf.skill.infight
-tag @s add slf.skill.instant_vision
 tag @s add slf.skill.iron_skin
 tag @s add slf.skill.juoumujin
 tag @s add slf.skill.just_parry
 tag @s add slf.skill.kings_silver_arm
 tag @s add slf.skill.knock_actor
 tag @s add slf.skill.knuckle_rush
-tag @s add slf.skill.lash_slash
 tag @s add slf.skill.limit_break_race
-tag @s add slf.skill.limit_break_rees
 tag @s add slf.skill.limit_over_accel
 tag @s add slf.skill.lion_fall
 tag @s add slf.skill.managarm_pride
@@ -69,11 +68,12 @@ tag @s add slf.skill.masakuru_byte
 tag @s add slf.skill.meditation
 tag @s add slf.skill.megaton_swing
 tag @s add slf.skill.meteor_fall
+tag @s add slf.skill.moment_sight
 tag @s add slf.skill.moon_jumper
 tag @s add slf.skill.mugen_renzan
 tag @s add slf.skill.one_inch_impact
+tag @s add slf.skill.oppression_kick
 tag @s add slf.skill.overheat
-tag @s add slf.skill.paring_protect
 tag @s add slf.skill.parrying_protect
 tag @s add slf.skill.phalanx
 tag @s add slf.skill.power_slash
@@ -85,6 +85,7 @@ tag @s add slf.skill.rechette_step
 tag @s add slf.skill.reflexus
 tag @s add slf.skill.repel_counter
 tag @s add slf.skill.rigid_strength
+tag @s add slf.skill.rurusenbu
 tag @s add slf.skill.rush_slash
 tag @s add slf.skill.sengokuburai
 tag @s add slf.skill.serial_killer
@@ -92,8 +93,8 @@ tag @s add slf.skill.setsunanomikiri
 tag @s add slf.skill.shakudanzan
 tag @s add slf.skill.shield_bashing
 tag @s add slf.skill.shining_sting
+tag @s add slf.skill.shokenda
 tag @s add slf.skill.skate_foot
-tag @s add slf.skill.skatefoot
 tag @s add slf.skill.skull_shaker
 tag @s add slf.skill.skywalker
 tag @s add slf.skill.slash_ignition
@@ -110,6 +111,7 @@ tag @s add slf.skill.sword_dance_reincarnation
 tag @s add slf.skill.sword_god_danba
 tag @s add slf.skill.sword_of_rough_waves
 tag @s add slf.skill.tanda_breathing
+tag @s add slf.skill.tap_step
 tag @s add slf.skill.tasram_fist
 tag @s add slf.skill.terraton_corapsa
 tag @s add slf.skill.total_body_takeshi
@@ -117,4 +119,4 @@ tag @s add slf.skill.tsujizanri
 tag @s add slf.skill.unbreakable
 tag @s add slf.skill.wisdoms_divine_eye
 tag @s add slf.skill.zanzui_flying_blade_leg
-tellraw @s ["",{"text":"[SLF Test] ","color":"gold"},{"text":"Learned all 118 skills.","color":"yellow"}]
+tellraw @s ["",{"text":"[SLF Test] ","color":"gold"},{"text":"Learned all 120 skills.","color":"yellow"}]

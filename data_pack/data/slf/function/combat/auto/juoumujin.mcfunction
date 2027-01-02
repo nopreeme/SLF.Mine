@@ -4,7 +4,7 @@ execute if score @s slf.slot1 matches 79 run return 0
 execute if score @s slf.slot2 matches 79 run return 0
 execute if score @s slf.slot3 matches 79 run return 0
 execute if score @s slf.slot4 matches 79 run return 0
-execute unless score @s slf.slot1 matches 1.. run return run function slf:combat/auto/put {slot:1,id:79,name:"Juoumujin",how:"R-L-R"}
-execute unless score @s slf.slot2 matches 1.. run return run function slf:combat/auto/put {slot:2,id:79,name:"Juoumujin",how:"R-R-R"}
-execute unless score @s slf.slot3 matches 1.. run return run function slf:combat/auto/put {slot:3,id:79,name:"Juoumujin",how:"R-L-L"}
-execute unless score @s slf.slot4 matches 1.. run return run function slf:combat/auto/put {slot:4,id:79,name:"Juoumujin",how:"R-R-L"}
+execute unless score @s slf.slot1 matches 1.. run return run function slf:combat/auto/put {slot:1,id:79,name:"Jūō Mujin",how:"R-L-R"}
+execute unless score @s slf.slot2 matches 1.. run return run function slf:combat/auto/put {slot:2,id:79,name:"Jūō Mujin",how:"R-R-R"}
+execute unless score @s slf.slot3 matches 1.. run return run function slf:combat/auto/put {slot:3,id:79,name:"Jūō Mujin",how:"R-L-L"}
+execute unless score @s slf.slot4 matches 1.. run return run function slf:combat/auto/put {slot:4,id:79,name:"Jūō Mujin",how:"R-R-L"}

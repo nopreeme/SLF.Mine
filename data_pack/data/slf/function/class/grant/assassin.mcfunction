@@ -5,5 +5,5 @@ function slf:ui/fanfare/class/assassin
 scoreboard players set @s slf.class 16
 tag @s add slf.skill.desperate_sting
 tag @s add slf.skill.masakuru_byte
-tag @s add slf.skill.hate_trumple
+tag @s add slf.skill.hate_trample
 tellraw @s {"text":"You have become an Assassin.","color":"dark_green","bold":true}

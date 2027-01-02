@@ -20,7 +20,8 @@ A = ROOT / "resource_pack" / "assets" / "slf"; FN = ROOT / "data_pack" / "data" 
 # id: (name over the head, its colour, the looks it is picked from)
 PEOPLE = {"elder": ("Town Elder", "gold", ["elder"]), "guard_captain": ("Guard Captain", "aqua", ["guard_captain"]), "garren": ("Garren", "gold", ["garren"]), "forgemaster": ("Forgemaster", "aqua", ["forgemaster"]),
           "alchemist": ("Local Alchemist", "light_purple", ["alchemist"]), "farmer": ("Distressed Farmer", "yellow", ["farmer"]), "daughter": ("Farmer's Daughter", "light_purple", ["daughter"]), "marrow": ("Innkeeper Marrow", "gold", ["marrow"]),
-          "lysa": ("Lysa", "light_purple", ["lysa"]), "halvor": ("Guard Halvor", "aqua", ["halvor"]), "borric": ("Old Borric", "gray", ["borric"]), "bartender": ("Bartender", "yellow", ["bartender"])}
+          "lysa": ("Lysa", "light_purple", ["lysa"]), "halvor": ("Guard Halvor", "aqua", ["halvor"]), "borric": ("Old Borric", "gray", ["borric"]), "bartender": ("Bartender", "yellow", ["bartender"]),
+          "gardener": ("Skill Gardener", "gold", ["townswoman_2"])}      # merges skills and sells scrolls (gen_skill_pruning.py, gen_skill_scrolls.py)
 NAMES = ("garren", "lysa", "borric", "halvor", "marrow")          # called by name: no "the"
 KEEP = {"daughter": ["# (whose quest she belongs to)", "execute as @e[type=minecraft:villager,tag=slf.npc.daughter] at @s run scoreboard players operation @n[type=minecraft:mannequin,tag=slf.npc.daughter] slf.pid = @s slf.pid"]}
 ATTENTION = ("thirdrema_guard",)                                  # they keep facing the way they were placed (npc/look): 3D shoulders and skirt

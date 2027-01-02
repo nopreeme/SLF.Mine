@@ -4,6 +4,6 @@ tag @s add slf.was_still_joker
 function slf:ui/fanfare/class/still_joker
 scoreboard players set @s slf.class 58
 tag @s add slf.skill.ablaze_advanced_ale
-tag @s add slf.skill.limit_break_rees
+tag @s add slf.skill.limit_break_race
 tag @s add slf.skill.hand_of_fortune
 tellraw @s {"text":"You have become a Still Joker.","color":"dark_green","bold":true}
