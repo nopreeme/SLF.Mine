@@ -16,7 +16,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_level.png",
+      "file": "slf:font/hud/pill_focus.png",
       "height": 13,
       "ascent": 5,
       "chars": [
@@ -25,7 +25,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_exp.png",
+      "file": "slf:font/hud/pill_points.png",
       "height": 13,
       "ascent": 5,
       "chars": [
@@ -34,7 +34,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_focus.png",
+      "file": "slf:font/hud/pill_mahni.png",
       "height": 13,
       "ascent": 5,
       "chars": [
@@ -43,7 +43,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_points.png",
+      "file": "slf:font/hud/pill_standby.png",
       "height": 13,
       "ascent": 5,
       "chars": [
@@ -52,34 +52,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/pill_mahni.png",
-      "height": 13,
-      "ascent": 5,
-      "chars": [
-        "\ue104"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "slf:font/hud/pill_standby.png",
-      "height": 13,
-      "ascent": 5,
-      "chars": [
-        "\ue105"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "slf:font/hud/pill_max.png",
-      "height": 13,
-      "ascent": 5,
-      "chars": [
-        "\ue106"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "slf:font/hud/icon_star.png",
+      "file": "slf:font/hud/icon_focus.png",
       "height": 9,
       "ascent": 3,
       "chars": [
@@ -88,7 +61,7 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/icon_flask.png",
+      "file": "slf:font/hud/icon_points.png",
       "height": 9,
       "ascent": 3,
       "chars": [
@@ -97,29 +70,11 @@
     },
     {
       "type": "bitmap",
-      "file": "slf:font/hud/icon_focus.png",
-      "height": 9,
-      "ascent": 3,
-      "chars": [
-        "\ue142"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "slf:font/hud/icon_points.png",
-      "height": 9,
-      "ascent": 3,
-      "chars": [
-        "\ue143"
-      ]
-    },
-    {
-      "type": "bitmap",
       "file": "slf:font/hud/icon_coin.png",
       "height": 9,
       "ascent": 3,
       "chars": [
-        "\ue144"
+        "\ue142"
       ]
     },
     {

@@ -15,6 +15,12 @@
         ],
         "damage": {
           "type": {
+            "tags": [
+              {
+                "id": "slf:skill",
+                "expected": false
+              }
+            ],
             "direct_entity": {
               "minecraft:entity_type": "minecraft:player"
             }

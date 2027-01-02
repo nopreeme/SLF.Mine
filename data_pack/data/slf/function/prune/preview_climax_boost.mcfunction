@@ -2,7 +2,7 @@
 # Preview: Accel + Fighting Spirit -> Climax Boost (クライマックス・ブースト)
 execute unless entity @s[tag=slf.skill.accel,tag=slf.skill.fighting_spirit] run return run tellraw @s {"text":"[Skill Gardener] You do not own both required skills.","color":"red"}
 execute if entity @s[tag=slf.skill.climax_boost] run return run tellraw @s {"text":"[Skill Gardener] You already know Climax Boost.","color":"yellow"}
-tellraw @s ["",{"text":"[Preview] ","color":"gold","bold":true},{"text":"Accel (アクセル) + Fighting Spirit (ファイティングスピリット) → ","color":"white"},{"text":"Climax Boost (クライマックス・ブースト)","color":"aqua","bold":true}]
+tellraw @s ["",{"text":"[Preview] ","color":"gold","bold":true},{"text":"Accel + Fighting Spirit → ","color":"white"},{"text":"Climax Boost","color":"aqua","bold":true}]
 tellraw @s ["",{"text":"  Effect: ","color":"gray"},{"text":"Usable under 1/3 HP; boosts all stats for 5m based on enemy level.","color":"white"}]
 tellraw @s {"text":"  Warning: Pruning is permanent and consumes both input skills.","color":"red"}
 tellraw @s ["",{"text":"  "},{"text":"[Confirm]","color":"green","bold":true,"click_event":{"action":"run_command","command":"/trigger slf.prune set 22"},"hover_event":{"action":"show_text","value":"Permanently combine these two skills"}},{"text":"  "},{"text":"[Cancel]","color":"gray","click_event":{"action":"run_command","command":"/trigger slf.prune set 99"},"hover_event":{"action":"show_text","value":"Keep both input skills"}}]

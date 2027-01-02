@@ -20,5 +20,5 @@ function slf:combat/scale_by_level
 execute store result storage slf:combat hit.dmg int 1 run scoreboard players get #dmg slf.tmp
 particle minecraft:enchanted_hit ~ ~1 ~ 0.5 0.5 0.5 0.3 24 force
 tag @s add slf.cast_me
-execute as @e[type=!#slf:not_struck,tag=!slf.cast_me,tag=!slf.npc,distance=..4.5,sort=nearest,limit=1] at @s run function slf:combat/cast/flash_counter_retaliate
+execute as @e[type=!minecraft:player,type=!#slf:not_struck,tag=!slf.cast_me,tag=!slf.npc,distance=..4.5,sort=nearest,limit=1] at @s run function slf:combat/cast/flash_counter_retaliate
 tag @s remove slf.cast_me

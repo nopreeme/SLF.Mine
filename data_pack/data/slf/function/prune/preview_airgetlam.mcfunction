@@ -2,7 +2,7 @@
 # Preview: Hand of Fortune + Shōkenda -> Airgetlám (アガートラム)
 execute unless entity @s[tag=slf.skill.hand_of_fortune,tag=slf.skill.shokenda] run return run tellraw @s {"text":"[Skill Gardener] You do not own both required skills.","color":"red"}
 execute if entity @s[tag=slf.skill.airgetlam] run return run tellraw @s {"text":"[Skill Gardener] You already know Airgetlám.","color":"yellow"}
-tellraw @s ["",{"text":"[Preview] ","color":"gold","bold":true},{"text":"Hand of Fortune (ハンド・オブ・フォーチュン) + Shōkenda (衝拳打) → ","color":"white"},{"text":"Airgetlám (アガートラム)","color":"aqua","bold":true}]
+tellraw @s ["",{"text":"[Preview] ","color":"gold","bold":true},{"text":"Hand of Fortune + Shōkenda → ","color":"white"},{"text":"Airgetlám","color":"aqua","bold":true}]
 tellraw @s ["",{"text":"  Effect: ","color":"gray"},{"text":"Fist skill scaling with LUC; crits grant bonus damage.","color":"white"}]
 tellraw @s {"text":"  Warning: Pruning is permanent and consumes both input skills.","color":"red"}
 tellraw @s ["",{"text":"  "},{"text":"[Confirm]","color":"green","bold":true,"click_event":{"action":"run_command","command":"/trigger slf.prune set 21"},"hover_event":{"action":"show_text","value":"Permanently combine these two skills"}},{"text":"  "},{"text":"[Cancel]","color":"gray","click_event":{"action":"run_command","command":"/trigger slf.prune set 99"},"hover_event":{"action":"show_text","value":"Keep both input skills"}}]

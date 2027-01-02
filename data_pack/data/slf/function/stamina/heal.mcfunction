@@ -1,4 +1,4 @@
-# As a player six seconds after their last hit (slf.calm, kept by stats/shield): health comes back slowly, from nothing to whole in just under a minute at any level.
+# As a player six seconds after their last hit (slf.calm, kept by stats/calm): health comes back slowly, from nothing to whole in just under a minute at any level.
 # Not while something heals them faster already. An inn does it in ten seconds (town/inn), food and potions at once.
 execute if predicate slf:regenerating run return 0
 execute store result score #hp slf.tmp run data get entity @s Health

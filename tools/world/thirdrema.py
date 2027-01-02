@@ -28,7 +28,7 @@ WEST = (373.3, 42); UPPER = (212, 75); STAIR = (253, 161)      # where the way t
 PASS = 30                                                      # the level from which the guards let someone into the Upper Tier
 
 SANDY = (("slf:city_wall_bricks", 1),); PALE = (("slf:pale_paving", 80), ("calcite", 8), ("polished_diorite", 12)); WHITE = (("slf:white_town_bricks", 86), ("quartz_bricks", 14))
-MAIN = (("slf:pale_paving", 1),); SETTS = (("slf:street_bricks", 1),); KERB = "smooth_stone_slab[type=bottom]"
+MAIN = (("slf:pale_paving", 1),); SETTS, ACROSS = (("end_stone_bricks", 1),), (("purpur_block", 1),); KERB = "smooth_stone_slab[type=bottom]"
 LOWER = ("t_cream", "t_red", "t_grey", "t_red", "t_sage", "t_rose", "t_ochre", "t_ochre", "t_sage", "t_maroon", "t_blue"); UPPER_LOOKS = ("t_white", "t_white", "t_teal", "t_teal", "t_gold", "t_whiteblue", "t_cream", "t_silver", "t_blush")
 
 PLAN = json.loads((Path(__file__).resolve().parent / "thirdrema.json").read_text(encoding="utf-8"))
@@ -245,7 +245,8 @@ def ground(p):
         s = (y <= top) & (y >= low[k, i] - 1)
         if s.any(): X, Z = x[s], z[s]; v = noise(X + 0.8 * y, Z + 0.8 * y, 44, 306, 2) * 1.6 + side[s] * 0.7; c.a[y - c.LOW, k[s], i[s]] = np.where((y > top[s] - hang[s]) & (h[k, i] - low[k, i] < 9)[s], np.where(y == top[s], grass, moss), np.where(v > 0, tan, grey))
     p.free &= ~((p.F["cliff"] > 0) & (h - low > 3)); s = _part(p); u, v = local(p.gx[s], p.gz[s]); d = depth(u, v); tier = look_up("tier", u, v); P = _packed(); i, k = u - U0, v - V0; way = (d > 0) & (~look_up("lot", u, v) | P.alley[k, i]) & ~look_up("lawn", u, v)
-    p.paint(s, way & (tier == 1) | (np.abs(v) < 5) & (u > -16) & (u <= 0), SETTS, 304, 3); p.paint(s, way & (tier == 2), MAIN, 305, 3); p.paint(s, way & (tier == 3), MAIN, 305, 3); p.paint(s, (d <= 0) & (np.abs(u - NORTH_ROAD[0]) < 3.4) & (v < -112) & (v > NORTH_ROAD[1] - 2), (("coarse_dirt", 24), ("dirt_path", 62), ("rooted_dirt", 14)), 306, 3)
+    p.paint(s, way & (tier == 1) | (np.abs(v) < 5) & (u > -16) & (u <= 0), SETTS, 304, 3); p.paint(s, (way & (tier == 1) | (np.abs(v) < 5) & (u > -16) & (u <= 0)) & (u < 62) & (line_distance(u, v, MAIN_LINE) < 13), ACROSS, 304, 3);          # the main street runs west, so its bricks are turned to lie across it
+    p.paint(s, way & (tier == 2), MAIN, 305, 3); p.paint(s, way & (tier == 3), MAIN, 305, 3); p.paint(s, (d <= 0) & (np.abs(u - NORTH_ROAD[0]) < 3.4) & (v < -112) & (v > NORTH_ROAD[1] - 2), (("coarse_dirt", 24), ("dirt_path", 62), ("rooted_dirt", 14)), 306, 3)
 
 
 def keep(p): u, v = local(p.gx, p.gz); p.free &= depth(u, v) < -7; p.free &= ~((np.abs(v) < 22) & (u > -34) & (u < 1)) & ~((np.abs(u - NORTH_ROAD[0]) < 9) & (v < -100) & (v > NORTH_ROAD[1] - 6))

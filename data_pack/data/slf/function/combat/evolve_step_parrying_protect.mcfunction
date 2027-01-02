@@ -3,6 +3,12 @@
 tag @s remove slf.skill.parrying_protect
 tag @s remove slf.ready.parrying_protect
 tag @s add slf.skill.setsunanomikiri
+# It stays in its slot
+execute if score @s slf.slot1 matches 63 run scoreboard players set @s slf.slot1 64
+execute if score @s slf.slot2 matches 63 run scoreboard players set @s slf.slot2 64
+execute if score @s slf.slot3 matches 63 run scoreboard players set @s slf.slot3 64
+execute if score @s slf.slot4 matches 63 run scoreboard players set @s slf.slot4 64
+scoreboard players reset @s slf.sxp.63
 playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.9 1.15
 particle minecraft:totem_of_undying ~ ~1 ~ 0.6 0.6 0.6 0.2 24 force
-tellraw @s ["",{"text":"[Skill Evolution!] ","color":"gold","bold":true},{"text":"Parrying Protect","color":"gray"},{"text":" → ","color":"white"},{"text":"Setsunanomikiri (セツナノミキリ)","color":"aqua","bold":true}]
+tellraw @s ["",{"text":"[Skill Evolution!] ","color":"gold","bold":true},{"text":"Parrying Protect","color":"gray"},{"text":" → ","color":"white"},{"text":"Setsunanomikiri","color":"aqua","bold":true}]

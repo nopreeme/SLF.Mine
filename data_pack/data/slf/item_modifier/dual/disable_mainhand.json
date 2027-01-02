@@ -2,11 +2,12 @@
   {
     "function": "minecraft:set_components",
     "components": {
-      "!minecraft:consumable": {}
+      "!minecraft:consumable": {},
+      "!minecraft:use_effects": {}
     }
   },
   {
     "function": "minecraft:set_custom_data",
-    "tag": "{slf_dw:0b}"
+    "tag": "{slf_dw:0b,slf_mh:0b}"
   }
 ]

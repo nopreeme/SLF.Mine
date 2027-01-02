@@ -20,26 +20,22 @@
   },
 
   "status_line": {
-    "_about": "The status pills under the compass: the title of a boss bar of each player's own (slf:ui/pills), side by side, 'gap' px apart. down: px from the top of a boss bar's title to the top of the pills (the compass writes the quest's name just above). A default window is 427 px wide, so keep each state narrower than that. Each segment is a pill: an icon, then text and live scores. 'reserve' is the widest text the pill must fit: sized from SLF's real limits (EXP needed tops out at 5000, focus thresholds at 8000, mana stays under 10000). 'states' are checked top to bottom; the first whose condition matches is shown (players without a class or with the status pills hidden get none, but still get the bars and notices).",
+    "_about": "The status pills under the compass: the title of a boss bar of each player's own (slf:ui/pills), side by side, 'gap' px apart. down: px from the top of a boss bar's title to the top of the pills (the compass writes the quest's name just above). A default window is 427 px wide, so keep each state narrower than that. Each segment is a pill: an icon, then text and live scores. 'reserve' is the widest text the pill must fit: sized from SLF's real limits (focus thresholds top out at 8000). 'states' are checked top to bottom; the first whose condition matches is shown (players without a class or with the status pills hidden get none, but still get the bars and notices).",
     "font": "chunky",
     "gap": 3,
     "down": 2,
     "pill": {"pill_shape": "angled", "pill_border": "glow", "pill_fill_mode": "gradient", "pill_fill": "#0C1A30", "pill_outline": "#5ADCFF", "pill_opacity": 82, "decoration": "corner nubs"},
     "segments": {
-      "level": {"icon": "star", "color": "#BEF5FF", "parts": ["Lv ", {"score": "slf.level"}], "reserve": "Lv 150"},
-      "exp": {"icon": "flask", "color": "#A6FF4D", "parts": [{"score": "slf.exp"}, "/", {"score": "slf.exp_next"}], "reserve": "9999/9999"},
       "focus": {"icon": "focus", "color": "#7FE8FF", "parts": [{"score": "slf.sp"}, "/", {"score": "slf.threshold"}], "reserve": "9999/9999"},
       "points": {"icon": "points", "color": "#FFD648", "parts": [{"score": "slf.sp_points"}], "reserve": "9999"},
       "mahni": {"icon": "coin", "color": "#FFAA00", "parts": [{"score": "slf.mahni"}, " M"], "reserve": "999999 M"},
-      "standby": {"icon": "none", "color": "#FF8CF0", "parts": ["STANDBY"], "reserve": "STANDBY"},
-      "max": {"icon": "none", "color": "#FFD648", "parts": ["MAX"], "reserve": "MAX"}
+      "standby": {"icon": "none", "color": "#FF8CF0", "parts": ["STANDBY"], "reserve": "STANDBY"}
     },
     "states": [
       {"when": "unless entity @s[tag=slf.class_chosen,tag=!slf.hud_off]", "show": []},
-      {"when": "if score @s slf.standby matches 1", "show": ["level", "standby", "points"]},
-      {"when": "if score @s slf.level matches 150..", "show": ["level", "max", "points"]},
-      {"when": "if score @s slf.focus matches 1..", "show": ["level", "exp", "focus", "points"]},
-      {"when": "", "show": ["level", "exp", "points", "mahni"]}
+      {"when": "if score @s slf.standby matches 1", "show": ["standby", "points"]},
+      {"when": "if score @s slf.focus matches 1..", "show": ["focus", "points"]},
+      {"when": "", "show": ["points", "mahni"]}
     ]
   },
 
@@ -65,6 +61,23 @@
       "fist_smash": {"_about": "Blue, White and Green", "icon": "none", "color": "#A2E4F2", "parts": ["Baby Blue Smash"], "reserve": "Baby Blue Smash"},
       "fist_mana": {"_about": "A colour called without the mana for it", "icon": "none", "color": "#6FA8FF", "parts": ["Not enough mana"], "reserve": "Not enough mana"},
       "fist_bare": {"_about": "A Monk takes up a weapon", "icon": "none", "color": "#C9C1B6", "parts": ["Monks fight bare-handed"], "reserve": "Monks fight bare-handed"},
+      "combo_r": {"_about": "Clicks of a combo so far", "icon": "none", "color": "#8FE4FF", "parts": ["R - ? - ?"], "reserve": "R - ? - ?"},
+      "combo_rr": {"_about": "Clicks of a combo so far", "icon": "none", "color": "#8FE4FF", "parts": ["R - R - ?"], "reserve": "R - R - ?"},
+      "combo_rl": {"_about": "Clicks of a combo so far", "icon": "none", "color": "#8FE4FF", "parts": ["R - L - ?"], "reserve": "R - L - ?"},
+      "slot_empty": {"_about": "A combo whose slot has no skill", "icon": "none", "color": "#C9C1B6", "parts": ["No skill in this slot"], "reserve": "No skill in this slot"},
+      "cast_power_slash": {"_about": "A combat skill was used", "icon": "sword", "color": "#FFB84D", "parts": ["Power Slash"], "reserve": "Power Slash"},
+      "cast_spin_slash": {"_about": "A combat skill was used", "icon": "sword", "color": "#66E0FF", "parts": ["Spin Slash"], "reserve": "Spin Slash"},
+      "cast_hekaton_slash": {"_about": "A combat skill was used", "icon": "sword", "color": "#FFD859", "parts": ["Hekaton Slash"], "reserve": "Hekaton Slash"},
+      "cast_shakudanzan": {"_about": "A combat skill was used", "icon": "sword", "color": "#9CEBFF", "parts": ["Shakudanzan"], "reserve": "Shakudanzan"},
+      "cast_fatal_sting": {"_about": "A combat skill was used", "icon": "sword", "color": "#FF5577", "parts": ["Fatal Sting"], "reserve": "Fatal Sting"},
+      "cast_dual_impact": {"_about": "A combat skill was used", "icon": "sword", "color": "#FF8A4C", "parts": ["Dual Impact"], "reserve": "Dual Impact"},
+      "cast_slide_step": {"_about": "A combat skill was used", "icon": "sword", "color": "#7CFF9B", "parts": ["Slide Step"], "reserve": "Slide Step"},
+      "cast_flash_counter": {"_about": "A combat skill was used", "icon": "sword", "color": "#E5E8FF", "parts": ["Flash Counter"], "reserve": "Flash Counter"},
+      "cast_unbreakable": {"_about": "A combat skill was used", "icon": "sword", "color": "#A0B8D8", "parts": ["Unbreakable"], "reserve": "Unbreakable"},
+      "cast_skywalker": {"_about": "A combat skill was used", "icon": "sword", "color": "#B5F2FF", "parts": ["Skywalker"], "reserve": "Skywalker"},
+      "cast_vorpal_blitz": {"_about": "A combat skill was used", "icon": "sword", "color": "#FF66AA", "parts": ["Vorpal Blitz"], "reserve": "Vorpal Blitz"},
+      "cast_aegis_bastion": {"_about": "A combat skill was used", "icon": "sword", "color": "#78B8FF", "parts": ["Aegis Bastion"], "reserve": "Aegis Bastion"},
+      "skill_wait": {"_about": "A combat skill used before it has recharged", "icon": "none", "color": "#C9C1B6", "parts": ["Still recharging"], "reserve": "Still recharging"},
       "vein_pick": {"_about": "Ore vein broken without a pickaxe", "icon": "none", "color": "#C9C1B6", "parts": ["You need a pickaxe"], "reserve": "You need a pickaxe"},
       "vein_iron": {"_about": "Ore vein broken with too soft a pickaxe", "icon": "none", "color": "#C9C1B6", "parts": ["You need an iron pickaxe"], "reserve": "You need an iron pickaxe"},
       "marsh_quake": {
@@ -95,22 +108,17 @@
     }
   },
 
-  "bars": {
-    "_about": "HP, STM and MP bars in place of the hearts, hunger and armor icons (the vanilla ones are made invisible). x: from the screen centre (the hearts row starts at -91, the hunger row at +10); y: px below the action bar's text (hearts row 33, armor row 23). STM is stamina (slf:stamina/*): once it is empty you can't sprint until 'again_at' percent are back (the mark on the bar); it is green after a meal. The armor value shows at x_armor, just right of STM, when you wear armor.",
+  "player_hud": {
+    "_about": "The player HUD at the bottom right, from MCGUI Maker's Player HUD tab (its Ocean look, which is the anime's status bar: light blue name, orange HP number, green bars): name, level, HP on an arc with absorption behind it, MP, stamina, armour, and EXP at the bottom left. It replaces the hearts, hunger, armor icons and Minecraft's own experience bar and level. size: percent. HP turns poisoned, withered or frozen, stamina fed or winded (slf:stamina/*).",
     "enabled": true,
-    "width": 81,
-    "x_hp": -91,
-    "x_stm": 10,
-    "y": 33,
-    "y_mp": 23,
-    "x_armor": 94,
-    "font": "slim",
-    "padding": 2,
-    "edge": "#5ADCFF",
-    "label_color": "#E6F4FF",
-    "hp": {"label": "HP", "colors": {"hp": "#FF4678", "poisoned": "#78CD3C", "withered": "#6A5A78", "frozen": "#8CD7FF", "absorbing": "#FFCD46"}},
-    "stm": {"label": "STM", "colors": {"stm": "#FFC83C", "stm_low": "#FF6A3A", "stm_fed": "#9CDC3C"}, "again_at": 25},
-    "mp": {"label": "MP", "colors": {"mp": "#4C9BFF"}}
+    "size": 100,
+    "labels": {"level": "LV", "health": "HP", "mana": "MP", "stamina": "STM", "exp": "EXP"},
+    "colors": {
+      "name": "#3FC1EE", "label": "#6FE0FF", "number": "#F29A33",
+      "health": "#19B36B", "poisoned": "#8FB52B", "withered": "#7A6A8C", "frozen": "#8CD7FF", "absorb": "#FFD23F",
+      "mana": "#19B36B", "stamina": "#19B36B", "winded": "#FF6A3A", "fed": "#9CDC3C", "exp": "#FFC23C",
+      "line": "#F4FBFF", "dark": "#22304A", "track": "#25324A"
+    }
   },
 
   "areas": {

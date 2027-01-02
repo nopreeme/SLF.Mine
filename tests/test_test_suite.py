@@ -7,7 +7,7 @@ Static checks for the in-game test suite (tools/gen_test_commands.py). No Minecr
 
 Run: python -m unittest tests/test_test_suite.py
 """
-import json, os, re, subprocess, sys, tempfile, shutil, unittest
+import json, re, subprocess, sys, tempfile, shutil, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,6 +26,14 @@ def items():
 def function_exists(ref):
     ns, _, path = ref.partition(":")
     return (ROOT / "data_pack" / "data" / ns / "function" / (path + ".mcfunction")).exists()
+
+
+class TestTools(unittest.TestCase):
+    def test_pictures_come_out_like_ours(self):
+        """An older Pillow or NumPy draws some pixels differently: then other tests say "bake again" though nothing is out of date."""
+        import PIL, numpy
+        for lib, least in ((PIL, (11, 3)), (numpy, (2, 0))):
+            self.assertGreaterEqual(tuple(int(n) for n in lib.__version__.split(".")[:2]), least, f"{lib.__name__} is too old: python -m pip install -r tools/requirements.txt")
 
 
 class TestGiveCommands(unittest.TestCase):

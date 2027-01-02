@@ -1,0 +1,18 @@
+[
+  {
+    "function": "minecraft:set_components",
+    "components": {
+      "minecraft:piercing_weapon": {}
+    }
+  },
+  {
+    "function": "minecraft:set_enchantments",
+    "enchantments": {
+      "slf:combo": 1
+    }
+  },
+  {
+    "function": "minecraft:set_custom_data",
+    "tag": "{slf_cb:1b}"
+  }
+]

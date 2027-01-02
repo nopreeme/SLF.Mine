@@ -2,9 +2,57 @@
 execute as @a[scores={slf.skill=1..}] at @s run function slf:combat/dispatch
 scoreboard players enable @a slf.skill
 scoreboard players remove @a[scores={slf.skill_cd=1..}] slf.skill_cd 1
+scoreboard players remove @a[scores={slf.cd.1=1..}] slf.cd.1 1
+scoreboard players remove @a[scores={slf.cd.2=1..}] slf.cd.2 1
+scoreboard players remove @a[scores={slf.cd.3=1..}] slf.cd.3 1
+scoreboard players remove @a[scores={slf.cd.4=1..}] slf.cd.4 1
+scoreboard players remove @a[scores={slf.cd.5=1..}] slf.cd.5 1
+scoreboard players remove @a[scores={slf.cd.6=1..}] slf.cd.6 1
+scoreboard players remove @a[scores={slf.cd.7=1..}] slf.cd.7 1
+scoreboard players remove @a[scores={slf.cd.8=1..}] slf.cd.8 1
+scoreboard players remove @a[scores={slf.cd.9=1..}] slf.cd.9 1
+scoreboard players remove @a[scores={slf.cd.10=1..}] slf.cd.10 1
+scoreboard players remove @a[scores={slf.cd.11=1..}] slf.cd.11 1
+scoreboard players remove @a[scores={slf.cd.12=1..}] slf.cd.12 1
+scoreboard players remove @a[scores={slf.cd.60=1..}] slf.cd.60 1
+scoreboard players remove @a[scores={slf.cd.61=1..}] slf.cd.61 1
+scoreboard players remove @a[scores={slf.cd.62=1..}] slf.cd.62 1
+scoreboard players remove @a[scores={slf.cd.63=1..}] slf.cd.63 1
+scoreboard players remove @a[scores={slf.cd.64=1..}] slf.cd.64 1
+scoreboard players remove @a[scores={slf.cd.65=1..}] slf.cd.65 1
+scoreboard players remove @a[scores={slf.cd.66=1..}] slf.cd.66 1
+scoreboard players remove @a[scores={slf.cd.67=1..}] slf.cd.67 1
+scoreboard players remove @a[scores={slf.cd.68=1..}] slf.cd.68 1
+scoreboard players remove @a[scores={slf.cd.69=1..}] slf.cd.69 1
+scoreboard players remove @a[scores={slf.cd.70=1..}] slf.cd.70 1
+scoreboard players remove @a[scores={slf.cd.71=1..}] slf.cd.71 1
+scoreboard players remove @a[scores={slf.cd.72=1..}] slf.cd.72 1
+scoreboard players remove @a[scores={slf.cd.73=1..}] slf.cd.73 1
+scoreboard players remove @a[scores={slf.cd.74=1..}] slf.cd.74 1
+scoreboard players remove @a[scores={slf.cd.75=1..}] slf.cd.75 1
+scoreboard players remove @a[scores={slf.cd.76=1..}] slf.cd.76 1
+scoreboard players remove @a[scores={slf.cd.77=1..}] slf.cd.77 1
+scoreboard players remove @a[scores={slf.cd.78=1..}] slf.cd.78 1
+scoreboard players remove @a[scores={slf.cd.79=1..}] slf.cd.79 1
+scoreboard players remove @a[scores={slf.cd.80=1..}] slf.cd.80 1
+scoreboard players remove @a[scores={slf.cd.81=1..}] slf.cd.81 1
+scoreboard players remove @a[scores={slf.cd.82=1..}] slf.cd.82 1
+scoreboard players remove @a[scores={slf.cd.83=1..}] slf.cd.83 1
+scoreboard players remove @a[scores={slf.cd.84=1..}] slf.cd.84 1
+scoreboard players remove @a[scores={slf.cd.85=1..}] slf.cd.85 1
+scoreboard players remove @a[scores={slf.cd.86=1..}] slf.cd.86 1
+scoreboard players remove @a[scores={slf.cd.87=1..}] slf.cd.87 1
+scoreboard players remove @a[scores={slf.cd.88=1..}] slf.cd.88 1
+scoreboard players remove @a[scores={slf.cd.89=1..}] slf.cd.89 1
+scoreboard players remove @a[scores={slf.cd.90=1..}] slf.cd.90 1
+scoreboard players remove @a[scores={slf.cd.91=1..}] slf.cd.91 1
+scoreboard players remove @a[scores={slf.cd.92=1..}] slf.cd.92 1
+scoreboard players remove @a[scores={slf.cd.93=1..}] slf.cd.93 1
+scoreboard players remove @a[scores={slf.cd.94=1..}] slf.cd.94 1
 scoreboard players remove @a[scores={slf.counter_win=1..}] slf.counter_win 1
+scoreboard players remove @a[scores={slf.brace=1..}] slf.brace 1
 scoreboard players remove @a[scores={slf.chain_win=1..}] slf.chain_win 1
 scoreboard players set @a[scores={slf.chain_win=0,slf.chain_last=1..}] slf.chain_last 0
 execute as @a[scores={slf.cast_follow=1..}] at @s run function slf:combat/follow_tick
 execute as @a[scores={slf.cast_follow2=1..}] at @s run function slf:combat/follow2_tick
-execute as @a[scores={slf.slot1=1..}] at @s run function slf:combat/sneak_tick
+execute as @a at @s run function slf:combat/hands

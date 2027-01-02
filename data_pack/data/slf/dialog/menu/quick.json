@@ -99,6 +99,20 @@
         "type": "minecraft:run_command",
         "command": "trigger slf.menu set 9"
       }
+    },
+    {
+      "label": {
+        "text": "Combat",
+        "color": "#FFB84D"
+      },
+      "tooltip": {
+        "text": "Skills you use in a fight, and which one you use by sneaking twice"
+      },
+      "width": 90,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger slf.menu set 20"
+      }
     }
   ],
   "columns": 3,

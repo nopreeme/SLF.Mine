@@ -4,5 +4,5 @@ execute if entity @s[tag=slf.scroll.dual_flurry] run return run tellraw @s {"tex
 tag @s add slf.scroll.dual_flurry
 playsound minecraft:item.book.page_turn player @s ~ ~ ~ 1.0 1.1
 particle minecraft:enchant ~ ~1.2 ~ 0.4 0.3 0.4 0.2 14 force
-tellraw @s ["",{"text":"[Skill Scroll] ","color":"gold","bold":true},{"text":"Scroll of Twin Flurry (秘伝書：縷々閃舞) — +50% DMG Focus SP! ","color":"aqua"},{"text":"Land alternating mainhand and offhand strikes while dual wielding.","color":"gray"}]
+tellraw @s ["",{"text":"[Skill Scroll] ","color":"gold","bold":true},{"text":"Scroll of Twin Flurry — +50% DMG Focus SP! ","color":"aqua"},{"text":"Land alternating mainhand and offhand strikes while dual wielding.","color":"gray"}]
 scoreboard players enable @s slf.scrolls

@@ -3,6 +3,12 @@
 tag @s remove slf.skill.best_step
 tag @s remove slf.ready.best_step
 tag @s add slf.skill.moon_jumper
+# It stays in its slot
+execute if score @s slf.slot1 matches 80 run scoreboard players set @s slf.slot1 81
+execute if score @s slf.slot2 matches 80 run scoreboard players set @s slf.slot2 81
+execute if score @s slf.slot3 matches 80 run scoreboard players set @s slf.slot3 81
+execute if score @s slf.slot4 matches 80 run scoreboard players set @s slf.slot4 81
+scoreboard players reset @s slf.sxp.80
 playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.9 1.15
 particle minecraft:totem_of_undying ~ ~1 ~ 0.6 0.6 0.6 0.2 24 force
-tellraw @s ["",{"text":"[Skill Evolution!] ","color":"gold","bold":true},{"text":"Best Step","color":"gray"},{"text":" → ","color":"white"},{"text":"Moon Jumper (ムーンジャンパー)","color":"aqua","bold":true}]
+tellraw @s ["",{"text":"[Skill Evolution!] ","color":"gold","bold":true},{"text":"Best Step","color":"gray"},{"text":" → ","color":"white"},{"text":"Moon Jumper","color":"aqua","bold":true}]

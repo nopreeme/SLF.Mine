@@ -12,7 +12,6 @@
     "slf:focus_plus/load",
     "slf:prune/load",
     "slf:scrolls/load",
-    "slf:combat/canon_load",
     "slf:vfx/load"
   ]
 }

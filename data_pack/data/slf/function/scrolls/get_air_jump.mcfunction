@@ -4,5 +4,5 @@ execute if entity @s[tag=slf.scroll.air_jump] run return run tellraw @s {"text":
 tag @s add slf.scroll.air_jump
 playsound minecraft:item.book.page_turn player @s ~ ~ ~ 1.0 1.1
 particle minecraft:enchant ~ ~1.2 ~ 0.4 0.3 0.4 0.2 14 force
-tellraw @s ["",{"text":"[Skill Scroll] ","color":"gold","bold":true},{"text":"Scroll of Steady Footing (秘伝書：ベストステップ) — +50% MOVE Focus SP! ","color":"aqua"},{"text":"Sprint and leap cleanly across uneven terrain.","color":"gray"}]
+tellraw @s ["",{"text":"[Skill Scroll] ","color":"gold","bold":true},{"text":"Scroll of Steady Footing — +50% MOVE Focus SP! ","color":"aqua"},{"text":"Sprint and leap cleanly across uneven terrain.","color":"gray"}]
 scoreboard players enable @s slf.scrolls

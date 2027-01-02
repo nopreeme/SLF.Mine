@@ -4,9 +4,12 @@ scoreboard players set #hun slf.tmp 100
 scoreboard players operation #slot slf.tmp /= #hun slf.tmp
 scoreboard players operation #sid slf.tmp = #act slf.tmp
 scoreboard players operation #sid slf.tmp %= #hun slf.tmp
+execute if score @s slf.slot1 = #sid slf.tmp run scoreboard players reset @s slf.slot1
+execute if score @s slf.slot2 = #sid slf.tmp run scoreboard players reset @s slf.slot2
+execute if score @s slf.slot3 = #sid slf.tmp run scoreboard players reset @s slf.slot3
+execute if score @s slf.slot4 = #sid slf.tmp run scoreboard players reset @s slf.slot4
 execute if score #slot slf.tmp matches 1 run scoreboard players operation @s slf.slot1 = #sid slf.tmp
 execute if score #slot slf.tmp matches 2 run scoreboard players operation @s slf.slot2 = #sid slf.tmp
 execute if score #slot slf.tmp matches 3 run scoreboard players operation @s slf.slot3 = #sid slf.tmp
 execute if score #slot slf.tmp matches 4 run scoreboard players operation @s slf.slot4 = #sid slf.tmp
-tellraw @s ["",{"text":"[SLF] ","color":"gold"},{"text":"Updated Active Skill Loadout Slot ","color":"gray"},{"score":{"name":"#slot","objective":"slf.tmp"},"color":"yellow"},{"text":".","color":"gray"}]
 function slf:combat/menu

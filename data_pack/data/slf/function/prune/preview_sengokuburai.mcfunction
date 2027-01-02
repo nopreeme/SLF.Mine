@@ -2,7 +2,7 @@
 # Preview: Infight + Buraitōki -> Sengokuburai (戦極武頼)
 execute unless entity @s[tag=slf.skill.infight,tag=slf.skill.buraitoki] run return run tellraw @s {"text":"[Skill Gardener] You do not own both required skills.","color":"red"}
 execute if entity @s[tag=slf.skill.sengokuburai] run return run tellraw @s {"text":"[Skill Gardener] You already know Sengokuburai.","color":"yellow"}
-tellraw @s ["",{"text":"[Preview] ","color":"gold","bold":true},{"text":"Infight (インファイト) + Buraitōki (武頼闘気) → ","color":"white"},{"text":"Sengokuburai (戦極武頼)","color":"aqua","bold":true}]
+tellraw @s ["",{"text":"[Preview] ","color":"gold","bold":true},{"text":"Infight + Buraitōki → ","color":"white"},{"text":"Sengokuburai","color":"aqua","bold":true}]
 tellraw @s ["",{"text":"  Effect: ","color":"gray"},{"text":"Boosts weapon attack scaling and reduces durability loss.","color":"white"}]
 tellraw @s {"text":"  Warning: Pruning is permanent and consumes both input skills.","color":"red"}
 tellraw @s ["",{"text":"  "},{"text":"[Confirm]","color":"green","bold":true,"click_event":{"action":"run_command","command":"/trigger slf.prune set 24"},"hover_event":{"action":"show_text","value":"Permanently combine these two skills"}},{"text":"  "},{"text":"[Cancel]","color":"gray","click_event":{"action":"run_command","command":"/trigger slf.prune set 99"},"hover_event":{"action":"show_text","value":"Keep both input skills"}}]

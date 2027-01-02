@@ -9,5 +9,5 @@ tag @s remove slf.ready.critical_assist
 tag @s add slf.skill.knock_actor
 playsound minecraft:block.anvil.use player @s ~ ~ ~ 0.8 1.25
 particle minecraft:enchant ~ ~1 ~ 0.6 0.6 0.6 0.3 20 force
-tellraw @s ["",{"text":"[Pruning Complete!] ","color":"gold","bold":true},{"text":"Learned ","color":"yellow"},{"text":"Knock Actor (ノックアクター)","color":"aqua","bold":true},{"text":". (Power Straight & Critical Assist consumed)","color":"gray"}]
+tellraw @s ["",{"text":"[Pruning Complete!] ","color":"gold","bold":true},{"text":"Learned ","color":"yellow"},{"text":"Knock Actor","color":"aqua","bold":true},{"text":". (Power Straight & Critical Assist consumed)","color":"gray"}]
 scoreboard players enable @s slf.prune

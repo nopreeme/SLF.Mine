@@ -13,7 +13,7 @@ x = 12 at the top to x = 17 at the bottom.
 For arms and legs draw the wearer's RIGHT limb: x < 0 is its outer side. The game mirrors it for the left.
 """
 from __future__ import annotations
-import argparse, json, math, os
+import argparse, json, os
 import numpy as np
 from PIL import Image, ImageDraw
 from refmodel import rgb, segdist

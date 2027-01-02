@@ -18,4 +18,5 @@ execute if score #id slf.tmp matches 10 run return run function slf:menu/quests/
 execute if score #id slf.tmp matches 11 run return run function slf:fist/window
 execute if score #id slf.tmp matches 12..19 run return run function slf:fist/choose
 execute if score #id slf.tmp matches 22 run return run function slf:scrolls/open
+execute if score #id slf.tmp matches 20 run return run function slf:combat/menu
 function slf:menu/window

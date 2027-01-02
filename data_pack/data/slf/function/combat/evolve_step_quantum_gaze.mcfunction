@@ -3,6 +3,12 @@
 tag @s remove slf.skill.quantum_gaze
 tag @s remove slf.ready.quantum_gaze
 tag @s add slf.skill.chronotachysia
+# It stays in its slot
+execute if score @s slf.slot1 matches 88 run scoreboard players set @s slf.slot1 89
+execute if score @s slf.slot2 matches 88 run scoreboard players set @s slf.slot2 89
+execute if score @s slf.slot3 matches 88 run scoreboard players set @s slf.slot3 89
+execute if score @s slf.slot4 matches 88 run scoreboard players set @s slf.slot4 89
+scoreboard players reset @s slf.sxp.88
 playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.9 1.15
 particle minecraft:totem_of_undying ~ ~1 ~ 0.6 0.6 0.6 0.2 24 force
-tellraw @s ["",{"text":"[Skill Evolution!] ","color":"gold","bold":true},{"text":"Quantum Gaze","color":"gray"},{"text":" → ","color":"white"},{"text":"Chronotachysia (永劫の眼)","color":"aqua","bold":true}]
+tellraw @s ["",{"text":"[Skill Evolution!] ","color":"gold","bold":true},{"text":"Quantum Gaze","color":"gray"},{"text":" → ","color":"white"},{"text":"Chronotachysia","color":"aqua","bold":true}]

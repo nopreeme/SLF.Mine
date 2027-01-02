@@ -216,7 +216,7 @@ def build(skills_fn: Path, fn, tools_dir: Path, names: dict, effects: dict, by_k
             continue
         mode = "Hybrid" if effects.get(sid) else "Active"
         meta = f"{mode} / {sdef.stm_cost} STM / {sdef.stat_scale.upper()}"
-        hover = f"{sdef.name} ({sdef.jp_name})\n{mode} Skill - {sdef.stm_cost} STM, scales with {sdef.stat_scale.upper()}"
+        hover = f"{sdef.name}\n{mode} Skill - {sdef.stm_cost} STM, scales with {sdef.stat_scale.upper()}"
         if effects.get(sid):
             hover += f"\nPassive: {effects[sid]}"
         fg = _row_fg(f, sdef.name, CYAN, meta, SOFT, hover=hover)
@@ -231,7 +231,7 @@ def build(skills_fn: Path, fn, tools_dir: Path, names: dict, effects: dict, by_k
         oid = rec["output"]
         sdef = gen_canon_lines.CANON_SKILLS.get(oid)
         meta = f"{sdef.stm_cost} STM / {sdef.stat_scale.upper()}" if sdef else "Synthesized"
-        hover = f"{rec['output_name']} ({rec['output_jp']})\nSynthesized Skill\n{rec['effect']}"
+        hover = f"{rec['output_name']}\nSynthesized Skill\n{rec['effect']}"
         fg = _row_fg(f, rec["output_name"], GOLD, meta, "#E6D89C", badge=synth_badge, hover=hover)
         mine += [
             f"execute if entity @s[tag=slf.skill.{oid}] run data modify storage slf:menu s.fg set value {snbt(fg)}",

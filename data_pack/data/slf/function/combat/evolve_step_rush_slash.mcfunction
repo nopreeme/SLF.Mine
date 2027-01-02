@@ -3,6 +3,12 @@
 tag @s remove slf.skill.rush_slash
 tag @s remove slf.ready.rush_slash
 tag @s add slf.skill.mugen_renzan
+# It stays in its slot
+execute if score @s slf.slot1 matches 77 run scoreboard players set @s slf.slot1 78
+execute if score @s slf.slot2 matches 77 run scoreboard players set @s slf.slot2 78
+execute if score @s slf.slot3 matches 77 run scoreboard players set @s slf.slot3 78
+execute if score @s slf.slot4 matches 77 run scoreboard players set @s slf.slot4 78
+scoreboard players reset @s slf.sxp.77
 playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.9 1.15
 particle minecraft:totem_of_undying ~ ~1 ~ 0.6 0.6 0.6 0.2 24 force
-tellraw @s ["",{"text":"[Skill Evolution!] ","color":"gold","bold":true},{"text":"Rush Slash","color":"gray"},{"text":" → ","color":"white"},{"text":"Mugen Renzan (無尽連斬)","color":"aqua","bold":true}]
+tellraw @s ["",{"text":"[Skill Evolution!] ","color":"gold","bold":true},{"text":"Rush Slash","color":"gray"},{"text":" → ","color":"white"},{"text":"Mugen Renzan","color":"aqua","bold":true}]

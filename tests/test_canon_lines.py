@@ -125,19 +125,37 @@ def test_preserved_skills_match_canon_rules():
         assert f"slf:combat/canon_mastery/{sid}" in txt
 
 
-def test_all_evolving_skills_have_mastery_and_loadout_wiring():
-    from gen_canon_lines import canon_slot_ids
-    combat_dir = ROOT / "data_pack/data/slf/function/combat"
-    mastery_dir = combat_dir / "canon_mastery"
-    for skill in CANON_SKILLS.values():
-        if skill.kind == "evolve" and skill.evolves_to:
-            assert (mastery_dir / f"{skill.id}.mcfunction").is_file(), f"Missing mastery for {skill.id}"
-    disp = (combat_dir / "dispatch.mcfunction").read_text(encoding="utf-8")
+def test_new_skills_are_wired_like_the_others():
+    """Each has its own number, recharge, slot buttons and place in the window, and can't be used before it is learned."""
+    import gen_combat_skills
+    from gen_canon_lines import canon_slot_ids, skill_ids
+    combat = ROOT / "data_pack/data/slf/function/combat"
+    read = lambda rel: (combat / f"{rel}.mcfunction").read_text(encoding="utf-8")
+    disp, load, tick, menu = read("dispatch"), read("load"), read("tick"), read("menu")
+    assert len({s[0] for s in gen_combat_skills.SKILLS}) == len(gen_combat_skills.SKILLS)
     assert "matches 101..499" in disp
-    assert "slf:combat/canon_dispatch" in disp
-    menu = (combat_dir / "menu.mcfunction").read_text(encoding="utf-8")
-    assert "Power Slash Lv.V Evolution" not in menu
-    assert "slf:combat/canon_menu" in menu
-    cmenu = (combat_dir / "canon_menu.mcfunction").read_text(encoding="utf-8")
-    assert "[Skill Gardener]" in cmenu and "[Skill Scrolls]" in cmenu and "[Standby]" in cmenu
+    assert "matches 20 run return run function slf:combat/menu" in disp
     assert len(canon_slot_ids()) >= 35
+    for sid, num in canon_slot_ids().items():
+        cast = read(f"cast/{sid}")
+        assert f"unless entity @s[tag=slf.skill.{sid}] run return" in cast
+        assert f"scoreboard players operation @s slf.cd.{num} = #cd" in cast
+        assert f"matches {num} run return run function slf:combat/cast/{sid}" in disp
+        assert f"slf.cd.{num} dummy" in load and f"slf.cd.{num} 1" in tick
+        assert f"slf:combat/menu_button/{sid} " in menu
+    for skill in CANON_SKILLS.values():
+        if skill.evolves_to:
+            assert f"slf.sxp.{skill_ids()[skill.id]} 1" in read(f"canon_mastery/{skill.id}")
+            assert f"slf.slot1 {skill_ids()[skill.evolves_to]}" in read(f"evolve_step_{skill.id}")
+
+
+def test_scores_used_by_skills_exist():
+    """A misspelt score reads as nothing, and the skill is weak without anyone noticing."""
+    import re
+    functions = ROOT / "data_pack/data/slf/function"
+    made = set()
+    for f in functions.rglob("*.mcfunction"):
+        made |= set(re.findall(r"scoreboard objectives add (\S+)", f.read_text(encoding="utf-8")))
+    for f in (functions / "combat/cast").glob("*.mcfunction"):
+        for name in re.findall(r"\bslf\.stat\.[a-z]+\b", f.read_text(encoding="utf-8")):
+            assert name in made, f"{f.name} uses {name}, which does not exist"

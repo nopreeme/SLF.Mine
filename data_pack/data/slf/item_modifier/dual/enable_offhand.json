@@ -6,6 +6,11 @@
         "consume_seconds": 1000000.0,
         "animation": "none",
         "has_consume_particles": false
+      },
+      "minecraft:use_effects": {
+        "can_sprint": true,
+        "speed_multiplier": 1.0,
+        "interact_vibrations": false
       }
     }
   },

@@ -13,5 +13,5 @@ execute if predicate slf:talk/sneak run scoreboard players set #sneak slf.talk 1
 execute if score #jump slf.talk matches 0 if score #sneak slf.talk matches 0 run return run scoreboard players set @s slf.talk_held 0
 execute if score @s slf.talk_held matches 1 run return 0
 scoreboard players set @s slf.talk_held 1
-execute if score #sneak slf.talk matches 1 run return run function slf:talk/sneak
-function slf:talk/jump
+execute if score #sneak slf.talk matches 1 run return run function slf:talk/on
+function slf:talk/off

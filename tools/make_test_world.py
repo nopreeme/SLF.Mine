@@ -6,7 +6,7 @@ Unzip it into .minecraft/saves. The data pack is inside, and so is the resource 
 the game loads with the world), so nothing else has to be installed. Creative, commands allowed, always noon, no natural mobs, items kept on death.
 It starts the server of tests/live (see tests/live/README.md for what that needs), builds the world there and packs what the server saved.
 """
-import gzip, io, os, re, shutil, sys, time, zipfile
+import gzip, io, os, re, shutil, sys, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT / "tests" / "live"))

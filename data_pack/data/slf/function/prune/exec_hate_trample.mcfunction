@@ -9,5 +9,5 @@ tag @s remove slf.ready.oppression_kick
 tag @s add slf.skill.hate_trample
 playsound minecraft:block.anvil.use player @s ~ ~ ~ 0.8 1.25
 particle minecraft:enchant ~ ~1 ~ 0.6 0.6 0.6 0.3 20 force
-tellraw @s ["",{"text":"[Pruning Complete!] ","color":"gold","bold":true},{"text":"Learned ","color":"yellow"},{"text":"Hate Trample (ヘイト・トランプル)","color":"aqua","bold":true},{"text":". (Assassin Pierce & Oppression Kick consumed)","color":"gray"}]
+tellraw @s ["",{"text":"[Pruning Complete!] ","color":"gold","bold":true},{"text":"Learned ","color":"yellow"},{"text":"Hate Trample","color":"aqua","bold":true},{"text":". (Assassin Pierce & Oppression Kick consumed)","color":"gray"}]
 scoreboard players enable @s slf.prune

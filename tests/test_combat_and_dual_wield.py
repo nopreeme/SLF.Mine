@@ -51,20 +51,29 @@ class TestDualWieldAndCombatSkills(unittest.TestCase):
             p = DP / "slf" / "function" / "combat" / "cast" / f"{key}.mcfunction"
             self.assertTrue(p.exists(), f"Missing skill {key}")
             txt = p.read_text(encoding="utf-8")
-            self.assertIn("slf.skill_cd", txt)
+            self.assertRegex(txt, r"slf\.cd\.\d+ = #cd")          # a cooldown of its own
             self.assertNotIn("Combat Art", txt)
-            self.assertTrue((DP / "slf" / "function" / "combat" / "mastery" / f"{key}.mcfunction").exists())
+            # levels I to V, or (spin_slash and others, as in the series) none and another skill at a level-up
+            own = "canon_mastery" if key in ("spin_slash", "hekaton_slash", "slide_step", "flash_counter", "skywalker") else "mastery"
+            self.assertIn(f"function slf:combat/{own}/{key}\n", txt)
+            self.assertTrue((DP / "slf" / "function" / "combat" / own / f"{key}.mcfunction").exists())
 
         for dmg_fn in ("slf/function/dual/deal_dmg.mcfunction", "slf/function/combat/deal_dmg.mcfunction"):
             txt = (DP / dmg_fn).read_text(encoding="utf-8")
             self.assertIn("$damage @s $(dmg)", txt)
 
-    def test_menu_uses_canon_skill_loadout_and_26_2_click_event(self):
+    def test_window_uses_skill_names_and_triggers(self):
         menu = (DP / "slf" / "function" / "combat" / "menu.mcfunction").read_text(encoding="utf-8")
-        self.assertIn("Active Skills & Loadout", menu)
         self.assertNotIn("Combat Art", menu)
-        self.assertIn('"action": "run_command", "command": "/trigger slf.skill set 1"', menu)
-        self.assertIn("/trigger slf.skill set 21", menu)
+        menu += "".join(f.read_text(encoding="utf-8") for f in (DP / "slf/function/combat/menu_button").iterdir())
+        for n in (1, 101, 212, 412): self.assertIn(f'command:"trigger slf.skill set {n}"', menu)
+
+    def test_blows_get_through(self):
+        """Damage of its own type, or a second blow within half a second does nothing; and everybody's calm is counted, or nobody heals."""
+        self.assertIn("slf:skill", json.loads((DP / "minecraft/tags/damage_type/bypasses_cooldown.json").read_text())["values"])
+        for f in (DP / "slf/function/combat").rglob("*.mcfunction"):
+            self.assertNotIn("minecraft:player_attack", f.read_text(encoding="utf-8"), f.name)
+        self.assertIn("as @a run function slf:stats/calm", (DP / "slf/function/stats/apply.mcfunction").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

@@ -18,7 +18,11 @@ How it works (100% vanilla, no mods):
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gen_combat_skills import deal  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DP = ROOT / "data_pack" / "data" / "slf"
@@ -36,6 +40,16 @@ def dump(path: Path, obj: object) -> None:
 
 def fn(rel: str, *lines: str) -> None:
     write(DP / "function" / "dual" / f"{rel}.mcfunction", "\n".join((HEAD, *lines)) + "\n")
+
+
+def offhand(item: dict) -> dict:
+    return {"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:equipment": {"offhand": item}}}
+
+
+def heavy() -> list[str]:
+    """Swords that take both hands: slow, and harder than any one-handed blade."""
+    weapons = json.loads((ROOT / "tools" / "weapons.json").read_text(encoding="utf-8"))["weapons"]
+    return [k for k, w in weapons.items() if w["base"].endswith("_sword") and w.get("damage", 0) >= 15 and w.get("speed", 4) <= 1.2]
 
 
 def generate() -> None:
@@ -62,7 +76,9 @@ def generate() -> None:
                         "consume_seconds": 1000000.0,
                         "animation": "none",
                         "has_consume_particles": False,
-                    }
+                    },
+                    # without this, holding the button would slow the player to a crawl
+                    "minecraft:use_effects": {"can_sprint": True, "speed_multiplier": 1.0, "interact_vibrations": False},
                 },
             },
             {
@@ -79,11 +95,12 @@ def generate() -> None:
                 "function": "minecraft:set_components",
                 "components": {
                     "!minecraft:consumable": {},
+                    "!minecraft:use_effects": {},
                 },
             },
             {
                 "function": "minecraft:set_custom_data",
-                "tag": "{slf_dw:0b}",
+                "tag": "{slf_dw:0b,slf_mh:0b}",
             },
         ],
     )
@@ -103,15 +120,12 @@ def generate() -> None:
     dump(
         DP / "predicate" / "dual" / "offhand_weapon.json",
         {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-                "minecraft:equipment": {
-                    "offhand": {
-                        "items": "#slf:dual_weapons",
-                    }
-                }
-            },
+            "condition": "minecraft:all_of",
+            "terms": [
+                offhand({"items": "#slf:dual_weapons"}),
+                {"condition": "minecraft:inverted", "term": {"condition": "minecraft:any_of", "terms": [
+                    offhand({"predicates": {"minecraft:custom_data": f'{{slf:{{weapon:"{w}"}}}}'}}) for w in heavy()]}},
+            ],
         },
     )
 
@@ -276,6 +290,7 @@ def generate() -> None:
                         ],
                         "damage": {
                             "type": {
+                                "tags": [{"id": "slf:skill", "expected": False}],
                                 "direct_entity": {
                                     "minecraft:entity_type": "minecraft:player",
                                 }
@@ -315,8 +330,6 @@ def generate() -> None:
     fn(
         "on_mainhand_hit",
         "advancement revoke @s only slf:dual/mainhand_hit",
-        "# Ignore hits triggered by our own offhand strike",
-        "execute if entity @s[tag=slf.dual_me] run return 0",
         "# Alternating after an offhand hit advances Twin-Blade Rhythm",
         "execute if score @s slf.dual_last matches 2 if score @s slf.dual_win matches 1.. run scoreboard players add @s slf.dual_combo 1",
         "execute if score @s slf.dual_combo matches 6.. run scoreboard players set @s slf.dual_combo 5",
@@ -328,7 +341,9 @@ def generate() -> None:
         "strike",
         "# Triggered on right-click while wielding a weapon in the offhand",
         "advancement revoke @s only slf:dual/offhand_use",
+        "execute if predicate slf:talk/sneak if predicate slf:combat/has_slots unless entity @s[tag=slf.was_monk] run return run function slf:combat/click/right",
         "execute if score @s slf.dual_cd matches 1.. run return 0",
+        "execute if entity @s[tag=slf.was_monk] run return run function slf:ui/notice/fist_bare",
         "# Cooldown: 10 ticks base, 7 ticks with Hekaton Slash (Dual Wielding) skill",
         "scoreboard players set @s slf.dual_cd 10",
         "execute if entity @s[tag=slf.skill.hekaton_slash] run scoreboard players set @s slf.dual_cd 7",
@@ -382,7 +397,7 @@ def generate() -> None:
     fn(
         "ray",
         "# Step forward up to ~3.8 blocks to hit the first valid living target",
-        "execute positioned ~ ~-0.9 ~ as @e[type=!#slf:not_struck,tag=!slf.dual_me,tag=!slf.npc,distance=..1.45,sort=nearest,limit=1] at @s run function slf:dual/hit_target",
+        "execute positioned ~ ~-0.9 ~ as @e[type=!minecraft:player,type=!#slf:not_struck,tag=!slf.dual_me,tag=!slf.npc,distance=..1.45,sort=nearest,limit=1] at @s run function slf:dual/hit_target",
         "execute if score #hit slf.tmp matches 1.. run return 1",
         "scoreboard players remove @s slf.dual_step 1",
         "execute if score @s slf.dual_step matches 1.. positioned ^ ^ ^0.4 run function slf:dual/ray",
@@ -398,7 +413,7 @@ def generate() -> None:
 
     fn(
         "deal_dmg",
-        "$damage @s $(dmg) minecraft:player_attack by @p[tag=slf.dual_me]",
+        *deal("slf.dual_me"),
     )
 
     fn(

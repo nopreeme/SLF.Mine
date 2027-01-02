@@ -3,6 +3,12 @@
 tag @s remove slf.skill.rurusenbu
 tag @s remove slf.ready.rurusenbu
 tag @s add slf.skill.hekaton_slash
+# It stays in its slot
+execute if score @s slf.slot1 matches 65 run scoreboard players set @s slf.slot1 3
+execute if score @s slf.slot2 matches 65 run scoreboard players set @s slf.slot2 3
+execute if score @s slf.slot3 matches 65 run scoreboard players set @s slf.slot3 3
+execute if score @s slf.slot4 matches 65 run scoreboard players set @s slf.slot4 3
+scoreboard players reset @s slf.sxp.65
 playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.9 1.15
 particle minecraft:totem_of_undying ~ ~1 ~ 0.6 0.6 0.6 0.2 24 force
-tellraw @s ["",{"text":"[Skill Evolution!] ","color":"gold","bold":true},{"text":"Rurusenbu","color":"gray"},{"text":" → ","color":"white"},{"text":"Hekaton Slash (百閃の剣)","color":"aqua","bold":true}]
+tellraw @s ["",{"text":"[Skill Evolution!] ","color":"gold","bold":true},{"text":"Rurusenbu","color":"gray"},{"text":" → ","color":"white"},{"text":"Hekaton Slash","color":"aqua","bold":true}]

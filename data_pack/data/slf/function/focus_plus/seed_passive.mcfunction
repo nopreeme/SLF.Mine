@@ -12,5 +12,11 @@ execute if score @s slf.focus_stat matches 2 run scoreboard players operation #p
 execute if score @s slf.focus_stat matches 3 run scoreboard players operation #pool slf.tmp = @s slf.psp.3
 execute if score @s slf.focus_stat matches 4 run scoreboard players operation #pool slf.tmp = @s slf.psp.4
 execute if score #pool slf.tmp > #cap slf.tmp run scoreboard players operation #pool slf.tmp = #cap slf.tmp
-execute if score #pool slf.tmp > @s slf.sp run scoreboard players operation @s slf.sp = #pool slf.tmp
-execute if score #pool slf.tmp matches 1.. run tellraw @s ["",{"text":"[Focus] ","color":"gold"},{"text":"Passive experience seeded ","color":"gray"},{"score":{"name":"#pool","objective":"slf.tmp"},"color":"aqua"},{"text":" SP (capped at 80%).","color":"gray"}]
+execute unless score #pool slf.tmp > @s slf.sp run return 0
+scoreboard players operation @s slf.sp = #pool slf.tmp
+# what is used is gone: it counts for one skill, not for every skill of its kind
+execute if score @s slf.focus_stat matches 1 run scoreboard players operation @s slf.psp.1 -= #pool slf.tmp
+execute if score @s slf.focus_stat matches 2 run scoreboard players operation @s slf.psp.2 -= #pool slf.tmp
+execute if score @s slf.focus_stat matches 3 run scoreboard players operation @s slf.psp.3 -= #pool slf.tmp
+execute if score @s slf.focus_stat matches 4 run scoreboard players operation @s slf.psp.4 -= #pool slf.tmp
+tellraw @s ["",{"text":"[Focus] ","color":"gold"},{"text":"What you picked up on the side gives you a start of ","color":"gray"},{"score":{"name":"#pool","objective":"slf.tmp"},"color":"aqua"},{"text":" SP.","color":"gray"}]

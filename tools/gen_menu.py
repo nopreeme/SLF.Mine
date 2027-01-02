@@ -28,7 +28,7 @@ from PIL import Image, ImageDraw
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
-import gen_classes, gen_items, gen_weapons, quest_log  # noqa: E402
+import gen_items, gen_weapons, quest_log  # noqa: E402
 import skills_window, status_window  # noqa: E402
 from ui import status_panel, window_art  # noqa: E402
 
@@ -71,6 +71,7 @@ BUTTONS = [
     ("HUD on/off", "gray", 9, "Show or hide the status line", None),
     ("Big Tantrum", "red", 8, "Turn Big Tantrum on or off", "entity @s[tag=slf.skill.big_tantrum]"),
     ("Spirit Fist", "dark_purple", 11, "Call a colour onto your fists", "entity @s[tag=slf.skill.spirit_fist]"),
+    ("Combat", "#FFB84D", 20, "Skills you use in a fight, and which one you use by sneaking twice", None),
     ("Altar", "light_purple", 6, "Where to awaken past level 99", "score @s slf.standby matches 1"),
 ]
 # Shortcuts in the Quick Actions launcher (static: it can't show numbers)
@@ -468,7 +469,7 @@ def skills_files() -> dict[Path, bytes]:
     tail_mine = {"label": {"text": "My skills", "color": "#BEF5FF"}, "tooltip": {"text": "Every skill you know, Standby evolutions, and Skill Scrolls"},
                  "width": 98, "action": _ui(UI_MINE)}
     scrolls_btn = {"label": {"text": "Skill Scrolls", "color": "#7CFF7C"},
-                   "tooltip": {"text": "Skill Scrolls (秘伝書) & Standby"}, "width": 98,
+                   "tooltip": {"text": "Skill Scrolls and Standby"}, "width": 98,
                    "action": {"type": "minecraft:run_command", "command": "trigger slf.menu set 22"}}
     hide = {"label": {"text": "Hide locked", "color": "gray"}, "tooltip": {"text": "Only show skills you can focus"},
             "width": 98, "action": _ui(UI_TOGGLE)}

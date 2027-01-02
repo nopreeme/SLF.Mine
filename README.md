@@ -75,8 +75,9 @@ moved or lost: whatever you put in slot 9 drops at your feet and the crystal goe
 The **Quest Journal** sits in slot 8 the same way. Right-click it for your quests: each active one with its current
 step and counts, the ones you've finished below. The quest you're on shows on the right of the screen (the newest one
 you took, or the one you pick in the journal); Hide tracker turns it off. [Marks and a compass](#finding-your-way) show where to go. Under the compass at the top of the screen
-you see your level, EXP, unspent points and Mahni (focus progress instead, while you focus); you can switch these off from the menu. The HP, MP and stamina bars are just
-above the hotbar.
+you see your unspent points and Mahni (focus progress instead, while you focus); you can switch these off from the menu. At the bottom right, as in the anime: your name and level,
+HP on a curved bar (gold is absorption), armour, MP and stamina (STM); EXP is at the bottom left. Minecraft's own experience bar and level are not shown. Shader mods such as Iris may put
+this HUD in the wrong place.
 
 Kill monsters for EXP. Each level gives **5 stat points** (10 above level 99). Talk to NPCs by right-clicking them.
 
@@ -194,13 +195,55 @@ Skills are **earned through play**. Each has a **focus stat** and a **threshold*
 | DEF | Damage taken | Unbreakable, Flash Counter, Ignition |
 
 - **Your class matters:** a skill that fits your class lineage has a much lower threshold
-- **Ideal Motion:** while sprinting in the air, SP builds **3×** as fast
+- **Ideal Motion:** SP builds **3×** as fast when you do it well: sprinting for MOVE, jumping close to a monster for EVADE, bracing or countering for DEF
+- **On the side:** what you do counts a little for the kinds of skills you are not focusing. The next skill of that kind starts with it, at most 80% done
 - **TEC** lowers every threshold by 1% per point, up to 50%
 - **Every skill does something once learned:** a permanent bonus that stacks with stats and gear. The full list is in
   [SKILL_EFFECTS.md](SKILL_EFFECTS.md)
 - **Big Tantrum** (大癇癪) draws nearby monsters to you — use it with care in a party
 - Skills come from the series. Names follow the anime: the katakana reading when there is one (Retaliate,
   Moment Sight), otherwise the Japanese romanized (Tsujigiri, Hikkyō Un'yō)
+
+### Combat skills
+
+Some skills are also moves you use in a fight, with **click combos** as in Wynncraft. Have a weapon in your hand and click three times, each within a second:
+
+| Combo | Uses | |
+|---|---|---|
+| **R-L-R** | slot 1 | right, left, right |
+| **R-R-R** | slot 2 | right, right, right |
+| **R-L-L** | slot 3 | right, left, left |
+| **R-R-L** | slot 4 | right, right, left |
+
+**With a second weapon or a shield in your off hand, hold sneak while you click**, because there the clicks already strike and block. A new skill goes into the first free
+slot by itself. **Combat** in the status window shows your skills: use one with a click, or choose its slot. `/trigger slf.skill set 21` to `24` uses
+slots 1 to 4, which can go on a key with a macro mod.
+
+| Skill | What it does | Costs | Recharges in |
+|---|---|---|---|
+| Power Slash | One heavy blow in front of you | 10 stamina | 12 s |
+| Spin Slash | Two blows all around you | 12 stamina | 10 s |
+| Hekaton Slash | Three quick blows, stronger with a weapon in each hand | 16 stamina | 12 s |
+| Shakudanzan | A cutting wave, 10 blocks far | 14 mana | 12 s |
+| Fatal Sting | Lunge up to 3 blocks at an enemy and stab | 14 stamina | 12 s |
+| Dual Impact | A left and a heavy right | 10 stamina | 9 s |
+| Slide Step | Slide 3 blocks the way you look (4 from AGI 25), and nothing hurts you for a moment | 15 stamina | 7 s |
+| Flash Counter | For a moment, whoever hits you is struck back | 12 stamina | 12 s |
+| Unbreakable | Brace for 3 seconds: 40% less damage | 20 stamina | 30 s |
+| Skywalker | A second jump in the air | 15 stamina | 14 s |
+| Vorpal Blitz | Lunge and cut twice (Mercenaries) | 18 stamina | 14 s |
+| Aegis Bastion | 5 seconds of guard, and a shock wave (Knights) | 18 stamina | 22 s |
+
+- **Every skill recharges by itself**, so one can follow the other. TEC shortens it by 1% per point, up to 50%. Used too early it costs nothing.
+- **Combos**, within 4 seconds: Power Slash then Spin Slash, Slide Step then Fatal Sting, Flash Counter then Hekaton Slash or Shakudanzan hit harder.
+- **They get better with use**, up to level V. Power Slash at level V evolves into Heavy, Swift or Fatal Slash.
+- Skills and the off hand don't hurt players or townspeople.
+
+### A weapon in each hand
+
+Put a second weapon in your off hand (F) and **right-click to strike with it**. Left and right in turn build a rhythm: each blow of the off hand gets
+harder, and from the third on it ends in a cross cut. Shields work as ever. Swords that need both hands (Dullahan Decapitator, Flame Decapitator,
+Antinomy) don't fit in the off hand, and Monks fight bare-handed.
 
 ### Spirit Fist
 
@@ -270,11 +313,11 @@ them and **Reset** forgets the plan. Point at a stat to see what it does. Effect
 |---|---|
 | HP | +½ heart of max health per 2 points (up to +20 hearts) |
 | MP | Mana pool of 20 + 2 per point; regenerates 1 + MP/10 per second |
-| STR | +0.3 attack damage per point (up to +6) |
-| DEX | Attack speed +0.4 at 5, +0.8 at 10, +1.2 at 20 |
+| STR | +0.3 attack damage per point (up to +6); pushes monsters back harder at 10 and 20 |
+| DEX | Attack speed +0.4 at 5, +0.8 at 10, +1.2 at 20; wider sweeps at 10 and 20 |
 | AGI | Speed I at 5, II at 10, III at 20 |
-| TEC | −1% skill threshold per point (up to −50%) |
-| VIT | A shield of 4 / 8 / 12 / 16 health at 5 / 10 / 20 / 30, back 6 seconds after the last hit |
+| TEC | −1% skill threshold and recharge time per point (up to −50%); a longer reach at 15 and 30 |
+| VIT | +2 / 4 / 6 armour at 5 / 15 / 30, and harder to push; 20% less damage from 15; no poison or weakness at 30. With Phalanx or Guardian Heart also a shield, back 6 seconds after the last hit |
 | STM | +5 stamina per point (100 to begin with); Haste I at 10 |
 | LUC | Luck 1/2/3/4 at 10/20/40/60. At 1 heart or less, a LUC% chance to hold on (heal and resist); at 50+ this always happens — **clench** (食いしばり). Once every 100 seconds |
 
@@ -512,7 +555,7 @@ The series skips Firstia, so its quests, people and town lore are this project's
 Garren's questline are original too.
 
 Talk to an NPC by right-clicking it. What they say appears in the **talk box** at the bottom of the screen, with their
-portrait: **jump** goes on (or accepts a quest), **sneak** says no or leaves, and right-clicking them again also goes on.
+portrait: **sneak** goes on (or accepts a quest), **jump** says no or leaves, as does walking away, and right-clicking them again also goes on.
 Walking away, being hurt or opening the menu ends the talk. A quest you didn't take leaves a line in chat with an
 **[Accept]** button, and **[Quests]** in the menu
 shows your progress. Each player gets their own camp or search site for quests that need one; chat gives its
@@ -586,7 +629,7 @@ it up. Quests pay Mahni too.
 | Forgemaster (weapon shop) | Iron Sword 60, Iron Dagger 45, Iron Spear 70, Iron Hammer 75; under **Staffs**: Wood Staff 30, Stone Staff 45, Fossil Rod 20 (breaks fast), Wood Shield 35, Stone Shield 55; and his **forge** |
 
 When the talk with a shopkeeper is over, the shop opens: a window in the look of the series, with a picture, the price and a
-**Buy** button for every item, and your Mahni. Prices you can't pay are red. If you sneak or walk away from the talk, a
+**Buy** button for every item, and your Mahni. Prices you can't pay are red. If you jump or walk away from the talk, a
 **[See the shop]** line in chat opens it later. Garren's shop opens once you are his customer (*Secondil Supply Delivery*, or
 *Fellow Survivor* for a Wanderer), and you have to stand at it.
 
@@ -834,6 +877,8 @@ Waxed oxidized cut copper (with stairs and slab) is Rabituza's Red Tile.
 For the Grotto: oxidized copper and the plain, exposed and weathered chiseled ones are blossom bark (violet, teal, pink, golden), oxidized chiseled is Pink Mushroom Cap,
 the exposed and weathered grates are Red and Pale Cleft Light.
 Windows one can look through are iron doors in a state that never comes up by itself (open without power: `tools/glass.py`); real iron doors keep their look. The unwaxed oxidized copper block, chiseled copper and grate are Timber Framing (posts, beam, brace), the unwaxed oxidized bulb is Violet Cliff Rock.
+For the streets of Thirdrema: End Stone Bricks are Old Street Bricks (Purpur Blocks the same, turned, for streets that run east to west), in the colours of a brick by a friend of the owner (`old_street` in `tools/block_art.py`).
+
 For Firstia: the plain copper block is Weathered Clapboard, the plain grate a Small Lattice Window; the bulbs are Weathered Boards (plain), the halves of a Lattice Window
 (exposed below, weathered above) and Trodden Earth (oxidized); the weathered door is the Weathered Door.
 
@@ -907,7 +952,7 @@ the pack has its own biomes: choose "I Know What I'm Doing!".
 | Class | One button per class: resets you, then grants the whole lineage at the level it needs |
 | Level | Set your level, jump to 99 (99 Extend), +1,000 EXP, record a boss kill |
 | Stats | +10 points, every stat to 20 or 0, fill mana |
-| Skills | Learn every skill, finish the one you are focusing, +1 Knight Trial |
+| Skills | Learn every skill, try out the combat skills with two daggers (`/function slf:test/combat`), finish the one you are focusing, +1 Knight Trial |
 | World | Karma 100 or 0, place or remove the altar, an Altar Compass, build the showcase or the full test world |
 | Mobs | Spawn each monster; remove SLF mobs nearby |
 | Bosses | Spawn each area boss and Colossus; set midnight or morning |
@@ -951,7 +996,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/ref_models/*.json` | Every weapon, mob and armour set drawn for the packs, from reference art where there is any. Baked by the `minecraft-model` skill (`.claude/skills/minecraft-model/SKILL.md`) into `tools/ref_models/baked`, where the generators above and below pick them up |
 | `tools/gen_skill_passives.py` | Skill bonuses and `SKILL_EFFECTS.md` |
 | `tools/gen_item_textures.py` | The flat item textures (placeholders: hand-made pixel art is very welcome) |
-| `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status pills under the compass (`slf:ui/pills`), notices (`slf:player/hud`), the HP / MP / STM bars (`slf:ui/*`) area banners (`slf:area/*`), mob health panels (`slf:ui/panel/*`), the LEVEL UP / CLASS CHANGE / boss-defeated banners and boss intro cards (`slf:ui/fanfare/*`, `slf:ui/boss_intro/*`), status-effect cards (`slf:ui/status/*`), the quest tracker (`slf:ui/track/*`), damage numbers (`slf:ui/dmg/*`) |
+| `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status pills under the compass (`slf:ui/pills`), notices (`slf:player/hud`), the player HUD (`slf:ui/bars`), area banners (`slf:area/*`), mob health panels (`slf:ui/panel/*`), the LEVEL UP / CLASS CHANGE / boss-defeated banners and boss intro cards (`slf:ui/fanfare/*`, `slf:ui/boss_intro/*`), status-effect cards (`slf:ui/status/*`), the quest tracker (`slf:ui/track/*`), damage numbers (`slf:ui/dmg/*`) |
 | `tools/gen_npcs.py` | The people: skins, clothes, hair and what they carry, `slf:npc/body/*` and `slf:npc/place/*`, and what the townsfolk say. Their looks are in `tools/npc_looks.py`; the rabbits of Rabituza are in `tools/rabbit_npcs.py` |
 | `tools/gen_blocks.py` | The building blocks (`slf:block/*`): blockstates, models, items, drops and stonecutter recipes; their textures are drawn by `tools/block_art.py` |
 | `tools/gen_town.py` | Doors, wall lamps, signs, awnings and flower crates for the house fronts of Thirdrema, roof tiles, cliff rock, the bark, mushrooms and giant flowers of the Grotto (`slf:town/*`) |
@@ -959,6 +1004,9 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_palace.py` | The palace on the giant tree (`slf:build/palace`): its structure files, the roof model and Rabituza's biome; its textures are drawn by `tools/palace_art.py` |
 | `tools/gen_ore.py` | The ore veins: how they look, what they drop and how they grow back (`slf:ore/*`); drawings in `tools/ore_art.py` |
 | `tools/gen_spirit_fist.py` | Spirit Fist: the colours, their numbers, flames and window, and Monks without weapons (`slf:fist/*`) |
+| `tools/gen_combat_skills.py` | The combat skills: numbers, effects, combos and their window (`slf:combat/*`) |
+| `tools/gen_dual_wield.py` | A weapon in the off hand (`slf:dual/*`) |
+| `tools/gen_focus_and_stats.py` | What the stats do (`slf:stats/apply`) and how fast skills are learned (`slf:skills/sp_tick`, `slf:focus_plus/*`) |
 | `tools/gen_shop.py` | The shops: their windows, prices and buying, from `tools/shops.json` (`slf:shop/*`) |
 | `tools/gen_dialogs.py` | The talk box: everything NPCs say and offer, from `tools/dialogs.json`, with portraits (`slf:dialog/*`, `slf:talk/*`) |
 | `tools/gen_guide.py` | The marks over quest givers and the compass (`slf:guide/*`). A new quest needs a line in its `NPCS` and `TARGETS`. Run it after `gen_ui.py` |
@@ -972,10 +1020,12 @@ Edit the generator, not its output. A test fails while an output is out of date.
 ### Tests
 
 ```
+python -m pip install -r tools/requirements.txt
 python -m unittest discover tests
 ```
 
-These read files only and take seconds. `tests/live/` starts a real 26.2 server, logs a real player in and plays
+These read files only and take a few minutes. The generators and tests need Python 3.11, NumPy 2.0 and Pillow 11.3 or newer:
+older ones draw some pixels differently, and the tests then ask to "bake again" though nothing is out of date. `tests/live/` starts a real 26.2 server, logs a real player in and plays
 through the pack (about 300 tests, about 15 minutes); see [tests/live/README.md](tests/live/README.md).
 
 ---

@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "slf:font/player_hud/word_mana.png",
+      "height": 30,
+      "ascent": 0,
+      "chars": [
+        "c"
+      ]
+    }
+  ]
+}

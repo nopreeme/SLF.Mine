@@ -3,6 +3,7 @@
 
 # Seed passive experience when switching to a newly focused skill (capped at 80% of threshold)
 execute as @a if score @s slf.focus matches 1.. unless score @s slf.focus = @s slf.focus_was run function slf:focus_plus/seed_passive
+scoreboard players set @a[scores={slf.focus=..0}] slf.focus_was 0
 
 # Step 1: compute raw deltas (delta = raw - prev)
 scoreboard players operation @a slf.dmg_delta = @a slf.raw.dmg
@@ -50,5 +51,6 @@ execute as @a if score @s slf.focus_stat matches 4 if score @s slf.focus matches
 
 # Step 6: threshold check — dispatch to learn if sp reached goal
 execute as @a if score @s slf.focus matches 1.. if score @s slf.sp >= @s slf.threshold run function slf:skills/learn_focused
-# Step 5: Canon Skill Scroll (秘伝書) +50% Focus SP bonus
+
+# Step 7: a Skill Scroll of the right kind gives half as much again (tools/gen_skill_scrolls.py)
 execute as @a if score @s slf.focus matches 1.. run function slf:scrolls/focus_boost

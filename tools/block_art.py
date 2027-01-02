@@ -229,6 +229,22 @@ def street(seed):
     return out
 
 
+COBBLED = pal("#94816a", "#a79684", "#b4a697", "#bfb1a1", "#c7b29c"); PALE_JOINT = pal("#d0c1b0")[0]        # a friend of the owner's own browns: in the anime the sunlit street is #b6a695, its joints #d0c1b0
+
+
+def old_street(seed):
+    """Thirdrema's streets as in the anime: long and short flat bricks, thin pale joints, a few bricks dull pink or ochre."""
+    r = np.random.default_rng(seed + 530); out = np.zeros((N, N, 3), np.uint8); out[:] = PALE_JOINT
+    odd = {1: ("pink",), 2: ("ochre",), 4: ("pink", "ochre")}.get(seed % 6, ()); inner = [(q, i) for q, m in enumerate((2, 3, 2, 3)) for i in range(m - 1)]; special = dict(zip([inner[i] for i in r.permutation(len(inner))], odd))        # which bricks are coloured: about one in eight
+    for row, joints in enumerate(((7, 23), (2, 13, 24), (9, 21), (4, 14, 26))):
+        for i, (a, b) in enumerate(zip(joints, (*joints[1:], joints[0] + N))):
+            over = b >= N; w = b - a - 1; k = np.full((7, w), 2.0 if over else 2 + r.choice([-0.35, 0, 0, 0.35])); k[-1] -= 0.75; k[0, r.integers(0, w - 3):] += 0.6        # over: it goes on in the next block, so it is always plain
+            for _ in range(2): y, x = r.integers(1, 6), r.integers(1, w - 3); k[y, x:x + r.integers(2, 4)] -= 0.8
+            hue = {"pink": (-7, -19, -18), "ochre": (-5, -9, -23)}.get(special.get((row, i))) or ((0, 0, 0) if over else ((-9, -9, -8), (4, 4, 3), (0, 0, 0), (0, 0, 0), (-4, -4, -3))[r.integers(5)])
+            out[np.ix_(row * 8 + np.arange(7), (a + 1 + np.arange(w)) % N)] = np.clip(paint(COBBLED, k).astype(int) + hue, 0, 255)
+    return out
+
+
 WEATHERED = pal("#5b5243", "#786d5a", "#91856f", "#a59a84", "#b9af9a"); MUNTIN = pal("#6a6354", "#8a8270", "#cfc9b2", "#e6e1cc", "#f4f0de"); DIM = pal("#33424f", "#43566a", "#546b80", "#6c8598", "#93a9b6"); SANDY = pal("#8d7b60", "#ad9b7e", "#c2b195", "#d0c1a6", "#dfd3bb")
 
 

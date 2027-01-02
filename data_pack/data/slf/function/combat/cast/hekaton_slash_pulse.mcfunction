@@ -12,5 +12,5 @@ execute store result storage slf:combat hit.dmg int 1 run scoreboard players get
 execute anchored eyes positioned ^ ^-0.1 ^2.0 run particle minecraft:dust{color:[1.0,0.85,0.35],scale:1.25} ~ ~ ~ 0.8 0.4 0.8 0 16 force
 execute anchored eyes positioned ^ ^-0.1 ^2.0 run particle minecraft:sweep_attack ~ ~ ~ 0.4 0.2 0.4 0 3 force
 tag @s add slf.cast_me
-execute anchored eyes positioned ^ ^-0.9 ^2.2 as @e[type=!#slf:not_struck,tag=!slf.cast_me,tag=!slf.npc,distance=..2.6] at @s run function slf:combat/cast/hekaton_hit
+execute anchored eyes positioned ^ ^-0.9 ^2.2 as @e[type=!minecraft:player,type=!#slf:not_struck,tag=!slf.cast_me,tag=!slf.npc,distance=..2.6] at @s run function slf:combat/cast/hekaton_hit
 tag @s remove slf.cast_me

@@ -9,5 +9,5 @@ tag @s remove slf.ready.fighting_spirit
 tag @s add slf.skill.climax_boost
 playsound minecraft:block.anvil.use player @s ~ ~ ~ 0.8 1.25
 particle minecraft:enchant ~ ~1 ~ 0.6 0.6 0.6 0.3 20 force
-tellraw @s ["",{"text":"[Pruning Complete!] ","color":"gold","bold":true},{"text":"Learned ","color":"yellow"},{"text":"Climax Boost (クライマックス・ブースト)","color":"aqua","bold":true},{"text":". (Accel & Fighting Spirit consumed)","color":"gray"}]
+tellraw @s ["",{"text":"[Pruning Complete!] ","color":"gold","bold":true},{"text":"Learned ","color":"yellow"},{"text":"Climax Boost","color":"aqua","bold":true},{"text":". (Accel & Fighting Spirit consumed)","color":"gray"}]
 scoreboard players enable @s slf.prune

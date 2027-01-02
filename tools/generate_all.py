@@ -19,6 +19,10 @@ GENERATORS = [
     "gen_canon_lines.py",
     "gen_skill_pruning.py",
     "gen_skill_scrolls.py",
+    "gen_skill_vfx.py",
+    "gen_menu.py",
+    "gen_skill_pruning.py",
+    "gen_skill_scrolls.py",
 ]
 
 

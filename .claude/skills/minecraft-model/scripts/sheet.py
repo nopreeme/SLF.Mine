@@ -3,7 +3,6 @@ from __future__ import annotations
 import math
 import numpy as np
 from PIL import Image, ImageDraw
-import refmodel as rm
 
 SHADE = {"south": 0.94, "north": 0.94, "east": 0.72, "west": 0.8, "up": 1.0, "down": 0.6}
 

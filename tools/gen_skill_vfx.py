@@ -516,7 +516,7 @@ def generate_all(catalog_path: Path = CATALOG_PATH) -> tuple[int, int]:
                 save_png(Image.fromarray(img, "RGBA"), tex_dir / f"{asset_key}.png")
                 assert orient in MODEL_BUILDERS, f"Unknown orient: {orient}"
                 model_json = MODEL_BUILDERS[orient](asset_key)
-                (mod_dir / f"{asset_key}.json").write_text(json.dumps(model_json, indent=1) + "\n", encoding="utf-8")
+                (mod_dir / f"{asset_key}.json").write_text(json.dumps(model_json, indent=1) + "\n", encoding="utf-8", newline="\n")
                 (itm_dir / f"{asset_key}.json").write_text(
                     json.dumps({"model": {"type": "minecraft:model", "model": f"slf:item/vfx/{asset_key}"}}, indent=1) + "\n",
                     encoding="utf-8",
@@ -546,11 +546,11 @@ def generate_all(catalog_path: Path = CATALOG_PATH) -> tuple[int, int]:
             layer_lines.append(f"execute if score @s slf.vfx_frame matches {layer['life']}.. run kill @s")
             layer_dir = FN / eff_name
             layer_dir.mkdir(parents=True, exist_ok=True)
-            (layer_dir / f"{i}.mcfunction").write_text("\n".join(layer_lines) + "\n", encoding="utf-8")
+            (layer_dir / f"{i}.mcfunction").write_text("\n".join(layer_lines) + "\n", encoding="utf-8", newline="\n")
             step_lines.append(f"execute if entity @s[tag={tag}] run return run function slf:vfx/{eff_name}/{i}")
 
         spawn_lines.append("execute as @e[tag=slf.vfx_new] run function slf:vfx/new")
-        (FN / f"{eff_name}.mcfunction").write_text("\n".join(spawn_lines) + "\n", encoding="utf-8")
+        (FN / f"{eff_name}.mcfunction").write_text("\n".join(spawn_lines) + "\n", encoding="utf-8", newline="\n")
 
     (FN / "load.mcfunction").write_text(
         HEAD + "scoreboard objectives add slf.vfx_frame dummy\n", encoding="utf-8"
@@ -565,7 +565,7 @@ def generate_all(catalog_path: Path = CATALOG_PATH) -> tuple[int, int]:
         + "execute as @e[tag=slf.vfx] run function slf:vfx/step\n",
         encoding="utf-8",
     )
-    (FN / "step.mcfunction").write_text(HEAD + "\n".join(step_lines) + "\n", encoding="utf-8")
+    (FN / "step.mcfunction").write_text(HEAD + "\n".join(step_lines) + "\n", encoding="utf-8", newline="\n")
     return len(emitted_assets), len(effects)
 
 

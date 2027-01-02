@@ -3,6 +3,12 @@
 tag @s remove slf.skill.hekaton_slash
 tag @s remove slf.ready.hekaton_slash
 tag @s add slf.skill.spectrum_slash
+# It stays in its slot
+execute if score @s slf.slot1 matches 3 run scoreboard players set @s slf.slot1 66
+execute if score @s slf.slot2 matches 3 run scoreboard players set @s slf.slot2 66
+execute if score @s slf.slot3 matches 3 run scoreboard players set @s slf.slot3 66
+execute if score @s slf.slot4 matches 3 run scoreboard players set @s slf.slot4 66
+scoreboard players reset @s slf.sxp.3
 playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.9 1.15
 particle minecraft:totem_of_undying ~ ~1 ~ 0.6 0.6 0.6 0.2 24 force
-tellraw @s ["",{"text":"[Skill Evolution!] ","color":"gold","bold":true},{"text":"Hekaton Slash","color":"gray"},{"text":" → ","color":"white"},{"text":"Spectrum Slash (虹光の斬閃)","color":"aqua","bold":true}]
+tellraw @s ["",{"text":"[Skill Evolution!] ","color":"gold","bold":true},{"text":"Hekaton Slash","color":"gray"},{"text":" → ","color":"white"},{"text":"Spectrum Slash","color":"aqua","bold":true}]

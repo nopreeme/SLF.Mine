@@ -11,7 +11,7 @@ All roofs together are one item display (models/build/palace), on barriers that 
 Axes as in gen_buildings.py: x to the player's left, y up from the ground, z away from the player; the trunk's middle is x = z = 0.
 """
 from __future__ import annotations
-import gzip, math, re, struct, sys
+import gzip, math, struct, sys
 from itertools import product
 from pathlib import Path
 import numpy as np
@@ -265,7 +265,7 @@ class Roof:
         return len(out), sum(len(e["faces"]) for e in out)
     def barriers(self):
         """Something to stand on under the tiles (only where no block is yet)."""
-        H = np.full((SHAPE[0], SHAPE[2]), -99.0); x, z = X[:, 0, :], Z[:, 0, :]
+        x, z = X[:, 0, :], Z[:, 0, :]
         for s in self.solid:
             if s[0] == "hip": _, cx, cz, a, b, y0, d1 = s; d = np.minimum(a - np.abs(x - cx), b - np.abs(z - cz)); h = np.where((d > 0.4) & (d <= d1), y0 + np.interp(d, *zip(*PROFILE)), -99)
             else: _, ax, c, t0, t1, half, y0, d0 = s; u, t = (x, z) if ax == "z" else (z, x); d = half - np.abs(u - c); h = np.where((d > 0.4) & (t >= t0) & (t <= t1), y0 + np.interp(d + d0, *zip(*PROFILE)) - curve(d0), -99)
@@ -312,7 +312,7 @@ def turned(b, k):
 
 
 def structures():
-    way = lambda b: b.replace("{n}", "north").replace("{s}", "south").replace("{e}", "east").replace("{w}", "west"); P, O = [], []; made = set(); kept = V.copy(); step = 39
+    way = lambda b: b.replace("{n}", "north").replace("{s}", "south").replace("{e}", "east").replace("{w}", "west"); P, O = [], []; made = set(); step = 39
     for j in range(0, SHAPE[1], step):
         for i in range(0, SHAPE[0], step):
             for k in range(0, SHAPE[2], step):

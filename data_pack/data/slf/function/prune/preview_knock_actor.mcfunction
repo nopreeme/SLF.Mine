@@ -2,7 +2,7 @@
 # Preview: Power Straight + Critical Assist -> Knock Actor (ノックアクター)
 execute unless entity @s[tag=slf.skill.power_straight,tag=slf.skill.critical_assist] run return run tellraw @s {"text":"[Skill Gardener] You do not own both required skills.","color":"red"}
 execute if entity @s[tag=slf.skill.knock_actor] run return run tellraw @s {"text":"[Skill Gardener] You already know Knock Actor.","color":"yellow"}
-tellraw @s ["",{"text":"[Preview] ","color":"gold","bold":true},{"text":"Power Straight (パワーストレート) + Critical Assist (クリティカルアシスト) → ","color":"white"},{"text":"Knock Actor (ノックアクター)","color":"aqua","bold":true}]
+tellraw @s ["",{"text":"[Preview] ","color":"gold","bold":true},{"text":"Power Straight + Critical Assist → ","color":"white"},{"text":"Knock Actor","color":"aqua","bold":true}]
 tellraw @s ["",{"text":"  Effect: ","color":"gray"},{"text":"Grants stun chance on critical hits.","color":"white"}]
 tellraw @s {"text":"  Warning: Pruning is permanent and consumes both input skills.","color":"red"}
 tellraw @s ["",{"text":"  "},{"text":"[Confirm]","color":"green","bold":true,"click_event":{"action":"run_command","command":"/trigger slf.prune set 25"},"hover_event":{"action":"show_text","value":"Permanently combine these two skills"}},{"text":"  "},{"text":"[Cancel]","color":"gray","click_event":{"action":"run_command","command":"/trigger slf.prune set 99"},"hover_event":{"action":"show_text","value":"Keep both input skills"}}]

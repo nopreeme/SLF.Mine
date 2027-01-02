@@ -2,7 +2,7 @@
 # Preview: Assassin Pierce + Oppression Kick -> Hate Trample (ヘイト・トランプル)
 execute unless entity @s[tag=slf.skill.assassin_pierce,tag=slf.skill.oppression_kick] run return run tellraw @s {"text":"[Skill Gardener] You do not own both required skills.","color":"red"}
 execute if entity @s[tag=slf.skill.hate_trample] run return run tellraw @s {"text":"[Skill Gardener] You already know Hate Trample.","color":"yellow"}
-tellraw @s ["",{"text":"[Preview] ","color":"gold","bold":true},{"text":"Assassin Pierce (アサシンピアス) + Oppression Kick (オプレッションキック) → ","color":"white"},{"text":"Hate Trample (ヘイト・トランプル)","color":"aqua","bold":true}]
+tellraw @s ["",{"text":"[Preview] ","color":"gold","bold":true},{"text":"Assassin Pierce + Oppression Kick → ","color":"white"},{"text":"Hate Trample","color":"aqua","bold":true}]
 tellraw @s ["",{"text":"  Effect: ","color":"gray"},{"text":"Generates heavy aggro when hitting staggered enemies.","color":"white"}]
 tellraw @s {"text":"  Warning: Pruning is permanent and consumes both input skills.","color":"red"}
 tellraw @s ["",{"text":"  "},{"text":"[Confirm]","color":"green","bold":true,"click_event":{"action":"run_command","command":"/trigger slf.prune set 23"},"hover_event":{"action":"show_text","value":"Permanently combine these two skills"}},{"text":"  "},{"text":"[Cancel]","color":"gray","click_event":{"action":"run_command","command":"/trigger slf.prune set 99"},"hover_event":{"action":"show_text","value":"Keep both input skills"}}]
