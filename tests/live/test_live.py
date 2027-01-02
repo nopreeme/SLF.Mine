@@ -3419,7 +3419,7 @@ class QuestDialogs(Base):
         self.click(); self.assertEqual((self.page()[0], S.score("slf.q.outskirts")), ("Clearing the Outskirts", 0))
 
     def test_things_said_in_a_row_are_one_talk_and_chat_waits(self):
-        self.set("slf.level", 40); mark = S.bot.mark(); self.set("slf.q.serpent", 1); self.click(); titles = []
+        self.set("slf.level", 40); S.wait_ticks(25); mark = S.bot.mark(); self.set("slf.q.serpent", 1); self.click(); titles = []
         self.assertEqual(S.score("slf.q.serpent"), 2); self.assertEqual(S.bot.chat_since(mark), [])
         while "Jump Not now" not in self.page()[1]: titles.append(self.page()[0]); self.press(sneak=True)
         self.assertEqual(titles, ["Guard Captain", "Guard Captain", "The Serpent's Shadow"]); self.assertEqual(self.page()[0], "The Rampant Forest Guardian")

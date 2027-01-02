@@ -166,7 +166,7 @@ def generate() -> None:
                 "# STM -> 5 more stamina a point (stamina/second). 10+ also gives Haste I",
                 "execute as @a if score @s slf.stat.stm matches 10.. run effect give @s minecraft:haste 3 0 true",
                 "execute as @a run function slf:stats/calm",
-                "execute as @a run function slf:combat/auto",
+                "execute as @a unless score @s slf.talk matches 1.. run function slf:combat/auto",
                 "execute as @a[gamemode=!creative,gamemode=!spectator] run function slf:stamina/second",
                 "",
                 "# VIT -> Natural Physical Durability (natural armor, toughness, knockback resistance, Resistance I, status resilience)",
