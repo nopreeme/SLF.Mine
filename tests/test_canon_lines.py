@@ -1,4 +1,5 @@
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -87,7 +88,12 @@ def test_rendered_skills_have_playable_effects():
         ), f"Skill {skill.id} lacks playable effect or damage dispatch"
 
 
-def test_preserve_existing_skips_owned_files(tmp_path: Path):
+def test_preserve_existing_skips_owned_files():
+    with tempfile.TemporaryDirectory() as tmp:
+        _check_preserve_existing(Path(tmp))
+
+
+def _check_preserve_existing(tmp_path: Path):
     sentinel = "# existing full skill\n"
     for sid in PRESERVED_EXISTING:
         (tmp_path / f"{sid}.mcfunction").write_text(sentinel, encoding="utf-8")
