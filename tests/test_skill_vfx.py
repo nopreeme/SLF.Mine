@@ -93,3 +93,9 @@ def test_area_bosses_and_mobs_wired_to_modular_vfx():
         txt = (ROOT / rel).read_text(encoding="utf-8")
         for ref in expected:
             assert ref in txt, f"{rel} missing {ref}"
+
+
+def load_tests(loader, tests, pattern):
+    """These are plain functions: hand them to unittest, or `python -m unittest discover tests` skips them."""
+    import unittest
+    return unittest.TestSuite(unittest.FunctionTestCase(f) for n, f in sorted(globals().items()) if n.startswith("test_"))

@@ -159,3 +159,9 @@ def test_scores_used_by_skills_exist():
     for f in (functions / "combat/cast").glob("*.mcfunction"):
         for name in re.findall(r"\bslf\.stat\.[a-z]+\b", f.read_text(encoding="utf-8")):
             assert name in made, f"{f.name} uses {name}, which does not exist"
+
+
+def load_tests(loader, tests, pattern):
+    """These are plain functions: hand them to unittest, or `python -m unittest discover tests` skips them."""
+    import unittest
+    return unittest.TestSuite(unittest.FunctionTestCase(f) for n, f in sorted(globals().items()) if n.startswith("test_"))

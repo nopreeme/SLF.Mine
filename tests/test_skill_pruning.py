@@ -63,3 +63,9 @@ def test_pruning_wired_into_load_tick_and_cast_files_exist():
     for r in load_recipes():
         p = cast_dir / f"{r['output']}.mcfunction"
         assert p.is_file(), f"Missing playable cast file for pruned skill: {p}"
+
+
+def load_tests(loader, tests, pattern):
+    """These are plain functions: hand them to unittest, or `python -m unittest discover tests` skips them."""
+    import unittest
+    return unittest.TestSuite(unittest.FunctionTestCase(f) for n, f in sorted(globals().items()) if n.startswith("test_"))

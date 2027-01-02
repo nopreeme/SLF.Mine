@@ -42,3 +42,9 @@ def test_scroll_focus_boost_and_gardener_npc_wired():
     assert "slf:scrolls/focus_boost" in spt
     assert (ROOT / "data_pack/data/slf/function/scrolls/focus_boost.mcfunction").is_file()
     assert (ROOT / "data_pack/data/slf/function/prune/summon_gardener.mcfunction").is_file()
+
+
+def load_tests(loader, tests, pattern):
+    """These are plain functions: hand them to unittest, or `python -m unittest discover tests` skips them."""
+    import unittest
+    return unittest.TestSuite(unittest.FunctionTestCase(f) for n, f in sorted(globals().items()) if n.startswith("test_"))
