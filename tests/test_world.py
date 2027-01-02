@@ -112,6 +112,10 @@ class TestWorld(unittest.TestCase):
             for i in (0, 1): self.assertIn(self.p.c.get(x, y + i, z).split("[")[0], OPEN, f"{who} at {x} {z} stands in something")
             self.assertNotIn(self.p.c.get(x, y - 1, z).split("[")[0], ("air", "water"), who)
 
+    def test_nothing_stands_in_the_way_of_the_townsfolk_who_walk(self):
+        import gen_walks
+        self.assertEqual(gen_walks.trouble(self.p.c.get, [(q[1], q[3]) for q in F.people(self.p)], gen_walks.towns()["firstia"]), [])
+
     def test_blocks_are_packed_as_the_game_reads_them(self):
         r = np.random.default_rng(1)
         for n, least in ((2, 1), (3, 1), (17, 4), (40, 4)):

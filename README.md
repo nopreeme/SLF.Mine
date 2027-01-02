@@ -816,6 +816,12 @@ facing you:
 Everyone has a body of their own and turns to whoever comes close. Worlds where they were placed as villagers
 get the new bodies by themselves.
 
+**Townsfolk who walk about.** In Firstia 24 more townsfolk walk the streets: they stop at stalls and doors, keep to the right, step aside for whoever
+is in their way, and stop for a player who talks to them. They come by themselves when a player is in town and go when nobody is, in any world
+with the town of the world map (the pack looks for its mark at 0 72 0), so there is nothing to place. Their routes are in
+`tools/town_walks.json`: change it, run `python tools/gen_walks.py`, and `python tools/gen_walks.py check firstia map.png` to see that nothing
+stands in the way (needs numpy). If something is built on a route later, they turn round in front of it. All 24 cost the server about 1 ms of a tick's 50, a hundred about 2 ms; an empty town costs next to nothing.
+
 `/function slf:npc/remove` removes NPCs within 8 blocks.
 
 | Command | What it does |
@@ -998,6 +1004,7 @@ Edit the generator, not its output. A test fails while an output is out of date.
 | `tools/gen_item_textures.py` | The flat item textures (placeholders: hand-made pixel art is very welcome) |
 | `tools/gen_ui.py` | The Holo UI from `tools/ui_config.json`: menus and containers, boss bars, the status pills under the compass (`slf:ui/pills`), notices (`slf:player/hud`), the player HUD (`slf:ui/bars`), area banners (`slf:area/*`), mob health panels (`slf:ui/panel/*`), the LEVEL UP / CLASS CHANGE / boss-defeated banners and boss intro cards (`slf:ui/fanfare/*`, `slf:ui/boss_intro/*`), status-effect cards (`slf:ui/status/*`), the quest tracker (`slf:ui/track/*`), damage numbers (`slf:ui/dmg/*`) |
 | `tools/gen_npcs.py` | The people: skins, clothes, hair and what they carry, `slf:npc/body/*` and `slf:npc/place/*`, and what the townsfolk say. Their looks are in `tools/npc_looks.py`; the rabbits of Rabituza are in `tools/rabbit_npcs.py` |
+| `tools/gen_walks.py` | The townsfolk who walk about: `slf:npc/walk/data` and a folder for each town, from `tools/town_walks.json`; `check` builds a town and looks for anything in the way. The functions that walk (`slf:npc/walk/step` ...) are written by hand |
 | `tools/gen_blocks.py` | The building blocks (`slf:block/*`): blockstates, models, items, drops and stonecutter recipes; their textures are drawn by `tools/block_art.py` |
 | `tools/gen_town.py` | Doors, wall lamps, signs, awnings and flower crates for the house fronts of Thirdrema, roof tiles, cliff rock, the bark, mushrooms and giant flowers of the Grotto (`slf:town/*`) |
 | `tools/gen_buildings.py` | The ready-made buildings (`slf:build/*`) and their roof models |

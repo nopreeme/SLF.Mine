@@ -143,6 +143,10 @@ Planted on purpose and not answered in Secondil. Later areas should pay them off
 
 - Names follow the official English ones: Emul, Vysache, Rabituza, Bilac. "Wethermon" stays.
 - NPCs talk in the box at the bottom of the screen; money is Mahni.
+- **Townsfolk who walk about** (Firstia first; Secondil and Thirdrema to follow) are extra people: quest givers, shopkeepers and the townsfolk
+  placed in the world stay where they are. A walker is the usual mannequin, moved 0.2 blocks every second tick: the game moves its legs by
+  itself, so no hidden mob is needed. They follow points joined by lines and don't search for a way, which keeps them cheap; they only step aside for each other and for players. They are
+  made when the first player comes to town and removed when the last has left, so nothing about them is in the world's files.
 - Worn looks: the Battlehorn Helm "4A" follows episode 17 (one long and one short horn, a curved pair at the sides, a beak between red eyes); its back is ours.
   The Guard Issue Cloak is Halvor's teal cloak and hangs down the back. Basic Iron follows a tiny plate wearer in the street of Eleventar in the anime (not named there); the Red Hood is the
   Redcap Goblin's own. The Guardian's Great, leather and chainmail pieces, the Beginner Leather Chestplate, the Basic Armor Piece and the Lacedaemon pieces are

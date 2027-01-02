@@ -27,6 +27,8 @@ About four minutes. Without `SLF_MC_SERVER_DIR` the module is skipped.
 Running the server means accepting Mojang's EULA; the harness writes `eula=true` into the scratch folder. The server
 listens on 127.0.0.1 only (game port 25599, RCON 25575), runs in offline mode, and its world is deleted afterwards.
 
+The townsfolk who walk about have a module of their own, `tests.live.test_walks` (a minute and a half): it lays a bare floor where Firstia's streets are.
+
 ## How it works
 
 - `mcbot.py` is a minimal protocol client: it logs in, answers keep-alives and teleport confirmations, respawns after

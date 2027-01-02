@@ -33,6 +33,7 @@ Minecraft Java **26.2**. You start in Firstia, and the alpha ends when you walk 
 - **Combat skills:** learn one in the Skills window, then click **right, left, right** with a weapon in your hand to use it. Slots 2 to 4 are R-R-R, R-L-L and R-R-L; **Combat** in the status window shows them.
 - **Two weapons:** put the second in your off hand (F). Left click and right click in turn. For a skill, hold sneak while you click its combo.
 - **Rest in an inn** to heal in a few seconds. Outside a fight health comes back slowly by itself.
+- In Firstia some townsfolk walk about the streets; they stop when you right-click them.
 - Right-click people to talk. **Sneak** goes on and accepts a quest; **jump** or walk away to leave.
 
 ## The road
