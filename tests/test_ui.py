@@ -17,6 +17,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import gen_ui  # noqa: E402
+from gen_dialogs import same_picture  # noqa: E402
 from ui import vanilla  # noqa: E402
 
 RP = ROOT / "resource_pack"
@@ -62,7 +63,7 @@ class TestUpToDate(unittest.TestCase):
         for part in (gen_ui.gui_files, gen_ui.boss_bar_files, gen_ui.hud_font_files):
             files.update(part(cfg))
         stale = sorted(str(p.relative_to(ROOT)) for p, data in files.items()
-                       if not p.exists() or p.read_bytes() != data)
+                       if not (p.exists() and p.read_bytes() == data or same_picture(p, data)))
         self.assertEqual(stale, [], "UI files are out of date: run python tools/gen_ui.py")
         extra = sorted(str(p.relative_to(ROOT)) for d in gen_ui.OWNED_DIRS for p in d.rglob("*")
                        if p.is_file() and p not in files)

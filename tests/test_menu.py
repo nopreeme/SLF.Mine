@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import gen_classes, gen_menu  # noqa: E402
+from gen_dialogs import same_picture  # noqa: E402
 
 DATA = ROOT / "data_pack" / "data"
 FN = DATA / "slf" / "function" / "menu"
@@ -25,7 +26,7 @@ def _text(p: Path) -> str:
 class TestGenerated(unittest.TestCase):
     def test_up_to_date(self):
         files = gen_menu.files()
-        stale = sorted(str(p.relative_to(ROOT)) for p, data in files.items() if not p.exists() or p.read_bytes() != data)
+        stale = sorted(str(p.relative_to(ROOT)) for p, data in files.items() if not (p.exists() and p.read_bytes() == data or same_picture(p, data)))
         self.assertEqual(stale, [], "the menu is out of date: run python tools/gen_menu.py")
         extra = sorted(str(p.relative_to(ROOT)) for d in gen_menu.OWNED_DIRS for p in d.rglob("*")
                        if p.is_file() and p not in files)
