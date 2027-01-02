@@ -10,6 +10,7 @@
     "slf:combat/tick",
     "slf:prune/tick",
     "slf:scrolls/tick",
-    "slf:vfx/tick"
+    "slf:vfx/tick",
+    "slf:npc/walk/tick"
   ]
 }

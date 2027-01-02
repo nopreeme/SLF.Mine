@@ -12,6 +12,7 @@
     "slf:focus_plus/load",
     "slf:prune/load",
     "slf:scrolls/load",
-    "slf:vfx/load"
+    "slf:vfx/load",
+    "slf:npc/walk/load"
   ]
 }
