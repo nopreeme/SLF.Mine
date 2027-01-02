@@ -4,4 +4,4 @@ execute if entity @s[tag=slf.ready.mugen_renzan] run return 0
 scoreboard players add @s slf.sxp.78 1
 execute if score @s slf.stat.tec matches 20.. run scoreboard players add @s slf.sxp.78 1
 execute if score @s slf.sxp.78 matches 10.. run tag @s add slf.ready.mugen_renzan
-execute if score @s slf.sxp.78 matches 10.. run tellraw @s ["",{"text":"[Standby] ","color":"gold","bold":true},{"text":"Mugen Renzan mastered! Evolves into Juoumujin on next level-up.","color":"yellow"}]
+execute if score @s slf.sxp.78 matches 10.. run tellraw @s ["",{"text":"[Standby] ","color":"gold","bold":true},{"text":"Mugen Renzan mastered! Evolves into Jūō Mujin on next level-up.","color":"yellow"}]

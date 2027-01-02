@@ -72,27 +72,30 @@ execute as @a if score @s slf.focus_choose matches 3 run function slf:skills/foc
 execute as @a if score @s slf.focus_choose matches 4 run function slf:skills/focus/manbufu
 execute as @a if score @s slf.focus_choose matches 5 run function slf:skills/focus/sword_of_rough_waves
 execute as @a if score @s slf.focus_choose matches 6 run function slf:skills/focus/spin_slash
-execute as @a if score @s slf.focus_choose matches 7 run function slf:skills/focus/slide_step
-execute as @a if score @s slf.focus_choose matches 8 run function slf:skills/focus/holy_shield
+execute as @a if score @s slf.focus_choose matches 7 run function slf:skills/focus/tap_step
+execute as @a if score @s slf.focus_choose matches 8 run function slf:skills/focus/guardian_heart
 execute as @a if score @s slf.focus_choose matches 9 run function slf:skills/focus/iron_skin
-execute as @a if score @s slf.focus_choose matches 10 run function slf:skills/focus/paring_protect
 execute as @a if score @s slf.focus_choose matches 11 run function slf:skills/focus/flash_counter
 execute as @a if score @s slf.focus_choose matches 12 run function slf:skills/focus/total_body_takeshi
 execute as @a if score @s slf.focus_choose matches 13 run function slf:skills/focus/blaze_shot
 execute as @a if score @s slf.focus_choose matches 14 run function slf:skills/focus/ignition
 execute as @a if score @s slf.focus_choose matches 15 run function slf:skills/focus/duelism
 execute as @a if score @s slf.focus_choose matches 16 run function slf:skills/focus/one_inch_impact
-execute as @a if score @s slf.focus_choose matches 20 run function slf:skills/focus/lash_slash
+execute as @a if score @s slf.focus_choose matches 17 run function slf:skills/focus/best_step
+execute as @a if score @s slf.focus_choose matches 18 run function slf:skills/focus/rurusenbu
+execute as @a if score @s slf.focus_choose matches 19 run function slf:skills/focus/ichinen_iwagachi
 execute as @a if score @s slf.focus_choose matches 21 run function slf:skills/focus/gigaton_swing
 execute as @a if score @s slf.focus_choose matches 22 run function slf:skills/focus/strong_puncher
 execute as @a if score @s slf.focus_choose matches 23 run function slf:skills/focus/slash_ignition
-execute as @a if score @s slf.focus_choose matches 24 run function slf:skills/focus/formula_drift
 execute as @a if score @s slf.focus_choose matches 25 run function slf:skills/focus/big_tantrum
 execute as @a if score @s slf.focus_choose matches 26 run function slf:skills/focus/rechette_step
-execute as @a if score @s slf.focus_choose matches 30 run function slf:skills/focus/inexhaustible_beasts
+execute as @a if score @s slf.focus_choose matches 27 run function slf:skills/focus/moment_sight
+execute as @a if score @s slf.focus_choose matches 28 run function slf:skills/focus/shokenda
+execute as @a if score @s slf.focus_choose matches 29 run function slf:skills/focus/fighting_spirit
 execute as @a if score @s slf.focus_choose matches 31 run function slf:skills/focus/terraton_corapsa
-execute as @a if score @s slf.focus_choose matches 32 run function slf:skills/focus/skatefoot
-execute as @a if score @s slf.focus_choose matches 33 run function slf:skills/focus/skywalker
+execute as @a if score @s slf.focus_choose matches 34 run function slf:skills/focus/oppression_kick
+execute as @a if score @s slf.focus_choose matches 35 run function slf:skills/focus/buraitoki
+execute as @a if score @s slf.focus_choose matches 36 run function slf:skills/focus/critical_assist
 execute as @a if score @s slf.focus_choose matches 1.. run scoreboard players reset @s slf.focus_choose
 scoreboard players enable @a[tag=slf.class_chosen] slf.focus_choose
 

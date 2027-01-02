@@ -3,7 +3,7 @@ execute unless entity @s[tag=slf.was_priest] run return fail
 tag @s add slf.was_cleric
 function slf:ui/fanfare/class/cleric
 scoreboard players set @s slf.class 80
-tag @s add slf.skill.holy_shield
+tag @s add slf.skill.spirit_of_guardian
 tag @s add slf.skill.meditation
 tag @s add slf.skill.phalanx
 tellraw @s {"text":"You have become a Cleric.","color":"white","bold":true}

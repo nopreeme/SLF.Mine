@@ -111,7 +111,7 @@ Never use vanilla objective names or non-`slf` prefixes.
 
 | Pattern | Purpose | Example |
 |---|---|---|
-| `slf.skill.<name>` | Learned skill | `slf.skill.lash_slash` |
+| `slf.skill.<name>` | Learned skill | `slf.skill.rush_slash` |
 | `slf.was_<class>` | Class history (permanent) | `slf.was_swordsman` |
 | `slf.title.<name>` | Earned title | `slf.title.tombguard_destroyer` |
 | `slf.avail.<name>` | T3 skill unlocked by class | `slf.avail.skywalker` |

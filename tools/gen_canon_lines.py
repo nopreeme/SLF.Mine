@@ -396,7 +396,7 @@ CANON_SKILLS: dict[str, SkillDef] = {
     ),
     "juoumujin": SkillDef(
         id="juoumujin",
-        name="Juoumujin",
+        name="Jūō Mujin",
         jp_name="獣鏖無尽",
         line="spin",
         kind="evolve",

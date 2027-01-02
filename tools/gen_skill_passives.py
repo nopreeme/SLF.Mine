@@ -25,7 +25,7 @@ SKILLS = {
     "power_slash":               [("attack_damage", 1, V)],
     "sword_of_rough_waves":      [("sweeping_damage_ratio", 0.25, V)],
     "spin_slash":                [("attack_speed", 0.2, V)],
-    "lash_slash":                [("attack_damage", 1.5, V)],
+    "rush_slash":                [("attack_damage", 1.5, V)],
     "lion_fall":                 [("safe_fall_distance", 4, V), ("fall_damage_multiplier", -0.25, V)],
     "shakudanzan":               [("entity_interaction_range", 0.5, V)],
     "hekaton_slash":             [("attack_speed", 0.5, V)],
@@ -64,8 +64,8 @@ SKILLS = {
     "quick_spin":                [("attack_speed", 0.25, V)],
     "desperate_sting":           [("attack_damage", 2, V)],
     "masakuru_byte":             [("attack_speed", 0.3, V)],
-    "hate_trumple":              [("movement_speed", 0.1, B), ("step_height", 0.4, V)],
-    "limit_break_rees":          [("movement_speed", 0.2, B), ("attack_speed", 0.3, V)],
+    "hate_trample":              [("movement_speed", 0.1, B), ("step_height", 0.4, V)],
+    "limit_break_race":          [("movement_speed", 0.2, B), ("attack_speed", 0.3, V)],
     "ablaze_advanced_ale":       [("attack_damage", 2, V), ("burning_time", -1, T)],
     "serial_killer":             [("attack_damage", 2.5, V)],
     # ---- Ninja / Shinobi
@@ -91,26 +91,34 @@ SKILLS = {
     "kings_silver_arm":          [("armor", 3, V), ("attack_damage", 1, V)],
     # ---- Mage / Sage
     "chanting_and_memorizing":   [("mana_max", 20)],
-    "instant_vision":            [("entity_interaction_range", 1, V), ("block_interaction_range", 1, V)],
+    "moment_sight":            [("entity_interaction_range", 1, V), ("block_interaction_range", 1, V)],
     "hegemony_world":            [("mana_max", 40)],
     "analyze_legacy":            [("luck", 2, V)],
     "blaze_shot":                [("attack_damage", 0.5, V), ("burning_time", -0.5, T)],
     # ---- Knight line
     "flash_counter":             [("attack_speed", 0.3, V)],
-    "paring_protect":            [("armor", 2, V)],
+    "parrying_protect":            [("armor", 2, V)],
     "total_body_takeshi":        [("knockback_resistance", 0.3, V), ("max_health", 2, V)],
     "fatal_gain":                [("attack_damage", 1.5, V)],
     "iggist_requiem":            [("attack_damage", 3, V)],
+    # ---- Learned only to be combined at the Skill Gardener (tools/prune_recipes.json)
+    "shokenda":                  [("attack_damage", 0.5, V)],
+    "fighting_spirit":           [("max_health", 2, V)],
+    "oppression_kick":           [("attack_knockback", 0.5, V)],
+    "buraitoki":                 [("attack_speed", 0.1, V)],
+    "critical_assist":           [("luck", 1, V)],
     # ---- Boss skill
     "reflexus":                  [("movement_speed", 0.1, B), ("attack_speed", 0.2, V)],
 }
 HANDWRITTEN = {
-    "wisdoms_divine_eye": "Night Vision", "skywalker": "Jump Boost I and Slow Falling", "skatefoot": "Speed I", "formula_drift": "Speed II",
+    "tap_step": "Combat skill: slide the way you look, and nothing hurts you for a moment", "best_step": "Combat skill: a jump in the air and a soft landing",
+    "rurusenbu": "Combat skill: quick blows with a weapon in each hand", "ichinen_iwagachi": "Combat skill: precise thrusts with a weapon in each hand",
+    "wisdoms_divine_eye": "Night Vision", "skywalker": "Jump Boost I and Slow Falling", "skate_foot": "Speed I", "formula_drift": "Speed II",
     "slide_step": "Speed I", "gravity_zero": "Slow Falling", "acrobat": "Resistance I while airborne",
     "managarm_pride": "Strength I–III, stronger the lower your health", "ignition": "Strength I and Speed I for a minute after taking damage",
-    "slash_ignition": "Strength II and Speed II for a minute after taking damage", "holy_shield": "Resistance I", "iron_skin": "Resistance II",
+    "slash_ignition": "Strength II and Speed II for a minute after taking damage", "spirit_of_guardian": "Resistance I", "iron_skin": "Resistance II",
     "rechette_step": "Speed I and Jump Boost I", "big_tantrum": "Toggled from the menu: you glow and monsters within 48 blocks come for you",
-    "inexhaustible_beasts": "Strength I", "terraton_corapsa": "Strength I",
+    "juoumujin": "Strength I", "terraton_corapsa": "Strength I",
     "bradion": "Haste I–II while sprinting",
     "spirit_fist": "Call Red or Black onto your fists, or both for Flame Crimson (status window, or sneak twice quickly with empty hands)",
     "dark_overstrike": "Spirit Fist of three colours: one enormous blow, then you are worn out",
@@ -125,6 +133,17 @@ NAMES = {"armor": "armour", "armor_toughness": "armour toughness", "attack_damag
          "sneaking_speed": "sneaking speed", "step_height": "step height", "sweeping_damage_ratio": "sweep damage"}
 
 def num(x): return str(int(x)) if float(x).is_integer() else repr(float(x))
+GONE_FOCUS = (10, 20, 24, 30, 32, 33)      # numbers of skills/focus files that are gone: never use them again
+RENAMED = {  # an id from before the skill lines -> the one id of that skill now (skills/migrate moves players over)
+    "lash_slash": "rush_slash",
+    "inexhaustible_beasts": "juoumujin",
+    "skatefoot": "skate_foot",
+    "paring_protect": "parrying_protect",
+    "holy_shield": "spirit_of_guardian",
+    "instant_vision": "moment_sight",
+    "hate_trumple": "hate_trample",
+    "limit_break_rees": "limit_break_race",
+}
 DISPLAY = {  # skill id -> the series' name (ids stay as they were so players keep their skills)
     "after_all_unyo": "Hikkyō Un'yō",
     "causal_accumulation": 'Retaliate',
@@ -133,19 +152,14 @@ DISPLAY = {  # skill id -> the series' name (ids stay as they were so players ke
     "embrace_of_devil": 'Embrace of the Karmic Demon',
     "gobus_courage": 'Gōbu Funtan',
     "grapple_train": 'Grapple Drain',
-    "hate_trumple": 'Hate Trample',
     "hegemony_world": 'Hadan Seikai',
     "hundred_sounding": 'Hundred Beat',
     "iggist_requiem": 'Exist Requiem',
-    "inexhaustible_beasts": 'Jūō Mujin',
-    "instant_vision": 'Moment Sight',
+    "juoumujin": 'Jūō Mujin',
     "kings_silver_arm": 'Nuada Airgetlám',
-    "lash_slash": 'Rush Slash',
-    "limit_break_rees": 'Limit Break Race',
     "lion_fall": 'Shishi-otoshi',
     "manbufu": 'Banbu Futō',
     "masakuru_byte": 'Massacre Bite',
-    "paring_protect": 'Parrying Protect',
     "rechette_step": 'Ricochet Step',
     "rigid_strength": 'Gōriki Jūku',
     "sword_god_danba": 'Kenshin Danpa',
@@ -159,8 +173,10 @@ DISPLAY = {  # skill id -> the series' name (ids stay as they were so players ke
     "breath_of_anti_harm": 'Breath of Resistance',
     "blaze_shot": 'Bloodburn Burst',
     "bradion": 'Accel',
+    "shokenda": 'Shōkenda',
+    "buraitoki": 'Buraitōki',
     "break_attack": 'Power Straight',
-    "holy_shield": 'Spirit of Guardian',
+    "spirit_of_guardian": 'Spirit of Guardian',
     "iron_skin": 'Futō Fukutsu',
     "shield_bashing": 'Raging Shield',
 }
@@ -197,6 +213,15 @@ if __name__ == "__main__":
         if all(e[0].startswith("mana") for e in effects): attr.pop()
     write(os.path.join(FN, "attributes.mcfunction"), "\n".join(attr))
     write(os.path.join(FN, "mana_bonus.mcfunction"), "\n".join(mana))
+    move = ["# GENERATED by tools/gen_skill_passives.py (RENAMED), not by hand.",
+            "# Once a second: players who learned a skill under an old id, or are focusing one that is only evolved now, move over."]
+    for old, new in RENAMED.items():
+        move += [f"execute as @a[tag=slf.skill.{old}] run attribute @s minecraft:{e[0]} modifier remove slf:skill/{old}/{e[0]}" for e in SKILLS.get(new, []) if not e[0].startswith("mana")]
+        move += [f"tag @a[tag=slf.skill.{old}] add slf.skill.{new}", f"tag @a[tag=slf.skill.{old}] remove slf.skill.{old}"]
+    for n in GONE_FOCUS:
+        move += [f'tellraw @a[scores={{slf.focus={n}}}] {{"text":"The skill you were focusing is now reached by using and evolving the one before it. Pick another to focus.","color":"yellow"}}',
+                 f"scoreboard players set @a[scores={{slf.focus={n}}}] slf.focus 0"]
+    write(os.path.join(FN, "migrate.mcfunction"), "\n".join(move))
     rows = {**{k: ", ".join(describe(e) for e in v) for k, v in SKILLS.items()}, **HANDWRITTEN}
     doc = ["# Skill effects", "",
            "What each skill does once you have it. Generated by `tools/gen_skill_passives.py`; edit the table there.", "",

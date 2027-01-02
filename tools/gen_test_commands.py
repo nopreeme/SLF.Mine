@@ -210,6 +210,7 @@ def main():
                              run("[Guard Captain]", "aqua", "/function slf:npc/place/guard_captain", "Place the Guard Captain here (quests: Clearing the Outskirts, The Brute Threat)"),
                              run("[Distressed Farmer]", "yellow", "/function slf:npc/place/farmer", "Place the Distressed Farmer here (main quests: The Missing Herd onwards)"),
                              run("[Garren]", "gold", "/function slf:npc/place/garren", "Place Garren, Secondil's armorer (Secondil Supply Delivery)"),
+                             run("[Skill Gardener]", "gold", "/function slf:npc/place/gardener", "Place a Skill Gardener here: merges two skills into one, sells Skill Scrolls"),
                              run("[+5 Wild Herbs]", "green", "/function slf:test/herbs", "Five Wild Herbs (they also drop from grass and ferns)"),
                              run("[Quest log]", "gold", "/trigger slf.menu set 10", "Your quests"),
                              run("[Remove NPCs]", "dark_gray", "/function slf:npc/remove", "Removes SLF NPCs within 8 blocks")]))

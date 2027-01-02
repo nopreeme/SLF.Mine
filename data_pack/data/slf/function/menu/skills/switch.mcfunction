@@ -6,26 +6,29 @@ execute if score @s slf.skill_pending matches 3 run function slf:skills/focus/kn
 execute if score @s slf.skill_pending matches 4 run function slf:skills/focus/manbufu
 execute if score @s slf.skill_pending matches 5 run function slf:skills/focus/sword_of_rough_waves
 execute if score @s slf.skill_pending matches 6 run function slf:skills/focus/spin_slash
-execute if score @s slf.skill_pending matches 7 run function slf:skills/focus/slide_step
-execute if score @s slf.skill_pending matches 8 run function slf:skills/focus/holy_shield
+execute if score @s slf.skill_pending matches 7 run function slf:skills/focus/tap_step
+execute if score @s slf.skill_pending matches 8 run function slf:skills/focus/guardian_heart
 execute if score @s slf.skill_pending matches 9 run function slf:skills/focus/iron_skin
-execute if score @s slf.skill_pending matches 10 run function slf:skills/focus/paring_protect
 execute if score @s slf.skill_pending matches 11 run function slf:skills/focus/flash_counter
 execute if score @s slf.skill_pending matches 12 run function slf:skills/focus/total_body_takeshi
 execute if score @s slf.skill_pending matches 13 run function slf:skills/focus/blaze_shot
 execute if score @s slf.skill_pending matches 14 run function slf:skills/focus/ignition
 execute if score @s slf.skill_pending matches 15 run function slf:skills/focus/duelism
 execute if score @s slf.skill_pending matches 16 run function slf:skills/focus/one_inch_impact
+execute if score @s slf.skill_pending matches 17 run function slf:skills/focus/best_step
+execute if score @s slf.skill_pending matches 18 run function slf:skills/focus/rurusenbu
+execute if score @s slf.skill_pending matches 19 run function slf:skills/focus/ichinen_iwagachi
 execute if score @s slf.skill_pending matches 25 run function slf:skills/focus/big_tantrum
 execute if score @s slf.skill_pending matches 26 run function slf:skills/focus/rechette_step
-execute if score @s slf.skill_pending matches 20 run function slf:skills/focus/lash_slash
+execute if score @s slf.skill_pending matches 27 run function slf:skills/focus/moment_sight
+execute if score @s slf.skill_pending matches 28 run function slf:skills/focus/shokenda
+execute if score @s slf.skill_pending matches 29 run function slf:skills/focus/fighting_spirit
+execute if score @s slf.skill_pending matches 34 run function slf:skills/focus/oppression_kick
+execute if score @s slf.skill_pending matches 35 run function slf:skills/focus/buraitoki
+execute if score @s slf.skill_pending matches 36 run function slf:skills/focus/critical_assist
 execute if score @s slf.skill_pending matches 21 run function slf:skills/focus/gigaton_swing
 execute if score @s slf.skill_pending matches 22 run function slf:skills/focus/strong_puncher
 execute if score @s slf.skill_pending matches 23 run function slf:skills/focus/slash_ignition
-execute if score @s slf.skill_pending matches 24 run function slf:skills/focus/formula_drift
-execute if score @s slf.skill_pending matches 30 run function slf:skills/focus/inexhaustible_beasts
 execute if score @s slf.skill_pending matches 31 run function slf:skills/focus/terraton_corapsa
-execute if score @s slf.skill_pending matches 32 run function slf:skills/focus/skatefoot
-execute if score @s slf.skill_pending matches 33 run function slf:skills/focus/skywalker
 scoreboard players set @s slf.skill_pending 0
 function slf:menu/skills/learn

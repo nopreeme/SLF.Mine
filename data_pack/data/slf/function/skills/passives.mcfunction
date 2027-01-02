@@ -1,9 +1,12 @@
+# Skills learned under an old id
+function slf:skills/migrate
+
 # Skywalker — Jump Boost I + Slow Falling (AirStep T3)
 effect give @a[tag=slf.skill.skywalker] minecraft:jump_boost 3 0 true
 effect give @a[tag=slf.skill.skywalker] minecraft:slow_falling 3 0 true
 
 # Skatefoot — Speed I (AirStep T2.5)
-effect give @a[tag=slf.skill.skatefoot] minecraft:speed 3 0 true
+effect give @a[tag=slf.skill.skate_foot] minecraft:speed 3 0 true
 
 # Formula Drift — Speed II (AirStep T2)
 effect give @a[tag=slf.skill.formula_drift] minecraft:speed 3 1 true
@@ -27,7 +30,7 @@ execute as @a[tag=slf.skill.ignition] run function slf:skills/ignition_check
 execute as @a[tag=slf.skill.slash_ignition] run function slf:skills/slash_ignition_check
 
 # Spirit of Guardian — Resistance I
-effect give @a[tag=slf.skill.holy_shield] minecraft:resistance 3 0 true
+effect give @a[tag=slf.skill.spirit_of_guardian] minecraft:resistance 3 0 true
 
 # Futō Fukutsu — Resistance II
 effect give @a[tag=slf.skill.iron_skin] minecraft:resistance 3 1 true
@@ -45,7 +48,7 @@ execute as @a[tag=slf.skill.big_tantrum,tag=slf.tantrum_active] at @s run functi
 
 
 # Jūō Mujin — Strength I passive
-effect give @a[tag=slf.skill.inexhaustible_beasts] minecraft:strength 3 0 true
+effect give @a[tag=slf.skill.juoumujin] minecraft:strength 3 0 true
 
 # Teraton Collapsar — Strength I passive
 effect give @a[tag=slf.skill.terraton_corapsa] minecraft:strength 3 0 true

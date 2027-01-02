@@ -3,7 +3,7 @@ execute unless entity @s[tag=slf.was_priest] run return fail
 tag @s add slf.was_pilgrim
 function slf:ui/fanfare/class/pilgrim
 scoreboard players set @s slf.class 82
-tag @s add slf.skill.skatefoot
+tag @s add slf.skill.skate_foot
 tag @s add slf.skill.tanda_breathing
 tag @s add slf.skill.unbreakable
 tellraw @s {"text":"You have become a Pilgrim.","color":"white","bold":true}

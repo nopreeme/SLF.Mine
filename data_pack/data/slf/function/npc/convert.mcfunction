@@ -25,3 +25,5 @@ execute as @e[type=minecraft:villager,tag=slf.npc.borric] at @s run function slf
 kill @e[type=minecraft:villager,tag=slf.npc.borric]
 execute as @e[type=minecraft:villager,tag=slf.npc.bartender] at @s run function slf:npc/body/bartender
 kill @e[type=minecraft:villager,tag=slf.npc.bartender]
+execute as @e[type=minecraft:villager,tag=slf.npc.gardener] at @s run function slf:npc/body/gardener
+kill @e[type=minecraft:villager,tag=slf.npc.gardener]

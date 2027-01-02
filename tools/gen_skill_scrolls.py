@@ -3,7 +3,7 @@
 
 Grounded in wikiwiki.jp/syanhuro/スキル (p. 1 & p. 4):
 - Skill Scrolls (秘伝書) grant a discovery tag (slf.scroll.<id>) that boosts Focus SP by +50%
-  while training skills in that scroll's category.
+  while training skills in that scroll's category. The Skill Gardener sells them (PRICE); anywhere else the list only shows them.
 - Standby (昇華) lists all mastered skills awaiting the player's next level-up to evolve.
 """
 
@@ -18,7 +18,9 @@ if str(ROOT / "tools") not in sys.path:
     sys.path.insert(0, str(ROOT / "tools"))
 
 from gen_canon_lines import CANON_SKILLS
+from gen_skill_pruning import NEAR
 
+PRICE = 150                                                       # Mahni for one scroll
 SCROLLS_PATH = ROOT / "tools" / "skill_scrolls.json"
 OUT_DIR = ROOT / "data_pack" / "data" / "slf" / "function" / "scrolls"
 
@@ -57,10 +59,15 @@ def render_open(scrolls: list[dict]) -> str:
             f'{{"text":"[Owned]","color":"green"}}]'
         )
         lines.append(
-            f'execute unless entity @s[tag=slf.scroll.{s["id"]}] run tellraw @s '
+            f'execute unless entity @s[tag=slf.scroll.{s["id"]}] unless {NEAR} run tellraw @s '
+            f'["",{{"text":" • {s["name"]} ","color":"white","hover_event":{{"action":"show_text","value":"{hover}"}}}},'
+            f'{{"text":"({s["category"]}) at a Skill Gardener, {PRICE} Mahni","color":"gray"}}]'
+        )
+        lines.append(
+            f'execute unless entity @s[tag=slf.scroll.{s["id"]}] if {NEAR} run tellraw @s '
             f'["",{{"text":" • {s["name"]} ","color":"white","hover_event":{{"action":"show_text","value":"{hover}"}}}},'
             f'{{"text":"({s["category"]}) ","color":"gray"}},'
-            f'{{"text":"[Study]","color":"aqua","click_event":{{"action":"run_command","command":"/trigger slf.scrolls set {10 + idx}"}},'
+            f'{{"text":"[Study: {PRICE} Mahni]","color":"aqua","click_event":{{"action":"run_command","command":"/trigger slf.scrolls set {10 + idx}"}},'
             f'"hover_event":{{"action":"show_text","value":"{hover}"}}}}]'
         )
     lines.append("scoreboard players enable @s slf.scrolls")
@@ -73,6 +80,11 @@ def render_acquire(s: dict) -> str:
         f"# Acquire Skill Scroll (秘伝書): {s['name']} ({s['jp_name']})",
         f'execute if entity @s[tag=slf.scroll.{s["id"]}] run return run '
         f'tellraw @s {{"text":"[Skill Scroll] You already own {s["name"]}.","color":"yellow"}}',
+        f"execute unless {NEAR} run return run "
+        'tellraw @s {"text":"[Skill Scroll] Only a Skill Gardener has these scrolls.","color":"red"}',
+        f"execute unless score @s slf.mahni matches {PRICE}.. run return run "
+        f'tellraw @s {{"text":"[Skill Scroll] You need {PRICE} Mahni.","color":"red"}}',
+        f"scoreboard players remove @s slf.mahni {PRICE}",
         f"tag @s add slf.scroll.{s['id']}",
         "playsound minecraft:item.book.page_turn player @s ~ ~ ~ 1.0 1.1",
         "particle minecraft:enchant ~ ~1.2 ~ 0.4 0.3 0.4 0.2 14 force",

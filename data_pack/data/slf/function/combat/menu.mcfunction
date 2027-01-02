@@ -33,7 +33,7 @@ execute if score @s slf.slot1 matches 75 run data modify storage slf:menu a.s1 s
 execute if score @s slf.slot1 matches 76 run data modify storage slf:menu a.s1 set value "Limit Break Race"
 execute if score @s slf.slot1 matches 77 run data modify storage slf:menu a.s1 set value "Rush Slash"
 execute if score @s slf.slot1 matches 78 run data modify storage slf:menu a.s1 set value "Mugen Renzan"
-execute if score @s slf.slot1 matches 79 run data modify storage slf:menu a.s1 set value "Juoumujin"
+execute if score @s slf.slot1 matches 79 run data modify storage slf:menu a.s1 set value "Jūō Mujin"
 execute if score @s slf.slot1 matches 80 run data modify storage slf:menu a.s1 set value "Best Step"
 execute if score @s slf.slot1 matches 81 run data modify storage slf:menu a.s1 set value "Moon Jumper"
 execute if score @s slf.slot1 matches 82 run data modify storage slf:menu a.s1 set value "Flit Float"
@@ -80,7 +80,7 @@ execute if score @s slf.slot2 matches 75 run data modify storage slf:menu a.s2 s
 execute if score @s slf.slot2 matches 76 run data modify storage slf:menu a.s2 set value "Limit Break Race"
 execute if score @s slf.slot2 matches 77 run data modify storage slf:menu a.s2 set value "Rush Slash"
 execute if score @s slf.slot2 matches 78 run data modify storage slf:menu a.s2 set value "Mugen Renzan"
-execute if score @s slf.slot2 matches 79 run data modify storage slf:menu a.s2 set value "Juoumujin"
+execute if score @s slf.slot2 matches 79 run data modify storage slf:menu a.s2 set value "Jūō Mujin"
 execute if score @s slf.slot2 matches 80 run data modify storage slf:menu a.s2 set value "Best Step"
 execute if score @s slf.slot2 matches 81 run data modify storage slf:menu a.s2 set value "Moon Jumper"
 execute if score @s slf.slot2 matches 82 run data modify storage slf:menu a.s2 set value "Flit Float"
@@ -127,7 +127,7 @@ execute if score @s slf.slot3 matches 75 run data modify storage slf:menu a.s3 s
 execute if score @s slf.slot3 matches 76 run data modify storage slf:menu a.s3 set value "Limit Break Race"
 execute if score @s slf.slot3 matches 77 run data modify storage slf:menu a.s3 set value "Rush Slash"
 execute if score @s slf.slot3 matches 78 run data modify storage slf:menu a.s3 set value "Mugen Renzan"
-execute if score @s slf.slot3 matches 79 run data modify storage slf:menu a.s3 set value "Juoumujin"
+execute if score @s slf.slot3 matches 79 run data modify storage slf:menu a.s3 set value "Jūō Mujin"
 execute if score @s slf.slot3 matches 80 run data modify storage slf:menu a.s3 set value "Best Step"
 execute if score @s slf.slot3 matches 81 run data modify storage slf:menu a.s3 set value "Moon Jumper"
 execute if score @s slf.slot3 matches 82 run data modify storage slf:menu a.s3 set value "Flit Float"
@@ -174,7 +174,7 @@ execute if score @s slf.slot4 matches 75 run data modify storage slf:menu a.s4 s
 execute if score @s slf.slot4 matches 76 run data modify storage slf:menu a.s4 set value "Limit Break Race"
 execute if score @s slf.slot4 matches 77 run data modify storage slf:menu a.s4 set value "Rush Slash"
 execute if score @s slf.slot4 matches 78 run data modify storage slf:menu a.s4 set value "Mugen Renzan"
-execute if score @s slf.slot4 matches 79 run data modify storage slf:menu a.s4 set value "Juoumujin"
+execute if score @s slf.slot4 matches 79 run data modify storage slf:menu a.s4 set value "Jūō Mujin"
 execute if score @s slf.slot4 matches 80 run data modify storage slf:menu a.s4 set value "Best Step"
 execute if score @s slf.slot4 matches 81 run data modify storage slf:menu a.s4 set value "Moon Jumper"
 execute if score @s slf.slot4 matches 82 run data modify storage slf:menu a.s4 set value "Flit Float"
@@ -410,10 +410,10 @@ execute if entity @s[tag=slf.skill.mugen_renzan] run data modify storage slf:men
 execute if entity @s[tag=slf.skill.mugen_renzan] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Mugen Renzan into slot 4: R-R-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 478"}}
 execute if entity @s[tag=slf.skill.juoumujin] run data modify storage slf:menu a.lv set value ""
 execute if entity @s[tag=slf.skill.juoumujin] run function slf:combat/menu_button/juoumujin with storage slf:menu a
-execute if entity @s[tag=slf.skill.juoumujin] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Juoumujin into slot 1: R-L-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 179"}}
-execute if entity @s[tag=slf.skill.juoumujin] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Juoumujin into slot 2: R-R-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 279"}}
-execute if entity @s[tag=slf.skill.juoumujin] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Juoumujin into slot 3: R-L-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 379"}}
-execute if entity @s[tag=slf.skill.juoumujin] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Juoumujin into slot 4: R-R-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 479"}}
+execute if entity @s[tag=slf.skill.juoumujin] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Jūō Mujin into slot 1: R-L-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 179"}}
+execute if entity @s[tag=slf.skill.juoumujin] run data modify storage slf:menu a.actions append value {label:{text:"2"},tooltip:{text:"Put Jūō Mujin into slot 2: R-R-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 279"}}
+execute if entity @s[tag=slf.skill.juoumujin] run data modify storage slf:menu a.actions append value {label:{text:"3"},tooltip:{text:"Put Jūō Mujin into slot 3: R-L-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 379"}}
+execute if entity @s[tag=slf.skill.juoumujin] run data modify storage slf:menu a.actions append value {label:{text:"4"},tooltip:{text:"Put Jūō Mujin into slot 4: R-R-L"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 479"}}
 execute if entity @s[tag=slf.skill.best_step] run data modify storage slf:menu a.lv set value ""
 execute if entity @s[tag=slf.skill.best_step] run function slf:combat/menu_button/best_step with storage slf:menu a
 execute if entity @s[tag=slf.skill.best_step] run data modify storage slf:menu a.actions append value {label:{text:"1"},tooltip:{text:"Put Best Step into slot 1: R-L-R"},width:24,action:{type:"minecraft:run_command",command:"trigger slf.skill set 180"}}

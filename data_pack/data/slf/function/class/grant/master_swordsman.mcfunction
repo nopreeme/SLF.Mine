@@ -3,7 +3,7 @@ execute unless entity @s[tag=slf.was_sword_master] run return fail
 tag @s add slf.was_master_swordsman
 function slf:ui/fanfare/class/master_swordsman
 scoreboard players set @s slf.class 12
-tag @s add slf.skill.inexhaustible_beasts
+tag @s add slf.skill.juoumujin
 tag @s add slf.skill.hekaton_slash
 tag @s add slf.skill.spectrum_slash
 tellraw @s {"text":"You have become a Master Swordsman.","color":"aqua","bold":true}

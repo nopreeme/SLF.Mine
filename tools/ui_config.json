@@ -96,7 +96,7 @@
       "cast_limit_break_race": {"_about": "A combat skill was used", "icon": "sword", "color": "#7CFF9B", "parts": ["Limit Break Race"], "reserve": "Limit Break Race"},
       "cast_rush_slash": {"_about": "A combat skill was used", "icon": "sword", "color": "#66E0FF", "parts": ["Rush Slash"], "reserve": "Rush Slash"},
       "cast_mugen_renzan": {"_about": "A combat skill was used", "icon": "sword", "color": "#66E0FF", "parts": ["Mugen Renzan"], "reserve": "Mugen Renzan"},
-      "cast_juoumujin": {"_about": "A combat skill was used", "icon": "sword", "color": "#66E0FF", "parts": ["Juoumujin"], "reserve": "Juoumujin"},
+      "cast_juoumujin": {"_about": "A combat skill was used", "icon": "sword", "color": "#66E0FF", "parts": ["Juo Mujin"], "reserve": "Juo Mujin"},
       "cast_best_step": {"_about": "A combat skill was used", "icon": "sword", "color": "#B5F2FF", "parts": ["Best Step"], "reserve": "Best Step"},
       "cast_moon_jumper": {"_about": "A combat skill was used", "icon": "sword", "color": "#B5F2FF", "parts": ["Moon Jumper"], "reserve": "Moon Jumper"},
       "cast_flit_float": {"_about": "A combat skill was used", "icon": "sword", "color": "#B5F2FF", "parts": ["Flit Float"], "reserve": "Flit Float"},

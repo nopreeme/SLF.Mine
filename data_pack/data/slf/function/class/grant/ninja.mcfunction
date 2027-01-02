@@ -4,6 +4,6 @@ tag @s add slf.was_ninja
 function slf:ui/fanfare/class/ninja
 scoreboard players set @s slf.class 51
 tag @s add slf.skill.formula_drift
-tag @s add slf.skill.skatefoot
+tag @s add slf.skill.skate_foot
 tag @s add slf.skill.rechette_step
 tellraw @s {"text":"You have become a Ninja.","color":"dark_green","bold":true}
