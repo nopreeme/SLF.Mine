@@ -345,6 +345,65 @@ class CombatSkills(Base):
         for o in ("slv.1", "sxp.1", "cd.1", "slot1"): self.assertIsNone(S.score(f"slf.{o}"), o)
 
 
+class CanonSkills(Base):
+    """The canon skill lines (tools/gen_canon_lines.py), merging beside the Skill Gardener (gen_skill_pruning.py) and scrolls (gen_skill_scrolls.py)."""
+
+    ALL, ready, target, lost, use = CombatSkills.ALL, CombatSkills.ready, CombatSkills.target, CombatSkills.lost, CombatSkills.use
+
+    def rows(self):
+        import gen_canon_lines as canon
+        return [(r[0], r[1]) for r in canon.combat_rows()], canon.CANON_SKILLS
+
+    def alone(self):
+        """Ready with two swords, and no skill known."""
+        self.ready("minecraft:iron_sword", "minecraft:iron_sword"); rows, lines = self.rows()
+        for s in {*self.ALL, *(k for _, k in rows)}: S.cmd(f"tag {S.player} remove slf.skill.{s}")
+        return rows, lines
+
+    def test_every_canon_skill_works_once_learned(self):
+        rows, _ = self.alone(); bad = []
+        for n, key in rows:
+            S.as_player("tp @s ~ ~ ~ 0 0"); self.set("slf.stm", 100); self.set("slf.skill_cd", 0); self.use(n); S.wait_ticks(2)
+            if S.score(f"slf.cd.{n}"): bad.append((key, "works unlearned"))
+            S.cmd(f"tag {S.player} add slf.skill.{key}"); self.set("slf.skill_cd", 0); self.use(n); S.wait_ticks(3)
+            if not S.score(f"slf.cd.{n}"): bad.append((key, "no cooldown"))
+            if S.score("slf.stm") >= 100: bad.append((key, "free"))
+            S.cmd(f"tag {S.player} remove slf.skill.{key}"); S.wait_ticks(8)
+        self.assertEqual(bad, [])
+
+    def test_striking_skills_strike_and_spare_townspeople(self):
+        rows, lines = self.alone(); bad = []
+        for n, key in rows:
+            if "deal_dmg" not in open(os.path.join(REPO, "data_pack/data/slf/function/combat/cast", key + ".mcfunction"), encoding="utf-8").read(): continue
+            S.cmd("kill @e[tag=slf.test]"); S.as_player(f"tp @s {HOME} 0 0"); S.platform(); S.wait_ticks(2); self.target(); self.target(1, "villager", "t2")
+            S.cmd(f"tag {S.player} add slf.skill.{key}"); self.set("slf.stm", 100); self.set("slf.skill_cd", 0); self.use(n); S.wait_ticks(25)
+            if self.lost() <= 0: bad.append((key, "missed"))
+            if self.lost("t2") > 0: bad.append((key, "hit a villager"))
+            S.cmd(f"tag {S.player} remove slf.skill.{key}")
+        self.assertEqual(bad, [])
+
+    def test_every_line_evolves_one_step_at_a_level_up(self):
+        _, lines = self.alone(); bad = []
+        for key, skill in lines.items():
+            if not skill.evolves_to: continue
+            for s in ("skill", "ready"): S.cmd(f"tag {S.player} add slf.{s}.{key}")
+            S.as_player("function slf:combat/canon_evolve_on_levelup"); S.wait_ticks(2); got = {s for s in lines if f"slf.skill.{s}" in S.tags()}
+            if got != {skill.evolves_to}: bad.append((key, skill.evolves_to, got))
+            for s in got | {key}: S.cmd(f"tag {S.player} remove slf.skill.{s}")
+        self.assertEqual(bad, [])
+
+    def test_merging_needs_the_gardener(self):
+        self.alone(); known = lambda s: s in S.tags(); S.cmd("kill @e[tag=slf.npc]")
+        for s in ("hand_of_fortune", "shokenda"): S.cmd(f"tag {S.player} add slf.skill.{s}")
+        S.wait_ticks(3); S.as_player("trigger slf.prune set 21"); S.wait_ticks(4); self.assertFalse(known("slf.skill.airgetlam")); self.assertTrue(known("slf.skill.shokenda"))
+        S.as_player("execute positioned ^ ^ ^2 run function slf:npc/place/gardener"); S.wait_ticks(4); self.addCleanup(S.cmd, "kill @e[tag=slf.npc]")
+        S.as_player("trigger slf.prune set 21"); S.wait_ticks(4); self.assertTrue(known("slf.skill.airgetlam")); self.assertFalse(known("slf.skill.shokenda"))
+
+    def test_old_skills_move_over(self):
+        self.alone(); S.cmd(f"tag {S.player} add slf.skill.lash_slash"); S.wait_cycle(); S.wait_cycle()
+        self.assertIn("slf.skill.rush_slash", S.tags()); self.assertNotIn("slf.skill.lash_slash", S.tags())
+
+
 class Skills(Base):
     def test_focus_then_learn(self):
         self.grant("swordsman")
