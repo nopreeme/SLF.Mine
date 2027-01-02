@@ -121,6 +121,14 @@ def _row_fg(f: Fonts, left_text: str, left_color: str, right_text: str = "", rig
     return [c for l in lines for c in l.end()]
 
 
+def in_a_fight(sdef) -> tuple[str, list[str]]:
+    """What a skill really costs and which stats it scales with. The first twelve are played by gen_combat_skills.py, which has its own numbers."""
+    import gen_combat_skills as combat                      # (here: it imports gen_menu, which imports this file)
+    for row in combat.SKILLS:
+        if row[0] < 60 and row[3] == f"slf.skill.{sdef.id}": return f"{row[6]} {row[5].upper()}", row[9].split(" · ")
+    return f"{sdef.stm_cost} STM", [sdef.stat_scale.upper()]
+
+
 def build(skills_fn: Path, fn, tools_dir: Path, names: dict, effects: dict, by_key: dict,
           ui_learn: int, scrolls_btn: dict, back_btn: dict) -> dict[Path, bytes]:
     """Generate all slf:menu/skills/mine* functions and the slf:skills bitmap font."""
@@ -215,8 +223,9 @@ def build(skills_fn: Path, fn, tools_dir: Path, names: dict, effects: dict, by_k
         if sid in pruned_ids:
             continue
         mode = "Hybrid" if effects.get(sid) else "Active"
-        meta = f"{mode} / {sdef.stm_cost} STM / {sdef.stat_scale.upper()}"
-        hover = f"{sdef.name}\n{mode} Skill - {sdef.stm_cost} STM, scales with {sdef.stat_scale.upper()}"
+        cost, stats = in_a_fight(sdef)
+        meta = f"{mode} / {cost} / {stats[0]}"
+        hover = f"{sdef.name}\n{mode} Skill - {cost}, scales with {' and '.join(stats)}"
         if effects.get(sid):
             hover += f"\nPassive: {effects[sid]}"
         fg = _row_fg(f, sdef.name, CYAN, meta, SOFT, hover=hover)

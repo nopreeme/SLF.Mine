@@ -33,6 +33,16 @@ class TestGenerated(unittest.TestCase):
         self.assertEqual(extra, [], "leftover menu files: run python tools/gen_menu.py")
 
 
+class TestSkillsPage(unittest.TestCase):
+    def test_shows_what_a_skill_really_costs(self):
+        import gen_combat_skills as combat
+        page = _text(FN / "skills" / "mine.mcfunction"); seen = 0
+        for _, _, name, _, _, kind, cost, *_ in combat.SKILLS:
+            for shown in re.findall(rf'value:"{re.escape(name)}\\\\?n\w+ Skill - (\d+ \w+),', page):
+                self.assertEqual(shown, f"{cost} {kind.upper()}", name); seen += 1
+        self.assertGreater(seen, 20)
+
+
 class TestWindow(unittest.TestCase):
     def test_macro_lines(self):
         """A macro line must use a variable, and a plain line must not try to."""
